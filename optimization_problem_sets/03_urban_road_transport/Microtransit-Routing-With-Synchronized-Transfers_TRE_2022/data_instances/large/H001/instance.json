@@ -1,0 +1,19 @@
+{
+  "nodes": 39,
+  "vehicles": 16,
+  "requests": 84,
+  "passenger_stops": 32,
+  "alpha": 2,
+  "beta": 3,
+  "theta": 1,
+  "delta": 2,
+  "dwell_limit": 40,
+  "big_m": 4000,
+  "scope": "Complete high-level PDPSET model, using separate travel-time and cost matrices, pairwise transfer synchronization, limited waiting at actual transfer stops and individual passenger routes.",
+  "problem": "P0112",
+  "case": "H001",
+  "seed": 1229897061,
+  "data_file": "data.npz",
+  "array_sha256": "64fae458a6e5c27ee1f0d0a4a4a3838b97f042d88154943cc431803937e18d35",
+  "frozen_parent_sha256": "67bd4e0d2121d15f7e1c5ab0e37e72054b18a66ce81da91211a8c9c2cb5b978b"
+}

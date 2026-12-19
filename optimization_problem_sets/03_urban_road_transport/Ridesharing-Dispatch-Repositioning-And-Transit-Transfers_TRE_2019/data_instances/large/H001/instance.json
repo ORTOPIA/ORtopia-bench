@@ -1,0 +1,20 @@
+{
+  "zones": 1024,
+  "period": 32,
+  "eta": 0.5,
+  "theta": 0.85,
+  "car_seats": 2,
+  "nearby": 5,
+  "near_stations": 2,
+  "headway": 5.0,
+  "gamma": 0.55,
+  "lookahead": 0.045,
+  "model_scope": "原论文的单次 P2 全局调位，按 P1 增量派单更新该时点的状态",
+  "paper_difference": "按式(1)的增量费用派单；原档另外展示的反号解释不混入该政策。式(15)的 W 取非负整数。还原式(3)–(16)的调位决策；每份结果只证明该次调位，原论文的在线策略没有全时域统一目标。历史三期的服务和到站记录作为已观测输入，车辆路径插入和诱导出站需求均在触发时更新。",
+  "problem": "P0495",
+  "case": "H001",
+  "seed": 2232056928,
+  "data_file": "data.npz",
+  "array_sha256": "40861157656e59b0dfed9f8dacfa6c67936532c2310aa040fe35b5f26cdb90c0",
+  "frozen_parent_sha256": "b69631e7b8619a6bb9630c632fa2240378eebe3051d69a203e441fd22a2cc368"
+}

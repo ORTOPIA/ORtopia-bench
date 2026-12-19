@@ -1,0 +1,23 @@
+{
+  "buses": 201,
+  "trips": 3,
+  "stops": 12,
+  "new": 2670,
+  "current_time": 18.0,
+  "max_dwell": 6.0,
+  "turnaround": 2.4,
+  "departure_window": 74.0,
+  "board_time": 0.16,
+  "alight_time": 0.11,
+  "wait_weight": 1.7,
+  "ride_weight": 0.85,
+  "activation_weight": 1.0,
+  "big_m": 360.0,
+  "scope": "Source (1a) with idle, dwelling, and traveling buses; prior pickups, each later trip, free nonnegative maximum wait, and request-to-origin/destination time links.",
+  "problem": "P0270",
+  "case": "H001",
+  "seed": 2160402228,
+  "data_file": "data.npz",
+  "array_sha256": "a3a17c8f63632693b728deb9b29a2f40b94ad40523fcbf53a37e04c435058bb1",
+  "frozen_parent_sha256": "bf48228e93da3bb1320634cddfd82f88639db513c8faa70df708c4777c520f96"
+}

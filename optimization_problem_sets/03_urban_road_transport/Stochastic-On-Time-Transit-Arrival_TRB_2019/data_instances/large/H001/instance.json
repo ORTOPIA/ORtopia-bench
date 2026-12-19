@@ -1,0 +1,15 @@
+{
+  "array_sha256": "2eb04400bb4a0aa57a02178e415d4b30ccb1346709d8561ef7f59112e3836eea",
+  "case": "H001",
+  "data_file": "data.npz",
+  "deadline_denominator": 2,
+  "deadline_numerator": 121,
+  "frozen_parent_sha256": "d711d9f9f1530abfd940c6108f20ca39f7ce2007bdf793ca277304bcde09d29f",
+  "legs": 14,
+  "lines_per_station": 4,
+  "paper_difference": "Synthetic layered network with terminating services and through services that can be ridden onward or left for a fresh station visit. Explicit continuous wait and ride densities preserve elapsed-time conditioning and the true continuous deadline.",
+  "problem": "P0503",
+  "profiles": 20,
+  "scope": "Original continuous-time adaptive probability of arriving at the exact destination by deadline. Full continuous elapsed and remaining time, first distinct arrivals, arbitrary board/decline policies.",
+  "seed": 1236787277
+}

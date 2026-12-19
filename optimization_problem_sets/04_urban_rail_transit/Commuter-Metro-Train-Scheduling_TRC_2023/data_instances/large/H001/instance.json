@@ -1,0 +1,16 @@
+{
+  "hmin": 23,
+  "hmax": 460,
+  "clearance": 3,
+  "max_accel": 1.1,
+  "max_brake": 1.22,
+  "emergency": 1.65,
+  "model_scope": "论文式(1)–(34)、官方附录 C 的城轨时刻与三阶段连续速度模型",
+  "paper_difference": "各列车使用论文索引 n[k,s] 的独立规定运行时间，保留两个方向的独立轨道、两类列车后继规则及定、移动闭塞。前后速度连续，整数秒切换与连续速度乘积用二元位精确线性化。附录六组安全式由始终激活的加速—制动指标对精确统辖。",
+  "problem": "P0154",
+  "case": "H001",
+  "seed": 2945963701,
+  "data_file": "data.npz",
+  "array_sha256": "3c847f24daf05d6b66740dbd8283260b14fa9ed759600c238f4e24bb0f6820db",
+  "frozen_parent_sha256": "e58fe71c27311d7435087f473cc3037f5a99a8b59034f836f0f71542e8bc01bd"
+}

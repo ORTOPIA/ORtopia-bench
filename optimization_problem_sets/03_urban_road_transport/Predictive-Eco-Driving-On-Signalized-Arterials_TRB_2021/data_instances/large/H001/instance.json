@@ -1,0 +1,21 @@
+{
+  "vehicles": 4096,
+  "stages": 256,
+  "dt": 0.5,
+  "tau": 1,
+  "base_speed": 12,
+  "jam": 2,
+  "gamma1": 0.5,
+  "gamma2": 0.5,
+  "gamma3": 1,
+  "gamma4": 5,
+  "acceleration_limit": 1,
+  "scope": "原文式(68)–(78)松弛正半定模型的多车实质扩展，保留两个非嵌套椭球及两项锥支撑。",
+  "paper_difference": "将单个自动驾驶车辆扩展成同一连续车流的协同规划，相邻车辆增加实际预测车头时距约束并排除倒车。各车使用沿车道按每秒12米前进的局部位置/速度坐标，记录原式在此坐标的均值与协方差（原印式本身不具平移不变性）。保留修复4×2交叉项、无额外秩链接、终端动力学、信号约束与式(68)目标；仅针对所列松弛 SDP 给界。",
+  "problem": "P0477",
+  "case": "H001",
+  "seed": 4130614334,
+  "data_file": "data.npz",
+  "array_sha256": "34f72af2b9f5842ba7ad7cdb5ef40704ecc0a3cf9dce3c219259a2e3c9fefc20",
+  "frozen_parent_sha256": "ee48cda3dfd47dd7382f0b07390ca69fb836c28b3d7355642dfcead3ec1bb8c0"
+}

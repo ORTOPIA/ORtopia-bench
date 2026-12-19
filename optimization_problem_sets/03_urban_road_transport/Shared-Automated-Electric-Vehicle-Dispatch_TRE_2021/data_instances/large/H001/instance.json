@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "tradeoff": 1.55,
+  "paper_difference": "单时刻调度；每个交通区有两个不同的客户电量节点，车辆位于实测型连续道路位置。以矩形街网最短行驶时间和途中补足电量的时间报价，路口均有充电设施。正成本系数的匹配可以舍弃，保留全部可能改善目标的跨区边。",
+  "problem": "P0451",
+  "case": "H001",
+  "seed": 3610815121,
+  "data_file": "data.npz",
+  "array_sha256": "14d9e56ca245007da5600758ae8062e231111bc7aaa3ccebd29ca73a7a537062",
+  "frozen_parent_sha256": "13e3d1ebe23d7971167e73a9ffdd4d3f2aa3e9295a3a2d6f1599c6684cca26bb"
+}

@@ -1,0 +1,272 @@
+{
+  "array_sha256": "ce50baf11d43e12351f6898cc8a910433f0e4702f60bafe6d585643dd1393fbd",
+  "av_history": [
+    652,
+    654,
+    656,
+    658
+  ],
+  "case": "H001",
+  "constraints": 1044225,
+  "count_basis": "Independent accelerations, and the control-dependent AV separation rows at stages 2 through N. In addition, all speed and acceleration ranges, fixed and first-step spacings and N+1 nonlinear tail safety rows enter verification.",
+  "frozen_parent_sha256": "868961bc6fc3610f1dc523010146720afa8ba6aae92fdcc805d9fdfe42972916",
+  "gp": {
+    "L": [
+      [
+        4,
+        0.5
+      ],
+      [
+        0.5,
+        2
+      ]
+    ],
+    "b": [
+      0.09375,
+      -0.359375,
+      0.4140625,
+      -0.1015625
+    ],
+    "c": [
+      -2.0,
+      1.5625,
+      -0.65625,
+      0.140625
+    ],
+    "noise": 0.03125,
+    "residual": [
+      -0.0625,
+      -0.03125,
+      0.0,
+      -0.03125,
+      0.0,
+      0.09375,
+      0.0625,
+      -0.125
+    ],
+    "signal": 0.015625,
+    "training": [
+      [
+        9.34375,
+        9.4375
+      ],
+      [
+        9.59375,
+        12.25
+      ],
+      [
+        9.84375,
+        11.5
+      ],
+      [
+        9.9375,
+        9.125
+      ],
+      [
+        10.34375,
+        8.875
+      ],
+      [
+        10.40625,
+        11.4375
+      ],
+      [
+        10.75,
+        8.8125
+      ],
+      [
+        11.09375,
+        9.125
+      ]
+    ]
+  },
+  "horizon": 256,
+  "human_extra_ticks": 655,
+  "hv_history": [
+    650,
+    652,
+    654,
+    656
+  ],
+  "max_acceleration": 5,
+  "maximum_speed": 24,
+  "min_acceleration": -5,
+  "minimum_speed": 0,
+  "optimization_scope": "full_gp_single_human_platoon_mpc",
+  "platoon_size": 4096,
+  "problem": "P0479",
+  "quantile_probability": "0.95",
+  "safe_distance": 20,
+  "scope": "One human follows one single connected AV platoon. Reuse the archived four-lag ARX and learned two-dimensional Gaussian process. Optimize all accelerations, propagate human mean and variance after each observation and enforce all adjacent and tail safety constraints. As in the benchmark edition, the N future states enter the tracking objective.",
+  "step": "1/4",
+  "training_artifact_sha256": "d19ee372e9c2e35a7499d3d0ca0a8480e35d907ea0c5f2cd3f58c0306514ba98",
+  "training_records": [
+    {
+      "hv_lags": [
+        9.34375,
+        9.3125,
+        9.28125,
+        9.25
+      ],
+      "input_time": 9,
+      "last_av_lags": [
+        9.4375,
+        9.3125,
+        9.1875,
+        9.0625
+      ],
+      "measured_hv_velocity": 9.2861328125,
+      "nominal_hv_velocity": 9.3486328125,
+      "sample_id": "small_01-obs-0",
+      "target_time": 10,
+      "trajectory_id": "small_01-segment-0"
+    },
+    {
+      "hv_lags": [
+        9.59375,
+        9.53125,
+        9.46875,
+        9.40625
+      ],
+      "input_time": 10,
+      "last_av_lags": [
+        12.25,
+        12.1875,
+        12.125,
+        12.0625
+      ],
+      "measured_hv_velocity": 9.71875,
+      "nominal_hv_velocity": 9.75,
+      "sample_id": "small_01-obs-1",
+      "target_time": 11,
+      "trajectory_id": "small_01-segment-1"
+    },
+    {
+      "hv_lags": [
+        9.84375,
+        9.75,
+        9.65625,
+        9.5625
+      ],
+      "input_time": 11,
+      "last_av_lags": [
+        11.5,
+        11.5,
+        11.5,
+        11.5
+      ],
+      "measured_hv_velocity": 9.984375,
+      "nominal_hv_velocity": 9.984375,
+      "sample_id": "small_01-obs-2",
+      "target_time": 12,
+      "trajectory_id": "small_01-segment-2"
+    },
+    {
+      "hv_lags": [
+        9.9375,
+        9.8125,
+        9.6875,
+        9.5625
+      ],
+      "input_time": 12,
+      "last_av_lags": [
+        9.125,
+        9.1875,
+        9.25,
+        9.3125
+      ],
+      "measured_hv_velocity": 9.96240234375,
+      "nominal_hv_velocity": 9.99365234375,
+      "sample_id": "small_01-obs-3",
+      "target_time": 13,
+      "trajectory_id": "small_01-segment-3"
+    },
+    {
+      "hv_lags": [
+        10.34375,
+        10.3125,
+        10.28125,
+        10.25
+      ],
+      "input_time": 13,
+      "last_av_lags": [
+        8.875,
+        9.0,
+        9.125,
+        9.25
+      ],
+      "measured_hv_velocity": 10.31640625,
+      "nominal_hv_velocity": 10.31640625,
+      "sample_id": "small_01-obs-4",
+      "target_time": 14,
+      "trajectory_id": "small_01-segment-4"
+    },
+    {
+      "hv_lags": [
+        10.40625,
+        10.34375,
+        10.28125,
+        10.21875
+      ],
+      "input_time": 14,
+      "last_av_lags": [
+        11.4375,
+        11.3125,
+        11.1875,
+        11.0625
+      ],
+      "measured_hv_velocity": 10.56982421875,
+      "nominal_hv_velocity": 10.47607421875,
+      "sample_id": "small_01-obs-5",
+      "target_time": 15,
+      "trajectory_id": "small_01-segment-5"
+    },
+    {
+      "hv_lags": [
+        10.75,
+        10.65625,
+        10.5625,
+        10.46875
+      ],
+      "input_time": 15,
+      "last_av_lags": [
+        8.8125,
+        8.75,
+        8.6875,
+        8.625
+      ],
+      "measured_hv_velocity": 10.7744140625,
+      "nominal_hv_velocity": 10.7119140625,
+      "sample_id": "small_01-obs-6",
+      "target_time": 16,
+      "trajectory_id": "small_01-segment-6"
+    },
+    {
+      "hv_lags": [
+        11.09375,
+        10.96875,
+        10.84375,
+        10.71875
+      ],
+      "input_time": 16,
+      "last_av_lags": [
+        9.125,
+        9.125,
+        9.125,
+        9.125
+      ],
+      "measured_hv_velocity": 10.96044921875,
+      "nominal_hv_velocity": 11.08544921875,
+      "sample_id": "small_01-obs-7",
+      "target_time": 17,
+      "trajectory_id": "small_01-segment-7"
+    }
+  ],
+  "units": 64,
+  "variables": 1048576,
+  "weights": [
+    2,
+    12,
+    25
+  ]
+}

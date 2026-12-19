@@ -1,0 +1,39 @@
+{
+  "approaches": 4,
+  "array_sha256": "1b77fe4776f7b20662f5d87549d6907eb38edc4cd12cd8da7095748eb9b7b5d1",
+  "case": "H001",
+  "clearance_metres": 8,
+  "data_file": "data.npz",
+  "frozen_parent_sha256": "b03ffee02632775df82f72a35588e1b74b4b1985c90d8ff25095af8c3b8124ad",
+  "lost_time_ticks": 8,
+  "max_duration_ticks": 288,
+  "min_duration_ticks": 80,
+  "model": "NEMA signal and approach-lane scheduling under traffic forecast uncertainty",
+  "movement": "All recorded vehicles travel at the passing and limit speed. OVs keep lane. CAVs may keep lane or enter an adjacent lane satisfying nearest-front and nearest-rear safety. Both lanes continue along the route. No mandatory change or no-change zone is assumed in this instance.",
+  "phase_equations": "Eight-phase NEMA two-ring barriers. Green phases 1 and 5 at time zero; elapsed green is zero. One movement per receiving gap.",
+  "phase_for_lane": [
+    [
+      1,
+      2
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "problem": "P0190",
+  "scenarios": 16384,
+  "scope": "Substantive extension of the deterministic high-level problem (1)-(50). Every forecast uses the original four-approach signal and lane equations. The eight continuous phase durations must agree across forecasts; lane and stop-line arrival decisions use the observed traffic. The objective is the uniform expected sum of vehicular delays and lane changes.",
+  "seed": 3960305080,
+  "speed_metres_per_second": 8,
+  "ticks_per_second": 8,
+  "vehicles_per_approach": 16
+}

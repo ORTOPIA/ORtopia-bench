@@ -1,0 +1,16 @@
+{
+  "model_scope": "原模型内变参",
+  "horizon": 720,
+  "service_end": 660,
+  "period": 15,
+  "fleet_weight": 3.5e-05,
+  "service_weight": 1.0,
+  "fleet_price": 50000,
+  "paper_difference": "所有线路共同使用两个车辆段。每条线路有独立运行时长、发车间隔和双向逐期服务目标。计入实际弧容量、回库、周转和分配；同一线路运行时长固定，进站间隔与发车间隔等价。",
+  "problem": "P0409",
+  "case": "H001",
+  "seed": 412826245,
+  "data_file": "data.npz",
+  "array_sha256": "9dac2272a4749cce94a0fea2375e8d2bd9d14a427002f62166151befe6a434dd",
+  "frozen_parent_sha256": "a5a793f38d2031d372f6b1a57a37e0a263df8b2906c514257810342806a45e24"
+}

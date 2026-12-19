@@ -1,0 +1,20 @@
+{
+  "model_scope": "原论文首公里拼车弧模型",
+  "distance_cost": 1.0,
+  "fixed": 9.0,
+  "ride_rates": [
+    0.65,
+    2.2
+  ],
+  "crowd_rates": [
+    1.15,
+    3.8
+  ],
+  "paper_difference": "合成异质车辆、接客地点、出发时刻、人数、共同乘客与乘坐时间偏好。所有乘客前往同一车站，保留完整可行的多组拼车顺序。",
+  "problem": "P0081",
+  "case": "H001",
+  "seed": 2940257280,
+  "data_file": "data.npz",
+  "array_sha256": "d0a8fac00c767200fa1b9a203853ecc76b4b016379a0ad1297e956e1d394933d",
+  "frozen_parent_sha256": "bc7cab822602f3708ef80d3a240df09db7e2ad3645e64ae1fa509adab3726310"
+}

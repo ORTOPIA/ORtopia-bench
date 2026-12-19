@@ -1,0 +1,16 @@
+{
+  "platoons": 32768,
+  "periods": 32,
+  "identification_periods": 40,
+  "disturbance_radius": 0.03125,
+  "perturbation_radius": 0.015625,
+  "projection_error": 0.000244140625,
+  "scope": "Koopman 异质车队鲁棒预测控制 (50)，不确定作用于控制和已传播状态，以依控制的可达区间求解",
+  "paper_difference": "把单辆受控车的局部间距—速度跟驰模型扩展到协同车队，相邻受控车执行命令差限制。每辆保留数据辨识、非线性 ReLU 提升、集合传播及(50e)区间内的优化状态。初始提升取单点编码器，状态为运行基准附近的偏差量。离线第三路辅助激励采用测距非线性分量的新息叠加实测量化扰动，在线仍按有界区间传播。投影集合包含正的测量误差。",
+  "problem": "P0480",
+  "case": "H001",
+  "seed": 1170582325,
+  "data_file": "data.npz",
+  "array_sha256": "d27e0a89218a5858673da754a5459136032d43cf4fc177cf719e693b7072d8c0",
+  "frozen_parent_sha256": "ac257b63e487d7e1ab762dcfed2f1967aec1ddfe49e7726f9088b717e713b751"
+}
