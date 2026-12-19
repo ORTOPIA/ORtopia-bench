@@ -12,7 +12,7 @@ ORtopia-bench also includes two classes of problems that conventional mathematic
 
 ### 1. Check mathematical reformulations with Lean
 
-[Download the 250-problem Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) · [Setup and usage](lean/README.md) · [AST syntax](lean/whole/WHOLE_AST.md) · [Problem-specific scope](lean/whole/readiness.json)
+[Download the 250-problem Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lean.zip) · [Setup and usage](lean/README.md) · [AST syntax](lean/whole/WHOLE_AST.md) · [Problem-specific scope](lean/whole/readiness.json)
 
 Give the LLM the **plain statement without mathematical notation** and ask it to encode its formulation as a JSON abstract syntax tree (AST). Run [lean/evaluate.py](lean/evaluate.py) with the problem ID and model AST to invoke Lean. This check requires no numerical instance, solver code or optimal solution.
 
@@ -52,28 +52,28 @@ All 250 problems accept new whole-model submissions within their published `refe
 
 ## Downloads
 
-Start with **[Starter (4.95 MB)](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Starter.zip)** to explore the dataset. Each ZIP covers all 250 problems. Choose one package to get started without cloning the repository.
+Start with **[Starter (4.94 MB)](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Starter.zip)** to explore the dataset. Each ZIP covers all 250 problems. Choose one package to get started without cloning the repository.
 
 | Download | Size | Contents |
 | --- | ---: | --- |
-| [Starter](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Starter.zip) | 4.95 MB | English and Chinese statements with and without notation, 250 small inputs, solution templates and the problem index |
-| [Lite](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Lite.zip) | 24.71 MB | Starter plus reference formulations, solver and checker code, generators, Lean files and small-instance results or bounds |
-| [Standard](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Standard.zip) | 40.70 MB | Lite plus medium instances and results, for 500 instances in total |
-| [Benchmark](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Benchmark.zip) | 1.68 GB | Standard plus large instances and results, for 750 instances in total |
-| [Real-world data by problem](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/fetch_data.py) | Varies | Fetch any of the 250 real-world instances and results. Large instances are also available individually. |
+| [Starter](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Starter.zip) | 4.94 MB | English and Chinese statements with and without notation, 250 small inputs, solution templates and the problem index |
+| [Lite](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lite.zip) | 30.49 MB | Starter plus reference formulations, solver and checker code, generators, Lean files and small-instance results or bounds |
+| [Standard](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Standard.zip) | 46.48 MB | Lite plus medium instances and results, for 500 instances in total |
+| [Benchmark](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Benchmark.zip) | 1.69 GB | Standard plus large instances and results, for 750 instances in total |
+| [Real-world data by problem](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/fetch_data.py) | Varies | Fetch any of the 250 real-world instances and results. Large instances are also available individually. |
 
-Use the [problem index](https://github.com/ORTOPIA/ORtopia-bench/blob/cc939677cf119bb5f8025c056ed02bc495f30116/tools/generators/problem_index.json) to locate each problem after extraction. All ZIPs preserve repository paths and omit display images and real-world data. Install solver and checker dependencies separately.
+Use the [problem index](https://github.com/ORTOPIA/ORtopia-bench/blob/e04cd2505bb0990ad6f1441edf0427f37db19db9/tools/generators/problem_index.json) to locate each problem after extraction. All ZIPs preserve repository paths and omit display images and real-world data. Install solver and checker dependencies separately.
 
 **Download by problem**
 
-Save [fetch_data.py](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/fetch_data.py) in the extracted root and run it with Python 3.8 or later. These commands estimate the size of the real-world data for P0001 and then fetch it. Repeat the download command to resume.
+Save [fetch_data.py](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/fetch_data.py) in the extracted root and run it with Python 3.8 or later. These commands estimate the size of the real-world data for P0001 and then fetch it. Repeat the download command to resume.
 
 ```bash
 python fetch_data.py P0001 --dry-run
 python fetch_data.py P0001
 ```
 
-[Usage and release notes](https://github.com/ORTOPIA/ORtopia-bench/releases/tag/downloads-cc939677) · [SHA-256 checksums](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/SHA256SUMS.txt)
+[Usage and release notes](https://github.com/ORTOPIA/ORtopia-bench/releases/tag/downloads-e04cd250) · [SHA-256 checksums](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/SHA256SUMS.txt)
 
 ## Browse by domain
 

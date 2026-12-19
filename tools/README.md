@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Mathematical modeling](../lean/README.md) · [Problem index](generators/problem_index.json) · [Evaluator](evaluate_solution.py)
 
-Run from the directory containing `tools/` using Python 3.10 or newer. The P0543 demo needs NumPy 2.x. Use the current repository or the [evaluation kit](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip). The kit includes one solving instance. Earlier dataset archives and the Lean-only download predate this solver entry point.
+Run from the directory containing `tools/` using Python 3.10 or newer. The P0543 demo needs NumPy 2.x. Use the current repository or the [evaluation kit](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Evaluation.zip). The kit includes one solving instance. Earlier dataset archives and the Lean-only download predate this solver entry point.
 
 ## Run the demo
 

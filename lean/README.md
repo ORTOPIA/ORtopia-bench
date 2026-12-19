@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Registered problems](whole/readiness.json) · [P0450 AST](whole/examples/P0450.json) · [P0543 AST](whole/examples/P0543.json)
 
-All 250 problems accept new `whole-model-1` JSON submissions. Use the [Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) or the current repository. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. The separate dataset downloads predate this evaluator. No API key or external grading service is needed.
+All 250 problems accept new `whole-model-1` JSON submissions. Use the [Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lean.zip) or the current repository. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. The separate dataset downloads predate this evaluator. No API key or external grading service is needed.
 
 Use [evaluate.py](evaluate.py) for both single and batch grading. It exports inputs and checks JSON. Generate the AST with your own LLM between those steps. [general_terms.py](whole/general_terms.py) reads the expressions and [general_kernel.py](whole/general_kernel.py) runs the proof checks. [ModelJudge.lean](lean_equivalence/ModelJudge.lean) defines the equivalence relation that Lean checks. The input is a model AST. No solution or solver program is required.
 

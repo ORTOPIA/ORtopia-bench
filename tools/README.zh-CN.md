@@ -2,7 +2,7 @@
 
 [English](README.md) · [建模评测](../lean/README.zh-CN.md) · [题号索引](generators/problem_index.json) · [评测脚本](evaluate_solution.py)
 
-用 Python 3.10 或更高版本，从含有 `tools/` 的根目录运行。P0543 的演示只需要 NumPy 2.x。独立的 Lean 压缩包和旧版分级数据包没有这个求解入口，请使用当前仓库或[评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip)。评测包只含一个求解实例。
+用 Python 3.10 或更高版本，从含有 `tools/` 的根目录运行。P0543 的演示只需要 NumPy 2.x。独立的 Lean 压缩包和旧版分级数据包没有这个求解入口，请使用当前仓库或[评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Evaluation.zip)。评测包只含一个求解实例。
 
 ## 先跑一遍
 

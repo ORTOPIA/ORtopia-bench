@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [逐题评测依据](whole/PROBLEMS.md) · [AST 语法](whole/WHOLE_AST.md)
 
-全部 250 题均可通过 `whole-model-1` 接口自动评测新生成的 JSON 模型。[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
+全部 250 题均可通过 `whole-model-1` 接口自动评测新生成的 JSON 模型。[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lean.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
 
 单题和批量评测都用 [evaluate.py](evaluate.py)。它负责导出输入和检查 JSON，中间的 AST 由你使用的 LLM 生成。[general_terms.py](whole/general_terms.py) 解析模型表达式，[general_kernel.py](whole/general_kernel.py) 调用 Lean 核验证明。[ModelJudge.lean](lean_equivalence/ModelJudge.lean) 定义 Lean 要证明的等价关系。输入为数学模型 AST，无需提交求解程序或数值解。
 

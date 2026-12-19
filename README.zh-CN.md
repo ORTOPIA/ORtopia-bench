@@ -12,7 +12,7 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ### 1. 用 Lean 检查数学模型是否为有效重构
 
-[下载 250 题 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) · [安装与使用](lean/README.zh-CN.md) · [AST 语法](lean/whole/WHOLE_AST.md) · [逐题评测范围](lean/whole/readiness.json)
+[下载 250 题 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lean.zip) · [安装与使用](lean/README.zh-CN.md) · [AST 语法](lean/whole/WHOLE_AST.md) · [逐题评测范围](lean/whole/readiness.json)
 
 让 LLM 读取**无符号题面**，把建立的数学模型表示成 JSON 抽象语法树（AST）。用 [lean/evaluate.py](lean/evaluate.py) 按题号读取模型并调用 Lean。检查只需要题号和模型 AST，无需实例数据、求解代码或最优解。
 
@@ -52,28 +52,28 @@ python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out result
 
 ## 分级下载
 
-首次体验建议下载 **[Starter（4.95 MB）](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Starter.zip)**。四档均覆盖 250 道题，任选一档即可，无需克隆整个仓库。
+首次体验建议下载 **[Starter（4.94 MB）](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Starter.zip)**。四档均覆盖 250 道题，任选一档即可，无需克隆整个仓库。
 
 | 下载入口 | 下载大小 | 包含内容 |
 | --- | ---: | --- |
-| [Starter](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Starter.zip) | 4.95 MB | 中英文题面（纯文字和带符号两种版本）、250 个小实例、提交模板和题号索引 |
-| [Lite](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Lite.zip) | 24.71 MB | Starter 加参考模型、求解与校验代码、生成器、Lean 文件及小实例的解或目标值上下界 |
-| [Standard](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Standard.zip) | 40.70 MB | Lite 加中实例及对应结果，共 500 个实例 |
-| [Benchmark](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Benchmark.zip) | 1.68 GB | Standard 加大实例及对应结果，共 750 个实例 |
-| [真实数据按题下载](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/fetch_data.py) | 按题计 | 另有 250 个真实运营实例及对应结果。也可按题补充大实例 |
+| [Starter](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Starter.zip) | 4.94 MB | 中英文题面（纯文字和带符号两种版本）、250 个小实例、提交模板和题号索引 |
+| [Lite](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lite.zip) | 30.49 MB | Starter 加参考模型、求解与校验代码、生成器、Lean 文件及小实例的解或目标值上下界 |
+| [Standard](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Standard.zip) | 46.48 MB | Lite 加中实例及对应结果，共 500 个实例 |
+| [Benchmark](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Benchmark.zip) | 1.69 GB | Standard 加大实例及对应结果，共 750 个实例 |
+| [真实数据按题下载](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/fetch_data.py) | 按题计 | 另有 250 个真实运营实例及对应结果。也可按题补充大实例 |
 
-解压后用[题号索引](https://github.com/ORTOPIA/ORtopia-bench/blob/cc939677cf119bb5f8025c056ed02bc495f30116/tools/generators/problem_index.json)定位题目目录。四档均保留原文件路径，省略展示图片和真实数据。运行代码时需另行安装相应依赖。
+解压后用[题号索引](https://github.com/ORTOPIA/ORtopia-bench/blob/e04cd2505bb0990ad6f1441edf0427f37db19db9/tools/generators/problem_index.json)定位题目目录。四档均保留原文件路径，省略展示图片和真实数据。运行代码时需另行安装相应依赖。
 
 **按题下载**
 
-将 [fetch_data.py](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/fetch_data.py) 保存到解压后的根目录，使用 Python 3.8 或更高版本运行。以下命令先预估 P0001 的真实数据大小，再下载到原目录。中断后可重复运行。
+将 [fetch_data.py](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/fetch_data.py) 保存到解压后的根目录，使用 Python 3.8 或更高版本运行。以下命令先预估 P0001 的真实数据大小，再下载到原目录。中断后可重复运行。
 
 ```bash
 python fetch_data.py P0001 --dry-run
 python fetch_data.py P0001
 ```
 
-[更多用法与版本说明](https://github.com/ORTOPIA/ORtopia-bench/releases/tag/downloads-cc939677) · [SHA-256 校验文件](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/SHA256SUMS.txt)
+[更多用法与版本说明](https://github.com/ORTOPIA/ORtopia-bench/releases/tag/downloads-e04cd250) · [SHA-256 校验文件](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/SHA256SUMS.txt)
 
 ## 按领域浏览
 
