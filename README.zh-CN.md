@@ -81,18 +81,18 @@ python fetch_data.py P0001
 
 | 应用领域 | 题数 | 示例 |
 | --- | ---: | --- |
-| [货运与配送调度](optimization_problem_sets/01a_freight_delivery/) | 35 | [P0004 · 众包配送的订单分配与高峰期报酬](optimization_problem_sets/01a_freight_delivery/Crowdsourced-Last-Mile-Delivery_MSOM%EF%BC%88UTD-24%EF%BC%89_2022/README.zh-CN.md) |
-| [仓储与供应链规划](optimization_problem_sets/01b_warehousing_supply_chain_planning/) | 26 | [P0024 · 兼顾营养与口味的食品篮采购配送](optimization_problem_sets/01b_warehousing_supply_chain_planning/Food-Aid-Basket-And-Distribution_OR%EF%BC%88UTD-24%EF%BC%89_2025/README.zh-CN.md) |
-| [工业生产、作业调度](optimization_problem_sets/02_industrial_production_scheduling/) | 5 | [P0006 · 多工厂生产与销售计划](optimization_problem_sets/02_industrial_production_scheduling/Uncertain-Supply-Demand-Production-Planning_IJOC%EF%BC%88UTD-24%EF%BC%89_2025/README.zh-CN.md) |
-| [公交与共享出行运营](optimization_problem_sets/03a_public_transit_shared_mobility/) | 31 | [P0027 · 多种出行方式下的公交线网设计](optimization_problem_sets/03a_public_transit_shared_mobility/Adoption-Aware-Multimodal-Transit-Design_IJOC%EF%BC%88UTD-24%EF%BC%89_2024/README.zh-CN.md) |
+| [货运与配送调度](optimization_problem_sets/01a_freight_delivery/) | 35 | [P0004 · 众包配送的订单分配与高峰期报酬](optimization_problem_sets/01a_freight_delivery/Crowdsourced-Last-Mile-Delivery_MSOM%28UTD-24%29_2022/README.zh-CN.md) |
+| [仓储与供应链规划](optimization_problem_sets/01b_warehousing_supply_chain_planning/) | 26 | [P0024 · 兼顾营养与口味的食品篮采购配送](optimization_problem_sets/01b_warehousing_supply_chain_planning/Food-Aid-Basket-And-Distribution_OR%28UTD-24%29_2025/README.zh-CN.md) |
+| [工业生产、作业调度](optimization_problem_sets/02_industrial_production_scheduling/) | 5 | [P0006 · 多工厂生产与销售计划](optimization_problem_sets/02_industrial_production_scheduling/Uncertain-Supply-Demand-Production-Planning_IJOC%28UTD-24%29_2025/README.zh-CN.md) |
+| [公交与共享出行运营](optimization_problem_sets/03a_public_transit_shared_mobility/) | 31 | [P0027 · 多种出行方式下的公交线网设计](optimization_problem_sets/03a_public_transit_shared_mobility/Adoption-Aware-Multimodal-Transit-Design_IJOC%28UTD-24%29_2024/README.zh-CN.md) |
 | [道路规划与车辆控制](optimization_problem_sets/03b_road_planning_vehicle_control/) | 9 | [P0190 · 交叉口信号配时与车道分配](optimization_problem_sets/03b_road_planning_vehicle_control/Mixed-Traffic-Intersection-And-Lane-Coordination_TRC_2024/README.zh-CN.md) |
 | [城市轨道交通](optimization_problem_sets/04_urban_rail_transit/) | 8 | [P0151 · 考虑车辆周转与乘客排队的列车调度](optimization_problem_sets/04_urban_rail_transit/Train-Platoon-And-Fleet-Scheduling_TRB_2024/README.zh-CN.md) |
 | [民航、铁路与海运港口](optimization_problem_sets/05_aviation_rail_maritime_ports/) | 16 | [P0525 · 班轮沿途各港口的加油决策](optimization_problem_sets/05_aviation_rail_maritime_ports/Stochastic-Ship-Refueling_TRE_2017/README.zh-CN.md) |
 | [无人机](optimization_problem_sets/06_unmanned_aerial_vehicles/) | 11 | [P0010 · 无人机与配送员接力送货](optimization_problem_sets/06_unmanned_aerial_vehicles/Courier-Drone-Relay-Delivery_TRB_2025/README.zh-CN.md) |
-| [能源与基础设施](optimization_problem_sets/07_energy_infrastructure/) | 24 | [P0013 · 电力市场中的发电、储能与售电计划](optimization_problem_sets/07_energy_infrastructure/Electricity-Market-Generation-And-Storage_IJOC%EF%BC%88UTD-24%EF%BC%89_2022/README.zh-CN.md) |
+| [能源与基础设施](optimization_problem_sets/07_energy_infrastructure/) | 24 | [P0013 · 电力市场中的发电、储能与售电计划](optimization_problem_sets/07_energy_infrastructure/Electricity-Market-Generation-And-Storage_IJOC%28UTD-24%29_2022/README.zh-CN.md) |
 | [金融与商业](optimization_problem_sets/08_finance_business/) | 37 | [P0115 · 网约车定价与司机报酬](optimization_problem_sets/08_finance_business/Ridesharing-Pricing-And-Driver-Compensation_TRC_2022/README.zh-CN.md) |
-| [医疗](optimization_problem_sets/09_healthcare/) | 12 | [P0001 · 多站点诊疗的患者预约安排](optimization_problem_sets/09_healthcare/Tandem-Clinic-Patient-Appointments_MSOM%EF%BC%88UTD-24%EF%BC%89_2024/README.zh-CN.md) |
-| [应急响应](optimization_problem_sets/10_emergency_response/) | 6 | [P0018 · 急救无人机基地选址](optimization_problem_sets/10_emergency_response/Opioid-Emergency-Drone-Base-Planning_OR%EF%BC%88UTD-24%EF%BC%89_2025/README.zh-CN.md) |
-| [信息与量子技术](optimization_problem_sets/11_information_quantum_technology/) | 4 | [P0049 · 考虑噪声与串扰的量子位布局](optimization_problem_sets/11_information_quantum_technology/Noise-Aware-Quantum-Circuit-Mapping_IJOC%EF%BC%88UTD-24%EF%BC%89_2025/README.zh-CN.md) |
-| [通用优化与网络建模](optimization_problem_sets/12_general_optimization_network_modeling/) | 26 | [P0537 · 全局优化中的并行实验选择](optimization_problem_sets/12_general_optimization_network_modeling/Parallel-Bayesian-Global-Optimization_OR%EF%BC%88UTD-24%EF%BC%89_2020/README.zh-CN.md) |
+| [医疗](optimization_problem_sets/09_healthcare/) | 12 | [P0001 · 多站点诊疗的患者预约安排](optimization_problem_sets/09_healthcare/Tandem-Clinic-Patient-Appointments_MSOM%28UTD-24%29_2024/README.zh-CN.md) |
+| [应急响应](optimization_problem_sets/10_emergency_response/) | 6 | [P0018 · 急救无人机基地选址](optimization_problem_sets/10_emergency_response/Opioid-Emergency-Drone-Base-Planning_OR%28UTD-24%29_2025/README.zh-CN.md) |
+| [信息与量子技术](optimization_problem_sets/11_information_quantum_technology/) | 4 | [P0049 · 考虑噪声与串扰的量子位布局](optimization_problem_sets/11_information_quantum_technology/Noise-Aware-Quantum-Circuit-Mapping_IJOC%28UTD-24%29_2025/README.zh-CN.md) |
+| [通用优化与网络建模](optimization_problem_sets/12_general_optimization_network_modeling/) | 26 | [P0537 · 全局优化中的并行实验选择](optimization_problem_sets/12_general_optimization_network_modeling/Parallel-Bayesian-Global-Optimization_OR%28UTD-24%29_2020/README.zh-CN.md) |
 | **合计** | **250** | |

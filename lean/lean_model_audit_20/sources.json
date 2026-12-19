@@ -4,104 +4,104 @@
     "P0020": {
       "title": "A Logic-Based Benders Decomposition for the Car Resequencing Problem with a Painted Body Storage",
       "domain": "工业生产、作业调度",
-      "plain_path": "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC（UTD-24）_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC（UTD-24）_2026/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "bc8609c8e00b9aee869aafc0206448d700073f5d98a015085d0809b2dad0cd53",
       "reference_sha256": "7354a0375047cf3b428764043d49945adec06f44392dd94e7ef7ed3e7632fcb4"
     },
     "P0029": {
       "title": "Chance-Constrained Multiple Bin Packing Problem with an Application to Operating Room Planning",
       "domain": "仓储、物流、供应链",
-      "plain_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Bin-Packing-With-Uncertain-Sizes_IJOC（UTD-24）_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Bin-Packing-With-Uncertain-Sizes_IJOC（UTD-24）_2021/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Bin-Packing-With-Uncertain-Sizes_IJOC(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Bin-Packing-With-Uncertain-Sizes_IJOC(UTD-24)_2021/mathematical_model.tex",
       "input_sha256": "f26ca326a14a0e84c2e709356742ffecaef396a5374974754c16bd73d484e0b8",
       "reference_sha256": "55644ec4e3bc9804828877a00dac0ace39ffff3630e856e03f37a94138d6c652"
     },
     "P0045": {
       "title": "Optimizing Scalable Targeted Marketing Policies with Constraints",
       "domain": "金融与商业",
-      "plain_path": "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci（UTD-24）_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci（UTD-24）_2025/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "345bf46224c6415650719cdbcaa58e57f7379333b1b210112121e886dc97866f",
       "reference_sha256": "21e22605c6f0ef94f715753958b552282cf87efa9a25ac2e731f4c116abdb39d"
     },
     "P0056": {
       "title": "Binary Quantum Control Optimization with Uncertain Hamiltonians",
       "domain": "信息与量子技术",
-      "plain_path": "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC（UTD-24）_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC（UTD-24）_2025/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "e8a434763f7fcd4cb09362e9a1b2b4905375d04e9e896670c1a836084e538604",
       "reference_sha256": "65d6d73df28a896ca2ed0e6aec9a5cd6a0f7edc3e837aec93024a31f47279d3f"
     },
     "P0062": {
       "title": "Optimization Formulations for Storage Devices with Disjoint Operating Modes",
       "domain": "能源与基础设施",
-      "plain_path": "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR（UTD-24）_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR（UTD-24）_2023/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR(UTD-24)_2023/mathematical_model.tex",
       "input_sha256": "72869b19c202fead1826aefe43cd037cb4afa9dcae0b77ebcbd4198f5f2d5240",
       "reference_sha256": "b67f31fee2bd76d917a212cedba8dc3693f94204afa65f31530c07a6990962ea"
     },
     "P0063": {
       "title": "Single Allocation Hub Location with Heterogeneous Economies of Scale",
       "domain": "仓储、物流、供应链",
-      "plain_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Capacitated-Freight-Hub-Network-Design_OR（UTD-24）_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Capacitated-Freight-Hub-Network-Design_OR（UTD-24）_2022/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Capacitated-Freight-Hub-Network-Design_OR(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Capacitated-Freight-Hub-Network-Design_OR(UTD-24)_2022/mathematical_model.tex",
       "input_sha256": "c9d3a2c7b5dad81e47a9b9f6e4dc45bd0c9119d4691cecbbfae9715f8cb4a628",
       "reference_sha256": "7b70e625f1ca3f48437de820a07503f79c379d60c7608f91970612fbc3681fca"
     },
     "P0074": {
       "title": "Robustifying Conditional Portfolio Decisions via Optimal Transport",
       "domain": "金融与商业",
-      "plain_path": "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR（UTD-24）_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR（UTD-24）_2025/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "5cc56f10254e83b7ab2992d0c5b6e836a167f56b9fde0874011e465d3aca6535",
       "reference_sha256": "975497222bba22284a685d36cbdd5ebffe7618095fbfb91a0b04d59c0af71b39"
     },
     "P0095": {
       "title": "Constrained Assortment Optimization Under the Cross-Nested Logit Model",
       "domain": "金融与商业",
-      "plain_path": "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM（UTD-24）_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM（UTD-24）_2024/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM(UTD-24)_2024/mathematical_model.tex",
       "input_sha256": "f85b0135df64cc64411121a2b0edbff10bec3e422d8b89be87d3830cceb46d9b",
       "reference_sha256": "8722fccc4afacf86a833f32674a2cfa27f13ad5e55c6cf3d234ce24abbc4e720"
     },
     "P0122": {
       "title": "AILS-II: An Adaptive Iterated Local Search Heuristic for the Large-Scale Capacitated Vehicle Routing Problem",
       "domain": "仓储、物流、供应链",
-      "plain_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Capacitated-Single-Depot-Vehicle-Routing_IJOC（UTD-24）_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Capacitated-Single-Depot-Vehicle-Routing_IJOC（UTD-24）_2024/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/01a_freight_delivery/Capacitated-Single-Depot-Vehicle-Routing_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/01a_freight_delivery/Capacitated-Single-Depot-Vehicle-Routing_IJOC(UTD-24)_2024/mathematical_model.tex",
       "input_sha256": "5261ced979ecd4197b9cf7acea3136cd9cc0ba736491bb1450e5d27cc3585b2b",
       "reference_sha256": "de4df0e57a5699fbe19f3ad7330af15ff56a20d8e372c2149acedce4d5247859"
     },
     "P0198": {
       "title": "Partitioning a Graph into Low-Diameter Clusters",
       "domain": "通用优化与网络建模",
-      "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC（UTD-24）_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC（UTD-24）_2026/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "97a39ebb2f70f2000e316606efb6cacebd4a0a7084e2125a7e4b5ff0bb502c30",
       "reference_sha256": "a22f353f793de0228cb124deb3454456901497c2f57fa52ec130bad8560b8404"
     },
     "P0048": {
       "title": "Exact Algorithms for the Clustered Vehicle Routing Problem",
       "domain": "仓储、物流、供应链",
-      "plain_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Clustered-Customer-Vehicle-Routing_OR（UTD-24）_2014/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Clustered-Customer-Vehicle-Routing_OR（UTD-24）_2014/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/01a_freight_delivery/Clustered-Customer-Vehicle-Routing_OR(UTD-24)_2014/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/01a_freight_delivery/Clustered-Customer-Vehicle-Routing_OR(UTD-24)_2014/mathematical_model.tex",
       "input_sha256": "8885e191ca5bebdfe3df07901725588c3343bc527f5fa3793766b0bc005f2fdd",
       "reference_sha256": "a2a1ce13f16e5093909d5a4ad4b11f6462a77c2ecf6ccd4a6c1fd3a0164f709a"
     },
     "P0058": {
       "title": "Efficient Cloud Server Deployment Under Demand Uncertainty",
       "domain": "信息与量子技术",
-      "plain_path": "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM（UTD-24）_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM（UTD-24）_2025/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "15502ce23ef13e991c798bd15cd842de835afaeedfacac19b685005690f91279",
       "reference_sha256": "3f543b13c8fdcfcc5bfb7214cac9cf6a26f9b293d61cf8b4a448f70fc55b098f"
     },
     "P0075": {
       "title": "On the Multiresource Flexible Job-Shop Scheduling Problem with Arbitrary Precedence Graphs",
       "domain": "工业生产、作业调度",
-      "plain_path": "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM（UTD-24）_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM（UTD-24）_2023/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM(UTD-24)_2023/mathematical_model.tex",
       "input_sha256": "69764fc1dda31b7845a09bd20602e374e751c5e4c15c4d45eca4967da2c2299a",
       "reference_sha256": "9280ec30886f07f85ab11cb771635c41e7301bd2219555d09bea042642274cbc"
     },
@@ -132,24 +132,24 @@
     "P0432": {
       "title": "Towards Large-Scale Probabilistic Set Covering Problems: An Efficient Benders Decomposition Approach",
       "domain": "通用优化与网络建模",
-      "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC（UTD-24）_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC（UTD-24）_2026/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "98c050012e77f9936e05578d6288845c8aedc1709b9a7c9c2444e23e470a7306",
       "reference_sha256": "6c2190c18bf87473ceed34604fab5b35219fcba7c897a96cb31da14993b934be"
     },
     "P0435": {
       "title": "Branch-and-Cut Algorithms for Colorful Components Problems",
       "domain": "通用优化与网络建模",
-      "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC（UTD-24）_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC（UTD-24）_2026/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "331a7fc7e7387836eb995afc3cd70e1e8f069177fd73dd2a26a2fe2305b8caee",
       "reference_sha256": "f52e89c6d0990a1337eb6139a3d5a21a48145073ed270e7a91752e8d709cd3e2"
     },
     "P0454": {
       "title": "Integrated Ad Delivery Planning for Targeted Display Advertising",
       "domain": "金融与商业",
-      "plain_path": "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR（UTD-24）_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
-      "reference_path": "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR（UTD-24）_2021/mathematical_model.tex",
+      "plain_path": "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+      "reference_path": "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR(UTD-24)_2021/mathematical_model.tex",
       "input_sha256": "a21ae14a0f08aa8843e420fe35bf81d64c60380063ce49dd7fd680fdbcc31283",
       "reference_sha256": "9989dc272b4a9e04184e7830e37eeaa91ee518986e686f5fc3dd2cd143cc43a1"
     },

@@ -1,7 +1,7 @@
 [
   {
     "problem": "P0001",
-    "title": "Tandem-Clinic-Patient-Appointments_MSOM（UTD-24）_2024",
+    "title": "Tandem-Clinic-Patient-Appointments_MSOM(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -15,7 +15,7 @@
   },
   {
     "problem": "P0004",
-    "title": "Crowdsourced-Last-Mile-Delivery_MSOM（UTD-24）_2022",
+    "title": "Crowdsourced-Last-Mile-Delivery_MSOM(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -29,7 +29,7 @@
   },
   {
     "problem": "P0006",
-    "title": "Uncertain-Supply-Demand-Production-Planning_IJOC（UTD-24）_2025",
+    "title": "Uncertain-Supply-Demand-Production-Planning_IJOC(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -43,7 +43,7 @@
   },
   {
     "problem": "P0007",
-    "title": "Capacitated-Fixed-Charge-Freight-Routing_IJOC（UTD-24）_2010",
+    "title": "Capacitated-Fixed-Charge-Freight-Routing_IJOC(UTD-24)_2010",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -58,7 +58,7 @@
   },
   {
     "problem": "P0008",
-    "title": "Diagnostic-Sample-And-Result-Transport_MSOM（UTD-24）_2023",
+    "title": "Diagnostic-Sample-And-Result-Transport_MSOM(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -72,7 +72,7 @@
   },
   {
     "problem": "P0009",
-    "title": "Hurricane-Relief-Supply-Planning_MSOM（UTD-24）_2026",
+    "title": "Hurricane-Relief-Supply-Planning_MSOM(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -114,7 +114,7 @@
   },
   {
     "problem": "P0012",
-    "title": "Surgery-And-Recovery-Room-Scheduling_MSOM（UTD-24）_2022",
+    "title": "Surgery-And-Recovery-Room-Scheduling_MSOM(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -129,7 +129,7 @@
   },
   {
     "problem": "P0013",
-    "title": "Electricity-Market-Generation-And-Storage_IJOC（UTD-24）_2022",
+    "title": "Electricity-Market-Generation-And-Storage_IJOC(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -143,7 +143,7 @@
   },
   {
     "problem": "P0015",
-    "title": "Day-Ahead-Paratransit-Itinerary-Planning_IJOC（UTD-24）_2026",
+    "title": "Day-Ahead-Paratransit-Itinerary-Planning_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -157,7 +157,7 @@
   },
   {
     "problem": "P0018",
-    "title": "Opioid-Emergency-Drone-Base-Planning_OR（UTD-24）_2025",
+    "title": "Opioid-Emergency-Drone-Base-Planning_OR(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -186,7 +186,7 @@
   },
   {
     "problem": "P0020",
-    "title": "Car-Resequencing-With-Body-Storage_IJOC（UTD-24）_2026",
+    "title": "Car-Resequencing-With-Body-Storage_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -200,7 +200,7 @@
   },
   {
     "problem": "P0023",
-    "title": "Patient-Appointments-With-Waiting-Guarantees_MSOM（UTD-24）_2026",
+    "title": "Patient-Appointments-With-Waiting-Guarantees_MSOM(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -214,7 +214,7 @@
   },
   {
     "problem": "P0024",
-    "title": "Food-Aid-Basket-And-Distribution_OR（UTD-24）_2025",
+    "title": "Food-Aid-Basket-And-Distribution_OR(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -228,7 +228,7 @@
   },
   {
     "problem": "P0025",
-    "title": "Multi-Hospital-Anesthesiologist-Staffing_OR（UTD-24）_2026",
+    "title": "Multi-Hospital-Anesthesiologist-Staffing_OR(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -242,7 +242,7 @@
   },
   {
     "problem": "P0026",
-    "title": "AC-Transmission-Line-Switching_IJOC（UTD-24）_2026",
+    "title": "AC-Transmission-Line-Switching_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -256,7 +256,7 @@
   },
   {
     "problem": "P0027",
-    "title": "Adoption-Aware-Multimodal-Transit-Design_IJOC（UTD-24）_2024",
+    "title": "Adoption-Aware-Multimodal-Transit-Design_IJOC(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -284,7 +284,7 @@
   },
   {
     "problem": "P0029",
-    "title": "Bin-Packing-With-Uncertain-Sizes_IJOC（UTD-24）_2021",
+    "title": "Bin-Packing-With-Uncertain-Sizes_IJOC(UTD-24)_2021",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -299,7 +299,7 @@
   },
   {
     "problem": "P0030",
-    "title": "Production-Distribution-With-Uncertain-Demand_OR（UTD-24）_2015",
+    "title": "Production-Distribution-With-Uncertain-Demand_OR(UTD-24)_2015",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -313,7 +313,7 @@
   },
   {
     "problem": "P0034",
-    "title": "Green-Hydrogen-Refueling-Infrastructure_MSOM（UTD-24）_2024",
+    "title": "Green-Hydrogen-Refueling-Infrastructure_MSOM(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -327,7 +327,7 @@
   },
   {
     "problem": "P0035",
-    "title": "Vehicle-To-Grid-Frequency-Regulation_MSOM（UTD-24）_2024",
+    "title": "Vehicle-To-Grid-Frequency-Regulation_MSOM(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -341,7 +341,7 @@
   },
   {
     "problem": "P0036",
-    "title": "Inventory-Procurement-With-Demand-Risk_IJOC（UTD-24）_2025",
+    "title": "Inventory-Procurement-With-Demand-Risk_IJOC(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -355,7 +355,7 @@
   },
   {
     "problem": "P0039",
-    "title": "Retail-Drone-Delivery-Network_POM（UTD-24）_2020",
+    "title": "Retail-Drone-Delivery-Network_POM(UTD-24)_2020",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -384,7 +384,7 @@
   },
   {
     "problem": "P0044",
-    "title": "Cost-Uncertainty-And-Information-Acquisition_MS（UTD-24）_2026",
+    "title": "Cost-Uncertainty-And-Information-Acquisition_MS(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -399,7 +399,7 @@
   },
   {
     "problem": "P0045",
-    "title": "Constrained-Targeted-Marketing-Allocation_MktSci（UTD-24）_2025",
+    "title": "Constrained-Targeted-Marketing-Allocation_MktSci(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -443,7 +443,7 @@
   },
   {
     "problem": "P0048",
-    "title": "Clustered-Customer-Vehicle-Routing_OR（UTD-24）_2014",
+    "title": "Clustered-Customer-Vehicle-Routing_OR(UTD-24)_2014",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -457,7 +457,7 @@
   },
   {
     "problem": "P0049",
-    "title": "Noise-Aware-Quantum-Circuit-Mapping_IJOC（UTD-24）_2025",
+    "title": "Noise-Aware-Quantum-Circuit-Mapping_IJOC(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -471,7 +471,7 @@
   },
   {
     "problem": "P0051",
-    "title": "Split-Pickup-Delivery-Routing_IJOC（UTD-24）_2023",
+    "title": "Split-Pickup-Delivery-Routing_IJOC(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -499,7 +499,7 @@
   },
   {
     "problem": "P0053",
-    "title": "Equitable-Opioid-Treatment-Facility-Funding_MSOM（UTD-24）_2024",
+    "title": "Equitable-Opioid-Treatment-Facility-Funding_MSOM(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -527,7 +527,7 @@
   },
   {
     "problem": "P0056",
-    "title": "Quantum-Control-Under-System-Uncertainty_IJOC（UTD-24）_2025",
+    "title": "Quantum-Control-Under-System-Uncertainty_IJOC(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -541,7 +541,7 @@
   },
   {
     "problem": "P0057",
-    "title": "Fuel-Constrained-Generator-Commitment_IJOC（UTD-24）_2022",
+    "title": "Fuel-Constrained-Generator-Commitment_IJOC(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -555,7 +555,7 @@
   },
   {
     "problem": "P0058",
-    "title": "Cloud-Server-Deployment-Under-Uncertainty_MSOM（UTD-24）_2025",
+    "title": "Cloud-Server-Deployment-Under-Uncertainty_MSOM(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -569,7 +569,7 @@
   },
   {
     "problem": "P0059",
-    "title": "Stochastic-Matching-With-Impatient-Participants_OR（UTD-24）_2022",
+    "title": "Stochastic-Matching-With-Impatient-Participants_OR(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -583,7 +583,7 @@
   },
   {
     "problem": "P0060",
-    "title": "Scenario-Based-Resource-Allocation_IJOC（UTD-24）_2024",
+    "title": "Scenario-Based-Resource-Allocation_IJOC(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -598,7 +598,7 @@
   },
   {
     "problem": "P0062",
-    "title": "Storage-Charging-And-Generation-Scheduling_OR（UTD-24）_2023",
+    "title": "Storage-Charging-And-Generation-Scheduling_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -613,7 +613,7 @@
   },
   {
     "problem": "P0063",
-    "title": "Capacitated-Freight-Hub-Network-Design_OR（UTD-24）_2022",
+    "title": "Capacitated-Freight-Hub-Network-Design_OR(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -628,7 +628,7 @@
   },
   {
     "problem": "P0067",
-    "title": "Store-Delivery-Dispatch-And-Routing_MSOM（UTD-24）_2023",
+    "title": "Store-Delivery-Dispatch-And-Routing_MSOM(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -656,7 +656,7 @@
   },
   {
     "problem": "P0069",
-    "title": "Multi-Generator-Commitment-And-Reserves_OR（UTD-24）_2023",
+    "title": "Multi-Generator-Commitment-And-Reserves_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -670,7 +670,7 @@
   },
   {
     "problem": "P0071",
-    "title": "Airport-And-Airspace-Traffic-Scheduling_OR（UTD-24）_1998",
+    "title": "Airport-And-Airspace-Traffic-Scheduling_OR(UTD-24)_1998",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -698,7 +698,7 @@
   },
   {
     "problem": "P0074",
-    "title": "Market-Informed-Robust-Portfolio-Selection_OR（UTD-24）_2025",
+    "title": "Market-Informed-Robust-Portfolio-Selection_OR(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -713,7 +713,7 @@
   },
   {
     "problem": "P0075",
-    "title": "Multiresource-Job-Shop-Scheduling_POM（UTD-24）_2023",
+    "title": "Multiresource-Job-Shop-Scheduling_POM(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -742,7 +742,7 @@
   },
   {
     "problem": "P0078",
-    "title": "Security-Constrained-Unit-Commitment_IJOC（UTD-24）_2021",
+    "title": "Security-Constrained-Unit-Commitment_IJOC(UTD-24)_2021",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -756,7 +756,7 @@
   },
   {
     "problem": "P0079",
-    "title": "Uncertain-Processing-Time-Job-Scheduling_IJOC（UTD-24）_2022",
+    "title": "Uncertain-Processing-Time-Job-Scheduling_IJOC(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -799,7 +799,7 @@
   },
   {
     "problem": "P0082",
-    "title": "Multistage-Resource-Allocation-Under-Uncertainty_OR（UTD-24）_2024",
+    "title": "Multistage-Resource-Allocation-Under-Uncertainty_OR(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -813,7 +813,7 @@
   },
   {
     "problem": "P0084",
-    "title": "Risk-Aware-Vehicle-Routing_MSOM（UTD-24）_2026",
+    "title": "Risk-Aware-Vehicle-Routing_MSOM(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -841,7 +841,7 @@
   },
   {
     "problem": "P0087",
-    "title": "Risk-Aware-Operating-Room-Anesthesiologist-Scheduling_OR（UTD-24）_2025",
+    "title": "Risk-Aware-Operating-Room-Anesthesiologist-Scheduling_OR(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -883,7 +883,7 @@
   },
   {
     "problem": "P0095",
-    "title": "Retail-Assortment-With-Overlapping-Product-Groups_POM（UTD-24）_2024",
+    "title": "Retail-Assortment-With-Overlapping-Product-Groups_POM(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -898,7 +898,7 @@
   },
   {
     "problem": "P0099",
-    "title": "Interpretable-Binary-Classification-Rule-Selection_IJOC（UTD-24）_2024",
+    "title": "Interpretable-Binary-Classification-Rule-Selection_IJOC(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -913,7 +913,7 @@
   },
   {
     "problem": "P0104",
-    "title": "Security-Constrained-AC-Power-Dispatch_OR（UTD-24）_2023",
+    "title": "Security-Constrained-AC-Power-Dispatch_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -999,7 +999,7 @@
   },
   {
     "problem": "P0122",
-    "title": "Capacitated-Single-Depot-Vehicle-Routing_IJOC（UTD-24）_2024",
+    "title": "Capacitated-Single-Depot-Vehicle-Routing_IJOC(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1196,7 +1196,7 @@
   },
   {
     "problem": "P0165",
-    "title": "Resilient-Power-And-Communication-Expansion_IJOC（UTD-24）_2020",
+    "title": "Resilient-Power-And-Communication-Expansion_IJOC(UTD-24)_2020",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1210,7 +1210,7 @@
   },
   {
     "problem": "P0167",
-    "title": "Wind-Storage-And-Thermal-Generation-Scheduling_OR（UTD-24）_2023",
+    "title": "Wind-Storage-And-Thermal-Generation-Scheduling_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1224,7 +1224,7 @@
   },
   {
     "problem": "P0168",
-    "title": "Adaptive-Unit-Commitment-Under-Uncertain-Demand_OR（UTD-24）_2016",
+    "title": "Adaptive-Unit-Commitment-Under-Uncertain-Demand_OR(UTD-24)_2016",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1238,7 +1238,7 @@
   },
   {
     "problem": "P0169",
-    "title": "Electricity-Trading-And-Generation-Portfolio_OR（UTD-24）_2006",
+    "title": "Electricity-Trading-And-Generation-Portfolio_OR(UTD-24)_2006",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1252,7 +1252,7 @@
   },
   {
     "problem": "P0172",
-    "title": "Veterans-HIV-Screening-And-Care-Planning_OR（UTD-24）_2015",
+    "title": "Veterans-HIV-Screening-And-Care-Planning_OR(UTD-24)_2015",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1294,7 +1294,7 @@
   },
   {
     "problem": "P0176",
-    "title": "AC-Power-Flow-And-Generation-Dispatch_IJOC（UTD-24）_2023",
+    "title": "AC-Power-Flow-And-Generation-Dispatch_IJOC(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1323,7 +1323,7 @@
   },
   {
     "problem": "P0179",
-    "title": "Aircraft-Recovery-With-Cruise-Speed-Control_OR（UTD-24）_2014",
+    "title": "Aircraft-Recovery-With-Cruise-Speed-Control_OR(UTD-24)_2014",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1337,7 +1337,7 @@
   },
   {
     "problem": "P0181",
-    "title": "Surgery-Scheduling-With-Expected-Overtime-Costs_OR（UTD-24）_2017",
+    "title": "Surgery-Scheduling-With-Expected-Overtime-Costs_OR(UTD-24)_2017",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1351,7 +1351,7 @@
   },
   {
     "problem": "P0182",
-    "title": "Plug-In-Hybrid-Delivery-Routing_IJOC（UTD-24）_2026",
+    "title": "Plug-In-Hybrid-Delivery-Routing_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1463,7 +1463,7 @@
   },
   {
     "problem": "P0197",
-    "title": "Nonconvex-Quadratic-Planning_IJOC（UTD-24）_2026",
+    "title": "Nonconvex-Quadratic-Planning_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1477,7 +1477,7 @@
   },
   {
     "problem": "P0198",
-    "title": "Low-Diameter-Network-Clustering_IJOC（UTD-24）_2026",
+    "title": "Low-Diameter-Network-Clustering_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1506,7 +1506,7 @@
   },
   {
     "problem": "P0201",
-    "title": "Wildfire-Aware-Transmission-Switching_IJOC（UTD-24）_2026",
+    "title": "Wildfire-Aware-Transmission-Switching_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1563,7 +1563,7 @@
   },
   {
     "problem": "P0208",
-    "title": "Drinking-Water-Pump-Scheduling_IJOC（UTD-24）_2024",
+    "title": "Drinking-Water-Pump-Scheduling_IJOC(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1577,7 +1577,7 @@
   },
   {
     "problem": "P0209",
-    "title": "Zonal-Power-Market-Clearing_OR（UTD-24）_2021",
+    "title": "Zonal-Power-Market-Clearing_OR(UTD-24)_2021",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1591,7 +1591,7 @@
   },
   {
     "problem": "P0210",
-    "title": "Power-Dispatch-With-Outage-Recourse_OR（UTD-24）_2023",
+    "title": "Power-Dispatch-With-Outage-Recourse_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1606,7 +1606,7 @@
   },
   {
     "problem": "P0213",
-    "title": "Gas-Network-Flow-Planning_IJOC（UTD-24）_2018",
+    "title": "Gas-Network-Flow-Planning_IJOC(UTD-24)_2018",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1621,7 +1621,7 @@
   },
   {
     "problem": "P0214",
-    "title": "Power-System-Maintenance-Scheduling_IJOC（UTD-24）_2024",
+    "title": "Power-System-Maintenance-Scheduling_IJOC(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1635,7 +1635,7 @@
   },
   {
     "problem": "P0215",
-    "title": "Multi-Period-Mine-Port-Planning_MS（UTD-24）_2016",
+    "title": "Multi-Period-Mine-Port-Planning_MS(UTD-24)_2016",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1939,7 +1939,7 @@
   },
   {
     "problem": "P0427",
-    "title": "Representative-Scenario-Selection_MSOM（UTD-24）_2025",
+    "title": "Representative-Scenario-Selection_MSOM(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1954,7 +1954,7 @@
   },
   {
     "problem": "P0429",
-    "title": "Cycling-Network-Accessibility-Design_MSOM（UTD-24）_2025",
+    "title": "Cycling-Network-Accessibility-Design_MSOM(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1969,7 +1969,7 @@
   },
   {
     "problem": "P0431",
-    "title": "Risk-Sensitive-Clinic-Appointments_IJOC（UTD-24）_2026",
+    "title": "Risk-Sensitive-Clinic-Appointments_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1983,7 +1983,7 @@
   },
   {
     "problem": "P0432",
-    "title": "Probabilistic-Service-Coverage_IJOC（UTD-24）_2026",
+    "title": "Probabilistic-Service-Coverage_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -1998,7 +1998,7 @@
   },
   {
     "problem": "P0433",
-    "title": "Delivery-Route-Selection_IJOC（UTD-24）_2026",
+    "title": "Delivery-Route-Selection_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2013,7 +2013,7 @@
   },
   {
     "problem": "P0435",
-    "title": "Color-Constrained-Network-Grouping_IJOC（UTD-24）_2026",
+    "title": "Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2027,7 +2027,7 @@
   },
   {
     "problem": "P0436",
-    "title": "Distribution-Grid-Storage-And-Recovery_IJOC（UTD-24）_2022",
+    "title": "Distribution-Grid-Storage-And-Recovery_IJOC(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2041,7 +2041,7 @@
   },
   {
     "problem": "P0437",
-    "title": "Combination-Chemotherapy-Dose-Scheduling_IJOC（UTD-24）_2024",
+    "title": "Combination-Chemotherapy-Dose-Scheduling_IJOC(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2055,7 +2055,7 @@
   },
   {
     "problem": "P0438",
-    "title": "AC-Grid-Contingency-Dispatch_OR（UTD-24）_2023",
+    "title": "AC-Grid-Contingency-Dispatch_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2069,7 +2069,7 @@
   },
   {
     "problem": "P0439",
-    "title": "AC-Grid-Regional-Contingency-Response_OR（UTD-24）_2023",
+    "title": "AC-Grid-Regional-Contingency-Response_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2083,7 +2083,7 @@
   },
   {
     "problem": "P0440",
-    "title": "Trade-Credit-And-Inventory-Financing_MS（UTD-24）_2018",
+    "title": "Trade-Credit-And-Inventory-Financing_MS(UTD-24)_2018",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2100,7 +2100,7 @@
   },
   {
     "problem": "P0441",
-    "title": "Purchase-Subsidies-And-Retail-Pricing_POM（UTD-24）_2017",
+    "title": "Purchase-Subsidies-And-Retail-Pricing_POM(UTD-24)_2017",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2148,7 +2148,7 @@
   },
   {
     "problem": "P0444",
-    "title": "Multitype-Fleet-Dispatch-And-Repositioning_IJOC（UTD-24）_2006",
+    "title": "Multitype-Fleet-Dispatch-And-Repositioning_IJOC(UTD-24)_2006",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2165,7 +2165,7 @@
   },
   {
     "problem": "P0445",
-    "title": "Deadline-Constrained-Dynamic-Inventory-Pricing_MS（UTD-24）_1994",
+    "title": "Deadline-Constrained-Dynamic-Inventory-Pricing_MS(UTD-24)_1994",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2179,7 +2179,7 @@
   },
   {
     "problem": "P0446",
-    "title": "Airline-Network-Booking-Acceptance_MS（UTD-24）_1998",
+    "title": "Airline-Network-Booking-Acceptance_MS(UTD-24)_1998",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2196,7 +2196,7 @@
   },
   {
     "problem": "P0447",
-    "title": "Single-Leg-Airfare-Offer-Selection_MS（UTD-24）_2004",
+    "title": "Single-Leg-Airfare-Offer-Selection_MS(UTD-24)_2004",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2213,7 +2213,7 @@
   },
   {
     "problem": "P0448",
-    "title": "Time-Dependent-Booking-Capacity-Allocation_OR（UTD-24）_2007",
+    "title": "Time-Dependent-Booking-Capacity-Allocation_OR(UTD-24)_2007",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2227,7 +2227,7 @@
   },
   {
     "problem": "P0449",
-    "title": "Freight-Dispatch-Repositioning-And-Emergency-Outsourcing_OR（UTD-24）_2007",
+    "title": "Freight-Dispatch-Repositioning-And-Emergency-Outsourcing_OR(UTD-24)_2007",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2292,7 +2292,7 @@
   },
   {
     "problem": "P0453",
-    "title": "Finite-Horizon-Resource-Budget-Allocation_MS（UTD-24）_2025",
+    "title": "Finite-Horizon-Resource-Budget-Allocation_MS(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2306,7 +2306,7 @@
   },
   {
     "problem": "P0454",
-    "title": "Guaranteed-And-Spot-Advertising-Allocation_OR（UTD-24）_2021",
+    "title": "Guaranteed-And-Spot-Advertising-Allocation_OR(UTD-24)_2021",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2320,7 +2320,7 @@
   },
   {
     "problem": "P0455",
-    "title": "Supply-Contract-Pricing-And-Financial-Hedging_OR（UTD-24）_2009",
+    "title": "Supply-Contract-Pricing-And-Financial-Hedging_OR(UTD-24)_2009",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2334,7 +2334,7 @@
   },
   {
     "problem": "P0456",
-    "title": "Distributionally-Robust-Supply-Chain-Profit-Sharing_OR（UTD-24）_2018",
+    "title": "Distributionally-Robust-Supply-Chain-Profit-Sharing_OR(UTD-24)_2018",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2365,7 +2365,7 @@
   },
   {
     "problem": "P0458",
-    "title": "Budget-Constrained-Online-Probing-And-Allocation_OR（UTD-24）_2021",
+    "title": "Budget-Constrained-Online-Probing-And-Allocation_OR(UTD-24)_2021",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2484,7 +2484,7 @@
   },
   {
     "problem": "P0465",
-    "title": "Dynamic-Retail-Pricing-And-Replenishment-With-Unknown-Demand_MS（UTD-24）_2022",
+    "title": "Dynamic-Retail-Pricing-And-Replenishment-With-Unknown-Demand_MS(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2501,7 +2501,7 @@
   },
   {
     "problem": "P0466",
-    "title": "Single-Item-Dynamic-Pricing-With-Finite-Inventory_OR（UTD-24）_2026",
+    "title": "Single-Item-Dynamic-Pricing-With-Finite-Inventory_OR(UTD-24)_2026",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2552,7 +2552,7 @@
   },
   {
     "problem": "P0469",
-    "title": "Dynamic-Assortment-Selection-With-Outlier-Customers_OR（UTD-24）_2023",
+    "title": "Dynamic-Assortment-Selection-With-Outlier-Customers_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2580,7 +2580,7 @@
   },
   {
     "problem": "P0471",
-    "title": "Retailer-Forecasting-Rebates-And-Returns_MS（UTD-24）_2009",
+    "title": "Retailer-Forecasting-Rebates-And-Returns_MS(UTD-24)_2009",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2594,7 +2594,7 @@
   },
   {
     "problem": "P0472",
-    "title": "Information-Acquisition-And-Forecast-Based-Contracts_MS（UTD-24）_2016",
+    "title": "Information-Acquisition-And-Forecast-Based-Contracts_MS(UTD-24)_2016",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2608,7 +2608,7 @@
   },
   {
     "problem": "P0473",
-    "title": "Green-Technology-Consumer-Subsidies_MS（UTD-24）_2016",
+    "title": "Green-Technology-Consumer-Subsidies_MS(UTD-24)_2016",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2625,7 +2625,7 @@
   },
   {
     "problem": "P0474",
-    "title": "Manufacturer-Sales-Agency-With-Asymmetric-Information_MSOM（UTD-24）_2014",
+    "title": "Manufacturer-Sales-Agency-With-Asymmetric-Information_MSOM(UTD-24)_2014",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2641,7 +2641,7 @@
   },
   {
     "problem": "P0475",
-    "title": "Multi-Manufacturer-And-Retailer-Supply-Chain-Competition_OR（UTD-24）_2011",
+    "title": "Multi-Manufacturer-And-Retailer-Supply-Chain-Competition_OR(UTD-24)_2011",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2793,7 +2793,7 @@
   },
   {
     "problem": "P0485",
-    "title": "Multiclass-Make-To-Order-Pricing-And-Lead-Times_MS（UTD-24）_2008",
+    "title": "Multiclass-Make-To-Order-Pricing-And-Lead-Times_MS(UTD-24)_2008",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2810,7 +2810,7 @@
   },
   {
     "problem": "P0486",
-    "title": "Dynamic-Pricing-With-Financial-Milestones_MS（UTD-24）_2012",
+    "title": "Dynamic-Pricing-With-Financial-Milestones_MS(UTD-24)_2012",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2826,7 +2826,7 @@
   },
   {
     "problem": "P0487",
-    "title": "Debt-Constrained-Dynamic-Pricing_MS（UTD-24）_2018",
+    "title": "Debt-Constrained-Dynamic-Pricing_MS(UTD-24)_2018",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2843,7 +2843,7 @@
   },
   {
     "problem": "P0488",
-    "title": "Lost-Sales-Inventory-With-Uncertain-Supply_MS（UTD-24）_2024",
+    "title": "Lost-Sales-Inventory-With-Uncertain-Supply_MS(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2859,7 +2859,7 @@
   },
   {
     "problem": "P0489",
-    "title": "Inventory-Management-With-Periodic-And-Controlled-Resets_MSOM（UTD-24）_2025",
+    "title": "Inventory-Management-With-Periodic-And-Controlled-Resets_MSOM(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2890,7 +2890,7 @@
   },
   {
     "problem": "P0491",
-    "title": "Bayesian-Dynamic-Pricing-With-Unknown-Market-Response_OR（UTD-24）_2010",
+    "title": "Bayesian-Dynamic-Pricing-With-Unknown-Market-Response_OR(UTD-24)_2010",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -2973,7 +2973,7 @@
   },
   {
     "problem": "P0496",
-    "title": "Dynamic-Pricing-With-Uncertain-Capacities_MS（UTD-24）_2023",
+    "title": "Dynamic-Pricing-With-Uncertain-Capacities_MS(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3006,7 +3006,7 @@
   },
   {
     "problem": "P0498",
-    "title": "Privacy-Preserving-Dynamic-Personalized-Pricing_MS（UTD-24）_2021",
+    "title": "Privacy-Preserving-Dynamic-Personalized-Pricing_MS(UTD-24)_2021",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3023,7 +3023,7 @@
   },
   {
     "problem": "P0499",
-    "title": "Dynamic-Pricing-With-Gain-Seeking-Reference-Effects_OR（UTD-24）_2016",
+    "title": "Dynamic-Pricing-With-Gain-Seeking-Reference-Effects_OR(UTD-24)_2016",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3149,7 +3149,7 @@
   },
   {
     "problem": "P0507",
-    "title": "Multiclass-Halfin-Whitt-Queue-Scheduling_OR（UTD-24）_2004",
+    "title": "Multiclass-Halfin-Whitt-Queue-Scheduling_OR(UTD-24)_2004",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3165,7 +3165,7 @@
   },
   {
     "problem": "P0508",
-    "title": "Incentive-Contracts-For-Adverse-Event-Prevention_OR（UTD-24）_2023",
+    "title": "Incentive-Contracts-For-Adverse-Event-Prevention_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3181,7 +3181,7 @@
   },
   {
     "problem": "P0509",
-    "title": "Wait-Time-Based-Service-Pricing_MS（UTD-24）_2023",
+    "title": "Wait-Time-Based-Service-Pricing_MS(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3197,7 +3197,7 @@
   },
   {
     "problem": "P0510",
-    "title": "Dynamic-Screening-Contracts-With-Hidden-Effort_MS（UTD-24）_2013",
+    "title": "Dynamic-Screening-Contracts-With-Hidden-Effort_MS(UTD-24)_2013",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3213,7 +3213,7 @@
   },
   {
     "problem": "P0511",
-    "title": "Machine-Maintenance-And-Repair-Incentive-Contracts_OR（UTD-24）_2021",
+    "title": "Machine-Maintenance-And-Repair-Incentive-Contracts_OR(UTD-24)_2021",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3229,7 +3229,7 @@
   },
   {
     "problem": "P0512",
-    "title": "Performance-Suspension-And-Restart-Contracts_MS（UTD-24）_2024",
+    "title": "Performance-Suspension-And-Restart-Contracts_MS(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3245,7 +3245,7 @@
   },
   {
     "problem": "P0513",
-    "title": "Continued-Effort-Incentive-Contracts_MS（UTD-24）_2018",
+    "title": "Continued-Effort-Incentive-Contracts_MS(UTD-24)_2018",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3261,7 +3261,7 @@
   },
   {
     "problem": "P0514",
-    "title": "Censored-Demand-Warehouse-To-Store-Allocation_OR（UTD-24）_2023",
+    "title": "Censored-Demand-Warehouse-To-Store-Allocation_OR(UTD-24)_2023",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3277,7 +3277,7 @@
   },
   {
     "problem": "P0515",
-    "title": "Inventory-Constrained-Revenue-Management-Resolving_OR（UTD-24）_2022",
+    "title": "Inventory-Constrained-Revenue-Management-Resolving_OR(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3293,7 +3293,7 @@
   },
   {
     "problem": "P0516",
-    "title": "Joint-Pricing-And-Inventory-With-Censored-Demand_MS（UTD-24）_2024",
+    "title": "Joint-Pricing-And-Inventory-With-Censored-Demand_MS(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3309,7 +3309,7 @@
   },
   {
     "problem": "P0517",
-    "title": "Price-Learning-Under-Finite-Inventories_OR（UTD-24）_2015",
+    "title": "Price-Learning-Under-Finite-Inventories_OR(UTD-24)_2015",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3325,7 +3325,7 @@
   },
   {
     "problem": "P0518",
-    "title": "Context-Based-Pricing-With-Online-Clustering_POM（UTD-24）_2022",
+    "title": "Context-Based-Pricing-With-Online-Clustering_POM(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3341,7 +3341,7 @@
   },
   {
     "problem": "P0519",
-    "title": "Lost-Sales-Projected-Inventory-Level-Control_OR（UTD-24）_2024",
+    "title": "Lost-Sales-Projected-Inventory-Level-Control_OR(UTD-24)_2024",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3357,7 +3357,7 @@
   },
   {
     "problem": "P0520",
-    "title": "Multistage-Stochastic-Capacity-Expansion_OR（UTD-24）_2009",
+    "title": "Multistage-Stochastic-Capacity-Expansion_OR(UTD-24)_2009",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3373,7 +3373,7 @@
   },
   {
     "problem": "P0521",
-    "title": "Risk-Averse-Multistage-Capacity-Planning_IJOC（UTD-24）_2025",
+    "title": "Risk-Averse-Multistage-Capacity-Planning_IJOC(UTD-24)_2025",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3389,7 +3389,7 @@
   },
   {
     "problem": "P0522",
-    "title": "Dynamic-Pricing-Without-Knowing-Demand_OR（UTD-24）_2009",
+    "title": "Dynamic-Pricing-Without-Knowing-Demand_OR(UTD-24)_2009",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3405,7 +3405,7 @@
   },
   {
     "problem": "P0523",
-    "title": "Constrained-Average-Cost-Brownian-Inventory_OR（UTD-24）_2008",
+    "title": "Constrained-Average-Cost-Brownian-Inventory_OR(UTD-24)_2008",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3421,7 +3421,7 @@
   },
   {
     "problem": "P0524",
-    "title": "Population-Staffing-and-Dynamic-Service-Allocation_OR（UTD-24）_2009",
+    "title": "Population-Staffing-and-Dynamic-Service-Allocation_OR(UTD-24)_2009",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3453,7 +3453,7 @@
   },
   {
     "problem": "P0526",
-    "title": "Dynamic-Ambulance-Redeployment_IJOC（UTD-24）_2010",
+    "title": "Dynamic-Ambulance-Redeployment_IJOC(UTD-24)_2010",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3469,7 +3469,7 @@
   },
   {
     "problem": "P0527",
-    "title": "Dynamic-Euclidean-Repairperson-Routing_OR（UTD-24）_1991",
+    "title": "Dynamic-Euclidean-Repairperson-Routing_OR(UTD-24)_1991",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3581,7 +3581,7 @@
   },
   {
     "problem": "P0534",
-    "title": "American-Put-With-Stochastic-Rates-And-Volatility_OR（UTD-24）_2010",
+    "title": "American-Put-With-Stochastic-Rates-And-Volatility_OR(UTD-24)_2010",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3597,7 +3597,7 @@
   },
   {
     "problem": "P0535",
-    "title": "Data-Driven-Newsvendor_OR（UTD-24）_2015",
+    "title": "Data-Driven-Newsvendor_OR(UTD-24)_2015",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3613,7 +3613,7 @@
   },
   {
     "problem": "P0536",
-    "title": "Sampling-Based-Appointment-Scheduling_OR（UTD-24）_2012",
+    "title": "Sampling-Based-Appointment-Scheduling_OR(UTD-24)_2012",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3629,7 +3629,7 @@
   },
   {
     "problem": "P0537",
-    "title": "Parallel-Bayesian-Global-Optimization_OR（UTD-24）_2020",
+    "title": "Parallel-Bayesian-Global-Optimization_OR(UTD-24)_2020",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
@@ -3725,7 +3725,7 @@
   },
   {
     "problem": "P0543",
-    "title": "Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR（UTD-24）_2022",
+    "title": "Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR(UTD-24)_2022",
     "mode": "whole-only",
     "syntax_validation": true,
     "whole_model_grading": true,
