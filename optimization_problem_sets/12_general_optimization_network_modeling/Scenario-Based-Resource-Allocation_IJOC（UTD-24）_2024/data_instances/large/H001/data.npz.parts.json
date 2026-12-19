@@ -1,0 +1,23 @@
+{
+  "filename": "data.npz",
+  "size": 170005324,
+  "sha256": "e53a1c5e708bb836c3d07f127fa2514a0556d99eda758aea205563ab8ad577d7",
+  "join": "binary_concatenation_in_listed_order",
+  "parts": [
+    {
+      "name": "data.npz.part0001",
+      "size": 83886080,
+      "sha256": "810a391c01793476b67bc34e069cc872e7ef2fcd9c3a428a7325906e638fd7e5"
+    },
+    {
+      "name": "data.npz.part0002",
+      "size": 83886080,
+      "sha256": "053e3a9462eb2096233a5a069d66f50acbe96ba8ba99b7a8d58266ffc9bb9d4b"
+    },
+    {
+      "name": "data.npz.part0003",
+      "size": 2233164,
+      "sha256": "e76d46cba24b205fcda342e3267bfaf8dd4ee9a6e14c08fe418ca4daadaea231"
+    }
+  ]
+}
