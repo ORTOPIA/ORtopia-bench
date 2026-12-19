@@ -2,9 +2,19 @@
 
 [简体中文](README.md) · [ORtopia dataset](https://ortopia.ai/en/dataset/)
 
-ORtopia-bench evaluates how well large language models can turn real-world decisions into mathematical optimization models and find feasible solutions. This repository contains **250 problems** drawn from **14 academic journals** across **14 application domains**.
+ORtopia-bench is an operations research benchmark for large language models. It contains **250 problems** from 14 academic journals across **14 application domains**. Each problem has a small, a medium and a large instance, plus one built from real operational data, for **1,000 instances** in total.
 
-Each problem includes English and Chinese statements, a mathematical formulation, solver code and a feasibility checker. Each problem has a small, a medium and a large instance, plus one built from real operational data. Together they make up **1,000 instances**. Results include optimal solutions, reference solutions or objective bounds, depending on the instance.
+Each problem includes English and Chinese statements, a reference formulation, solver code and a feasibility checker. Results include optimal solutions, reference solutions or objective bounds, depending on the instance.
+
+## Evaluation tasks
+
+### 1. End-to-end problem solving
+
+Given a problem statement with mathematical notation and the instance data, the language model writes and runs solver code, then submits a solution and its objective value. An independent checker tests feasibility, recomputes the objective value and compares it with the reference value to assess solution quality.
+
+### 2. Correctness of the mathematical formulation
+
+Given a plain-language problem statement, the language model formulates a mathematical optimization model. The evaluation uses [Lean](lean/) to verify equivalence with the reference formulation. Both formulations must optimize in the same direction and allow exactly the same pairs of feasible business decisions and objective values for every valid input.
 
 ## Browse by domain
 
