@@ -1,0 +1,44 @@
+{
+  "problem_id": "P0184",
+  "case_id": "P0184-DFF-NORTHLAKE-399W",
+  "model": "Integrated supply-chain investment, capacity, logistics, pricing and finance (one common retailer price per UPC–week).",
+  "periods": 399,
+  "subperiods_per_week": 1,
+  "factories": 5,
+  "warehouses": 1,
+  "stores": 93,
+  "upcs": 105,
+  "technology_families": 7,
+  "quantity_unit": "retail packages, divisible",
+  "weight_unit": "lb",
+  "objective": "maximize total undiscounted operating revenue minus operating costs over 399 weeks, plus interest credited on ending cash",
+  "source": "Dominick’s Finer Foods store scanner data, CHE cheese category",
+  "source_sha256": "9eed85e4af7425aaa94799659646999730ea1ba4339856ff6a4c3b38e09041d2",
+  "native_model_sha256": "fc7558237995f04dcab494a9bac5be0086568f927f1d8610bd6759146c7ac9fa",
+  "native_model_url": "https://github.com/nidieshi11/ORtopia-bench/blob/05d37022feaeb1fe6ab7a5fa9770a85f61191028/optimization_problem_sets/01_warehouse_logistics_supply_chain/Supply-Chain-Expansion-Capacity-And-Pricing_TRE_2015/mathematical_model.tex",
+  "model_inputs": {
+    "retail_generator": "menu/build_menu.py",
+    "scope": "menu/upc-scope.json",
+    "week_index": "menu/week-index.json",
+    "supply": "supply/coefficients.json",
+    "raw_source_registry": "sources.json",
+    "supply_rebuilder": "supply/rebuild_supply.py"
+  },
+  "input_hashes": {
+    "supply/coefficients.json": "3f0460bece8b1008cb6b3045e8b2abd011002d58bce55979e59bb05bc8df3d11",
+    "menu/menu-v1.bin.gz": "03a1e4bdf04309c96ebe3d9b013a66ccb348db3345c6c19d7695b2779b6d5c30",
+    "menu/upc-scope.json": "aca87dcc7a796b4c1587693712ad42bd2b56522595cdda5a7671077c013da4a3",
+    "menu/week-index.json": "21950c3be27f46bd6307a45503eadc95c7ff2d483ec4cdbd9e58c01e78405755"
+  },
+  "data_roles": {
+    "observed": "UPC weights, store, week, bundle price/size, units and accounting margin from the historical scanner",
+    "forecast": "previous 52 weeks of observations for prospective conditional sales; admitted store and common price menus determined from prior weeks only",
+    "calibrated": "fixed 1994 accounting acquisition cost, family volumes, geographic distances and public industrial cost, freight and interest anchors",
+    "assumptions": "retrospective technology eligibility, route design, purchasable capacity options, throughput, allocation of costs and capital budget. No claim that these were actual contracts or installed capacities in the historical period."
+  },
+  "uncompressed_sparse_model_sha256": "fefe3f14efd6fa70839636041dd74d148711632126a9d82958f8dd6a392103a2",
+  "native_variables": 12048097,
+  "explicit_linear_constraints": 11910519,
+  "effective_variables": 12048096,
+  "effective_explicit_linear_constraints": 11904415
+}

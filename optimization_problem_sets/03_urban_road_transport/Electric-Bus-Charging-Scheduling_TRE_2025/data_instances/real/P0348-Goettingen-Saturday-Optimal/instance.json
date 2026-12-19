@@ -1,0 +1,698 @@
+{
+  "problem_id": "P0348",
+  "instance_id": "Wave16K-20230617-full-day",
+  "date": "2023-06-17",
+  "service_cutoff_local": "24:00",
+  "scope": "All observed 2023-06-17 line 22 trips of dedicated route-22 vehicles, entire day.",
+  "available_buses": 4,
+  "native_single_station": "L",
+  "depot": "D",
+  "usable_wh": 257600,
+  "charge_wh_per_sec": 75,
+  "fixed_daily_cny": 300,
+  "cny_per_eur": "7.7167",
+  "hourly_eurocent_per_mwh": [
+    13081,
+    12280,
+    12001,
+    11645,
+    11107,
+    11000,
+    11031,
+    10805,
+    10100,
+    9560,
+    8500,
+    6999,
+    5936,
+    4840,
+    3938,
+    5608,
+    8500,
+    10152,
+    11531,
+    13779,
+    14697,
+    15500,
+    14637,
+    13665,
+    12860,
+    11839,
+    11101,
+    10886,
+    10400,
+    10259,
+    9803,
+    9206,
+    8500,
+    7813,
+    6336,
+    5365,
+    4579,
+    2938,
+    2499,
+    4898,
+    7500,
+    9363,
+    10723,
+    13110,
+    14025,
+    13747,
+    13747,
+    11762
+  ],
+  "sites": [
+    "D",
+    "L",
+    "G"
+  ],
+  "road": {
+    "D": {
+      "D": {
+        "seconds": 0,
+        "wh": 0
+      },
+      "L": {
+        "seconds": 897,
+        "wh": 14620
+      },
+      "G": {
+        "seconds": 1063,
+        "wh": 14599
+      }
+    },
+    "L": {
+      "D": {
+        "seconds": 1043,
+        "wh": 15543
+      },
+      "L": {
+        "seconds": 0,
+        "wh": 0
+      },
+      "G": {
+        "seconds": 1133,
+        "wh": 15118
+      }
+    },
+    "G": {
+      "D": {
+        "seconds": 1076,
+        "wh": 15085
+      },
+      "L": {
+        "seconds": 1125,
+        "wh": 15136
+      },
+      "G": {
+        "seconds": 0,
+        "wh": 0
+      }
+    }
+  },
+  "deadhead_intensity_kwh_per_km": "19476335151110636/13057619611111111",
+  "intensity_count": 1024,
+  "intensity_dates": [
+    "2023-06-03",
+    "2023-06-16"
+  ],
+  "original_csv_sha256": "4ec4653ce351658dc97582bf78bab86889d785e175bd4bc7dce75ab7f05a8d86",
+  "trips": [
+    {
+      "start": 15309,
+      "end": 17791,
+      "origin": "L",
+      "dest": "G",
+      "wh": 18077,
+      "trip": 0,
+      "safe_wh": 15136
+    },
+    {
+      "start": 15462,
+      "end": 17890,
+      "origin": "G",
+      "dest": "L",
+      "wh": 17656,
+      "trip": 1,
+      "safe_wh": 15543
+    },
+    {
+      "start": 17131,
+      "end": 19532,
+      "origin": "G",
+      "dest": "L",
+      "wh": 21999,
+      "trip": 2,
+      "safe_wh": 15543
+    },
+    {
+      "start": 17139,
+      "end": 19572,
+      "origin": "L",
+      "dest": "G",
+      "wh": 19010,
+      "trip": 3,
+      "safe_wh": 15136
+    },
+    {
+      "start": 18930,
+      "end": 21410,
+      "origin": "L",
+      "dest": "G",
+      "wh": 15194,
+      "trip": 4,
+      "safe_wh": 15136
+    },
+    {
+      "start": 19023,
+      "end": 21530,
+      "origin": "G",
+      "dest": "L",
+      "wh": 21474,
+      "trip": 5,
+      "safe_wh": 15543
+    },
+    {
+      "start": 20707,
+      "end": 23218,
+      "origin": "L",
+      "dest": "G",
+      "wh": 18179,
+      "trip": 6,
+      "safe_wh": 15136
+    },
+    {
+      "start": 20725,
+      "end": 23300,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22446,
+      "trip": 7,
+      "safe_wh": 15543
+    },
+    {
+      "start": 22499,
+      "end": 24920,
+      "origin": "L",
+      "dest": "G",
+      "wh": 17410,
+      "trip": 8,
+      "safe_wh": 15136
+    },
+    {
+      "start": 22630,
+      "end": 25180,
+      "origin": "G",
+      "dest": "L",
+      "wh": 17769,
+      "trip": 9,
+      "safe_wh": 15543
+    },
+    {
+      "start": 24324,
+      "end": 27021,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22520,
+      "trip": 10,
+      "safe_wh": 15543
+    },
+    {
+      "start": 24331,
+      "end": 26725,
+      "origin": "L",
+      "dest": "G",
+      "wh": 19322,
+      "trip": 11,
+      "safe_wh": 15136
+    },
+    {
+      "start": 26108,
+      "end": 28693,
+      "origin": "L",
+      "dest": "G",
+      "wh": 15148,
+      "trip": 12,
+      "safe_wh": 15136
+    },
+    {
+      "start": 26329,
+      "end": 28824,
+      "origin": "G",
+      "dest": "L",
+      "wh": 18155,
+      "trip": 13,
+      "safe_wh": 15543
+    },
+    {
+      "start": 27408,
+      "end": 30091,
+      "origin": "L",
+      "dest": "G",
+      "wh": 15734,
+      "trip": 14,
+      "safe_wh": 15136
+    },
+    {
+      "start": 27626,
+      "end": 30026,
+      "origin": "G",
+      "dest": "L",
+      "wh": 21419,
+      "trip": 15,
+      "safe_wh": 15543
+    },
+    {
+      "start": 30109,
+      "end": 32673,
+      "origin": "L",
+      "dest": "G",
+      "wh": 14922,
+      "trip": 16,
+      "safe_wh": 15136
+    },
+    {
+      "start": 30114,
+      "end": 32821,
+      "origin": "G",
+      "dest": "L",
+      "wh": 17198,
+      "trip": 17,
+      "safe_wh": 15543
+    },
+    {
+      "start": 31088,
+      "end": 33725,
+      "origin": "L",
+      "dest": "G",
+      "wh": 18557,
+      "trip": 18,
+      "safe_wh": 15136
+    },
+    {
+      "start": 31135,
+      "end": 33974,
+      "origin": "G",
+      "dest": "L",
+      "wh": 21266,
+      "trip": 19,
+      "safe_wh": 15543
+    },
+    {
+      "start": 33730,
+      "end": 36322,
+      "origin": "L",
+      "dest": "G",
+      "wh": 14466,
+      "trip": 20,
+      "safe_wh": 15136
+    },
+    {
+      "start": 33824,
+      "end": 36337,
+      "origin": "G",
+      "dest": "L",
+      "wh": 18960,
+      "trip": 21,
+      "safe_wh": 15543
+    },
+    {
+      "start": 34646,
+      "end": 37274,
+      "origin": "L",
+      "dest": "G",
+      "wh": 15844,
+      "trip": 22,
+      "safe_wh": 15136
+    },
+    {
+      "start": 34775,
+      "end": 37579,
+      "origin": "G",
+      "dest": "L",
+      "wh": 19998,
+      "trip": 23,
+      "safe_wh": 15543
+    },
+    {
+      "start": 37314,
+      "end": 39980,
+      "origin": "L",
+      "dest": "G",
+      "wh": 17853,
+      "trip": 24,
+      "safe_wh": 15136
+    },
+    {
+      "start": 37513,
+      "end": 40144,
+      "origin": "G",
+      "dest": "L",
+      "wh": 20394,
+      "trip": 25,
+      "safe_wh": 15543
+    },
+    {
+      "start": 38234,
+      "end": 40955,
+      "origin": "L",
+      "dest": "G",
+      "wh": 19686,
+      "trip": 26,
+      "safe_wh": 15136
+    },
+    {
+      "start": 38568,
+      "end": 41121,
+      "origin": "G",
+      "dest": "L",
+      "wh": 20085,
+      "trip": 27,
+      "safe_wh": 15543
+    },
+    {
+      "start": 40931,
+      "end": 43588,
+      "origin": "L",
+      "dest": "G",
+      "wh": 18939,
+      "trip": 28,
+      "safe_wh": 15136
+    },
+    {
+      "start": 41037,
+      "end": 43853,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22320,
+      "trip": 29,
+      "safe_wh": 15543
+    },
+    {
+      "start": 41833,
+      "end": 44558,
+      "origin": "L",
+      "dest": "G",
+      "wh": 17995,
+      "trip": 30,
+      "safe_wh": 15136
+    },
+    {
+      "start": 41975,
+      "end": 44754,
+      "origin": "G",
+      "dest": "L",
+      "wh": 24609,
+      "trip": 31,
+      "safe_wh": 15543
+    },
+    {
+      "start": 44615,
+      "end": 47172,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22668,
+      "trip": 32,
+      "safe_wh": 15543
+    },
+    {
+      "start": 44636,
+      "end": 47246,
+      "origin": "L",
+      "dest": "G",
+      "wh": 19769,
+      "trip": 33,
+      "safe_wh": 15136
+    },
+    {
+      "start": 45434,
+      "end": 48105,
+      "origin": "L",
+      "dest": "G",
+      "wh": 20323,
+      "trip": 34,
+      "safe_wh": 15136
+    },
+    {
+      "start": 45562,
+      "end": 48190,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22848,
+      "trip": 35,
+      "safe_wh": 15543
+    },
+    {
+      "start": 48127,
+      "end": 50702,
+      "origin": "L",
+      "dest": "G",
+      "wh": 19011,
+      "trip": 36,
+      "safe_wh": 15136
+    },
+    {
+      "start": 48242,
+      "end": 50963,
+      "origin": "G",
+      "dest": "L",
+      "wh": 23991,
+      "trip": 37,
+      "safe_wh": 15543
+    },
+    {
+      "start": 49031,
+      "end": 51720,
+      "origin": "L",
+      "dest": "G",
+      "wh": 16706,
+      "trip": 38,
+      "safe_wh": 15136
+    },
+    {
+      "start": 49149,
+      "end": 51822,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22297,
+      "trip": 39,
+      "safe_wh": 15543
+    },
+    {
+      "start": 51753,
+      "end": 54474,
+      "origin": "L",
+      "dest": "G",
+      "wh": 20901,
+      "trip": 40,
+      "safe_wh": 15136
+    },
+    {
+      "start": 51804,
+      "end": 54487,
+      "origin": "G",
+      "dest": "L",
+      "wh": 23318,
+      "trip": 41,
+      "safe_wh": 15543
+    },
+    {
+      "start": 52623,
+      "end": 55194,
+      "origin": "L",
+      "dest": "G",
+      "wh": 19565,
+      "trip": 42,
+      "safe_wh": 15136
+    },
+    {
+      "start": 52772,
+      "end": 55254,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22056,
+      "trip": 43,
+      "safe_wh": 15543
+    },
+    {
+      "start": 55331,
+      "end": 58035,
+      "origin": "L",
+      "dest": "G",
+      "wh": 18160,
+      "trip": 44,
+      "safe_wh": 15136
+    },
+    {
+      "start": 55559,
+      "end": 58069,
+      "origin": "G",
+      "dest": "L",
+      "wh": 22833,
+      "trip": 45,
+      "safe_wh": 15543
+    },
+    {
+      "start": 56239,
+      "end": 58752,
+      "origin": "L",
+      "dest": "G",
+      "wh": 20588,
+      "trip": 46,
+      "safe_wh": 15136
+    },
+    {
+      "start": 56424,
+      "end": 59111,
+      "origin": "G",
+      "dest": "L",
+      "wh": 21780,
+      "trip": 47,
+      "safe_wh": 15543
+    },
+    {
+      "start": 58590,
+      "end": 61212,
+      "origin": "G",
+      "dest": "L",
+      "wh": 25856,
+      "trip": 48,
+      "safe_wh": 15543
+    },
+    {
+      "start": 60351,
+      "end": 62990,
+      "origin": "L",
+      "dest": "G",
+      "wh": 16528,
+      "trip": 49,
+      "safe_wh": 15136
+    },
+    {
+      "start": 60462,
+      "end": 62903,
+      "origin": "G",
+      "dest": "L",
+      "wh": 23385,
+      "trip": 50,
+      "safe_wh": 15543
+    },
+    {
+      "start": 62207,
+      "end": 64823,
+      "origin": "L",
+      "dest": "G",
+      "wh": 19460,
+      "trip": 51,
+      "safe_wh": 15136
+    },
+    {
+      "start": 63926,
+      "end": 66813,
+      "origin": "L",
+      "dest": "G",
+      "wh": 18510,
+      "trip": 52,
+      "safe_wh": 15136
+    },
+    {
+      "start": 63984,
+      "end": 66705,
+      "origin": "G",
+      "dest": "L",
+      "wh": 20937,
+      "trip": 53,
+      "safe_wh": 15543
+    },
+    {
+      "start": 66090,
+      "end": 68479,
+      "origin": "G",
+      "dest": "L",
+      "wh": 24585,
+      "trip": 54,
+      "safe_wh": 15543
+    },
+    {
+      "start": 67545,
+      "end": 70236,
+      "origin": "L",
+      "dest": "G",
+      "wh": 15596,
+      "trip": 55,
+      "safe_wh": 15136
+    },
+    {
+      "start": 67557,
+      "end": 70463,
+      "origin": "G",
+      "dest": "L",
+      "wh": 17702,
+      "trip": 56,
+      "safe_wh": 15543
+    },
+    {
+      "start": 69316,
+      "end": 71976,
+      "origin": "L",
+      "dest": "G",
+      "wh": 14674,
+      "trip": 57,
+      "safe_wh": 15136
+    },
+    {
+      "start": 71150,
+      "end": 73985,
+      "origin": "G",
+      "dest": "L",
+      "wh": 18677,
+      "trip": 58,
+      "safe_wh": 15543
+    },
+    {
+      "start": 71169,
+      "end": 73762,
+      "origin": "L",
+      "dest": "G",
+      "wh": 14061,
+      "trip": 59,
+      "safe_wh": 15136
+    },
+    {
+      "start": 72937,
+      "end": 75671,
+      "origin": "G",
+      "dest": "L",
+      "wh": 16710,
+      "trip": 60,
+      "safe_wh": 15543
+    },
+    {
+      "start": 74727,
+      "end": 77314,
+      "origin": "L",
+      "dest": "G",
+      "wh": 14049,
+      "trip": 61,
+      "safe_wh": 15136
+    },
+    {
+      "start": 74833,
+      "end": 78216,
+      "origin": "G",
+      "dest": "L",
+      "wh": 18913,
+      "trip": 62,
+      "safe_wh": 15543
+    },
+    {
+      "start": 76525,
+      "end": 79046,
+      "origin": "L",
+      "dest": "G",
+      "wh": 13256,
+      "trip": 63,
+      "safe_wh": 15136
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "assumptions": "Book acquisition cost anchors a fixed wholesale price; it is not an invoice. Sales proxy latent demand. Last-week sales forecast MSE is a proxy for private signal noise. Gaussian signals, zero salvage, k=mean weekly units / w (one wholesale-price unit of commission shifts mean demand by one baseline mean) and c=0.8w are scenario assumptions.",
+  "c": 1.1872160999999999,
+  "evidence": {
+    "UPC": 3000001020,
+    "adjacent_pairs": 217,
+    "book_acquisition_cost": 1.4840201249999998,
+    "lag_one_sales_MSE": 72.37327188940093,
+    "mean_weekly_units": 25.675,
+    "observed_price": 1.89,
+    "sales_scope": "Scanner movement is observed sales; unmet demand, sales effort, private signals and contracts are not observed.",
+    "store": 44,
+    "week_range": [
+      91,
+      399
+    ],
+    "weekly_variance": 71.16589958158995,
+    "weeks": 240
+  },
+  "k": 17.300978313889107,
+  "market_variance": 71.16589958158995,
+  "p": 1.89,
+  "q0": -4.731415722799904,
+  "signal_noise_variance": 72.37327188940093,
+  "theta": 25.675,
+  "w": 1.4840201249999998
+}

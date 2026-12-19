@@ -1,0 +1,3097 @@
+{
+  "areas": [
+    "NH",
+    "VT"
+  ],
+  "fee_cents_per_GWh": [
+    24160000,
+    25220000
+  ],
+  "initial_MWh": [
+    283255,
+    152212
+  ],
+  "mass_denominator": 22,
+  "nodes": [
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        463439,
+        227340
+      ],
+      "firm_rate": [
+        13024,
+        12128
+      ],
+      "id": 0,
+      "mass": 22,
+      "month": 12,
+      "parent": -1,
+      "retail_cents_per_MWh": [
+        23680,
+        22050
+      ],
+      "shared_rate": [
+        18944,
+        17640
+      ],
+      "stage": 1,
+      "years": [
+        2024
+      ]
+    },
+    {
+      "block_GWh": [
+        16,
+        8
+      ],
+      "demand_MWh": [
+        434558,
+        211413
+      ],
+      "firm_rate": [
+        9417,
+        8575
+      ],
+      "id": 1,
+      "mass": 11,
+      "month": 1,
+      "parent": 0,
+      "retail_cents_per_MWh": [
+        17121,
+        15591
+      ],
+      "shared_rate": [
+        13697,
+        12473
+      ],
+      "stage": 2,
+      "years": [
+        2002,
+        2003,
+        2006,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2017,
+        2020,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        16,
+        8
+      ],
+      "demand_MWh": [
+        467765,
+        227813
+      ],
+      "firm_rate": [
+        9384,
+        8765
+      ],
+      "id": 2,
+      "mass": 11,
+      "month": 1,
+      "parent": 0,
+      "retail_cents_per_MWh": [
+        17061,
+        15936
+      ],
+      "shared_rate": [
+        13649,
+        12749
+      ],
+      "stage": 2,
+      "years": [
+        2004,
+        2005,
+        2009,
+        2010,
+        2011,
+        2014,
+        2015,
+        2018,
+        2019,
+        2021,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        384584,
+        187089
+      ],
+      "firm_rate": [
+        9468,
+        8679
+      ],
+      "id": 3,
+      "mass": 11,
+      "month": 2,
+      "parent": 1,
+      "retail_cents_per_MWh": [
+        17214,
+        15780
+      ],
+      "shared_rate": [
+        13771,
+        12624
+      ],
+      "stage": 3,
+      "years": [
+        2002,
+        2003,
+        2006,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2017,
+        2020,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        413565,
+        194204
+      ],
+      "firm_rate": [
+        9641,
+        8881
+      ],
+      "id": 4,
+      "mass": 11,
+      "month": 2,
+      "parent": 2,
+      "retail_cents_per_MWh": [
+        17529,
+        16147
+      ],
+      "shared_rate": [
+        14023,
+        12918
+      ],
+      "stage": 3,
+      "years": [
+        2004,
+        2005,
+        2009,
+        2010,
+        2011,
+        2014,
+        2015,
+        2018,
+        2019,
+        2021,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        372191,
+        182243
+      ],
+      "firm_rate": [
+        9454,
+        8724
+      ],
+      "id": 5,
+      "mass": 11,
+      "month": 3,
+      "parent": 3,
+      "retail_cents_per_MWh": [
+        17189,
+        15862
+      ],
+      "shared_rate": [
+        13751,
+        12690
+      ],
+      "stage": 4,
+      "years": [
+        2002,
+        2003,
+        2006,
+        2007,
+        2008,
+        2012,
+        2013,
+        2016,
+        2017,
+        2020,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        385937,
+        188681
+      ],
+      "firm_rate": [
+        9753,
+        8918
+      ],
+      "id": 6,
+      "mass": 11,
+      "month": 3,
+      "parent": 4,
+      "retail_cents_per_MWh": [
+        17733,
+        16215
+      ],
+      "shared_rate": [
+        14186,
+        12972
+      ],
+      "stage": 4,
+      "years": [
+        2004,
+        2005,
+        2009,
+        2010,
+        2011,
+        2014,
+        2015,
+        2018,
+        2019,
+        2021,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        315428,
+        152917
+      ],
+      "firm_rate": [
+        9643,
+        8439
+      ],
+      "id": 7,
+      "mass": 5,
+      "month": 4,
+      "parent": 5,
+      "retail_cents_per_MWh": [
+        17532,
+        15343
+      ],
+      "shared_rate": [
+        14026,
+        12274
+      ],
+      "stage": 5,
+      "years": [
+        2002,
+        2003,
+        2006,
+        2012,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        346018,
+        157404
+      ],
+      "firm_rate": [
+        9526,
+        9298
+      ],
+      "id": 8,
+      "mass": 6,
+      "month": 4,
+      "parent": 5,
+      "retail_cents_per_MWh": [
+        17320,
+        16906
+      ],
+      "shared_rate": [
+        13856,
+        13525
+      ],
+      "stage": 5,
+      "years": [
+        2007,
+        2008,
+        2013,
+        2016,
+        2017,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        326286,
+        154646
+      ],
+      "firm_rate": [
+        9144,
+        8626
+      ],
+      "id": 9,
+      "mass": 5,
+      "month": 4,
+      "parent": 6,
+      "retail_cents_per_MWh": [
+        16625,
+        15684
+      ],
+      "shared_rate": [
+        13300,
+        12547
+      ],
+      "stage": 5,
+      "years": [
+        2004,
+        2005,
+        2010,
+        2019,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        348527,
+        158471
+      ],
+      "firm_rate": [
+        10395,
+        9603
+      ],
+      "id": 10,
+      "mass": 6,
+      "month": 4,
+      "parent": 6,
+      "retail_cents_per_MWh": [
+        18900,
+        17460
+      ],
+      "shared_rate": [
+        15120,
+        13968
+      ],
+      "stage": 5,
+      "years": [
+        2009,
+        2011,
+        2014,
+        2015,
+        2018,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        298420,
+        151222
+      ],
+      "firm_rate": [
+        9727,
+        8440
+      ],
+      "id": 11,
+      "mass": 5,
+      "month": 5,
+      "parent": 7,
+      "retail_cents_per_MWh": [
+        17686,
+        15346
+      ],
+      "shared_rate": [
+        14149,
+        12277
+      ],
+      "stage": 6,
+      "years": [
+        2002,
+        2003,
+        2006,
+        2012,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        314521,
+        149864
+      ],
+      "firm_rate": [
+        9657,
+        9392
+      ],
+      "id": 12,
+      "mass": 6,
+      "month": 5,
+      "parent": 8,
+      "retail_cents_per_MWh": [
+        17559,
+        17077
+      ],
+      "shared_rate": [
+        14047,
+        13662
+      ],
+      "stage": 6,
+      "years": [
+        2007,
+        2008,
+        2013,
+        2016,
+        2017,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        307251,
+        150806
+      ],
+      "firm_rate": [
+        9206,
+        8664
+      ],
+      "id": 13,
+      "mass": 5,
+      "month": 5,
+      "parent": 9,
+      "retail_cents_per_MWh": [
+        16738,
+        15753
+      ],
+      "shared_rate": [
+        13390,
+        12602
+      ],
+      "stage": 6,
+      "years": [
+        2004,
+        2005,
+        2010,
+        2019,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        312094,
+        149488
+      ],
+      "firm_rate": [
+        10464,
+        9695
+      ],
+      "id": 14,
+      "mass": 6,
+      "month": 5,
+      "parent": 10,
+      "retail_cents_per_MWh": [
+        19026,
+        17627
+      ],
+      "shared_rate": [
+        15221,
+        14102
+      ],
+      "stage": 6,
+      "years": [
+        2009,
+        2011,
+        2014,
+        2015,
+        2018,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        325384,
+        156623
+      ],
+      "firm_rate": [
+        9533,
+        8556
+      ],
+      "id": 15,
+      "mass": 5,
+      "month": 6,
+      "parent": 11,
+      "retail_cents_per_MWh": [
+        17333,
+        15557
+      ],
+      "shared_rate": [
+        13866,
+        12446
+      ],
+      "stage": 7,
+      "years": [
+        2002,
+        2003,
+        2006,
+        2012,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        349292,
+        159975
+      ],
+      "firm_rate": [
+        9536,
+        9370
+      ],
+      "id": 16,
+      "mass": 6,
+      "month": 6,
+      "parent": 12,
+      "retail_cents_per_MWh": [
+        17338,
+        17036
+      ],
+      "shared_rate": [
+        13870,
+        13629
+      ],
+      "stage": 7,
+      "years": [
+        2007,
+        2008,
+        2013,
+        2016,
+        2017,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        350966,
+        162954
+      ],
+      "firm_rate": [
+        9011,
+        8697
+      ],
+      "id": 17,
+      "mass": 5,
+      "month": 6,
+      "parent": 13,
+      "retail_cents_per_MWh": [
+        16384,
+        15813
+      ],
+      "shared_rate": [
+        13107,
+        12650
+      ],
+      "stage": 7,
+      "years": [
+        2004,
+        2005,
+        2010,
+        2019,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        330522,
+        153269
+      ],
+      "firm_rate": [
+        10362,
+        9675
+      ],
+      "id": 18,
+      "mass": 6,
+      "month": 6,
+      "parent": 14,
+      "retail_cents_per_MWh": [
+        18840,
+        17591
+      ],
+      "shared_rate": [
+        15072,
+        14073
+      ],
+      "stage": 7,
+      "years": [
+        2009,
+        2011,
+        2014,
+        2015,
+        2018,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        381452,
+        171395
+      ],
+      "firm_rate": [
+        6678,
+        7189
+      ],
+      "id": 19,
+      "mass": 2,
+      "month": 7,
+      "parent": 15,
+      "retail_cents_per_MWh": [
+        12142,
+        13070
+      ],
+      "shared_rate": [
+        9714,
+        10456
+      ],
+      "stage": 8,
+      "years": [
+        2002,
+        2003
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        451183,
+        195344
+      ],
+      "firm_rate": [
+        11056,
+        9326
+      ],
+      "id": 20,
+      "mass": 3,
+      "month": 7,
+      "parent": 15,
+      "retail_cents_per_MWh": [
+        20102,
+        16957
+      ],
+      "shared_rate": [
+        16082,
+        13566
+      ],
+      "stage": 8,
+      "years": [
+        2006,
+        2012,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        402159,
+        179370
+      ],
+      "firm_rate": [
+        9523,
+        9021
+      ],
+      "id": 21,
+      "mass": 3,
+      "month": 7,
+      "parent": 16,
+      "retail_cents_per_MWh": [
+        17315,
+        16402
+      ],
+      "shared_rate": [
+        13852,
+        13122
+      ],
+      "stage": 8,
+      "years": [
+        2007,
+        2016,
+        2017
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        458660,
+        199578
+      ],
+      "firm_rate": [
+        9286,
+        9363
+      ],
+      "id": 22,
+      "mass": 3,
+      "month": 7,
+      "parent": 16,
+      "retail_cents_per_MWh": [
+        16884,
+        17024
+      ],
+      "shared_rate": [
+        13507,
+        13619
+      ],
+      "stage": 8,
+      "years": [
+        2008,
+        2013,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        392932,
+        185475
+      ],
+      "firm_rate": [
+        7013,
+        7168
+      ],
+      "id": 23,
+      "mass": 2,
+      "month": 7,
+      "parent": 17,
+      "retail_cents_per_MWh": [
+        12750,
+        13033
+      ],
+      "shared_rate": [
+        10200,
+        10426
+      ],
+      "stage": 8,
+      "years": [
+        2004,
+        2005
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        454126,
+        188626
+      ],
+      "firm_rate": [
+        10028,
+        9430
+      ],
+      "id": 24,
+      "mass": 3,
+      "month": 7,
+      "parent": 17,
+      "retail_cents_per_MWh": [
+        18232,
+        17146
+      ],
+      "shared_rate": [
+        14586,
+        13717
+      ],
+      "stage": 8,
+      "years": [
+        2010,
+        2019,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        374001,
+        177642
+      ],
+      "firm_rate": [
+        9426,
+        9148
+      ],
+      "id": 25,
+      "mass": 3,
+      "month": 7,
+      "parent": 18,
+      "retail_cents_per_MWh": [
+        17139,
+        16632
+      ],
+      "shared_rate": [
+        13711,
+        13306
+      ],
+      "stage": 8,
+      "years": [
+        2009,
+        2014,
+        2015
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        450541,
+        191542
+      ],
+      "firm_rate": [
+        10535,
+        9899
+      ],
+      "id": 26,
+      "mass": 3,
+      "month": 7,
+      "parent": 18,
+      "retail_cents_per_MWh": [
+        19154,
+        17999
+      ],
+      "shared_rate": [
+        15323,
+        14399
+      ],
+      "stage": 8,
+      "years": [
+        2011,
+        2018,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        391092,
+        181601
+      ],
+      "firm_rate": [
+        6467,
+        7143
+      ],
+      "id": 27,
+      "mass": 2,
+      "month": 8,
+      "parent": 19,
+      "retail_cents_per_MWh": [
+        11758,
+        12987
+      ],
+      "shared_rate": [
+        9406,
+        10390
+      ],
+      "stage": 9,
+      "years": [
+        2002,
+        2003
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        435620,
+        187732
+      ],
+      "firm_rate": [
+        10206,
+        9200
+      ],
+      "id": 28,
+      "mass": 3,
+      "month": 8,
+      "parent": 20,
+      "retail_cents_per_MWh": [
+        18556,
+        16728
+      ],
+      "shared_rate": [
+        14845,
+        13382
+      ],
+      "stage": 9,
+      "years": [
+        2006,
+        2012,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        427171,
+        184258
+      ],
+      "firm_rate": [
+        9536,
+        8989
+      ],
+      "id": 29,
+      "mass": 3,
+      "month": 8,
+      "parent": 21,
+      "retail_cents_per_MWh": [
+        17338,
+        16343
+      ],
+      "shared_rate": [
+        13870,
+        13074
+      ],
+      "stage": 9,
+      "years": [
+        2007,
+        2016,
+        2017
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        438961,
+        184008
+      ],
+      "firm_rate": [
+        9254,
+        9357
+      ],
+      "id": 30,
+      "mass": 3,
+      "month": 8,
+      "parent": 22,
+      "retail_cents_per_MWh": [
+        16826,
+        17013
+      ],
+      "shared_rate": [
+        13461,
+        13610
+      ],
+      "stage": 9,
+      "years": [
+        2008,
+        2013,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        415144,
+        181224
+      ],
+      "firm_rate": [
+        7284,
+        7211
+      ],
+      "id": 31,
+      "mass": 2,
+      "month": 8,
+      "parent": 23,
+      "retail_cents_per_MWh": [
+        13244,
+        13110
+      ],
+      "shared_rate": [
+        10595,
+        10488
+      ],
+      "stage": 9,
+      "years": [
+        2004,
+        2005
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        450750,
+        190474
+      ],
+      "firm_rate": [
+        10210,
+        9464
+      ],
+      "id": 32,
+      "mass": 3,
+      "month": 8,
+      "parent": 24,
+      "retail_cents_per_MWh": [
+        18564,
+        17207
+      ],
+      "shared_rate": [
+        14851,
+        13766
+      ],
+      "stage": 9,
+      "years": [
+        2010,
+        2019,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        416411,
+        178245
+      ],
+      "firm_rate": [
+        9237,
+        9162
+      ],
+      "id": 33,
+      "mass": 3,
+      "month": 8,
+      "parent": 25,
+      "retail_cents_per_MWh": [
+        16794,
+        16658
+      ],
+      "shared_rate": [
+        13435,
+        13326
+      ],
+      "stage": 9,
+      "years": [
+        2009,
+        2014,
+        2015
+      ]
+    },
+    {
+      "block_GWh": [
+        14,
+        7
+      ],
+      "demand_MWh": [
+        464555,
+        192334
+      ],
+      "firm_rate": [
+        11807,
+        9958
+      ],
+      "id": 34,
+      "mass": 3,
+      "month": 8,
+      "parent": 26,
+      "retail_cents_per_MWh": [
+        21468,
+        18106
+      ],
+      "shared_rate": [
+        17174,
+        14485
+      ],
+      "stage": 9,
+      "years": [
+        2011,
+        2018,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        321991,
+        160163
+      ],
+      "firm_rate": [
+        6570,
+        7179
+      ],
+      "id": 35,
+      "mass": 2,
+      "month": 9,
+      "parent": 27,
+      "retail_cents_per_MWh": [
+        11945,
+        13052
+      ],
+      "shared_rate": [
+        9556,
+        10442
+      ],
+      "stage": 10,
+      "years": [
+        2002,
+        2003
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        362914,
+        156217
+      ],
+      "firm_rate": [
+        9934,
+        9470
+      ],
+      "id": 36,
+      "mass": 3,
+      "month": 9,
+      "parent": 28,
+      "retail_cents_per_MWh": [
+        18062,
+        17219
+      ],
+      "shared_rate": [
+        14450,
+        13775
+      ],
+      "stage": 10,
+      "years": [
+        2006,
+        2012,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        362741,
+        160225
+      ],
+      "firm_rate": [
+        9636,
+        9112
+      ],
+      "id": 37,
+      "mass": 3,
+      "month": 9,
+      "parent": 29,
+      "retail_cents_per_MWh": [
+        17520,
+        16568
+      ],
+      "shared_rate": [
+        14016,
+        13254
+      ],
+      "stage": 10,
+      "years": [
+        2007,
+        2016,
+        2017
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        354839,
+        156005
+      ],
+      "firm_rate": [
+        9402,
+        9561
+      ],
+      "id": 38,
+      "mass": 3,
+      "month": 9,
+      "parent": 30,
+      "retail_cents_per_MWh": [
+        17094,
+        17383
+      ],
+      "shared_rate": [
+        13675,
+        13906
+      ],
+      "stage": 10,
+      "years": [
+        2008,
+        2013,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        338570,
+        163701
+      ],
+      "firm_rate": [
+        7785,
+        7226
+      ],
+      "id": 39,
+      "mass": 2,
+      "month": 9,
+      "parent": 31,
+      "retail_cents_per_MWh": [
+        14154,
+        13139
+      ],
+      "shared_rate": [
+        11323,
+        10511
+      ],
+      "stage": 10,
+      "years": [
+        2004,
+        2005
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        372069,
+        155752
+      ],
+      "firm_rate": [
+        10548,
+        9655
+      ],
+      "id": 40,
+      "mass": 3,
+      "month": 9,
+      "parent": 32,
+      "retail_cents_per_MWh": [
+        19178,
+        17555
+      ],
+      "shared_rate": [
+        15342,
+        14044
+      ],
+      "stage": 10,
+      "years": [
+        2010,
+        2019,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        386074,
+        158466
+      ],
+      "firm_rate": [
+        9294,
+        9214
+      ],
+      "id": 41,
+      "mass": 3,
+      "month": 9,
+      "parent": 33,
+      "retail_cents_per_MWh": [
+        16899,
+        16752
+      ],
+      "shared_rate": [
+        13519,
+        13402
+      ],
+      "stage": 10,
+      "years": [
+        2009,
+        2014,
+        2015
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        375300,
+        161332
+      ],
+      "firm_rate": [
+        12494,
+        10029
+      ],
+      "id": 42,
+      "mass": 3,
+      "month": 9,
+      "parent": 34,
+      "retail_cents_per_MWh": [
+        22717,
+        18234
+      ],
+      "shared_rate": [
+        18174,
+        14587
+      ],
+      "stage": 10,
+      "years": [
+        2011,
+        2018,
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        299968,
+        149289
+      ],
+      "firm_rate": [
+        6771,
+        7183
+      ],
+      "id": 43,
+      "mass": 1,
+      "month": 10,
+      "parent": 35,
+      "retail_cents_per_MWh": [
+        12310,
+        13060
+      ],
+      "shared_rate": [
+        9848,
+        10448
+      ],
+      "stage": 11,
+      "years": [
+        2003
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        301806,
+        155449
+      ],
+      "firm_rate": [
+        7024,
+        7112
+      ],
+      "id": 44,
+      "mass": 1,
+      "month": 10,
+      "parent": 35,
+      "retail_cents_per_MWh": [
+        12770,
+        12930
+      ],
+      "shared_rate": [
+        10216,
+        10344
+      ],
+      "stage": 11,
+      "years": [
+        2002
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        312733,
+        160947
+      ],
+      "firm_rate": [
+        8817,
+        9631
+      ],
+      "id": 45,
+      "mass": 1,
+      "month": 10,
+      "parent": 36,
+      "retail_cents_per_MWh": [
+        16030,
+        17510
+      ],
+      "shared_rate": [
+        12824,
+        14008
+      ],
+      "stage": 11,
+      "years": [
+        2012
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        319371,
+        159199
+      ],
+      "firm_rate": [
+        11155,
+        9859
+      ],
+      "id": 46,
+      "mass": 2,
+      "month": 10,
+      "parent": 36,
+      "retail_cents_per_MWh": [
+        20282,
+        17926
+      ],
+      "shared_rate": [
+        16226,
+        14341
+      ],
+      "stage": 11,
+      "years": [
+        2006,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        310728,
+        145096
+      ],
+      "firm_rate": [
+        10929,
+        9884
+      ],
+      "id": 47,
+      "mass": 1,
+      "month": 10,
+      "parent": 37,
+      "retail_cents_per_MWh": [
+        19870,
+        17970
+      ],
+      "shared_rate": [
+        15896,
+        14376
+      ],
+      "stage": 11,
+      "years": [
+        2017
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        316786,
+        152271
+      ],
+      "firm_rate": [
+        9365,
+        8885
+      ],
+      "id": 48,
+      "mass": 2,
+      "month": 10,
+      "parent": 37,
+      "retail_cents_per_MWh": [
+        17027,
+        16155
+      ],
+      "shared_rate": [
+        13622,
+        12924
+      ],
+      "stage": 11,
+      "years": [
+        2007,
+        2016
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        306162,
+        154837
+      ],
+      "firm_rate": [
+        9213,
+        9702
+      ],
+      "id": 49,
+      "mass": 1,
+      "month": 10,
+      "parent": 38,
+      "retail_cents_per_MWh": [
+        16750,
+        17640
+      ],
+      "shared_rate": [
+        13400,
+        14112
+      ],
+      "stage": 11,
+      "years": [
+        2013
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        320852,
+        158886
+      ],
+      "firm_rate": [
+        9890,
+        9595
+      ],
+      "id": 50,
+      "mass": 2,
+      "month": 10,
+      "parent": 38,
+      "retail_cents_per_MWh": [
+        17982,
+        17446
+      ],
+      "shared_rate": [
+        14386,
+        13957
+      ],
+      "stage": 11,
+      "years": [
+        2008,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        306409,
+        160530
+      ],
+      "firm_rate": [
+        7205,
+        7310
+      ],
+      "id": 51,
+      "mass": 1,
+      "month": 10,
+      "parent": 39,
+      "retail_cents_per_MWh": [
+        13100,
+        13290
+      ],
+      "shared_rate": [
+        10480,
+        10632
+      ],
+      "stage": 11,
+      "years": [
+        2004
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        323303,
+        167621
+      ],
+      "firm_rate": [
+        7788,
+        7255
+      ],
+      "id": 52,
+      "mass": 1,
+      "month": 10,
+      "parent": 39,
+      "retail_cents_per_MWh": [
+        14160,
+        13190
+      ],
+      "shared_rate": [
+        11328,
+        10552
+      ],
+      "stage": 11,
+      "years": [
+        2005
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        302223,
+        145722
+      ],
+      "firm_rate": [
+        11237,
+        11116
+      ],
+      "id": 53,
+      "mass": 1,
+      "month": 10,
+      "parent": 40,
+      "retail_cents_per_MWh": [
+        20430,
+        20210
+      ],
+      "shared_rate": [
+        16344,
+        16168
+      ],
+      "stage": 11,
+      "years": [
+        2019
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        320829,
+        157307
+      ],
+      "firm_rate": [
+        10462,
+        10063
+      ],
+      "id": 54,
+      "mass": 2,
+      "month": 10,
+      "parent": 40,
+      "retail_cents_per_MWh": [
+        19021,
+        18296
+      ],
+      "shared_rate": [
+        15217,
+        14637
+      ],
+      "stage": 11,
+      "years": [
+        2010,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        311029,
+        149428
+      ],
+      "firm_rate": [
+        9939,
+        9565
+      ],
+      "id": 55,
+      "mass": 1,
+      "month": 10,
+      "parent": 41,
+      "retail_cents_per_MWh": [
+        18070,
+        17390
+      ],
+      "shared_rate": [
+        14456,
+        13912
+      ],
+      "stage": 11,
+      "years": [
+        2014
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        327149,
+        157305
+      ],
+      "firm_rate": [
+        9401,
+        8995
+      ],
+      "id": 56,
+      "mass": 2,
+      "month": 10,
+      "parent": 41,
+      "retail_cents_per_MWh": [
+        17092,
+        16355
+      ],
+      "shared_rate": [
+        13674,
+        13084
+      ],
+      "stage": 11,
+      "years": [
+        2009,
+        2015
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        306391,
+        153529
+      ],
+      "firm_rate": [
+        16737,
+        11501
+      ],
+      "id": 57,
+      "mass": 1,
+      "month": 10,
+      "parent": 42,
+      "retail_cents_per_MWh": [
+        30430,
+        20910
+      ],
+      "shared_rate": [
+        24344,
+        16728
+      ],
+      "stage": 11,
+      "years": [
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        11,
+        6
+      ],
+      "demand_MWh": [
+        323681,
+        149951
+      ],
+      "firm_rate": [
+        10149,
+        9797
+      ],
+      "id": 58,
+      "mass": 2,
+      "month": 10,
+      "parent": 42,
+      "retail_cents_per_MWh": [
+        18452,
+        17812
+      ],
+      "shared_rate": [
+        14762,
+        14250
+      ],
+      "stage": 11,
+      "years": [
+        2011,
+        2018
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        320139,
+        159626
+      ],
+      "firm_rate": [
+        6644,
+        7128
+      ],
+      "id": 59,
+      "mass": 1,
+      "month": 11,
+      "parent": 43,
+      "retail_cents_per_MWh": [
+        12080,
+        12960
+      ],
+      "shared_rate": [
+        9664,
+        10368
+      ],
+      "stage": 12,
+      "years": [
+        2003
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        309937,
+        167274
+      ],
+      "firm_rate": [
+        6556,
+        7018
+      ],
+      "id": 60,
+      "mass": 1,
+      "month": 11,
+      "parent": 44,
+      "retail_cents_per_MWh": [
+        11920,
+        12760
+      ],
+      "shared_rate": [
+        9536,
+        10208
+      ],
+      "stage": 12,
+      "years": [
+        2002
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        334870,
+        173620
+      ],
+      "firm_rate": [
+        8745,
+        10593
+      ],
+      "id": 61,
+      "mass": 1,
+      "month": 11,
+      "parent": 45,
+      "retail_cents_per_MWh": [
+        15900,
+        19260
+      ],
+      "shared_rate": [
+        12720,
+        15408
+      ],
+      "stage": 12,
+      "years": [
+        2012
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        348546,
+        175178
+      ],
+      "firm_rate": [
+        11009,
+        9763
+      ],
+      "id": 62,
+      "mass": 2,
+      "month": 11,
+      "parent": 46,
+      "retail_cents_per_MWh": [
+        20017,
+        17750
+      ],
+      "shared_rate": [
+        16014,
+        14200
+      ],
+      "stage": 12,
+      "years": [
+        2006,
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        340644,
+        159865
+      ],
+      "firm_rate": [
+        10929,
+        9845
+      ],
+      "id": 63,
+      "mass": 1,
+      "month": 11,
+      "parent": 47,
+      "retail_cents_per_MWh": [
+        19870,
+        17900
+      ],
+      "shared_rate": [
+        15896,
+        14320
+      ],
+      "stage": 12,
+      "years": [
+        2017
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        334108,
+        166886
+      ],
+      "firm_rate": [
+        9253,
+        8824
+      ],
+      "id": 64,
+      "mass": 2,
+      "month": 11,
+      "parent": 48,
+      "retail_cents_per_MWh": [
+        16823,
+        16043
+      ],
+      "shared_rate": [
+        13458,
+        12834
+      ],
+      "stage": 12,
+      "years": [
+        2007,
+        2016
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        331104,
+        172193
+      ],
+      "firm_rate": [
+        9009,
+        9636
+      ],
+      "id": 65,
+      "mass": 1,
+      "month": 11,
+      "parent": 49,
+      "retail_cents_per_MWh": [
+        16380,
+        17520
+      ],
+      "shared_rate": [
+        13104,
+        14016
+      ],
+      "stage": 12,
+      "years": [
+        2013
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        350546,
+        168067
+      ],
+      "firm_rate": [
+        9752,
+        9491
+      ],
+      "id": 66,
+      "mass": 2,
+      "month": 11,
+      "parent": 50,
+      "retail_cents_per_MWh": [
+        17731,
+        17257
+      ],
+      "shared_rate": [
+        14185,
+        13806
+      ],
+      "stage": 12,
+      "years": [
+        2008,
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        334803,
+        166071
+      ],
+      "firm_rate": [
+        6848,
+        7332
+      ],
+      "id": 67,
+      "mass": 1,
+      "month": 11,
+      "parent": 51,
+      "retail_cents_per_MWh": [
+        12450,
+        13330
+      ],
+      "shared_rate": [
+        9960,
+        10664
+      ],
+      "stage": 12,
+      "years": [
+        2004
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        342551,
+        161596
+      ],
+      "firm_rate": [
+        7563,
+        7244
+      ],
+      "id": 68,
+      "mass": 1,
+      "month": 11,
+      "parent": 52,
+      "retail_cents_per_MWh": [
+        13750,
+        13170
+      ],
+      "shared_rate": [
+        11000,
+        10536
+      ],
+      "stage": 12,
+      "years": [
+        2005
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        338792,
+        172881
+      ],
+      "firm_rate": [
+        11121,
+        10901
+      ],
+      "id": 69,
+      "mass": 1,
+      "month": 11,
+      "parent": 53,
+      "retail_cents_per_MWh": [
+        20220,
+        19820
+      ],
+      "shared_rate": [
+        16176,
+        15856
+      ],
+      "stage": 12,
+      "years": [
+        2019
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        332791,
+        166217
+      ],
+      "firm_rate": [
+        10493,
+        9932
+      ],
+      "id": 70,
+      "mass": 2,
+      "month": 11,
+      "parent": 54,
+      "retail_cents_per_MWh": [
+        19079,
+        18059
+      ],
+      "shared_rate": [
+        15263,
+        14447
+      ],
+      "stage": 12,
+      "years": [
+        2010,
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        327913,
+        169623
+      ],
+      "firm_rate": [
+        9999,
+        9400
+      ],
+      "id": 71,
+      "mass": 1,
+      "month": 11,
+      "parent": 55,
+      "retail_cents_per_MWh": [
+        18180,
+        17090
+      ],
+      "shared_rate": [
+        14544,
+        13672
+      ],
+      "stage": 12,
+      "years": [
+        2014
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        322571,
+        155535
+      ],
+      "firm_rate": [
+        9458,
+        8955
+      ],
+      "id": 72,
+      "mass": 2,
+      "month": 11,
+      "parent": 56,
+      "retail_cents_per_MWh": [
+        17197,
+        16281
+      ],
+      "shared_rate": [
+        13758,
+        13025
+      ],
+      "stage": 12,
+      "years": [
+        2009,
+        2015
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        335069,
+        166577
+      ],
+      "firm_rate": [
+        16836,
+        11407
+      ],
+      "id": 73,
+      "mass": 1,
+      "month": 11,
+      "parent": 57,
+      "retail_cents_per_MWh": [
+        30610,
+        20740
+      ],
+      "shared_rate": [
+        24488,
+        16592
+      ],
+      "stage": 12,
+      "years": [
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        12,
+        6
+      ],
+      "demand_MWh": [
+        338658,
+        165234
+      ],
+      "firm_rate": [
+        10153,
+        9609
+      ],
+      "id": 74,
+      "mass": 2,
+      "month": 11,
+      "parent": 58,
+      "retail_cents_per_MWh": [
+        18460,
+        17471
+      ],
+      "shared_rate": [
+        14768,
+        13977
+      ],
+      "stage": 12,
+      "years": [
+        2011,
+        2018
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        413204,
+        189700
+      ],
+      "firm_rate": [
+        6457,
+        6996
+      ],
+      "id": 75,
+      "mass": 1,
+      "month": 12,
+      "parent": 59,
+      "retail_cents_per_MWh": [
+        11740,
+        12720
+      ],
+      "shared_rate": [
+        9392,
+        10176
+      ],
+      "stage": 13,
+      "years": [
+        2003
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        439560,
+        202388
+      ],
+      "firm_rate": [
+        6501,
+        6985
+      ],
+      "id": 76,
+      "mass": 1,
+      "month": 12,
+      "parent": 60,
+      "retail_cents_per_MWh": [
+        11820,
+        12700
+      ],
+      "shared_rate": [
+        9456,
+        10160
+      ],
+      "stage": 13,
+      "years": [
+        2002
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        398045,
+        207003
+      ],
+      "firm_rate": [
+        8707,
+        9460
+      ],
+      "id": 77,
+      "mass": 1,
+      "month": 12,
+      "parent": 61,
+      "retail_cents_per_MWh": [
+        15830,
+        17200
+      ],
+      "shared_rate": [
+        12664,
+        13760
+      ],
+      "stage": 13,
+      "years": [
+        2012
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        393008,
+        204737
+      ],
+      "firm_rate": [
+        8030,
+        7260
+      ],
+      "id": 78,
+      "mass": 1,
+      "month": 12,
+      "parent": 62,
+      "retail_cents_per_MWh": [
+        14600,
+        13200
+      ],
+      "shared_rate": [
+        11680,
+        10560
+      ],
+      "stage": 13,
+      "years": [
+        2006
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        432241,
+        210133
+      ],
+      "firm_rate": [
+        13607,
+        11600
+      ],
+      "id": 79,
+      "mass": 1,
+      "month": 12,
+      "parent": 62,
+      "retail_cents_per_MWh": [
+        24740,
+        21090
+      ],
+      "shared_rate": [
+        19792,
+        16872
+      ],
+      "stage": 13,
+      "years": [
+        2023
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        443550,
+        204817
+      ],
+      "firm_rate": [
+        10676,
+        9548
+      ],
+      "id": 80,
+      "mass": 1,
+      "month": 12,
+      "parent": 63,
+      "retail_cents_per_MWh": [
+        19410,
+        17360
+      ],
+      "shared_rate": [
+        15528,
+        13888
+      ],
+      "stage": 13,
+      "years": [
+        2017
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        379699,
+        197373
+      ],
+      "firm_rate": [
+        10236,
+        9493
+      ],
+      "id": 81,
+      "mass": 1,
+      "month": 12,
+      "parent": 64,
+      "retail_cents_per_MWh": [
+        18610,
+        17260
+      ],
+      "shared_rate": [
+        14888,
+        13808
+      ],
+      "stage": 13,
+      "years": [
+        2016
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        430488,
+        205859
+      ],
+      "firm_rate": [
+        8135,
+        7645
+      ],
+      "id": 82,
+      "mass": 1,
+      "month": 12,
+      "parent": 64,
+      "retail_cents_per_MWh": [
+        14790,
+        13900
+      ],
+      "shared_rate": [
+        11832,
+        11120
+      ],
+      "stage": 13,
+      "years": [
+        2007
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        419036,
+        205763
+      ],
+      "firm_rate": [
+        8872,
+        9367
+      ],
+      "id": 83,
+      "mass": 1,
+      "month": 12,
+      "parent": 65,
+      "retail_cents_per_MWh": [
+        16130,
+        17030
+      ],
+      "shared_rate": [
+        12904,
+        13624
+      ],
+      "stage": 13,
+      "years": [
+        2013
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        386913,
+        209459
+      ],
+      "firm_rate": [
+        8888,
+        7810
+      ],
+      "id": 84,
+      "mass": 1,
+      "month": 12,
+      "parent": 66,
+      "retail_cents_per_MWh": [
+        16160,
+        14200
+      ],
+      "shared_rate": [
+        12928,
+        11360
+      ],
+      "stage": 13,
+      "years": [
+        2008
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        444220,
+        211067
+      ],
+      "firm_rate": [
+        10302,
+        10522
+      ],
+      "id": 85,
+      "mass": 1,
+      "month": 12,
+      "parent": 66,
+      "retail_cents_per_MWh": [
+        18730,
+        19130
+      ],
+      "shared_rate": [
+        14984,
+        15304
+      ],
+      "stage": 13,
+      "years": [
+        2020
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        414126,
+        209382
+      ],
+      "firm_rate": [
+        6562,
+        6908
+      ],
+      "id": 86,
+      "mass": 1,
+      "month": 12,
+      "parent": 67,
+      "retail_cents_per_MWh": [
+        11930,
+        12560
+      ],
+      "shared_rate": [
+        9544,
+        10048
+      ],
+      "stage": 13,
+      "years": [
+        2004
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        424071,
+        215841
+      ],
+      "firm_rate": [
+        7799,
+        7106
+      ],
+      "id": 87,
+      "mass": 1,
+      "month": 12,
+      "parent": 68,
+      "retail_cents_per_MWh": [
+        14180,
+        12920
+      ],
+      "shared_rate": [
+        11344,
+        10336
+      ],
+      "stage": 13,
+      "years": [
+        2005
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        435187,
+        202328
+      ],
+      "firm_rate": [
+        10841,
+        10577
+      ],
+      "id": 88,
+      "mass": 1,
+      "month": 12,
+      "parent": 69,
+      "retail_cents_per_MWh": [
+        19710,
+        19230
+      ],
+      "shared_rate": [
+        15768,
+        15384
+      ],
+      "stage": 13,
+      "years": [
+        2019
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        390767,
+        211455
+      ],
+      "firm_rate": [
+        9048,
+        8569
+      ],
+      "id": 89,
+      "mass": 1,
+      "month": 12,
+      "parent": 70,
+      "retail_cents_per_MWh": [
+        16450,
+        15580
+      ],
+      "shared_rate": [
+        13160,
+        12464
+      ],
+      "stage": 13,
+      "years": [
+        2010
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        450495,
+        204786
+      ],
+      "firm_rate": [
+        11561,
+        10769
+      ],
+      "id": 90,
+      "mass": 1,
+      "month": 12,
+      "parent": 70,
+      "retail_cents_per_MWh": [
+        21020,
+        19580
+      ],
+      "shared_rate": [
+        16816,
+        15664
+      ],
+      "stage": 13,
+      "years": [
+        2021
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        391207,
+        202855
+      ],
+      "firm_rate": [
+        10181,
+        9169
+      ],
+      "id": 91,
+      "mass": 1,
+      "month": 12,
+      "parent": 71,
+      "retail_cents_per_MWh": [
+        18510,
+        16670
+      ],
+      "shared_rate": [
+        14808,
+        13336
+      ],
+      "stage": 13,
+      "years": [
+        2014
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        361498,
+        178500
+      ],
+      "firm_rate": [
+        9906,
+        9455
+      ],
+      "id": 92,
+      "mass": 1,
+      "month": 12,
+      "parent": 72,
+      "retail_cents_per_MWh": [
+        18010,
+        17190
+      ],
+      "shared_rate": [
+        14408,
+        13752
+      ],
+      "stage": 13,
+      "years": [
+        2015
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        389006,
+        213927
+      ],
+      "firm_rate": [
+        8894,
+        8168
+      ],
+      "id": 93,
+      "mass": 1,
+      "month": 12,
+      "parent": 72,
+      "retail_cents_per_MWh": [
+        16170,
+        14850
+      ],
+      "shared_rate": [
+        12936,
+        11880
+      ],
+      "stage": 13,
+      "years": [
+        2009
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        420320,
+        211116
+      ],
+      "firm_rate": [
+        16984,
+        10967
+      ],
+      "id": 94,
+      "mass": 1,
+      "month": 12,
+      "parent": 73,
+      "retail_cents_per_MWh": [
+        30880,
+        19940
+      ],
+      "shared_rate": [
+        24704,
+        15952
+      ],
+      "stage": 13,
+      "years": [
+        2022
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        361216,
+        203498
+      ],
+      "firm_rate": [
+        9169,
+        8910
+      ],
+      "id": 95,
+      "mass": 1,
+      "month": 12,
+      "parent": 74,
+      "retail_cents_per_MWh": [
+        16670,
+        16200
+      ],
+      "shared_rate": [
+        13336,
+        12960
+      ],
+      "stage": 13,
+      "years": [
+        2011
+      ]
+    },
+    {
+      "block_GWh": [
+        13,
+        7
+      ],
+      "demand_MWh": [
+        431880,
+        199979
+      ],
+      "firm_rate": [
+        10901,
+        9955
+      ],
+      "id": 96,
+      "mass": 1,
+      "month": 12,
+      "parent": 74,
+      "retail_cents_per_MWh": [
+        19820,
+        18100
+      ],
+      "shared_rate": [
+        15856,
+        14480
+      ],
+      "stage": 13,
+      "years": [
+        2018
+      ]
+    }
+  ],
+  "problem_id": "P0520",
+  "shared_MWh": 21773
+}

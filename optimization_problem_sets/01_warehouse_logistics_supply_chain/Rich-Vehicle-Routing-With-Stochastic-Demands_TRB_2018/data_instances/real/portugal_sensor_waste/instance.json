@@ -1,0 +1,36 @@
+{
+  "problem": "P0497",
+  "cohort": "cohort.json",
+  "road_tables": "roads.json.gz",
+  "shift_local": "2023-09-04 08:00 to 12:30",
+  "periods": [
+    0
+  ],
+  "depot_and_disposal_lat_lon": [
+    39.31963,
+    -8.92405
+  ],
+  "truck_count": 2,
+  "capacity_loose_l": 20000,
+  "shift_seconds": 16200,
+  "bin_service_seconds": 180,
+  "unload_seconds": 720,
+  "disposal_occurrences_per_truck": 22,
+  "visit_patterns": [
+    [],
+    [
+      0
+    ]
+  ],
+  "regular_level_fraction": [
+    1
+  ],
+  "fixed_eur": 18,
+  "per_km_eur": "0.60",
+  "per_hour_eur": 24,
+  "overflow_eur": 45,
+  "emergency_eur": 90,
+  "psi": "1/2",
+  "forecast": "independent draws from each bin-specific nonnegative uncensored daily increment histogram",
+  "terminal_regular_visits": false
+}

@@ -1,0 +1,827 @@
+{
+  "routes": [
+    {
+      "route_id": 2,
+      "name": "A119c",
+      "origin": "D1",
+      "lt_r_ut_r": [
+        6,
+        20
+      ],
+      "existing_vehicles": {
+        "M103": 0,
+        "M105": 2,
+        "T420": 0,
+        "T333": 0
+      },
+      "stop_sequence": [
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "interstop_distances_km": [
+        9,
+        4,
+        4,
+        9
+      ],
+      "depot_to_first_terminal_km": 3
+    },
+    {
+      "route_id": 3,
+      "name": "A190e",
+      "origin": "D1",
+      "lt_r_ut_r": [
+        6,
+        20
+      ],
+      "existing_vehicles": {
+        "M103": 1,
+        "M105": 2,
+        "T420": 0,
+        "T333": 0
+      },
+      "stop_sequence": [
+        1,
+        2,
+        4,
+        2,
+        1
+      ],
+      "interstop_distances_km": [
+        9,
+        6,
+        6,
+        9
+      ],
+      "depot_to_first_terminal_km": 3
+    },
+    {
+      "route_id": 6,
+      "name": "A69",
+      "origin": "D1",
+      "lt_r_ut_r": [
+        6,
+        15
+      ],
+      "existing_vehicles": {
+        "M103": 5,
+        "M105": 0,
+        "T420": 0,
+        "T333": 0
+      },
+      "stop_sequence": [
+        1,
+        7,
+        1
+      ],
+      "interstop_distances_km": [
+        11,
+        11
+      ],
+      "depot_to_first_terminal_km": 3
+    },
+    {
+      "route_id": 7,
+      "name": "T20",
+      "origin": "D1",
+      "lt_r_ut_r": [
+        6,
+        10
+      ],
+      "existing_vehicles": {
+        "M103": 0,
+        "M105": 0,
+        "T420": 2,
+        "T333": 5
+      },
+      "stop_sequence": [
+        1,
+        8,
+        9,
+        8,
+        1
+      ],
+      "interstop_distances_km": [
+        5,
+        4,
+        4,
+        5
+      ],
+      "depot_to_first_terminal_km": 3
+    }
+  ],
+  "bus_types": [
+    {
+      "type_id": "E433",
+      "cap_b": 153,
+      "max_range_km": 15,
+      "ct_b": 0.1,
+      "cbus_b": 500000,
+      "vc_b": 270000
+    },
+    {
+      "type_id": "E420",
+      "cap_b": 87,
+      "max_range_km": 20,
+      "ct_b": 0.1,
+      "cbus_b": 350000,
+      "vc_b": 180000
+    },
+    {
+      "type_id": "E321",
+      "cap_b": 85,
+      "max_range_km": 40,
+      "ct_b": 0.16666666666666666,
+      "cbus_b": 400000,
+      "vc_b": 200000
+    },
+    {
+      "type_id": "E490",
+      "cap_b": 75,
+      "max_range_km": 25,
+      "ct_b": 0.1,
+      "cbus_b": 400000,
+      "vc_b": 170000
+    },
+    {
+      "type_id": "321D",
+      "cap_b": 90,
+      "max_range_km": 15,
+      "ct_b": 0.6666666666666666,
+      "cbus_b": 300000,
+      "vc_b": 180000
+    },
+    {
+      "type_id": "420D",
+      "cap_b": 90,
+      "max_range_km": 15,
+      "ct_b": 0.5,
+      "cbus_b": 330000,
+      "vc_b": 200000
+    }
+  ],
+  "stops": [
+    {
+      "stop_id": "D1",
+      "is_depot": true,
+      "n_opj": 1,
+      "u_pj": 3
+    },
+    {
+      "stop_id": 1,
+      "is_depot": false,
+      "n_opj": 1,
+      "u_pj": 3
+    },
+    {
+      "stop_id": 3,
+      "is_depot": false,
+      "n_opj": 0,
+      "u_pj": 3
+    },
+    {
+      "stop_id": 4,
+      "is_depot": false,
+      "n_opj": 0,
+      "u_pj": 3
+    },
+    {
+      "stop_id": 7,
+      "is_depot": false,
+      "n_opj": 0,
+      "u_pj": 3
+    },
+    {
+      "stop_id": 9,
+      "is_depot": false,
+      "n_opj": 0,
+      "u_pj": 3
+    }
+  ],
+  "charger_types": [
+    {
+      "type_id": 1,
+      "p_c": 260,
+      "ccp_c": 120000,
+      "vcp_c": 4500
+    }
+  ],
+  "substations": [
+    {
+      "substation_id": "grid-D1",
+      "p_t": 800,
+      "ccpst": 200000
+    },
+    {
+      "substation_id": "grid-1",
+      "p_t": 800,
+      "ccpst": 200000
+    },
+    {
+      "substation_id": "grid-3",
+      "p_t": 800,
+      "ccpst": 200000
+    },
+    {
+      "substation_id": "grid-4",
+      "p_t": 800,
+      "ccpst": 200000
+    },
+    {
+      "substation_id": "grid-7",
+      "p_t": 800,
+      "ccpst": 200000
+    },
+    {
+      "substation_id": "grid-9",
+      "p_t": 800,
+      "ccpst": 200000
+    }
+  ],
+  "feasible_charging_scenarios": {
+    "route_2": {
+      "bus_E433": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "bus_E420": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "bus_E321": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1
+            ]
+          },
+          {
+            "scenario_id": 2,
+            "required_charging_stops": [
+              3
+            ]
+          }
+        ]
+      },
+      "bus_E490": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "bus_321D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "bus_420D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "route_3": {
+      "bus_E433": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "bus_E420": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "bus_E321": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1
+            ]
+          },
+          {
+            "scenario_id": 2,
+            "required_charging_stops": [
+              4
+            ]
+          }
+        ]
+      },
+      "bus_E490": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "bus_321D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              4
+            ]
+          }
+        ]
+      },
+      "bus_420D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "route_6": {
+      "bus_E433": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              7
+            ]
+          }
+        ]
+      },
+      "bus_E420": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              7
+            ]
+          }
+        ]
+      },
+      "bus_E321": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1
+            ]
+          },
+          {
+            "scenario_id": 2,
+            "required_charging_stops": [
+              7
+            ]
+          }
+        ]
+      },
+      "bus_E490": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1
+            ]
+          },
+          {
+            "scenario_id": 2,
+            "required_charging_stops": [
+              7
+            ]
+          }
+        ]
+      },
+      "bus_321D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              7
+            ]
+          }
+        ]
+      },
+      "bus_420D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    "route_7": {
+      "bus_E433": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              9
+            ]
+          }
+        ]
+      },
+      "bus_E420": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1
+            ]
+          },
+          {
+            "scenario_id": 2,
+            "required_charging_stops": [
+              9
+            ]
+          }
+        ]
+      },
+      "bus_E321": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1
+            ]
+          },
+          {
+            "scenario_id": 2,
+            "required_charging_stops": [
+              9
+            ]
+          }
+        ]
+      },
+      "bus_E490": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1
+            ]
+          },
+          {
+            "scenario_id": 2,
+            "required_charging_stops": [
+              9
+            ]
+          }
+        ]
+      },
+      "bus_321D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              9
+            ]
+          }
+        ]
+      },
+      "bus_420D": {
+        "charger_1": [
+          {
+            "scenario_id": 1,
+            "required_charging_stops": [
+              1,
+              9
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "cost_limits": [
+    {
+      "cc": 10000000,
+      "uoc": 5000000
+    }
+  ],
+  "existing_traditional_buses": {
+    "M103": {
+      "count_per_route": {
+        "route_2": 0,
+        "route_3": 1,
+        "route_6": 5,
+        "route_7": 0
+      }
+    },
+    "M105": {
+      "count_per_route": {
+        "route_2": 2,
+        "route_3": 2,
+        "route_6": 0,
+        "route_7": 0
+      }
+    },
+    "T420": {
+      "count_per_route": {
+        "route_2": 0,
+        "route_3": 0,
+        "route_6": 0,
+        "route_7": 2
+      }
+    },
+    "T333": {
+      "count_per_route": {
+        "route_2": 0,
+        "route_3": 0,
+        "route_6": 0,
+        "route_7": 5
+      }
+    }
+  },
+  "traditional_bus_capacities": {
+    "M103": 100,
+    "M105": 160,
+    "T420": 115,
+    "T333": 170
+  },
+  "connection_costs": {
+    "per_connection": 5000
+  },
+  "cost_parameters": {
+    "substation_capital_cost": 200000
+  },
+  "operational_hours_per_day": null,
+  "days_per_year": null,
+  "completed_parameters": {
+    "feasible_station_spots": {
+      "D1": [
+        "grid-D1"
+      ],
+      "1": [
+        "grid-1"
+      ],
+      "3": [
+        "grid-3"
+      ],
+      "4": [
+        "grid-4"
+      ],
+      "7": [
+        "grid-7"
+      ],
+      "9": [
+        "grid-9"
+      ]
+    },
+    "old_station_links": {
+      "D1": [
+        "grid-D1"
+      ],
+      "1": [
+        "grid-1"
+      ]
+    },
+    "demand_capacity": {
+      "2": 320,
+      "3": 420,
+      "6": 500,
+      "7": 1080
+    },
+    "station_capital": {
+      "D1": 5000,
+      "1": 5000,
+      "3": 5000,
+      "4": 5000,
+      "7": 5000,
+      "9": 5000
+    },
+    "station_operating": {
+      "D1": 500,
+      "1": 500,
+      "3": 500,
+      "4": 500,
+      "7": 500,
+      "9": 500
+    },
+    "cycle_minutes": {
+      "2": 50,
+      "3": 60,
+      "6": 80,
+      "7": 80
+    },
+    "bus_annual_cost": {
+      "2": {
+        "E433": 270000,
+        "E420": 180000,
+        "E321": 200000,
+        "E490": 170000,
+        "321D": 180000,
+        "420D": 200000
+      },
+      "3": {
+        "E433": 270000,
+        "E420": 180000,
+        "E321": 200000,
+        "E490": 170000,
+        "321D": 180000,
+        "420D": 200000
+      },
+      "6": {
+        "E433": 270000,
+        "E420": 180000,
+        "E321": 200000,
+        "E490": 170000,
+        "321D": 180000,
+        "420D": 200000
+      },
+      "7": {
+        "E433": 270000,
+        "E420": 180000,
+        "E321": 200000,
+        "E490": 170000,
+        "321D": 180000,
+        "420D": 200000
+      }
+    },
+    "charging_minutes": {
+      "D1": {
+        "E433": {
+          "1": 6
+        },
+        "E420": {
+          "1": 6
+        },
+        "E321": {
+          "1": 10
+        },
+        "E490": {
+          "1": 6
+        },
+        "321D": {
+          "1": 40
+        },
+        "420D": {
+          "1": 30
+        }
+      },
+      "1": {
+        "E433": {
+          "1": 6
+        },
+        "E420": {
+          "1": 6
+        },
+        "E321": {
+          "1": 10
+        },
+        "E490": {
+          "1": 6
+        },
+        "321D": {
+          "1": 40
+        },
+        "420D": {
+          "1": 30
+        }
+      },
+      "3": {
+        "E433": {
+          "1": 6
+        },
+        "E420": {
+          "1": 6
+        },
+        "E321": {
+          "1": 10
+        },
+        "E490": {
+          "1": 6
+        },
+        "321D": {
+          "1": 40
+        },
+        "420D": {
+          "1": 30
+        }
+      },
+      "4": {
+        "E433": {
+          "1": 6
+        },
+        "E420": {
+          "1": 6
+        },
+        "E321": {
+          "1": 10
+        },
+        "E490": {
+          "1": 6
+        },
+        "321D": {
+          "1": 40
+        },
+        "420D": {
+          "1": 30
+        }
+      },
+      "7": {
+        "E433": {
+          "1": 6
+        },
+        "E420": {
+          "1": 6
+        },
+        "E321": {
+          "1": 10
+        },
+        "E490": {
+          "1": 6
+        },
+        "321D": {
+          "1": 40
+        },
+        "420D": {
+          "1": 30
+        }
+      },
+      "9": {
+        "E433": {
+          "1": 6
+        },
+        "E420": {
+          "1": 6
+        },
+        "E321": {
+          "1": 10
+        },
+        "E490": {
+          "1": 6
+        },
+        "321D": {
+          "1": 40
+        },
+        "420D": {
+          "1": 30
+        }
+      }
+    },
+    "old_substations": [
+      "grid-D1",
+      "grid-1",
+      "grid-7",
+      "grid-9"
+    ]
+  }
+}

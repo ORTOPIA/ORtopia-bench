@@ -1,0 +1,24 @@
+{
+  "brands": [
+    "CH",
+    "MM"
+  ],
+  "capacity": 1,
+  "contamination_cap": "1/10",
+  "evaluation_counts": [
+    24,
+    6
+  ],
+  "outside_weight_rule": "assign outside mass equal to the larger within-pair count in each split",
+  "periods": 30,
+  "prices_cents": [
+    186,
+    218
+  ],
+  "split_week": 257,
+  "store": "7",
+  "training_counts": [
+    19,
+    5
+  ]
+}

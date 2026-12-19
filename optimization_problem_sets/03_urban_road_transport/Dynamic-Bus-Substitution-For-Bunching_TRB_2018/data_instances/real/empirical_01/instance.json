@@ -1,0 +1,81 @@
+{
+  "A": 0.15,
+  "B": 0.25,
+  "Delta": 24,
+  "E": 51.330763356879075,
+  "L": 14559.457718545182,
+  "M": 1,
+  "N": 2,
+  "c_M": 2.0,
+  "decision_thresholds_seconds": [
+    0.0,
+    84.5,
+    169.0,
+    338.0,
+    null
+  ],
+  "derived": {
+    "O_eq": 100.6220365535248,
+    "S": 7279.728859272591,
+    "V": 37.91525447537808,
+    "f": 0.010389539930555556,
+    "schedule": {
+      "increment": 37.91525447537808,
+      "initial": [
+        7279.728859272591,
+        0.0
+      ]
+    }
+  },
+  "epochs": 60,
+  "initial_state": {
+    "O": [
+      100.6220365535248,
+      100.6220365535248
+    ],
+    "epsilon": [
+      731.764411374797,
+      0.0
+    ],
+    "tau_R": [
+      0.0
+    ],
+    "y_R": [
+      0.0
+    ]
+  },
+  "instance_id": "MBTA-1-20220110",
+  "lambda": 0.000143606539045072,
+  "model_sha256": "a7a85fe39f0a30a7ae8fd4bf9a983f09d1c1e59ec24d34359adf8e61ad8556ff",
+  "mu": 1.0,
+  "observations": {
+    "bus_timepoint_observations": 1153,
+    "complete_terminal_pairs": 123,
+    "direction_route_metres": [
+      7160.8675913707175,
+      7398.590127174463
+    ],
+    "direction_shape_ids": [
+      "010108",
+      "010109"
+    ],
+    "fast_p10_actual_run_seconds": 1418.2,
+    "geometry_vertices": [
+      186,
+      189
+    ],
+    "median_abs_headway_error_seconds": 169.0,
+    "median_abs_schedule_error_seconds": 193.0,
+    "median_planned_run_seconds": 1920.0,
+    "mit_actual_headway_median_seconds": 533.0,
+    "mit_bunched_under_half_schedule": 15,
+    "mit_headway_pairs": 121,
+    "mit_planned_headway_median_seconds": 480.0,
+    "run_time_error_std_seconds": 251.7147012333736
+  },
+  "problem_id": "P0502",
+  "sigma": 68.87663825125408,
+  "simulator_sha256": "87c9db766f4af9d1df4c1147490088249adcbac4883badba13ade05f396d1808",
+  "step_seconds": 10,
+  "steps": 1440
+}

@@ -1,0 +1,170 @@
+{
+  "case_id": "P0460-OHIO-CW-2013-PALLETS",
+  "problem_id": "P0460",
+  "planning_scope": "Ordinary five-operating-day weeks; four published dated shipment lines only",
+  "observed_shipments": [
+    {
+      "date_out_of_shop": "2013-07-08",
+      "carrier": "CW",
+      "source_consignee_code": "2532",
+      "boxes": 270,
+      "pallets": 3,
+      "ordinary_service_due_if_pickup_on_release": "2013-07-11"
+    },
+    {
+      "date_out_of_shop": "2013-08-22",
+      "carrier": "CW",
+      "source_consignee_code": "2532",
+      "boxes": 225,
+      "pallets": 3,
+      "ordinary_service_due_if_pickup_on_release": "2013-08-27"
+    },
+    {
+      "date_out_of_shop": "2013-09-09",
+      "carrier": "CW",
+      "source_consignee_code": "2532",
+      "boxes": 405,
+      "pallets": 5,
+      "ordinary_service_due_if_pickup_on_release": "2013-09-12"
+    },
+    {
+      "date_out_of_shop": "2013-11-07",
+      "carrier": "CW",
+      "source_consignee_code": "2532",
+      "boxes": 450,
+      "pallets": 5,
+      "ordinary_service_due_if_pickup_on_release": "2013-11-13"
+    }
+  ],
+  "calibration_wall_calendar_start": "2013-07-01",
+  "calibration_wall_calendar_end": "2013-12-20",
+  "eligible_mondays": [
+    "2013-07-08",
+    "2013-07-15",
+    "2013-07-22",
+    "2013-07-29",
+    "2013-08-05",
+    "2013-08-12",
+    "2013-08-19",
+    "2013-08-26",
+    "2013-09-09",
+    "2013-09-16",
+    "2013-09-23",
+    "2013-09-30",
+    "2013-10-07",
+    "2013-10-21",
+    "2013-10-28",
+    "2013-11-04",
+    "2013-11-18",
+    "2013-12-02",
+    "2013-12-09",
+    "2013-12-16"
+  ],
+  "excluded_holiday_dates": [
+    "2013-07-04",
+    "2013-09-02",
+    "2013-10-14",
+    "2013-11-11",
+    "2013-11-28"
+  ],
+  "nodes": {
+    "O": "Lebanon distribution center shipping dock",
+    "D": "Columbus ACF distribution center receiving dock",
+    "R": "planned staging at the successor contract's listed subcontractor site"
+  },
+  "arrival_frequency_by_phase": {
+    "0": {
+      "0": 18,
+      "3": 1,
+      "5": 1
+    },
+    "1": {
+      "0": 20
+    },
+    "2": {
+      "0": 20
+    },
+    "3": {
+      "0": 18,
+      "3": 1,
+      "5": 1
+    },
+    "4": {
+      "0": 20
+    }
+  },
+  "demand_od": [
+    "O",
+    "D"
+  ],
+  "all_other_od_demand": 0,
+  "demand_independent_across_dates_and_cycles": true,
+  "due_lag_operating_days": 3,
+  "outsourcing_p": 2,
+  "movement_capacity_pallets_each_day": {
+    "O-D": 2,
+    "O-R": 3,
+    "R-D": 3,
+    "R-O": 2,
+    "D-O": 2,
+    "D-R": 2
+  },
+  "contract_site_records": {
+    "R": {
+      "name": "LEWIS & MICHAEL MOVING AND STORAGE",
+      "street": "845 HARRISBURG PIKE",
+      "city": "COLUMBUS",
+      "state": "OH",
+      "zip": "43223",
+      "source_pdf_page": 5,
+      "published_role": "successor contract subcontractor principal business site"
+    },
+    "D": {
+      "name": "Alum Creek Facility (ACF)",
+      "street": "1583 Alum Creek Drive",
+      "city": "Columbus",
+      "state": "OH",
+      "zip": "43209",
+      "source_pdf_page": 6,
+      "published_role": "agency receiving distribution center"
+    }
+  },
+  "movement_duration_operating_days": 1,
+  "flat_edge_length_planning_unit": 1,
+  "hold_capacities": "unbounded",
+  "load_plan": {
+    "O-R": [
+      "R",
+      "D"
+    ],
+    "O-D": [
+      "D",
+      "R"
+    ],
+    "R-O": [
+      "O",
+      "D"
+    ],
+    "R-D": [
+      "D",
+      "O"
+    ],
+    "D-O": [
+      "O",
+      "R"
+    ],
+    "D-R": [
+      "R",
+      "O"
+    ]
+  },
+  "discount": "9/10",
+  "delivery_reward": "1",
+  "late_per_day": "1/10",
+  "outsource_per_flat_unit": "1",
+  "S0": {
+    "day": 0,
+    "O_to_D_due_Thursday": 3,
+    "all_other_inventory": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "problem_id": "P0488",
+  "instance_id": "P0488-calvert-major-oak-2024",
+  "horizon": 4,
+  "lead_time": 1,
+  "unit": "US short ton of lignite",
+  "burn_tons": [
+    329034,
+    411300,
+    542067,
+    524299
+  ],
+  "production_tons": [
+    476163,
+    270511,
+    569041,
+    467689
+  ],
+  "probability_per_atom": "1/4",
+  "law": "Quarterly burn and fresh mine output sampled independently with replacement from their respective 2024 empirical marginals; independent across planning periods.",
+  "supply": "min(q,Z)",
+  "holding_cost": 1,
+  "lost_sales_penalty": 8,
+  "order_upper_bound": 569041,
+  "initial_inventory": 0,
+  "initial_pipeline": [
+    0
+  ],
+  "policy_mesh_tons": 100
+}

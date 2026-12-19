@@ -1,0 +1,185 @@
+{
+  "assumptions": "Demand scenarios are calendar-day-weighted monthly means (not observed daily variation) net of assumed constant on-site output at its rating and rounded to 20 kg. Supply distribution, allocated buffers and transport capacity, normalized costs, stockouts, outside sales and independence are counterfactual benchmark assumptions. No location, route length in km or historical invoice is inferred.",
+  "customer": "AC Transit Emeryville fleet hydrogen station",
+  "customer_buffer_kg": 240,
+  "demand_days": {
+    "40": 28,
+    "60": 92,
+    "80": 337,
+    "100": 122,
+    "120": 61
+  },
+  "external_sale_per_kg": "1/10",
+  "fixed_dispatch_cost": 8,
+  "holding_customer": "1/20",
+  "holding_supplier": "1/20",
+  "initial_kg": [
+    0,
+    0
+  ],
+  "lost_sale": "2",
+  "monthly": [
+    {
+      "approx_dispensed_kg": 4602.3,
+      "days": 31,
+      "month": 3,
+      "scenario_net_daily_kg": 80,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 4950.8,
+      "days": 30,
+      "month": 4,
+      "scenario_net_daily_kg": 100,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 4640.1,
+      "days": 31,
+      "month": 5,
+      "scenario_net_daily_kg": 80,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 4560.7,
+      "days": 30,
+      "month": 6,
+      "scenario_net_daily_kg": 80,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 4803.1,
+      "days": 31,
+      "month": 7,
+      "scenario_net_daily_kg": 80,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 5352.4,
+      "days": 31,
+      "month": 8,
+      "scenario_net_daily_kg": 100,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 4920.4,
+      "days": 30,
+      "month": 9,
+      "scenario_net_daily_kg": 100,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 5587.2,
+      "days": 31,
+      "month": 10,
+      "scenario_net_daily_kg": 120,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 5412.9,
+      "days": 30,
+      "month": 11,
+      "scenario_net_daily_kg": 120,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 5037.9,
+      "days": 31,
+      "month": 12,
+      "scenario_net_daily_kg": 100,
+      "year": 2013
+    },
+    {
+      "approx_dispensed_kg": 3765.2,
+      "days": 31,
+      "month": 1,
+      "scenario_net_daily_kg": 60,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 2685.6,
+      "days": 28,
+      "month": 2,
+      "scenario_net_daily_kg": 40,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4765.2,
+      "days": 31,
+      "month": 3,
+      "scenario_net_daily_kg": 80,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4303.0,
+      "days": 30,
+      "month": 4,
+      "scenario_net_daily_kg": 80,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4526.5,
+      "days": 31,
+      "month": 5,
+      "scenario_net_daily_kg": 80,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4318.3,
+      "days": 30,
+      "month": 6,
+      "scenario_net_daily_kg": 80,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4484.9,
+      "days": 31,
+      "month": 7,
+      "scenario_net_daily_kg": 80,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4322.0,
+      "days": 31,
+      "month": 8,
+      "scenario_net_daily_kg": 80,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4507.6,
+      "days": 30,
+      "month": 9,
+      "scenario_net_daily_kg": 80,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 4030.4,
+      "days": 31,
+      "month": 10,
+      "scenario_net_daily_kg": 60,
+      "year": 2014
+    },
+    {
+      "approx_dispensed_kg": 3769.0,
+      "days": 30,
+      "month": 11,
+      "scenario_net_daily_kg": 60,
+      "year": 2014
+    }
+  ],
+  "one_way_distance_in_route_units": 1,
+  "onsite_electrolyzer_rating_kg_day": 65,
+  "shipment_kg": 120,
+  "source": "commercial liquid-hydrogen supplier; plant identity unspecified",
+  "supplier_buffer_kg": 160,
+  "supply_kg": [
+    60,
+    140
+  ],
+  "supply_probabilities": [
+    "1/2",
+    "1/2"
+  ],
+  "variable_cost_per_route_unit": 1,
+  "vehicles": 1
+}

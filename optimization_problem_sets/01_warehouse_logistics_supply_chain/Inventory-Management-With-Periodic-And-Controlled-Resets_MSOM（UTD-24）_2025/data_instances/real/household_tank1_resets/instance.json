@@ -1,0 +1,34 @@
+{
+  "problem_id": "P0489",
+  "instance_id": "household_tank1_resets",
+  "capacity": 69,
+  "unit": "one centimetre of calibrated usable depth; 1/69 of nominal tank capacity",
+  "day_histogram": {
+    "1": 1,
+    "2": 1,
+    "9": 4,
+    "10": 5,
+    "11": 2,
+    "13": 3,
+    "14": 4,
+    "15": 3,
+    "17": 1,
+    "18": 1,
+    "21": 1,
+    "51": 1
+  },
+  "eligible_days": 27,
+  "total_observations": 89397,
+  "excluded_outside_calibrated_range": 39,
+  "files_of_observations": 13,
+  "max_reset_interval_days": 7,
+  "discount": "19/20",
+  "purchase_per_unit": "1",
+  "shortage_per_unit": "6",
+  "purge_per_unit": "1/4",
+  "age_cost_per_unit_per_day": "1/8",
+  "initial": {
+    "inventory": 0,
+    "days_since_flush": 0
+  }
+}

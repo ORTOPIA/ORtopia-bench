@@ -1,0 +1,387 @@
+{
+  "problem_id": "P0148",
+  "instance_id": "I013",
+  "date": "2023-01-02",
+  "service": "all retained source records on local line 22, two directions",
+  "trips": [
+    {
+      "vehicle": "357",
+      "source_line": "Linie22_1",
+      "start": 48132,
+      "end": 50837,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 38,
+      "energy_Wh": 17792,
+      "raw_kWh": "17.791909927962593",
+      "reported_start_SOC_pct": "98.0",
+      "reported_end_SOC_pct": "91.0"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_2",
+      "start": 49051,
+      "end": 51776,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 30,
+      "energy_Wh": 23118,
+      "raw_kWh": "23.118482990030262",
+      "reported_start_SOC_pct": "100.0",
+      "reported_end_SOC_pct": "90.5"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_1",
+      "start": 49082,
+      "end": 51834,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 42,
+      "energy_Wh": 17374,
+      "raw_kWh": "17.374367115526482",
+      "reported_start_SOC_pct": "92.0",
+      "reported_end_SOC_pct": "85.0"
+    },
+    {
+      "vehicle": "357",
+      "source_line": "Linie22_2",
+      "start": 51745,
+      "end": 54409,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 33,
+      "energy_Wh": 20917,
+      "raw_kWh": "20.91718605742471",
+      "reported_start_SOC_pct": "98.5",
+      "reported_end_SOC_pct": "91.0"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_1",
+      "start": 52604,
+      "end": 55407,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 32,
+      "energy_Wh": 21348,
+      "raw_kWh": "21.347795054482194",
+      "reported_start_SOC_pct": "100.0",
+      "reported_end_SOC_pct": "91.5"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_2",
+      "start": 52693,
+      "end": 55428,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 35,
+      "energy_Wh": 21181,
+      "raw_kWh": "21.181222121558264",
+      "reported_start_SOC_pct": "98.5",
+      "reported_end_SOC_pct": "90.5"
+    },
+    {
+      "vehicle": "357",
+      "source_line": "Linie22_1",
+      "start": 55358,
+      "end": 58000,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 40,
+      "energy_Wh": 18115,
+      "raw_kWh": "18.114560724326605",
+      "reported_start_SOC_pct": "97.5",
+      "reported_end_SOC_pct": "90.5"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_1",
+      "start": 56230,
+      "end": 59003,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 36,
+      "energy_Wh": 18884,
+      "raw_kWh": "18.884491993074917",
+      "reported_start_SOC_pct": "99.0",
+      "reported_end_SOC_pct": "92.0"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_2",
+      "start": 56243,
+      "end": 58941,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 46,
+      "energy_Wh": 23925,
+      "raw_kWh": "23.92541163772818",
+      "reported_start_SOC_pct": "99.0",
+      "reported_end_SOC_pct": "90.5"
+    },
+    {
+      "vehicle": "357",
+      "source_line": "Linie22_2",
+      "start": 58976,
+      "end": 61699,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 22,
+      "energy_Wh": 23990,
+      "raw_kWh": "23.98987213088349",
+      "reported_start_SOC_pct": "100.0",
+      "reported_end_SOC_pct": "91.0"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_1",
+      "start": 59796,
+      "end": 62472,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 26,
+      "energy_Wh": 20177,
+      "raw_kWh": "20.177158268872805",
+      "reported_start_SOC_pct": "99.0",
+      "reported_end_SOC_pct": "92.0"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_2",
+      "start": 59846,
+      "end": 62523,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 40,
+      "energy_Wh": 22233,
+      "raw_kWh": "22.23286348430393",
+      "reported_start_SOC_pct": "91.0",
+      "reported_end_SOC_pct": "82.0"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_1",
+      "start": 63925,
+      "end": 66718,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 28,
+      "energy_Wh": 19268,
+      "raw_kWh": "19.267634843246196",
+      "reported_start_SOC_pct": "97.5",
+      "reported_end_SOC_pct": "90.0"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_2",
+      "start": 63973,
+      "end": 66668,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 53,
+      "energy_Wh": 22607,
+      "raw_kWh": "22.607001702770408",
+      "reported_start_SOC_pct": "90.0",
+      "reported_end_SOC_pct": "81.0"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_2",
+      "start": 67529,
+      "end": 70563,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 50,
+      "energy_Wh": 22479,
+      "raw_kWh": "22.47893585925434",
+      "reported_start_SOC_pct": "97.5",
+      "reported_end_SOC_pct": "88.5"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_1",
+      "start": 67529,
+      "end": 70277,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 40,
+      "energy_Wh": 19848,
+      "raw_kWh": "19.847944905647065",
+      "reported_start_SOC_pct": "95.0",
+      "reported_end_SOC_pct": "87.0"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_1",
+      "start": 71139,
+      "end": 73963,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 29,
+      "energy_Wh": 19269,
+      "raw_kWh": "19.26864976725274",
+      "reported_start_SOC_pct": "98.0",
+      "reported_end_SOC_pct": "90.0"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_2",
+      "start": 71143,
+      "end": 74093,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 27,
+      "energy_Wh": 24319,
+      "raw_kWh": "24.31878391715631",
+      "reported_start_SOC_pct": "86.5",
+      "reported_end_SOC_pct": "77.0"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_1",
+      "start": 74748,
+      "end": 77495,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 22,
+      "energy_Wh": 19697,
+      "raw_kWh": "19.697140295267218",
+      "reported_start_SOC_pct": "90.5",
+      "reported_end_SOC_pct": "82.5"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_2",
+      "start": 74789,
+      "end": 77637,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 37,
+      "energy_Wh": 21430,
+      "raw_kWh": "21.430033644758222",
+      "reported_start_SOC_pct": "98.0",
+      "reported_end_SOC_pct": "90.0"
+    },
+    {
+      "vehicle": "360",
+      "source_line": "Linie22_1",
+      "start": 78317,
+      "end": 81033,
+      "start_terminal": 1,
+      "end_terminal": 2,
+      "observed_peak_passengers": 7,
+      "energy_Wh": 20061,
+      "raw_kWh": "20.06055170581486",
+      "reported_start_SOC_pct": "98.0",
+      "reported_end_SOC_pct": "90.5"
+    },
+    {
+      "vehicle": "365",
+      "source_line": "Linie22_2",
+      "start": 78345,
+      "end": 81198,
+      "start_terminal": 2,
+      "end_terminal": 1,
+      "observed_peak_passengers": 19,
+      "energy_Wh": 22981,
+      "raw_kWh": "22.98117178531293",
+      "reported_start_SOC_pct": "82.0",
+      "reported_end_SOC_pct": "72.0"
+    }
+  ],
+  "depots": 1,
+  "types": 1,
+  "fleet": 3,
+  "available_vehicle_ids": [
+    "357",
+    "360",
+    "365"
+  ],
+  "facility_names": [
+    "depot",
+    "Auf-der-Lieth",
+    "Grete-Henry-Straße"
+  ],
+  "osm_depot_id": 334781194,
+  "coordinates_lon_lat": [
+    [
+      "9.8850565",
+      "51.5459589"
+    ],
+    [
+      "9.987177",
+      "51.560854"
+    ],
+    [
+      "9.978173",
+      "51.51914"
+    ]
+  ],
+  "gtfs_representative_stop_ids": [
+    "de:03152:33847::2",
+    "de:03152:33917::1"
+  ],
+  "road_m": [
+    [
+      0,
+      9801,
+      9787
+    ],
+    [
+      10420,
+      0,
+      10135
+    ],
+    [
+      10113,
+      10147,
+      0
+    ]
+  ],
+  "road_deciseconds": [
+    [
+      0,
+      8968,
+      10622
+    ],
+    [
+      10422,
+      0,
+      11324
+    ],
+    [
+      10759,
+      11249,
+      0
+    ]
+  ],
+  "road_depletion_Wh_per_m": 2,
+  "energy_Wh": 322000,
+  "lower_Wh": 128800,
+  "upper_Wh": 289800,
+  "charging_W": 270000,
+  "terminal_min_seconds": 300,
+  "fixed_SGD": 200,
+  "charging_SGD_per_kWh": "3/10",
+  "bands_Wh": [
+    0,
+    80500,
+    161000,
+    241500,
+    322000
+  ],
+  "bands_SGD_per_kWh": [
+    "12/25",
+    "13/25",
+    "29/50",
+    "79/100"
+  ],
+  "big_M_energy_Wh": 322000,
+  "big_M_time_deciseconds": 1000000,
+  "forbidden_connections": [],
+  "trip_measure": "W_el total electrical consumption; W_aux is a component and is not added again",
+  "prohibited_peak_pairs_scope": "Each trip in this complete measured route/date was served by the same articulated eCitaro class. All 22 trips are compatible with that class in this local scenario (observed maximum loads 7 to 53). Singapore double-decker peak-hour trip labels are not transferred to Germany.",
+  "time_rounding": "published trip seconds; directed routing durations to deciseconds; road distances to the nearest metre; measured service energy to nearest Wh"
+}

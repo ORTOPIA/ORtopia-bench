@@ -1,0 +1,16 @@
+{
+  "MTBF_hours": 395.35,
+  "MTTR_hours": 197.56,
+  "R": 5,
+  "assumptions": "Published field MTBF and MTTR calibrate reference exponential up/down rates. The full-effort label, no-effort rate multipliers, reward, costs and discount are research assumptions; maintenance effort was not experimentally varied.",
+  "c_down": 0.08,
+  "c_up": 0.05,
+  "down_to_up_effort": 0.005061753391374772,
+  "down_to_up_shirk": 0.0037963150435310795,
+  "initial": "up",
+  "machine": "LHD1",
+  "r": 0.001,
+  "reported_failure_frequency": 109,
+  "up_to_down_effort": 0.0025294043252813963,
+  "up_to_down_shirk": 0.0037941064879220944
+}

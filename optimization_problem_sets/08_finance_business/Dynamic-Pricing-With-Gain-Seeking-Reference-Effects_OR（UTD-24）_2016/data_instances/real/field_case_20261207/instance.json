@@ -1,0 +1,17 @@
+{
+  "discount": "9/10",
+  "gain_slope_relative": "1/2",
+  "loss_slope_relative": "1/8",
+  "memory": "1/2",
+  "price_cap_ratio": "7/5",
+  "reference_price_cents": 225,
+  "reference_units": 237,
+  "reference_weeks": 41,
+  "store": 2,
+  "upc": "1800063070",
+  "week_range": [
+    91,
+    399
+  ],
+  "weeks": 305
+}

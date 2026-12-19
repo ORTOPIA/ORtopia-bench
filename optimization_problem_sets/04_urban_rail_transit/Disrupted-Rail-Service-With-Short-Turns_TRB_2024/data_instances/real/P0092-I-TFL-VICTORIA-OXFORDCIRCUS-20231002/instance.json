@@ -1,0 +1,184 @@
+{
+  "case_id": "P0092-I-TFL-VICTORIA-OXFORDCIRCUS-20231002",
+  "closure_seconds": [
+    45360,
+    52920
+  ],
+  "side_trainsets": [
+    4,
+    9
+  ],
+  "other_registered_unavailable": 34,
+  "cut_stations": [
+    4,
+    7
+  ],
+  "initial_cycle_offset_and_headway": [
+    [
+      250,
+      350
+    ],
+    [
+      250,
+      300
+    ]
+  ],
+  "initial_fleet": [
+    [
+      {
+        "vehicle": "0-0",
+        "side": 0,
+        "earliest_terminal_ready": 44830,
+        "return_eta": 45610,
+        "preceding_eta": 44210,
+        "initial_return": true,
+        "initial_phase": "inbound to short turn"
+      },
+      {
+        "vehicle": "0-1",
+        "side": 0,
+        "earliest_terminal_ready": 45180,
+        "return_eta": 45960,
+        "preceding_eta": 44560,
+        "initial_return": true,
+        "initial_phase": "inbound to short turn"
+      },
+      {
+        "vehicle": "0-2",
+        "side": 0,
+        "earliest_terminal_ready": 45530,
+        "return_eta": 46310,
+        "preceding_eta": 44910,
+        "initial_return": false,
+        "initial_phase": "turning/ready at outer terminus"
+      },
+      {
+        "vehicle": "0-3",
+        "side": 0,
+        "earliest_terminal_ready": 45880,
+        "return_eta": 46660,
+        "preceding_eta": 45260,
+        "initial_return": false,
+        "initial_phase": "outward previous return approaching outer terminus"
+      }
+    ],
+    [
+      {
+        "vehicle": "1-0",
+        "side": 1,
+        "earliest_terminal_ready": 44140,
+        "return_eta": 45610,
+        "preceding_eta": 42910,
+        "initial_return": true,
+        "initial_phase": "inbound to short turn"
+      },
+      {
+        "vehicle": "1-1",
+        "side": 1,
+        "earliest_terminal_ready": 44440,
+        "return_eta": 45910,
+        "preceding_eta": 43210,
+        "initial_return": true,
+        "initial_phase": "inbound to short turn"
+      },
+      {
+        "vehicle": "1-2",
+        "side": 1,
+        "earliest_terminal_ready": 44740,
+        "return_eta": 46210,
+        "preceding_eta": 43510,
+        "initial_return": true,
+        "initial_phase": "inbound to short turn"
+      },
+      {
+        "vehicle": "1-3",
+        "side": 1,
+        "earliest_terminal_ready": 45040,
+        "return_eta": 46510,
+        "preceding_eta": 43810,
+        "initial_return": true,
+        "initial_phase": "inbound to short turn"
+      },
+      {
+        "vehicle": "1-4",
+        "side": 1,
+        "earliest_terminal_ready": 45340,
+        "return_eta": 46810,
+        "preceding_eta": 44110,
+        "initial_return": false,
+        "initial_phase": "turning/ready at outer terminus"
+      },
+      {
+        "vehicle": "1-5",
+        "side": 1,
+        "earliest_terminal_ready": 45640,
+        "return_eta": 47110,
+        "preceding_eta": 44410,
+        "initial_return": false,
+        "initial_phase": "outward previous return approaching outer terminus"
+      },
+      {
+        "vehicle": "1-6",
+        "side": 1,
+        "earliest_terminal_ready": 45940,
+        "return_eta": 47410,
+        "preceding_eta": 44710,
+        "initial_return": false,
+        "initial_phase": "outward previous return approaching outer terminus"
+      },
+      {
+        "vehicle": "1-7",
+        "side": 1,
+        "earliest_terminal_ready": 46240,
+        "return_eta": 47710,
+        "preceding_eta": 45010,
+        "initial_return": false,
+        "initial_phase": "outward previous return approaching outer terminus"
+      },
+      {
+        "vehicle": "1-8",
+        "side": 1,
+        "earliest_terminal_ready": 46540,
+        "return_eta": 48010,
+        "preceding_eta": 45310,
+        "initial_return": false,
+        "initial_phase": "outward previous return approaching outer terminus"
+      }
+    ]
+  ],
+  "initial_earliest_boundary_s": [
+    [
+      45405,
+      45755
+    ],
+    [
+      45405,
+      45705,
+      46005,
+      46305
+    ]
+  ],
+  "terminal_turn_s": [
+    180,
+    180
+  ],
+  "dwell_s": 25,
+  "inner_turn_s": 180,
+  "minimum_separation_s": 100,
+  "terminal_tracks_in_use_limit": [
+    2,
+    2
+  ],
+  "service_bounds": {
+    "Brixton-Victoria": [
+      0,
+      4
+    ],
+    "Warren Street-Walthamstow Central": [
+      7,
+      15
+    ]
+  },
+  "incident_clock_source": "TfL both-direction bulletin 12:36:01\u201314:41:27, outward rounded to 12:36\u201314:42",
+  "phase_status": "Frozen prospective pre-position/cycle phase on empirical open sides; actual train identities, positions and customer loads during incident are unavailable. Other 34 sets have no dispatch permission or claimed depot position."
+}

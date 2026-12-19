@@ -1,0 +1,16 @@
+{
+  "problem": "P0465 (1)-(2)",
+  "T": 52,
+  "initial": 17,
+  "unit_cost": 44,
+  "setup": 100,
+  "hold": 4,
+  "backlog": 60,
+  "price_scale": 85,
+  "units": "cents per two weeks; normalize prices and money by price_scale for paper (1)-(2)",
+  "demand_bounds": [
+    "11/70",
+    "834/35"
+  ],
+  "oracle": "unknown to controller. Evaluated by environment only. The comparison bound may use full information."
+}

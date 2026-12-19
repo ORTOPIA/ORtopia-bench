@@ -1,0 +1,29 @@
+{
+  "assumed": "Twelve periods, zero initial inventory, immediate replenishment, zero purchasing cost, unit holding cost and lost-sale penalty at 10% and 25% of historical median price. IID centered parabolic shock. Upper price preserves positive demand.",
+  "estimated": "Weekly sales-price OLS proxies mean demand. Median absolute residual sets half-width of an assumed shock. Sales do not identify historical censoring.",
+  "fit": {
+    "brand": "tropicana",
+    "decrease": 9.928875,
+    "intercept": 39.489199,
+    "price_max": 3.87,
+    "price_median": 2.99,
+    "price_min": 1.32,
+    "residual_abs_median": 3.79244,
+    "rows": 8045,
+    "sold_median": 7.168
+  },
+  "holding_cost": "299/1000",
+  "instance_id": "R001",
+  "lost_sales_penalty": "299/400",
+  "model_sha256": "44e029ed37bf13de1a8c1a4aff5d3c0ceaface6498717a55dd8bd37752034507",
+  "objective_unit": "model price times thousands of published sales units",
+  "observed": "Non-featured Tropicana scanner prices and sales in thousands of published sales units.",
+  "opening_stock": 0,
+  "periods": 12,
+  "price_lower": "33/25",
+  "price_upper": "10634773/3309625",
+  "problem_id": "P0516",
+  "source_rows": 28947,
+  "source_sha256": "d56ca64f98c48e6a59de610caf70f58bd3ef18c64b49189fdb2649fbeeeb4de3",
+  "stock_bound": 80
+}

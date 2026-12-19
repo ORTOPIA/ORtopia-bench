@@ -1,0 +1,52 @@
+{
+  "case_id": "empirical_01",
+  "disposal_cost": 0,
+  "holding_cost": 1,
+  "initial_on_hand": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "periods": 2,
+  "problem_id": "P0514",
+  "research_assumptions": [
+    "Independent draws across review days. Missing sales on stockout days are not imputed. No expiry within the planning model. Unit costs, opening conditions and supply terms are benchmark choices.",
+    "Single common warehouse for the four actual stores; interstore independence. Two uniform-density bins with one pseudocount per bin. Bounds are sample extrema. Initial stock is a benchmark allocation of twice the sum of historical daily store means."
+  ],
+  "shipping_cost": "1/4",
+  "shortage_cost": 4,
+  "stores": [
+    {
+      "lower_bin_count": 28,
+      "lower_bin_probability": "29/37",
+      "observations": 35,
+      "store": 121
+    },
+    {
+      "lower_bin_count": 37,
+      "lower_bin_probability": "38/43",
+      "observations": 41,
+      "store": 168
+    },
+    {
+      "lower_bin_count": 38,
+      "lower_bin_probability": "39/46",
+      "observations": 44,
+      "store": 195
+    },
+    {
+      "lower_bin_count": 39,
+      "lower_bin_probability": "20/23",
+      "observations": 44,
+      "store": 203
+    }
+  ],
+  "support": [
+    "1/10",
+    "93/20",
+    "46/5"
+  ],
+  "units": "publisher normalized units; costs in benchmark cost units",
+  "warehouse_stock": "1546962/78925"
+}

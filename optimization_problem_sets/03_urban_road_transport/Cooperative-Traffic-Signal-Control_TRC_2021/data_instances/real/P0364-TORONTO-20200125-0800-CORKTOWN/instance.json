@@ -1,0 +1,249 @@
+{
+  "id": "P0364-TORONTO-20200125-0800-CORKTOWN",
+  "problem_id": "P0364",
+  "experimental_scenarios": [
+    {
+      "name": "Toronto Front–King street block: 2020-01-25 08:00–09:00",
+      "completed_network": {
+        "coordinates": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -29.694,
+            96.438
+          ],
+          [
+            64.612,
+            163.509
+          ],
+          [
+            103.993,
+            34.373
+          ]
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "street": "Berkeley St",
+            "source_centreline_ids": [
+              8354015
+            ],
+            "length_m": 100.906,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 13,
+            "free_flow_seconds": 13,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "street": "Berkeley St",
+            "source_centreline_ids": [
+              8354015
+            ],
+            "length_m": 100.906,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 13,
+            "free_flow_seconds": 13,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "street": "King St E",
+            "source_centreline_ids": [
+              1145014
+            ],
+            "length_m": 115.994,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 15,
+            "free_flow_seconds": 14,
+            "phase_at_destination": 3
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "street": "King St E",
+            "source_centreline_ids": [
+              1145014
+            ],
+            "length_m": 115.994,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 15,
+            "free_flow_seconds": 14,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "street": "Parliament St",
+            "source_centreline_ids": [
+              8354032,
+              8354029
+            ],
+            "length_m": 135.007,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 18,
+            "free_flow_seconds": 17,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "street": "Parliament St",
+            "source_centreline_ids": [
+              8354029,
+              8354032
+            ],
+            "length_m": 135.007,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 18,
+            "free_flow_seconds": 17,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 3,
+            "to": 0,
+            "street": "Front St E",
+            "source_centreline_ids": [
+              8354022
+            ],
+            "length_m": 109.527,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 14,
+            "free_flow_seconds": 14,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 0,
+            "to": 3,
+            "street": "Front St E",
+            "source_centreline_ids": [
+              8354022
+            ],
+            "length_m": 109.527,
+            "lanes": 1,
+            "speed_limit_m_s": 8.333333333333334,
+            "storage_vehicles": 14,
+            "free_flow_seconds": 14,
+            "phase_at_destination": 3
+          }
+        ],
+        "source_count_ids": [
+          "41375",
+          "41373",
+          "41387",
+          "41389"
+        ],
+        "source_signal_ids": [
+          "1968",
+          "1966",
+          "245",
+          "244"
+        ],
+        "modeled_inbound_arms": [
+          [
+            "e",
+            "n"
+          ],
+          [
+            "e",
+            "s"
+          ],
+          [
+            "s",
+            "w"
+          ],
+          [
+            "n",
+            "w"
+          ]
+        ]
+      },
+      "agent_configuration": {
+        "agent_regions": [
+          {
+            "agent_id": 0,
+            "intersections": [
+              0,
+              1
+            ]
+          },
+          {
+            "agent_id": 1,
+            "intersections": [
+              2,
+              3
+            ]
+          }
+        ],
+        "k_nearest_neighbors": 1
+      },
+      "traffic_flow": {
+        "simulation_duration": 3600,
+        "entry_rate_per_lane_per_second": 0.0002777777777777778,
+        "origin_rate_multipliers": [
+          269,
+          72,
+          193,
+          495
+        ],
+        "boundary_entry_vehicles_by_15min": [
+          [
+            66,
+            72,
+            63,
+            68
+          ],
+          [
+            20,
+            17,
+            18,
+            17
+          ],
+          [
+            42,
+            47,
+            51,
+            53
+          ],
+          [
+            94,
+            103,
+            142,
+            156
+          ]
+        ],
+        "time_start": "2020-01-25T08:00:00",
+        "time_end": "2020-01-25T09:00:00"
+      },
+      "control_parameters": {
+        "num_preset_phases": 4,
+        "control_interval": 10,
+        "phase_min_duration": 25,
+        "phase_max_duration": 65,
+        "yellow_duration": 4,
+        "all_red_duration": 2
+      },
+      "completed_periodic_green_seconds": 35
+    }
+  ],
+  "completed_learning": {
+    "seed": 364,
+    "training_episodes": 4,
+    "evaluation_episodes": 3,
+    "alpha": 0.2,
+    "gamma": 0.9,
+    "beta": 1.3
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "problem_id": "P0496",
+  "case_id": "barcelona_stay_capacity",
+  "firms": 2,
+  "selling_periods": 2,
+  "arrivals_per_period": 1,
+  "cost": 0,
+  "willingness_to_pay": 1,
+  "capacity_type_prior": "179/216",
+  "capacity_types": [
+    1,
+    2
+  ],
+  "capacity_at_least_two_collapses": true,
+  "firm_types_independent": true,
+  "tie_probability": "1/2",
+  "reference_stay": "Three nights Friday through Sunday for two guests in a one-bedroom entire rental unit in one neighbourhood.",
+  "training": {
+    "markets": 216,
+    "operators": 432,
+    "capacity_one": 358,
+    "single_share": "179/216",
+    "observed_pairs": {
+      "one_one": 142,
+      "one_two_plus": 74,
+      "two_plus_two_plus": 0
+    }
+  },
+  "farther_stays_diagnostic": {
+    "markets": 90,
+    "operators": 180,
+    "capacity_one": 146,
+    "single_share": "73/90",
+    "observed_pairs": {
+      "one_one": 56,
+      "one_two_plus": 34,
+      "two_plus_two_plus": 0
+    }
+  },
+  "independent_model_pair_probabilities": [
+    "32041/46656",
+    "6623/23328",
+    "1369/46656"
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "problem_id": "P0495",
+  "status": "dated_source_fields_only",
+  "day": "2016-08-13",
+  "timezone": "America/Chicago",
+  "local_start_second": 72900,
+  "interval_seconds": 900,
+  "station_ids": [
+    "5534",
+    "5535"
+  ],
+  "stations": {
+    "5534": [
+      "DOWNTOWN STATION",
+      30.265012,
+      -97.739296
+    ],
+    "5535": [
+      "PLAZA SALTILLO STATION",
+      30.262242,
+      -97.727578
+    ]
+  },
+  "request_points": {
+    "30.262000,-97.720000": [
+      30.262,
+      -97.72
+    ],
+    "30.268000,-97.722000": [
+      30.268,
+      -97.722
+    ],
+    "30.262000,-97.742000": [
+      30.262,
+      -97.742
+    ],
+    "30.266000,-97.743000": [
+      30.266,
+      -97.743
+    ],
+    "30.262000,-97.723000": [
+      30.262,
+      -97.723
+    ],
+    "30.257000,-97.724000": [
+      30.257,
+      -97.724
+    ],
+    "30.268000,-97.733000": [
+      30.268,
+      -97.733
+    ],
+    "30.270000,-97.740000": [
+      30.27,
+      -97.74
+    ],
+    "30.267000,-97.740000": [
+      30.267,
+      -97.74
+    ],
+    "30.261000,-97.731000": [
+      30.261,
+      -97.731
+    ],
+    "30.257000,-97.723000": [
+      30.257,
+      -97.723
+    ],
+    "30.257000,-97.739000": [
+      30.257,
+      -97.739
+    ],
+    "30.265000,-97.736000": [
+      30.265,
+      -97.736
+    ],
+    "30.265000,-97.742000": [
+      30.265,
+      -97.742
+    ],
+    "30.267000,-97.738000": [
+      30.267,
+      -97.738
+    ],
+    "30.260000,-97.738000": [
+      30.26,
+      -97.738
+    ],
+    "30.266000,-97.742000": [
+      30.266,
+      -97.742
+    ],
+    "30.264000,-97.744000": [
+      30.264,
+      -97.744
+    ],
+    "30.265000,-97.747000": [
+      30.265,
+      -97.747
+    ],
+    "30.265000,-97.741000": [
+      30.265,
+      -97.741
+    ],
+    "30.264000,-97.745000": [
+      30.264,
+      -97.745
+    ],
+    "30.259000,-97.731000": [
+      30.259,
+      -97.731
+    ]
+  },
+  "history": [
+    {
+      "arrivals": [
+        {
+          "ref": "A28878",
+          "zone": "5535",
+          "second": -1983,
+          "point": "30.262000,-97.720000"
+        },
+        {
+          "ref": "A28879",
+          "zone": "5535",
+          "second": -2221,
+          "point": "30.268000,-97.722000"
+        },
+        {
+          "ref": "A28881",
+          "zone": "5534",
+          "second": -2072,
+          "point": "30.262000,-97.742000"
+        },
+        {
+          "ref": "A28891",
+          "zone": "5534",
+          "second": -1802,
+          "point": "30.266000,-97.743000"
+        }
+      ],
+      "completed": [
+        {
+          "ref": "A28830",
+          "origin_zone": "5534",
+          "dropoff": -2563,
+          "duration": 508
+        },
+        {
+          "ref": "A28841",
+          "origin_zone": "5535",
+          "dropoff": -2376,
+          "duration": 373
+        },
+        {
+          "ref": "A28845",
+          "origin_zone": "5534",
+          "dropoff": -2544,
+          "duration": 161
+        }
+      ]
+    },
+    {
+      "arrivals": [
+        {
+          "ref": "A28898",
+          "zone": "5535",
+          "second": -1710,
+          "point": "30.262000,-97.723000"
+        },
+        {
+          "ref": "A28916",
+          "zone": "5535",
+          "second": -1429,
+          "point": "30.257000,-97.724000"
+        },
+        {
+          "ref": "A28921",
+          "zone": "5534",
+          "second": -1272,
+          "point": "30.268000,-97.733000"
+        },
+        {
+          "ref": "A28922",
+          "zone": "5534",
+          "second": -1293,
+          "point": "30.270000,-97.740000"
+        },
+        {
+          "ref": "A28927",
+          "zone": "5534",
+          "second": -962,
+          "point": "30.267000,-97.740000"
+        }
+      ],
+      "completed": [
+        {
+          "ref": "A28878",
+          "origin_zone": "5535",
+          "dropoff": -1337,
+          "duration": 513
+        },
+        {
+          "ref": "A28879",
+          "origin_zone": "5535",
+          "dropoff": -1475,
+          "duration": 340
+        },
+        {
+          "ref": "A28881",
+          "origin_zone": "5534",
+          "dropoff": -1425,
+          "duration": 358
+        },
+        {
+          "ref": "A28891",
+          "origin_zone": "5534",
+          "dropoff": -1263,
+          "duration": 356
+        },
+        {
+          "ref": "A28898",
+          "origin_zone": "5535",
+          "dropoff": -1022,
+          "duration": 449
+        }
+      ]
+    },
+    {
+      "arrivals": [
+        {
+          "ref": "A28960",
+          "zone": "5535",
+          "second": -365,
+          "point": "30.261000,-97.731000"
+        },
+        {
+          "ref": "A28970",
+          "zone": "5535",
+          "second": -76,
+          "point": "30.257000,-97.723000"
+        },
+        {
+          "ref": "A28978",
+          "zone": "5534",
+          "second": -246,
+          "point": "30.257000,-97.739000"
+        }
+      ],
+      "completed": [
+        {
+          "ref": "A28916",
+          "origin_zone": "5535",
+          "dropoff": -810,
+          "duration": 337
+        },
+        {
+          "ref": "A28921",
+          "origin_zone": "5534",
+          "dropoff": -630,
+          "duration": 365
+        },
+        {
+          "ref": "A28922",
+          "origin_zone": "5534",
+          "dropoff": -599,
+          "duration": 363
+        },
+        {
+          "ref": "A28927",
+          "origin_zone": "5534",
+          "dropoff": -555,
+          "duration": 234
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "ref": "A28980",
+      "origin_zone": "5534",
+      "destination_zone": "5534",
+      "requested": 89,
+      "origin": "30.265000,-97.736000",
+      "dest": "30.265000,-97.742000"
+    },
+    {
+      "ref": "A28989",
+      "origin_zone": "5534",
+      "destination_zone": "5534",
+      "requested": 415,
+      "origin": "30.267000,-97.738000",
+      "dest": "30.260000,-97.738000"
+    },
+    {
+      "ref": "A29009",
+      "origin_zone": "5535",
+      "destination_zone": "5534",
+      "requested": 445,
+      "origin": "30.259000,-97.731000",
+      "dest": "30.267000,-97.738000"
+    },
+    {
+      "ref": "A28991",
+      "origin_zone": "5534",
+      "destination_zone": "5534",
+      "requested": 494,
+      "origin": "30.266000,-97.742000",
+      "dest": "30.264000,-97.744000"
+    },
+    {
+      "ref": "A28994",
+      "origin_zone": "5534",
+      "destination_zone": "5535",
+      "requested": 532,
+      "origin": "30.265000,-97.747000",
+      "dest": "30.262000,-97.723000"
+    },
+    {
+      "ref": "A29001",
+      "origin_zone": "5534",
+      "destination_zone": "5534",
+      "requested": 731,
+      "origin": "30.265000,-97.741000",
+      "dest": "30.264000,-97.745000"
+    }
+  ],
+  "train_schedule": [
+    {
+      "trip_id": "1606097",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": -13860,
+      "arr": -13680
+    },
+    {
+      "trip_id": "1606182",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": -12840,
+      "arr": -12660
+    },
+    {
+      "trip_id": "1606096",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": -11820,
+      "arr": -11640
+    },
+    {
+      "trip_id": "1606181",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": -10800,
+      "arr": -10620
+    },
+    {
+      "trip_id": "1606094",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": -9780,
+      "arr": -9600
+    },
+    {
+      "trip_id": "1606180",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": -8760,
+      "arr": -8580
+    },
+    {
+      "trip_id": "1606093",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": -7740,
+      "arr": -7560
+    },
+    {
+      "trip_id": "1606179",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": -6720,
+      "arr": -6540
+    },
+    {
+      "trip_id": "1606092",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": -5700,
+      "arr": -5520
+    },
+    {
+      "trip_id": "1606178",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": -4680,
+      "arr": -4500
+    },
+    {
+      "trip_id": "1606091",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": -3660,
+      "arr": -3480
+    },
+    {
+      "trip_id": "1606177",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": -2640,
+      "arr": -2460
+    },
+    {
+      "trip_id": "1606156",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": -1620,
+      "arr": -1440
+    },
+    {
+      "trip_id": "1606176",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": -600,
+      "arr": -420
+    },
+    {
+      "trip_id": "1606155",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": 420,
+      "arr": 600
+    },
+    {
+      "trip_id": "1606175",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": 1440,
+      "arr": 1620
+    },
+    {
+      "trip_id": "1606154",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": 2460,
+      "arr": 2640
+    },
+    {
+      "trip_id": "1606174",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": 3480,
+      "arr": 3660
+    },
+    {
+      "trip_id": "1606153",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": 4500,
+      "arr": 4680
+    },
+    {
+      "trip_id": "1606173",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": 5520,
+      "arr": 5700
+    },
+    {
+      "trip_id": "1606152",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": 6540,
+      "arr": 6720
+    },
+    {
+      "trip_id": "1606172",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": 7560,
+      "arr": 7740
+    },
+    {
+      "trip_id": "1606151",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": 8580,
+      "arr": 8760
+    },
+    {
+      "trip_id": "1606171",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": 9600,
+      "arr": 9780
+    },
+    {
+      "trip_id": "1606150",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": 10620,
+      "arr": 10800
+    },
+    {
+      "trip_id": "1606170",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": 11640,
+      "arr": 11820
+    },
+    {
+      "trip_id": "1606149",
+      "origin": "5535",
+      "dest": "5534",
+      "dep": 12660,
+      "arr": 12840
+    },
+    {
+      "trip_id": "1606183",
+      "origin": "5534",
+      "dest": "5535",
+      "dep": 13680,
+      "arr": 13860
+    }
+  ],
+  "observed_drivers_who_completed_in_history": 11,
+  "source_sha256": {
+    "ride_data_A_gzip": "99f49ed7e08e7976af23a2aeeca07f82d495ad0e6c862679096d8bcded80124b",
+    "capmetro_gtfs_zip": "f80ccacd591cb41170ff7ea6605fb6b2a3efd4ef7b24be517e3e4aaee4be910f"
+  },
+  "sample_rule": "Earliest service date, time and station pair satisfying the predeclared 1 km catchment test, published passenger boarding rules, rail availability screen, and all six preceding 15-minute P2 history cells. Keep every internally originating and terminating request placed during the admission interval, including within-zone and road-only trips. Learn historical service from completions known by the decision epoch. No destinations of admitted rides under the simulated policy are inferred from future timestamps.",
+  "coverage_added": 0
+}

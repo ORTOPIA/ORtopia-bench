@@ -1,0 +1,26 @@
+{
+  "acquisition_cost": "Gamma(s)=1/s-1, 0<s<=1",
+  "assumptions": "Mean and total variance of observed unit sales proxy pre-effort demand; Gaussian latent market plus independent noise split the empirical variance equally as a sensitivity specification. Fixed procurement risks and information cost are scenario values in unit-margin currency.",
+  "c": 1,
+  "c_prime": 1.5,
+  "evidence": {
+    "UPC": 3000001020,
+    "adjacent_pairs": 217,
+    "book_acquisition_cost": 1.4840201249999998,
+    "lag_one_sales_MSE": 72.37327188940093,
+    "mean_weekly_units": 25.675,
+    "observed_price": 1.89,
+    "sales_scope": "Scanner movement is observed sales; unmet demand, sales effort, private signals and contracts are not observed.",
+    "store": 44,
+    "week_range": [
+      91,
+      399
+    ],
+    "weekly_variance": 71.16589958158995,
+    "weeks": 240
+  },
+  "mu_theta": 25.675,
+  "sigma_eps2": 35.58294979079498,
+  "sigma_theta2": 35.58294979079498,
+  "v": 0.5
+}

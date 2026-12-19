@@ -1,0 +1,10 @@
+{
+  "case_id": "P0513_scout_salvation_army_door1",
+  "time_unit_minutes": 23,
+  "mu": 11.5,
+  "mu_low": 7.4375,
+  "r": 0.00078125,
+  "rho": 0.00078125,
+  "c": 1,
+  "R": 1.1
+}

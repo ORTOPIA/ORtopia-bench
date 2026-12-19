@@ -1,0 +1,47 @@
+{
+  "member": "ASta_050719_platoon2.csv",
+  "vehicle_order": [
+    "Audi(A8)",
+    "Mercedes(AClass)",
+    "BMW(X5)",
+    "Tesla(Model3)",
+    "Audi(A6)"
+  ],
+  "source_first_row": 1,
+  "source_last_row": 22635,
+  "measured_sample_count": 22635,
+  "train_samples": 20370,
+  "past": 6,
+  "horizon": 20,
+  "subsystems": 4,
+  "human_followers": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "scale": 1000,
+  "dt_seconds": 0.1,
+  "speed_reference_milli": 18962,
+  "spacing_reference_milli": 21303,
+  "weights": {
+    "velocity": 1,
+    "spacing": 1,
+    "acceleration": 1,
+    "coefficient": 1,
+    "past_output": 1
+  },
+  "spacing_box_milli": [
+    5000,
+    90000
+  ],
+  "accel_box_milli": [
+    -3500,
+    2500
+  ],
+  "past_samples": 6,
+  "holdout_samples": 2258,
+  "clock_rule": "Train on first floor(90% of complete transitions), condition on next six ticks, hold remaining rows out for inspection.",
+  "current_decisecond": 20387,
+  "selection": "Maximum consecutive tick count in CRC-verified files over four indicated ACC followers and complete nonnegative speeds and positive gaps; first file in lexical order and first run break ties."
+}

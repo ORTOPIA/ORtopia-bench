@@ -1,0 +1,1838 @@
+{
+  "topic": "P0190",
+  "params": {
+    "speed": 1670,
+    "pass_speed": 900,
+    "accel": 5,
+    "decel": 5,
+    "CAV_mean": 800,
+    "OV_mean": 700,
+    "dv": 5,
+    "dg": 3,
+    "tlc": 300,
+    "CNL": 28,
+    "clear": 12,
+    "desired": "9/5",
+    "discharge": "9/5",
+    "min_phase": 6,
+    "max_phase": 100,
+    "lost": 4,
+    "M": 10000
+  },
+  "signal": [
+    [
+      6,
+      6,
+      2,
+      2
+    ],
+    [
+      8,
+      8,
+      8,
+      3
+    ],
+    [
+      1,
+      1,
+      5,
+      5
+    ],
+    [
+      4,
+      4,
+      4,
+      7
+    ]
+  ],
+  "green": [
+    1,
+    5
+  ],
+  "elapsed": 17,
+  "vehicles": [
+    {
+      "id": 334,
+      "i": 0,
+      "j": 1,
+      "D": 1030,
+      "v": 538,
+      "lat": 16,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 22,
+      "turn_exit": 2,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 467,
+      "i": 0,
+      "j": 1,
+      "D": 2105,
+      "v": 524,
+      "lat": 21,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 22,
+      "turn_exit": 2,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 492,
+      "i": 0,
+      "j": 1,
+      "D": 2912,
+      "v": 517,
+      "lat": 29,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 22,
+      "turn_exit": 2,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 506,
+      "i": 0,
+      "j": 1,
+      "D": 3820,
+      "v": 549,
+      "lat": -221,
+      "vl": -50,
+      "cav": true,
+      "body": "Car",
+      "lane": 22,
+      "turn_exit": 3,
+      "target": [
+        1
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 278,
+      "i": 0,
+      "j": 2,
+      "D": 466,
+      "v": 617,
+      "lat": 12,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 21,
+      "turn_exit": 2,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 288,
+      "i": 0,
+      "j": 2,
+      "D": 1751,
+      "v": 573,
+      "lat": 10,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 21,
+      "turn_exit": 2,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 489,
+      "i": 0,
+      "j": 2,
+      "D": 2850,
+      "v": 524,
+      "lat": 25,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 21,
+      "turn_exit": 2,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 504,
+      "i": 0,
+      "j": 2,
+      "D": 3830,
+      "v": 487,
+      "lat": -212,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 21,
+      "turn_exit": null,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 270,
+      "i": 0,
+      "j": 3,
+      "D": 346,
+      "v": 1,
+      "lat": 12,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 20,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 277,
+      "i": 0,
+      "j": 3,
+      "D": 943,
+      "v": 1,
+      "lat": 9,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 20,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 412,
+      "i": 0,
+      "j": 3,
+      "D": 1587,
+      "v": 1,
+      "lat": 43,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 20,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 453,
+      "i": 0,
+      "j": 3,
+      "D": 2296,
+      "v": 1,
+      "lat": 113,
+      "vl": 0,
+      "cav": false,
+      "body": "Medium Vehicle",
+      "lane": 20,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 494,
+      "i": 0,
+      "j": 3,
+      "D": 3085,
+      "v": 108,
+      "lat": 167,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 20,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 500,
+      "i": 0,
+      "j": 3,
+      "D": 3710,
+      "v": 401,
+      "lat": -41,
+      "vl": -50,
+      "cav": true,
+      "body": "Car",
+      "lane": 20,
+      "turn_exit": null,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 516,
+      "i": 0,
+      "j": 3,
+      "D": 4686,
+      "v": 347,
+      "lat": -6,
+      "vl": -50,
+      "cav": true,
+      "body": "Car",
+      "lane": 20,
+      "turn_exit": null,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 252,
+      "i": 0,
+      "j": 4,
+      "D": 601,
+      "v": 1,
+      "lat": 9,
+      "vl": 0,
+      "cav": false,
+      "body": "Medium Vehicle",
+      "lane": 19,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 266,
+      "i": 0,
+      "j": 4,
+      "D": 1242,
+      "v": 1,
+      "lat": -17,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 19,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 371,
+      "i": 0,
+      "j": 4,
+      "D": 1963,
+      "v": 1,
+      "lat": 19,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 19,
+      "turn_exit": 1,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 197,
+      "i": 1,
+      "j": 1,
+      "D": 791,
+      "v": 1,
+      "lat": -2,
+      "vl": 0,
+      "cav": false,
+      "body": "Heavy Vehicle",
+      "lane": 7,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 326,
+      "i": 1,
+      "j": 1,
+      "D": 1761,
+      "v": 1,
+      "lat": 10,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 7,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 336,
+      "i": 1,
+      "j": 1,
+      "D": 2513,
+      "v": 1,
+      "lat": 32,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 7,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 341,
+      "i": 1,
+      "j": 1,
+      "D": 3085,
+      "v": 1,
+      "lat": 30,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 7,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 358,
+      "i": 1,
+      "j": 1,
+      "D": 3711,
+      "v": 1,
+      "lat": -17,
+      "vl": 0,
+      "cav": false,
+      "body": "Medium Vehicle",
+      "lane": 7,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 365,
+      "i": 1,
+      "j": 1,
+      "D": 4271,
+      "v": 1,
+      "lat": -11,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 7,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 309,
+      "i": 1,
+      "j": 2,
+      "D": 528,
+      "v": 1,
+      "lat": 3,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 6,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 332,
+      "i": 1,
+      "j": 2,
+      "D": 1176,
+      "v": 1,
+      "lat": 4,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 6,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 338,
+      "i": 1,
+      "j": 2,
+      "D": 1900,
+      "v": 1,
+      "lat": 0,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 6,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 351,
+      "i": 1,
+      "j": 2,
+      "D": 2527,
+      "v": 1,
+      "lat": 46,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 6,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 398,
+      "i": 1,
+      "j": 2,
+      "D": 3000,
+      "v": 1,
+      "lat": 12,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 6,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 397,
+      "i": 1,
+      "j": 2,
+      "D": 3725,
+      "v": 1,
+      "lat": 8,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 6,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 413,
+      "i": 1,
+      "j": 2,
+      "D": 4346,
+      "v": 1,
+      "lat": -81,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 6,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 213,
+      "i": 1,
+      "j": 3,
+      "D": 777,
+      "v": 1,
+      "lat": 0,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 5,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 220,
+      "i": 1,
+      "j": 3,
+      "D": 1387,
+      "v": 1,
+      "lat": -11,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 5,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 268,
+      "i": 1,
+      "j": 3,
+      "D": 2360,
+      "v": 1,
+      "lat": 45,
+      "vl": 0,
+      "cav": false,
+      "body": "Heavy Vehicle",
+      "lane": 5,
+      "turn_exit": 2,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 395,
+      "i": 1,
+      "j": 3,
+      "D": 3243,
+      "v": 1,
+      "lat": 33,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 5,
+      "turn_exit": 3,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 402,
+      "i": 1,
+      "j": 3,
+      "D": 3882,
+      "v": 1,
+      "lat": -3,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 5,
+      "turn_exit": null,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 238,
+      "i": 1,
+      "j": 4,
+      "D": 774,
+      "v": 1,
+      "lat": 31,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 4,
+      "turn_exit": 2,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 377,
+      "i": 1,
+      "j": 4,
+      "D": 1401,
+      "v": 1,
+      "lat": 8,
+      "vl": 0,
+      "cav": false,
+      "body": "Medium Vehicle",
+      "lane": 4,
+      "turn_exit": 2,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 272,
+      "i": 1,
+      "j": 4,
+      "D": 2301,
+      "v": 1,
+      "lat": 74,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 4,
+      "turn_exit": 2,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 280,
+      "i": 1,
+      "j": 4,
+      "D": 3540,
+      "v": 1,
+      "lat": 37,
+      "vl": 0,
+      "cav": false,
+      "body": "Heavy Vehicle",
+      "lane": 4,
+      "turn_exit": 2,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 409,
+      "i": 2,
+      "j": 2,
+      "D": 411,
+      "v": 833,
+      "lat": -35,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 11,
+      "turn_exit": 0,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 460,
+      "i": 2,
+      "j": 2,
+      "D": 1600,
+      "v": 785,
+      "lat": -18,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 11,
+      "turn_exit": null,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 0
+    },
+    {
+      "id": 470,
+      "i": 2,
+      "j": 2,
+      "D": 2927,
+      "v": 659,
+      "lat": -9,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 11,
+      "turn_exit": null,
+      "target": [
+        1,
+        2
+      ],
+      "red_entry": 0
+    },
+    {
+      "id": 222,
+      "i": 2,
+      "j": 4,
+      "D": 58,
+      "v": 1,
+      "lat": -2,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 3,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 259,
+      "i": 2,
+      "j": 4,
+      "D": 785,
+      "v": 1,
+      "lat": -21,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 3,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 331,
+      "i": 2,
+      "j": 4,
+      "D": 1644,
+      "v": 1,
+      "lat": 11,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 3,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 353,
+      "i": 2,
+      "j": 4,
+      "D": 2418,
+      "v": 1,
+      "lat": 17,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 3,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 405,
+      "i": 2,
+      "j": 4,
+      "D": 3129,
+      "v": 1,
+      "lat": -5,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 3,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 414,
+      "i": 2,
+      "j": 4,
+      "D": 4035,
+      "v": 1,
+      "lat": -15,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 3,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 481,
+      "i": 2,
+      "j": 4,
+      "D": 4897,
+      "v": 19,
+      "lat": -39,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 3,
+      "target": [
+        3,
+        4
+      ],
+      "red_entry": 0
+    },
+    {
+      "id": 493,
+      "i": 2,
+      "j": 4,
+      "D": 5717,
+      "v": 204,
+      "lat": 42,
+      "vl": 50,
+      "cav": true,
+      "body": "Car",
+      "lane": 9,
+      "turn_exit": 2,
+      "target": [
+        4
+      ],
+      "red_entry": 0
+    },
+    {
+      "id": 335,
+      "i": 3,
+      "j": 1,
+      "D": 223,
+      "v": 1,
+      "lat": 2,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 343,
+      "i": 3,
+      "j": 1,
+      "D": 1088,
+      "v": 1,
+      "lat": -4,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 347,
+      "i": 3,
+      "j": 1,
+      "D": 1754,
+      "v": 1,
+      "lat": -3,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 387,
+      "i": 3,
+      "j": 1,
+      "D": 2552,
+      "v": 1,
+      "lat": 22,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 391,
+      "i": 3,
+      "j": 1,
+      "D": 3228,
+      "v": 1,
+      "lat": 33,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 416,
+      "i": 3,
+      "j": 1,
+      "D": 3988,
+      "v": 1,
+      "lat": -25,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 424,
+      "i": 3,
+      "j": 1,
+      "D": 4748,
+      "v": 1,
+      "lat": -10,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 469,
+      "i": 3,
+      "j": 1,
+      "D": 5419,
+      "v": 3,
+      "lat": 4,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 471,
+      "i": 3,
+      "j": 1,
+      "D": 6072,
+      "v": 28,
+      "lat": -10,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 479,
+      "i": 3,
+      "j": 1,
+      "D": 7988,
+      "v": 460,
+      "lat": 13,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 17,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 340,
+      "i": 3,
+      "j": 2,
+      "D": 301,
+      "v": 1,
+      "lat": 20,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 346,
+      "i": 3,
+      "j": 2,
+      "D": 973,
+      "v": 1,
+      "lat": 16,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 349,
+      "i": 3,
+      "j": 2,
+      "D": 1694,
+      "v": 1,
+      "lat": 8,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 367,
+      "i": 3,
+      "j": 2,
+      "D": 2372,
+      "v": 1,
+      "lat": 4,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 385,
+      "i": 3,
+      "j": 2,
+      "D": 3035,
+      "v": 1,
+      "lat": 2,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 393,
+      "i": 3,
+      "j": 2,
+      "D": 3806,
+      "v": 1,
+      "lat": -9,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 400,
+      "i": 3,
+      "j": 2,
+      "D": 4612,
+      "v": 1,
+      "lat": -15,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 419,
+      "i": 3,
+      "j": 2,
+      "D": 5234,
+      "v": 1,
+      "lat": 2,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 435,
+      "i": 3,
+      "j": 2,
+      "D": 6043,
+      "v": 1,
+      "lat": -9,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 439,
+      "i": 3,
+      "j": 2,
+      "D": 6742,
+      "v": 1,
+      "lat": 7,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 464,
+      "i": 3,
+      "j": 2,
+      "D": 7400,
+      "v": 4,
+      "lat": 27,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 477,
+      "i": 3,
+      "j": 2,
+      "D": 8126,
+      "v": 92,
+      "lat": -29,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 498,
+      "i": 3,
+      "j": 2,
+      "D": 9677,
+      "v": 441,
+      "lat": -83,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 16,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 344,
+      "i": 3,
+      "j": 3,
+      "D": 380,
+      "v": 1,
+      "lat": 7,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 348,
+      "i": 3,
+      "j": 3,
+      "D": 1123,
+      "v": 1,
+      "lat": -2,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 355,
+      "i": 3,
+      "j": 3,
+      "D": 1784,
+      "v": 1,
+      "lat": -4,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 361,
+      "i": 3,
+      "j": 3,
+      "D": 2907,
+      "v": 1,
+      "lat": -18,
+      "vl": 0,
+      "cav": false,
+      "body": "Bus",
+      "lane": 15,
+      "turn_exit": 3,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 373,
+      "i": 3,
+      "j": 3,
+      "D": 3816,
+      "v": 1,
+      "lat": 3,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 375,
+      "i": 3,
+      "j": 3,
+      "D": 4581,
+      "v": 1,
+      "lat": 5,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 396,
+      "i": 3,
+      "j": 3,
+      "D": 5217,
+      "v": 1,
+      "lat": 18,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 406,
+      "i": 3,
+      "j": 3,
+      "D": 5989,
+      "v": 1,
+      "lat": 59,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 431,
+      "i": 3,
+      "j": 3,
+      "D": 6695,
+      "v": 1,
+      "lat": 21,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 448,
+      "i": 3,
+      "j": 3,
+      "D": 7306,
+      "v": 1,
+      "lat": -16,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 487,
+      "i": 3,
+      "j": 3,
+      "D": 8712,
+      "v": 428,
+      "lat": -3,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 15,
+      "turn_exit": 1,
+      "target": [
+        1,
+        2,
+        3
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 337,
+      "i": 3,
+      "j": 4,
+      "D": 267,
+      "v": 1,
+      "lat": -28,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 3,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 359,
+      "i": 3,
+      "j": 4,
+      "D": 891,
+      "v": 1,
+      "lat": 29,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 370,
+      "i": 3,
+      "j": 4,
+      "D": 1680,
+      "v": 1,
+      "lat": 33,
+      "vl": 0,
+      "cav": false,
+      "body": "Medium Vehicle",
+      "lane": 14,
+      "turn_exit": null,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 376,
+      "i": 3,
+      "j": 4,
+      "D": 2494,
+      "v": 1,
+      "lat": 16,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 3,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 378,
+      "i": 3,
+      "j": 4,
+      "D": 3157,
+      "v": 1,
+      "lat": -34,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 379,
+      "i": 3,
+      "j": 4,
+      "D": 3845,
+      "v": 1,
+      "lat": 26,
+      "vl": 0,
+      "cav": false,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 382,
+      "i": 3,
+      "j": 4,
+      "D": 4631,
+      "v": 1,
+      "lat": -5,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": null,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 390,
+      "i": 3,
+      "j": 4,
+      "D": 5342,
+      "v": 1,
+      "lat": 16,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 3,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 415,
+      "i": 3,
+      "j": 4,
+      "D": 5909,
+      "v": 1,
+      "lat": -19,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 457,
+      "i": 3,
+      "j": 4,
+      "D": 6772,
+      "v": 1,
+      "lat": 20,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 3,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 473,
+      "i": 3,
+      "j": 4,
+      "D": 7373,
+      "v": 8,
+      "lat": 0,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 495,
+      "i": 3,
+      "j": 4,
+      "D": 9063,
+      "v": 578,
+      "lat": 3,
+      "vl": 0,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    },
+    {
+      "id": 515,
+      "i": 3,
+      "j": 4,
+      "D": 11767,
+      "v": 890,
+      "lat": -17,
+      "vl": 50,
+      "cav": true,
+      "body": "Car",
+      "lane": 14,
+      "turn_exit": 0,
+      "target": [
+        4
+      ],
+      "red_entry": 1
+    }
+  ]
+}

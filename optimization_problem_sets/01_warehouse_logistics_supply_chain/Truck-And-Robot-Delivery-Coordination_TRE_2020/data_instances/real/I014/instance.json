@@ -1,0 +1,146 @@
+{
+  "problem_id": "P0177",
+  "instance_id": "I014",
+  "station": "DLA7",
+  "date": "2018-07-25",
+  "route": "RouteID_849caac8-0835-4262-9ded-ecb7137a4467",
+  "zone": "B-26.1D",
+  "qualifying_zones": 57,
+  "station_day_routes": 35,
+  "nodes": [
+    {
+      "stop": "DP",
+      "lat": 33.965477,
+      "lng": -117.653303,
+      "x_mm": 0,
+      "y_mm": 0
+    },
+    {
+      "stop": "CH",
+      "lat": 33.890464,
+      "lng": -117.545978,
+      "x_mm": 9897764,
+      "y_mm": -8341077,
+      "package": "PackageID_f535538f-3ff0-4c1b-bc67-9404a7c27bb8",
+      "planned_service_seconds": 39
+    },
+    {
+      "stop": "IE",
+      "lat": 33.889789,
+      "lng": -117.542504,
+      "x_mm": 10218144,
+      "y_mm": -8416133,
+      "package": "PackageID_295687f7-f44b-4f96-a8ee-4014ea0a7cd4",
+      "planned_service_seconds": 63
+    },
+    {
+      "stop": "MB",
+      "lat": 33.891958,
+      "lng": -117.539288,
+      "x_mm": 10514731,
+      "y_mm": -8174951,
+      "package": "PackageID_554897a6-05aa-41a1-83e1-49909dc66cb4",
+      "planned_service_seconds": 44
+    },
+    {
+      "stop": "MF",
+      "lat": 33.891015,
+      "lng": -117.53936,
+      "x_mm": 10508091,
+      "y_mm": -8279808,
+      "package": "PackageID_ef9aa96f-7d57-4313-8234-311e3ef589b6",
+      "planned_service_seconds": 48
+    },
+    {
+      "stop": "NV",
+      "lat": 33.890566,
+      "lng": -117.544596,
+      "x_mm": 10025215,
+      "y_mm": -8329735,
+      "package": "PackageID_caf3d922-c29d-4328-bb7f-841d101f452c",
+      "planned_service_seconds": 57
+    },
+    {
+      "stop": "PO",
+      "lat": 33.89148,
+      "lng": -117.542168,
+      "x_mm": 10249131,
+      "y_mm": -8228102,
+      "package": "PackageID_97fdd791-c599-42c0-a965-3c588f90466a",
+      "planned_service_seconds": 43
+    },
+    {
+      "stop": "RS",
+      "lat": 33.889456,
+      "lng": -117.545523,
+      "x_mm": 9939725,
+      "y_mm": -8453161,
+      "package": "PackageID_96352718-8ecb-4d74-baa2-9304510be796",
+      "planned_service_seconds": 125
+    },
+    {
+      "stop": "XD",
+      "lat": 33.891078,
+      "lng": -117.543805,
+      "x_mm": 10098163,
+      "y_mm": -8272803,
+      "package": "PackageID_9c2f649f-8d8e-4132-b1d6-0f50793709b8",
+      "planned_service_seconds": 32
+    },
+    {
+      "stop": "XG",
+      "lat": 33.890976,
+      "lng": -117.544371,
+      "x_mm": 10045965,
+      "y_mm": -8284145,
+      "package": "PackageID_0934e276-6a32-4321-be67-2675cd8a3094",
+      "planned_service_seconds": 28
+    },
+    {
+      "stop": "XJ",
+      "lat": 33.889974,
+      "lng": -117.541983,
+      "x_mm": 10266192,
+      "y_mm": -8395562,
+      "package": "PackageID_86423605-63c5-4307-a57c-d6b3cd973c93",
+      "planned_service_seconds": 61
+    },
+    {
+      "stop": "XV",
+      "lat": 33.891652,
+      "lng": -117.541806,
+      "x_mm": 10282515,
+      "y_mm": -8208977,
+      "package": "PackageID_7a2dfaae-e3cd-45ab-bde3-76a5299f21e9",
+      "planned_service_seconds": 42
+    },
+    {
+      "stop": "YM",
+      "lat": 33.892174,
+      "lng": -117.539661,
+      "x_mm": 10480332,
+      "y_mm": -8150933,
+      "package": "PackageID_2b516c5b-866d-47b6-86ba-5ca7becde145",
+      "planned_service_seconds": 40
+    },
+    {
+      "stop": "YO",
+      "lat": 33.890062,
+      "lng": -117.539313,
+      "x_mm": 10512425,
+      "y_mm": -8385777,
+      "package": "PackageID_6a5ba81e-b61e-4273-8e84-d8d10b96f101",
+      "planned_service_seconds": 49
+    }
+  ],
+  "truck_kmh": "21.6",
+  "robot_kmh": "3.6",
+  "load_seconds": 60,
+  "unload_seconds": 60,
+  "robot_capacity_parcels": 1,
+  "service_seconds": {
+    "numerator": 671,
+    "denominator": 13
+  },
+  "projection": "Equirectangular about station, mean radius 6371.0088 km; nearest millimetre east/north. Native distances are Euclidean on these fixed coordinates."
+}

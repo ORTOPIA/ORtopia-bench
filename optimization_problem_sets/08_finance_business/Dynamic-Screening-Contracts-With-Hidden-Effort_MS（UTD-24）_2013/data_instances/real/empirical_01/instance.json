@@ -1,0 +1,38 @@
+{
+  "R": 1,
+  "aM": 2.1867000000000005,
+  "assumptions": "One time unit is a workday. Output is excess above the fixed-pay group mean, in hundreds of trees. The observed between-regime mean difference calibrates high drift; baseline daily SD calibrates diffusion noise under a unit-day approximation. Wage cap uses mean piece earnings in hundreds of CAD as a design anchor. Utility, effort disutility, two types, proportions, reservation, discount and common output-payment numeraire are scenario choices.",
+  "cM": 2.3085,
+  "evidence": {
+    "columns": [
+      "worker_days",
+      "mean_trees",
+      "sd_trees",
+      "mean_earnings",
+      "mean_unit_cost"
+    ],
+    "fixed_wages": [
+      60.0,
+      1037.33,
+      162.38,
+      216.7,
+      0.214
+    ],
+    "origin": "Shearer, Table 1. Canadian tree-planting experiment. Summary rows of a randomized compensation comparison; private types, effort costs and restart costs are unobserved.",
+    "piece_rate": [
+      60.0,
+      1256.0,
+      325.27,
+      230.85,
+      0.186
+    ]
+  },
+  "g_high": 0.5,
+  "p_b": 0.5,
+  "p_g": 0.5,
+  "r": 0.05,
+  "sigma": 1.6238,
+  "theta_b": 1,
+  "theta_g": 1.2,
+  "utility": "sqrt(c)"
+}

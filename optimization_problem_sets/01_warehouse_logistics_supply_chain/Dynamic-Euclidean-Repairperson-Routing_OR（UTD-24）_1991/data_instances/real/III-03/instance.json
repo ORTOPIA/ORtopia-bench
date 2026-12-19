@@ -1,0 +1,39 @@
+{
+  "arrivals_per_hour": "19/273",
+  "exposure_hours": 2184,
+  "geometry": {
+    "east": -122.32,
+    "north": 47.62,
+    "projection": "local equirectangular at rectangle midlatitude",
+    "south": 47.59,
+    "sphere_radius_km": 6371.0088,
+    "west": -122.345
+  },
+  "hours_per_job_setup": "1/6",
+  "hours_per_pothole": "1/6",
+  "id": "III-03",
+  "jobs": 152,
+  "policy": "FCFS via midpoint depot, always return to midpoint after completion before the next outbound dispatch; backlog visible, no future access, nonpreemptive.",
+  "potholes_per_order_histogram": {
+    "1": 35,
+    "2": 38,
+    "3": 21,
+    "4": 17,
+    "5": 9,
+    "6": 10,
+    "7": 3,
+    "8": 2,
+    "9": 1,
+    "10": 3,
+    "11": 1,
+    "12": 3,
+    "13": 2,
+    "14": 1,
+    "15": 1,
+    "18": 2,
+    "23": 1,
+    "26": 1,
+    "57": 1
+  },
+  "travel_km_per_hour": 15
+}

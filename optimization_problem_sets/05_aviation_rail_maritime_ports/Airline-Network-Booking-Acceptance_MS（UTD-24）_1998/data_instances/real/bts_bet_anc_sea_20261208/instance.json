@@ -1,0 +1,40 @@
+{
+  "capacities": [
+    159,
+    159
+  ],
+  "periods": 318,
+  "seat_consumption": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "expected_group_arrivals": [
+    110,
+    131,
+    7
+  ],
+  "no_request_probability": [
+    70,
+    318
+  ],
+  "survey_weights": [
+    1674,
+    15250,
+    115
+  ],
+  "conditional_fare_law": "Sample a weighted positive fare center (cents) from fare-histogram.csv for its leg mask, then add independent Uniform[-0.5,0.5] cents.",
+  "cell_units_per_cent": 1000000,
+  "price_unit": "US cents",
+  "equipment": "N512AS, Boeing 737-890, T-100 type 614",
+  "request_information": "Independent periods; current itinerary and its continuous revenue are observed before a decision."
+}

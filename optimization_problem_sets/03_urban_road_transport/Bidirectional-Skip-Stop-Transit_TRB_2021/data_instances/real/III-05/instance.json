@@ -1,0 +1,132 @@
+{
+  "excluded_same_station_exits_at_six": 10,
+  "included_interstation_exits": 168,
+  "instance_id": "empirical_01",
+  "loop_length_m": 26023,
+  "network_exits": 14378,
+  "nodes": [
+    {
+      "chainage_m": 0,
+      "latitude": "37.80467476",
+      "longitude": "-122.2945822",
+      "name": "West Oakland",
+      "segment_to_next_m": 5801,
+      "station": "WOAK"
+    },
+    {
+      "chainage_m": 5801,
+      "latitude": "37.853024",
+      "longitude": "-122.26978",
+      "name": "Ashby",
+      "segment_to_next_m": 1879,
+      "station": "ASHB"
+    },
+    {
+      "chainage_m": 7680,
+      "latitude": "37.869867",
+      "longitude": "-122.268045",
+      "name": "Downtown Berkeley",
+      "segment_to_next_m": 3151,
+      "station": "DBRK"
+    },
+    {
+      "chainage_m": 10831,
+      "latitude": "37.844601",
+      "longitude": "-122.251793",
+      "name": "Rockridge",
+      "segment_to_next_m": 8112,
+      "station": "ROCK"
+    },
+    {
+      "chainage_m": 18943,
+      "latitude": "37.774963",
+      "longitude": "-122.224274",
+      "name": "Fruitvale",
+      "segment_to_next_m": 4412,
+      "station": "FTVL"
+    },
+    {
+      "chainage_m": 23355,
+      "latitude": "37.797484",
+      "longitude": "-122.265609",
+      "name": "Lake Merritt",
+      "segment_to_next_m": 2668,
+      "station": "LAKE"
+    }
+  ],
+  "od_riders_per_hour": [
+    [
+      0,
+      2,
+      7,
+      1,
+      8,
+      3
+    ],
+    [
+      2,
+      0,
+      24,
+      2,
+      2,
+      3
+    ],
+    [
+      3,
+      20,
+      0,
+      3,
+      6,
+      12
+    ],
+    [
+      1,
+      0,
+      2,
+      0,
+      3,
+      4
+    ],
+    [
+      3,
+      6,
+      13,
+      2,
+      0,
+      9
+    ],
+    [
+      3,
+      2,
+      14,
+      0,
+      8,
+      0
+    ]
+  ],
+  "parameters": {
+    "capacity": "80",
+    "dollars_per_line_km_hour": "8",
+    "dollars_per_stop_hour": "14/25",
+    "dollars_per_user_hour": "10",
+    "dollars_per_vehicle_hour": "1633/50",
+    "dollars_per_vehicle_km": "59/100",
+    "dwell_hours": "1/120",
+    "min_headway_hours": "1/60",
+    "speed_kmh": "25",
+    "transfer_hours": "1/60",
+    "walk_kmh": "2"
+  },
+  "periodic_kernel": "independent sum of 4 centered Uniform(-w/2,w/2) offsets per endpoint; reduce modulo circumference; q_ij is its OD mixture mass",
+  "problem_id": "III-05",
+  "raw_rows": 1490,
+  "station_order_clockwise": [
+    "WOAK",
+    "ASHB",
+    "DBRK",
+    "ROCK",
+    "FTVL",
+    "LAKE"
+  ],
+  "uniform_width_m": 2000
+}

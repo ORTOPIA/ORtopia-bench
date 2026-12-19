@@ -1,0 +1,25 @@
+{
+  "problem_id": "P0484",
+  "issue_levels": 2,
+  "capacity_parties": 2,
+  "initial_parties_per_vehicle": 1,
+  "speed_ft_s": 14,
+  "root_time_s": 1582910585,
+  "root_row0": 20400101,
+  "root_od": [
+    244,
+    243
+  ],
+  "provider": "HV0003",
+  "month_source_rows": 21725100,
+  "training_records": 311834,
+  "training_root_od_records": 1007,
+  "analog_pairs": 788,
+  "branch_nodes": 774,
+  "vehicles": 30,
+  "sum_training_L1_feet": 4130640187,
+  "sum_training_occupied_seconds": 289674790,
+  "geometry": "Integer-foot bounding-box midpoint per Manhattan zone, constant-speed east/west then north/south path; no transfer dwell.",
+  "fare_unit": "objective in passenger-seconds",
+  "probability": "Count of disjoint consecutive observed order pairs per distinct (time lag, origin, destination), divided by total qualifying pairs."
+}

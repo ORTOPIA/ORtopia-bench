@@ -1,0 +1,52 @@
+{
+  "assumed": "Eight selling weeks; initial stock is eight times historical median volume. A shared independent Uniform[-1,1] factor per week scales the two volume shocks. The continuous zero-to-choke price box extrapolates the fit. Historical inventories and lost demand are unobserved.",
+  "estimated": "OLS of non-featured sales on own price separately by brand. The observational association calibrates a stationary pricing scenario.",
+  "instance_id": "R001",
+  "items": [
+    {
+      "fit": {
+        "brand": "dominicks",
+        "decrease": 15.192413,
+        "intercept": 39.011271,
+        "price_max": 2.69,
+        "price_median": 1.69,
+        "price_min": 0.52,
+        "residual_abs_median": 5.51437,
+        "rows": 7169,
+        "sold_median": 7.04
+      },
+      "price_range": [
+        "0",
+        "39011271/15192413"
+      ],
+      "stock": "1408/25",
+      "width_to_mean": "1/2"
+    },
+    {
+      "fit": {
+        "brand": "minute.maid",
+        "decrease": 8.048754,
+        "intercept": 27.117212,
+        "price_max": 3.17,
+        "price_median": 2.26,
+        "price_min": 0.88,
+        "residual_abs_median": 3.006939,
+        "rows": 6865,
+        "sold_median": 6.272
+      },
+      "price_range": [
+        "0",
+        "13558606/4024377"
+      ],
+      "stock": "6272/125",
+      "width_to_mean": "3006939/6272000"
+    }
+  ],
+  "model_sha256": "e1da3f17729bd83e67b136587b509ba9f00e6926de7bb97605575495b4172901",
+  "objective_unit": "model price times thousands of published sales units",
+  "observed": "Weekly scanner prices, sales and feature flag. Sales are in thousands of published sales units.",
+  "periods": 8,
+  "problem_id": "P0515",
+  "source_rows": 28947,
+  "source_sha256": "d56ca64f98c48e6a59de610caf70f58bd3ef18c64b49189fdb2649fbeeeb4de3"
+}

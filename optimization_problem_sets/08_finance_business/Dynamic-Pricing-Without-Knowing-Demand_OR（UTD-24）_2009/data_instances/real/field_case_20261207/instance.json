@@ -1,0 +1,19 @@
+{
+  "horizon_weeks": 1,
+  "inventory": 4,
+  "max_rate": 10,
+  "price_interval_cents": [
+    149,
+    197
+  ],
+  "reference_price_cents": 166,
+  "reference_units": 336,
+  "reference_weeks": 113,
+  "store": 2,
+  "upc": "1313000698",
+  "week_range": [
+    91,
+    399
+  ],
+  "weeks": 305
+}

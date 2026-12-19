@@ -1,0 +1,26 @@
+{
+  "C": "19/8",
+  "R_agent": "57/16",
+  "R_principal": "40119/500",
+  "W_max": "16",
+  "agents": [
+    "0d33a55da925bbf1ff02af5f6059fc7f",
+    "527801b552d0077ffd170872eb49683b",
+    "579891617139df7d8671d373f0669622",
+    "669ae81880e08f269a64487cfb287169",
+    "768de2a4fc06aacecb9a586ccc30746a"
+  ],
+  "b": "19/32",
+  "category": "livros_interesse_geral",
+  "commission_fraction": "1/5",
+  "customer_market": "sao paulo, SP",
+  "eligible_orders": 6,
+  "freight_centavos": 8260,
+  "lambda_effort": "1/5",
+  "lambda_shirk": "7/10",
+  "market_month": "2017-11",
+  "n": 5,
+  "price_centavos": 31859,
+  "problem": "P0508",
+  "rho": "1"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "III-04",
+  "april_weekday_exposure_hours": 264,
+  "completed_trips": {
+    "p": 648,
+    "d": 1113
+  },
+  "distinct_remote_points": 37,
+  "hourly_corner_weights": {
+    "p": [
+      [
+        1.3154297791851932,
+        0.3535984370150341
+      ],
+      [
+        0.5655979793374133,
+        0.2199192590078204
+      ]
+    ],
+    "d": [
+      [
+        2.091706387378073,
+        0.6523380955256249
+      ],
+      [
+        1.0138848271103191,
+        0.4579797808950531
+      ]
+    ]
+  },
+  "density_definition": "lambda_r=sum(w_ij * 2*l_i(x/L)/L * 2*l_j(y/W)/W); l0(t)=1-t, l1(t)=t",
+  "parameters": {
+    "L": 6,
+    "W": 4,
+    "capacity": 30,
+    "walk_kmh": 4.5,
+    "bus_kmh": 24,
+    "stop_sec": 10,
+    "alight_sec": 2,
+    "board_sec": 3,
+    "min_headway_hours": 0.08333333333333333,
+    "max_headway_hours": 0.5,
+    "trunk_headway_hours": 0.25,
+    "feeder_to_trunk_walk_hours": 0.03333333333333333,
+    "trunk_to_feeder_walk_hours": 0.03333333333333333,
+    "value_of_time": 20,
+    "cost_stop_hour": 0.1,
+    "cost_bus_km": 0.65,
+    "cost_bus_hour": 48
+  },
+  "notes": "Observed trips restricted to one northwest rectangular quadrant relative to the actual IKEA Superstop. Each unique completed ride counts as one trip. Passenger party size and onward trunk boarding are unavailable. Cost, walking/cruise speeds, headway bounds, capacity and dwell are planning assumptions. The historical service was on demand; the decision here designs a fixed-route feeder for the measured OD market."
+}

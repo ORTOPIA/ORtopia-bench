@@ -1,0 +1,15 @@
+{
+  "elasticity_at_reference": 1,
+  "horizon_weeks": 1,
+  "inventory": 6,
+  "reference_price_cents": 325,
+  "reference_units": 624,
+  "reference_weeks": 62,
+  "store": 2,
+  "upc": "1313000612",
+  "week_range": [
+    91,
+    399
+  ],
+  "weeks": 305
+}

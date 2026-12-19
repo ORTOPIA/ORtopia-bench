@@ -1,0 +1,712 @@
+{
+  "problem_id": "P0154",
+  "case_id": "P0154-Beijing-Batong-Line1-westbound-operator-2018",
+  "units": {
+    "time": "integer seconds",
+    "distance": "metres",
+    "speed": "metres per second"
+  },
+  "counts": {
+    "common": 7,
+    "through": 5
+  },
+  "headway_min": 125,
+  "headway_max": 600,
+  "setup": 20,
+  "traction": "0.83",
+  "service_braking": "1.0",
+  "emergency_braking": "1.2",
+  "start": "Tuqiao departure",
+  "common_end": "Sihui, Batong terminal",
+  "through_end": "Pingguo yuan terminal",
+  "routes": {
+    "common": [
+      "BT-run-12",
+      "BT-dw-12",
+      "BT-run-11",
+      "BT-dw-11",
+      "BT-run-10",
+      "BT-dw-10",
+      "BT-run-09",
+      "BT-dw-09",
+      "BT-run-08",
+      "BT-dw-08",
+      "BT-run-07",
+      "BT-dw-07",
+      "BT-run-06",
+      "BT-dw-06",
+      "BT-run-05",
+      "BT-dw-05",
+      "BT-run-04",
+      "BT-dw-04",
+      "BT-run-03",
+      "BT-dw-03",
+      "BT-run-02",
+      "BT-dw-02",
+      "BT-run-01"
+    ],
+    "through": [
+      "BT-run-12",
+      "BT-dw-12",
+      "BT-run-11",
+      "BT-dw-11",
+      "BT-run-10",
+      "BT-dw-10",
+      "BT-run-09",
+      "BT-dw-09",
+      "BT-run-08",
+      "BT-dw-08",
+      "BT-run-07",
+      "BT-dw-07",
+      "BT-run-06",
+      "BT-dw-06",
+      "BT-run-05",
+      "BT-dw-05",
+      "BT-run-04",
+      "BT-dw-04",
+      "BT-run-03",
+      "BT-dw-03",
+      "BT-run-02",
+      "BT-dw-02",
+      "J-cross",
+      "L1-dw-22",
+      "L1-run-21",
+      "L1-dw-21",
+      "L1-run-20",
+      "L1-dw-20",
+      "L1-run-19",
+      "L1-dw-19",
+      "L1-run-18",
+      "L1-dw-18",
+      "L1-run-17",
+      "L1-dw-17",
+      "L1-run-16",
+      "L1-dw-16",
+      "L1-run-15",
+      "L1-dw-15",
+      "L1-run-14",
+      "L1-dw-14",
+      "L1-run-13",
+      "L1-dw-13",
+      "L1-run-12",
+      "L1-dw-12",
+      "L1-run-11",
+      "L1-dw-11",
+      "L1-run-10",
+      "L1-dw-10",
+      "L1-run-09",
+      "L1-dw-09",
+      "L1-run-08",
+      "L1-dw-08",
+      "L1-run-07",
+      "L1-dw-07",
+      "L1-run-06",
+      "L1-dw-06",
+      "L1-run-05",
+      "L1-dw-05",
+      "L1-run-04",
+      "L1-dw-04",
+      "L1-run-03",
+      "L1-dw-03",
+      "L1-run-02",
+      "L1-dw-02",
+      "L1-run-01"
+    ]
+  },
+  "sections": {
+    "BT-run-12": {
+      "name": "Tuqiao → Linhe li",
+      "source_row": "BT:12",
+      "source_table": 12,
+      "length_m": 776,
+      "duration_s": 85,
+      "vmax": "22.20",
+      "kind": "fixed"
+    },
+    "BT-dw-12": {
+      "name": "Linhe li",
+      "source_row": "BT:12",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 44,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-11": {
+      "name": "Linhe li → Liyuan",
+      "source_row": "BT:11",
+      "source_table": 12,
+      "length_m": 1257,
+      "duration_s": 115,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "BT-dw-11": {
+      "name": "Liyuan",
+      "source_row": "BT:11",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-10": {
+      "name": "Liyuan → Jiuke shu",
+      "source_row": "BT:10",
+      "source_table": 12,
+      "length_m": 1225,
+      "duration_s": 110,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "BT-dw-10": {
+      "name": "Jiuke shu",
+      "source_row": "BT:10",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 27,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-09": {
+      "name": "Jiuke shu → Guoyuan",
+      "source_row": "BT:9",
+      "source_table": 12,
+      "length_m": 990,
+      "duration_s": 100,
+      "vmax": "22.20",
+      "kind": "fixed"
+    },
+    "BT-dw-09": {
+      "name": "Guoyuan",
+      "source_row": "BT:9",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-08": {
+      "name": "Guoyuan → Tongzhou beiyuan",
+      "source_row": "BT:8",
+      "source_table": 12,
+      "length_m": 1465,
+      "duration_s": 120,
+      "vmax": "22.20",
+      "kind": "fixed"
+    },
+    "BT-dw-08": {
+      "name": "Tongzhou beiyuan",
+      "source_row": "BT:8",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 50,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-07": {
+      "name": "Tongzhou beiyuan → Bali qiao",
+      "source_row": "BT:7",
+      "source_table": 12,
+      "length_m": 1700,
+      "duration_s": 125,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "BT-dw-07": {
+      "name": "Bali qiao",
+      "source_row": "BT:7",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 45,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-06": {
+      "name": "Bali qiao → Guan zhuang",
+      "source_row": "BT:6",
+      "source_table": 12,
+      "length_m": 1763,
+      "duration_s": 132,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "BT-dw-06": {
+      "name": "Guan zhuang",
+      "source_row": "BT:6",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-05": {
+      "name": "Guanzhuang → Shuang qiao",
+      "source_row": "BT:5",
+      "source_table": 12,
+      "length_m": 1912,
+      "duration_s": 155,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "BT-dw-05": {
+      "name": "Shuang qiao",
+      "source_row": "BT:5",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 25,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-04": {
+      "name": "Shuang qiao → Communication Univ.",
+      "source_row": "BT:4",
+      "source_table": 12,
+      "length_m": 1894,
+      "duration_s": 150,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "BT-dw-04": {
+      "name": "Communication Univ.",
+      "source_row": "BT:4",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-03": {
+      "name": "Communication Univ. → Gaobei dian",
+      "source_row": "BT:3",
+      "source_table": 12,
+      "length_m": 2002,
+      "duration_s": 155,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "BT-dw-03": {
+      "name": "Gaobei dian",
+      "source_row": "BT:3",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 25,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-02": {
+      "name": "Gaobei dian → Sihui dong",
+      "source_row": "BT:2",
+      "source_table": 12,
+      "length_m": 1375,
+      "duration_s": 115,
+      "vmax": "20.33",
+      "kind": "fixed"
+    },
+    "BT-dw-02": {
+      "name": "Sihui dong",
+      "source_row": "BT:2",
+      "source_table": 12,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "BT-run-01": {
+      "name": "Sihui dong → Sihui",
+      "source_row": "BT:1",
+      "source_table": 12,
+      "length_m": 1715,
+      "duration_s": 140,
+      "vmax": "22.22",
+      "kind": "fixed"
+    },
+    "J-cross": {
+      "name": "Sihui dong → Sihui",
+      "source_row": "L1:22",
+      "source_table": 11,
+      "length_m": 1714,
+      "duration_s": 140,
+      "vmax": "22.22",
+      "kind": "junction"
+    },
+    "L1-dw-22": {
+      "name": "Sihui",
+      "source_row": "L1:22",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-21": {
+      "name": "Sihui → Dawang lu",
+      "source_row": "L1:21",
+      "source_table": 11,
+      "length_m": 1673,
+      "duration_s": 153,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-21": {
+      "name": "Dawang lu",
+      "source_row": "L1:21",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-20": {
+      "name": "Dawang lu → Guomao",
+      "source_row": "L1:20",
+      "source_table": 11,
+      "length_m": 1385,
+      "duration_s": 120,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-20": {
+      "name": "Guomao",
+      "source_row": "L1:20",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 45,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-19": {
+      "name": "Guomao → Yongan li",
+      "source_row": "L1:19",
+      "source_table": 11,
+      "length_m": 790,
+      "duration_s": 85,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-19": {
+      "name": "Yongan li",
+      "source_row": "L1:19",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 45,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-18": {
+      "name": "Yongan li → Jianguo men",
+      "source_row": "L1:18",
+      "source_table": 11,
+      "length_m": 1377,
+      "duration_s": 120,
+      "vmax": "22.20",
+      "kind": "moving"
+    },
+    "L1-dw-18": {
+      "name": "Jianguo men",
+      "source_row": "L1:18",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-17": {
+      "name": "Jianguo men → Dongdan",
+      "source_row": "L1:17",
+      "source_table": 11,
+      "length_m": 1230,
+      "duration_s": 110,
+      "vmax": "22.20",
+      "kind": "moving"
+    },
+    "L1-dw-17": {
+      "name": "Dongdan",
+      "source_row": "L1:17",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 45,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-16": {
+      "name": "Dongdan → Wangfu jing",
+      "source_row": "L1:16",
+      "source_table": 11,
+      "length_m": 774,
+      "duration_s": 85,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-16": {
+      "name": "Wangfu jing",
+      "source_row": "L1:16",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 45,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-15": {
+      "name": "Wangfu jing → Tian’anmen dong",
+      "source_row": "L1:15",
+      "source_table": 11,
+      "length_m": 852,
+      "duration_s": 90,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-15": {
+      "name": "Tian’anmen dong",
+      "source_row": "L1:15",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-14": {
+      "name": "Tian’anmen dong → Tian’anmen xi",
+      "source_row": "L1:14",
+      "source_table": 11,
+      "length_m": 925,
+      "duration_s": 90,
+      "vmax": "22.20",
+      "kind": "moving"
+    },
+    "L1-dw-14": {
+      "name": "Tian’anmen xi",
+      "source_row": "L1:14",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 28,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-13": {
+      "name": "Tian’anmen xi → Xidan",
+      "source_row": "L1:13",
+      "source_table": 11,
+      "length_m": 1217,
+      "duration_s": 105,
+      "vmax": "22.20",
+      "kind": "moving"
+    },
+    "L1-dw-13": {
+      "name": "Xidan",
+      "source_row": "L1:13",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 26,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-12": {
+      "name": "Xidan → Fuxing men",
+      "source_row": "L1:12",
+      "source_table": 11,
+      "length_m": 1590,
+      "duration_s": 120,
+      "vmax": "22.20",
+      "kind": "moving"
+    },
+    "L1-dw-12": {
+      "name": "Fuxing men",
+      "source_row": "L1:12",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 44,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-11": {
+      "name": "Fuxing men → Lishi lu",
+      "source_row": "L1:11",
+      "source_table": 11,
+      "length_m": 424,
+      "duration_s": 80,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-11": {
+      "name": "Lishi lu",
+      "source_row": "L1:11",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 50,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-10": {
+      "name": "Lishi lu → Muxi di",
+      "source_row": "L1:10",
+      "source_table": 11,
+      "length_m": 1291,
+      "duration_s": 120,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-10": {
+      "name": "Muxi di",
+      "source_row": "L1:10",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 27,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-09": {
+      "name": "Muxi di → Junbo",
+      "source_row": "L1:9",
+      "source_table": 11,
+      "length_m": 1166,
+      "duration_s": 100,
+      "vmax": "22.20",
+      "kind": "moving"
+    },
+    "L1-dw-09": {
+      "name": "Junbo",
+      "source_row": "L1:9",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-08": {
+      "name": "Junbo → Gongzhu fen",
+      "source_row": "L1:8",
+      "source_table": 11,
+      "length_m": 1172,
+      "duration_s": 100,
+      "vmax": "22.20",
+      "kind": "moving"
+    },
+    "L1-dw-08": {
+      "name": "Gongzhu fen",
+      "source_row": "L1:8",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 50,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-07": {
+      "name": "Gongzhu fen → Wanshou lu",
+      "source_row": "L1:7",
+      "source_table": 11,
+      "length_m": 1313,
+      "duration_s": 110,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-07": {
+      "name": "Wanshou lu",
+      "source_row": "L1:7",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 45,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-06": {
+      "name": "Wanshou lu → Wuke song",
+      "source_row": "L1:6",
+      "source_table": 11,
+      "length_m": 1778,
+      "duration_s": 135,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-06": {
+      "name": "Wuke song",
+      "source_row": "L1:6",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 35,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-05": {
+      "name": "Wuke song → Yuquan lu",
+      "source_row": "L1:5",
+      "source_table": 11,
+      "length_m": 1810,
+      "duration_s": 140,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-05": {
+      "name": "Yuquan lu",
+      "source_row": "L1:5",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 40,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-04": {
+      "name": "Yuquan lu → Babao shan",
+      "source_row": "L1:4",
+      "source_table": 11,
+      "length_m": 1479,
+      "duration_s": 120,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-04": {
+      "name": "Babao shan",
+      "source_row": "L1:4",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 35,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-03": {
+      "name": "Babao shan → Bajiao cun",
+      "source_row": "L1:3",
+      "source_table": 11,
+      "length_m": 1953,
+      "duration_s": 150,
+      "vmax": "22.22",
+      "kind": "moving"
+    },
+    "L1-dw-03": {
+      "name": "Bajiao cun",
+      "source_row": "L1:3",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 25,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-02": {
+      "name": "Bajiao cun → Gu cheng",
+      "source_row": "L1:2",
+      "source_table": 11,
+      "length_m": 1921,
+      "duration_s": 150,
+      "vmax": "20.33",
+      "kind": "moving"
+    },
+    "L1-dw-02": {
+      "name": "Gu cheng",
+      "source_row": "L1:2",
+      "source_table": 11,
+      "length_m": 0,
+      "duration_s": 30,
+      "vmax": "0",
+      "kind": "station"
+    },
+    "L1-run-01": {
+      "name": "Gu cheng → Pingguo yuan",
+      "source_row": "L1:1",
+      "source_table": 11,
+      "length_m": 2606,
+      "duration_s": 200,
+      "vmax": "22.22",
+      "kind": "moving"
+    }
+  }
+}

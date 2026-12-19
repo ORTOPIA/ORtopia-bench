@@ -1,0 +1,63 @@
+{
+  "deadline_seconds": 600,
+  "lines": {
+    "71": {
+      "gap_counts": {
+        "1": 1,
+        "70": 1,
+        "274": 1,
+        "308": 1,
+        "378": 1,
+        "564": 1,
+        "701": 1,
+        "830": 1,
+        "1050": 1,
+        "1178": 1,
+        "1271": 1,
+        "1407": 1,
+        "1757": 1
+      },
+      "ride_bin_counts": {
+        "270": 1,
+        "300": 2,
+        "330": 3,
+        "360": 3,
+        "390": 1,
+        "450": 1,
+        "570": 1,
+        "660": 1
+      }
+    },
+    "73": {
+      "gap_counts": {
+        "207": 1,
+        "315": 1,
+        "538": 1,
+        "551": 1,
+        "565": 1,
+        "598": 1,
+        "616": 1,
+        "655": 1,
+        "668": 1,
+        "673": 1,
+        "750": 2,
+        "752": 1,
+        "794": 1,
+        "822": 1,
+        "854": 1
+      },
+      "ride_bin_counts": {
+        "270": 2,
+        "300": 2,
+        "330": 4,
+        "360": 1,
+        "420": 3,
+        "450": 1,
+        "510": 2,
+        "660": 1,
+        "690": 1
+      }
+    }
+  },
+  "success_event": "The boarded vehicle has cleared the destination timepoint within the deadline, confirmed by its measured departure. Departure is a conservative proxy for passenger arrival."
+}

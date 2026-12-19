@@ -1,0 +1,27 @@
+{
+  "problem_id": "P0483",
+  "vehicle_count": 88,
+  "root_row0": 20435327,
+  "root_time_s": 1582911007,
+  "root_od": [
+    39,
+    155
+  ],
+  "provider": "HV0005",
+  "forecast_interval": "Weekdays, 17:00 inclusive to 18:00 exclusive local civil time, February 1\u201327, 2020",
+  "tau_s": 8,
+  "observed_within_day_gaps": 8220,
+  "observed_within_day_span_s": 68110,
+  "forecast_records": 8239,
+  "forecast_od_pairs": 2878,
+  "training_days": 19,
+  "source_month_rows": 21725100,
+  "retained_zones": 123,
+  "retained_edges": 308,
+  "training_solo_link_observations": 374772,
+  "waiting_weight": 2,
+  "capacity_in_booking_units": 3,
+  "initial_load_per_vehicle": 1,
+  "transfer_delay_s": 0,
+  "geometry": "Shortest paths on observed shared-boundary links; each link uses the lower pooled-direction median of individual training trips. An in-link position may continue or turn back; shortest-path ties favor the smallest next zone ID."
+}
