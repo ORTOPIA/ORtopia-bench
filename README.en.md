@@ -10,39 +10,27 @@ ORtopia-bench also includes two classes of problems that conventional mathematic
 
 ## How to evaluate a model
 
-### 1. Check mathematical reformulations with Lean
+### 1. Check a mathematical model with Lean
 
-[Download the 250-problem Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lean.zip) · [Setup and usage](lean/README.md) · [AST syntax](lean/whole/WHOLE_AST.md) · [Problem-specific scope](lean/whole/readiness.json)
+[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v2/ORtopia-Lean.zip) · [Setup and batch grading](lean/README.md) · [AST format](lean/whole/WHOLE_AST.md)
 
-Give the LLM the **plain statement without mathematical notation** and ask it to encode its formulation as a JSON abstract syntax tree (AST). Run [lean/evaluate.py](lean/evaluate.py) with the problem ID and model AST to invoke Lean. This check requires no numerical instance, solver code or optimal solution.
+Use [lean/evaluate.py](lean/evaluate.py) to check a model for any of the 250 problems. After [setting up Lean](lean/README.md), run the commands from the repository or extracted package root. Replace `P0543` with the same [problem ID](tools/generators/problem_index.json) in both commands.
 
-The [Lean definition of equivalence](lean/lean_equivalence/ModelJudge.lean) requires the same optimization direction and valid input domain. For every valid input, every attainable pair of public decisions and objective value in either model must also be attainable in the other. Auxiliary variables are allowed if projection preserves these pairs.
-
-**Run a Lean check first.** Follow the [setup instructions](lean/README.md) for Python 3.10 or newer, Lean 4.8.0 and mathlib v4.8.0. From the extracted root directory, check the [included P0543 model](lean/whole/examples/P0543.json).
-
-```bash
-python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json
-```
-
-Expect `"stage": "lean"` and `"whole": "equivalent"`. Adding `--validate-only` checks syntax only and cannot establish equivalence.
-
-**Check your own formulations.** Export one input or all 250 inputs. The full export requires a new directory.
+**Export the plain statement and public fields.**
 
 ```bash
 python3 lean/evaluate.py P0543 --input --lang en --out input.json
-python3 lean/evaluate.py --export-all inputs --lang en
 ```
 
-Ask the LLM to formulate the problem from `statement` and encode it as `whole-model-1` JSON using `coordinates` and the [AST syntax](lean/whole/WHOLE_AST.md). Withhold reference models and sample answers. The evaluator runs locally and does not call an LLM. Save one model as `model.json` or use `submissions/Pxxxx.json` for each exported ID. IDs are nonconsecutive. Choose the corresponding command.
+**Generate the model.** Give the LLM the `statement` from `input.json`. Ask it to encode the mathematical model as a JSON abstract syntax tree using `coordinates` and the [whole-model-1 format](lean/whole/WHOLE_AST.md). Save the output as `model.json`.
+
+**Check the model with Lean.**
 
 ```bash
 python3 lean/evaluate.py P0543 model.json --out verdict.json
-python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json
 ```
 
-Read `whole` in the single-problem report. Only `equivalent` certifies equivalence. `different` refutes it and `unknown` is inconclusive. Inspect `whole_counts`, `stage_counts` and `evaluator_errors` in the batch report. Omit `--require-all` for partial runs and check `missing` for absent IDs.
-
-All 250 problems accept new whole-model submissions within their published `reference_scope`. For instance, P0502 covers one Bellman step given the observed state and continuation value. The [Lean guide](lean/README.md) explains assumptions, conditional judgments and historical proof replay.
+Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence to the reference model. `different` means Lean proved the models differ. `unknown` means the check was inconclusive.
 
 ### 2. End-to-end problem solving
 

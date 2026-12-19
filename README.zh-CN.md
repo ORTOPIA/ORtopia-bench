@@ -10,39 +10,27 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ## 如何评测
 
-### 1. 用 Lean 检查数学模型是否为有效重构
+### 1. 用 Lean 检查数学模型
 
-[下载 250 题 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Lean.zip) · [安装与使用](lean/README.zh-CN.md) · [AST 语法](lean/whole/WHOLE_AST.md) · [逐题评测范围](lean/whole/readiness.json)
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v2/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
 
-让 LLM 读取**无符号题面**，把建立的数学模型表示成 JSON 抽象语法树（AST）。用 [lean/evaluate.py](lean/evaluate.py) 按题号读取模型并调用 Lean。检查只需要题号和模型 AST，无需实例数据、求解代码或最优解。
+全部 250 题都使用 [lean/evaluate.py](lean/evaluate.py)。按[安装说明](lean/README.zh-CN.md)配置环境后，在仓库或评测包根目录运行命令。将两条命令中的 `P0543` 替换为同一个[题号](tools/generators/problem_index.json)。
 
-[Lean 中的等价定义](lean/lean_equivalence/ModelJudge.lean)要求两个模型的优化方向、合法输入域一致，并且对任意合法输入，一方能实现的每一组业务决策和目标值，另一方也能实现。允许引入辅助变量，只要投影后的业务决策和对应目标值保持一致。
-
-**先运行一次 Lean 自测。** 按[安装说明](lean/README.zh-CN.md)配置 Python 3.10 及以上版本、Lean 4.8.0 和 mathlib v4.8.0。在解压后的根目录运行以下命令，检查[随附的 P0543 模型](lean/whole/examples/P0543.json)。
-
-```bash
-python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json
-```
-
-回执应包含 `"stage": "lean"` 和 `"whole": "equivalent"`。加上 `--validate-only` 只检查格式，无法确认模型等价。
-
-**检查自己的模型。** 以下两条命令分别导出单题和全量输入。全量导出需要新目录。
+**导出无符号题面和公开字段。**
 
 ```bash
 python3 lean/evaluate.py P0543 --input --lang zh --out input.json
-python3 lean/evaluate.py --export-all inputs --lang zh
 ```
 
-让 LLM 根据 `statement` 建模，按 `coordinates` 和 [AST 语法](lean/whole/WHOLE_AST.md)输出 `whole-model-1` JSON。不要向 LLM 提供参考模型或示例答案。评测脚本在本地运行，不调用 LLM。单题保存为 `model.json`，全量评测按导出的题号保存为 `submissions/Pxxxx.json`。题号不连续。根据评测范围任选一条命令。
+**生成数学模型。** 让 LLM 根据 `input.json` 中的 `statement` 建模，使用 `coordinates` 中的字段，按 [AST 规范](lean/whole/WHOLE_AST.md)输出 `whole-model-1` 格式的 JSON 抽象语法树，保存为 `model.json`。
+
+**运行 Lean 检查。**
 
 ```bash
 python3 lean/evaluate.py P0543 model.json --out verdict.json
-python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json
 ```
 
-单题读取 `whole`。只有 `equivalent` 表示已证等价，`different` 表示已证不等价，`unknown` 表示未判定。批量结果见 `whole_counts`、`stage_counts` 和 `evaluator_errors`。只评部分题时去掉 `--require-all`，`missing` 会列出缺交题号。
-
-全部 250 题均支持新模型的整模检查，以各题的 `reference_scope` 为准。例如 P0502 仅核验给定状态和续值下的一步 Bellman 递推。[建模指南](lean/README.zh-CN.md)另列了各题假设、条件判定和历史证明回放方法。
+查看 `verdict.json` 的 `whole` 字段。`equivalent` 表示已证明与参考模型等价，`different` 表示已证明不等价，`unknown` 表示尚未判定。
 
 ### 2. 端到端求解实验
 
