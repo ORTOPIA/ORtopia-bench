@@ -1,0 +1,38 @@
+{
+  "actual_load": 0.9,
+  "assumptions": "One shared operator is a permitted special case; class-specific service durations are pooled. Independent exponential requirements and arrivals, heavy-traffic scaling, holding and discount rates are research choices. No simultaneous multi-operator service is assumed.",
+  "class_mix": 0.8501729249011858,
+  "discount_per_min": 0.1,
+  "holding_cost": [
+    1,
+    2
+  ],
+  "incidence_matrix": [
+    [
+      1,
+      1
+    ]
+  ],
+  "initial": [
+    0,
+    0
+  ],
+  "limit_load": 1,
+  "load_sequence": "rho_r=1-0.1/r; renewal arrival rates proportional to historical PS:NE arrival mix",
+  "mu_per_minute": [
+    0.3411128620333641,
+    0.3411128620333641
+  ],
+  "observed": {
+    "calls": {
+      "NE": 1213,
+      "PS": 6883
+    },
+    "positive_services_by_class": {
+      "NE": 205,
+      "PS": 632
+    },
+    "total_service_seconds": 147224
+  },
+  "r": 1
+}

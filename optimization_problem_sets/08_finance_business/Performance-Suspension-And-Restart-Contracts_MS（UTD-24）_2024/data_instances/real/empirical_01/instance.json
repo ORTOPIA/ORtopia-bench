@@ -1,0 +1,36 @@
+{
+  "W_cap": 566.0000000000002,
+  "assumptions": "One success is one planted tree; piece-paid mean trees/day anchors the working-event intensity. Zero outside production is a scenario. Hidden effort cost uses the observed mean earnings difference as a sensitivity anchor; c and K are design values set to one fixed-pay workday, not measured work or restart charges. Poisson events, discount and CAD 1 per tree are scenario assumptions.",
+  "base_rate": 0,
+  "effort_cost": 14.150000000000006,
+  "event_reward": 1,
+  "evidence": {
+    "columns": [
+      "worker_days",
+      "mean_trees",
+      "sd_trees",
+      "mean_earnings",
+      "mean_unit_cost"
+    ],
+    "fixed_wages": [
+      60.0,
+      1037.33,
+      162.38,
+      216.7,
+      0.214
+    ],
+    "origin": "Shearer, Table 1. Canadian tree-planting experiment. Summary rows of a randomized compensation comparison; private types, effort costs and restart costs are unobserved.",
+    "piece_rate": [
+      60.0,
+      1256.0,
+      325.27,
+      230.85,
+      0.186
+    ]
+  },
+  "mu": 1256.0,
+  "r": 0.05,
+  "rho": 0.05,
+  "start_cost": 216.7,
+  "work_cost": 216.7
+}

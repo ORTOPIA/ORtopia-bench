@@ -1,0 +1,122 @@
+{
+  "K": 1,
+  "L": 1,
+  "M": 64,
+  "metadata": {
+    "instance_id": "P0452-UPPSALA-HOME-VISITS",
+    "size": "small",
+    "scale": 1125,
+    "seed": 0,
+    "generator": "code",
+    "scale_definition": "Number of states in the closed planning box"
+  },
+  "h": [
+    1
+  ],
+  "first_visit_target": [
+    2
+  ],
+  "max_visits": [
+    4
+  ],
+  "service_time": [
+    1
+  ],
+  "shift_length": 3,
+  "overtime_limit": 1,
+  "travel_time": [
+    [
+      0,
+      0.25
+    ],
+    [
+      0.25,
+      0
+    ]
+  ],
+  "gamma": 0.95,
+  "epsilon": 0.25,
+  "weights": {
+    "rejection": 4,
+    "diversion": 2.5,
+    "overtime": 1.5,
+    "travel": 1
+  },
+  "visit_count_pmf": [
+    [
+      0,
+      0.36,
+      0.4,
+      0.22,
+      0.02
+    ]
+  ],
+  "y_max": [
+    [
+      2
+    ]
+  ],
+  "x_max": [
+    [
+      [
+        [
+          2,
+          4,
+          4,
+          4
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ]
+  ],
+  "arrival_laws": [
+    [
+      {
+        "family": "finite_pmf",
+        "probabilities": [
+          0.5184,
+          0.4032,
+          0.0784
+        ]
+      }
+    ]
+  ],
+  "observed_state": {
+    "x": [
+      [
+        [
+          [
+            1,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    ],
+    "y": [
+      [
+        2
+      ]
+    ]
+  }
+}

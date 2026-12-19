@@ -1,0 +1,2218 @@
+{
+ "case": "P0455-OMIE-51-depth-points-liquidity-floor",
+ "cash": "29190701/25",
+ "cost": "501/5",
+ "states": [
+  {
+   "conditional_A": "1875214303015/5065799457",
+   "frequency": 10,
+   "price_cents": 332
+  },
+  {
+   "conditional_A": "544700677075/1688599819",
+   "frequency": 2,
+   "price_cents": 371
+  },
+  {
+   "conditional_A": "1822017056575/5065799457",
+   "frequency": 1,
+   "price_cents": 374
+  },
+  {
+   "conditional_A": "1682944207075/5065799457",
+   "frequency": 1,
+   "price_cents": 392
+  },
+  {
+   "conditional_A": "1578537037975/5065799457",
+   "frequency": 1,
+   "price_cents": 394
+  },
+  {
+   "conditional_A": "1839902128975/5065799457",
+   "frequency": 1,
+   "price_cents": 431
+  },
+  {
+   "conditional_A": "1535644522075/5065799457",
+   "frequency": 1,
+   "price_cents": 468
+  },
+  {
+   "conditional_A": "1855198464575/5065799457",
+   "frequency": 1,
+   "price_cents": 524
+  },
+  {
+   "conditional_A": "1525313528675/5065799457",
+   "frequency": 1,
+   "price_cents": 553
+  },
+  {
+   "conditional_A": "546223739525/1688599819",
+   "frequency": 1,
+   "price_cents": 841
+  },
+  {
+   "conditional_A": "528097618525/1688599819",
+   "frequency": 1,
+   "price_cents": 848
+  },
+  {
+   "conditional_A": "1662707130475/5065799457",
+   "frequency": 1,
+   "price_cents": 1032
+  },
+  {
+   "conditional_A": "1909022761075/5065799457",
+   "frequency": 1,
+   "price_cents": 1117
+  },
+  {
+   "conditional_A": "1649179060075/5065799457",
+   "frequency": 1,
+   "price_cents": 1381
+  },
+  {
+   "conditional_A": "1687196653975/5065799457",
+   "frequency": 1,
+   "price_cents": 1446
+  },
+  {
+   "conditional_A": "1893871011475/5065799457",
+   "frequency": 1,
+   "price_cents": 1520
+  },
+  {
+   "conditional_A": "1673425700675/5065799457",
+   "frequency": 1,
+   "price_cents": 1527
+  },
+  {
+   "conditional_A": "1859159581475/5065799457",
+   "frequency": 1,
+   "price_cents": 2026
+  },
+  {
+   "conditional_A": "675559908825/1688599819",
+   "frequency": 1,
+   "price_cents": 2714
+  },
+  {
+   "conditional_A": "661864593425/1688599819",
+   "frequency": 1,
+   "price_cents": 2849
+  },
+  {
+   "conditional_A": "1962960784175/5065799457",
+   "frequency": 1,
+   "price_cents": 2912
+  },
+  {
+   "conditional_A": "1942511468275/5065799457",
+   "frequency": 1,
+   "price_cents": 2980
+  },
+  {
+   "conditional_A": "1737000164875/5065799457",
+   "frequency": 1,
+   "price_cents": 3052
+  },
+  {
+   "conditional_A": "1442182836875/5065799457",
+   "frequency": 1,
+   "price_cents": 3124
+  },
+  {
+   "conditional_A": "649683330825/1688599819",
+   "frequency": 2,
+   "price_cents": 3320
+  },
+  {
+   "conditional_A": "629618678425/1688599819",
+   "frequency": 1,
+   "price_cents": 3349
+  },
+  {
+   "conditional_A": "2092090648675/5065799457",
+   "frequency": 1,
+   "price_cents": 3461
+  },
+  {
+   "conditional_A": "1689054368275/5065799457",
+   "frequency": 1,
+   "price_cents": 3694
+  },
+  {
+   "conditional_A": "1755914279575/5065799457",
+   "frequency": 1,
+   "price_cents": 3695
+  },
+  {
+   "conditional_A": "1665298510825/5065799457",
+   "frequency": 2,
+   "price_cents": 4000
+  },
+  {
+   "conditional_A": "2040673385375/5065799457",
+   "frequency": 1,
+   "price_cents": 4154
+  },
+  {
+   "conditional_A": "1714898252575/5065799457",
+   "frequency": 1,
+   "price_cents": 4250
+  },
+  {
+   "conditional_A": "1890619660775/5065799457",
+   "frequency": 1,
+   "price_cents": 4520
+  },
+  {
+   "conditional_A": "483894549225/1688599819",
+   "frequency": 1,
+   "price_cents": 4538
+  },
+  {
+   "conditional_A": "1820349893675/5065799457",
+   "frequency": 1,
+   "price_cents": 4840
+  },
+  {
+   "conditional_A": "1823419217075/5065799457",
+   "frequency": 1,
+   "price_cents": 4901
+  },
+  {
+   "conditional_A": "1475455312475/5065799457",
+   "frequency": 1,
+   "price_cents": 4978
+  },
+  {
+   "conditional_A": "1459424825275/5065799457",
+   "frequency": 1,
+   "price_cents": 4984
+  },
+  {
+   "conditional_A": "1511375654075/5065799457",
+   "frequency": 1,
+   "price_cents": 4997
+  },
+  {
+   "conditional_A": "630869617075/1688599819",
+   "frequency": 2,
+   "price_cents": 5000
+  },
+  {
+   "conditional_A": "657365918725/1688599819",
+   "frequency": 1,
+   "price_cents": 5020
+  },
+  {
+   "conditional_A": "1944315502325/5065799457",
+   "frequency": 2,
+   "price_cents": 5024
+  },
+  {
+   "conditional_A": "557660060525/1688599819",
+   "frequency": 1,
+   "price_cents": 5890
+  },
+  {
+   "conditional_A": "636557619525/1688599819",
+   "frequency": 1,
+   "price_cents": 6478
+  },
+  {
+   "conditional_A": "544064013125/1688599819",
+   "frequency": 2,
+   "price_cents": 6489
+  },
+  {
+   "conditional_A": "1571563784675/5065799457",
+   "frequency": 1,
+   "price_cents": 6500
+  },
+  {
+   "conditional_A": "1442981512675/5065799457",
+   "frequency": 1,
+   "price_cents": 6510
+  },
+  {
+   "conditional_A": "1455107962075/5065799457",
+   "frequency": 1,
+   "price_cents": 6518
+  },
+  {
+   "conditional_A": "1822745273675/5065799457",
+   "frequency": 1,
+   "price_cents": 6520
+  },
+  {
+   "conditional_A": "1687940840275/5065799457",
+   "frequency": 1,
+   "price_cents": 6704
+  },
+  {
+   "conditional_A": "635288391825/1688599819",
+   "frequency": 1,
+   "price_cents": 6939
+  },
+  {
+   "conditional_A": "614827422725/1688599819",
+   "frequency": 1,
+   "price_cents": 6998
+  },
+  {
+   "conditional_A": "1544703913975/5065799457",
+   "frequency": 1,
+   "price_cents": 7020
+  },
+  {
+   "conditional_A": "2067107374775/5065799457",
+   "frequency": 1,
+   "price_cents": 7130
+  },
+  {
+   "conditional_A": "694724027825/1688599819",
+   "frequency": 1,
+   "price_cents": 7198
+  },
+  {
+   "conditional_A": "2033788717975/5065799457",
+   "frequency": 1,
+   "price_cents": 7459
+  },
+  {
+   "conditional_A": "1466267735375/5065799457",
+   "frequency": 1,
+   "price_cents": 7500
+  },
+  {
+   "conditional_A": "1535244752575/5065799457",
+   "frequency": 1,
+   "price_cents": 7520
+  },
+  {
+   "conditional_A": "471342758025/1688599819",
+   "frequency": 1,
+   "price_cents": 7615
+  },
+  {
+   "conditional_A": "2082464026475/5065799457",
+   "frequency": 1,
+   "price_cents": 7623
+  },
+  {
+   "conditional_A": "1432175003975/5065799457",
+   "frequency": 1,
+   "price_cents": 7713
+  },
+  {
+   "conditional_A": "1595149861475/5065799457",
+   "frequency": 1,
+   "price_cents": 7820
+  },
+  {
+   "conditional_A": "584847299825/1688599819",
+   "frequency": 1,
+   "price_cents": 7878
+  },
+  {
+   "conditional_A": "1885206425675/5065799457",
+   "frequency": 1,
+   "price_cents": 7990
+  },
+  {
+   "conditional_A": "494258452125/1688599819",
+   "frequency": 1,
+   "price_cents": 8020
+  },
+  {
+   "conditional_A": "1458948662575/5065799457",
+   "frequency": 1,
+   "price_cents": 8058
+  },
+  {
+   "conditional_A": "1459508339875/5065799457",
+   "frequency": 1,
+   "price_cents": 8066
+  },
+  {
+   "conditional_A": "1413894154375/5065799457",
+   "frequency": 1,
+   "price_cents": 8150
+  },
+  {
+   "conditional_A": "572453258425/1688599819",
+   "frequency": 1,
+   "price_cents": 8278
+  },
+  {
+   "conditional_A": "2013457984175/5065799457",
+   "frequency": 1,
+   "price_cents": 8290
+  },
+  {
+   "conditional_A": "650821136325/1688599819",
+   "frequency": 1,
+   "price_cents": 8299
+  },
+  {
+   "conditional_A": "1838653186475/5065799457",
+   "frequency": 1,
+   "price_cents": 8300
+  },
+  {
+   "conditional_A": "5215573620325/15197398371",
+   "frequency": 3,
+   "price_cents": 8320
+  },
+  {
+   "conditional_A": "1433138443075/5065799457",
+   "frequency": 1,
+   "price_cents": 8379
+  },
+  {
+   "conditional_A": "1451328332975/5065799457",
+   "frequency": 1,
+   "price_cents": 8410
+  },
+  {
+   "conditional_A": "1633281667525/5065799457",
+   "frequency": 2,
+   "price_cents": 8453
+  },
+  {
+   "conditional_A": "1358992907975/5065799457",
+   "frequency": 1,
+   "price_cents": 8478
+  },
+  {
+   "conditional_A": "1951961727925/5065799457",
+   "frequency": 2,
+   "price_cents": 8490
+  },
+  {
+   "conditional_A": "1632892984750/5065799457",
+   "frequency": 4,
+   "price_cents": 8499
+  },
+  {
+   "conditional_A": "1467545487175/5065799457",
+   "frequency": 1,
+   "price_cents": 8538
+  },
+  {
+   "conditional_A": "1492730857775/5065799457",
+   "frequency": 1,
+   "price_cents": 8562
+  },
+  {
+   "conditional_A": "1367950010675/5065799457",
+   "frequency": 1,
+   "price_cents": 8595
+  },
+  {
+   "conditional_A": "476513433925/1688599819",
+   "frequency": 1,
+   "price_cents": 8603
+  },
+  {
+   "conditional_A": "1829067134675/5065799457",
+   "frequency": 1,
+   "price_cents": 8722
+  },
+  {
+   "conditional_A": "1463037317275/5065799457",
+   "frequency": 1,
+   "price_cents": 8760
+  },
+  {
+   "conditional_A": "555203501225/1688599819",
+   "frequency": 1,
+   "price_cents": 8763
+  },
+  {
+   "conditional_A": "2004464627075/5065799457",
+   "frequency": 2,
+   "price_cents": 8779
+  },
+  {
+   "conditional_A": "1873886960375/5065799457",
+   "frequency": 1,
+   "price_cents": 8780
+  },
+  {
+   "conditional_A": "1477881120275/5065799457",
+   "frequency": 1,
+   "price_cents": 8878
+  },
+  {
+   "conditional_A": "1727980480175/5065799457",
+   "frequency": 1,
+   "price_cents": 8892
+  },
+  {
+   "conditional_A": "1965710291975/5065799457",
+   "frequency": 1,
+   "price_cents": 8909
+  },
+  {
+   "conditional_A": "1431863604575/5065799457",
+   "frequency": 1,
+   "price_cents": 8918
+  },
+  {
+   "conditional_A": "1823491510075/5065799457",
+   "frequency": 1,
+   "price_cents": 8924
+  },
+  {
+   "conditional_A": "603219217025/1688599819",
+   "frequency": 1,
+   "price_cents": 8950
+  },
+  {
+   "conditional_A": "511756271425/1688599819",
+   "frequency": 1,
+   "price_cents": 8953
+  },
+  {
+   "conditional_A": "1523363883575/5065799457",
+   "frequency": 1,
+   "price_cents": 8999
+  },
+  {
+   "conditional_A": "1716323962250/5065799457",
+   "frequency": 4,
+   "price_cents": 9000
+  },
+  {
+   "conditional_A": "4740204309025/15197398371",
+   "frequency": 3,
+   "price_cents": 9020
+  },
+  {
+   "conditional_A": "1525234330075/5065799457",
+   "frequency": 1,
+   "price_cents": 9182
+  },
+  {
+   "conditional_A": "1415897102075/5065799457",
+   "frequency": 1,
+   "price_cents": 9198
+  },
+  {
+   "conditional_A": "1832752621025/5065799457",
+   "frequency": 2,
+   "price_cents": 9200
+  },
+  {
+   "conditional_A": "481226613825/1688599819",
+   "frequency": 1,
+   "price_cents": 9228
+  },
+  {
+   "conditional_A": "1420890498275/5065799457",
+   "frequency": 1,
+   "price_cents": 9237
+  },
+  {
+   "conditional_A": "467690450925/1688599819",
+   "frequency": 1,
+   "price_cents": 9252
+  },
+  {
+   "conditional_A": "661366634925/1688599819",
+   "frequency": 1,
+   "price_cents": 9268
+  },
+  {
+   "conditional_A": "1993521732775/5065799457",
+   "frequency": 1,
+   "price_cents": 9273
+  },
+  {
+   "conditional_A": "1400704997875/5065799457",
+   "frequency": 1,
+   "price_cents": 9300
+  },
+  {
+   "conditional_A": "1611806168675/5065799457",
+   "frequency": 1,
+   "price_cents": 9323
+  },
+  {
+   "conditional_A": "2017550631175/5065799457",
+   "frequency": 1,
+   "price_cents": 9339
+  },
+  {
+   "conditional_A": "1590249475075/5065799457",
+   "frequency": 1,
+   "price_cents": 9396
+  },
+  {
+   "conditional_A": "1431255695975/5065799457",
+   "frequency": 1,
+   "price_cents": 9399
+  },
+  {
+   "conditional_A": "500128535825/1688599819",
+   "frequency": 1,
+   "price_cents": 9401
+  },
+  {
+   "conditional_A": "1471575228475/5065799457",
+   "frequency": 1,
+   "price_cents": 9450
+  },
+  {
+   "conditional_A": "1543633330175/5065799457",
+   "frequency": 1,
+   "price_cents": 9490
+  },
+  {
+   "conditional_A": "597755646575/1688599819",
+   "frequency": 2,
+   "price_cents": 9500
+  },
+  {
+   "conditional_A": "1467405001375/5065799457",
+   "frequency": 1,
+   "price_cents": 9509
+  },
+  {
+   "conditional_A": "509936537925/1688599819",
+   "frequency": 1,
+   "price_cents": 9533
+  },
+  {
+   "conditional_A": "1532914436275/5065799457",
+   "frequency": 1,
+   "price_cents": 9572
+  },
+  {
+   "conditional_A": "1540279258675/5065799457",
+   "frequency": 1,
+   "price_cents": 9574
+  },
+  {
+   "conditional_A": "1943989374575/5065799457",
+   "frequency": 1,
+   "price_cents": 9597
+  },
+  {
+   "conditional_A": "2027988229775/5065799457",
+   "frequency": 1,
+   "price_cents": 9598
+  },
+  {
+   "conditional_A": "1995570430075/5065799457",
+   "frequency": 1,
+   "price_cents": 9611
+  },
+  {
+   "conditional_A": "651681099325/1688599819",
+   "frequency": 1,
+   "price_cents": 9663
+  },
+  {
+   "conditional_A": "1831487763275/5065799457",
+   "frequency": 1,
+   "price_cents": 9673
+  },
+  {
+   "conditional_A": "1624161797675/5065799457",
+   "frequency": 1,
+   "price_cents": 9680
+  },
+  {
+   "conditional_A": "1376137678475/5065799457",
+   "frequency": 1,
+   "price_cents": 9700
+  },
+  {
+   "conditional_A": "591402224825/1688599819",
+   "frequency": 1,
+   "price_cents": 9702
+  },
+  {
+   "conditional_A": "549680639725/1688599819",
+   "frequency": 1,
+   "price_cents": 9731
+  },
+  {
+   "conditional_A": "1428215937175/5065799457",
+   "frequency": 1,
+   "price_cents": 9769
+  },
+  {
+   "conditional_A": "1735429464575/5065799457",
+   "frequency": 1,
+   "price_cents": 9795
+  },
+  {
+   "conditional_A": "1286127066875/5065799457",
+   "frequency": 1,
+   "price_cents": 9841
+  },
+  {
+   "conditional_A": "486082653325/1688599819",
+   "frequency": 2,
+   "price_cents": 9878
+  },
+  {
+   "conditional_A": "472990606825/1688599819",
+   "frequency": 1,
+   "price_cents": 9880
+  },
+  {
+   "conditional_A": "1314826416775/5065799457",
+   "frequency": 2,
+   "price_cents": 9896
+  },
+  {
+   "conditional_A": "510439675625/1688599819",
+   "frequency": 1,
+   "price_cents": 9900
+  },
+  {
+   "conditional_A": "1554482783075/5065799457",
+   "frequency": 1,
+   "price_cents": 9912
+  },
+  {
+   "conditional_A": "1431017776475/5065799457",
+   "frequency": 1,
+   "price_cents": 9925
+  },
+  {
+   "conditional_A": "494339808725/1688599819",
+   "frequency": 1,
+   "price_cents": 9932
+  },
+  {
+   "conditional_A": "1489926320975/5065799457",
+   "frequency": 1,
+   "price_cents": 9939
+  },
+  {
+   "conditional_A": "1595942386975/5065799457",
+   "frequency": 1,
+   "price_cents": 9947
+  },
+  {
+   "conditional_A": "1708977995375/5065799457",
+   "frequency": 1,
+   "price_cents": 9954
+  },
+  {
+   "conditional_A": "5167150258325/15197398371",
+   "frequency": 3,
+   "price_cents": 10000
+  },
+  {
+   "conditional_A": "1432915953275/5065799457",
+   "frequency": 1,
+   "price_cents": 10009
+  },
+  {
+   "conditional_A": "1669010540575/5065799457",
+   "frequency": 1,
+   "price_cents": 10013
+  },
+  {
+   "conditional_A": "428782142525/1688599819",
+   "frequency": 1,
+   "price_cents": 10017
+  },
+  {
+   "conditional_A": "492182887725/1688599819",
+   "frequency": 1,
+   "price_cents": 10020
+  },
+  {
+   "conditional_A": "1593346528775/5065799457",
+   "frequency": 1,
+   "price_cents": 10037
+  },
+  {
+   "conditional_A": "667146622125/1688599819",
+   "frequency": 1,
+   "price_cents": 10095
+  },
+  {
+   "conditional_A": "1756040198875/5065799457",
+   "frequency": 1,
+   "price_cents": 10100
+  },
+  {
+   "conditional_A": "16544326525/49182519",
+   "frequency": 1,
+   "price_cents": 10149
+  },
+  {
+   "conditional_A": "1696039490575/5065799457",
+   "frequency": 1,
+   "price_cents": 10151
+  },
+  {
+   "conditional_A": "465034384525/1688599819",
+   "frequency": 1,
+   "price_cents": 10171
+  },
+  {
+   "conditional_A": "1516126706875/5065799457",
+   "frequency": 1,
+   "price_cents": 10173
+  },
+  {
+   "conditional_A": "16229905925/49182519",
+   "frequency": 1,
+   "price_cents": 10180
+  },
+  {
+   "conditional_A": "1526928252175/5065799457",
+   "frequency": 1,
+   "price_cents": 10200
+  },
+  {
+   "conditional_A": "523119759925/1688599819",
+   "frequency": 1,
+   "price_cents": 10201
+  },
+  {
+   "conditional_A": "493215167025/1688599819",
+   "frequency": 1,
+   "price_cents": 10228
+  },
+  {
+   "conditional_A": "548362964925/1688599819",
+   "frequency": 1,
+   "price_cents": 10245
+  },
+  {
+   "conditional_A": "560674139125/1688599819",
+   "frequency": 1,
+   "price_cents": 10266
+  },
+  {
+   "conditional_A": "605612762725/1688599819",
+   "frequency": 2,
+   "price_cents": 10267
+  },
+  {
+   "conditional_A": "1487955311675/5065799457",
+   "frequency": 1,
+   "price_cents": 10300
+  },
+  {
+   "conditional_A": "1407386165875/5065799457",
+   "frequency": 1,
+   "price_cents": 10323
+  },
+  {
+   "conditional_A": "537181287925/1688599819",
+   "frequency": 1,
+   "price_cents": 10348
+  },
+  {
+   "conditional_A": "552864768725/1688599819",
+   "frequency": 1,
+   "price_cents": 10350
+  },
+  {
+   "conditional_A": "1594215528400/5065799457",
+   "frequency": 4,
+   "price_cents": 10400
+  },
+  {
+   "conditional_A": "1482742123175/5065799457",
+   "frequency": 1,
+   "price_cents": 10405
+  },
+  {
+   "conditional_A": "596065069375/1688599819",
+   "frequency": 2,
+   "price_cents": 10409
+  },
+  {
+   "conditional_A": "438775732625/1688599819",
+   "frequency": 1,
+   "price_cents": 10431
+  },
+  {
+   "conditional_A": "1459441010275/5065799457",
+   "frequency": 1,
+   "price_cents": 10452
+  },
+  {
+   "conditional_A": "541577889225/1688599819",
+   "frequency": 1,
+   "price_cents": 10459
+  },
+  {
+   "conditional_A": "1468592009275/5065799457",
+   "frequency": 1,
+   "price_cents": 10481
+  },
+  {
+   "conditional_A": "483136551725/1688599819",
+   "frequency": 1,
+   "price_cents": 10499
+  },
+  {
+   "conditional_A": "554165152550/1688599819",
+   "frequency": 4,
+   "price_cents": 10500
+  },
+  {
+   "conditional_A": "2039098908575/5065799457",
+   "frequency": 1,
+   "price_cents": 10544
+  },
+  {
+   "conditional_A": "681540266325/1688599819",
+   "frequency": 3,
+   "price_cents": 10557
+  },
+  {
+   "conditional_A": "1632683631775/5065799457",
+   "frequency": 1,
+   "price_cents": 10559
+  },
+  {
+   "conditional_A": "1880583342275/5065799457",
+   "frequency": 1,
+   "price_cents": 10560
+  },
+  {
+   "conditional_A": "539156289525/1688599819",
+   "frequency": 1,
+   "price_cents": 10572
+  },
+  {
+   "conditional_A": "1573905430475/5065799457",
+   "frequency": 1,
+   "price_cents": 10640
+  },
+  {
+   "conditional_A": "1593790645175/5065799457",
+   "frequency": 1,
+   "price_cents": 10654
+  },
+  {
+   "conditional_A": "1800960263675/5065799457",
+   "frequency": 1,
+   "price_cents": 10670
+  },
+  {
+   "conditional_A": "549506057525/1688599819",
+   "frequency": 1,
+   "price_cents": 10681
+  },
+  {
+   "conditional_A": "1946873541575/5065799457",
+   "frequency": 1,
+   "price_cents": 10687
+  },
+  {
+   "conditional_A": "1762820311175/5065799457",
+   "frequency": 1,
+   "price_cents": 10716
+  },
+  {
+   "conditional_A": "1978495147175/5065799457",
+   "frequency": 1,
+   "price_cents": 10729
+  },
+  {
+   "conditional_A": "525415224525/1688599819",
+   "frequency": 1,
+   "price_cents": 10731
+  },
+  {
+   "conditional_A": "1516343801675/5065799457",
+   "frequency": 1,
+   "price_cents": 10743
+  },
+  {
+   "conditional_A": "1473630076075/5065799457",
+   "frequency": 1,
+   "price_cents": 10761
+  },
+  {
+   "conditional_A": "5197974698725/15197398371",
+   "frequency": 3,
+   "price_cents": 10774
+  },
+  {
+   "conditional_A": "600884908425/1688599819",
+   "frequency": 1,
+   "price_cents": 10799
+  },
+  {
+   "conditional_A": "534692250725/1688599819",
+   "frequency": 1,
+   "price_cents": 10802
+  },
+  {
+   "conditional_A": "490793783125/1688599819",
+   "frequency": 1,
+   "price_cents": 10806
+  },
+  {
+   "conditional_A": "605270288125/1688599819",
+   "frequency": 1,
+   "price_cents": 10836
+  },
+  {
+   "conditional_A": "626386641825/1688599819",
+   "frequency": 1,
+   "price_cents": 10850
+  },
+  {
+   "conditional_A": "1990175214275/5065799457",
+   "frequency": 1,
+   "price_cents": 10895
+  },
+  {
+   "conditional_A": "1582722640825/5065799457",
+   "frequency": 2,
+   "price_cents": 10900
+  },
+  {
+   "conditional_A": "1651357129475/5065799457",
+   "frequency": 1,
+   "price_cents": 10905
+  },
+  {
+   "conditional_A": "1458029246675/5065799457",
+   "frequency": 1,
+   "price_cents": 10955
+  },
+  {
+   "conditional_A": "1884607364875/5065799457",
+   "frequency": 1,
+   "price_cents": 10969
+  },
+  {
+   "conditional_A": "545852024025/1688599819",
+   "frequency": 1,
+   "price_cents": 10978
+  },
+  {
+   "conditional_A": "1342450651075/5065799457",
+   "frequency": 1,
+   "price_cents": 10987
+  },
+  {
+   "conditional_A": "1764069631325/5065799457",
+   "frequency": 2,
+   "price_cents": 10990
+  },
+  {
+   "conditional_A": "515138504825/1688599819",
+   "frequency": 1,
+   "price_cents": 10997
+  },
+  {
+   "conditional_A": "589434776225/1688599819",
+   "frequency": 1,
+   "price_cents": 10999
+  },
+  {
+   "conditional_A": "1511760209675/5065799457",
+   "frequency": 1,
+   "price_cents": 11010
+  },
+  {
+   "conditional_A": "548618040525/1688599819",
+   "frequency": 1,
+   "price_cents": 11094
+  },
+  {
+   "conditional_A": "1604886865375/5065799457",
+   "frequency": 1,
+   "price_cents": 11099
+  },
+  {
+   "conditional_A": "1716724891675/5065799457",
+   "frequency": 1,
+   "price_cents": 11110
+  },
+  {
+   "conditional_A": "517886502025/1688599819",
+   "frequency": 1,
+   "price_cents": 11150
+  },
+  {
+   "conditional_A": "548184606225/1688599819",
+   "frequency": 1,
+   "price_cents": 11160
+  },
+  {
+   "conditional_A": "570577201125/1688599819",
+   "frequency": 1,
+   "price_cents": 11173
+  },
+  {
+   "conditional_A": "475104799425/1688599819",
+   "frequency": 1,
+   "price_cents": 11209
+  },
+  {
+   "conditional_A": "1671226159175/5065799457",
+   "frequency": 1,
+   "price_cents": 11220
+  },
+  {
+   "conditional_A": "1924369270175/5065799457",
+   "frequency": 1,
+   "price_cents": 11235
+  },
+  {
+   "conditional_A": "1630533940075/5065799457",
+   "frequency": 1,
+   "price_cents": 11253
+  },
+  {
+   "conditional_A": "2039028341975/5065799457",
+   "frequency": 1,
+   "price_cents": 11278
+  },
+  {
+   "conditional_A": "567410012425/1688599819",
+   "frequency": 1,
+   "price_cents": 11291
+  },
+  {
+   "conditional_A": "1661436607975/5065799457",
+   "frequency": 1,
+   "price_cents": 11387
+  },
+  {
+   "conditional_A": "1554976587425/5065799457",
+   "frequency": 2,
+   "price_cents": 11408
+  },
+  {
+   "conditional_A": "460290237325/1688599819",
+   "frequency": 1,
+   "price_cents": 11410
+  },
+  {
+   "conditional_A": "1474329591775/5065799457",
+   "frequency": 1,
+   "price_cents": 11428
+  },
+  {
+   "conditional_A": "501438657625/1688599819",
+   "frequency": 1,
+   "price_cents": 11432
+  },
+  {
+   "conditional_A": "533030159125/1688599819",
+   "frequency": 1,
+   "price_cents": 11453
+  },
+  {
+   "conditional_A": "1419845270975/5065799457",
+   "frequency": 1,
+   "price_cents": 11460
+  },
+  {
+   "conditional_A": "588998860225/1688599819",
+   "frequency": 1,
+   "price_cents": 11500
+  },
+  {
+   "conditional_A": "1908283430275/5065799457",
+   "frequency": 1,
+   "price_cents": 11506
+  },
+  {
+   "conditional_A": "1827940658675/5065799457",
+   "frequency": 1,
+   "price_cents": 11528
+  },
+  {
+   "conditional_A": "1829397308675/5065799457",
+   "frequency": 1,
+   "price_cents": 11531
+  },
+  {
+   "conditional_A": "1411579861225/5065799457",
+   "frequency": 2,
+   "price_cents": 11570
+  },
+  {
+   "conditional_A": "1574630950075/5065799457",
+   "frequency": 1,
+   "price_cents": 11579
+  },
+  {
+   "conditional_A": "1874653805675/5065799457",
+   "frequency": 1,
+   "price_cents": 11588
+  },
+  {
+   "conditional_A": "597468254925/1688599819",
+   "frequency": 1,
+   "price_cents": 11589
+  },
+  {
+   "conditional_A": "1675914306275/5065799457",
+   "frequency": 2,
+   "price_cents": 11600
+  },
+  {
+   "conditional_A": "650645475125/1688599819",
+   "frequency": 1,
+   "price_cents": 11628
+  },
+  {
+   "conditional_A": "2062051612375/5065799457",
+   "frequency": 1,
+   "price_cents": 11649
+  },
+  {
+   "conditional_A": "1756697525675/5065799457",
+   "frequency": 1,
+   "price_cents": 11671
+  },
+  {
+   "conditional_A": "1849597483475/5065799457",
+   "frequency": 1,
+   "price_cents": 11686
+  },
+  {
+   "conditional_A": "688077064125/1688599819",
+   "frequency": 1,
+   "price_cents": 11692
+  },
+  {
+   "conditional_A": "1984004521175/5065799457",
+   "frequency": 1,
+   "price_cents": 11727
+  },
+  {
+   "conditional_A": "591290548325/1688599819",
+   "frequency": 2,
+   "price_cents": 11733
+  },
+  {
+   "conditional_A": "1626753339875/5065799457",
+   "frequency": 1,
+   "price_cents": 11734
+  },
+  {
+   "conditional_A": "1782127397675/5065799457",
+   "frequency": 1,
+   "price_cents": 11750
+  },
+  {
+   "conditional_A": "1524630845375/5065799457",
+   "frequency": 1,
+   "price_cents": 11774
+  },
+  {
+   "conditional_A": "558689858125/1688599819",
+   "frequency": 1,
+   "price_cents": 11796
+  },
+  {
+   "conditional_A": "2021300911475/5065799457",
+   "frequency": 1,
+   "price_cents": 11871
+  },
+  {
+   "conditional_A": "631879507125/1688599819",
+   "frequency": 1,
+   "price_cents": 11916
+  },
+  {
+   "conditional_A": "1789436327875/5065799457",
+   "frequency": 1,
+   "price_cents": 11954
+  },
+  {
+   "conditional_A": "1703990749475/5065799457",
+   "frequency": 1,
+   "price_cents": 11955
+  },
+  {
+   "conditional_A": "657724902025/1688599819",
+   "frequency": 2,
+   "price_cents": 11980
+  },
+  {
+   "conditional_A": "1961706122975/5065799457",
+   "frequency": 1,
+   "price_cents": 11981
+  },
+  {
+   "conditional_A": "1783394035775/5065799457",
+   "frequency": 1,
+   "price_cents": 11992
+  },
+  {
+   "conditional_A": "1784790963125/5065799457",
+   "frequency": 2,
+   "price_cents": 12000
+  },
+  {
+   "conditional_A": "605796732225/1688599819",
+   "frequency": 1,
+   "price_cents": 12004
+  },
+  {
+   "conditional_A": "1938313726675/5065799457",
+   "frequency": 1,
+   "price_cents": 12028
+  },
+  {
+   "conditional_A": "1780335502375/5065799457",
+   "frequency": 1,
+   "price_cents": 12047
+  },
+  {
+   "conditional_A": "1631773387375/5065799457",
+   "frequency": 1,
+   "price_cents": 12064
+  },
+  {
+   "conditional_A": "643622479925/1688599819",
+   "frequency": 3,
+   "price_cents": 12076
+  },
+  {
+   "conditional_A": "1924284137075/5065799457",
+   "frequency": 1,
+   "price_cents": 12086
+  },
+  {
+   "conditional_A": "581512758225/1688599819",
+   "frequency": 1,
+   "price_cents": 12090
+  },
+  {
+   "conditional_A": "664541916125/1688599819",
+   "frequency": 1,
+   "price_cents": 12100
+  },
+  {
+   "conditional_A": "5052129721525/15197398371",
+   "frequency": 3,
+   "price_cents": 12106
+  },
+  {
+   "conditional_A": "574034856625/1688599819",
+   "frequency": 1,
+   "price_cents": 12122
+  },
+  {
+   "conditional_A": "672288704525/1688599819",
+   "frequency": 1,
+   "price_cents": 12128
+  },
+  {
+   "conditional_A": "1569277275775/5065799457",
+   "frequency": 1,
+   "price_cents": 12140
+  },
+  {
+   "conditional_A": "1910335040875/5065799457",
+   "frequency": 1,
+   "price_cents": 12171
+  },
+  {
+   "conditional_A": "1909143501175/5065799457",
+   "frequency": 1,
+   "price_cents": 12176
+  },
+  {
+   "conditional_A": "1784483286275/5065799457",
+   "frequency": 3,
+   "price_cents": 12200
+  },
+  {
+   "conditional_A": "1549219528975/5065799457",
+   "frequency": 1,
+   "price_cents": 12203
+  },
+  {
+   "conditional_A": "708335828625/1688599819",
+   "frequency": 1,
+   "price_cents": 12211
+  },
+  {
+   "conditional_A": "1882042689775/5065799457",
+   "frequency": 1,
+   "price_cents": 12254
+  },
+  {
+   "conditional_A": "1688525334575/5065799457",
+   "frequency": 1,
+   "price_cents": 12276
+  },
+  {
+   "conditional_A": "1582058462375/5065799457",
+   "frequency": 1,
+   "price_cents": 12280
+  },
+  {
+   "conditional_A": "1927163448575/5065799457",
+   "frequency": 1,
+   "price_cents": 12290
+  },
+  {
+   "conditional_A": "1908724525475/5065799457",
+   "frequency": 1,
+   "price_cents": 12298
+  },
+  {
+   "conditional_A": "1815635850575/5065799457",
+   "frequency": 1,
+   "price_cents": 12328
+  },
+  {
+   "conditional_A": "506123351925/1688599819",
+   "frequency": 1,
+   "price_cents": 12376
+  },
+  {
+   "conditional_A": "533801859925/1688599819",
+   "frequency": 1,
+   "price_cents": 12410
+  },
+  {
+   "conditional_A": "1974586145975/5065799457",
+   "frequency": 1,
+   "price_cents": 12448
+  },
+  {
+   "conditional_A": "1535291257475/5065799457",
+   "frequency": 1,
+   "price_cents": 12500
+  },
+  {
+   "conditional_A": "706214406725/1688599819",
+   "frequency": 1,
+   "price_cents": 12501
+  },
+  {
+   "conditional_A": "1750713283775/5065799457",
+   "frequency": 1,
+   "price_cents": 12528
+  },
+  {
+   "conditional_A": "628498676425/1688599819",
+   "frequency": 1,
+   "price_cents": 12531
+  },
+  {
+   "conditional_A": "1475227211875/5065799457",
+   "frequency": 1,
+   "price_cents": 12533
+  },
+  {
+   "conditional_A": "532205155725/1688599819",
+   "frequency": 2,
+   "price_cents": 12548
+  },
+  {
+   "conditional_A": "599803534625/1688599819",
+   "frequency": 1,
+   "price_cents": 12560
+  },
+  {
+   "conditional_A": "632303122525/1688599819",
+   "frequency": 1,
+   "price_cents": 12580
+  },
+  {
+   "conditional_A": "1566668793275/5065799457",
+   "frequency": 1,
+   "price_cents": 12584
+  },
+  {
+   "conditional_A": "1844534168075/5065799457",
+   "frequency": 1,
+   "price_cents": 12604
+  },
+  {
+   "conditional_A": "19437449225/49182519",
+   "frequency": 1,
+   "price_cents": 12631
+  },
+  {
+   "conditional_A": "1554573419075/5065799457",
+   "frequency": 1,
+   "price_cents": 12646
+  },
+  {
+   "conditional_A": "1465777114075/5065799457",
+   "frequency": 1,
+   "price_cents": 12656
+  },
+  {
+   "conditional_A": "1597950945475/5065799457",
+   "frequency": 1,
+   "price_cents": 12661
+  },
+  {
+   "conditional_A": "1719774037775/5065799457",
+   "frequency": 1,
+   "price_cents": 12669
+  },
+  {
+   "conditional_A": "613369801625/1688599819",
+   "frequency": 1,
+   "price_cents": 12674
+  },
+  {
+   "conditional_A": "632510074725/1688599819",
+   "frequency": 1,
+   "price_cents": 12691
+  },
+  {
+   "conditional_A": "599516628525/1688599819",
+   "frequency": 1,
+   "price_cents": 12751
+  },
+  {
+   "conditional_A": "1595621114725/5065799457",
+   "frequency": 2,
+   "price_cents": 12774
+  },
+  {
+   "conditional_A": "612501098725/1688599819",
+   "frequency": 1,
+   "price_cents": 12799
+  },
+  {
+   "conditional_A": "1579134264475/5065799457",
+   "frequency": 1,
+   "price_cents": 12800
+  },
+  {
+   "conditional_A": "1880162316475/5065799457",
+   "frequency": 1,
+   "price_cents": 12802
+  },
+  {
+   "conditional_A": "1697734060075/5065799457",
+   "frequency": 1,
+   "price_cents": 12832
+  },
+  {
+   "conditional_A": "1699535342675/5065799457",
+   "frequency": 1,
+   "price_cents": 12870
+  },
+  {
+   "conditional_A": "664127903825/1688599819",
+   "frequency": 1,
+   "price_cents": 12886
+  },
+  {
+   "conditional_A": "542023947825/1688599819",
+   "frequency": 1,
+   "price_cents": 12934
+  },
+  {
+   "conditional_A": "1504367549075/5065799457",
+   "frequency": 1,
+   "price_cents": 12957
+  },
+  {
+   "conditional_A": "1780073844875/5065799457",
+   "frequency": 1,
+   "price_cents": 12974
+  },
+  {
+   "conditional_A": "659052287825/1688599819",
+   "frequency": 1,
+   "price_cents": 12981
+  },
+  {
+   "conditional_A": "1602079091575/5065799457",
+   "frequency": 1,
+   "price_cents": 12988
+  },
+  {
+   "conditional_A": "1670139498275/5065799457",
+   "frequency": 1,
+   "price_cents": 13000
+  },
+  {
+   "conditional_A": "1536019042975/5065799457",
+   "frequency": 1,
+   "price_cents": 13004
+  },
+  {
+   "conditional_A": "2042768371775/5065799457",
+   "frequency": 1,
+   "price_cents": 13028
+  },
+  {
+   "conditional_A": "507642368125/1688599819",
+   "frequency": 1,
+   "price_cents": 13037
+  },
+  {
+   "conditional_A": "1548451280975/5065799457",
+   "frequency": 1,
+   "price_cents": 13038
+  },
+  {
+   "conditional_A": "1870080248375/5065799457",
+   "frequency": 1,
+   "price_cents": 13053
+  },
+  {
+   "conditional_A": "1702134923425/5065799457",
+   "frequency": 2,
+   "price_cents": 13098
+  },
+  {
+   "conditional_A": "2038187153575/5065799457",
+   "frequency": 1,
+   "price_cents": 13099
+  },
+  {
+   "conditional_A": "1676513259175/5065799457",
+   "frequency": 1,
+   "price_cents": 13122
+  },
+  {
+   "conditional_A": "1765748932975/5065799457",
+   "frequency": 1,
+   "price_cents": 13125
+  },
+  {
+   "conditional_A": "1548644853575/5065799457",
+   "frequency": 1,
+   "price_cents": 13163
+  },
+  {
+   "conditional_A": "1604271349825/5065799457",
+   "frequency": 2,
+   "price_cents": 13177
+  },
+  {
+   "conditional_A": "596461116325/1688599819",
+   "frequency": 1,
+   "price_cents": 13179
+  },
+  {
+   "conditional_A": "526184551525/1688599819",
+   "frequency": 1,
+   "price_cents": 13200
+  },
+  {
+   "conditional_A": "2061118924775/5065799457",
+   "frequency": 1,
+   "price_cents": 13218
+  },
+  {
+   "conditional_A": "1747254872975/5065799457",
+   "frequency": 1,
+   "price_cents": 13228
+  },
+  {
+   "conditional_A": "1476400624375/5065799457",
+   "frequency": 1,
+   "price_cents": 13262
+  },
+  {
+   "conditional_A": "1850571820475/5065799457",
+   "frequency": 1,
+   "price_cents": 13312
+  },
+  {
+   "conditional_A": "1615000116575/5065799457",
+   "frequency": 1,
+   "price_cents": 13334
+  },
+  {
+   "conditional_A": "511216339825/1688599819",
+   "frequency": 1,
+   "price_cents": 13348
+  },
+  {
+   "conditional_A": "1508381105375/5065799457",
+   "frequency": 1,
+   "price_cents": 13350
+  },
+  {
+   "conditional_A": "1710702129475/5065799457",
+   "frequency": 1,
+   "price_cents": 13358
+  },
+  {
+   "conditional_A": "2085381858275/5065799457",
+   "frequency": 1,
+   "price_cents": 13361
+  },
+  {
+   "conditional_A": "601353949725/1688599819",
+   "frequency": 1,
+   "price_cents": 13385
+  },
+  {
+   "conditional_A": "565823882425/1688599819",
+   "frequency": 1,
+   "price_cents": 13398
+  },
+  {
+   "conditional_A": "1759733184275/5065799457",
+   "frequency": 1,
+   "price_cents": 13400
+  },
+  {
+   "conditional_A": "623000092425/1688599819",
+   "frequency": 1,
+   "price_cents": 13402
+  },
+  {
+   "conditional_A": "590736481825/1688599819",
+   "frequency": 1,
+   "price_cents": 13405
+  },
+  {
+   "conditional_A": "629068927925/1688599819",
+   "frequency": 1,
+   "price_cents": 13411
+  },
+  {
+   "conditional_A": "1782397039775/5065799457",
+   "frequency": 1,
+   "price_cents": 13419
+  },
+  {
+   "conditional_A": "1723995841075/5065799457",
+   "frequency": 1,
+   "price_cents": 13422
+  },
+  {
+   "conditional_A": "1779703316275/5065799457",
+   "frequency": 2,
+   "price_cents": 13428
+  },
+  {
+   "conditional_A": "555936142225/1688599819",
+   "frequency": 1,
+   "price_cents": 13486
+  },
+  {
+   "conditional_A": "1686268282375/5065799457",
+   "frequency": 1,
+   "price_cents": 13500
+  },
+  {
+   "conditional_A": "1765605102275/5065799457",
+   "frequency": 3,
+   "price_cents": 13501
+  },
+  {
+   "conditional_A": "1586978486575/5065799457",
+   "frequency": 1,
+   "price_cents": 13520
+  },
+  {
+   "conditional_A": "545787499825/1688599819",
+   "frequency": 1,
+   "price_cents": 13521
+  },
+  {
+   "conditional_A": "1842240106175/5065799457",
+   "frequency": 1,
+   "price_cents": 13574
+  },
+  {
+   "conditional_A": "1960392332575/5065799457",
+   "frequency": 1,
+   "price_cents": 13598
+  },
+  {
+   "conditional_A": "1593199892675/5065799457",
+   "frequency": 1,
+   "price_cents": 13600
+  },
+  {
+   "conditional_A": "1890863514775/5065799457",
+   "frequency": 1,
+   "price_cents": 13623
+  },
+  {
+   "conditional_A": "1666025271275/5065799457",
+   "frequency": 1,
+   "price_cents": 13632
+  },
+  {
+   "conditional_A": "1945260652375/5065799457",
+   "frequency": 1,
+   "price_cents": 13710
+  },
+  {
+   "conditional_A": "523518666225/1688599819",
+   "frequency": 1,
+   "price_cents": 13750
+  },
+  {
+   "conditional_A": "632640310025/1688599819",
+   "frequency": 1,
+   "price_cents": 13820
+  },
+  {
+   "conditional_A": "1675938044275/5065799457",
+   "frequency": 1,
+   "price_cents": 13836
+  },
+  {
+   "conditional_A": "1691626488475/5065799457",
+   "frequency": 1,
+   "price_cents": 13857
+  },
+  {
+   "conditional_A": "1738609277575/5065799457",
+   "frequency": 1,
+   "price_cents": 13866
+  },
+  {
+   "conditional_A": "666288169725/1688599819",
+   "frequency": 2,
+   "price_cents": 13870
+  },
+  {
+   "conditional_A": "1873438581925/5065799457",
+   "frequency": 2,
+   "price_cents": 13900
+  },
+  {
+   "conditional_A": "5391034126325/15197398371",
+   "frequency": 3,
+   "price_cents": 13910
+  },
+  {
+   "conditional_A": "1799590041575/5065799457",
+   "frequency": 1,
+   "price_cents": 13920
+  },
+  {
+   "conditional_A": "1768644645275/5065799457",
+   "frequency": 2,
+   "price_cents": 13931
+  },
+  {
+   "conditional_A": "1889772861575/5065799457",
+   "frequency": 1,
+   "price_cents": 13933
+  },
+  {
+   "conditional_A": "551662115325/1688599819",
+   "frequency": 1,
+   "price_cents": 13943
+  },
+  {
+   "conditional_A": "1719446561275/5065799457",
+   "frequency": 1,
+   "price_cents": 13968
+  },
+  {
+   "conditional_A": "1831741328275/5065799457",
+   "frequency": 1,
+   "price_cents": 13983
+  },
+  {
+   "conditional_A": "1903344901225/5065799457",
+   "frequency": 2,
+   "price_cents": 13998
+  },
+  {
+   "conditional_A": "1738374271375/5065799457",
+   "frequency": 1,
+   "price_cents": 14000
+  },
+  {
+   "conditional_A": "1712939948500/5065799457",
+   "frequency": 4,
+   "price_cents": 14001
+  },
+  {
+   "conditional_A": "677449669425/1688599819",
+   "frequency": 1,
+   "price_cents": 14010
+  },
+  {
+   "conditional_A": "666356470425/1688599819",
+   "frequency": 1,
+   "price_cents": 14022
+  },
+  {
+   "conditional_A": "1819924066325/5065799457",
+   "frequency": 2,
+   "price_cents": 14026
+  },
+  {
+   "conditional_A": "2131436383675/5065799457",
+   "frequency": 1,
+   "price_cents": 14030
+  },
+  {
+   "conditional_A": "5769242077225/15197398371",
+   "frequency": 3,
+   "price_cents": 14050
+  },
+  {
+   "conditional_A": "649416062525/1688599819",
+   "frequency": 1,
+   "price_cents": 14060
+  },
+  {
+   "conditional_A": "1951518960275/5065799457",
+   "frequency": 1,
+   "price_cents": 14080
+  },
+  {
+   "conditional_A": "667317427825/1688599819",
+   "frequency": 1,
+   "price_cents": 14100
+  },
+  {
+   "conditional_A": "1561996939075/5065799457",
+   "frequency": 1,
+   "price_cents": 14131
+  },
+  {
+   "conditional_A": "646022823325/1688599819",
+   "frequency": 1,
+   "price_cents": 14156
+  },
+  {
+   "conditional_A": "1520111453875/5065799457",
+   "frequency": 1,
+   "price_cents": 14166
+  },
+  {
+   "conditional_A": "1760771937575/5065799457",
+   "frequency": 1,
+   "price_cents": 14175
+  },
+  {
+   "conditional_A": "2043068441675/5065799457",
+   "frequency": 1,
+   "price_cents": 14191
+  },
+  {
+   "conditional_A": "1755963374075/5065799457",
+   "frequency": 1,
+   "price_cents": 14236
+  },
+  {
+   "conditional_A": "1773326749975/5065799457",
+   "frequency": 3,
+   "price_cents": 14260
+  },
+  {
+   "conditional_A": "1896923826175/5065799457",
+   "frequency": 1,
+   "price_cents": 14318
+  },
+  {
+   "conditional_A": "1825891745575/5065799457",
+   "frequency": 1,
+   "price_cents": 14341
+  },
+  {
+   "conditional_A": "1618356184225/5065799457",
+   "frequency": 2,
+   "price_cents": 14390
+  },
+  {
+   "conditional_A": "2021630761775/5065799457",
+   "frequency": 1,
+   "price_cents": 14406
+  },
+  {
+   "conditional_A": "1734367674625/5065799457",
+   "frequency": 2,
+   "price_cents": 14408
+  },
+  {
+   "conditional_A": "1984649331575/5065799457",
+   "frequency": 1,
+   "price_cents": 14414
+  },
+  {
+   "conditional_A": "577147232125/1688599819",
+   "frequency": 1,
+   "price_cents": 14426
+  },
+  {
+   "conditional_A": "2008105712575/5065799457",
+   "frequency": 1,
+   "price_cents": 14436
+  },
+  {
+   "conditional_A": "2009926201375/5065799457",
+   "frequency": 1,
+   "price_cents": 14466
+  },
+  {
+   "conditional_A": "1985525047975/5065799457",
+   "frequency": 1,
+   "price_cents": 14526
+  },
+  {
+   "conditional_A": "2176375978375/5065799457",
+   "frequency": 1,
+   "price_cents": 14543
+  },
+  {
+   "conditional_A": "666818929825/1688599819",
+   "frequency": 1,
+   "price_cents": 14547
+  },
+  {
+   "conditional_A": "1875555741775/5065799457",
+   "frequency": 1,
+   "price_cents": 14561
+  },
+  {
+   "conditional_A": "2135459327275/5065799457",
+   "frequency": 1,
+   "price_cents": 14562
+  },
+  {
+   "conditional_A": "653405988725/1688599819",
+   "frequency": 1,
+   "price_cents": 14626
+  },
+  {
+   "conditional_A": "657480940125/1688599819",
+   "frequency": 1,
+   "price_cents": 14650
+  },
+  {
+   "conditional_A": "546712958125/1688599819",
+   "frequency": 1,
+   "price_cents": 14689
+  },
+  {
+   "conditional_A": "631129386325/1688599819",
+   "frequency": 1,
+   "price_cents": 14698
+  },
+  {
+   "conditional_A": "1962513754475/5065799457",
+   "frequency": 1,
+   "price_cents": 14720
+  },
+  {
+   "conditional_A": "1593629442575/5065799457",
+   "frequency": 1,
+   "price_cents": 14722
+  },
+  {
+   "conditional_A": "2081182498175/5065799457",
+   "frequency": 1,
+   "price_cents": 14724
+  },
+  {
+   "conditional_A": "1999668148375/5065799457",
+   "frequency": 3,
+   "price_cents": 14748
+  },
+  {
+   "conditional_A": "1917336671875/5065799457",
+   "frequency": 2,
+   "price_cents": 14780
+  },
+  {
+   "conditional_A": "2084908608875/5065799457",
+   "frequency": 1,
+   "price_cents": 14858
+  },
+  {
+   "conditional_A": "2089164616475/5065799457",
+   "frequency": 1,
+   "price_cents": 14885
+  },
+  {
+   "conditional_A": "697250614225/1688599819",
+   "frequency": 1,
+   "price_cents": 14907
+  },
+  {
+   "conditional_A": "2175746058175/5065799457",
+   "frequency": 1,
+   "price_cents": 14915
+  },
+  {
+   "conditional_A": "730908077025/1688599819",
+   "frequency": 1,
+   "price_cents": 14973
+  },
+  {
+   "conditional_A": "5831764300625/15197398371",
+   "frequency": 3,
+   "price_cents": 15000
+  },
+  {
+   "conditional_A": "668247741625/1688599819",
+   "frequency": 1,
+   "price_cents": 15040
+  },
+  {
+   "conditional_A": "1985962258775/5065799457",
+   "frequency": 1,
+   "price_cents": 15080
+  },
+  {
+   "conditional_A": "712393084425/1688599819",
+   "frequency": 1,
+   "price_cents": 15082
+  },
+  {
+   "conditional_A": "1756527043675/5065799457",
+   "frequency": 2,
+   "price_cents": 15124
+  },
+  {
+   "conditional_A": "1981971037775/5065799457",
+   "frequency": 1,
+   "price_cents": 15149
+  },
+  {
+   "conditional_A": "2019459166375/5065799457",
+   "frequency": 1,
+   "price_cents": 15163
+  },
+  {
+   "conditional_A": "1884547804075/5065799457",
+   "frequency": 1,
+   "price_cents": 15170
+  },
+  {
+   "conditional_A": "1926401242975/5065799457",
+   "frequency": 1,
+   "price_cents": 15228
+  },
+  {
+   "conditional_A": "1793929931275/5065799457",
+   "frequency": 1,
+   "price_cents": 15277
+  },
+  {
+   "conditional_A": "718473357325/1688599819",
+   "frequency": 1,
+   "price_cents": 15300
+  },
+  {
+   "conditional_A": "2281507480175/5065799457",
+   "frequency": 1,
+   "price_cents": 15325
+  },
+  {
+   "conditional_A": "2153206719275/5065799457",
+   "frequency": 1,
+   "price_cents": 15412
+  },
+  {
+   "conditional_A": "719550199325/1688599819",
+   "frequency": 1,
+   "price_cents": 15443
+  },
+  {
+   "conditional_A": "1998673094575/5065799457",
+   "frequency": 1,
+   "price_cents": 15469
+  },
+  {
+   "conditional_A": "2216105297875/5065799457",
+   "frequency": 1,
+   "price_cents": 15484
+  },
+  {
+   "conditional_A": "610632432575/1688599819",
+   "frequency": 2,
+   "price_cents": 15595
+  },
+  {
+   "conditional_A": "1966815080075/5065799457",
+   "frequency": 1,
+   "price_cents": 15611
+  },
+  {
+   "conditional_A": "667466006125/1688599819",
+   "frequency": 1,
+   "price_cents": 15700
+  },
+  {
+   "conditional_A": "2142579432475/5065799457",
+   "frequency": 1,
+   "price_cents": 15794
+  },
+  {
+   "conditional_A": "2111450714075/5065799457",
+   "frequency": 1,
+   "price_cents": 15824
+  },
+  {
+   "conditional_A": "2099474893075/5065799457",
+   "frequency": 1,
+   "price_cents": 15896
+  },
+  {
+   "conditional_A": "709976879725/1688599819",
+   "frequency": 1,
+   "price_cents": 15938
+  },
+  {
+   "conditional_A": "2212124435275/5065799457",
+   "frequency": 1,
+   "price_cents": 15982
+  },
+  {
+   "conditional_A": "593715385025/1688599819",
+   "frequency": 1,
+   "price_cents": 16087
+  },
+  {
+   "conditional_A": "741699156025/1688599819",
+   "frequency": 1,
+   "price_cents": 16120
+  },
+  {
+   "conditional_A": "1798985154175/5065799457",
+   "frequency": 1,
+   "price_cents": 16126
+  },
+  {
+   "conditional_A": "2205468515875/5065799457",
+   "frequency": 1,
+   "price_cents": 16207
+  },
+  {
+   "conditional_A": "2226949247875/5065799457",
+   "frequency": 1,
+   "price_cents": 16501
+  },
+  {
+   "conditional_A": "725401076825/1688599819",
+   "frequency": 1,
+   "price_cents": 16508
+  },
+  {
+   "conditional_A": "2050103737475/5065799457",
+   "frequency": 1,
+   "price_cents": 16820
+  }
+ ],
+ "xi": "18343000/1688599819"
+}

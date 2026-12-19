@@ -1,0 +1,50 @@
+{
+  "actions": [
+    "forecast_low",
+    "forecast_high"
+  ],
+  "initial_state": 1,
+  "instance_id": "empirical_01",
+  "model_sha256": "5fe7db48fb5d68af383d891fdb0b687b2d65207866eaef1a22cdb51b9b72a0b8",
+  "opponent": [
+    "pass"
+  ],
+  "problem_id": "IV-05",
+  "reward": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "source_sha256": "4a0509b6a1d2a6df144002813076106dbda04fe9f54b8d392ef303474ee40abb",
+  "states": [
+    "low",
+    "high"
+  ],
+  "threshold": "93/518",
+  "threshold_for_value_decision": "1/2",
+  "transition_counts": [
+    [
+      12,
+      3
+    ],
+    [
+      3,
+      12
+    ]
+  ],
+  "transition_for_each_action": [
+    [
+      "4/5",
+      "1/5"
+    ],
+    [
+      "1/5",
+      "4/5"
+    ]
+  ]
+}

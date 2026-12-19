@@ -1,0 +1,114 @@
+{
+  "abandon_count": [
+    1386,
+    112
+  ],
+  "arrival_rates": [
+    "305926498440/559312513949",
+    "53913822840/559312513949"
+  ],
+  "class_factor": [
+    "16785/25519",
+    "13240/23133"
+  ],
+  "classes": [
+    "PS",
+    "NE"
+  ],
+  "discount_per_minute": "1/10",
+  "holding_costs": [
+    "1",
+    "1"
+  ],
+  "id": "P0505-REAL01",
+  "model_sha256": "880880c36c6345a8d153f816eee67157269113e5e7683d4e9cf94eaacff6e3cb",
+  "native_index_n": 1,
+  "primitive_laws": "Independent exponential interarrival and potential service intervals with the tabulated rates; full sequence multiplies all rates by n; zero second-order drift.",
+  "problem_id": "P0505",
+  "queue_exposure_seconds": [
+    613491,
+    138686
+  ],
+  "raw_class_arrivals": [
+    6883,
+    1213
+  ],
+  "selected_server_class_service_moments": [
+    [
+      [
+        632,
+        106928,
+        34054998
+      ],
+      [
+        205,
+        40296,
+        15575074
+      ]
+    ],
+    [
+      [
+        487,
+        97224,
+        38558000
+      ],
+      [
+        126,
+        29103,
+        12293475
+      ]
+    ]
+  ],
+  "selected_service_moments_n_sum_seconds_sumsquares": [
+    [
+      1119,
+      204152,
+      72612998
+    ],
+    [
+      331,
+      69399,
+      27868549
+    ]
+  ],
+  "server_factor": [
+    "1058020184895429/1955950561487029",
+    "897930376591600/1955950561487029"
+  ],
+  "service_rates": [
+    [
+      "17758868803469775765/49913902378587493051",
+      "15071761371090006000/49913902378587493051"
+    ],
+    [
+      "4669395749338493320/15082334779626480619",
+      "1080781653279344000/4113364030807221987"
+    ]
+  ],
+  "unit": "minute",
+  "weekday_dates": [
+    "991201",
+    "991202",
+    "991205",
+    "991206",
+    "991207",
+    "991208",
+    "991209",
+    "991212",
+    "991213",
+    "991214",
+    "991215",
+    "991216",
+    "991219",
+    "991220",
+    "991221",
+    "991222",
+    "991223",
+    "991226",
+    "991227",
+    "991228",
+    "991229",
+    "991230"
+  ],
+  "window_minutes": 3960
+}

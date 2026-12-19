@@ -1,0 +1,28 @@
+{
+  "instance_id": "P0468-USBANK-FIRST-CONTACT-20020701",
+  "size": "empirical 2 x 2",
+  "I": 2,
+  "J": 2,
+  "lambda": [
+    550,
+    1850
+  ],
+  "mu": [
+    1671,
+    1992
+  ],
+  "epsilon": 17,
+  "theta_numerator": [
+    17568,
+    17629,
+    16830,
+    16592
+  ],
+  "theta_denominator": 18666,
+  "payoff_family": "independent Bernoulli",
+  "compatibility": "complete bipartite",
+  "alpha": 49,
+  "beta": 2,
+  "H0": 4,
+  "seed": 20020701
+}

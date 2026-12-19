@@ -1,0 +1,65 @@
+{
+  "topic": "P0023",
+  "instance": "I011",
+  "domain": "Conditional replanning of the second reported UK cataract theatre session for its eight known attendees. A single room and a full-time overtime-eligible NHS nursing resource are valued at its basic minute rate.",
+  "L": 240,
+  "n": 8,
+  "k": 8,
+  "p": [
+    16,
+    32,
+    16,
+    15,
+    20,
+    20,
+    23,
+    17
+  ],
+  "W": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+  ],
+  "c_idle": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "c_overtime": 1.5,
+  "M": 481,
+  "big_M_note": "The published native formulation uses M=481 minutes (2L+1).",
+  "actual_gaps_not_forced": [
+    3,
+    4,
+    10,
+    5,
+    0,
+    2,
+    0
+  ],
+  "baseline_wait_reference": "Policy for this replanning exercise only: limit each ready attendee's queue to the longest published anaesthetic-room-to-theatre interval in the previous session. This interval can include preparation. It is not a contractual guarantee or a measured queue-only statistic.",
+  "baseline_previous_week_waits": [
+    1,
+    2,
+    11,
+    2,
+    6,
+    1,
+    8,
+    9
+  ],
+  "attendance_scope": "The list enumerates theatre entrants only. Condition on all eight known entrants; no non-attendance rate or future realization claimed.",
+  "service_scope": "Elapsed theatre entry to exit; intervening time is separate. Prices measure nursing time only, not whole theatre operating costs.",
+  "pay_scope": "One full-time, bands 1–7, non-public-holiday NHS employee with an approved, paid extension beyond contracted weekly hours, no time off in lieu. Cost unit is the employee's basic wage per minute."
+}

@@ -1,0 +1,91 @@
+{
+  "abandon_count": [
+    1386,
+    112
+  ],
+  "abandonment_penalty": [
+    "1",
+    "1"
+  ],
+  "abandonment_rates": [
+    "27720/204497",
+    "3360/69343"
+  ],
+  "arrival_rates": [
+    "6883/3960",
+    "1213/3960"
+  ],
+  "classes": [
+    "PS",
+    "NE"
+  ],
+  "diffusion_start": [
+    0,
+    0
+  ],
+  "discount_per_minute": "1/10",
+  "holding_costs": [
+    "1",
+    "1"
+  ],
+  "id": "P0507-REAL01",
+  "initial_population": [
+    8,
+    2
+  ],
+  "model_sha256": "341187afede72738772d2fcb5723473270c83a07bb01b5d7101e2beccbb1ed96",
+  "number_of_servers": 8,
+  "primitive_laws": "Independent Poisson arrivals, independent exponential service and patience. Preemptive resume, two classes share eight scheduled positions in the counterfactual staffing scenario.",
+  "problem_id": "P0507",
+  "queue_exposure_seconds": [
+    613491,
+    138686
+  ],
+  "raw_class_arrivals": [
+    6883,
+    1213
+  ],
+  "selected_server_class_service_moments": [],
+  "selected_service_moments_n_sum_seconds_sumsquares": [
+    [
+      5487,
+      1104802,
+      479950998
+    ],
+    [
+      1098,
+      338314,
+      382125050
+    ]
+  ],
+  "service_rates": [
+    "164610/552401",
+    "32940/169157"
+  ],
+  "unit": "minute",
+  "weekday_dates": [
+    "991201",
+    "991202",
+    "991205",
+    "991206",
+    "991207",
+    "991208",
+    "991209",
+    "991212",
+    "991213",
+    "991214",
+    "991215",
+    "991216",
+    "991219",
+    "991220",
+    "991221",
+    "991222",
+    "991223",
+    "991226",
+    "991227",
+    "991228",
+    "991229",
+    "991230"
+  ],
+  "window_minutes": 3960
+}

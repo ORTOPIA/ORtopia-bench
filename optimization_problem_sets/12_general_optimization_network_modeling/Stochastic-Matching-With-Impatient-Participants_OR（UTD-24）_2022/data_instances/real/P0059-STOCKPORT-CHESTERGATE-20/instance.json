@@ -1,0 +1,34 @@
+{
+  "problem_id": "P0059",
+  "instance_id": "P0059-STOCKPORT-CHESTERGATE-20",
+  "types": [
+    "taxi",
+    "hiring_party"
+  ],
+  "time_unit": "hour",
+  "empty_initial_pool": true,
+  "arrival_rates": [
+    "8",
+    "15/2"
+  ],
+  "patience_hazards": [
+    "6/11",
+    "1350/587"
+  ],
+  "match_rewards": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "observation_hours": 4,
+  "hires": 27,
+  "empty_departures": 5,
+  "unserved_party_departures": 3,
+  "taxi_minutes_estimated": 550,
+  "party_seconds_observed": 4696
+}

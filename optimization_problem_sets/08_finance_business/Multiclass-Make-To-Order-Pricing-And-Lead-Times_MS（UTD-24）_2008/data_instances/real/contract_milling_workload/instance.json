@@ -1,0 +1,161 @@
+{
+  "problem": "P0485",
+  "case": "contract_milling_workload",
+  "year_seconds": 7200000,
+  "class_definition": "One monitored setup-plus-production service block for a series of the indicated product; not time per component or a claim that the entire customer lot was observed.",
+  "sample_rule": "Use every product seen as a new product in at least two sessions. Count consecutive timestamps at most four seconds apart. Repeated timestamps contribute zero; longer gaps are not charged. No imputation.",
+  "duration_model": "Each class draws from its two measured work requirements with equal mass; population moments of this empirical law.",
+  "classes": [
+    {
+      "product": 5,
+      "durations_seconds": [
+        33547,
+        14386
+      ],
+      "m_workyears": "47933/14400000",
+      "scv": "367143921/2297572489"
+    },
+    {
+      "product": 4,
+      "durations_seconds": [
+        37796,
+        26633
+      ],
+      "m_workyears": "64429/14400000",
+      "scv": "124612569/4151096041"
+    }
+  ],
+  "session_audit": [
+    {
+      "file": "Data_from_2021-11-26.csv",
+      "sha256": "826ee148e4e414c2bb1b49caf3db7d50a0ce0642c58e841f68a6c3b8f4874602",
+      "rows": 12388,
+      "used": false,
+      "product": 9,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2021-12-07.csv",
+      "sha256": "478a73afb34cbc279eced1a8d4f5c50eef3a18958ec7a365f3b17e8d9f61d23d",
+      "rows": 13410,
+      "used": false,
+      "product": 10,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2021-12-17.csv",
+      "sha256": "afff7e277e9d5ba764d23faf9c7ec6a3e5ca5e5b13b756e3d1b78eba76436720",
+      "rows": 15396,
+      "used": false,
+      "product": 11,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2022-01-20.csv",
+      "sha256": "57a85015e6b8b2420486c4c457e11b04381f837b93d2c75341a165653d537360",
+      "rows": 18135,
+      "used": true,
+      "product": 5,
+      "monitored_seconds": 33547,
+      "omitted_gaps_seconds": [
+        1743,
+        108
+      ]
+    },
+    {
+      "file": "Data_from_2022-01-21.csv",
+      "sha256": "5fd019cf319994f77c375e921410d7d943f74de2c057cd0ffd25b5215df104b1",
+      "rows": 20538,
+      "used": true,
+      "product": 4,
+      "monitored_seconds": 37796,
+      "omitted_gaps_seconds": [
+        1802
+      ]
+    },
+    {
+      "file": "Data_from_2022-02-14.csv",
+      "sha256": "f6c896d92ab3719462505155053e954de4b29d4a59444333cc8ef860f0acaabe",
+      "rows": 7526,
+      "used": false,
+      "product": 6,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2022-02-16.csv",
+      "sha256": "2ecf9095d78298e6b411673a1dc0b4cd9b06f94254c8077d63b6a133d6c43086",
+      "rows": 11582,
+      "used": false,
+      "product": 12,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2022-02-18.csv",
+      "sha256": "303a4bbc9e89361707dbd149647345e2093c58e20d41b6c8ec2542ec0a12bfd6",
+      "rows": 7818,
+      "used": true,
+      "product": 5,
+      "monitored_seconds": 14386,
+      "omitted_gaps_seconds": []
+    },
+    {
+      "file": "Data_from_2022-02-22.csv",
+      "sha256": "0ca8ab0a15e7660dea1c2c55fb938ba3d9f2f7ca83a0120189fc1ef255879de5",
+      "rows": 25422,
+      "used": false,
+      "product": 1,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2022-03-02.csv",
+      "sha256": "923e9a3c2e86e84920fa6bff5ece92b371f2c17237e3c7a185c1ecbe7297da99",
+      "rows": 15398,
+      "used": true,
+      "product": 4,
+      "monitored_seconds": 26633,
+      "omitted_gaps_seconds": [
+        1802
+      ]
+    },
+    {
+      "file": "Data_from_2022-03-15.csv",
+      "sha256": "48249f1dc88a1799eace285ab72c72bc854397b35e14ab7c1f922b1900831dda",
+      "rows": 17828,
+      "used": false,
+      "product": 13,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2022-04-05.csv",
+      "sha256": "dbfe8c6f5d10c37ba2e2a0d1fd7c8db9cbb03fde65587d76c59b823efca1124e",
+      "rows": 8287,
+      "used": false,
+      "product": 8,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    },
+    {
+      "file": "Data_from_2022-04.csv",
+      "sha256": "cc3e6f18d01915bfd32e8e9591d6d4161655cadbb6c65d8785d75ab1b003ccdc",
+      "rows": 16318,
+      "used": false,
+      "product": 14,
+      "monitored_seconds": null,
+      "omitted_gaps_seconds": null
+    }
+  ],
+  "price_at_unconstrained_peak": "1",
+  "expedite_fee_per_order": "1/20",
+  "guarantee_workyears": "1/50",
+  "max_drift": "2",
+  "arrival_design": "Equal nominal order counts for both classes and full nominal utilization. Independent Poisson model; the sessions do not measure arrivals.",
+  "inverse_price": "p_i=2-lambda_i/a_i, 0<=lambda_i<=2*a_i; a_i=1/(m_1+m_2). Different goods, demand independent of the guarantee. Revenue at lambda has unique peak at a.",
+  "scenario_inputs": "The working year, pricing, demand curve, expediting, five-workday guarantee and drift limit are planning assumptions, not historical firm behavior."
+}

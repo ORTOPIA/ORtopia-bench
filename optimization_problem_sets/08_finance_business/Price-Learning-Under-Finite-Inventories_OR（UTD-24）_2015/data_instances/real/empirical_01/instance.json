@@ -1,0 +1,39 @@
+{
+  "C": 3,
+  "S": 8,
+  "T": 4,
+  "assumed": "One category buyer per offered unit. Four seasons of eight buyers and three units each; independent potential purchases. Widened price interval and coefficient rectangle (+/-0.125) define the scenario. No historical physical stocks or category nonbuyer conversions observed.",
+  "beta_l": [
+    3.95282602,
+    -2.11837259
+  ],
+  "beta_u": [
+    4.20282602,
+    -1.86837259
+  ],
+  "environment": {
+    "beta_true": [
+      4.07782602,
+      -1.99337259
+    ]
+  },
+  "estimated": "Logistic maximum likelihood with own price only. Observational brand-choice association conditional on buying one of these two brands.",
+  "h": {
+    "family": "logit"
+  },
+  "instance_id": "R001",
+  "model_sha256": "74e8dc72cea530bb3d8a9197940ebddbc0334bb6d01a461799752d68a0cd206d",
+  "objective_unit": "model revenue in published price units",
+  "observed": "1,070 actual category purchases with net Citrus Hill price and Citrus Hill versus Minute Maid choice.",
+  "observed_price": 1.86,
+  "observed_price_range": [
+    1.39,
+    2.09
+  ],
+  "p_h": 4.18,
+  "p_l": 0.695,
+  "problem_id": "P0517",
+  "purchases_CH": 653,
+  "source_rows": 1070,
+  "source_sha256": "9c42d598b2222ba93bc431778d5165019eb71ae93ee6277b264e2da305fba6f7"
+}

@@ -1,0 +1,119 @@
+{
+  "K": 192,
+  "T": 120,
+  "case_id": "P0012-Ontario-fig7-one-recovery-pair-20261213",
+  "case_keys": [
+    "fig7-row01",
+    "fig7-row02",
+    "fig7-row03",
+    "fig7-row04",
+    "fig7-row05",
+    "fig7-row06",
+    "fig7-row07",
+    "fig7-row08",
+    "fig7-row09",
+    "fig7-row11",
+    "fig7-row12",
+    "fig7-row13",
+    "fig7-row14",
+    "fig7-row15",
+    "fig7-row16",
+    "fig7-row17"
+  ],
+  "fixed_capacity": [
+    3,
+    2
+  ],
+  "patients": [
+    [
+      9,
+      11
+    ],
+    [
+      13,
+      21
+    ],
+    [
+      16,
+      29
+    ],
+    [
+      4,
+      14
+    ],
+    [
+      8,
+      27
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      26,
+      33
+    ],
+    [
+      76,
+      27
+    ],
+    [
+      18,
+      17
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      48,
+      35
+    ],
+    [
+      30,
+      42
+    ],
+    [
+      27,
+      22
+    ]
+  ],
+  "problem_id": "P0012",
+  "relative_cost": {
+    "construction_per_day": [
+      25,
+      9
+    ],
+    "integer_objective_scale": 6,
+    "overtime_per_hour": [
+      4,
+      2
+    ],
+    "scaled_capacity": [
+      150,
+      54
+    ],
+    "scaled_per_slot_overtime": [
+      2,
+      1
+    ]
+  },
+  "source_duration_scope": "Published bar endpoints digitized on 5-minute grid. Staffing stress scenario: one pair of six recovery bays and a floor-proportional share of ten observed theatres; their capacity fees are payable even when some are unused. Resources within a stage are interchangeable in the frozen model. Not an estimate of hospital dollar costs. Equipment weights match the original P0012 paper's computational baseline; shift ends at 18:00 under the 08:00 hospital core schedule. Must transfer with zero delay in the optimized model; elective subset, not the full hospital day.",
+  "stages": [
+    "OR",
+    "primary PACU"
+  ],
+  "time_unit_minutes": 5
+}

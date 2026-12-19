@@ -1,0 +1,80 @@
+{
+  "actions": [
+    "retain",
+    "cap"
+  ],
+  "cost_action_by_hidden": [
+    [
+      1,
+      11
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "days": [
+    "2023-01-01",
+    "2023-01-02",
+    "2023-01-03",
+    "2023-01-04",
+    "2023-01-05",
+    "2023-01-06",
+    "2023-01-07",
+    "2023-01-08",
+    "2023-01-09",
+    "2023-01-10",
+    "2023-01-11",
+    "2023-01-12",
+    "2023-01-13",
+    "2023-01-14",
+    "2023-01-15",
+    "2023-01-16",
+    "2023-01-17",
+    "2023-01-18",
+    "2023-01-19",
+    "2023-01-20",
+    "2023-01-21",
+    "2023-01-22",
+    "2023-01-23",
+    "2023-01-24",
+    "2023-01-25",
+    "2023-01-26",
+    "2023-01-27",
+    "2023-01-28",
+    "2023-01-29",
+    "2023-01-30",
+    "2023-01-31"
+  ],
+  "discount": "1/2",
+  "hidden": [
+    "no_severe_afternoon_delay",
+    "severe_afternoon_delay_occurred"
+  ],
+  "initial_hidden_prior": [
+    "9/16",
+    "7/16"
+  ],
+  "initial_observed": 1,
+  "instance_id": "empirical_01",
+  "joint_counts": [
+    [
+      14,
+      1
+    ],
+    [
+      9,
+      7
+    ]
+  ],
+  "model_sha256": "b6ad868ae49e8fd3c4f272e367bf15a37f80498d42e0412cea3196098e92eacc",
+  "observed_signal": [
+    "less_congested",
+    "more_congested"
+  ],
+  "problem_id": "IV-08",
+  "signal_threshold": "7/85",
+  "source_sha256": "c4f26549299551fda30fd91f876ace1f8f9c23934ab3ac23881069cd72c87f31",
+  "transition": "next (X,Y) independently distributed as joint counts divided by total exposure, every current state/action",
+  "utility": "square"
+}

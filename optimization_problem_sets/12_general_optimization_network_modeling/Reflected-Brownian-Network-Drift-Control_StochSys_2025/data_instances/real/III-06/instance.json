@@ -1,0 +1,18 @@
+{
+  "A": "155943566378351624730150100/233394036149120516289379929",
+  "a_squared": "25109778359/24592198761",
+  "beta": "55185/717991",
+  "control_cost": "15",
+  "dimension": 1,
+  "discount": "1/30",
+  "eta": "55185/717991",
+  "holding_cost": "1",
+  "id": "III-06",
+  "initial_queue": 0,
+  "mu0_per_min": "220740/717991",
+  "reflection": 1,
+  "s_squared": "593989099196/515511076081",
+  "theta_high": "55185/717991",
+  "theta_low": "0",
+  "time_unit": "minute"
+}

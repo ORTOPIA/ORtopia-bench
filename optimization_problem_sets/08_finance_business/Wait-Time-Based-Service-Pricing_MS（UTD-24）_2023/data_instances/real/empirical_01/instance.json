@@ -1,0 +1,14 @@
+{
+  "Lambda": 3.0984848484848486,
+  "exposure_hours": 132,
+  "max_paid_hours": 7.916666666666667,
+  "median_effective_USD_per_hour": 1.5,
+  "median_paid_hours": 2.1666666666666665,
+  "meter": "410139-FREWST5001",
+  "observed_days": 22,
+  "scope": "One proposed reservable parking space facing the registered new-purchase stream from this meter. One meter can serve multiple spaces. Purchased time is not actual occupancy; lost visitors, waiting and utility are unobserved. Poisson demand, utility and waiting costs are design assumptions.",
+  "transactions": 409,
+  "utility": "U(t)=v*t-v*t^2/(2*C)",
+  "utility_slope_at_zero": 2.0652173913043477,
+  "waiting_cost": "c(w)=p_ref*w"
+}

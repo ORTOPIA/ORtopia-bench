@@ -1,0 +1,124 @@
+{
+  "abandon_count": [
+    1386,
+    112
+  ],
+  "activities_class_server": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "arrival_rates": [
+    "111315834069150/184029316848559",
+    "19617333535650/184029316848559"
+  ],
+  "arrival_scv": [
+    "1",
+    "1"
+  ],
+  "classes": [
+    "PS",
+    "NE"
+  ],
+  "discount_per_minute": "1/10",
+  "finite_index_r": 1,
+  "holding_costs": [
+    "1",
+    "1"
+  ],
+  "id": "P0506-REAL01",
+  "model_sha256": "496251514e27d0eb0b2340d98a49a95743df70673991c0fd4e0e267637c2b931",
+  "primitive_laws": "Poisson arrivals. Each independent activity stream samples uniformly from the positive observed service times at its own class and operator. Rates constant in r; zero drift.",
+  "problem_id": "P0506",
+  "queue_exposure_seconds": [
+    613491,
+    138686
+  ],
+  "raw_class_arrivals": [
+    6883,
+    1213
+  ],
+  "selected_server_class_service_moments": [
+    [
+      [
+        632,
+        106928,
+        34054998
+      ],
+      [
+        205,
+        40296,
+        15575074
+      ]
+    ],
+    [
+      [
+        707,
+        113393,
+        39088973
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "selected_service_moments_n_sum_seconds_sumsquares": [
+    [
+      1339,
+      220321,
+      73143971
+    ],
+    [
+      205,
+      40296,
+      15575074
+    ]
+  ],
+  "service_rates": [
+    "2370/6683",
+    "1025/3358",
+    "6060/16199"
+  ],
+  "service_scv": [
+    "630572597/714599824",
+    "784561277/811883808",
+    "301590438/262407601"
+  ],
+  "unit": "minute",
+  "weekday_dates": [
+    "991201",
+    "991202",
+    "991205",
+    "991206",
+    "991207",
+    "991208",
+    "991209",
+    "991212",
+    "991213",
+    "991214",
+    "991215",
+    "991216",
+    "991219",
+    "991220",
+    "991221",
+    "991222",
+    "991223",
+    "991226",
+    "991227",
+    "991228",
+    "991229",
+    "991230"
+  ],
+  "window_minutes": 3960
+}

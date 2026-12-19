@@ -1,0 +1,1969 @@
+{
+  "problem_id": "P0432",
+  "instance_id": "I012",
+  "format": "P0432 finite-support MIP with sparse per-volume coefficient arrays",
+  "n": 756939259,
+  "m": 756939259,
+  "s": 77375103,
+  "read_operations": 304886083,
+  "write_operations": 128884295,
+  "c": {
+    "bytes_per_resident_page": 4096
+  },
+  "A": "Identity on actual (host,logical volume,4 KiB page) keys.",
+  "xi": "Every distinct observed read footprint is one scenario, supported on its volume-local listed page ranks. All other coefficients are zero.",
+  "p": "Per-row observed frequency divided by the total number of observed reads across all included volumes.",
+  "epsilon": {
+    "numerator": 1,
+    "denominator": 20
+  },
+  "week_start_filetime": 128166372000000000,
+  "week_end_exclusive_filetime": 128172420000000000,
+  "raw_event_count": 434212008,
+  "events_excluded_before_window": 0,
+  "events_excluded_at_or_after_end": 441630,
+  "time_filter": "Only operations issued in [2007-02-22 17:00:00 UTC, 2007-03-01 17:00:00 UTC). Source archives and full files were verified before applying the timestamp restriction.",
+  "row_order": "Per-volume x[k]>=v[k] for each tracked page and v[k]>=z[i] for each recorded positive incidence. Then one site-wide row 20*sum(frequency[i]*z[i])>=19*read_operations. Binary domains excluded from row counts.",
+  "scope": "One measured Cambridge production site and its whole published weekly collection. Volume-scoped resident pages and total capacity are planning decisions. Full-read coverage targets the observed demand distribution across all volumes. The trace supplies no contractual hit rate, deployed cache policy, cache warmup cost, latency benefit or physical allocation.",
+  "original_model_variables": 1591253621,
+  "original_linear_constraints": 1674032636,
+  "linear_rows_by_family": {
+    "page_coverage": 756939259,
+    "scenario_page_links": 917093376,
+    "site_chance_constraint": 1
+  },
+  "source_distribution": {
+    "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\verified_official_distribution.json",
+    "bytes": 10110,
+    "sha256": "65e58b863981600df267ef354d452f11c2846e1fbd67192638d47a7bf8a726ff"
+  },
+  "source_screen": {
+    "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\site_week_page_support_screen.json",
+    "bytes": 98413,
+    "sha256": "7183ab0f72b74b507754d8e42b8370a1b89012de2a9f8e99a125c1bf85314f5a"
+  },
+  "source_readme": {
+    "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\README.txt",
+    "bytes": 1815,
+    "sha256": "fccdd0070ea5730c1fc104f290fc2980605b479c716b8d5634a2c552f2049f30"
+  },
+  "source_md5_list": {
+    "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\MD5.txt",
+    "bytes": 1712,
+    "sha256": "f89a22d924c20fae42b3e1335d618906f79834d2df88ba5d7442673e3a8cd14c"
+  },
+  "source_citation": "Narayanan, Donnelly, and Rowstron, Write Off-Loading: Practical Power Management for Enterprise Storage, FAST 2008.",
+  "source_paper_url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/write-offloading-fast-2008.pdf",
+  "builder_sha256": "ce5e9bb112297e873e3ee06d093cfa6a5c421e259d6b2eaa2f3bd0754e640a6b",
+  "model_sha256": "6c2190c18bf87473ceed34604fab5b35219fcba7c897a96cb31da14993b934be",
+  "volumes": [
+    {
+      "volume_id": "hm_0",
+      "host": "hm",
+      "logical_volume": 0,
+      "n": 488938,
+      "s": 354048,
+      "incidences": 845602,
+      "reads": 1416793,
+      "writes": 2570660,
+      "full_file_counts": {
+        "events": 3993316,
+        "reads": 1417748,
+        "writes": 2575568,
+        "requested_read_bytes": 10696011264,
+        "requested_write_bytes": 21987287040
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 5863,
+        "reads": 955,
+        "writes": 4908,
+        "requested_read_bytes": 6986240,
+        "requested_write_bytes": 34926080
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\hm_0.csv.gz",
+        "bytes": 41967571,
+        "sha256": "06d414bd428b9b77e7ff803c7cc9ec14351283fd9eb45a5d00fdca3aaeeba468",
+        "publisher_md5": "e8a4059b21e91921256f737df3e0e5c9"
+      },
+      "index_sha256": "8f9b7fbba3521fee2c89f9445fc608afd336a3eb234b0edbc6a383d2f5a35534",
+      "pages": {
+        "path": "数据实例\\I012\\hm_0\\page_ids.npy",
+        "bytes": 1955880,
+        "sha256": "4e6fae8b5b5b43ae9a8a87279c2efd9dd69ee46cff3ec3a94c1cf0a6d6ba6300"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\hm_0\\scenarios.npy",
+        "bytes": 4248704,
+        "sha256": "a9a59b226db48f6e56fba6d37fcf9f8ba49b22642106944c2e5d4f96b89e3eea"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\hm_0\\incidence.npy",
+        "bytes": 3382536,
+        "sha256": "28789244c64d3a9d7c2fb18016da34d5da5ee113f03bc707a42c725821c67ed4"
+      }
+    },
+    {
+      "volume_id": "hm_1",
+      "host": "hm",
+      "logical_volume": 1,
+      "n": 39300,
+      "s": 7089,
+      "incidences": 69526,
+      "reads": 576282,
+      "writes": 28305,
+      "full_file_counts": {
+        "events": 609311,
+        "reads": 580896,
+        "writes": 28415,
+        "requested_read_bytes": 8878785024,
+        "requested_write_bytes": 580831744
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 4724,
+        "reads": 4614,
+        "writes": 110,
+        "requested_read_bytes": 40869888,
+        "requested_write_bytes": 974848
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\hm_1.csv.gz",
+        "bytes": 5135962,
+        "sha256": "2cc2166760cb4ca6c1c9810dec646914986f2e50c354c92de42fa523b817233e",
+        "publisher_md5": "46322a1157bf1577678c7e6e123f423e"
+      },
+      "index_sha256": "25ee20d90744e2bdf88cfae63f149e42988009d11615ae6dfba98024828586eb",
+      "pages": {
+        "path": "数据实例\\I012\\hm_1\\page_ids.npy",
+        "bytes": 157328,
+        "sha256": "717f48d34eab5ef3075db1e5ca8333c44d0a7f586f2b6e68d90837e0702b3a2b"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\hm_1\\scenarios.npy",
+        "bytes": 85196,
+        "sha256": "c116cf5574c91672b851e4d7a0d1f56d09fa50947ef8576d36dfb3d371fac311"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\hm_1\\incidence.npy",
+        "bytes": 278232,
+        "sha256": "609174ba8f2a192df56db3a93fba2ad358973440b880b2cc07b1110bf2fe15e9"
+      }
+    },
+    {
+      "volume_id": "mds_0",
+      "host": "mds",
+      "logical_volume": 0,
+      "n": 769376,
+      "s": 87600,
+      "incidences": 779184,
+      "reads": 143973,
+      "writes": 1067049,
+      "full_file_counts": {
+        "events": 1211034,
+        "reads": 143973,
+        "writes": 1067061,
+        "requested_read_bytes": 3495379456,
+        "requested_write_bytes": 7908371968
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 12,
+        "reads": 0,
+        "writes": 12,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 73728
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\mds_0.csv.gz",
+        "bytes": 13389472,
+        "sha256": "8190c228c1454dc3464290d1a4972b0dc2ae1257978b069c8605ea73c6706bca",
+        "publisher_md5": "69d51e6f76724c31d7e81bb137ac69b0"
+      },
+      "index_sha256": "5f9278ee08bb6a93d6a156ab5d01e380fa598a43cdf84bdf227e28165d871956",
+      "pages": {
+        "path": "数据实例\\I012\\mds_0\\page_ids.npy",
+        "bytes": 3077632,
+        "sha256": "1990fd5bd09792dfd525c0dfae8c4dd2ed2d6fec4e1859fc36f346894cf74a4f"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\mds_0\\scenarios.npy",
+        "bytes": 1051328,
+        "sha256": "b28b5e0257a9b6e1f7ca3f0510a7ae6bbeffe2d250af35bc47840dd1ef80008e"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\mds_0\\incidence.npy",
+        "bytes": 3116864,
+        "sha256": "7b233a9c7b68e4dafdd3745fee65ca26492ebee808a27f9c0d2c2f21a9daba57"
+      }
+    },
+    {
+      "volume_id": "mds_1",
+      "host": "mds",
+      "logical_volume": 1,
+      "n": 22014981,
+      "s": 1489418,
+      "incidences": 23863236,
+      "reads": 1521035,
+      "writes": 116676,
+      "full_file_counts": {
+        "events": 1637711,
+        "reads": 1521035,
+        "writes": 116676,
+        "requested_read_bytes": 93599355392,
+        "requested_write_bytes": 1653987328
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\mds_1.csv.gz",
+        "bytes": 18943093,
+        "sha256": "f7efc221d3deec76051277f7ab1377696d83d6a1ab71e6443ad39b41bfd7d850",
+        "publisher_md5": "18b18c4eb0af93eec847239dce6d4fd9"
+      },
+      "index_sha256": "6d950874c17a235e9e5440d76aaeb0a6a8a7eb1e23cfd756c98be3e6f2d2b1cf",
+      "pages": {
+        "path": "数据实例\\I012\\mds_1\\page_ids.npy",
+        "bytes": 88060052,
+        "sha256": "2fa0b70b513f00512d0048a8d3f7325fd56c6b8f9396f4ff2b5010bd28458e45"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\mds_1\\scenarios.npy",
+        "bytes": 17873144,
+        "sha256": "207250eb82949879e759563920e73b0907fdd2af69306adf5ede67bdc8ce71c5"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\mds_1\\incidence.npy",
+        "bytes": 95453072,
+        "sha256": "dcb9841912459ad18d634f2d32c2b17b9ca5a01c5eca60eed1f16a1b58775c5b"
+      }
+    },
+    {
+      "volume_id": "prn_0",
+      "host": "prn",
+      "logical_volume": 0,
+      "n": 985474,
+      "s": 142662,
+      "incidences": 1106872,
+      "reads": 602480,
+      "writes": 4983406,
+      "full_file_counts": {
+        "events": 5585886,
+        "reads": 602480,
+        "writes": 4983406,
+        "requested_read_bytes": 14089011200,
+        "requested_write_bytes": 49354926592
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\prn_0.csv.gz",
+        "bytes": 44469556,
+        "sha256": "cc98e9e6f0d1d41ae050a78a6bebf1f6031e9c824d84685c7b3d6be73080c1ba",
+        "publisher_md5": "d6402a3a42063dabbf940dbf27f14219"
+      },
+      "index_sha256": "d54a1050471a9276bd80d736586125dc0f0f5285ef252d80e398edec3250521e",
+      "pages": {
+        "path": "数据实例\\I012\\prn_0\\page_ids.npy",
+        "bytes": 3942024,
+        "sha256": "b87e7edc13aabb935436a7c2206e13881a5a55b423a235479135d0629c423e73"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\prn_0\\scenarios.npy",
+        "bytes": 1712072,
+        "sha256": "f465f3b09c6f090df5f9d265b37fe5fe8a5770044837eb9f6d00887ef3c05d2a"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\prn_0\\incidence.npy",
+        "bytes": 4427616,
+        "sha256": "c8c55a5726c86541529433c5c342a3599ff2c34b90faaa1bd8a0f9c03c5f8222"
+      }
+    },
+    {
+      "volume_id": "prn_1",
+      "host": "prn",
+      "logical_volume": 1,
+      "n": 19343730,
+      "s": 1972386,
+      "incidences": 20332553,
+      "reads": 8463801,
+      "writes": 2769610,
+      "full_file_counts": {
+        "events": 11233411,
+        "reads": 8463801,
+        "writes": 2769610,
+        "requested_read_bytes": 194723256832,
+        "requested_write_bytes": 33055087616
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\prn_1.csv.gz",
+        "bytes": 125821890,
+        "sha256": "587d3941210f04d1f580a3487e971cdf6bfc37b6c33220a2b9b180d5fc9c0669",
+        "publisher_md5": "4c499799dc4fd8ace4e99ad9bfe89d1e"
+      },
+      "index_sha256": "d4c6f940b03ad3c7c5252d47860b342740f4d72257a4272c24be2eeadfa1f601",
+      "pages": {
+        "path": "数据实例\\I012\\prn_1\\page_ids.npy",
+        "bytes": 77375048,
+        "sha256": "df063d2fa4fa3c5a7f7b4b40691fe68402925ddc707a7dbeb1a793beb4a6cec5"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\prn_1\\scenarios.npy",
+        "bytes": 23668760,
+        "sha256": "1ea3b762a2686e9895644058ada288f50ea9d32e113fa50695de3cba8c6ec308"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\prn_1\\incidence.npy",
+        "bytes": 81330340,
+        "sha256": "42003c7ea2e03ce65d3810d39a8a04efb60525934d01f80463097ba02bb49edc"
+      }
+    },
+    {
+      "volume_id": "proj_0",
+      "host": "proj",
+      "logical_volume": 0,
+      "n": 462461,
+      "s": 87004,
+      "incidences": 532408,
+      "reads": 527380,
+      "writes": 3697143,
+      "full_file_counts": {
+        "events": 4224524,
+        "reads": 527381,
+        "writes": 3697143,
+        "requested_read_bytes": 9633108480,
+        "requested_write_bytes": 154905384960
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 1,
+        "reads": 1,
+        "writes": 0,
+        "requested_read_bytes": 4096,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\proj_0.csv.gz",
+        "bytes": 54999265,
+        "sha256": "b972f0e6d396a9db13653d7f51a04554dd1f83ea9e91458536bd5e0e9eb24fc2",
+        "publisher_md5": "523b81261912744d33e70be92ae699e1"
+      },
+      "index_sha256": "54c6966814237be0f16e9305736e92c807fdbefd055ee1410476317951c9b297",
+      "pages": {
+        "path": "数据实例\\I012\\proj_0\\page_ids.npy",
+        "bytes": 1849972,
+        "sha256": "5d5c6f3c3c2ff388978f0bc57a168c5e71a0751f6a6b88753e10e69a92e508d6"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\proj_0\\scenarios.npy",
+        "bytes": 1044176,
+        "sha256": "815a7829316191def3bbfa1d33e4d204696a1436af5408867cddb4d6bb910080"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\proj_0\\incidence.npy",
+        "bytes": 2129760,
+        "sha256": "c552a3778440633bb0b188f4a2c453b2a93984cc1f40fb85548324c948332674"
+      }
+    },
+    {
+      "volume_id": "proj_1",
+      "host": "proj",
+      "logical_volume": 1,
+      "n": 183030933,
+      "s": 15414030,
+      "incidences": 199541150,
+      "reads": 21142807,
+      "writes": 2496935,
+      "full_file_counts": {
+        "events": 23639742,
+        "reads": 21142807,
+        "writes": 2496935,
+        "requested_read_bytes": 805693647360,
+        "requested_write_bytes": 27461765120
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_proj1_20261111\\proj_1.csv.gz",
+        "bytes": 300932561,
+        "sha256": "05717d44e86d6de930bbfa83e52d5cbea54c5a231bdf06b6422635d08aad0f4e",
+        "publisher_md5": "0680a9b2bf34804e9497e4de3bd575e3"
+      },
+      "index_sha256": "f4d7af7b85fd7447774f1165989d69f5f8260f77011c6af6d0fb0de6df8a8033",
+      "pages": {
+        "path": "数据实例\\I011\\page_ids.npy",
+        "bytes": 732123860,
+        "sha256": "dfce6fe91eb862f9062563569f65c2b75ff6b842c32e96d17e1b49e9c014c885"
+      },
+      "scenarios": {
+        "path": "数据实例\\I011\\scenarios.npy",
+        "bytes": 184968488,
+        "sha256": "059774ede7bb9d70d5075b498e3235ee230ad9195320af988901333f051fd52c"
+      },
+      "incidence": {
+        "path": "数据实例\\I011\\incidence.npy",
+        "bytes": 798164728,
+        "sha256": "299dacfa75ad52c6a44720ce4ffa2d811cd3cc5298dc60588d0ff8cee1934de3"
+      }
+    },
+    {
+      "volume_id": "proj_2",
+      "host": "proj",
+      "logical_volume": 2,
+      "n": 107472935,
+      "s": 15871275,
+      "incidences": 179521296,
+      "reads": 25641604,
+      "writes": 3624878,
+      "full_file_counts": {
+        "events": 29266482,
+        "reads": 25641604,
+        "writes": 3624878,
+        "requested_read_bytes": 1090876352000,
+        "requested_write_bytes": 181125009920
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\proj_2.csv.gz",
+        "bytes": 368541051,
+        "sha256": "3cae3592abebdc89e925726ec0c486c650e1cfa5a5f252985857a2d3b41bd2f9",
+        "publisher_md5": "62d59eabace687ab77955863718440fb"
+      },
+      "index_sha256": "0b9ab18532a6c52f2e4bc486730bb0d5a06fb7a728ca268c846ad74b77175873",
+      "pages": {
+        "path": "数据实例\\I012\\proj_2\\page_ids.npy",
+        "bytes": 429891868,
+        "sha256": "53c03cdc05ab659736f39b353f101cd124149dce4fe14e86bf0f6239a25d3a39"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\proj_2\\scenarios.npy",
+        "bytes": 190455428,
+        "sha256": "9c17d37b67c04fc1013183d8c4a338696b04e61129e8c76f3fea0a5805ff909e"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\proj_2\\incidence.npy",
+        "bytes": 718085312,
+        "sha256": "0e779815c753cdd8e915860992771da936f5198efd5a0f15c98dbb79cf57d5b6"
+      }
+    },
+    {
+      "volume_id": "proj_3",
+      "host": "proj",
+      "logical_volume": 3,
+      "n": 1383543,
+      "s": 518596,
+      "incidences": 2509932,
+      "reads": 2128303,
+      "writes": 116341,
+      "full_file_counts": {
+        "events": 2244644,
+        "reads": 2128303,
+        "writes": 116341,
+        "requested_read_bytes": 19582208000,
+        "requested_write_bytes": 2820345344
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\proj_3.csv.gz",
+        "bytes": 23827974,
+        "sha256": "be3b9d5b7041df00c74c358069fc475085bae269cf05633ed4a716b27b8495ac",
+        "publisher_md5": "bc54ea938539032a86df61235dad9f71"
+      },
+      "index_sha256": "1555d1a1a1b41095367bffc1ff9091790333e8a93f2bced0a26a61a715d428c5",
+      "pages": {
+        "path": "数据实例\\I012\\proj_3\\page_ids.npy",
+        "bytes": 5534300,
+        "sha256": "5101c0dc8944c28950f7a10f85e2141d4b21e219817c22c129d00b810d329a9a"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\proj_3\\scenarios.npy",
+        "bytes": 6223280,
+        "sha256": "3ee6d0eeacc18e6a121c0582245c4b61f9f66921a1028393f47e63dbf923d856"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\proj_3\\incidence.npy",
+        "bytes": 10039856,
+        "sha256": "d6b7f8d24eb19dc9158c8584ab947f70fe346d180f9cbd5ffbe93019d975d3f2"
+      }
+    },
+    {
+      "volume_id": "proj_4",
+      "host": "proj",
+      "logical_volume": 4,
+      "n": 32411052,
+      "s": 3041763,
+      "incidences": 36205611,
+      "reads": 6369774,
+      "writes": 95865,
+      "full_file_counts": {
+        "events": 6465639,
+        "reads": 6369774,
+        "writes": 95865,
+        "requested_read_bytes": 154218675200,
+        "requested_write_bytes": 1084139008
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\proj_4.csv.gz",
+        "bytes": 73335098,
+        "sha256": "06b496275a236e001f88de94520926761b63acc38de5ec3d162fad1959bb5527",
+        "publisher_md5": "4d0685d431e9890b6e984ff2dad6652e"
+      },
+      "index_sha256": "d1dbc7c077779ecbb75fdcf0f656005cc95aaa3a3a2bfff554069a0e95b4e991",
+      "pages": {
+        "path": "数据实例\\I012\\proj_4\\page_ids.npy",
+        "bytes": 129644336,
+        "sha256": "32c6a9f4d6142def63f4db8e8805154c012ac3f7557be00f872c91f567ca9f66"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\proj_4\\scenarios.npy",
+        "bytes": 36501284,
+        "sha256": "6b41e8d664417c997da6d55d8413b4fe835c107c7c0b87c5351addf7a2dcdf02"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\proj_4\\incidence.npy",
+        "bytes": 144822572,
+        "sha256": "92881e874ecb61240dda712da934327af0e6e0e5f083c2b3214c8f44499d8b42"
+      }
+    },
+    {
+      "volume_id": "prxy_0",
+      "host": "prxy",
+      "logical_volume": 0,
+      "n": 79483,
+      "s": 27690,
+      "incidences": 107660,
+      "reads": 383524,
+      "writes": 12135444,
+      "full_file_counts": {
+        "events": 12518968,
+        "reads": 383524,
+        "writes": 12135444,
+        "requested_read_bytes": 3271207936,
+        "requested_write_bytes": 57764426240
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\prxy_0.csv.gz",
+        "bytes": 145350711,
+        "sha256": "dc68a8591cedcd96b36d1bfd46171c420b2673a3868e3726213023af21e84f76",
+        "publisher_md5": "2a45924935af49e4cebc1c17444c4ab9"
+      },
+      "index_sha256": "5ec01d0bdee5b83ff302907eaa72990e55a62b53bc1c5f074b5ec02dcde3a143",
+      "pages": {
+        "path": "数据实例\\I012\\prxy_0\\page_ids.npy",
+        "bytes": 318060,
+        "sha256": "0bc8e20da69ec47f727f1a736ab2713cb3b6f3ed9576ac7220166e78be82f8e5"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\prxy_0\\scenarios.npy",
+        "bytes": 332408,
+        "sha256": "ee20638a646c86010a063e968ceaedc80fe3417ee08e72588e4b3887f5c0b18b"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\prxy_0\\incidence.npy",
+        "bytes": 430768,
+        "sha256": "914c9de5f620a93b8a3f01279a6700375457d0aee930ad158daeb1bc7d5c5aa2"
+      }
+    },
+    {
+      "volume_id": "prxy_1",
+      "host": "prxy",
+      "logical_volume": 1,
+      "n": 444396,
+      "s": 103329,
+      "incidences": 487002,
+      "reads": 110414460,
+      "writes": 58224504,
+      "full_file_counts": {
+        "events": 168638964,
+        "reads": 110414460,
+        "writes": 58224504,
+        "requested_read_bytes": 1389426110464,
+        "requested_write_bytes": 778265355776
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\prxy_1.csv.gz",
+        "bytes": 2065942972,
+        "sha256": "1c9b8be3f543a5b112ad8aa8870faf45ebb2c2bb36a7326d5c09e611b224e374",
+        "publisher_md5": "5f9c5d3c5c56efcb08449f2757d3020a"
+      },
+      "index_sha256": "c3f5e81993dc8855532d4cd58bfa773c8085e92c8a778ee557e7c19ffb065e9e",
+      "pages": {
+        "path": "数据实例\\I012\\prxy_1\\page_ids.npy",
+        "bytes": 1777712,
+        "sha256": "d26c2da2ecc52a92ff01d421362522f26ad71d57af03ba51f08109dbbc7a825e"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\prxy_1\\scenarios.npy",
+        "bytes": 1240076,
+        "sha256": "e5cdb05159fb42aec5b258e28468fae4d472398eed6aa057c1a71ab0b0821953"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\prxy_1\\incidence.npy",
+        "bytes": 1948136,
+        "sha256": "4b81b7c77983007b59dcaa8a870accf80551a34f8dcba0466e381afc4a5d7b23"
+      }
+    },
+    {
+      "volume_id": "rsrch_0",
+      "host": "rsrch",
+      "logical_volume": 0,
+      "n": 20855,
+      "s": 15065,
+      "incidences": 67225,
+      "reads": 133625,
+      "writes": 1300030,
+      "full_file_counts": {
+        "events": 1433655,
+        "reads": 133625,
+        "writes": 1300030,
+        "requested_read_bytes": 1494404608,
+        "requested_write_bytes": 11615225856
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\rsrch_0.csv.gz",
+        "bytes": 12966127,
+        "sha256": "f37d14a04076bd39829ab545f3c46c80f7d1d3d8f0724560a3240573e3b0f771",
+        "publisher_md5": "07f6dc9f0b8b9edeab67b8984b534ec2"
+      },
+      "index_sha256": "79e5a6bc6c322400734a2e72341a99ca83fdeed15df3ebacaddfb5c807634915",
+      "pages": {
+        "path": "数据实例\\I012\\rsrch_0\\page_ids.npy",
+        "bytes": 83548,
+        "sha256": "55fab8604574a2901cebae04f1e55b0fbb6df18c65fbc3438f33677cf5cfd980"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\rsrch_0\\scenarios.npy",
+        "bytes": 180908,
+        "sha256": "835163fab00dea35d9e2d8d4819b0511f0815aad4f758719a0594f191e0e480a"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\rsrch_0\\incidence.npy",
+        "bytes": 269028,
+        "sha256": "98171352d5e4c47c444a1d80b6d7c02dec7adc04653a50d4e5ac419c4668f823"
+      }
+    },
+    {
+      "volume_id": "rsrch_1",
+      "host": "rsrch",
+      "logical_volume": 1,
+      "n": 144,
+      "s": 36,
+      "incidences": 156,
+      "reads": 42,
+      "writes": 13738,
+      "full_file_counts": {
+        "events": 13780,
+        "reads": 42,
+        "writes": 13738,
+        "requested_read_bytes": 568320,
+        "requested_write_bytes": 171211264
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\rsrch_1.csv.gz",
+        "bytes": 161527,
+        "sha256": "16ba0a792078e08ea75d7ea8e4b2c7df2e56a5b00af6a4607e1c35e5556c8756",
+        "publisher_md5": "34f184ca6817f3bad1be16c0677f315e"
+      },
+      "index_sha256": "c593f5d5a7e31673e4482c37652b708d2a1c33efa7d28169684ef68a811e5869",
+      "pages": {
+        "path": "数据实例\\I012\\rsrch_1\\page_ids.npy",
+        "bytes": 704,
+        "sha256": "290fcfb4baa9534f7e41589ce2bb0a9c83caf0b25a4e8964270d846a73b4cdc1"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\rsrch_1\\scenarios.npy",
+        "bytes": 560,
+        "sha256": "554bf4f714fa55362d81adc2c1be908ec6b85e10dd869c0cbdee96b09ffa6886"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\rsrch_1\\incidence.npy",
+        "bytes": 752,
+        "sha256": "8089a6f3544e1e7751924a0178a8dbaf58d71490927f9843bf1a0317f0095cf9"
+      }
+    },
+    {
+      "volume_id": "rsrch_2",
+      "host": "rsrch",
+      "logical_volume": 2,
+      "n": 174674,
+      "s": 136364,
+      "incidences": 272728,
+      "reads": 136364,
+      "writes": 71223,
+      "full_file_counts": {
+        "events": 207587,
+        "reads": 136364,
+        "writes": 71223,
+        "requested_read_bytes": 558546944,
+        "requested_write_bytes": 310063104
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\rsrch_2.csv.gz",
+        "bytes": 2308433,
+        "sha256": "4bef626f03371e921d2dc0e0a11aaf837436ab5b27cab37424297642132a9e1f",
+        "publisher_md5": "9b64393caa3bac1b83c78c51278e5552"
+      },
+      "index_sha256": "13b4d5f6cd5145efe041f93611c214d7b3de81a16b8be701d1603d2129028d44",
+      "pages": {
+        "path": "数据实例\\I012\\rsrch_2\\page_ids.npy",
+        "bytes": 698824,
+        "sha256": "220473d2f94c22c8787c9156f6f2d6a1458f878cf2092030e54bbef56e043c2e"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\rsrch_2\\scenarios.npy",
+        "bytes": 1636496,
+        "sha256": "0214bfbe0bbde4df84dc6235c83411f0e32b51049483f815793861503d304d59"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\rsrch_2\\incidence.npy",
+        "bytes": 1091040,
+        "sha256": "79d28b2d66a7e5a44667c6f991b02fef8b3fa5a2c9e258b26d1a353ea9b620fb"
+      }
+    },
+    {
+      "volume_id": "src1_0",
+      "host": "src1",
+      "logical_volume": 0,
+      "n": 31656826,
+      "s": 5697464,
+      "incidences": 36168855,
+      "reads": 21112615,
+      "writes": 16302998,
+      "full_file_counts": {
+        "events": 37415613,
+        "reads": 21112615,
+        "writes": 16302998,
+        "requested_read_bytes": 782949447168,
+        "requested_write_bytes": 868827691520
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\src1_0.csv.gz",
+        "bytes": 466926887,
+        "sha256": "539c9b191e1aa2cbc82f5477b838d88a9116f26c7e1aff251577ff09be6d9933",
+        "publisher_md5": "c7028546e1ee60ebe711db2d924a701a"
+      },
+      "index_sha256": "363ea307caef16c4f2e46a43bfd294b02475beb963099a145d6af660fd88421e",
+      "pages": {
+        "path": "数据实例\\I012\\src1_0\\page_ids.npy",
+        "bytes": 126627432,
+        "sha256": "e80f83eabd98b600fe1ed452f8511bd2a91d16ce4b656169199238c470962f18"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\src1_0\\scenarios.npy",
+        "bytes": 68369696,
+        "sha256": "6990d60b35a61ae6b36a0223e2612876cb7ad5e767fbd789e5d39f17e974a949"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\src1_0\\incidence.npy",
+        "bytes": 144675548,
+        "sha256": "71da14bc7d39db86bdfda6cb5c1570316f009c926e0cd0f473f2d063ccb0da38"
+      }
+    },
+    {
+      "volume_id": "src1_1",
+      "host": "src1",
+      "logical_volume": 1,
+      "n": 30780233,
+      "s": 7097096,
+      "incidences": 57526676,
+      "reads": 43575951,
+      "writes": 2170271,
+      "full_file_counts": {
+        "events": 45746222,
+        "reads": 43575951,
+        "writes": 2170271,
+        "requested_read_bytes": 1595229985792,
+        "requested_write_bytes": 32586827776
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\src1_1.csv.gz",
+        "bytes": 606668607,
+        "sha256": "dc60dcaed0d80d3e58f035cdafbd92791fed63991e2c8ca3096d410aeed2c770",
+        "publisher_md5": "8b2bb257af5e1a63d6ed4a9ce37501fa"
+      },
+      "index_sha256": "df7e3ec502e116ea4f5b456e25a41bd945207c2a81630c9b9301c71d3136359b",
+      "pages": {
+        "path": "数据实例\\I012\\src1_1\\page_ids.npy",
+        "bytes": 123121060,
+        "sha256": "8ad3ce7d0172c85b5a5b49addb06dc76448bd3f4b37a9c3df6cebe7ee30812ab"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\src1_1\\scenarios.npy",
+        "bytes": 85165280,
+        "sha256": "48347f409778abed794484023af7b690eaa7a43a67c76e9ec45bf015031e0611"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\src1_1\\incidence.npy",
+        "bytes": 230106832,
+        "sha256": "173aca08d1c6c34794e5466d9595129549208b28b97ff214bcdacc5de1739a72"
+      }
+    },
+    {
+      "volume_id": "src1_2",
+      "host": "src1",
+      "logical_volume": 2,
+      "n": 412584,
+      "s": 72974,
+      "incidences": 487182,
+      "reads": 484079,
+      "writes": 1423694,
+      "full_file_counts": {
+        "events": 1907773,
+        "reads": 484079,
+        "writes": 1423694,
+        "requested_read_bytes": 9471801856,
+        "requested_write_bytes": 47402806784
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\src1_2.csv.gz",
+        "bytes": 21339692,
+        "sha256": "34539f303ee98222237852610756dc77cac59739e909557fa40baf92c980e12c",
+        "publisher_md5": "55fb3869c8e9e3ff4a31d88e8aea4e7e"
+      },
+      "index_sha256": "47cd7782652f388fc2fe2496cd75f283096cf44e21d8dd4978222625579b03ff",
+      "pages": {
+        "path": "数据实例\\I012\\src1_2\\page_ids.npy",
+        "bytes": 1650464,
+        "sha256": "6c3dd1d9d66a26331d19048bda48010245d81995195967849f1c4470a7c109bf"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\src1_2\\scenarios.npy",
+        "bytes": 875816,
+        "sha256": "97edb6cd0316729b0226fc046a36fff97c83aa30931fffefec9c32a95d5ac097"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\src1_2\\incidence.npy",
+        "bytes": 1948856,
+        "sha256": "a6f6cf787ae2b3a58676f2fe92ee8451c5bb792ebf53909d5e9ff2a3ac20a110"
+      }
+    },
+    {
+      "volume_id": "src2_0",
+      "host": "src2",
+      "logical_volume": 0,
+      "n": 99103,
+      "s": 36442,
+      "incidences": 131037,
+      "reads": 162210,
+      "writes": 1206838,
+      "full_file_counts": {
+        "events": 1557814,
+        "reads": 176729,
+        "writes": 1381085,
+        "requested_read_bytes": 1466653696,
+        "requested_write_bytes": 10028467712
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 188766,
+        "reads": 14519,
+        "writes": 174247,
+        "requested_read_bytes": 91419648,
+        "requested_write_bytes": 1285203968
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\src2_0.csv.gz",
+        "bytes": 13882367,
+        "sha256": "ce3bf17b12614f8092a80c351b7cbad10d7c054b0c6b5e84a91a14d3267825d3",
+        "publisher_md5": "efbce12587a744f261b19905da187618"
+      },
+      "index_sha256": "f51d1d152d4f588d6085416990405221db3f26c2f3a10c7807890fa042988cfb",
+      "pages": {
+        "path": "数据实例\\I012\\src2_0\\page_ids.npy",
+        "bytes": 396540,
+        "sha256": "32c41cd67989a839040519da0247e0e4e3a3feedf3928d58f354bb8ecbf4a904"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\src2_0\\scenarios.npy",
+        "bytes": 437432,
+        "sha256": "8010dd1a8c8f0fcae0503d4cd4d472cac4a094348ea8d4c64163575805a424ba"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\src2_0\\incidence.npy",
+        "bytes": 524276,
+        "sha256": "b69cf630ed44af5e6d3538c12867fc960aaf61d7091742256044d623a52f9c9f"
+      }
+    },
+    {
+      "volume_id": "src2_1",
+      "host": "src2",
+      "logical_volume": 1,
+      "n": 5019544,
+      "s": 328062,
+      "incidences": 5019993,
+      "reads": 643665,
+      "writes": 13463,
+      "full_file_counts": {
+        "events": 657774,
+        "reads": 643670,
+        "writes": 14104,
+        "requested_read_bytes": 39749758464,
+        "requested_write_bytes": 193029120
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 646,
+        "reads": 5,
+        "writes": 641,
+        "requested_read_bytes": 86528,
+        "requested_write_bytes": 13720576
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\src2_1.csv.gz",
+        "bytes": 8079705,
+        "sha256": "5a7ec07b9682204252980c05b95236ae53a9f7c01c8dfd2d3e1225b39f45a90a",
+        "publisher_md5": "1435e80930b9c8507aa230e65cf99c01"
+      },
+      "index_sha256": "2ecfb5e709f000ab1ef4774337383a1fa73b9671f3210b12e05dd8243c6bd285",
+      "pages": {
+        "path": "数据实例\\I012\\src2_1\\page_ids.npy",
+        "bytes": 20078304,
+        "sha256": "094431e3fc317070e38b862c12c5a1844e29dd0d1406b916953ae53fdbd8acc9"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\src2_1\\scenarios.npy",
+        "bytes": 3936872,
+        "sha256": "e385889a27a4f5b0e4bba0cb773969e6f9b1c874560f39b71b74122ef76232d7"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\src2_1\\incidence.npy",
+        "bytes": 20080100,
+        "sha256": "7d68652dad4f383979ef214455858c61b5adf1db40981ebe5128ded1352748f5"
+      }
+    },
+    {
+      "volume_id": "src2_2",
+      "host": "src2",
+      "logical_volume": 2,
+      "n": 5325043,
+      "s": 305886,
+      "incidences": 5727283,
+      "reads": 350930,
+      "writes": 805796,
+      "full_file_counts": {
+        "events": 1156885,
+        "reads": 350930,
+        "writes": 805955,
+        "requested_read_bytes": 24465781248,
+        "requested_write_bytes": 42178282496
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 159,
+        "reads": 0,
+        "writes": 159,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 648704
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\src2_2.csv.gz",
+        "bytes": 13516608,
+        "sha256": "6a36c0597aac2045dd3f3c6c42121573acd67163395d931b6bbf2cdb60e4e9dd",
+        "publisher_md5": "012e380b8482a658a7a83f8721e92d99"
+      },
+      "index_sha256": "271782b97602a134691c4a40d1b4a6d6e2342dd932a7ee4d014ff925bc46e166",
+      "pages": {
+        "path": "数据实例\\I012\\src2_2\\page_ids.npy",
+        "bytes": 21300300,
+        "sha256": "230c370811da025c8e6d4047e0fab2dcfa46916bd1f1fe464f0a8bbdcc8a4bdc"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\src2_2\\scenarios.npy",
+        "bytes": 3670760,
+        "sha256": "273c1c9fe95bef3c3e2985d31dd889575449634386ba31e81cf25ef8970cd032"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\src2_2\\incidence.npy",
+        "bytes": 22909260,
+        "sha256": "b6e42de6954cca45b0ecb8f853760fb8ea03ae4fcf423cb4bdac6f8f53f2d5ad"
+      }
+    },
+    {
+      "volume_id": "stg_0",
+      "host": "stg",
+      "logical_volume": 0,
+      "n": 1608935,
+      "s": 184976,
+      "incidences": 1663080,
+      "reads": 308437,
+      "writes": 1722478,
+      "full_file_counts": {
+        "events": 2030915,
+        "reads": 308437,
+        "writes": 1722478,
+        "requested_read_bytes": 7870576640,
+        "requested_write_bytes": 16202793984
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\stg_0.csv.gz",
+        "bytes": 20344969,
+        "sha256": "ccf4fd290a51967127c4b64497019702862d55697862247f406cb08b74c5e829",
+        "publisher_md5": "321be2333bfa2e5c09f2627af21faa92"
+      },
+      "index_sha256": "85ddc62e1ef54b92d61043eb3e8e156f17f4a8b465289cf6eea6602949b7b760",
+      "pages": {
+        "path": "数据实例\\I012\\stg_0\\page_ids.npy",
+        "bytes": 6435868,
+        "sha256": "7e555bf0c57a22c6d3a8d3001b6005d907bd2f93322bbb169e57baa7ce5e133d"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\stg_0\\scenarios.npy",
+        "bytes": 2219840,
+        "sha256": "e4273c9470249e37550ca846d8acc9dcda47391f7c83f7310b86c3ab93918a7f"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\stg_0\\incidence.npy",
+        "bytes": 6652448,
+        "sha256": "6d348913631a559b0a03d5514bba1f91ae38fe5c141a806c766bbabaf269e60c"
+      }
+    },
+    {
+      "volume_id": "stg_1",
+      "host": "stg",
+      "logical_volume": 1,
+      "n": 20865229,
+      "s": 1397377,
+      "incidences": 20871909,
+      "reads": 1400409,
+      "writes": 796452,
+      "full_file_counts": {
+        "events": 2196861,
+        "reads": 1400409,
+        "writes": 796452,
+        "requested_read_bytes": 85387283456,
+        "requested_write_bytes": 6427211776
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\stg_1.csv.gz",
+        "bytes": 26904061,
+        "sha256": "bfcf5e428ee8a97dac79a0180d943cff08907ea66f8a1724fc63e9092b7028e0",
+        "publisher_md5": "f23f980f860782e7bac397a5d2c2ab8a"
+      },
+      "index_sha256": "5ea63c258c2f012738f526087e377314fe5e9ab4042a8e5e5832528cc5dcfb18",
+      "pages": {
+        "path": "数据实例\\I012\\stg_1\\page_ids.npy",
+        "bytes": 83461044,
+        "sha256": "4a549fb0e00ce90c8830c1a694d5f3271a2b6f56031ed45f29f8ae55e5feb228"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\stg_1\\scenarios.npy",
+        "bytes": 16768652,
+        "sha256": "a95e201b7bf5cb760cfa8d8a41b1b349d26e38ed2baea1704f01095382f7f663"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\stg_1\\incidence.npy",
+        "bytes": 83487764,
+        "sha256": "cef44358443753fbc2072609db27d0d647c60f757d74df490b13214e6beb27d9"
+      }
+    },
+    {
+      "volume_id": "ts_0",
+      "host": "ts",
+      "logical_volume": 0,
+      "n": 121117,
+      "s": 48561,
+      "incidences": 210509,
+      "reads": 270936,
+      "writes": 1293745,
+      "full_file_counts": {
+        "events": 1801734,
+        "reads": 316692,
+        "writes": 1485042,
+        "requested_read_bytes": 4436016128,
+        "requested_write_bytes": 12175907840
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 237053,
+        "reads": 45756,
+        "writes": 191297,
+        "requested_read_bytes": 670445568,
+        "requested_write_bytes": 1309111296
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\ts_0.csv.gz",
+        "bytes": 20599110,
+        "sha256": "844ff59c66f2ea82fc3a7f68a41bc6462498bcf956729b23f7ae91691f2dad29",
+        "publisher_md5": "63d153b66f5c972e51b2c8965849ebeb"
+      },
+      "index_sha256": "8168c2b9f58e6169191b631f52db67b903e277cadfd422ae976e4d197cb8c905",
+      "pages": {
+        "path": "数据实例\\I012\\ts_0\\page_ids.npy",
+        "bytes": 484596,
+        "sha256": "dc85cebd7efbbe47139cd87428c64fea66f77965d6c6c1fcfee678a2a731dea4"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\ts_0\\scenarios.npy",
+        "bytes": 582860,
+        "sha256": "0ddfe7713b5b4c6f2325dbb918ea75e4d62a8dbce125b86e69ceeb57dfe6e26e"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\ts_0\\incidence.npy",
+        "bytes": 842164,
+        "sha256": "52321d7eddcabaccd340817ef958e4c74aae628161392b47dfdd6e4226b10f99"
+      }
+    },
+    {
+      "volume_id": "usr_0",
+      "host": "usr",
+      "logical_volume": 0,
+      "n": 554527,
+      "s": 81893,
+      "incidences": 636085,
+      "reads": 904483,
+      "writes": 1333406,
+      "full_file_counts": {
+        "events": 2237889,
+        "reads": 904483,
+        "writes": 1333406,
+        "requested_read_bytes": 37903664640,
+        "requested_write_bytes": 14041345024
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\usr_0.csv.gz",
+        "bytes": 25999401,
+        "sha256": "094eb4e7c871e4e339682d149ed90fbb8a034968f51ab71da85853f7a2ad8d9c",
+        "publisher_md5": "e5478f9ca3d247b3b995cf3ff029c9d8"
+      },
+      "index_sha256": "5e94116a42b30a4cdbd260325fab88871f2be99007e01ccd65b0d6184425712a",
+      "pages": {
+        "path": "数据实例\\I012\\usr_0\\page_ids.npy",
+        "bytes": 2218236,
+        "sha256": "369f58fa15056e107d5d335ed6332770de3f8d7018c3d967af4330a6b6143b4e"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\usr_0\\scenarios.npy",
+        "bytes": 982844,
+        "sha256": "5a6018750ceb56444da1a4a1130206f5812f9b1bfd7c8e7307e50d1fde899e3c"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\usr_0\\incidence.npy",
+        "bytes": 2544468,
+        "sha256": "8dc3ff4e3c81bf26d39ea2f4ec25185863539093c338b6d2eb5cfde8e8f91ba0"
+      }
+    },
+    {
+      "volume_id": "usr_1",
+      "host": "usr",
+      "logical_volume": 1,
+      "n": 171538746,
+      "s": 13933480,
+      "incidences": 191255635,
+      "reads": 41426266,
+      "writes": 3857714,
+      "full_file_counts": {
+        "events": 45283980,
+        "reads": 41426266,
+        "writes": 3857714,
+        "requested_read_bytes": 2232555511808,
+        "requested_write_bytes": 60265537024
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\usr_1.csv.gz",
+        "bytes": 547917436,
+        "sha256": "2c9f6ff4447753c28ae1ec0c5da394d7e29672e03e6ced5906f61933f73a453d",
+        "publisher_md5": "77679641923d906a1e2f8ca702039246"
+      },
+      "index_sha256": "9803be723e8541f1bb5ce2d01dfa4f35a18b774cb4756987514a4e3c72a9cf1a",
+      "pages": {
+        "path": "数据实例\\I012\\usr_1\\page_ids.npy",
+        "bytes": 686155112,
+        "sha256": "dffc58aabe10c96d8be91b0f03f163cd5d6f7f2a1cbd54affc8ec0c1c40009e9"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\usr_1\\scenarios.npy",
+        "bytes": 167201888,
+        "sha256": "c92c018d1fd7feb0ab4b54d7f4f6a75b0f733831f7d2bb2c3b4c38dc796cdda7"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\usr_1\\incidence.npy",
+        "bytes": 765022668,
+        "sha256": "92b9990d3bcb079f0bd97bde190d79fb2c92cc74850e9008721b7cb27e50b0b2"
+      }
+    },
+    {
+      "volume_id": "usr_2",
+      "host": "usr",
+      "logical_volume": 2,
+      "n": 99264060,
+      "s": 7311073,
+      "incidences": 108853604,
+      "reads": 8575434,
+      "writes": 1994612,
+      "full_file_counts": {
+        "events": 10570046,
+        "reads": 8575434,
+        "writes": 1994612,
+        "requested_read_bytes": 445907471360,
+        "requested_write_bytes": 28420437504
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\usr_2.csv.gz",
+        "bytes": 133508836,
+        "sha256": "89e18333c57f969b2103610508cd4cd5b3a141ce60a2ccbf29ed36066899c1a1",
+        "publisher_md5": "5594b865e4e22b9e539658204c1c8fe2"
+      },
+      "index_sha256": "87aaac30dd0b4f875238d80df4e5e9f4962887c6fcb7f5ef22ff4e83021e7b4a",
+      "pages": {
+        "path": "数据实例\\I012\\usr_2\\page_ids.npy",
+        "bytes": 397056368,
+        "sha256": "796b53ef4a28368480cbb622b3a83919a058354da7ac6f1bd3800782c92a92b1"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\usr_2\\scenarios.npy",
+        "bytes": 87733004,
+        "sha256": "719e66a8b2d57454430fbb892592ee530cc76c80635d0af468de4c697b5e36aa"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\usr_2\\incidence.npy",
+        "bytes": 435414544,
+        "sha256": "358a61524d8eea1b16dfe8b995c5f82d179d40ecd94c99f3fecbec1a4292311e"
+      }
+    },
+    {
+      "volume_id": "wdev_0",
+      "host": "wdev",
+      "logical_volume": 0,
+      "n": 52110,
+      "s": 21381,
+      "incidences": 159011,
+      "reads": 229528,
+      "writes": 913732,
+      "full_file_counts": {
+        "events": 1143261,
+        "reads": 229529,
+        "writes": 913732,
+        "requested_read_bytes": 2954380288,
+        "requested_write_bytes": 7673318400
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 1,
+        "reads": 1,
+        "writes": 0,
+        "requested_read_bytes": 4096,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\wdev_0.csv.gz",
+        "bytes": 10307965,
+        "sha256": "19f2c4731dee03cfd1449c0c546ffe677459468da95a17cb23d6422f97fac4b5",
+        "publisher_md5": "497a3c6a27d8244422fe3cc1a3206799"
+      },
+      "index_sha256": "fbff1799bc8cb8fb29036143e0e12e1802ae5bc73ad552d46ef2b57e2d6cf32f",
+      "pages": {
+        "path": "数据实例\\I012\\wdev_0\\page_ids.npy",
+        "bytes": 208568,
+        "sha256": "aa747bdbb1788c1fa99ac195296b8aed0b4e9987f0b3a545ccb8514e04063fc5"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\wdev_0\\scenarios.npy",
+        "bytes": 256700,
+        "sha256": "207a6ffc755db093901c7a463d2dcd056186246542c21766c6f39679472d6d38"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\wdev_0\\incidence.npy",
+        "bytes": 636172,
+        "sha256": "2df422f818fcfcc4d2d4c29ed0bf8c179d633043888ec76444e08d34240a7e27"
+      }
+    },
+    {
+      "volume_id": "wdev_1",
+      "host": "wdev",
+      "logical_volume": 1,
+      "n": 0,
+      "s": 0,
+      "incidences": 0,
+      "reads": 0,
+      "writes": 1055,
+      "full_file_counts": {
+        "events": 1055,
+        "reads": 0,
+        "writes": 1055,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 5537792
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\wdev_1.csv.gz",
+        "bytes": 9545,
+        "sha256": "a2278d2687b2b69bd73a6e60e4038fa6401812a39007b378a615eb94bcdd607f",
+        "publisher_md5": "d7c73b089411241eae70701210af0e87"
+      },
+      "index_sha256": "249118e1b25423ef367ffc92e8795472c94650d5ce00a3e23e76235fc337ffc3",
+      "pages": {
+        "path": "数据实例\\I012\\wdev_1\\page_ids.npy",
+        "bytes": 128,
+        "sha256": "b3806cfdd39c236e0175fa1cdf64c61dd3fc252e9a16b4cc5215c222a26a5255"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\wdev_1\\scenarios.npy",
+        "bytes": 128,
+        "sha256": "56c900c28c5392cf8720b169c9c812f6d5f35f9d7ddb6353f9110198a0a11af3"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\wdev_1\\incidence.npy",
+        "bytes": 128,
+        "sha256": "b3806cfdd39c236e0175fa1cdf64c61dd3fc252e9a16b4cc5215c222a26a5255"
+      }
+    },
+    {
+      "volume_id": "wdev_2",
+      "host": "wdev",
+      "logical_volume": 2,
+      "n": 195,
+      "s": 139,
+      "incidences": 203,
+      "reads": 189,
+      "writes": 181077,
+      "full_file_counts": {
+        "events": 181266,
+        "reads": 189,
+        "writes": 181077,
+        "requested_read_bytes": 1185280,
+        "requested_write_bytes": 1510440448
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\wdev_2.csv.gz",
+        "bytes": 2061477,
+        "sha256": "3bf422605bab2704e8e424dcbf4827fd30d42ba4c1caadfc9d05f149a2db0f5c",
+        "publisher_md5": "2a66173e562a5806b998c468e3355e60"
+      },
+      "index_sha256": "72ca4c34ad518d93e77ce43d2b792642adb56a95870af43791d3485875919e91",
+      "pages": {
+        "path": "数据实例\\I012\\wdev_2\\page_ids.npy",
+        "bytes": 908,
+        "sha256": "c742e7d6546b521aa8511f501df2d500358b29dfa71ae082366a9b724f5c1393"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\wdev_2\\scenarios.npy",
+        "bytes": 1796,
+        "sha256": "5a9705f6f2cb5dc5e03b9468042ab36f3528fa12c847a657ded914bb7959b0b3"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\wdev_2\\incidence.npy",
+        "bytes": 940,
+        "sha256": "3caf64fba310f603ce24ba1307c258ac57dcbc734563fc0844e8eabb8a8d85a0"
+      }
+    },
+    {
+      "volume_id": "wdev_3",
+      "host": "wdev",
+      "logical_volume": 3,
+      "n": 183,
+      "s": 11,
+      "incidences": 185,
+      "reads": 11,
+      "writes": 671,
+      "full_file_counts": {
+        "events": 682,
+        "reads": 11,
+        "writes": 671,
+        "requested_read_bytes": 712704,
+        "requested_write_bytes": 2990080
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\wdev_3.csv.gz",
+        "bytes": 6282,
+        "sha256": "e26225ffb1a4cd5d5ba9d56617026bd20709538a896d55f42ce36c602584e259",
+        "publisher_md5": "3438a0ced890d7d0a196f59dc5a12ba6"
+      },
+      "index_sha256": "0f4669f2a6977db3fc629b48ee9e7f75caca597b53fa679e2370ccc35e989cee",
+      "pages": {
+        "path": "数据实例\\I012\\wdev_3\\page_ids.npy",
+        "bytes": 860,
+        "sha256": "32679695b9fc413364b64766e99319ba51ba86b9bac04d37dbb3046195069f2c"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\wdev_3\\scenarios.npy",
+        "bytes": 260,
+        "sha256": "378aad2c8481ac10240fd74f99e194daa7355f6fa92a527193ad1be93fc74446"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\wdev_3\\incidence.npy",
+        "bytes": 868,
+        "sha256": "2abfe97c4a4b40f360eb6779ef78e0a546a510ccf9053d9439bbf6fbdf0162a4"
+      }
+    },
+    {
+      "volume_id": "web_0",
+      "host": "web",
+      "logical_volume": 0,
+      "n": 1887114,
+      "s": 253404,
+      "incidences": 2518764,
+      "reads": 605223,
+      "writes": 1420493,
+      "full_file_counts": {
+        "events": 2029945,
+        "reads": 606487,
+        "writes": 1423458,
+        "requested_read_bytes": 18630322176,
+        "requested_write_bytes": 12533199360
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 4229,
+        "reads": 1264,
+        "writes": 2965,
+        "requested_read_bytes": 5569536,
+        "requested_write_bytes": 21999616
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\web_0.csv.gz",
+        "bytes": 24066938,
+        "sha256": "80d026313b52c8288ef2878173b344895637a26a960b1bccde91da9abf34deaa",
+        "publisher_md5": "b7cbd5bdb352b49eb33a0029111111ae"
+      },
+      "index_sha256": "8aab94e2763f78d8b07078fccf05a384f9d42d97103f52c5771cbffb1c81aefe",
+      "pages": {
+        "path": "数据实例\\I012\\web_0\\page_ids.npy",
+        "bytes": 7548584,
+        "sha256": "c34bf8c7cd8eef1404c574fa5bd2e0e3cfd110cbdaf3b7cd6d9e6ba81b4dcd34"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\web_0\\scenarios.npy",
+        "bytes": 3040976,
+        "sha256": "07656ccbe4ab2cf54b7a2cddfb6e4d47733230fbb3ab5a1165445b06ba116de9"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\web_0\\incidence.npy",
+        "bytes": 10075184,
+        "sha256": "dd3e88fc21afe68faf70464668a39e27052675aac529bb93af738f36289cb526"
+      }
+    },
+    {
+      "volume_id": "web_1",
+      "host": "web",
+      "logical_volume": 1,
+      "n": 962441,
+      "s": 70354,
+      "incidences": 1027681,
+      "reads": 87015,
+      "writes": 73760,
+      "full_file_counts": {
+        "events": 160891,
+        "reads": 87058,
+        "writes": 73833,
+        "requested_read_bytes": 4092185600,
+        "requested_write_bytes": 696815104
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 116,
+        "reads": 43,
+        "writes": 73,
+        "requested_read_bytes": 352768,
+        "requested_write_bytes": 931840
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\web_1.csv.gz",
+        "bytes": 1981250,
+        "sha256": "6fe6b62d978da8d20a217d578d8c502a734ee2caea4344a3ba7388b82d3479b4",
+        "publisher_md5": "13b2319f886a75fa650dd0afc548b1af"
+      },
+      "index_sha256": "374c265024397443172d0eb6583510fa84d9e9f98f0becfc3d0c8dcb1afc1842",
+      "pages": {
+        "path": "数据实例\\I012\\web_1\\page_ids.npy",
+        "bytes": 3849892,
+        "sha256": "421fff9429a99f2c71b6129d66df1c76febfcc3075f857c77c3f9a4b383e21f4"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\web_1\\scenarios.npy",
+        "bytes": 844376,
+        "sha256": "837aeddced8cc7efdc16031c0bf192bf6e400b4ce1f8f9c965479c0541f711cb"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\web_1\\incidence.npy",
+        "bytes": 4110852,
+        "sha256": "e08bfad0a6e6d6328b6dfdf7fd05ee4d729e71e2c43bf505d3b6fd353f289155"
+      }
+    },
+    {
+      "volume_id": "web_2",
+      "host": "web",
+      "logical_volume": 2,
+      "n": 17610218,
+      "s": 1257187,
+      "incidences": 18522871,
+      "reads": 5136405,
+      "writes": 38903,
+      "full_file_counts": {
+        "events": 5175368,
+        "reads": 5136405,
+        "writes": 38963,
+        "requested_read_bytes": 282199884288,
+        "requested_write_bytes": 841556480
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 60,
+        "reads": 0,
+        "writes": 60,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 292864
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\web_2.csv.gz",
+        "bytes": 62458714,
+        "sha256": "43c701726bbd50dee88040f76345a5623e6816cbba75833cb43faf6de0655ffe",
+        "publisher_md5": "96dd6370f1f86911b63e16e28330d82d"
+      },
+      "index_sha256": "8bb86a4db7a549557b04b5f8b50211a593612cef472530f86e28f74610e4fedd",
+      "pages": {
+        "path": "数据实例\\I012\\web_2\\page_ids.npy",
+        "bytes": 70441000,
+        "sha256": "80ba069fccb9df9d32a17ffe688f6ca39fd66d9e8c232fbf8f95846c9d8a53a8"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\web_2\\scenarios.npy",
+        "bytes": 15086372,
+        "sha256": "635ba033d240ea4df34d45faf605b05159dbe8661c1bfeb562134c40b182c237"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\web_2\\incidence.npy",
+        "bytes": 74091612,
+        "sha256": "7e6f89a1808be438715bc0ab5dc7dc43012726a794c6ec76d90f24a9385ca6c6"
+      }
+    },
+    {
+      "volume_id": "web_3",
+      "host": "web",
+      "logical_volume": 3,
+      "n": 58776,
+      "s": 8988,
+      "incidences": 70672,
+      "reads": 10050,
+      "writes": 21330,
+      "full_file_counts": {
+        "events": 31380,
+        "reads": 10050,
+        "writes": 21330,
+        "requested_read_bytes": 770675200,
+        "requested_write_bytes": 454931456
+      },
+      "excluded_before": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "excluded_at_or_after_end": {
+        "events": 0,
+        "reads": 0,
+        "writes": 0,
+        "requested_read_bytes": 0,
+        "requested_write_bytes": 0
+      },
+      "trace": {
+        "path": "求解代码\\大规模\\MSR_Cambridge_site_20261111\\web_3.csv.gz",
+        "bytes": 401797,
+        "sha256": "2b1e73d73268e8b83beb823f0ec69b5245032954829e2285a3aef89dcd8e0104",
+        "publisher_md5": "756bf94ce7bd31ce67e16531ca5b2c12"
+      },
+      "index_sha256": "c9a771c6905b58b1262cb3b37034164000eedd3e7c1804cdda9afa521aabc10d",
+      "pages": {
+        "path": "数据实例\\I012\\web_3\\page_ids.npy",
+        "bytes": 235232,
+        "sha256": "f9634d52d7004a83375eeba766fbd56cc91187155d770383dfe4505a0eb211dd"
+      },
+      "scenarios": {
+        "path": "数据实例\\I012\\web_3\\scenarios.npy",
+        "bytes": 107984,
+        "sha256": "d211eae58aa8d1e973ba76cae4c2d09c54d31548f93a395b7aeab359659c4036"
+      },
+      "incidence": {
+        "path": "数据实例\\I012\\web_3\\incidence.npy",
+        "bytes": 282816,
+        "sha256": "c559fbdcdaa9e918b7da5c2f3e2b58c3afbda59695bf25bf78d4a9dacc1f1007"
+      }
+    }
+  ]
+}

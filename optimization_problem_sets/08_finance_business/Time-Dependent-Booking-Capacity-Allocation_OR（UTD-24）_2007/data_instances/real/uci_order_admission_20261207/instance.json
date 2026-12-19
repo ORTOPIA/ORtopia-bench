@@ -1,0 +1,81 @@
+{
+  "capacity": 105,
+  "classes": [
+    {
+      "gross_pence": 252519,
+      "training_invoices": 87,
+      "units_max": 1,
+      "units_min": 1
+    },
+    {
+      "gross_pence": 149054,
+      "training_invoices": 40,
+      "units_max": 2,
+      "units_min": 2
+    },
+    {
+      "gross_pence": 17250,
+      "training_invoices": 10,
+      "units_max": 3,
+      "units_min": 3
+    },
+    {
+      "gross_pence": 120768,
+      "training_invoices": 29,
+      "units_max": 4,
+      "units_min": 4
+    },
+    {
+      "gross_pence": 12525,
+      "training_invoices": 5,
+      "units_max": 5,
+      "units_min": 5
+    },
+    {
+      "gross_pence": 51726,
+      "training_invoices": 21,
+      "units_max": 6,
+      "units_min": 6
+    },
+    {
+      "gross_pence": 22032,
+      "training_invoices": 5,
+      "units_max": 8,
+      "units_min": 8
+    },
+    {
+      "gross_pence": 12285,
+      "training_invoices": 3,
+      "units_max": 9,
+      "units_min": 9
+    },
+    {
+      "gross_pence": 55150,
+      "training_invoices": 13,
+      "units_max": 10,
+      "units_min": 10
+    },
+    {
+      "gross_pence": 14025,
+      "training_invoices": 1,
+      "units_max": 11,
+      "units_min": 11
+    },
+    {
+      "gross_pence": 171480,
+      "training_invoices": 44,
+      "units_max": 12,
+      "units_min": 12
+    },
+    {
+      "gross_pence": 18988710,
+      "training_invoices": 252,
+      "units_max": null,
+      "units_min": 13
+    }
+  ],
+  "horizon": 521,
+  "numeric_invoices": 22061,
+  "resource_per_order": 1,
+  "source_rows": 541909
+}
