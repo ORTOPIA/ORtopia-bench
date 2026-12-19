@@ -8,6 +8,31 @@ ORtopia-bench 是面向大语言模型的运筹优化评测数据集，收录了
 
 ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完整求解的问题。第一类问题的数学结构十分复杂，通常无法在保留原问题数学本质的前提下，将其完整地转化为 Gurobi 能够直接处理的模型。对于第二类问题，即使在理论上，也不存在一种通用算法能保证在有限时间内精确求解该类问题的所有实例。
 
+## 分级下载
+
+首次体验建议下载 **[Starter（4.95 MB）](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Starter.zip)**。四档均覆盖 250 道题，任选一档即可，无需克隆整个仓库。
+
+| 下载入口 | 下载大小 | 包含内容 |
+| --- | ---: | --- |
+| [Starter](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Starter.zip) | 4.95 MB | 中英文题面（纯文字和带符号两种版本）、250 个小实例、提交模板和题号索引 |
+| [Lite](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Lite.zip) | 24.71 MB | Starter 加参考模型、求解与校验代码、生成器、Lean 文件及小实例的解或目标值上下界 |
+| [Standard](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Standard.zip) | 40.70 MB | Lite 加中实例及对应结果，共 500 个实例 |
+| [Benchmark](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Benchmark.zip) | 1.68 GB | Standard 加大实例及对应结果，共 750 个实例 |
+| [真实数据按题下载](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/fetch_data.py) | 按题计 | 另有 250 个真实运营实例及对应结果。也可按题补充大实例 |
+
+解压后用[题号索引](https://github.com/ORTOPIA/ORtopia-bench/blob/cc939677cf119bb5f8025c056ed02bc495f30116/tools/generators/problem_index.json)定位题目目录。四档均保留原文件路径，省略展示图片和真实数据。运行代码时需另行安装相应依赖。
+
+**按题下载**
+
+将 [fetch_data.py](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/fetch_data.py) 保存到解压后的根目录，使用 Python 3.8 或更高版本运行。以下命令先预估 P0001 的真实数据大小，再下载到原目录。中断后可重复运行。
+
+```bash
+python fetch_data.py P0001 --dry-run
+python fetch_data.py P0001
+```
+
+[更多用法与版本说明](https://github.com/ORTOPIA/ORtopia-bench/releases/tag/downloads-cc939677) · [SHA-256 校验文件](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/SHA256SUMS.txt)
+
 ## 评测任务
 
 ### 1. 端到端求解
