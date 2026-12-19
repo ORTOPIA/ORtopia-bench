@@ -184,7 +184,7 @@ def catalog(folders):
              "固定标准题按公布范围判定；条件标准题分别核对两种约定。"
              "每道题都可以在收到参评模型时独立启动测评。", "",
              "所有题接受 whole-model-1 整模 AST。最后一列列出可提交的格式，原逐式标准保留作独立复核。", "",
-             "| 题号 | 问题 | 双向证明依据 | 整模标准 | 原逐式标准 | AST 提交入口 |",
+             "| 题号 | 问题 | 双向证明依据 | 整模标准 | 原逐式标准或证明回放 | AST 提交入口 |",
              "| --- | --- | --- | --- | --- | --- |"]
     for pid, folder in sorted(folders.items()):
         path = "../../" + quote(folder.relative_to(LEAN.parent).as_posix(), safe="/")
@@ -200,8 +200,12 @@ def catalog(folders):
         else:
             state = "待绑定"
         enabled = status == "pilot-reference" or pid in PROFILES
+        legacy = f"[Standard.lean]({path}/lean/Standard.lean)"
+        if not (folder / "lean/Standard.lean").is_file():
+            replay = f"tools/external_checkers/formulation/modeling_replay/topics/{pid}.lean"
+            legacy = f"[证明回放](../../{replay})" if (LEAN.parent / replay).is_file() else "—"
         lines.append(f"| {pid} | {folder.name} | [WholeBasis.lean]({path}/lean/WholeBasis.lean) | "
-                     f"{state} | [Standard.lean]({path}/lean/Standard.lean) | {'whole-model-1、formula-meaning-1' if enabled else 'whole-model-1'} |")
+                     f"{state} | {legacy} | {'whole-model-1、formula-meaning-1' if enabled else 'whole-model-1'} |")
     lines += ["", "## 整模标准的适用范围", ""]
     for pid, scope in sorted(SCOPE_LIMITS.items()):
         lines.append(f"- {pid}　{scope}")
@@ -258,6 +262,9 @@ def verify_problem(pid, folder, lean, common):
         compile_module(lean, work, folder / "lean/WholeBasis.lean")
         source = "import WholeBasis\n" + "\n".join("#print axioms " + name for name in names)
         rows.audit(rows.run_lean(lean, work, ["--stdin"], source), names)
+    if pid == "P0462" and state == "awaiting-reference":
+        verify_allocation_conventions(folder)
+        state = "conditional-reference"
     return {"problem": pid, "basis": "kernel-checked",
             "reference": state,
             "candidate": "not-evaluated"}
@@ -310,11 +317,13 @@ def run(args):
                 raise ValueError(f"{pid}: {error}") from error
 
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            count = 0
+            count = conditional = 0
             for result in pool.map(verify, selected):
                 count += result["reference"] != "awaiting-reference"
+                conditional += result["reference"] == "conditional-reference"
                 print(json.dumps(result), flush=True)
-    print(f"{len(selected)} problem bases kernel-checked; {count} bound references.", file=sys.stderr)
+    print(f"{len(selected)} problem bases kernel-checked. {count} bound references "
+          f"({count - conditional} fixed, {conditional} conditional).", file=sys.stderr)
 
 
 if __name__ == "__main__":

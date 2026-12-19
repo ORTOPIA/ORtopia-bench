@@ -1,6 +1,7 @@
 """Export a plain problem or evaluate whole-model JSON locally, singly or in a batch."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -38,11 +39,11 @@ def evaluate_one(pid, source, lean, validate_only):
         return {"problem": pid, "stage": "evaluator-error", "whole": "not-graded", "reason": str(exc)[:1600]}
 
 
-def batch_report(receipts):
+def batch_report(receipts, missing):
     errors = [r["problem"] for r in receipts if r["stage"] in ERROR_STAGES]
     return {"submitted": len(receipts), "whole_counts": dict(Counter(r["whole"] for r in receipts)),
             "stage_counts": dict(Counter(r["stage"] for r in receipts)),
-            "evaluator_errors": errors, "results": receipts}
+            "evaluator_errors": errors, "missing": missing, "results": receipts}
 
 
 def main():
@@ -51,24 +52,48 @@ def main():
     parser.add_argument("model", nargs="?", type=Path, help="UTF-8 JSON model")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--input", action="store_true", help="Export the plain statement and public coordinates")
+    mode.add_argument("--export-all", type=Path, metavar="DIR", help="Export all inputs to a new directory")
     mode.add_argument("--list", action="store_true", help="Show the IDs registered for whole-model grading")
     mode.add_argument("--batch", type=Path, metavar="DIR", help="Read DIR/Pxxxx.json for each submitted ID")
+    parser.add_argument("--require-all", action="store_true", help="Reject an incomplete --batch before grading")
+    parser.add_argument("--jobs", type=int, help="Concurrent workers for --batch (default 1)")
     parser.add_argument("--lang", choices=("en", "zh"), help="Language of the exported statement (default en)")
     parser.add_argument("--validate-only", action="store_true", help="Check the input format without running Lean")
     parser.add_argument("--lean", default=os.getenv("LEAN_BIN") or shutil.which("lean"))
     parser.add_argument("--out", type=Path, help="Write a JSON receipt instead of printing it")
     args = parser.parse_args()
     folders = judge.problem_folders()
-    if (args.list or args.batch) and args.problem:
-        parser.error("Do not combine --list or --batch with a positional problem ID")
-    if (args.input or args.list) and (args.model or args.validate_only):
+    catalogue = args.list or args.batch or args.export_all
+    if catalogue and args.problem:
+        parser.error("Do not combine catalogue operations with a positional problem ID")
+    if (args.input or args.list or args.export_all) and (args.model or args.validate_only):
         parser.error("Use --validate-only with a model or --batch")
-    if args.lang and not args.input:
-        parser.error("--lang requires --input")
-    if not (args.list or args.batch) and args.problem not in folders:
+    if args.lang and not (args.input or args.export_all):
+        parser.error("--lang requires --input or --export-all")
+    if not args.batch and (args.require_all or args.jobs is not None):
+        parser.error("--require-all and --jobs require --batch")
+    if args.jobs is not None and args.jobs < 1:
+        parser.error("--jobs must be positive")
+    if not catalogue and args.problem not in folders:
         parser.error("Expected a registered whole-model problem ID. See --list or lean/README.md for coverage.")
     if args.list:
         result = sorted(folders)
+        failed = False
+    elif args.export_all:
+        if args.out:
+            parser.error("--export-all writes one JSON file per problem. Omit --out")
+        lang = args.lang or "en"
+        try:
+            args.export_all.mkdir(parents=True, exist_ok=False)
+            for pid in sorted(folders):
+                bundle = input_bundle(pid, folders[pid], lang)
+                dest = args.export_all / f"{pid}.json"
+                with dest.open("x", encoding="utf8") as f:
+                    json.dump(bundle, f, ensure_ascii=False, indent=2, allow_nan=False)
+                    f.write("\n")
+        except OSError as exc:
+            parser.error(f"Use a new writable directory for --export-all ({exc})")
+        result = {"exported": len(folders), "language": lang, "directory": str(args.export_all)}
         failed = False
     elif args.input:
         result = input_bundle(args.problem, folders[args.problem], args.lang or "en")
@@ -81,6 +106,9 @@ def main():
             unknown = [p.stem for p in files if p.stem not in folders]
             if unknown:
                 parser.error("No whole-model grader for " + ", ".join(unknown))
+            missing = sorted(set(folders) - {p.stem for p in files})
+            if missing and args.require_all:
+                parser.error("Missing submissions: " + ", ".join(missing))
             pairs = [(p.stem, p) for p in files]
         elif args.model:
             pairs = [(args.problem, args.model)]
@@ -88,8 +116,12 @@ def main():
             parser.error("Supply a model JSON, --input, --list or --batch")
         if args.out and any(args.out.resolve() == p.resolve() for _, p in pairs):
             parser.error("The output file must differ from the submission")
-        receipts = [evaluate_one(pid, path, args.lean, args.validate_only) for pid, path in pairs]
-        result = batch_report(receipts) if args.batch else receipts[0]
+        if args.batch and args.jobs and args.jobs > 1:
+            with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                receipts = list(pool.map(lambda pair: evaluate_one(*pair, args.lean, args.validate_only), pairs))
+        else:
+            receipts = [evaluate_one(pid, path, args.lean, args.validate_only) for pid, path in pairs]
+        result = batch_report(receipts, missing) if args.batch else receipts[0]
         failed = any(r["stage"] in ERROR_STAGES for r in receipts)
     data = (json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
     if args.out:

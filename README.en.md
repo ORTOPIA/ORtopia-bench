@@ -18,16 +18,22 @@ Use the [problem index](tools/generators/problem_index.json) to locate a problem
 2. Ask the LLM to represent the objective and constraints as **abstract syntax trees (ASTs)** and specify the optimization direction, decision variables and meanings of symbols and indices.
 3. The evaluator selects the reference model by problem ID and uses [Lean](lean/) to automatically check whether the LLM’s formulation is a valid reformulation. Both must optimize in the same direction and admit the same pairs of feasible business decisions and objective values for every valid input.
 
-**Local evaluation** · [Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-206-v1/ORtopia-Lean.zip) · [Setup and batch evaluation](lean/README.md)
+**Local evaluation** · [Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) · [Setup and batch evaluation](lean/README.md)
 
-The whole-model JSON grader covers **206 problems**. From the extracted directory, export the plain statement and public fields. Save the LLM's AST as `model.json`, then check it with the same problem ID.
+The whole-model JSON grader covers **all 250 problems**. From the extracted directory, export the plain statement and public fields. Save the LLM's AST as `model.json`, then check it with the same problem ID.
 
 ```bash
 python3 lean/evaluate.py P0450 --input --lang en --out input.json
 python3 lean/evaluate.py P0450 model.json --out verdict.json
 ```
 
-Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence. An `unknown` result is inconclusive. The remaining 44 problems use [reformulation certificates or proof replay](lean/README.md).
+For a full run, use `--export-all inputs --lang en` to export all 250 inputs. Save each generated AST under its problem ID in `submissions/`, then run `python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json`.
+
+Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence. An `unknown` result is inconclusive.
+
+For the 44 newly covered problems (P0500–P0543), check each problem’s [`reference_scope`](lean/whole/readiness.json) for the assumptions and mathematical operators shared by both models. P0502 covers one Bellman step for a given state and continuation value. It does not verify the infinite-horizon sum or the four-hour simulation.
+
+The original [proof replay tools](lean/README.md) still support reformulation certificates for 20 problems (P0500–P0519) and registered proofs for 24 problems (P0520–P0543). Use the JSON grader above to check a new AST.
 
 ### 2. End-to-end problem solving
 

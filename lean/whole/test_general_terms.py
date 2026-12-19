@@ -45,8 +45,8 @@ class WholeModelTerms(unittest.TestCase):
         ]
         return doc
 
-    def test_206_contracts_and_allowed_coordinate_families(self):
-        self.assertEqual(len(self.folders), 206)
+    def test_250_contracts_and_allowed_coordinate_families(self):
+        self.assertEqual(len(self.folders), 250)
         for pid, folder in self.folders.items():
             with self.subTest(problem=pid):
                 c = ast.contract(pid, folder)

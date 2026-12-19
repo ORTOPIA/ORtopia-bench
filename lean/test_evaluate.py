@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 import evaluate
-from whole import replay_interfaces
+from whole import replay_extensions, replay_interfaces
 
 
 class EvaluationTests(unittest.TestCase):
@@ -19,15 +19,20 @@ class EvaluationTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.example = evaluate.HERE / "whole/examples/P0450.json"
 
-    def cli(self, *args, code=0):
+    def cli(self, *args, code=0, error=None):
         run = subprocess.run([sys.executable, "-B", str(evaluate.HERE / "evaluate.py"), *args],
                              cwd=self.root, capture_output=True)
         self.assertEqual(run.returncode, code, run.stderr.decode(errors="replace"))
+        if error is not None:
+            self.assertIn(error, run.stderr.decode(errors="replace"))
+            return
         return json.loads(run.stdout)
 
     def test_public_inputs_and_contracts(self):
         folders = evaluate.judge.problem_folders()
-        self.assertEqual(len(folders), 206)
+        index = json.loads((evaluate.HERE.parent / "tools/generators/problem_index.json").read_bytes())
+        self.assertEqual(len(folders), 250)
+        self.assertEqual(set(folders), set(index))
         self.assertEqual(self.cli("--list"), sorted(folders))
         for pid, folder in folders.items():
             with self.subTest(pid=pid):
@@ -40,6 +45,16 @@ class EvaluationTests(unittest.TestCase):
                 sense = replay_interfaces.opposite_direction(pid, folder)
                 raw = json.dumps(replay_interfaces.control(sense)).encode()
                 self.assertEqual(evaluate.judge.validate_submission(pid, raw)["stage"], "valid-syntax")
+
+    def test_extension_fixtures(self):
+        for pid in replay_extensions.IDS:
+            self.assertTrue(evaluate.judge.public_contract(pid)["reference_scope"])
+            cases = replay_extensions.cases(pid)
+            self.assertEqual(cases.keys(), replay_extensions.EXPECTED.keys())
+            for name, doc in cases.items():
+                with self.subTest(pid=pid, case=name):
+                    receipt = evaluate.judge.validate_submission(pid, json.dumps(doc).encode())
+                    self.assertEqual(receipt["stage"], "valid-syntax", receipt)
 
     def test_export_and_validate(self):
         data = self.cli("P0450", "--input", "--lang", "zh")
@@ -55,6 +70,27 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(result["stage_counts"], {"invalid-submission": 1, "valid-syntax": 1})
         self.assertEqual(result["whole_counts"], {"not-graded": 2})
         self.assertEqual(result["evaluator_errors"], [])
+        self.assertEqual(len(result["missing"]), 248)
+        self.assertNotIn("P0007", result["missing"])
+
+    def test_full_export_and_batch(self):
+        target = self.root / "prompts"
+        result = self.cli("--export-all", str(target), "--lang", "zh")
+        self.assertEqual(result["exported"], 250)
+        self.assertEqual(sorted(p.stem for p in target.glob("*.json")), self.cli("--list"))
+        bundle = json.loads((target / "P0543.json").read_bytes())
+        self.assertEqual(bundle, self.cli("P0543", "--input", "--lang", "zh"))
+        self.assertEqual(set(bundle), {"problem", "language", "statement", "version", "coordinates"})
+        self.cli("--export-all", str(target), code=2, error="new writable directory")
+        self.cli("--batch", str(evaluate.HERE / "whole/examples"), "--require-all", "--validate-only",
+                 code=2, error="Missing submissions")
+        for pid, folder in evaluate.judge.problem_folders().items():
+            doc = replay_interfaces.control(replay_interfaces.opposite_direction(pid, folder))
+            (self.root / f"{pid}.json").write_text(json.dumps(doc), encoding="utf8")
+        report = self.cli("--batch", str(self.root), "--jobs", "3", "--require-all", "--validate-only")
+        self.assertEqual(report["missing"], [])
+        self.assertEqual(report["stage_counts"], {"valid-syntax": 250})
+        self.assertEqual([r["problem"] for r in report["results"]], self.cli("--list"))
 
     def test_missing_compiler_is_an_error(self):
         receipt = self.cli("P0450", str(self.example), "--lean", str(self.root / "absent"), code=2)

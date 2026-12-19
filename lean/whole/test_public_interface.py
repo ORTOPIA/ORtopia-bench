@@ -70,7 +70,7 @@ class InterfaceTests(unittest.TestCase):
     def test_all_catalogued_contracts_are_reachable_over_http(self):
         with urlopen(self.url.rstrip("/")) as response:
             rows = json.load(response)["problems"]
-        self.assertEqual(len(rows), 206)
+        self.assertEqual(len(rows), 250)
         for row in rows:
             code, contract = self.call(row["problem"]+"/contract")
             self.assertEqual(code, 200, row["problem"])

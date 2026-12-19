@@ -18,16 +18,22 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 2. 让 LLM 用**抽象语法树**（AST）表示模型的目标函数和约束，注明优化方向、决策变量及各符号和索引的含义。
 3. 评测程序根据题号匹配参考模型，并用 [Lean](lean/) 自动验证 LLM 生成的模型是否为参考模型的有效重构。两个模型的优化方向必须一致，且对任意合法输入，两者能实现的业务决策及其对应的目标值都必须相同。
 
-**本地自动评测** · [下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-206-v1/ORtopia-Lean.zip) · [环境配置和批量评测](lean/README.zh-CN.md)
+**本地自动评测** · [下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) · [环境配置和批量评测](lean/README.zh-CN.md)
 
-通用 JSON 整模检查目前覆盖 **206 题**。解压后，在根目录运行以下命令，导出无符号题面和公开字段。将 LLM 生成的 AST 保存为 `model.json`，再用同一题号检查。
+通用 JSON 整模检查覆盖**全部 250 题**。解压后，在根目录运行以下命令，导出无符号题面和公开字段。将 LLM 生成的 AST 保存为 `model.json`，再用同一题号检查。
 
 ```bash
 python3 lean/evaluate.py P0450 --input --lang zh --out input.json
 python3 lean/evaluate.py P0450 model.json --out verdict.json
 ```
 
-读取 `verdict.json` 的 `whole` 字段。只有 `equivalent` 表示已证等价，`unknown` 表示未判定。其余 44 题目前使用[重构证书或证明回放](lean/README.zh-CN.md)。
+完整评测时，用 `--export-all inputs --lang zh` 导出 250 份输入。将生成的 AST 按题号保存到 `submissions/`，运行 `python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json`。
+
+读取 `verdict.json` 的 `whole` 字段。只有 `equivalent` 表示已证等价，`unknown` 表示未判定。
+
+新增的 44 题（P0500–P0543）按各题的 [`reference_scope`](lean/whole/readiness.json) 核验。该字段说明检查范围、假设和两个模型共用的数学算子。P0502 只检查给定状态和续值下的一步 Bellman 递推，不覆盖无限期总和或四小时仿真。
+
+原有的[证明回放工具](lean/README.zh-CN.md)仍可用于 20 题的重构证书（P0500–P0519）和 24 题的已登记证明（P0520–P0543）。检查新生成的 AST 请使用上面的 JSON 评测命令。
 
 ### 2. 端到端求解实验
 

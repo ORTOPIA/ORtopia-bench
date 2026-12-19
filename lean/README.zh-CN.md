@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [逐题评测依据](whole/PROBLEMS.md) · [AST 语法](whole/WHOLE_AST.md)
 
-[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-206-v1/ORtopia-Lean.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
+全部 250 题均可通过 `whole-model-1` 接口自动评测新生成的 JSON 模型。[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
 
 ## 一、检查环境
 
@@ -13,7 +13,7 @@ python3 lean/evaluate.py --list
 python3 lean/evaluate.py P0450 lean/whole/examples/P0450.json --validate-only
 ```
 
-第一条命令列出 206 个题号，第二条应返回 `"stage": "valid-syntax"`。这一步只检查格式。
+第一条命令列出 250 个题号，第二条应返回 `"stage": "valid-syntax"`。这一步只检查格式。
 
 正式评测使用 Lean **4.8.0** 和已编译的 **mathlib v4.8.0**。下面的 Bash 命令假定已安装 [elan](https://github.com/leanprover/elan) 和 Git。Windows 用户可在 WSL 的 Linux 文件系统中操作。
 
@@ -34,10 +34,11 @@ export RCO_MATHLIB_ROOT="$PWD/mathlib4"
 ```bash
 python3 lean/evaluate.py P0450 lean/whole/examples/P0450.json --out verdict.json
 python3 -c 'import json; print(json.load(open("verdict.json", encoding="utf-8"))["whole"])'
+python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json
 python3 lean/test_evaluate.py -v
 ```
 
-第二条应输出 `equivalent`。配置好 Lean 后，自测还会把优化方向反转，确认判定变成 `different`，并核对 206 题的中英文题面及公开接口。
+第二条应输出 `equivalent`。第三条检查[秩至多为一的整数半正定模型 P0543](whole/examples/P0543.json)，回执应包含 `"whole": "equivalent"`。配置好 Lean 后，自测还会把优化方向反转，确认判定变成 `different`，并核对 250 题的中英文题面及公开接口。
 
 ## 二、评测自己的模型
 
@@ -60,13 +61,23 @@ python3 lean/evaluate.py P0450 model.json --out verdict.json
 
 ## 三、批量检查和阅读结果
 
-每份模型文件按题号命名，如 `P0007.json`、`P0450.json`，放入 `submissions/`。结果文件放在该目录外。
+完整评测时，先将 250 道题的输入导出到新目录。每份输入只包含题号、语言、无符号题面、格式版本和公开字段。用 LLM 逐题生成 AST，并将结果按 `submissions/Pxxxx.json` 保存。将输入和模型分开存放。
+
+```bash
+python3 lean/evaluate.py --export-all inputs --lang zh
+# 在 submissions/ 中准备 250 份模型
+python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json
+```
+
+`--require-all` 在启动 Lean 前检查是否缺交，`--jobs` 控制并发数，默认值为 1。内存有限时可以减小并发数。
+
+只评部分题目时，将每份模型文件按题号命名，如 `P0007.json`、`P0450.json`，放入 `submissions/`。结果文件放在该目录外。
 
 ```bash
 python3 lean/evaluate.py --batch submissions --out results.json
 ```
 
-程序读取目录中符合 `Pxxxx.json` 命名的文件，输出 `whole_counts`、`stage_counts`、评测故障题号 `evaluator_errors` 及逐题回执。遇到未接入的题号会在运行前提示。目录中缺少的题目不计入文件数，评测固定题集时应另报缺交数量。
+程序读取目录中符合 `Pxxxx.json` 命名的文件，输出 `whole_counts`、`stage_counts`、评测故障题号 `evaluator_errors` 及逐题回执。遇到未接入的题号会在运行前提示。`missing` 列出相对 250 题目录缺交的题号。缺交题目不计入上述回执统计。
 
 | 回执中的 `whole` | 含义 |
 | --- | --- |
@@ -80,15 +91,35 @@ python3 lean/evaluate.py --batch submissions --out results.json
 
 主验证流程可用 `RCO_LEAN_TIMEOUT_SECONDS` 限制每个 Lean 子进程的秒数，默认不限时。多次运行时，可设置 `RCO_WHOLE_CORE_CACHE` 指向评测器专用的本地缓存目录。
 
-## 四、其他入口及适用范围
+## 四、证明覆盖的范围
+
+在[逐题登记表](whole/readiness.json)中查看 `reference_scope`，也可以运行 `python3 lean/evaluation/meaning_pilot/judge.py P0502 --contract` 查看单题约定。新增的 P0500–P0543 共 44 题逐题说明了共享的数学原语和数据。概率律、积分或状态转移等可作为双方共用的输入。Lean 在给定输入和公开业务决策的范围内证明等价，不另行从原论文推导这些共享原语。
+
+| 题号 | 检查范围 |
+| --- | --- |
+| P0502 | 给定观测状态和续值，比较单期调派、可用标志、状态转移和一步 Bellman 成本。双方共用期内插值和退班计费时点约定，检查不覆盖无限期未折现总和或四小时仿真。 |
+| P0520 | 检查式 (12)–(14) 的主问题。可用列、各列的扩建请求及最优运营成本为已知数据，不重新生成列或求解运营子问题。 |
+| P0462 | 分别检查连续交付（`divisible`）与整单位交付（`wholeUnits`）。两种约定结论不同或有一项未决时，查看 `variants` 的分项回执。 |
+
+## 五、回归测试
+
+用以下命令对新增的 44 题逐题运行三组对照。
+
+```bash
+python3 lean/whole/replay_extensions.py --jobs 4 --out extensions.json
+```
+
+共 132 个用例，均由参考定义生成。每题的参考 AST 和增加一个 `Unit` 辅助变量、再通过 `observe` 投影回公开决策的 AST 都应得到 `equivalent`。反转优化方向后应得到 `different`。这些用例用于验证评测器，需与 LLM 独立生成模型的评测结果分开统计。
+
+## 六、其他入口与历史回放
 
 | 范围 | 使用方法 |
 | --- | --- |
-| 已登记的 206 题整模检查 | 使用 `lean/evaluate.py`。也可以运行 `python3 lean/evaluation/meaning_pilot/serve.py --port 8765` 启动[本地 HTTP 接口](evaluation/meaning_pilot/README.md)。 |
+| 已登记的 250 题整模检查 | 使用 `lean/evaluate.py`。也可以运行 `python3 lean/evaluation/meaning_pilot/serve.py --port 8765` 启动[本地 HTTP 接口](evaluation/meaning_pilot/README.md)。 |
 | 226 题逐式检查，含 P0500–P0519 | `python3 lean/check.py --list` 列出检查的具体公式。检查候选公式时加 `--problem ID --candidate Candidate.lean`。 |
 | P0500–P0519 | `python3 lean/check.py --problem P0500` 回放已登记的重构证明。新 Lean 模型需通过 `--model-candidate FILE` 提供模型和证书。 |
 | P0520–P0543 | `python3 tools/external_checkers/formulation/modeling_replay/replay.py P0520 --lean "$LEAN_BIN" --mathlib "$RCO_MATHLIB_ROOT"` 回放登记的证明。 |
 
-后 44 题尚未接入通用 JSON 整模入口。[五项历史补充核验](../tools/external_checkers/formulation/frozen_supplements/README.md)还需要匹配原始输入。已登记证明的回放结果仅适用于对应模型。
+上述 20 题和 24 题的历史证明回放继续保留。评测这两组题的新 JSON 模型时，统一使用 `lean/evaluate.py`。[五项历史补充核验](../tools/external_checkers/formulation/frozen_supplements/README.md)还需要匹配原始输入。已登记证明的回放结果仅适用于对应模型。
 
-如需全量复查，可运行 `python3 lean/whole/basis.py --all --jobs 2` 编译所有整模参考，再运行 `python3 lean/whole/replay_interfaces.py --jobs 2 --out controls.json`，检查 206 个接口能否识别反转优化方向的对照模型。全量复查耗时较长。
+如需全量复查，可运行 `python3 lean/whole/basis.py --all --jobs 2` 编译所有整模参考，再运行 `python3 lean/whole/replay_interfaces.py --jobs 2 --out controls.json`，检查 250 个接口能否识别反转优化方向的对照模型。全量复查耗时较长。
