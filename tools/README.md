@@ -16,12 +16,12 @@ The first evaluation command copies the [P0543 example](examples/solve_p0543.py)
 
 This small instance encodes its data using a seed. The solver reconstructs the data and enumerates sign assignments for the blocks. It encodes its best assignment in `witness.negative_group_signs_hex`. The checker reconstructs the matrix, recomputes cost and verifies optimality. This format is specific to this family of instances.
 
-## Evaluate your own code
+## Submit and replay solver code
 
 1. Locate the problem using [problem_index.json](generators/problem_index.json). Use the statement in `problem_description/with_symbols/` and every file under `data_instances/<tier>/<case>/`. Preserve file names and original bytes, including any adjacent `data.npz`. Disable automatic line-ending conversion if using Git.
-2. Give the LLM the statement, data and instance-specific input and output conventions. Request a single Python solver, solution and objective value. Withhold reference code, reference answers, proofs and checker source. Check the problem documentation and `solver_code/requirements.txt` for dependencies. A small-instance certificate may require a different format from a large-instance array template.
-3. Replace `tools/examples/solve_p0543.py` with the reviewed program. Read the instance JSON at `sys.argv[1]` and write a single JSON answer to the path in `sys.argv[2]`. Replay uses the current interpreter with `-I -B -X utf8`. Optionally add `--timeout 120` to set a 120-second limit for each of the solver and checker processes.
-4. Omit `--solver` to verify the originally submitted solution. Save both answers and reports to compare the original and replay. For multi-file solvers, other languages or custom runtimes, replay in your own isolated environment and use `--solution` to check the output.
+2. Submit runnable solver source in a single Python file and identify the problem, tier, case and dependencies. No separate solution or objective is required. If using an LLM, supply the statement, data and instance-specific input and output conventions. Withhold reference code, reference answers, proofs and checker source. Check the problem documentation and `solver_code/requirements.txt` for dependencies. A small-instance certificate may require a different format from a large-instance array template.
+3. We review and replay the submitted program on the designated instance. Replace `tools/examples/solve_p0543.py` with that program. Read the instance JSON at `sys.argv[1]` and write a single JSON answer to the path in `sys.argv[2]`. Replay uses the current interpreter with `-I -B -X utf8`. Optionally add `--timeout 120` to set a 120-second limit for each of the solver and checker processes.
+4. We evaluate the solution produced by our replay. A successful replay requires exit code 0, `replayed=true` and `passed=true`. Omitting `--solver` only checks an existing solution and yields `replayed=false`. A saved-answer check alone cannot count as a replay.
 
 **Execution safety**　Replay executes the specified code. A temporary working directory and Python isolated mode provide no filesystem or network sandbox. Use an isolated environment without credentials, with read-only inputs, references and checkers. Never run unreviewed code directly on your host.
 
