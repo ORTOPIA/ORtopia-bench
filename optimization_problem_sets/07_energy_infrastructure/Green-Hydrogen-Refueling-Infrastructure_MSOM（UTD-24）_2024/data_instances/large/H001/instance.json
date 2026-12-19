@@ -1,0 +1,16 @@
+{
+  "array_sha256": "0aec460b38c28e8e11666bd9897ff1e20fd57cbc2fffda1693067d94061c6e23",
+  "case": "H001",
+  "certificate": "Exact rational q and integer openings determine all shortest paths and hydrogen demand. The witness assigns each positive station demand to one producer and supplies all renewable and import flows according to its DC angles. All feasible fractional shipments and all other DC angles are retained in the problem and in the global lower bound.",
+  "covariance": "Sigma_i = n diag(diag_i) + factor_i factor_i^T. Every diagonal coefficient is strictly positive.",
+  "frozen_parent_sha256": "02466b27819bcd4de0989f39074f796951943d54f4d15e82614a23174e16a71a",
+  "geometry": "Ordered destinations j=(i+k) mod n, k=1,...,n-1; k=0 is self. Two routes use their indexed individual refuelling sites. Station rows remain distinct across origins, trip weights, retail and shipping costs.",
+  "model": "Single-level MISOCP M1-M35",
+  "physical_units": "xi=tau=rho=1. Coverage target Gamma=1/6, distance threshold=(5/4)*base+1/8 (ties excluded), implemented as gamma=1/4 with d_ij=base+1/10. Outside length=3*base. DC susceptances are one.",
+  "problem": "P0034",
+  "producers": 1001,
+  "scope": "Original investment, buyer-service risk, shortest-fuel-route response and DC grid planning. Each of n(n-1) ordered OD round trips has two physically distinct refuelling options and an outside option. All n by n producer-to-station flows are unrestricted.",
+  "seed": 1276018403,
+  "stations": 1001,
+  "trips": 1001000
+}

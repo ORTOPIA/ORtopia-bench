@@ -1,0 +1,14 @@
+{
+  "nodes": 230400,
+  "arcs": 594337,
+  "resistors": 142417,
+  "terminals": 224000,
+  "scope": "Frozen hydraulic nomination core (2a)-(2c): signed nodal conservation, general inclined pipe and nonlinear-resistor laws, pressure, nomination and reversible arc bounds. All five supplied objective components retained.",
+  "paper_difference": "Synthetic connected mesh and heterogeneous terminal nomination and pressure targets. Target shortfalls, injection expense, squared source/output targets and flow effort are five specified convex operating objective components. Original paper includes additional active valves, compressors and gas mixing beyond the selected archived hydraulic core.",
+  "problem": "P0213",
+  "case": "H001",
+  "seed": 1142501293,
+  "data_file": "data.npz",
+  "array_sha256": "fe7cf626f0815a965349adb3073387e60c602c218ac8849d135405a3b620d7b2",
+  "frozen_parent_sha256": "66d6a470b1d207d7ea1bd1bb50b4e8ff3b948e86c14d51b78187e3d8f49054c9"
+}

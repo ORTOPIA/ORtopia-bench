@@ -1,0 +1,18 @@
+{
+  "sites": 1003200,
+  "max_chargers": 2,
+  "range_uniform_upper_km": 74,
+  "risk_probability": 0.5,
+  "perception_scale": 0.375,
+  "value_of_time": 1,
+  "co_unit_cost": 0.03125,
+  "cost_units_per_currency": 16,
+  "model_scope": "交通随机用户均衡约束下的快充站选址、充电桩数量及拥堵与排放联合目标",
+  "paper_difference": "每个起讫点有两条实际候选路线，每条在不同中间站充电。符合附录 A 的独立正态路段感知误差，采用作者给出的随机均衡式(14)解释式(23)中的积分记号。桩数依附录 A 取 0、1、2。支路长度逐一满足概率界，全程无充电超过界。站点共享不同 OD 的充电到达；道路独立，站点要同时满足全部行程。附录 B 在这组路径每个可用 EV 路径有一个必需的充电站。",
+  "problem": "P0493",
+  "case": "H001",
+  "seed": 881463313,
+  "data_file": "data.npz",
+  "array_sha256": "fe54b6a0fafec876835ff787f8d92ecb12c4a8ed59834f3909f2beb4812a52d4",
+  "frozen_parent_sha256": "6236910d1b4d7e61a9289457d4a40e2f7aaae6fca4da07531741bfcabf64d7e5"
+}

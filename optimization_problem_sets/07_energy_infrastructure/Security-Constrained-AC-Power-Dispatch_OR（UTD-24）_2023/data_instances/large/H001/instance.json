@@ -1,0 +1,12 @@
+{
+  "nodes": 320,
+  "states": 145,
+  "model_scope": "Paper SC-ACOPF (2.1), exact nonlinear AC equations, no smoothing.",
+  "paper_difference": "Synthetic connected meshed grid; each production contingency removes one generator, line or transformer. Unlike the frozen checker that supplies delta as input, the signed common AGC adjustment is optimized as in the paper (p. 5). Rectangular phasors are an exact coordinate change. All costs are convex piecewise linear.",
+  "problem": "P0104",
+  "case": "H001",
+  "seed": 852554509,
+  "data_file": "data.npz",
+  "array_sha256": "4a55a2bac294d944da0c652e307c9dec384b7d8dfebf46491e9813789117af24",
+  "frozen_parent_sha256": "4dd48a8b8300655f6be0b397aaac12966ab6bc874900fbb61f11910f549d0d64"
+}

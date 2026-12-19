@@ -1,0 +1,15 @@
+{
+  "buses": 432,
+  "branches": 864,
+  "generators": 275,
+  "cases": 96,
+  "frequency_limit": 1.6,
+  "scope": "Petra-Aravena section 3.1, equations (1)-(7), a common AC base dispatch with automatic saturated frequency response, voltage regulation, line and generator outages, shunt control and overload/imbalance recourse.",
+  "paper_difference": "Synthetic meshed grid with independent branch physics, normal/emergency ratings, one controllable generator per generating bus, continuous shunts and two-slope piecewise linear costs. Rectangular complex AC current formulation is algebraically equivalent to polar power flow. Includes base and all listed N-1 contingencies.",
+  "problem": "P0210",
+  "case": "H001",
+  "seed": 189303402,
+  "data_file": "data.npz",
+  "array_sha256": "29d6d443059669de1b5e037a5abc43b89965828ca85cee295515517f74ca4b54",
+  "frozen_parent_sha256": "bf9976c9568d972cb35ed292785271f74f0b8bc5d2084e0d2fc330c30a39d4f6"
+}

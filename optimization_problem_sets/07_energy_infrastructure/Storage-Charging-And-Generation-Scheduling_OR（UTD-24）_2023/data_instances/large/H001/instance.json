@@ -1,0 +1,21 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "单库调度覆盖连续五分钟结算期，充放电各有正的开机最小功率，最大流量只覆盖库容的一小部分。按原式用每期能量和电价计费，期末库存有目标。",
+  "interval_minutes": 5,
+  "alpha": 0.93,
+  "beta": 1.0989010989010988,
+  "pmin": 1.71,
+  "pmax": 5.63,
+  "gmin": 1.53,
+  "gmax": 6.29,
+  "floor": 7.0,
+  "ceiling": 109.0,
+  "initial": 54.25,
+  "terminal": 53.1,
+  "problem": "P0062",
+  "case": "H001",
+  "seed": 2405703665,
+  "data_file": "data.npz",
+  "array_sha256": "d66e6e93a00f29c403fe8b44849326177b0d15835345049790c269aee6994246",
+  "frozen_parent_sha256": "82cd843e0e3803d1f240b7e03eff7e5cfea1224181f023a11e6271273a55a726"
+}

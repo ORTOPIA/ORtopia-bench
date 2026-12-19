@@ -1,0 +1,17 @@
+{
+  "components": 10,
+  "generators": 5,
+  "periods": 3,
+  "scenarios": 1040000,
+  "generator_failure_limit": 1,
+  "line_failure_limit": 1,
+  "required_reliability_percent": 80,
+  "probability_denominator": 100,
+  "formulation": "Source cut-based maintenance master. Reliability requires the joint probability of at most one generator and one line failure. One reserve dispatch must cover either stressed corridor in each operating scenario. Asset identities, outage windows, capacity loss and reserve margins vary independently across scenarios.",
+  "problem": "P0214",
+  "case": "H001",
+  "seed": 1092839019,
+  "data_file": "data.npz",
+  "array_sha256": "e460615862330b555677b1ab8589a3c683e42ca1a8b57412ec1a64bc7733bb01",
+  "frozen_parent_sha256": "3a5c783b6e2282330958294abd22a9abadd552c0ab5aa637fbfaa150e3b2a3fe"
+}

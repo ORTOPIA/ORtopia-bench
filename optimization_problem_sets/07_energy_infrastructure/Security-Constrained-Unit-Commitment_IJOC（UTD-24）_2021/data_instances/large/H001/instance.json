@@ -1,0 +1,15 @@
+{
+  "hours": 24,
+  "generators": 8650,
+  "buses": 96,
+  "lines": 216,
+  "offer_blocks": 4,
+  "scope": "A single ordered SCUC day. Unspecified initial commitment and production are free. First-hour startup and shutdown are both zero. All single line outages are enforced.",
+  "paper_difference": "Synthetic connected meshed system and independent physical unit offers. Nodal susceptance equations plus exact line-outage distribution factors implement the base and outage injection shift factors in Appendix A. Budgets and dispatch do not cross days.",
+  "problem": "P0078",
+  "case": "H001",
+  "seed": 3196325976,
+  "data_file": "data.npz",
+  "array_sha256": "6d37c500ce7f279059f6205cde49e23f720b7d187fd41d0bd82cb54f29556c0c",
+  "frozen_parent_sha256": "81f56176201c06b7544b295bbf9516940eecb45eff74f5a2d9d9816262f46f79"
+}

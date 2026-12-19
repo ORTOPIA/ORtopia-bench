@@ -1,0 +1,16 @@
+{
+  "buses": 201600,
+  "lines": 488507,
+  "generators": 127008,
+  "theta_min": -0.8,
+  "theta_max": 0.8,
+  "shed_price": 400.0,
+  "scope": "One fixed scenario-tree node; independent physical generators, single meshed network, lossless signed flow. All generators enter the objective.",
+  "paper_difference": "Synthetic geography and inputs. The archived deterministic node formulation (12a-o) covers one node of the paper’s multi-stage scenario tree. Overload flags have the published objective coefficient of zero.",
+  "problem": "P0201",
+  "case": "H001",
+  "seed": 3738583679,
+  "data_file": "data.npz",
+  "array_sha256": "50fe487bb1153b666f4ff7d1f84c51a9926d0c2a1c97dce05108601b3830e04c",
+  "frozen_parent_sha256": "ed7030fe844e5b1062f045a4fb8f663ea7d1eaff3d1d5233784b2c96294a5ae1"
+}

@@ -1,0 +1,21 @@
+{
+  "array_sha256": "28e97210482a0a569fffac8013d18c03e6e2617ac081e0561936bf9b673a85b7",
+  "case": "H001",
+  "certificate_scope": "Costs apply to the whole portfolio, including all weather. A feasible upper design must pass every physical and communication scenario. The lower uses necessary inequalities valid for any continuous operations. The candidate operational policy may restrict its search; these restrictions do not limit the full-model lower bound.",
+  "communication_nodes": 15,
+  "critical_fraction": "1",
+  "data_file": "data.npz",
+  "domain": "Original finite-scenario minimum common investment in power lines, switches, hardening, generators and communications. No artificial budget cap. Independent extreme-weather samples are exogenous. Balanced-voltage lossless phase approximation, endpoint conservation and conditional Ohm law follow the repaired source.",
+  "frozen_parent_sha256": "84ed5a038bfcb098e0529208e7e047c60b72463d5ef7c8e76b1485bf50a5ff5b",
+  "lower_magnitude": "19/20",
+  "nodes": 45,
+  "phases": 3,
+  "polygon": 28,
+  "problem": "P0165",
+  "scenarios": 3072,
+  "seed": 397947171,
+  "total_fraction": "9/10",
+  "transformer_share_lower": "1/3",
+  "transformer_share_upper": "5/3",
+  "upper_magnitude": "21/20"
+}
