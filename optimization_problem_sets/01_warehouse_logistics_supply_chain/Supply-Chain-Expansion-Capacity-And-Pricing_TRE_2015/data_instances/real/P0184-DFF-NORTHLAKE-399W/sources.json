@@ -1,0 +1,184 @@
+{
+  "primary": {
+    "dataset": "Dominick’s Finer Foods store scanner data, CHE cheese category",
+    "provider": "Kilts Center for Marketing at the University of Chicago Booth School of Business",
+    "terms_url": "https://www.chicagobooth.edu/research/kilts/research-data/dominicks",
+    "acknowledgment": "Data provided by the Kilts Center for Marketing at the University of Chicago Booth School of Business.",
+    "raw_artifacts": {
+      "upcche.csv": {
+        "url": "https://www.chicagobooth.edu/-/media/enterprise/centers/kilts/datasets/dominicks-dataset/upc_csv-files/upcche.csv",
+        "sha256": "318363a838f773f99c0397f1789e67f681e21c13b0929e34a3c0be982d6523ff",
+        "bytes": 35211
+      },
+      "wche.zip": {
+        "url": "https://www.chicagobooth.edu/-/media/enterprise/centers/kilts/datasets/dominicks-dataset/movement_csv-files/wche.zip",
+        "sha256": "9eed85e4af7425aaa94799659646999730ea1ba4339856ff6a4c3b38e09041d2",
+        "bytes": 63750169
+      }
+    },
+    "academic_research_only": true
+  },
+  "supporting_external_sources": [
+    {
+      "url": "https://rosap.ntl.bts.gov/view/dot/5251/dot_5251_DS1.pdf",
+      "sha256": "d891e471997c26dbaab7aec64d49fe6b274c7a04144fbf4627afa2e20ff1f5b3",
+      "bytes": 1913723,
+      "role": "p179 table 3-17, sample-average 1994 general-freight revenue/ton-mile",
+      "name": "bts-2001.pdf"
+    },
+    {
+      "url": "https://ageconsearch.umn.edu/record/27389/files/30020024.pdf",
+      "sha256": "6c25eedee848a6250c4e147e25c40f7b268568fbd4d217af98093eb0335e2df8",
+      "bytes": 972617,
+      "role": "p7 Table 3 1995 engineering estimates of repair, overhead, scale economies",
+      "name": "cheddar-1995-regional-engineering.pdf"
+    },
+    {
+      "url": "https://download.geonames.org/export/dump/cities1000.zip",
+      "sha256": "6d71954daa2f133922369877d63f3b89f556e711e98d988dc8937f4491ef2a0f",
+      "bytes": 11116758,
+      "role": "GeoNames gazetteer; extraction by city/state/country; CC BY 4.0; downloaded snapshot; city representative points",
+      "name": "cities1000.zip"
+    },
+    {
+      "url": "https://zenodo.org/api/records/5528490/files/1996.zip/content",
+      "sha256": "4d791bcac309cf9419f9c38468e3445c44cf4df959cf5d2e98f586d39675178f",
+      "bytes": 114555,
+      "role": "published research transcription of official 1996 fiscal corporate filing, archive member 1996/943563_1996.json (sections 1, 2, 7)",
+      "name": "dominicks-edgar-corpus-1996-0.json"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS&cosd=1994-01-01&coed=1994-12-31",
+      "sha256": "a553d1a3610d9f0a29a9e9a89c3cccacea9d5454c8be6a892fc7f3aa420cffed",
+      "bytes": 215,
+      "role": "Federal Reserve H.15/FRED TB3MS, 12 monthly historical 1994 observations",
+      "name": "fred-tbill.csv"
+    },
+    {
+      "url": "https://www.ams.usda.gov/sites/default/files/media/DYTranscriptMay112000IIIVHearing2000.pdf",
+      "sha256": "eebc6c1e50f0f3df6a8f9267ddf10a0edcafffefcc35f814ef10e73332c715b9",
+      "bytes": 613690,
+      "role": "2000 primary testimony p8/p215 for actual technologies/other industry capex; 2014 Congressional Record p2 for historical Springfield production",
+      "name": "kraft-2000-usda-testimony.pdf"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/FR-1999-04-06/pdf/99-8440.pdf",
+      "sha256": "7b0f2c57a5049be9af51e0ba635c71e74caed5399196e1480c0e1dd04efc3e8a",
+      "bytes": 108796,
+      "role": "1999 Wausau downstream aging/grating/package process",
+      "name": "kraft-fda-grated-cheese-market-test-1999.pdf"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CREC-2014-09-08/pdf/CREC-2014-09-08-pt1-PgS5369-3.pdf",
+      "sha256": "a24825615e636155a9dd0dcacba9de5edbfe4c2cf0344f0b4fa9a189df53196c",
+      "bytes": 235485,
+      "role": "2000 primary testimony p8/p215 for actual technologies/other industry capex; 2014 Congressional Record p2 for historical Springfield production",
+      "name": "kraft-springfield-congressional-record.pdf"
+    },
+    {
+      "url": "https://lewiscountyny.gov/wp-content/uploads/2022/10/Final-Draft-1-25-21-1.pdf",
+      "sha256": "6517039be72e582ba98e550f36370461bd706f75c4fefdde0985e33af86c5890",
+      "bytes": 6635497,
+      "role": "p105, historical cream-cheese production",
+      "name": "lowville-county-agricultural-plan-2021.pdf"
+    },
+    {
+      "url": "https://www.paynesvillearea.com/news/headlinesarticles/archives/022801/landolakes.html",
+      "sha256": "c828f57345e89cb1308a938a1027f5b05b9f99463de07f3ea2d471b666edd4c4",
+      "bytes": 3505,
+      "role": "local contemporary report of 2001 Kraft to Land O Lakes transfer and offsite processing",
+      "name": "melrose-2001-local-sale.html"
+    },
+    {
+      "url": "https://www.dairynetwork.com/doc/land-olakes-buying-krafts-melrose-mn-cheese-p-0001",
+      "sha256": "3afede413a9c9e4d522664e6e7db08aae98641acf4f83af47fc6c9295308b0f9",
+      "bytes": 45729,
+      "role": "contemporaneous publication describing bulk cheese followed by offsite retail processing/packaging",
+      "name": "melrose-2001-sale.html"
+    },
+    {
+      "url": "https://digitize.gp.lib.mi.us/history/magazines/heritage/1985-89/88/1988-02-03.pdf",
+      "sha256": "e9e3c40f2d95b177928242ca0ed5f47e9c915391a80a0be1edf735e9ad4ee7ae",
+      "bytes": 23859716,
+      "role": "p36 capacity plausibility check, historical realised output at a different site",
+      "name": "pinconning-1988-heritage-food.pdf"
+    },
+    {
+      "url": "https://www.chicagobooth.edu/-/media/enterprise/centers/kilts/datasets/dominicks-dataset/upc_csv-files/upcche.csv",
+      "sha256": "318363a838f773f99c0397f1789e67f681e21c13b0929e34a3c0be982d6523ff",
+      "bytes": 35211,
+      "role": "original public Kilts Center DFF movement/dictionary",
+      "name": "upcche.csv"
+    },
+    {
+      "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+      "sha256": "fafc90227adc235c7c4ac595eb7960376fcc25f6d23ef5d612b63f5d1bee5bbc",
+      "bytes": 370283,
+      "role": "Federal Reserve Bank of Minneapolis historical CPI-U annual table for 1994, 1995 and 2000",
+      "name": "us-cpi.html"
+    },
+    {
+      "url": "https://gaftp.epa.gov/ap42/ch09/s061/related/rel01_c09s0601.pdf",
+      "sha256": "b10b17fa9f6d2cc7f9bfce825772882a33613823b4115dcc093c1de71b861b7a",
+      "bytes": 2689229,
+      "role": "p4, March 1993 Wausau Parmesan equipment test listing",
+      "name": "wausau-epa-parmesan-1993.pdf"
+    },
+    {
+      "url": "https://www.chicagobooth.edu/-/media/enterprise/centers/kilts/datasets/dominicks-dataset/movement_csv-files/wche.zip",
+      "sha256": "9eed85e4af7425aaa94799659646999730ea1ba4339856ff6a4c3b38e09041d2",
+      "bytes": 63750169,
+      "role": "original public Kilts Center DFF movement/dictionary",
+      "name": "wche.zip"
+    }
+  ],
+  "historical_intermediate_digests": [
+    {
+      "sha256": "e47bbaf6b856a24b362d058481d5ee770c94cf8cd8dabf96ae5b7399e8c0eb0f",
+      "bytes": 3863,
+      "role": "case-derived source; original inputs identified herein or in the source itself",
+      "name": "dated-plant-output-and-expansion-calibration.json"
+    },
+    {
+      "sha256": "76fbab568828252470ea8e0bbaf34cb83023f3af80f3149589d880680c154e3b",
+      "bytes": 27378,
+      "role": "case-derived source; original inputs identified herein or in the source itself",
+      "name": "documented-technology-menu-support.json"
+    },
+    {
+      "sha256": "1201c7e76a0be07547ad1f736cbd0725365b169a5555fafe771d76ea74ee5cf9",
+      "bytes": 2210,
+      "role": "case-derived source; original inputs identified herein or in the source itself",
+      "name": "historical-dairy-supply-crosscheck.json"
+    },
+    {
+      "sha256": "c4bdd2b654e4daa17f4a8e77b43c113a8fc5a93e66bc7b721111b9412311ae63",
+      "bytes": 12393617,
+      "role": "case-derived source; original inputs identified herein or in the source itself",
+      "name": "kraft-observed-price-quantity.csv.gz"
+    },
+    {
+      "sha256": "d67e9e5160b64d13678a14347ca4de2b0579f7d47831ff9c5ee6d42750a4dad1",
+      "bytes": 1257,
+      "role": "case-derived source; original inputs identified herein or in the source itself",
+      "name": "kraft-scanner-cost-audit.json"
+    },
+    {
+      "sha256": "2c28ef9fc860f7992b4158b520642ab149f6a26f700bb0c29894961fd91c6155",
+      "bytes": 397,
+      "role": "case-derived source; original inputs identified herein or in the source itself",
+      "name": "kraft-scanner-cost-independent.json"
+    },
+    {
+      "sha256": "a61a16122af5bab5863f4b6d539dd3a33d4ae3e525e15e177622425d2bf4b175",
+      "bytes": 734695,
+      "role": "case-derived source; original inputs identified herein or in the source itself",
+      "name": "kraft-weekly-scanner-costs.csv.gz"
+    }
+  ],
+  "model": {
+    "url": "https://github.com/nidieshi11/ORtopia-bench/blob/05d37022feaeb1fe6ab7a5fa9770a85f61191028/optimization_problem_sets/01_warehouse_logistics_supply_chain/Supply-Chain-Expansion-Capacity-And-Pricing_TRE_2015/mathematical_model.tex",
+    "sha256": "fc7558237995f04dcab494a9bac5be0086568f927f1d8610bd6759146c7ac9fa"
+  },
+  "provenance_notes": "For a downloaded corpus or container, a metadata hash recorded for an extracted project evidence file may refer to that file rather than the linked container. See source roles; no private raw data or copies of publications are included."
+}

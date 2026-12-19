@@ -1,0 +1,55 @@
+{
+  "case_id": "P0078-PL-20190513-16PROV-24H",
+  "problem_id": "P0078",
+  "kind": "deterministic numeric instance from pinned public sources",
+  "sources": [
+    {
+      "filename": "PL_2019_w20.json.gz",
+      "url": "https://api.github.com/repos/GuillaumeDerval/uc-eur/git/blobs/7a1084927bea61ef69e8a20c0fdadbd0c7ad2204",
+      "git_blob": "7a1084927bea61ef69e8a20c0fdadbd0c7ad2204",
+      "sha256": "493052b00fc2fae6f13d539cd3ba994b3809e9ab28a047beaab3c857fada9b72",
+      "bytes": 168730,
+      "role": "thermal units, physical grid and profiled injections"
+    },
+    {
+      "filename": "PL_2019_w20.summary.json",
+      "url": "https://api.github.com/repos/GuillaumeDerval/uc-eur/git/blobs/7338cd4f4e4168c4e1f293e445157e54c480abe3",
+      "git_blob": "7338cd4f4e4168c4e1f293e445157e54c480abe3",
+      "sha256": "e669011a507d730095e742650876341adba97c5b8579ae44b48c713a7b2e6d47",
+      "bytes": 4333,
+      "role": "source lineage and units"
+    },
+    {
+      "filename": "NUTS2-2016-20M.geojson",
+      "url": "https://api.github.com/repos/eurostat/Nuts2json/git/blobs/553a1d7d8e0a68e052cd010dafb02258d7429e08",
+      "git_blob": "553a1d7d8e0a68e052cd010dafb02258d7429e08",
+      "sha256": "e47008b069ce16dd0f4a5338f28df1d4467bdc5b651672f1d88118c77f5cd760",
+      "bytes": 283199,
+      "role": "Eurostat provincial polygon data, scale 1:20m"
+    },
+    {
+      "filename": "EU-buses.csv",
+      "url": "https://data.pypsa.org/workflows/eur/osm/0.7/buses.csv",
+      "git_blob": null,
+      "sha256": "f50c75ea0339f5578ae383b47a1c0564b371c5d0d60fd4181ed626c7f3a5a523",
+      "bytes": 805469,
+      "role": "PyPSA-Eur 0.7 coordinates for allocation"
+    }
+  ],
+  "source_commit": "530c43f7320ee439969bf62e3a12c269439de589",
+  "resolved_input_sha256": "3baa32d004ed6be2467c16036c0f4bdd874466a4b178cf3c9640c7c52341dbcf",
+  "resolved_input_bytes": 49779,
+  "materializer": "materialize.py",
+  "builder": "build_instance.py",
+  "selected_UTC_hours": "2019-05-13 00:00 through 23:00 UTC (first 24 of 168); one horizon",
+  "direct_data": "national hourly load, physical border flows as national import/export inputs, fleet and interprovincial branch records",
+  "planning_parameters": {
+    "net_demand": "gross allocated load, including observed exports, less profiled generator upper bounds fixed at full injection",
+    "zonal_allocation": "source national allocation weights are 60% regional GDP with 40% population. Map buses to Eurostat NUTS 2016 polygons; PL91/PL92 merged. 16 provinces, distinct interprovincial circuits; intraprovincial flow limits aggregated away.",
+    "reserve_MW_each_hour": 500,
+    "storage": "six idle pumped-storage assets",
+    "initial_state": "selected native free opening commitment and output; first-hour startup and shutdown zero",
+    "thermal_limits": "startup and running ramps collapsed to the smaller source limit in each direction to instantiate the native single parameter; zero dwell maps to one hourly slot",
+    "currency": "EUR: PyPSA technology-data 2020; USD-like JSON field labels are the upstream interchange format."
+  }
+}

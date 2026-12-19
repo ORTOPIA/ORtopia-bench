@@ -1,0 +1,4003 @@
+{
+  "schema": "P0184-menu-v1",
+  "little_endian_struct": "<HQHIIQ",
+  "record_bytes": 28,
+  "raw_movement_sha256": "9eed85e4af7425aaa94799659646999730ea1ba4339856ff6a4c3b38e09041d2",
+  "upc_scope_sha256": "aca87dcc7a796b4c1587693712ad42bd2b56522595cdda5a7671077c013da4a3",
+  "data_file": "menu-v1.bin.gz",
+  "compressed_bytes": 57022549,
+  "compressed_sha256": "03a1e4bdf04309c96ebe3d9b013a66ccb348db3345c6c19d7695b2779b6d5c30",
+  "uncompressed_sha256": "eb6c6726573ea2df78daffc888ef2ad4e0578742832c0e7ae99f2ff1dc1d1273",
+  "weeks": [
+    {
+      "week": 1,
+      "offset": 0,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 2,
+      "offset": 20,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 3,
+      "offset": 40,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 4,
+      "offset": 60,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 5,
+      "offset": 80,
+      "bytes": 29874,
+      "rows": 5752,
+      "balances": 2028,
+      "menu_prices": 97,
+      "product_weeks": 34,
+      "uncompressed_sha256": "ab6fea11a03f238c2b02e4b0be713aff05578b73255587215d0c8a32f97e76d5"
+    },
+    {
+      "week": 6,
+      "offset": 29954,
+      "bytes": 40373,
+      "rows": 7543,
+      "balances": 2317,
+      "menu_prices": 125,
+      "product_weeks": 38,
+      "uncompressed_sha256": "60bb8635233dba0e6057863a64ba074510c4c22bb9746f6874c08048975433da"
+    },
+    {
+      "week": 7,
+      "offset": 70327,
+      "bytes": 56268,
+      "rows": 10487,
+      "balances": 2793,
+      "menu_prices": 173,
+      "product_weeks": 46,
+      "uncompressed_sha256": "15b80896658b11dcdad63f96db6f40e79775ee3cc7a37a98742b55bf3c8a2064"
+    },
+    {
+      "week": 8,
+      "offset": 126595,
+      "bytes": 61290,
+      "rows": 11317,
+      "balances": 2830,
+      "menu_prices": 202,
+      "product_weeks": 50,
+      "uncompressed_sha256": "9f846f722c90f7dbe9ccf611416d31cb48f75cd82f19d52092f8dcc64df22de1"
+    },
+    {
+      "week": 9,
+      "offset": 187885,
+      "bytes": 67524,
+      "rows": 12356,
+      "balances": 2920,
+      "menu_prices": 214,
+      "product_weeks": 50,
+      "uncompressed_sha256": "6131eb9c952de281a465cbf2db75ed2132d20fbb16c903a6da64789beb285317"
+    },
+    {
+      "week": 10,
+      "offset": 255409,
+      "bytes": 73280,
+      "rows": 13357,
+      "balances": 3062,
+      "menu_prices": 219,
+      "product_weeks": 52,
+      "uncompressed_sha256": "524d455787c1267d4ffdfcce22f60acf9c9358e25e0e31c6c06993f21c8f09f5"
+    },
+    {
+      "week": 11,
+      "offset": 328689,
+      "bytes": 70649,
+      "rows": 12842,
+      "balances": 3094,
+      "menu_prices": 212,
+      "product_weeks": 53,
+      "uncompressed_sha256": "55202ae7649c1075faa4c5562ddef9030b82c3e6eed26520a59609bbd894f59d"
+    },
+    {
+      "week": 12,
+      "offset": 399338,
+      "bytes": 61578,
+      "rows": 11124,
+      "balances": 2778,
+      "menu_prices": 193,
+      "product_weeks": 51,
+      "uncompressed_sha256": "949b2d8c568fc7bbcd3933869efd70c65ebf10da9d39a67d2d24d0ce903e2b9b"
+    },
+    {
+      "week": 13,
+      "offset": 460916,
+      "bytes": 62848,
+      "rows": 11339,
+      "balances": 2918,
+      "menu_prices": 195,
+      "product_weeks": 53,
+      "uncompressed_sha256": "ada82aadea081e215daadff60b531edda8d2f8daff6fb6faaf78da572acccac6"
+    },
+    {
+      "week": 14,
+      "offset": 523764,
+      "bytes": 61242,
+      "rows": 11059,
+      "balances": 2927,
+      "menu_prices": 187,
+      "product_weeks": 52,
+      "uncompressed_sha256": "dbc4f87e125e6f2800322e4eb33cb1117bbafcc79a10837e529d6e856b371eae"
+    },
+    {
+      "week": 15,
+      "offset": 585006,
+      "bytes": 55511,
+      "rows": 9996,
+      "balances": 2670,
+      "menu_prices": 165,
+      "product_weeks": 46,
+      "uncompressed_sha256": "f865f643272b0d44b7cc33b66407ede6d2cc40d2ff0323b79f45697c0168c587"
+    },
+    {
+      "week": 16,
+      "offset": 640517,
+      "bytes": 61152,
+      "rows": 11022,
+      "balances": 2938,
+      "menu_prices": 172,
+      "product_weeks": 48,
+      "uncompressed_sha256": "2b1a06b1fa8b4b45f41939a7b6d71f58bc47cf062be5e0bce9425f66f693026f"
+    },
+    {
+      "week": 17,
+      "offset": 701669,
+      "bytes": 58423,
+      "rows": 10540,
+      "balances": 2840,
+      "menu_prices": 169,
+      "product_weeks": 47,
+      "uncompressed_sha256": "cf4fb221d584aafa2c9aa0b21adeefe7a17ae7fb7c26d077a28fa8f3539becec"
+    },
+    {
+      "week": 18,
+      "offset": 760092,
+      "bytes": 57103,
+      "rows": 10305,
+      "balances": 2876,
+      "menu_prices": 166,
+      "product_weeks": 48,
+      "uncompressed_sha256": "791e9c0a8e5ce42b80e1b1f121a50abdad62c60ac642ff1e4e85d9056f760524"
+    },
+    {
+      "week": 19,
+      "offset": 817195,
+      "bytes": 52455,
+      "rows": 9468,
+      "balances": 2922,
+      "menu_prices": 147,
+      "product_weeks": 46,
+      "uncompressed_sha256": "92a755487a5abef71f64f50a14cdc1a3292893ee4cdbae35e974fbae01a07189"
+    },
+    {
+      "week": 20,
+      "offset": 869650,
+      "bytes": 51799,
+      "rows": 9354,
+      "balances": 2985,
+      "menu_prices": 143,
+      "product_weeks": 46,
+      "uncompressed_sha256": "9ae17fbb831c39289e2ccbba24fbe77b33ce2ac1b1e042bee78bc3269630d8d3"
+    },
+    {
+      "week": 21,
+      "offset": 921449,
+      "bytes": 53268,
+      "rows": 9619,
+      "balances": 3067,
+      "menu_prices": 143,
+      "product_weeks": 46,
+      "uncompressed_sha256": "f780502a30e322d056c26f93ed5f3797ea8d1a150ac28a4f7e2c299584040dbe"
+    },
+    {
+      "week": 22,
+      "offset": 974717,
+      "bytes": 56630,
+      "rows": 10216,
+      "balances": 3185,
+      "menu_prices": 156,
+      "product_weeks": 49,
+      "uncompressed_sha256": "6680b84eaf70846abc7361af392a5704f6864c97950cf0e4dd33b48a00be429d"
+    },
+    {
+      "week": 23,
+      "offset": 1031347,
+      "bytes": 56842,
+      "rows": 10250,
+      "balances": 3125,
+      "menu_prices": 154,
+      "product_weeks": 47,
+      "uncompressed_sha256": "10bbb293e71b1fe7de266871411ef0f5d85f7fab905aa245574aefe73a634d71"
+    },
+    {
+      "week": 24,
+      "offset": 1088189,
+      "bytes": 62284,
+      "rows": 11208,
+      "balances": 3263,
+      "menu_prices": 161,
+      "product_weeks": 47,
+      "uncompressed_sha256": "3ed4f1e1bc16f223fb98e5784004ae10d59ae98355d3b2211be679578bc01270"
+    },
+    {
+      "week": 25,
+      "offset": 1150473,
+      "bytes": 64637,
+      "rows": 11603,
+      "balances": 3270,
+      "menu_prices": 166,
+      "product_weeks": 47,
+      "uncompressed_sha256": "e0997bf5230424629678cd3a33e4b410741240c693fb34f09ba45879411438f8"
+    },
+    {
+      "week": 26,
+      "offset": 1215110,
+      "bytes": 63928,
+      "rows": 11491,
+      "balances": 3203,
+      "menu_prices": 168,
+      "product_weeks": 47,
+      "uncompressed_sha256": "e227ad05b00e1103a0af18bc85fdd2bdb192d55337ac26570b6167de15b7f09f"
+    },
+    {
+      "week": 27,
+      "offset": 1279038,
+      "bytes": 65167,
+      "rows": 11705,
+      "balances": 3140,
+      "menu_prices": 174,
+      "product_weeks": 47,
+      "uncompressed_sha256": "2be6b21aa6a1dfb65b076071aa9ae4c3a56148cd819dc0332723695f1f095364"
+    },
+    {
+      "week": 28,
+      "offset": 1344205,
+      "bytes": 74131,
+      "rows": 13280,
+      "balances": 3169,
+      "menu_prices": 199,
+      "product_weeks": 48,
+      "uncompressed_sha256": "1277da7dfe32783b1c09935ce019ea543e6d96c82a259abd8a5252e37c45cb04"
+    },
+    {
+      "week": 29,
+      "offset": 1418336,
+      "bytes": 81483,
+      "rows": 14588,
+      "balances": 3265,
+      "menu_prices": 211,
+      "product_weeks": 48,
+      "uncompressed_sha256": "dc227f4bd29ba3d3dd4a95bd43d204d532f6b454621f3ca82d7a95414dba6d28"
+    },
+    {
+      "week": 30,
+      "offset": 1499819,
+      "bytes": 70795,
+      "rows": 12616,
+      "balances": 2927,
+      "menu_prices": 200,
+      "product_weeks": 47,
+      "uncompressed_sha256": "a183d42dcb23f2db250143b770bd2cf9797bde9f659ea033d041c27b9f7b4d35"
+    },
+    {
+      "week": 31,
+      "offset": 1570614,
+      "bytes": 60213,
+      "rows": 10841,
+      "balances": 2588,
+      "menu_prices": 191,
+      "product_weeks": 46,
+      "uncompressed_sha256": "3a2382be893da1b8cc1cfb80545b76f78665ef3869aa5b2f01b3b97de0003751"
+    },
+    {
+      "week": 32,
+      "offset": 1630827,
+      "bytes": 59689,
+      "rows": 10728,
+      "balances": 2584,
+      "menu_prices": 193,
+      "product_weeks": 47,
+      "uncompressed_sha256": "2413967a70e039b2fcba56860f1d0cf6ad1b50b26c6b07dc923415c63bd6bdcb"
+    },
+    {
+      "week": 33,
+      "offset": 1690516,
+      "bytes": 50630,
+      "rows": 9122,
+      "balances": 2406,
+      "menu_prices": 158,
+      "product_weeks": 42,
+      "uncompressed_sha256": "a37ca4de524e0c06924163e7ef678e7cf7eba323a17f2d62d5a2df464be8bc24"
+    },
+    {
+      "week": 34,
+      "offset": 1741146,
+      "bytes": 55728,
+      "rows": 10069,
+      "balances": 2611,
+      "menu_prices": 171,
+      "product_weeks": 45,
+      "uncompressed_sha256": "1308f9e38d5f923ba6e15d6f8bea578860439e115d7cb516f4bc057c8aca6627"
+    },
+    {
+      "week": 35,
+      "offset": 1796874,
+      "bytes": 54501,
+      "rows": 9818,
+      "balances": 2525,
+      "menu_prices": 173,
+      "product_weeks": 45,
+      "uncompressed_sha256": "b121b42ce2ef3d9562e7784bfc449a38c4f473929fcd7f8838c208b142e5bb6f"
+    },
+    {
+      "week": 36,
+      "offset": 1851375,
+      "bytes": 51198,
+      "rows": 9230,
+      "balances": 2308,
+      "menu_prices": 177,
+      "product_weeks": 44,
+      "uncompressed_sha256": "c4aaa4bb185e30a06cb3af4d2acbbab5c6db5b8f7e04c52d6d8f47aa09c5d8fb"
+    },
+    {
+      "week": 37,
+      "offset": 1902573,
+      "bytes": 46501,
+      "rows": 8426,
+      "balances": 2446,
+      "menu_prices": 168,
+      "product_weeks": 48,
+      "uncompressed_sha256": "0bdccc5a6e1983d8419deafefcf908649dfd3dba3fcc2212b538faca9814c565"
+    },
+    {
+      "week": 38,
+      "offset": 1949074,
+      "bytes": 50096,
+      "rows": 9064,
+      "balances": 2590,
+      "menu_prices": 167,
+      "product_weeks": 47,
+      "uncompressed_sha256": "01b6c172b785e72209d427cdea4b07f7f1ee1edf33b279404fff480919a1b165"
+    },
+    {
+      "week": 39,
+      "offset": 1999170,
+      "bytes": 62185,
+      "rows": 11225,
+      "balances": 3247,
+      "menu_prices": 165,
+      "product_weeks": 47,
+      "uncompressed_sha256": "c772001dbfd0b3d9f9b0378edb7966cd163c859bb3c8ee9989e35c42a1bd4f03"
+    },
+    {
+      "week": 40,
+      "offset": 2061355,
+      "bytes": 65598,
+      "rows": 11858,
+      "balances": 3410,
+      "menu_prices": 172,
+      "product_weeks": 49,
+      "uncompressed_sha256": "e402f695b2bcbb9fc7fe3e6b5991bab4373c38ad961764facf4deb339ca36d72"
+    },
+    {
+      "week": 41,
+      "offset": 2126953,
+      "bytes": 66852,
+      "rows": 12074,
+      "balances": 3400,
+      "menu_prices": 174,
+      "product_weeks": 49,
+      "uncompressed_sha256": "39b6c1961c434ffb928e2674ef0bf260941d0c9ac6590a3df7bc36759c5ae6dd"
+    },
+    {
+      "week": 42,
+      "offset": 2193805,
+      "bytes": 65970,
+      "rows": 11880,
+      "balances": 3449,
+      "menu_prices": 169,
+      "product_weeks": 49,
+      "uncompressed_sha256": "6676437a195e7adbe207d8bb5953a902c70de9b3023f94896d67594be7f2030f"
+    },
+    {
+      "week": 43,
+      "offset": 2259775,
+      "bytes": 67249,
+      "rows": 12091,
+      "balances": 3458,
+      "menu_prices": 168,
+      "product_weeks": 48,
+      "uncompressed_sha256": "f167790754a0af8bc757efc536571f92cf108777974eeb2d17ed288a3c870632"
+    },
+    {
+      "week": 44,
+      "offset": 2327024,
+      "bytes": 73912,
+      "rows": 13207,
+      "balances": 3529,
+      "menu_prices": 184,
+      "product_weeks": 49,
+      "uncompressed_sha256": "02beff04f78b04aee9bbe45d5779b85c025b7638f6fa540f60c4b66370dddd7d"
+    },
+    {
+      "week": 45,
+      "offset": 2400936,
+      "bytes": 73759,
+      "rows": 13187,
+      "balances": 3560,
+      "menu_prices": 182,
+      "product_weeks": 49,
+      "uncompressed_sha256": "b7d7054460acbce002f0b45515e5c2548bf33ed5ca9b2866fa1b05821b18f8c2"
+    },
+    {
+      "week": 46,
+      "offset": 2474695,
+      "bytes": 81032,
+      "rows": 14451,
+      "balances": 3541,
+      "menu_prices": 200,
+      "product_weeks": 49,
+      "uncompressed_sha256": "1749b47bb9916a1a9eb376499497109bab7863b89ea0906f1a45760307247b76"
+    },
+    {
+      "week": 47,
+      "offset": 2555727,
+      "bytes": 80514,
+      "rows": 14352,
+      "balances": 3519,
+      "menu_prices": 198,
+      "product_weeks": 49,
+      "uncompressed_sha256": "f14b27c045330eb81d3d339df642ae864ff87372b1ede40959e3387d5f47fe71"
+    },
+    {
+      "week": 48,
+      "offset": 2636241,
+      "bytes": 90565,
+      "rows": 16254,
+      "balances": 3501,
+      "menu_prices": 228,
+      "product_weeks": 49,
+      "uncompressed_sha256": "8160897c40538a33e2779d9e8c852f419ac258d5c9136c61c7dca3ceaabd4b77"
+    },
+    {
+      "week": 49,
+      "offset": 2726806,
+      "bytes": 78008,
+      "rows": 14019,
+      "balances": 3562,
+      "menu_prices": 195,
+      "product_weeks": 49,
+      "uncompressed_sha256": "c688f3433305154923f0788c3065b20a813c49e7bc115602a20e5617351df29f"
+    },
+    {
+      "week": 50,
+      "offset": 2804814,
+      "bytes": 79276,
+      "rows": 14256,
+      "balances": 3475,
+      "menu_prices": 205,
+      "product_weeks": 49,
+      "uncompressed_sha256": "fe896affb9ca48388a595859024e3a20fec273f28acc9055deaedfe36fcea3bb"
+    },
+    {
+      "week": 51,
+      "offset": 2884090,
+      "bytes": 78624,
+      "rows": 14149,
+      "balances": 3473,
+      "menu_prices": 204,
+      "product_weeks": 50,
+      "uncompressed_sha256": "8df4264061378105d28b7209836f8b24fcb72f8a625fad1725062eb1e7d134ab"
+    },
+    {
+      "week": 52,
+      "offset": 2962714,
+      "bytes": 84595,
+      "rows": 15215,
+      "balances": 3686,
+      "menu_prices": 207,
+      "product_weeks": 50,
+      "uncompressed_sha256": "4598fcc48687c2bbdd90e9db4bf38e2779604951552009ca2b0371db7976ef7f"
+    },
+    {
+      "week": 53,
+      "offset": 3047309,
+      "bytes": 78780,
+      "rows": 14217,
+      "balances": 3613,
+      "menu_prices": 196,
+      "product_weeks": 50,
+      "uncompressed_sha256": "71c0a3c44a8c27ad0db8c32b41e4d301da8d6424845a4bf51eedd57b2fc2aaed"
+    },
+    {
+      "week": 54,
+      "offset": 3126089,
+      "bytes": 78536,
+      "rows": 14157,
+      "balances": 3610,
+      "menu_prices": 196,
+      "product_weeks": 50,
+      "uncompressed_sha256": "2d106d83f8ba6d27a35f4ae8786658912afd43cf50fd0e65876a193c3918842d"
+    },
+    {
+      "week": 55,
+      "offset": 3204625,
+      "bytes": 81640,
+      "rows": 14677,
+      "balances": 3638,
+      "menu_prices": 205,
+      "product_weeks": 50,
+      "uncompressed_sha256": "2fed1add0e24d03998d55dfe7cf869f644c92897dc2225eae4f86927a2172c52"
+    },
+    {
+      "week": 56,
+      "offset": 3286265,
+      "bytes": 81638,
+      "rows": 14705,
+      "balances": 3602,
+      "menu_prices": 211,
+      "product_weeks": 50,
+      "uncompressed_sha256": "58a20d60812079e0508970e4c0140ab6298306e2e6542f93e63fd2244b78f7a6"
+    },
+    {
+      "week": 57,
+      "offset": 3367903,
+      "bytes": 80896,
+      "rows": 14552,
+      "balances": 3569,
+      "menu_prices": 205,
+      "product_weeks": 49,
+      "uncompressed_sha256": "ebdb1ccf0090820c5739cba705865d45007922b52b1affc16a842c0859cf719e"
+    },
+    {
+      "week": 58,
+      "offset": 3448799,
+      "bytes": 79356,
+      "rows": 14301,
+      "balances": 3549,
+      "menu_prices": 202,
+      "product_weeks": 49,
+      "uncompressed_sha256": "8ed27a0706a176e29a205ae1e1f24dbb767fef0950d254dde408b22de04ac5a9"
+    },
+    {
+      "week": 59,
+      "offset": 3528155,
+      "bytes": 74470,
+      "rows": 13396,
+      "balances": 3685,
+      "menu_prices": 186,
+      "product_weeks": 50,
+      "uncompressed_sha256": "902fa500060dafe678071c613260891f59ece61a1f56907ff86753ca6a2f8e6e"
+    },
+    {
+      "week": 60,
+      "offset": 3602625,
+      "bytes": 72113,
+      "rows": 13013,
+      "balances": 3691,
+      "menu_prices": 186,
+      "product_weeks": 51,
+      "uncompressed_sha256": "fcdfb9801367d75ddc0930cebdf3d650418a9b7a8161c6ab80ffe3bd72979ce9"
+    },
+    {
+      "week": 61,
+      "offset": 3674738,
+      "bytes": 73367,
+      "rows": 13264,
+      "balances": 3693,
+      "menu_prices": 188,
+      "product_weeks": 51,
+      "uncompressed_sha256": "14a8af11712fa5124d9dc390fb476c695094300c95404f4ee127bd76f655fe79"
+    },
+    {
+      "week": 62,
+      "offset": 3748105,
+      "bytes": 74448,
+      "rows": 13422,
+      "balances": 3662,
+      "menu_prices": 189,
+      "product_weeks": 51,
+      "uncompressed_sha256": "535e00fc07cee6ff61a411cacc96a98470229686cedba092c75c46e2c9eed4c2"
+    },
+    {
+      "week": 63,
+      "offset": 3822553,
+      "bytes": 84319,
+      "rows": 15175,
+      "balances": 3682,
+      "menu_prices": 211,
+      "product_weeks": 51,
+      "uncompressed_sha256": "03346eef0d8b9f802b422aa3bad2c367d97915df21ea2903318984c2bf170eb3"
+    },
+    {
+      "week": 64,
+      "offset": 3906872,
+      "bytes": 86842,
+      "rows": 15679,
+      "balances": 3731,
+      "menu_prices": 214,
+      "product_weeks": 51,
+      "uncompressed_sha256": "ea208a5e8b4893b4b14b378218690518f19ac6f5cdbe8c741ca0b36d7127c8e2"
+    },
+    {
+      "week": 65,
+      "offset": 3993714,
+      "bytes": 88424,
+      "rows": 15940,
+      "balances": 3798,
+      "menu_prices": 212,
+      "product_weeks": 51,
+      "uncompressed_sha256": "d3a5d30830eedc279d6979217c9b852b3d11651fe513d7be6dc0dbb9e58220dd"
+    },
+    {
+      "week": 66,
+      "offset": 4082138,
+      "bytes": 91091,
+      "rows": 16402,
+      "balances": 3812,
+      "menu_prices": 214,
+      "product_weeks": 50,
+      "uncompressed_sha256": "99feabc419ba5b981f37676901acdf675f2033573324fc8b46f508558c8c2c09"
+    },
+    {
+      "week": 67,
+      "offset": 4173229,
+      "bytes": 86977,
+      "rows": 15690,
+      "balances": 3866,
+      "menu_prices": 202,
+      "product_weeks": 50,
+      "uncompressed_sha256": "373711bf93a566538601aedbdae6ed41a0d1bb2783c1f919595ed64e28b364f7"
+    },
+    {
+      "week": 68,
+      "offset": 4260206,
+      "bytes": 89218,
+      "rows": 16072,
+      "balances": 3872,
+      "menu_prices": 206,
+      "product_weeks": 50,
+      "uncompressed_sha256": "e837e115d5ee85ddaaba82ea241c765011581796be3083ac7d8a328080db7928"
+    },
+    {
+      "week": 69,
+      "offset": 4349424,
+      "bytes": 79606,
+      "rows": 14358,
+      "balances": 3534,
+      "menu_prices": 198,
+      "product_weeks": 49,
+      "uncompressed_sha256": "60617de8ca0a95b099cb04f2e64b9a24fb4cf08e9a195af510382aae44daca87"
+    },
+    {
+      "week": 70,
+      "offset": 4429030,
+      "bytes": 85872,
+      "rows": 15500,
+      "balances": 3575,
+      "menu_prices": 208,
+      "product_weeks": 48,
+      "uncompressed_sha256": "30896412c73e4d47deae037306e87dfb7d0601db802f17c7cb616fa94e244dfb"
+    },
+    {
+      "week": 71,
+      "offset": 4514902,
+      "bytes": 90962,
+      "rows": 16358,
+      "balances": 3582,
+      "menu_prices": 221,
+      "product_weeks": 49,
+      "uncompressed_sha256": "dd63a4c977b91794a10019fc7f16329dcca63427b429c90914ee606e102bb636"
+    },
+    {
+      "week": 72,
+      "offset": 4605864,
+      "bytes": 99295,
+      "rows": 17821,
+      "balances": 3718,
+      "menu_prices": 234,
+      "product_weeks": 49,
+      "uncompressed_sha256": "ad6953541fb2555be65d8e1a7eca1bcd189b2d8e50c584675f6b74fbdb5a6c4b"
+    },
+    {
+      "week": 73,
+      "offset": 4705159,
+      "bytes": 100084,
+      "rows": 17968,
+      "balances": 3809,
+      "menu_prices": 230,
+      "product_weeks": 49,
+      "uncompressed_sha256": "e17441a80c4c95469fbfbc17a726db8361fb640fd33a29e13e16d2cd62671eeb"
+    },
+    {
+      "week": 74,
+      "offset": 4805243,
+      "bytes": 102365,
+      "rows": 18412,
+      "balances": 3838,
+      "menu_prices": 234,
+      "product_weeks": 49,
+      "uncompressed_sha256": "742612f825f68be54cae26f442d632f37f08e02a31f52fc90ce8da81598ef4a0"
+    },
+    {
+      "week": 75,
+      "offset": 4907608,
+      "bytes": 102946,
+      "rows": 18503,
+      "balances": 3876,
+      "menu_prices": 233,
+      "product_weeks": 49,
+      "uncompressed_sha256": "10291c3e9aa2898f691c8454017b7d15b4021174041255f7f1d4342d1229124f"
+    },
+    {
+      "week": 76,
+      "offset": 5010554,
+      "bytes": 107558,
+      "rows": 19294,
+      "balances": 3832,
+      "menu_prices": 246,
+      "product_weeks": 49,
+      "uncompressed_sha256": "067599248086e77485b7fa34400e45c87875044523f4cbd03c65a07c2947f439"
+    },
+    {
+      "week": 77,
+      "offset": 5118112,
+      "bytes": 90421,
+      "rows": 16287,
+      "balances": 3748,
+      "menu_prices": 213,
+      "product_weeks": 49,
+      "uncompressed_sha256": "eccb16d6b7e9a16ce738378082ccd3ba24dad22cb362fc1cd036e784eb06f471"
+    },
+    {
+      "week": 78,
+      "offset": 5208533,
+      "bytes": 94567,
+      "rows": 17004,
+      "balances": 3849,
+      "menu_prices": 216,
+      "product_weeks": 49,
+      "uncompressed_sha256": "0f39b45f61a63fb211f0ab00b135b534041df8e5b92174c39dda63e3a8ce919b"
+    },
+    {
+      "week": 79,
+      "offset": 5303100,
+      "bytes": 90581,
+      "rows": 16274,
+      "balances": 3807,
+      "menu_prices": 209,
+      "product_weeks": 49,
+      "uncompressed_sha256": "3150ac6d64a03938fb53bf359b83cc9690bbd61a48669e12151fc3a9e737a819"
+    },
+    {
+      "week": 80,
+      "offset": 5393681,
+      "bytes": 87685,
+      "rows": 15791,
+      "balances": 3626,
+      "menu_prices": 213,
+      "product_weeks": 49,
+      "uncompressed_sha256": "e2b4c5c7e844cfd10fbcfc51eaca3d1989993fd80b5ec0d3ce169e76a3df8520"
+    },
+    {
+      "week": 81,
+      "offset": 5481366,
+      "bytes": 95501,
+      "rows": 17137,
+      "balances": 3445,
+      "menu_prices": 238,
+      "product_weeks": 48,
+      "uncompressed_sha256": "32d008288c848daf33bdaffa4f4a8f11cc080eb6e6b40229657701aab8aea2e3"
+    },
+    {
+      "week": 82,
+      "offset": 5576867,
+      "bytes": 97101,
+      "rows": 17418,
+      "balances": 3530,
+      "menu_prices": 236,
+      "product_weeks": 48,
+      "uncompressed_sha256": "92f68985fc98572ce46c0b12f9fb6173da77fde44d48ca60d38698dff1d9d724"
+    },
+    {
+      "week": 83,
+      "offset": 5673968,
+      "bytes": 99218,
+      "rows": 17762,
+      "balances": 3612,
+      "menu_prices": 235,
+      "product_weeks": 48,
+      "uncompressed_sha256": "574043f3051866c3457e39db432b33c59c984807328e2d0f3d0ad56b75162b59"
+    },
+    {
+      "week": 84,
+      "offset": 5773186,
+      "bytes": 99491,
+      "rows": 17856,
+      "balances": 3614,
+      "menu_prices": 236,
+      "product_weeks": 48,
+      "uncompressed_sha256": "f11253bcfc5b62283b0bb956c47c6e60fc4fd1aca62b97377e53dbae1ff20c69"
+    },
+    {
+      "week": 85,
+      "offset": 5872677,
+      "bytes": 119088,
+      "rows": 21415,
+      "balances": 3851,
+      "menu_prices": 275,
+      "product_weeks": 50,
+      "uncompressed_sha256": "a4388e31eb6f78390af1c9ea05e40b9526bcbec67ea29d9d013158da084866cc"
+    },
+    {
+      "week": 86,
+      "offset": 5991765,
+      "bytes": 123719,
+      "rows": 22289,
+      "balances": 3968,
+      "menu_prices": 282,
+      "product_weeks": 51,
+      "uncompressed_sha256": "4c68f08770644dc590d1260d21b5f4707a708c57e4c4a2ed10887a63b27a40e8"
+    },
+    {
+      "week": 87,
+      "offset": 6115484,
+      "bytes": 119101,
+      "rows": 21533,
+      "balances": 3935,
+      "menu_prices": 276,
+      "product_weeks": 51,
+      "uncompressed_sha256": "d4e1661a4db99a333ff7a4d57625e0fe36a553da00c6a5ee610b825a70400ba1"
+    },
+    {
+      "week": 88,
+      "offset": 6234585,
+      "bytes": 110653,
+      "rows": 19965,
+      "balances": 3815,
+      "menu_prices": 272,
+      "product_weeks": 53,
+      "uncompressed_sha256": "d842f1bedd0b5ce72160e86eb4e09caf682d1aab288abdbd8d7a0bed76ccdc3b"
+    },
+    {
+      "week": 89,
+      "offset": 6345238,
+      "bytes": 113418,
+      "rows": 20455,
+      "balances": 3920,
+      "menu_prices": 274,
+      "product_weeks": 53,
+      "uncompressed_sha256": "e3633b6e74f6584680e076dcf6a17ddcce8d189e2732972773e7e46ef037faba"
+    },
+    {
+      "week": 90,
+      "offset": 6458656,
+      "bytes": 90304,
+      "rows": 16283,
+      "balances": 3677,
+      "menu_prices": 234,
+      "product_weeks": 53,
+      "uncompressed_sha256": "e67929ea9169e8e08fbc20d0826e47542aa5eee69b752131c7eabf6fd6b51d6b"
+    },
+    {
+      "week": 91,
+      "offset": 6548960,
+      "bytes": 92718,
+      "rows": 16605,
+      "balances": 3695,
+      "menu_prices": 249,
+      "product_weeks": 57,
+      "uncompressed_sha256": "af185ac68910dcb94068c5cae24629fa92e44e66f73e96044b8f65bf9f74f72d"
+    },
+    {
+      "week": 92,
+      "offset": 6641678,
+      "bytes": 95488,
+      "rows": 17117,
+      "balances": 3878,
+      "menu_prices": 242,
+      "product_weeks": 55,
+      "uncompressed_sha256": "361a542d26abca1b1488a13b1e119bf6bf31988576c1c73c4354b59fbdf5ac2b"
+    },
+    {
+      "week": 93,
+      "offset": 6737166,
+      "bytes": 100199,
+      "rows": 17957,
+      "balances": 3888,
+      "menu_prices": 245,
+      "product_weeks": 53,
+      "uncompressed_sha256": "10dc1128d631ade01a170e174310d49bdd6e2516f0b0d21d469d0d7b3b8de5f0"
+    },
+    {
+      "week": 94,
+      "offset": 6837365,
+      "bytes": 97606,
+      "rows": 17486,
+      "balances": 3966,
+      "menu_prices": 233,
+      "product_weeks": 53,
+      "uncompressed_sha256": "30481778189ca5b7bd34f405640077c61e029a70de077e197a3e492ddcb42763"
+    },
+    {
+      "week": 95,
+      "offset": 6934971,
+      "bytes": 96658,
+      "rows": 17348,
+      "balances": 3948,
+      "menu_prices": 230,
+      "product_weeks": 52,
+      "uncompressed_sha256": "6914727bc64ba7af0be07e61e9d037db4af02ec3b4ff12b66ead1be22fd8f687"
+    },
+    {
+      "week": 96,
+      "offset": 7031629,
+      "bytes": 96874,
+      "rows": 17433,
+      "balances": 3765,
+      "menu_prices": 230,
+      "product_weeks": 50,
+      "uncompressed_sha256": "0005a89ac5b48cd4b789cb7b1def123e7f6a9cb7bd993cf22194df38f15790b6"
+    },
+    {
+      "week": 97,
+      "offset": 7128503,
+      "bytes": 98428,
+      "rows": 17693,
+      "balances": 3783,
+      "menu_prices": 237,
+      "product_weeks": 51,
+      "uncompressed_sha256": "f803021ef3fec55705f5d0363aa65184c7108e90014a4a1ca5d29b0f7408bec8"
+    },
+    {
+      "week": 98,
+      "offset": 7226931,
+      "bytes": 107396,
+      "rows": 19195,
+      "balances": 3964,
+      "menu_prices": 256,
+      "product_weeks": 53,
+      "uncompressed_sha256": "e182636117a0a72ee79df0f5aa1278debefe99b8950f29beb060fb77e5c4d697"
+    },
+    {
+      "week": 99,
+      "offset": 7334327,
+      "bytes": 117441,
+      "rows": 20993,
+      "balances": 4223,
+      "menu_prices": 280,
+      "product_weeks": 57,
+      "uncompressed_sha256": "8db57e80f71a1615ec353ec3d929df954385cce0aecd4cbe194dfef9e1ba1dc6"
+    },
+    {
+      "week": 100,
+      "offset": 7451768,
+      "bytes": 148104,
+      "rows": 26333,
+      "balances": 4155,
+      "menu_prices": 357,
+      "product_weeks": 57,
+      "uncompressed_sha256": "7b6e6582b0c89bf0c1bcf250761f59b5a5af338c560d94e5fd1dc39f451f59ca"
+    },
+    {
+      "week": 101,
+      "offset": 7599872,
+      "bytes": 161881,
+      "rows": 28684,
+      "balances": 4247,
+      "menu_prices": 384,
+      "product_weeks": 58,
+      "uncompressed_sha256": "11c724cc9cf1986186b7cc1ff083c6d58ea2ce0b9bd12e3e166b47444827cf80"
+    },
+    {
+      "week": 102,
+      "offset": 7761753,
+      "bytes": 152775,
+      "rows": 27079,
+      "balances": 4157,
+      "menu_prices": 371,
+      "product_weeks": 58,
+      "uncompressed_sha256": "c6064da77b420f15a6415eac03862345ae3da6bbb92ed21472bf1d694d4e0ab1"
+    },
+    {
+      "week": 103,
+      "offset": 7914528,
+      "bytes": 153472,
+      "rows": 27357,
+      "balances": 4194,
+      "menu_prices": 372,
+      "product_weeks": 58,
+      "uncompressed_sha256": "5568853c7bba098e5a9d0192eafe8737b8576421154e5eda0f11e3d36f775a13"
+    },
+    {
+      "week": 104,
+      "offset": 8068000,
+      "bytes": 171314,
+      "rows": 30457,
+      "balances": 4190,
+      "menu_prices": 410,
+      "product_weeks": 58,
+      "uncompressed_sha256": "c8a908c51aadc871987edf9eab8db1edd07dcd6a9c13be674afbe79c2b5e578a"
+    },
+    {
+      "week": 105,
+      "offset": 8239314,
+      "bytes": 210379,
+      "rows": 37473,
+      "balances": 4213,
+      "menu_prices": 500,
+      "product_weeks": 57,
+      "uncompressed_sha256": "662331332d19c5e0a231853831562bbdb1475877d2f737733927ae6c3cec384c"
+    },
+    {
+      "week": 106,
+      "offset": 8449693,
+      "bytes": 235123,
+      "rows": 41748,
+      "balances": 4194,
+      "menu_prices": 556,
+      "product_weeks": 57,
+      "uncompressed_sha256": "43ae6f508d2e7b58a4a2f4046d18d728ab7d839f9f7438288ed7fddcf5955f18"
+    },
+    {
+      "week": 107,
+      "offset": 8684816,
+      "bytes": 224919,
+      "rows": 40012,
+      "balances": 4333,
+      "menu_prices": 526,
+      "product_weeks": 58,
+      "uncompressed_sha256": "0156494eec7ac8a09e408168707708ca1f0b601f734f1d7eae0b7ef131901c58"
+    },
+    {
+      "week": 108,
+      "offset": 8909735,
+      "bytes": 261078,
+      "rows": 46669,
+      "balances": 4346,
+      "menu_prices": 606,
+      "product_weeks": 58,
+      "uncompressed_sha256": "2c41a1d59c9405c6add928ad198d2b9a8139ecc2419bb3ae80cebfbd9babf983"
+    },
+    {
+      "week": 109,
+      "offset": 9170813,
+      "bytes": 254589,
+      "rows": 45664,
+      "balances": 4193,
+      "menu_prices": 607,
+      "product_weeks": 57,
+      "uncompressed_sha256": "cb5fed1a1daf94d9c20aa450faf8950b6798166fe50bcaa994f8ed326c646038"
+    },
+    {
+      "week": 110,
+      "offset": 9425402,
+      "bytes": 255539,
+      "rows": 45752,
+      "balances": 4301,
+      "menu_prices": 598,
+      "product_weeks": 58,
+      "uncompressed_sha256": "84824823d3adaced89a452280d53997f4fbc4da9a85c53824c9d4c65caabdbbc"
+    },
+    {
+      "week": 111,
+      "offset": 9680941,
+      "bytes": 247088,
+      "rows": 44163,
+      "balances": 4471,
+      "menu_prices": 559,
+      "product_weeks": 58,
+      "uncompressed_sha256": "93cdb0504783a9f7ece680a73332c9b53f95b16661c31449f7b82400423681fa"
+    },
+    {
+      "week": 112,
+      "offset": 9928029,
+      "bytes": 237614,
+      "rows": 42677,
+      "balances": 4193,
+      "menu_prices": 539,
+      "product_weeks": 53,
+      "uncompressed_sha256": "2fc178a9cd9ddeafb0d7c4d751a8b8dda8344c5098a746b48dd5d4489731bc4d"
+    },
+    {
+      "week": 113,
+      "offset": 10165643,
+      "bytes": 204793,
+      "rows": 36557,
+      "balances": 4166,
+      "menu_prices": 467,
+      "product_weeks": 54,
+      "uncompressed_sha256": "a0b405865ad59c33befcaef533752b5b0b6d3ffded69cec9e2852ccc34515ab2"
+    },
+    {
+      "week": 114,
+      "offset": 10370436,
+      "bytes": 201537,
+      "rows": 36097,
+      "balances": 4151,
+      "menu_prices": 465,
+      "product_weeks": 53,
+      "uncompressed_sha256": "eb16d12e5337928b62d5885653afaec82b7b72d2e9de1965028c9b50f3e50d3f"
+    },
+    {
+      "week": 115,
+      "offset": 10571973,
+      "bytes": 204512,
+      "rows": 36674,
+      "balances": 4327,
+      "menu_prices": 471,
+      "product_weeks": 55,
+      "uncompressed_sha256": "75503221758652254afa185c94994366e11ba1e747757efdf9a7401691c4cbac"
+    },
+    {
+      "week": 116,
+      "offset": 10776485,
+      "bytes": 177587,
+      "rows": 31814,
+      "balances": 4267,
+      "menu_prices": 411,
+      "product_weeks": 55,
+      "uncompressed_sha256": "2dbb24301b1b84828d6585079d4fa9fc5b0be8085c8844641b6410096cec08ce"
+    },
+    {
+      "week": 117,
+      "offset": 10954072,
+      "bytes": 187984,
+      "rows": 33517,
+      "balances": 4340,
+      "menu_prices": 432,
+      "product_weeks": 56,
+      "uncompressed_sha256": "c72fb2446307cc6c3231309b3571b12b6866b2bfa236cfa9e62294569a16d314"
+    },
+    {
+      "week": 118,
+      "offset": 11142056,
+      "bytes": 186842,
+      "rows": 33459,
+      "balances": 4324,
+      "menu_prices": 433,
+      "product_weeks": 56,
+      "uncompressed_sha256": "a84da7ee4985af314403dbfa2421c77280e1bf736c7e8c417fae2ee1b923eea9"
+    },
+    {
+      "week": 119,
+      "offset": 11328898,
+      "bytes": 209109,
+      "rows": 37254,
+      "balances": 4346,
+      "menu_prices": 479,
+      "product_weeks": 56,
+      "uncompressed_sha256": "b2ff81561bf3ebdb15228b67959565362eb520ac8e09cf6314ce205de57ecee4"
+    },
+    {
+      "week": 120,
+      "offset": 11538007,
+      "bytes": 223557,
+      "rows": 39681,
+      "balances": 4407,
+      "menu_prices": 506,
+      "product_weeks": 57,
+      "uncompressed_sha256": "0037cecf84e43fedac66e1ca298d62ad65d1ecc6bbca70d0cc5e9a02d58ad303"
+    },
+    {
+      "week": 121,
+      "offset": 11761564,
+      "bytes": 229100,
+      "rows": 40624,
+      "balances": 4422,
+      "menu_prices": 508,
+      "product_weeks": 57,
+      "uncompressed_sha256": "399862fe4656dea5717b91d496c2de7490968c6111b8fb4e2ea0ffaa788c81ab"
+    },
+    {
+      "week": 122,
+      "offset": 11990664,
+      "bytes": 255402,
+      "rows": 45302,
+      "balances": 4378,
+      "menu_prices": 569,
+      "product_weeks": 57,
+      "uncompressed_sha256": "ed607794917d3b88cf8995c8c705b73d17afc2b90d072542c9d612028b6fb610"
+    },
+    {
+      "week": 123,
+      "offset": 12246066,
+      "bytes": 234856,
+      "rows": 41729,
+      "balances": 4235,
+      "menu_prices": 539,
+      "product_weeks": 56,
+      "uncompressed_sha256": "3a2f77b88826b0b71f2268e0613299896d4f61e0142e8c0230a0d297676dec44"
+    },
+    {
+      "week": 124,
+      "offset": 12480922,
+      "bytes": 262031,
+      "rows": 46629,
+      "balances": 4212,
+      "menu_prices": 602,
+      "product_weeks": 55,
+      "uncompressed_sha256": "ac6359c65015736157092f258c14a1e86cae60f54c32e17638cda292f7432049"
+    },
+    {
+      "week": 125,
+      "offset": 12742953,
+      "bytes": 240703,
+      "rows": 42855,
+      "balances": 4149,
+      "menu_prices": 529,
+      "product_weeks": 52,
+      "uncompressed_sha256": "a250c5bfccee337c016e1c571883b231be5993b11b7a1d8adf23c72be8066f7c"
+    },
+    {
+      "week": 126,
+      "offset": 12983656,
+      "bytes": 266021,
+      "rows": 47338,
+      "balances": 4426,
+      "menu_prices": 591,
+      "product_weeks": 56,
+      "uncompressed_sha256": "746ab2b9c35769e79c6c407cfa30b4b1bc1cc59a402c20eb1c9fabd9fcae42b2"
+    },
+    {
+      "week": 127,
+      "offset": 13249677,
+      "bytes": 229861,
+      "rows": 41073,
+      "balances": 4306,
+      "menu_prices": 535,
+      "product_weeks": 56,
+      "uncompressed_sha256": "de5a44774d6aa99f79f5ff55c8bf3e020496e0d45636c59315d4f50dd7ac5675"
+    },
+    {
+      "week": 128,
+      "offset": 13479538,
+      "bytes": 240642,
+      "rows": 43011,
+      "balances": 4311,
+      "menu_prices": 558,
+      "product_weeks": 56,
+      "uncompressed_sha256": "374b612517bf6b0bd57571ba8b8d9f0acda599d752d93bd3d63d820bd9a4c14a"
+    },
+    {
+      "week": 129,
+      "offset": 13720180,
+      "bytes": 232559,
+      "rows": 41605,
+      "balances": 4333,
+      "menu_prices": 541,
+      "product_weeks": 56,
+      "uncompressed_sha256": "eaa5effd04eb2760766da7b88706f3033262856d700fb71a2f0b6b5e8bc09114"
+    },
+    {
+      "week": 130,
+      "offset": 13952739,
+      "bytes": 215843,
+      "rows": 38626,
+      "balances": 4418,
+      "menu_prices": 495,
+      "product_weeks": 56,
+      "uncompressed_sha256": "80ab2345cd80bee154e83dcdf7dd68a454e2ac62502c6d472d3ce5a40de6f53c"
+    },
+    {
+      "week": 131,
+      "offset": 14168582,
+      "bytes": 219998,
+      "rows": 39414,
+      "balances": 4374,
+      "menu_prices": 500,
+      "product_weeks": 55,
+      "uncompressed_sha256": "7140d3a40c528504356799df8d78c39c4b6bca7217fc38012171a3b338eb491d"
+    },
+    {
+      "week": 132,
+      "offset": 14388580,
+      "bytes": 215098,
+      "rows": 38452,
+      "balances": 4396,
+      "menu_prices": 494,
+      "product_weeks": 56,
+      "uncompressed_sha256": "62e5a5f01febbed1d475a51ace27040aea21ec6404834f4ed80862fc4f69c24f"
+    },
+    {
+      "week": 133,
+      "offset": 14603678,
+      "bytes": 185113,
+      "rows": 32991,
+      "balances": 4048,
+      "menu_prices": 432,
+      "product_weeks": 53,
+      "uncompressed_sha256": "3b5d9683b97c034f667038672b36bbe270901c98f9548da68201a526dd776cbe"
+    },
+    {
+      "week": 134,
+      "offset": 14788791,
+      "bytes": 186070,
+      "rows": 33193,
+      "balances": 4002,
+      "menu_prices": 430,
+      "product_weeks": 53,
+      "uncompressed_sha256": "d79d50938a595c77a4b91d7524dae5e1cb24b33e1a592abb8b276a78c8ae66e0"
+    },
+    {
+      "week": 135,
+      "offset": 14974861,
+      "bytes": 184999,
+      "rows": 33048,
+      "balances": 4462,
+      "menu_prices": 419,
+      "product_weeks": 58,
+      "uncompressed_sha256": "8da3de842c7a1424e4fb53ac02070d85cc168b70219ee53a16b84460dd2ca87d"
+    },
+    {
+      "week": 136,
+      "offset": 15159860,
+      "bytes": 213331,
+      "rows": 38190,
+      "balances": 4459,
+      "menu_prices": 485,
+      "product_weeks": 58,
+      "uncompressed_sha256": "0b3d0d10e4abd1fae365c3cbb7e3b07560f538ae3ddf2f91ffb7290d4cc2037f"
+    },
+    {
+      "week": 137,
+      "offset": 15373191,
+      "bytes": 199046,
+      "rows": 35511,
+      "balances": 4179,
+      "menu_prices": 452,
+      "product_weeks": 55,
+      "uncompressed_sha256": "0a0e8905fbea42c5b26552e321c79c15730b087ea51b5a8e8cf3745839553be9"
+    },
+    {
+      "week": 138,
+      "offset": 15572237,
+      "bytes": 228385,
+      "rows": 40891,
+      "balances": 4202,
+      "menu_prices": 515,
+      "product_weeks": 55,
+      "uncompressed_sha256": "f2e80d575ce738ad022d1283cfaa6dfbc4c19f2ddf2210f60e5f74875484df30"
+    },
+    {
+      "week": 139,
+      "offset": 15800622,
+      "bytes": 237656,
+      "rows": 42529,
+      "balances": 4194,
+      "menu_prices": 527,
+      "product_weeks": 54,
+      "uncompressed_sha256": "4eb80e76a199245ec71a4094e547c8fe46f3c0043054aea7a2daa9bb27cf26d7"
+    },
+    {
+      "week": 140,
+      "offset": 16038278,
+      "bytes": 243850,
+      "rows": 43803,
+      "balances": 3980,
+      "menu_prices": 560,
+      "product_weeks": 53,
+      "uncompressed_sha256": "9bac444fc9a4288d4f23ab1144c466a7a3d816e28a2d05c3447f4f1f11e685ab"
+    },
+    {
+      "week": 141,
+      "offset": 16282128,
+      "bytes": 260809,
+      "rows": 46740,
+      "balances": 3966,
+      "menu_prices": 600,
+      "product_weeks": 53,
+      "uncompressed_sha256": "2d59c9fd190bf722f10889cf7a32670a4ea74f93209795a91b86a6c1cfacea5a"
+    },
+    {
+      "week": 142,
+      "offset": 16542937,
+      "bytes": 253358,
+      "rows": 45380,
+      "balances": 4087,
+      "menu_prices": 565,
+      "product_weeks": 53,
+      "uncompressed_sha256": "228c00f3637670381950624a20c665720544a18ebd387708cfcdeec958e27ced"
+    },
+    {
+      "week": 143,
+      "offset": 16796295,
+      "bytes": 241245,
+      "rows": 43140,
+      "balances": 3856,
+      "menu_prices": 566,
+      "product_weeks": 52,
+      "uncompressed_sha256": "3d85d6902c182d6f73dc1cd3a7cb8d8ff4b56279f0dbc1dafbf9bed725aab368"
+    },
+    {
+      "week": 144,
+      "offset": 17037540,
+      "bytes": 209398,
+      "rows": 37287,
+      "balances": 3651,
+      "menu_prices": 520,
+      "product_weeks": 52,
+      "uncompressed_sha256": "ff50a4239fc40cf6bb54e8d334e85665bce1744c1e77730ce607f693b8e4bd50"
+    },
+    {
+      "week": 145,
+      "offset": 17246938,
+      "bytes": 208761,
+      "rows": 37299,
+      "balances": 4029,
+      "menu_prices": 505,
+      "product_weeks": 55,
+      "uncompressed_sha256": "5b23ff2e513a1a86d2a91c2958db31e3273d59cf4aba4c78f3df70c0307cca9c"
+    },
+    {
+      "week": 146,
+      "offset": 17455699,
+      "bytes": 183567,
+      "rows": 32756,
+      "balances": 3935,
+      "menu_prices": 451,
+      "product_weeks": 55,
+      "uncompressed_sha256": "4436c75995b23f5811bccbe3bd204d38377cf44d9948b613e3323ed1d649b0cb"
+    },
+    {
+      "week": 147,
+      "offset": 17639266,
+      "bytes": 155933,
+      "rows": 27873,
+      "balances": 3871,
+      "menu_prices": 385,
+      "product_weeks": 54,
+      "uncompressed_sha256": "d9794abe5f0c5daa0a7b878f0cf04b07cdff7165d06acf48b5ec6422a5dccbe8"
+    },
+    {
+      "week": 148,
+      "offset": 17795199,
+      "bytes": 137025,
+      "rows": 24521,
+      "balances": 4090,
+      "menu_prices": 324,
+      "product_weeks": 54,
+      "uncompressed_sha256": "fad1e88fc79e6fac857596d03236521e55aca3938d97d2bc9e562d861a04a7fa"
+    },
+    {
+      "week": 149,
+      "offset": 17932224,
+      "bytes": 117244,
+      "rows": 20932,
+      "balances": 4109,
+      "menu_prices": 280,
+      "product_weeks": 55,
+      "uncompressed_sha256": "4f7ecfec677ec49f2304cbabc21e8d4f01fbbe0bd5f66a55fcc6bcd3c4d71036"
+    },
+    {
+      "week": 150,
+      "offset": 18049468,
+      "bytes": 113374,
+      "rows": 20186,
+      "balances": 4102,
+      "menu_prices": 273,
+      "product_weeks": 55,
+      "uncompressed_sha256": "9e3a28cbb078887a54829be73f6cbe7e013c39d4e25a7fda855972940659e2c7"
+    },
+    {
+      "week": 151,
+      "offset": 18162842,
+      "bytes": 111179,
+      "rows": 19830,
+      "balances": 4153,
+      "menu_prices": 261,
+      "product_weeks": 55,
+      "uncompressed_sha256": "c16615738f6b24f35321db3b537c9d431f20a27254a1bce58db379f6a1996dfe"
+    },
+    {
+      "week": 152,
+      "offset": 18274021,
+      "bytes": 123619,
+      "rows": 22047,
+      "balances": 4145,
+      "menu_prices": 290,
+      "product_weeks": 55,
+      "uncompressed_sha256": "5592e25ab9fbbf909d78691ac54528b2bc1dbc1232ddf2cc9a221887c9148c82"
+    },
+    {
+      "week": 153,
+      "offset": 18397640,
+      "bytes": 132200,
+      "rows": 23614,
+      "balances": 4067,
+      "menu_prices": 299,
+      "product_weeks": 52,
+      "uncompressed_sha256": "562aa158973662539c625e0a42f187035eb59532bd6363210eb72e7cf698d639"
+    },
+    {
+      "week": 154,
+      "offset": 18529840,
+      "bytes": 121344,
+      "rows": 21738,
+      "balances": 4020,
+      "menu_prices": 284,
+      "product_weeks": 53,
+      "uncompressed_sha256": "5428c2d777158b3560e7e19e1c6806c87bed4a9cf1f677f99015fef428fe3f79"
+    },
+    {
+      "week": 155,
+      "offset": 18651184,
+      "bytes": 112620,
+      "rows": 20281,
+      "balances": 3952,
+      "menu_prices": 261,
+      "product_weeks": 51,
+      "uncompressed_sha256": "cfced60be96694147590d6decf3bec394b6f49d8af8fe8d5516c518a4ce4110c"
+    },
+    {
+      "week": 156,
+      "offset": 18763804,
+      "bytes": 110861,
+      "rows": 19988,
+      "balances": 3965,
+      "menu_prices": 253,
+      "product_weeks": 50,
+      "uncompressed_sha256": "7632ebacfccfaae527764e27a1b07a9fbd0f1ea0902dd3f1ba7a06678f10481f"
+    },
+    {
+      "week": 157,
+      "offset": 18874665,
+      "bytes": 105662,
+      "rows": 19006,
+      "balances": 3901,
+      "menu_prices": 248,
+      "product_weeks": 51,
+      "uncompressed_sha256": "33ace8ce0eee7c8dcb2a937d16ab99f6a8916f4b1dc6931e099bfeccfb64d171"
+    },
+    {
+      "week": 158,
+      "offset": 18980327,
+      "bytes": 106004,
+      "rows": 19059,
+      "balances": 4006,
+      "menu_prices": 257,
+      "product_weeks": 54,
+      "uncompressed_sha256": "112c1e2fe0667ebeb282ed3c182c5af37ac6162b79f65cd8cc49f2b4900e19c3"
+    },
+    {
+      "week": 159,
+      "offset": 19086331,
+      "bytes": 125573,
+      "rows": 22503,
+      "balances": 4137,
+      "menu_prices": 302,
+      "product_weeks": 56,
+      "uncompressed_sha256": "e9c6d31b36cd93490138ea33dffd0e5fdf91feee213f987967cf2c3ad4e23bac"
+    },
+    {
+      "week": 160,
+      "offset": 19211904,
+      "bytes": 124037,
+      "rows": 22120,
+      "balances": 4257,
+      "menu_prices": 288,
+      "product_weeks": 59,
+      "uncompressed_sha256": "c743b400a4a1e02f299b226b0fbba1d56a58f57f6ff70b74e6b390a3e2e180bc"
+    },
+    {
+      "week": 161,
+      "offset": 19335941,
+      "bytes": 130922,
+      "rows": 23360,
+      "balances": 4156,
+      "menu_prices": 303,
+      "product_weeks": 57,
+      "uncompressed_sha256": "21210b63f07393c4032cc891758145e1fa5e30851743f74addd8ee0d7a5e45c4"
+    },
+    {
+      "week": 162,
+      "offset": 19466863,
+      "bytes": 128671,
+      "rows": 22971,
+      "balances": 4266,
+      "menu_prices": 292,
+      "product_weeks": 57,
+      "uncompressed_sha256": "ead868ad5b00398dc8a9439bac0eb836176b8a985db213e0f78ab63924040b75"
+    },
+    {
+      "week": 163,
+      "offset": 19595534,
+      "bytes": 137805,
+      "rows": 24510,
+      "balances": 4227,
+      "menu_prices": 304,
+      "product_weeks": 54,
+      "uncompressed_sha256": "16557902abca844f1683308652c4581f90395df4ea6c83c2ae0442c7655107e6"
+    },
+    {
+      "week": 164,
+      "offset": 19733339,
+      "bytes": 118225,
+      "rows": 21216,
+      "balances": 4341,
+      "menu_prices": 268,
+      "product_weeks": 56,
+      "uncompressed_sha256": "621bee34c051966a60a7a78136b3121c0b1c4db4d1114b0c67df76bcb19006a6"
+    },
+    {
+      "week": 165,
+      "offset": 19851564,
+      "bytes": 129279,
+      "rows": 23286,
+      "balances": 4356,
+      "menu_prices": 295,
+      "product_weeks": 56,
+      "uncompressed_sha256": "c21f85684266ee69e90c1cd035466bff351e70e4ef5288d5ffd2ffb38ad1445a"
+    },
+    {
+      "week": 166,
+      "offset": 19980843,
+      "bytes": 121969,
+      "rows": 21988,
+      "balances": 4403,
+      "menu_prices": 275,
+      "product_weeks": 55,
+      "uncompressed_sha256": "03ba892f3aab4e5c9686c2fa4bcfddc31a4eecf3b9ddb830f448e473a48466f6"
+    },
+    {
+      "week": 167,
+      "offset": 20102812,
+      "bytes": 118362,
+      "rows": 21300,
+      "balances": 4562,
+      "menu_prices": 271,
+      "product_weeks": 57,
+      "uncompressed_sha256": "77aa68651339b971519ad9f6a72153b0eda43929e4d53d327b86ae1fe53975d6"
+    },
+    {
+      "week": 168,
+      "offset": 20221174,
+      "bytes": 110732,
+      "rows": 19935,
+      "balances": 4338,
+      "menu_prices": 253,
+      "product_weeks": 54,
+      "uncompressed_sha256": "ec7c0f9c1b69248b14888cdd18a5652a369c9a29d9647cadec4893cb2c478fb4"
+    },
+    {
+      "week": 169,
+      "offset": 20331906,
+      "bytes": 109647,
+      "rows": 19749,
+      "balances": 4253,
+      "menu_prices": 246,
+      "product_weeks": 53,
+      "uncompressed_sha256": "1b7b0a44c1a5496dad5f0fda2205f9b7eda7923159715e3286fcf1aca8b4cbc1"
+    },
+    {
+      "week": 170,
+      "offset": 20441553,
+      "bytes": 101876,
+      "rows": 18319,
+      "balances": 4233,
+      "menu_prices": 228,
+      "product_weeks": 53,
+      "uncompressed_sha256": "3ffe758589394d74df2700c18c9f88bf26b3c3c0c065f12f13d9bd957398590d"
+    },
+    {
+      "week": 171,
+      "offset": 20543429,
+      "bytes": 104069,
+      "rows": 18732,
+      "balances": 4260,
+      "menu_prices": 232,
+      "product_weeks": 53,
+      "uncompressed_sha256": "b14bff35ea4d926914d64344994b4fc46786fabdb94253529cfd81407ca68231"
+    },
+    {
+      "week": 172,
+      "offset": 20647498,
+      "bytes": 87360,
+      "rows": 15724,
+      "balances": 3897,
+      "menu_prices": 203,
+      "product_weeks": 51,
+      "uncompressed_sha256": "f784e9b49a6d79f5c5c187abe93f0f738c91136842b22063ff2d99fc1415d7d4"
+    },
+    {
+      "week": 173,
+      "offset": 20734858,
+      "bytes": 120647,
+      "rows": 21552,
+      "balances": 4237,
+      "menu_prices": 267,
+      "product_weeks": 53,
+      "uncompressed_sha256": "fd0fd261cc5d1d8a1aec2b6c24b2b907a65b35c57804d34fd2747d52fac3ee5e"
+    },
+    {
+      "week": 174,
+      "offset": 20855505,
+      "bytes": 127324,
+      "rows": 22671,
+      "balances": 4365,
+      "menu_prices": 272,
+      "product_weeks": 53,
+      "uncompressed_sha256": "edff8f41aebd4600132baac7ac8c820e54ff1e627fd4fe0e426639f28f8f3112"
+    },
+    {
+      "week": 175,
+      "offset": 20982829,
+      "bytes": 130736,
+      "rows": 23201,
+      "balances": 4377,
+      "menu_prices": 282,
+      "product_weeks": 54,
+      "uncompressed_sha256": "100265bea3960b3a231e16f14dabd0d5bd6d4d3129caa96fb655a7a565ada9ed"
+    },
+    {
+      "week": 176,
+      "offset": 21113565,
+      "bytes": 132337,
+      "rows": 23552,
+      "balances": 4299,
+      "menu_prices": 289,
+      "product_weeks": 53,
+      "uncompressed_sha256": "8d07f8e0be4db1e2e03f90e8861ba54703c3f33b3c9a8a286f875df3d5e89d29"
+    },
+    {
+      "week": 177,
+      "offset": 21245902,
+      "bytes": 104579,
+      "rows": 18753,
+      "balances": 4291,
+      "menu_prices": 233,
+      "product_weeks": 53,
+      "uncompressed_sha256": "de38edb7a1433568926f1d03cca80b877205f5381705bd6e3d03e586a7ef3bd1"
+    },
+    {
+      "week": 178,
+      "offset": 21350481,
+      "bytes": 116524,
+      "rows": 20776,
+      "balances": 4292,
+      "menu_prices": 263,
+      "product_weeks": 54,
+      "uncompressed_sha256": "07a3f8909a866b5827d23d646976c2e10e8eee40124d9c217685f52a3d45543b"
+    },
+    {
+      "week": 179,
+      "offset": 21467005,
+      "bytes": 112214,
+      "rows": 19942,
+      "balances": 4277,
+      "menu_prices": 258,
+      "product_weeks": 55,
+      "uncompressed_sha256": "fc9c5f7b62e629710561dd1e897b6d7f38ed18a5411c9541c4d6f427f4397b61"
+    },
+    {
+      "week": 180,
+      "offset": 21579219,
+      "bytes": 132349,
+      "rows": 23486,
+      "balances": 4439,
+      "menu_prices": 305,
+      "product_weeks": 57,
+      "uncompressed_sha256": "6a346406442b852443651dea63a45262df8b2e92d18ed348ebab736aaadb2a35"
+    },
+    {
+      "week": 181,
+      "offset": 21711568,
+      "bytes": 121987,
+      "rows": 21710,
+      "balances": 4520,
+      "menu_prices": 289,
+      "product_weeks": 59,
+      "uncompressed_sha256": "7e4da61ba2933693f31521903aeb0335b63ef0ab494b1ac4be238ac662f1dd84"
+    },
+    {
+      "week": 182,
+      "offset": 21833555,
+      "bytes": 167376,
+      "rows": 29849,
+      "balances": 4737,
+      "menu_prices": 392,
+      "product_weeks": 63,
+      "uncompressed_sha256": "8a6f9ff7f1e00e7bfdd336454b6f066c0f4da78053824f64c29067916190f271"
+    },
+    {
+      "week": 183,
+      "offset": 22000931,
+      "bytes": 205869,
+      "rows": 36776,
+      "balances": 4660,
+      "menu_prices": 482,
+      "product_weeks": 63,
+      "uncompressed_sha256": "1b8f63a85112238baeced7327c8a232685053183738131553221bd49f2fda3f0"
+    },
+    {
+      "week": 184,
+      "offset": 22206800,
+      "bytes": 223193,
+      "rows": 39771,
+      "balances": 4699,
+      "menu_prices": 511,
+      "product_weeks": 62,
+      "uncompressed_sha256": "5e3370a30711d0839a5284947670da6ccd3d447d8ee443ad2e2dba177714ffd4"
+    },
+    {
+      "week": 185,
+      "offset": 22429993,
+      "bytes": 220230,
+      "rows": 39249,
+      "balances": 4487,
+      "menu_prices": 523,
+      "product_weeks": 62,
+      "uncompressed_sha256": "51e578942927cf36befe222e50fdcdc8108477d8ad942babff170cdcf07b94b3"
+    },
+    {
+      "week": 186,
+      "offset": 22650223,
+      "bytes": 221146,
+      "rows": 39426,
+      "balances": 4579,
+      "menu_prices": 514,
+      "product_weeks": 62,
+      "uncompressed_sha256": "26b20750aca1cb6210feb63d492ce0fc8d2190de9fb633fdfed0384a611bf8bd"
+    },
+    {
+      "week": 187,
+      "offset": 22871369,
+      "bytes": 243654,
+      "rows": 43355,
+      "balances": 4806,
+      "menu_prices": 537,
+      "product_weeks": 62,
+      "uncompressed_sha256": "494fd4f0c7a0148d46410f799dde2fc9d99ed27d2796a3275047599f526df96c"
+    },
+    {
+      "week": 188,
+      "offset": 23115023,
+      "bytes": 166224,
+      "rows": 29591,
+      "balances": 4735,
+      "menu_prices": 365,
+      "product_weeks": 61,
+      "uncompressed_sha256": "3101b65edb6882b7e61daa03945730491b08d583c662acc766a9718401e327b4"
+    },
+    {
+      "week": 189,
+      "offset": 23281247,
+      "bytes": 145799,
+      "rows": 25969,
+      "balances": 4323,
+      "menu_prices": 321,
+      "product_weeks": 55,
+      "uncompressed_sha256": "68043da0247c359de3ed2835654282834432bc95eccfc8720399cafeb0750d89"
+    },
+    {
+      "week": 190,
+      "offset": 23427046,
+      "bytes": 130891,
+      "rows": 23294,
+      "balances": 4221,
+      "menu_prices": 292,
+      "product_weeks": 54,
+      "uncompressed_sha256": "ebd2a976e4b594e08c6b7254f6e46010f20423bd6838e48aa0c17cdac0678c59"
+    },
+    {
+      "week": 191,
+      "offset": 23557937,
+      "bytes": 139788,
+      "rows": 24898,
+      "balances": 4322,
+      "menu_prices": 318,
+      "product_weeks": 57,
+      "uncompressed_sha256": "2e7a3cbdb8cd35bc0b638ed3be3f8670944149f2a5301874cd6cda2d107c0578"
+    },
+    {
+      "week": 192,
+      "offset": 23697725,
+      "bytes": 159823,
+      "rows": 28569,
+      "balances": 4293,
+      "menu_prices": 375,
+      "product_weeks": 59,
+      "uncompressed_sha256": "734a25d76a36f530d845d522134cdf7c6dc43fe92d4e6daefed95a935fb5ba90"
+    },
+    {
+      "week": 193,
+      "offset": 23857548,
+      "bytes": 188219,
+      "rows": 33671,
+      "balances": 4312,
+      "menu_prices": 445,
+      "product_weeks": 61,
+      "uncompressed_sha256": "7dd3a4c7cd39d7d913148497efda11054ec24372483fe5ae4ecde330c73b7218"
+    },
+    {
+      "week": 194,
+      "offset": 24045767,
+      "bytes": 220857,
+      "rows": 39438,
+      "balances": 4382,
+      "menu_prices": 511,
+      "product_weeks": 61,
+      "uncompressed_sha256": "4bffe10dc778ed303eda5fbb55040ceab71e0e852cf7c51cebfe52f8359f54c6"
+    },
+    {
+      "week": 195,
+      "offset": 24266624,
+      "bytes": 215326,
+      "rows": 38531,
+      "balances": 4017,
+      "menu_prices": 499,
+      "product_weeks": 55,
+      "uncompressed_sha256": "42ce5c696cfd9814cb7d03a22ccb5d64c820c9868972d0fc9400d3183dbeba74"
+    },
+    {
+      "week": 196,
+      "offset": 24481950,
+      "bytes": 237242,
+      "rows": 42231,
+      "balances": 3797,
+      "menu_prices": 552,
+      "product_weeks": 54,
+      "uncompressed_sha256": "4fd3787c583e8047caa885264705c8e86a9052a0d1f12c6b25860b044c9e4cfa"
+    },
+    {
+      "week": 197,
+      "offset": 24719192,
+      "bytes": 234217,
+      "rows": 41787,
+      "balances": 3830,
+      "menu_prices": 541,
+      "product_weeks": 53,
+      "uncompressed_sha256": "dd0ed2393a9c71e3cf04cffa58f0899d600aa6880902dedc979d4d6e29260c52"
+    },
+    {
+      "week": 198,
+      "offset": 24953409,
+      "bytes": 216784,
+      "rows": 38711,
+      "balances": 3851,
+      "menu_prices": 489,
+      "product_weeks": 51,
+      "uncompressed_sha256": "68f8aabb91ab9081b4354e68869560a022691d85de9d1fde217cd6f146c5a53c"
+    },
+    {
+      "week": 199,
+      "offset": 25170193,
+      "bytes": 190560,
+      "rows": 33827,
+      "balances": 4205,
+      "menu_prices": 437,
+      "product_weeks": 57,
+      "uncompressed_sha256": "689141cb2867399c934ddbfa89dab11686682c15d02d7b8cdaeb394e11225c30"
+    },
+    {
+      "week": 200,
+      "offset": 25360753,
+      "bytes": 179443,
+      "rows": 31835,
+      "balances": 4264,
+      "menu_prices": 399,
+      "product_weeks": 56,
+      "uncompressed_sha256": "7c71323f11233cf9ab31d98ddbafd3e5d182dbc3f115ebfc48083c69cee2bd63"
+    },
+    {
+      "week": 201,
+      "offset": 25540196,
+      "bytes": 171199,
+      "rows": 30318,
+      "balances": 3992,
+      "menu_prices": 389,
+      "product_weeks": 54,
+      "uncompressed_sha256": "e194325909c50d2b03ffc7f9eef695138d4ae15be590ba1637ad87b47a7572ca"
+    },
+    {
+      "week": 202,
+      "offset": 25711395,
+      "bytes": 139812,
+      "rows": 24812,
+      "balances": 3741,
+      "menu_prices": 319,
+      "product_weeks": 49,
+      "uncompressed_sha256": "805aa0b13f68600533d1cb11e2d27187e605d0514e2676b0675feff986456097"
+    },
+    {
+      "week": 203,
+      "offset": 25851207,
+      "bytes": 127829,
+      "rows": 22767,
+      "balances": 3839,
+      "menu_prices": 289,
+      "product_weeks": 49,
+      "uncompressed_sha256": "e492efee188ec125dfbcb304856ec991d30d97146d9db7dfa1796f4f0b899d6f"
+    },
+    {
+      "week": 204,
+      "offset": 25979036,
+      "bytes": 132125,
+      "rows": 23567,
+      "balances": 3883,
+      "menu_prices": 300,
+      "product_weeks": 50,
+      "uncompressed_sha256": "1bd0f1babfa83d11511c68f22c0a475ac640f49da761ae3eb989c7fdc398be92"
+    },
+    {
+      "week": 205,
+      "offset": 26111161,
+      "bytes": 137050,
+      "rows": 24337,
+      "balances": 4175,
+      "menu_prices": 311,
+      "product_weeks": 54,
+      "uncompressed_sha256": "254254a352db94aeb37d43894691638054ac33e2393dc5bd0c0ec131a9ccdd96"
+    },
+    {
+      "week": 206,
+      "offset": 26248211,
+      "bytes": 138822,
+      "rows": 24716,
+      "balances": 4205,
+      "menu_prices": 319,
+      "product_weeks": 55,
+      "uncompressed_sha256": "29d6f2d992f256a68840fc433aee1020f9b3be69bdd636c575ab7b4426d381a7"
+    },
+    {
+      "week": 207,
+      "offset": 26387033,
+      "bytes": 129102,
+      "rows": 22983,
+      "balances": 4280,
+      "menu_prices": 298,
+      "product_weeks": 56,
+      "uncompressed_sha256": "c74448f1768a65c4a1daf57e7cf3fd86150b5b06ecd44051275220a92f92107b"
+    },
+    {
+      "week": 208,
+      "offset": 26516135,
+      "bytes": 154818,
+      "rows": 27518,
+      "balances": 4392,
+      "menu_prices": 347,
+      "product_weeks": 56,
+      "uncompressed_sha256": "76e278065c6a6d10c680c0354bb36ecb8b0bf32c60e11855ff50c894a1b5aa50"
+    },
+    {
+      "week": 209,
+      "offset": 26670953,
+      "bytes": 143331,
+      "rows": 25560,
+      "balances": 4265,
+      "menu_prices": 337,
+      "product_weeks": 56,
+      "uncompressed_sha256": "cd0f6489f0f5f8e2f405614e1509a86bb3e6702f0bd221fe24226ce9282d19c9"
+    },
+    {
+      "week": 210,
+      "offset": 26814284,
+      "bytes": 183042,
+      "rows": 33019,
+      "balances": 4350,
+      "menu_prices": 433,
+      "product_weeks": 58,
+      "uncompressed_sha256": "f28a7dc268ebd9ad68cf03cfba5d7a34bdba7ae503e05006284a70c4957530f2"
+    },
+    {
+      "week": 211,
+      "offset": 26997326,
+      "bytes": 180789,
+      "rows": 32553,
+      "balances": 4220,
+      "menu_prices": 431,
+      "product_weeks": 58,
+      "uncompressed_sha256": "ff217bab88b9e114ff3b2cbecd2daf281083315d531a7b5391e3aa1af11781b7"
+    },
+    {
+      "week": 212,
+      "offset": 27178115,
+      "bytes": 137511,
+      "rows": 24538,
+      "balances": 4205,
+      "menu_prices": 328,
+      "product_weeks": 58,
+      "uncompressed_sha256": "4501f60e007cd0964cc9e6076b235a79984e98656426b0ecf445a40a95b66519"
+    },
+    {
+      "week": 213,
+      "offset": 27315626,
+      "bytes": 157560,
+      "rows": 28092,
+      "balances": 4179,
+      "menu_prices": 367,
+      "product_weeks": 57,
+      "uncompressed_sha256": "f8edd3523a6e89d9686972784444b8354473b98f1e1f42f7140fced9b2a3a3dc"
+    },
+    {
+      "week": 214,
+      "offset": 27473186,
+      "bytes": 142311,
+      "rows": 25369,
+      "balances": 4171,
+      "menu_prices": 339,
+      "product_weeks": 58,
+      "uncompressed_sha256": "03d960192a41a364b110f205673aef0bcf8688dba6383c02e4dcf3fbc9d84555"
+    },
+    {
+      "week": 215,
+      "offset": 27615497,
+      "bytes": 149128,
+      "rows": 26634,
+      "balances": 4273,
+      "menu_prices": 354,
+      "product_weeks": 59,
+      "uncompressed_sha256": "6e22b54f50493b4d824ad1539745285a83c2e6319f7ff658da862252c71bbc89"
+    },
+    {
+      "week": 216,
+      "offset": 27764625,
+      "bytes": 140080,
+      "rows": 25031,
+      "balances": 4073,
+      "menu_prices": 336,
+      "product_weeks": 56,
+      "uncompressed_sha256": "78e21826da8acf3702800b1850aa79b52ecea434c569b43e0b269be2a841be0b"
+    },
+    {
+      "week": 217,
+      "offset": 27904705,
+      "bytes": 140981,
+      "rows": 25087,
+      "balances": 3815,
+      "menu_prices": 348,
+      "product_weeks": 53,
+      "uncompressed_sha256": "61fefee3abd7bcad93a047948a52ff102a53df64376fde50580b710b474a8b9f"
+    },
+    {
+      "week": 218,
+      "offset": 28045686,
+      "bytes": 152417,
+      "rows": 27037,
+      "balances": 3858,
+      "menu_prices": 366,
+      "product_weeks": 54,
+      "uncompressed_sha256": "20633fd749cd9de50436bd4adfd2f1231dab6785e28fcff9cd72f113cfe4ced5"
+    },
+    {
+      "week": 219,
+      "offset": 28198103,
+      "bytes": 149836,
+      "rows": 26620,
+      "balances": 3825,
+      "menu_prices": 367,
+      "product_weeks": 54,
+      "uncompressed_sha256": "b36ef9ae83f49c3c8159a3c54bff543b384933ad4d895d6249cf446b54a1067b"
+    },
+    {
+      "week": 220,
+      "offset": 28347939,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 221,
+      "offset": 28347959,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 222,
+      "offset": 28347979,
+      "bytes": 169854,
+      "rows": 30187,
+      "balances": 3725,
+      "menu_prices": 402,
+      "product_weeks": 54,
+      "uncompressed_sha256": "5cd3de9ecbbc291c8ea6248bbd0c622d8c1523dc4b17b0ec29556b01e5f77c4c"
+    },
+    {
+      "week": 223,
+      "offset": 28517833,
+      "bytes": 197539,
+      "rows": 34969,
+      "balances": 4340,
+      "menu_prices": 461,
+      "product_weeks": 63,
+      "uncompressed_sha256": "1ddb7c67db94ea925f0e16b8664e37388370beced8baf1320c387de2d9e6933c"
+    },
+    {
+      "week": 224,
+      "offset": 28715372,
+      "bytes": 195374,
+      "rows": 34659,
+      "balances": 4541,
+      "menu_prices": 459,
+      "product_weeks": 65,
+      "uncompressed_sha256": "b5ab691f3bd20e0b6e9aeca2ff197ab9fb67b3b6e8b3f3b7046cc965c5153079"
+    },
+    {
+      "week": 225,
+      "offset": 28910746,
+      "bytes": 308565,
+      "rows": 54956,
+      "balances": 4933,
+      "menu_prices": 713,
+      "product_weeks": 70,
+      "uncompressed_sha256": "8545c23badb2874868e3d1c105fe0277ebbec7e70ab985bbca7077decde37983"
+    },
+    {
+      "week": 226,
+      "offset": 29219311,
+      "bytes": 255054,
+      "rows": 45847,
+      "balances": 4959,
+      "menu_prices": 613,
+      "product_weeks": 70,
+      "uncompressed_sha256": "ed995e72415fc4f53a2bea69ef80f97b9e4b20281336b95c8a5d65dbbf50a4dd"
+    },
+    {
+      "week": 227,
+      "offset": 29474365,
+      "bytes": 283463,
+      "rows": 50933,
+      "balances": 4974,
+      "menu_prices": 674,
+      "product_weeks": 70,
+      "uncompressed_sha256": "9180edfcbd55670c3a118f5c2e8d8e9c29f594e3b4dd74049a2c8f8cf52f2f90"
+    },
+    {
+      "week": 228,
+      "offset": 29757828,
+      "bytes": 306486,
+      "rows": 54864,
+      "balances": 4961,
+      "menu_prices": 730,
+      "product_weeks": 70,
+      "uncompressed_sha256": "5a966e067871be549e5f7a0c7181e9590ec244118ab843c4d6c3319cecd90e38"
+    },
+    {
+      "week": 229,
+      "offset": 30064314,
+      "bytes": 382880,
+      "rows": 68941,
+      "balances": 4942,
+      "menu_prices": 865,
+      "product_weeks": 70,
+      "uncompressed_sha256": "9db598447dfee32c8fdc77a6df8d6f2d28a5513b4ddd3f76eedde333bcb258a6"
+    },
+    {
+      "week": 230,
+      "offset": 30447194,
+      "bytes": 409565,
+      "rows": 73664,
+      "balances": 4874,
+      "menu_prices": 925,
+      "product_weeks": 68,
+      "uncompressed_sha256": "115bccd1c2414357a4389c04f8b05b16d3f00542ddee694a28a832cded998bed"
+    },
+    {
+      "week": 231,
+      "offset": 30856759,
+      "bytes": 397539,
+      "rows": 71836,
+      "balances": 4704,
+      "menu_prices": 913,
+      "product_weeks": 68,
+      "uncompressed_sha256": "896a3dc94d66e80bff452e6647b31029ce5e6eef6c5c042ec7713c2ac8905d7d"
+    },
+    {
+      "week": 232,
+      "offset": 31254298,
+      "bytes": 360002,
+      "rows": 64656,
+      "balances": 3811,
+      "menu_prices": 810,
+      "product_weeks": 52,
+      "uncompressed_sha256": "d9b708bc7c75193cfaf40554dc8c2e1615d4f00e31c3ccef0676b889c4a66cc8"
+    },
+    {
+      "week": 233,
+      "offset": 31614300,
+      "bytes": 183635,
+      "rows": 32546,
+      "balances": 3811,
+      "menu_prices": 416,
+      "product_weeks": 52,
+      "uncompressed_sha256": "eab2d3a6c76d4a1dd30f6f376384b8f7a4ac63481e02542449f4a088b15e8a31"
+    },
+    {
+      "week": 234,
+      "offset": 31797935,
+      "bytes": 187850,
+      "rows": 33211,
+      "balances": 3811,
+      "menu_prices": 422,
+      "product_weeks": 52,
+      "uncompressed_sha256": "8f681f332cd5ccbb1116c9cbcb8b77f252b0eba4f0cd5079ef72a9f1e0691380"
+    },
+    {
+      "week": 235,
+      "offset": 31985785,
+      "bytes": 163977,
+      "rows": 29132,
+      "balances": 3552,
+      "menu_prices": 370,
+      "product_weeks": 47,
+      "uncompressed_sha256": "0172297d25b064f23ee6cd7202863c465307cc3cf81c90a1eeb40d08de65b6ab"
+    },
+    {
+      "week": 236,
+      "offset": 32149762,
+      "bytes": 158441,
+      "rows": 27913,
+      "balances": 3906,
+      "menu_prices": 361,
+      "product_weeks": 51,
+      "uncompressed_sha256": "ae5c05a18c1c9157a764697ee13216944749c780c89db73ae125a266fd9b20cc"
+    },
+    {
+      "week": 237,
+      "offset": 32308203,
+      "bytes": 132729,
+      "rows": 23383,
+      "balances": 3882,
+      "menu_prices": 310,
+      "product_weeks": 51,
+      "uncompressed_sha256": "92187ef99221ccccd63219b171046ccc001c02376c0e5c183bca4d3be465fb49"
+    },
+    {
+      "week": 238,
+      "offset": 32440932,
+      "bytes": 140799,
+      "rows": 24815,
+      "balances": 3839,
+      "menu_prices": 329,
+      "product_weeks": 51,
+      "uncompressed_sha256": "fe8e5116caa75692475dbf3c56d5ceed17eed47ae96c1d7100d94a6a6c19b841"
+    },
+    {
+      "week": 239,
+      "offset": 32581731,
+      "bytes": 152964,
+      "rows": 26997,
+      "balances": 3820,
+      "menu_prices": 353,
+      "product_weeks": 51,
+      "uncompressed_sha256": "18551de89fb1ecad443dc95dacc191d655fcae9dbb793648922602d07e3f137c"
+    },
+    {
+      "week": 240,
+      "offset": 32734695,
+      "bytes": 142499,
+      "rows": 25125,
+      "balances": 3682,
+      "menu_prices": 330,
+      "product_weeks": 50,
+      "uncompressed_sha256": "fdd4d1c3e706e433fdfcca2100d06a2b71ad503cb9b6f362e3ca8bcb8fbdf546"
+    },
+    {
+      "week": 241,
+      "offset": 32877194,
+      "bytes": 193700,
+      "rows": 34293,
+      "balances": 4053,
+      "menu_prices": 443,
+      "product_weeks": 55,
+      "uncompressed_sha256": "75a670287a0c92d817b65b572035ff7cb863c137fcb22c890455354c667ca840"
+    },
+    {
+      "week": 242,
+      "offset": 33070894,
+      "bytes": 198628,
+      "rows": 35227,
+      "balances": 4136,
+      "menu_prices": 450,
+      "product_weeks": 54,
+      "uncompressed_sha256": "a4cc57769ac516fb40b73f9a52bb3fe3063d3b4517453fd9cefa7c359f24eea1"
+    },
+    {
+      "week": 243,
+      "offset": 33269522,
+      "bytes": 197819,
+      "rows": 35205,
+      "balances": 4182,
+      "menu_prices": 457,
+      "product_weeks": 55,
+      "uncompressed_sha256": "53e6cfc253e835876bedaf6675f582928bf8b2b76d4f3708623d06b669b7c9e5"
+    },
+    {
+      "week": 244,
+      "offset": 33467341,
+      "bytes": 209320,
+      "rows": 37109,
+      "balances": 4239,
+      "menu_prices": 488,
+      "product_weeks": 56,
+      "uncompressed_sha256": "f3ab2e119550a4a7c2c22435d0160dbf81c5d5230c94db1872c8380701f577b4"
+    },
+    {
+      "week": 245,
+      "offset": 33676661,
+      "bytes": 257927,
+      "rows": 46101,
+      "balances": 4264,
+      "menu_prices": 600,
+      "product_weeks": 56,
+      "uncompressed_sha256": "57b7708bc5a42b9a06a9e4572c3360628eaba35177dd2223e3be56388753f75d"
+    },
+    {
+      "week": 246,
+      "offset": 33934588,
+      "bytes": 252508,
+      "rows": 45222,
+      "balances": 4336,
+      "menu_prices": 581,
+      "product_weeks": 56,
+      "uncompressed_sha256": "4394b21265846962d27d2c8a94c5c35607c65388f1989b68468ec5c339aa3a59"
+    },
+    {
+      "week": 247,
+      "offset": 34187096,
+      "bytes": 276864,
+      "rows": 49709,
+      "balances": 4384,
+      "menu_prices": 629,
+      "product_weeks": 57,
+      "uncompressed_sha256": "7ba8659aee91ef6cf86cedb09fb8b97a3fe8a492855dfcf92a7c060966364502"
+    },
+    {
+      "week": 248,
+      "offset": 34463960,
+      "bytes": 277894,
+      "rows": 49719,
+      "balances": 4366,
+      "menu_prices": 629,
+      "product_weeks": 56,
+      "uncompressed_sha256": "14b7327eca555eb0b94dcafa215a77f17729d866a2d4b2a9d7509d2f2290322a"
+    },
+    {
+      "week": 249,
+      "offset": 34741854,
+      "bytes": 232313,
+      "rows": 41307,
+      "balances": 4367,
+      "menu_prices": 530,
+      "product_weeks": 57,
+      "uncompressed_sha256": "fffc0592db4bd258ab6cdf905763010d6bb23d15aab21af5a99ab0a25291a567"
+    },
+    {
+      "week": 250,
+      "offset": 34974167,
+      "bytes": 237923,
+      "rows": 42415,
+      "balances": 4193,
+      "menu_prices": 530,
+      "product_weeks": 53,
+      "uncompressed_sha256": "dd9e7b1a612de32a499d6e14c6fe25d6f173a9ff5456fadf6f98389bb2fe3e3d"
+    },
+    {
+      "week": 251,
+      "offset": 35212090,
+      "bytes": 249420,
+      "rows": 44467,
+      "balances": 4234,
+      "menu_prices": 555,
+      "product_weeks": 54,
+      "uncompressed_sha256": "2d1b6698fa91e361a9c3cfc0aaffdb42035ddfb389ac095fd2ba28354c5b7620"
+    },
+    {
+      "week": 252,
+      "offset": 35461510,
+      "bytes": 239861,
+      "rows": 42777,
+      "balances": 4264,
+      "menu_prices": 534,
+      "product_weeks": 54,
+      "uncompressed_sha256": "54eaf49fcbde897c386e7d829370aa2e11df74137dcfa26a2d4f0c2964bcb1fd"
+    },
+    {
+      "week": 253,
+      "offset": 35701371,
+      "bytes": 197310,
+      "rows": 35242,
+      "balances": 4297,
+      "menu_prices": 435,
+      "product_weeks": 54,
+      "uncompressed_sha256": "2ae54662e159bae523475e99c6e483e0c7da3a6d74cd096627be9392f8b5d718"
+    },
+    {
+      "week": 254,
+      "offset": 35898681,
+      "bytes": 190640,
+      "rows": 34122,
+      "balances": 4273,
+      "menu_prices": 423,
+      "product_weeks": 54,
+      "uncompressed_sha256": "8e3a7dd5fd0df1051c6ffa5475f05eb0715d5d065118bacd884949b73fcca312"
+    },
+    {
+      "week": 255,
+      "offset": 36089321,
+      "bytes": 175937,
+      "rows": 31551,
+      "balances": 4379,
+      "menu_prices": 399,
+      "product_weeks": 56,
+      "uncompressed_sha256": "4a7f9926138f27a682ce8a5509dc35e9be2b2c4476ccef8b1ba1ac6cdf62f24a"
+    },
+    {
+      "week": 256,
+      "offset": 36265258,
+      "bytes": 168030,
+      "rows": 30053,
+      "balances": 4384,
+      "menu_prices": 393,
+      "product_weeks": 56,
+      "uncompressed_sha256": "44a4300944c26dca1a6f40c6ab0aae7cf7741ebd81b5143195dbdbf5de220b33"
+    },
+    {
+      "week": 257,
+      "offset": 36433288,
+      "bytes": 167224,
+      "rows": 29982,
+      "balances": 4333,
+      "menu_prices": 410,
+      "product_weeks": 56,
+      "uncompressed_sha256": "9dc29257366710d74bd1f7a11855ac4b8de4cc8ead0a61e993bb6edbf89ccad8"
+    },
+    {
+      "week": 258,
+      "offset": 36600512,
+      "bytes": 186271,
+      "rows": 33215,
+      "balances": 4337,
+      "menu_prices": 452,
+      "product_weeks": 56,
+      "uncompressed_sha256": "96b11fa2d90da6b71cb88b62717b14f1c6de9b5138c064bdc694ed103d157704"
+    },
+    {
+      "week": 259,
+      "offset": 36786783,
+      "bytes": 202364,
+      "rows": 36134,
+      "balances": 4448,
+      "menu_prices": 475,
+      "product_weeks": 57,
+      "uncompressed_sha256": "b398066afd5bd118fe0857ae46782d80b5f4b6a4988d73d1f4899cb39ee21ea7"
+    },
+    {
+      "week": 260,
+      "offset": 36989147,
+      "bytes": 222810,
+      "rows": 39933,
+      "balances": 4573,
+      "menu_prices": 525,
+      "product_weeks": 59,
+      "uncompressed_sha256": "52706d6a9fca9393c63166dbb923e21a472b2029577bdd9cf1d1cdfb9d64ca09"
+    },
+    {
+      "week": 261,
+      "offset": 37211957,
+      "bytes": 221479,
+      "rows": 39622,
+      "balances": 4584,
+      "menu_prices": 515,
+      "product_weeks": 59,
+      "uncompressed_sha256": "c382d8776c0e031a09458679cb132a78fe68e93383edf15ac5fa7e286548bd69"
+    },
+    {
+      "week": 262,
+      "offset": 37433436,
+      "bytes": 257218,
+      "rows": 46237,
+      "balances": 4671,
+      "menu_prices": 580,
+      "product_weeks": 60,
+      "uncompressed_sha256": "e2b3e6b210af3037e4422fb2c73fe952f6be14169b7f248f1ab3a647a626a5d2"
+    },
+    {
+      "week": 263,
+      "offset": 37690654,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 264,
+      "offset": 37690674,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 265,
+      "offset": 37690694,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 266,
+      "offset": 37690714,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 267,
+      "offset": 37690734,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 268,
+      "offset": 37690754,
+      "bytes": 163326,
+      "rows": 29353,
+      "balances": 4677,
+      "menu_prices": 362,
+      "product_weeks": 58,
+      "uncompressed_sha256": "544d7da46964ccafdf3ff6c9c948ab41e25cef90da22706590cad082566284b0"
+    },
+    {
+      "week": 269,
+      "offset": 37854080,
+      "bytes": 181609,
+      "rows": 32649,
+      "balances": 4494,
+      "menu_prices": 404,
+      "product_weeks": 56,
+      "uncompressed_sha256": "c21e98ae9d415d07f548a6ea8b0cdee63b437a68087d58d35cde383a872acf74"
+    },
+    {
+      "week": 270,
+      "offset": 38035689,
+      "bytes": 134352,
+      "rows": 24095,
+      "balances": 4368,
+      "menu_prices": 300,
+      "product_weeks": 56,
+      "uncompressed_sha256": "b23ad983fee7fe10df18eda161e443fefdd0f87b0c3c7faa65ef1be1150ae47b"
+    },
+    {
+      "week": 271,
+      "offset": 38170041,
+      "bytes": 157106,
+      "rows": 28161,
+      "balances": 4376,
+      "menu_prices": 351,
+      "product_weeks": 56,
+      "uncompressed_sha256": "f99feb9aa8f4aa1ae500bc3902c48c03d1d6cffaea6fe2f66d175249a796532c"
+    },
+    {
+      "week": 272,
+      "offset": 38327147,
+      "bytes": 164793,
+      "rows": 29541,
+      "balances": 4442,
+      "menu_prices": 366,
+      "product_weeks": 56,
+      "uncompressed_sha256": "e548583ea9bb621f0fdcfc2552cca9f2bb4ba212e7cee085d1ec4b8018b41ad0"
+    },
+    {
+      "week": 273,
+      "offset": 38491940,
+      "bytes": 174398,
+      "rows": 31232,
+      "balances": 4431,
+      "menu_prices": 390,
+      "product_weeks": 56,
+      "uncompressed_sha256": "f0d4b875210ec1367172cec6de7e7912bd57d63530f8f503a61d2f71016cb75a"
+    },
+    {
+      "week": 274,
+      "offset": 38666338,
+      "bytes": 188722,
+      "rows": 33810,
+      "balances": 4432,
+      "menu_prices": 422,
+      "product_weeks": 56,
+      "uncompressed_sha256": "07b0667cc3c65b0e4ba94d328b251e4fbf8284a1094e486f4712724d0c5e3e6e"
+    },
+    {
+      "week": 275,
+      "offset": 38855060,
+      "bytes": 169367,
+      "rows": 30356,
+      "balances": 4280,
+      "menu_prices": 379,
+      "product_weeks": 54,
+      "uncompressed_sha256": "a600ad8c54e3fbc67032d98e8a390995b09109e3db3610eeef2ec6f9a0359946"
+    },
+    {
+      "week": 276,
+      "offset": 39024427,
+      "bytes": 148643,
+      "rows": 26790,
+      "balances": 4427,
+      "menu_prices": 340,
+      "product_weeks": 56,
+      "uncompressed_sha256": "966b3c36b7d8822eaba7aa02405de5edb5179bfdf63a208d6c5aed3b93ce0ec8"
+    },
+    {
+      "week": 277,
+      "offset": 39173070,
+      "bytes": 172583,
+      "rows": 31083,
+      "balances": 4358,
+      "menu_prices": 402,
+      "product_weeks": 56,
+      "uncompressed_sha256": "6b2c1d60bec73231f247327342390d04073f9ca51a72e3b28c43ed0cec15c05f"
+    },
+    {
+      "week": 278,
+      "offset": 39345653,
+      "bytes": 170328,
+      "rows": 30800,
+      "balances": 4297,
+      "menu_prices": 402,
+      "product_weeks": 56,
+      "uncompressed_sha256": "957a4ba9732b762a1cadf18ce24782cd4d51eb43d2d2dc94292a494580fd3796"
+    },
+    {
+      "week": 279,
+      "offset": 39515981,
+      "bytes": 170642,
+      "rows": 30687,
+      "balances": 4274,
+      "menu_prices": 399,
+      "product_weeks": 56,
+      "uncompressed_sha256": "15cf15154888d3ef3e4dd0ca35828c439d6f6f71b524dce0bd3d9a182f751d14"
+    },
+    {
+      "week": 280,
+      "offset": 39686623,
+      "bytes": 175603,
+      "rows": 31528,
+      "balances": 4290,
+      "menu_prices": 402,
+      "product_weeks": 56,
+      "uncompressed_sha256": "08450453a0946f007adc0fd575d10ca08b89facf9787a3f9710e758223dae24d"
+    },
+    {
+      "week": 281,
+      "offset": 39862226,
+      "bytes": 188726,
+      "rows": 33949,
+      "balances": 4287,
+      "menu_prices": 435,
+      "product_weeks": 56,
+      "uncompressed_sha256": "dd3cb73932608f59131cc066d4e9f1d8754d5e5b4617b4dd7ba91780d3a5f61b"
+    },
+    {
+      "week": 282,
+      "offset": 40050952,
+      "bytes": 186830,
+      "rows": 33410,
+      "balances": 4227,
+      "menu_prices": 416,
+      "product_weeks": 54,
+      "uncompressed_sha256": "e75fed86a3a8176cd6dd56e5c52f6d6f0346adbd68001ceea0b4f51950462631"
+    },
+    {
+      "week": 283,
+      "offset": 40237782,
+      "bytes": 169967,
+      "rows": 30375,
+      "balances": 4349,
+      "menu_prices": 382,
+      "product_weeks": 56,
+      "uncompressed_sha256": "c4fc7f46e90f5378f50b81446fe0574e5214290eb50f0116740359a998436838"
+    },
+    {
+      "week": 284,
+      "offset": 40407749,
+      "bytes": 165723,
+      "rows": 29680,
+      "balances": 4100,
+      "menu_prices": 380,
+      "product_weeks": 54,
+      "uncompressed_sha256": "f726ed9db859df8871478a152c3af32b1c5f7fcc29d3d46ff4b24096255d1984"
+    },
+    {
+      "week": 285,
+      "offset": 40573472,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 286,
+      "offset": 40573492,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 287,
+      "offset": 40573512,
+      "bytes": 20,
+      "rows": 0,
+      "balances": 0,
+      "menu_prices": 0,
+      "product_weeks": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "week": 288,
+      "offset": 40573532,
+      "bytes": 111122,
+      "rows": 19874,
+      "balances": 4050,
+      "menu_prices": 258,
+      "product_weeks": 53,
+      "uncompressed_sha256": "ee88a6140fc4666c666b7bef2787063079e193ea5160ac178b54e5e26dd1666e"
+    },
+    {
+      "week": 289,
+      "offset": 40684654,
+      "bytes": 110550,
+      "rows": 19813,
+      "balances": 4051,
+      "menu_prices": 256,
+      "product_weeks": 53,
+      "uncompressed_sha256": "6e0ecd61768c487eab387ac5ee6656fef0e14cb984a2cba84bb5dc4570433135"
+    },
+    {
+      "week": 290,
+      "offset": 40795204,
+      "bytes": 106756,
+      "rows": 19145,
+      "balances": 4017,
+      "menu_prices": 250,
+      "product_weeks": 53,
+      "uncompressed_sha256": "9f85869035eea15908161be2a5641658c784cc2cf4b5a18740dffffb80511d7d"
+    },
+    {
+      "week": 291,
+      "offset": 40901960,
+      "bytes": 103132,
+      "rows": 18474,
+      "balances": 3698,
+      "menu_prices": 243,
+      "product_weeks": 49,
+      "uncompressed_sha256": "28b9165d1b59fba1458e5338b057e368603338c6b2877bfa60162692cfea79da"
+    },
+    {
+      "week": 292,
+      "offset": 41005092,
+      "bytes": 111594,
+      "rows": 19956,
+      "balances": 3698,
+      "menu_prices": 261,
+      "product_weeks": 49,
+      "uncompressed_sha256": "739194d703187639ace42bc77ca994c52946a20929513cbc4868a0fd2690b58e"
+    },
+    {
+      "week": 293,
+      "offset": 41116686,
+      "bytes": 143501,
+      "rows": 25470,
+      "balances": 3876,
+      "menu_prices": 332,
+      "product_weeks": 51,
+      "uncompressed_sha256": "cbd88832e3b39342dd09423f7e12f9ecc980f740de544bed1a58b49b1e07172c"
+    },
+    {
+      "week": 294,
+      "offset": 41260187,
+      "bytes": 164077,
+      "rows": 29222,
+      "balances": 4016,
+      "menu_prices": 382,
+      "product_weeks": 53,
+      "uncompressed_sha256": "28d72f323877e71d759636302cd7dd01978238137f1a0e5e6f509e1be83d8958"
+    },
+    {
+      "week": 295,
+      "offset": 41424264,
+      "bytes": 155518,
+      "rows": 27626,
+      "balances": 3900,
+      "menu_prices": 361,
+      "product_weeks": 52,
+      "uncompressed_sha256": "0ba7f0313af3a5bde8dc1015fe40e515cd58a43dfaca729446a0aec3de9fa62d"
+    },
+    {
+      "week": 296,
+      "offset": 41579782,
+      "bytes": 175909,
+      "rows": 31286,
+      "balances": 3928,
+      "menu_prices": 406,
+      "product_weeks": 52,
+      "uncompressed_sha256": "8c02c56d9a9a67dbfcb79d586c21325cae46d6ea0eaed4112c69fb9870baa0f4"
+    },
+    {
+      "week": 297,
+      "offset": 41755691,
+      "bytes": 205051,
+      "rows": 36512,
+      "balances": 3931,
+      "menu_prices": 471,
+      "product_weeks": 52,
+      "uncompressed_sha256": "fab219fe64c66cbd253182c29a4373c07bb790a626114863466f90c37ee1ca6c"
+    },
+    {
+      "week": 298,
+      "offset": 41960742,
+      "bytes": 206543,
+      "rows": 36732,
+      "balances": 3988,
+      "menu_prices": 471,
+      "product_weeks": 53,
+      "uncompressed_sha256": "858dd6102cea6dff84636887a7aa5607b4a2675ccd464c175f83638931d629aa"
+    },
+    {
+      "week": 299,
+      "offset": 42167285,
+      "bytes": 247575,
+      "rows": 43880,
+      "balances": 3981,
+      "menu_prices": 568,
+      "product_weeks": 53,
+      "uncompressed_sha256": "7408695bf5d85beeabf315aac28766d414bb7dd160c3e2d9fa3f8dbfd53aa6fe"
+    },
+    {
+      "week": 300,
+      "offset": 42414860,
+      "bytes": 275083,
+      "rows": 48994,
+      "balances": 4085,
+      "menu_prices": 633,
+      "product_weeks": 54,
+      "uncompressed_sha256": "bdb63dbda7c5f63ff3e39e778c666d7db68906fa91a38556da0c1e37f3bf9915"
+    },
+    {
+      "week": 301,
+      "offset": 42689943,
+      "bytes": 246167,
+      "rows": 43682,
+      "balances": 4087,
+      "menu_prices": 562,
+      "product_weeks": 54,
+      "uncompressed_sha256": "576b95843c126e32805575af39c689cb5f8644fea48eaeea80c1390c55a92b8e"
+    },
+    {
+      "week": 302,
+      "offset": 42936110,
+      "bytes": 252337,
+      "rows": 44930,
+      "balances": 4169,
+      "menu_prices": 578,
+      "product_weeks": 55,
+      "uncompressed_sha256": "edbef588f83b18c427c91708130ee2787669184c2491ed046dbcd522c86962df"
+    },
+    {
+      "week": 303,
+      "offset": 43188447,
+      "bytes": 254640,
+      "rows": 45197,
+      "balances": 4160,
+      "menu_prices": 590,
+      "product_weeks": 55,
+      "uncompressed_sha256": "d913a97cdf08a18548fd9f19355c4492b8d24217542441d798e36f0ae55ccd12"
+    },
+    {
+      "week": 304,
+      "offset": 43443087,
+      "bytes": 232247,
+      "rows": 41332,
+      "balances": 4176,
+      "menu_prices": 537,
+      "product_weeks": 55,
+      "uncompressed_sha256": "474a14f25d5e2d8cd88b5b4d70800f2b2ffd6e8fa6d80ef3fb2b7d1020ab7a98"
+    },
+    {
+      "week": 305,
+      "offset": 43675334,
+      "bytes": 216482,
+      "rows": 38617,
+      "balances": 4192,
+      "menu_prices": 499,
+      "product_weeks": 55,
+      "uncompressed_sha256": "a40b53fea542c73f9f9fff2c88984c86063be84cd35f532f2717197aeaa85a3a"
+    },
+    {
+      "week": 306,
+      "offset": 43891816,
+      "bytes": 214898,
+      "rows": 38393,
+      "balances": 4146,
+      "menu_prices": 505,
+      "product_weeks": 55,
+      "uncompressed_sha256": "656d94d1ad9cadc5b31b9004785115c38f01cb467e63e1648b44064b26b729ac"
+    },
+    {
+      "week": 307,
+      "offset": 44106714,
+      "bytes": 213884,
+      "rows": 38220,
+      "balances": 4168,
+      "menu_prices": 502,
+      "product_weeks": 56,
+      "uncompressed_sha256": "e325684092baa822ef7eaea746a4a4c4e90bc1006a197692ae6f980d8cb797b8"
+    },
+    {
+      "week": 308,
+      "offset": 44320598,
+      "bytes": 208195,
+      "rows": 37467,
+      "balances": 4045,
+      "menu_prices": 487,
+      "product_weeks": 54,
+      "uncompressed_sha256": "84f7dc75dd1f3323f13148670699146f3b93676054f9b506790312f154a04156"
+    },
+    {
+      "week": 309,
+      "offset": 44528793,
+      "bytes": 205274,
+      "rows": 36683,
+      "balances": 4088,
+      "menu_prices": 486,
+      "product_weeks": 55,
+      "uncompressed_sha256": "83ba2b75e2d0e4a63da7178397e7d7947bf466c60ed552ba7215385512f5ed33"
+    },
+    {
+      "week": 310,
+      "offset": 44734067,
+      "bytes": 210731,
+      "rows": 37587,
+      "balances": 4134,
+      "menu_prices": 501,
+      "product_weeks": 55,
+      "uncompressed_sha256": "ff53c9b1ac6e9a36cf195f6e261bc3bcddd6626db1f96b3ddcf707a81bf83af3"
+    },
+    {
+      "week": 311,
+      "offset": 44944798,
+      "bytes": 173960,
+      "rows": 31031,
+      "balances": 4129,
+      "menu_prices": 409,
+      "product_weeks": 55,
+      "uncompressed_sha256": "d4d1ac7f5ed32ec09db098b86cf35eb61df9111aff2ed427e91c7a7125c6e3ca"
+    },
+    {
+      "week": 312,
+      "offset": 45118758,
+      "bytes": 184325,
+      "rows": 32967,
+      "balances": 4126,
+      "menu_prices": 433,
+      "product_weeks": 55,
+      "uncompressed_sha256": "410743c33df9d4c00e8d74f2089ee691564c3cbb0e7764c6e1ea044355355982"
+    },
+    {
+      "week": 313,
+      "offset": 45303083,
+      "bytes": 181601,
+      "rows": 32480,
+      "balances": 4141,
+      "menu_prices": 423,
+      "product_weeks": 55,
+      "uncompressed_sha256": "c67f46f9c4be559e6ed390849315d3a4b8710798948a64bd4c709359a28b8b21"
+    },
+    {
+      "week": 314,
+      "offset": 45484684,
+      "bytes": 202605,
+      "rows": 36124,
+      "balances": 4159,
+      "menu_prices": 463,
+      "product_weeks": 55,
+      "uncompressed_sha256": "87d0e5ea0c5df75549cecd0713d77a8f4eb4ec8aec0cdf1f3b40fa00e633743b"
+    },
+    {
+      "week": 315,
+      "offset": 45687289,
+      "bytes": 183916,
+      "rows": 32912,
+      "balances": 3940,
+      "menu_prices": 427,
+      "product_weeks": 52,
+      "uncompressed_sha256": "0e06dbbf39b06889b3eebf32539dba4347838d12a081412a724f1065f9812786"
+    },
+    {
+      "week": 316,
+      "offset": 45871205,
+      "bytes": 197312,
+      "rows": 35290,
+      "balances": 3877,
+      "menu_prices": 457,
+      "product_weeks": 51,
+      "uncompressed_sha256": "a7c57ca9fa31ff7e5007f9e2bb8c3cb4379e1874d92b512e9ae831711df678c5"
+    },
+    {
+      "week": 317,
+      "offset": 46068517,
+      "bytes": 219539,
+      "rows": 39325,
+      "balances": 3766,
+      "menu_prices": 509,
+      "product_weeks": 50,
+      "uncompressed_sha256": "019d62f131e899cb02add9af8dd8a4ded2d9c19f9819d9ca5bf072b59e696553"
+    },
+    {
+      "week": 318,
+      "offset": 46288056,
+      "bytes": 213170,
+      "rows": 38203,
+      "balances": 3699,
+      "menu_prices": 496,
+      "product_weeks": 49,
+      "uncompressed_sha256": "0d468a2d49cf4e8589f2e6cdf30352a81a568d603b281ca7504f2f3b21f4cc25"
+    },
+    {
+      "week": 319,
+      "offset": 46501226,
+      "bytes": 215987,
+      "rows": 38652,
+      "balances": 3684,
+      "menu_prices": 506,
+      "product_weeks": 49,
+      "uncompressed_sha256": "56176c72a5b744a6767bce28c1e81b92cb4a5f7a07b1929e57fe627c72e8d06c"
+    },
+    {
+      "week": 320,
+      "offset": 46717213,
+      "bytes": 185433,
+      "rows": 33194,
+      "balances": 3706,
+      "menu_prices": 433,
+      "product_weeks": 49,
+      "uncompressed_sha256": "e24f0f4154aaf2cecef61decd93398846b9a6b572abd93e3288cd881727c09f1"
+    },
+    {
+      "week": 321,
+      "offset": 46902646,
+      "bytes": 178045,
+      "rows": 31871,
+      "balances": 3714,
+      "menu_prices": 418,
+      "product_weeks": 49,
+      "uncompressed_sha256": "21fe03ae3d51b91000365416d5d2671279cb760f3ff872d36bc52c023d511105"
+    },
+    {
+      "week": 322,
+      "offset": 47080691,
+      "bytes": 155909,
+      "rows": 28053,
+      "balances": 3751,
+      "menu_prices": 374,
+      "product_weeks": 53,
+      "uncompressed_sha256": "63a4a5fa0d5ca7ea465abed015a3b042da183d0119ff4c4558147a62277be2bd"
+    },
+    {
+      "week": 323,
+      "offset": 47236600,
+      "bytes": 163730,
+      "rows": 29522,
+      "balances": 3869,
+      "menu_prices": 389,
+      "product_weeks": 53,
+      "uncompressed_sha256": "b2c6723175afa22bfce4eb3d5603a4de68c53e3d50e0f615e4a239ab3f6240ad"
+    },
+    {
+      "week": 324,
+      "offset": 47400330,
+      "bytes": 97627,
+      "rows": 17697,
+      "balances": 4035,
+      "menu_prices": 230,
+      "product_weeks": 54,
+      "uncompressed_sha256": "3b77a47aaa0af9f357e11eda49eefc0612fc9ae88acca61dc78000e0e3da3955"
+    },
+    {
+      "week": 325,
+      "offset": 47497957,
+      "bytes": 107317,
+      "rows": 19359,
+      "balances": 4256,
+      "menu_prices": 260,
+      "product_weeks": 59,
+      "uncompressed_sha256": "533aab3538dc9e14050c36a140ed374c26c1abcdcb499291602fa0f47825e7a8"
+    },
+    {
+      "week": 326,
+      "offset": 47605274,
+      "bytes": 109289,
+      "rows": 19665,
+      "balances": 4186,
+      "menu_prices": 267,
+      "product_weeks": 59,
+      "uncompressed_sha256": "1cb89f3659f32cddc364878c6c8be97eadaf484beafca092d84bfdf2f5bf118b"
+    },
+    {
+      "week": 327,
+      "offset": 47714563,
+      "bytes": 116131,
+      "rows": 20838,
+      "balances": 4233,
+      "menu_prices": 276,
+      "product_weeks": 58,
+      "uncompressed_sha256": "e49a0b783eb31fa1fcf71e3000420b76b4d2dcfd12ed23028c2d46820eba49de"
+    },
+    {
+      "week": 328,
+      "offset": 47830694,
+      "bytes": 114160,
+      "rows": 20587,
+      "balances": 4356,
+      "menu_prices": 271,
+      "product_weeks": 59,
+      "uncompressed_sha256": "9afcccfba053b4a7f0effaa1d422f31782fc581663d92029da809c8c24f5632e"
+    },
+    {
+      "week": 329,
+      "offset": 47944854,
+      "bytes": 121473,
+      "rows": 21741,
+      "balances": 4439,
+      "menu_prices": 286,
+      "product_weeks": 60,
+      "uncompressed_sha256": "2c2cf3e11f029ff5e2a4bab2c096df6f05a42178336d0fbcbe1fb957c51f4016"
+    },
+    {
+      "week": 330,
+      "offset": 48066327,
+      "bytes": 134128,
+      "rows": 23955,
+      "balances": 4449,
+      "menu_prices": 314,
+      "product_weeks": 60,
+      "uncompressed_sha256": "5d987b017478f9140fca11df0f5eaee2376c8caa1db9caa5d435fe25dd55e7d1"
+    },
+    {
+      "week": 331,
+      "offset": 48200455,
+      "bytes": 124099,
+      "rows": 22144,
+      "balances": 4421,
+      "menu_prices": 292,
+      "product_weeks": 60,
+      "uncompressed_sha256": "04431570d60600e11f87f0149697b60d86dde65b4f1c51b470746fba55fd0e83"
+    },
+    {
+      "week": 332,
+      "offset": 48324554,
+      "bytes": 123020,
+      "rows": 21954,
+      "balances": 4112,
+      "menu_prices": 290,
+      "product_weeks": 56,
+      "uncompressed_sha256": "50506c12cfdf1ac7f703bb95a008381a05bdc13794fdf570a1a183aaada1a999"
+    },
+    {
+      "week": 333,
+      "offset": 48447574,
+      "bytes": 104142,
+      "rows": 18676,
+      "balances": 4093,
+      "menu_prices": 246,
+      "product_weeks": 55,
+      "uncompressed_sha256": "e0b9bb902783576c359de36480570e6bc5d574ec5f00917dce645f757e4bec13"
+    },
+    {
+      "week": 334,
+      "offset": 48551716,
+      "bytes": 113732,
+      "rows": 20315,
+      "balances": 4045,
+      "menu_prices": 269,
+      "product_weeks": 55,
+      "uncompressed_sha256": "3938ad28ee02b8c52836b46ae9011ea7fda9686205cff6a41bc6cc8e7a23d2a9"
+    },
+    {
+      "week": 335,
+      "offset": 48665448,
+      "bytes": 112347,
+      "rows": 20038,
+      "balances": 4033,
+      "menu_prices": 267,
+      "product_weeks": 55,
+      "uncompressed_sha256": "3a45da85e10a21a8ff39abbe534b2d14bb68347b5162bd10afad9a7c95b5b15f"
+    },
+    {
+      "week": 336,
+      "offset": 48777795,
+      "bytes": 110519,
+      "rows": 19848,
+      "balances": 4042,
+      "menu_prices": 262,
+      "product_weeks": 55,
+      "uncompressed_sha256": "30b83830fe058a297662b56979761817e619c82a83120d3ecaa6bb547559c912"
+    },
+    {
+      "week": 337,
+      "offset": 48888314,
+      "bytes": 115518,
+      "rows": 20703,
+      "balances": 3991,
+      "menu_prices": 282,
+      "product_weeks": 55,
+      "uncompressed_sha256": "ccf12451feff97ee37db3aa871a9de39413e9adacd30787c9c465aba8bca3f0f"
+    },
+    {
+      "week": 338,
+      "offset": 49003832,
+      "bytes": 92046,
+      "rows": 16554,
+      "balances": 3465,
+      "menu_prices": 261,
+      "product_weeks": 53,
+      "uncompressed_sha256": "ddada99ec04e192a7538af0a54f536862d2051e95c9572d7af0a82fd3f28669c"
+    },
+    {
+      "week": 339,
+      "offset": 49095878,
+      "bytes": 116750,
+      "rows": 20835,
+      "balances": 3828,
+      "menu_prices": 319,
+      "product_weeks": 58,
+      "uncompressed_sha256": "dadfaa55e4a7fd17999887dc5281549f92f981b0294a994532eb3ce217cecb9e"
+    },
+    {
+      "week": 340,
+      "offset": 49212628,
+      "bytes": 135122,
+      "rows": 24175,
+      "balances": 4166,
+      "menu_prices": 328,
+      "product_weeks": 57,
+      "uncompressed_sha256": "32af94e271a3ced9b2bbc7304c9607c6b4cbebdccc5e9d4559f18c01fd1ecbb6"
+    },
+    {
+      "week": 341,
+      "offset": 49347750,
+      "bytes": 137797,
+      "rows": 24650,
+      "balances": 4139,
+      "menu_prices": 340,
+      "product_weeks": 58,
+      "uncompressed_sha256": "e3b33264b2f48154c8c364f7bf858466ad61d1e9fd4ecad51d1c3bde12e3622c"
+    },
+    {
+      "week": 342,
+      "offset": 49485547,
+      "bytes": 151937,
+      "rows": 27230,
+      "balances": 4289,
+      "menu_prices": 376,
+      "product_weeks": 60,
+      "uncompressed_sha256": "5558c3029d752e9ce3ff811c1b011cd90c291fa0cf017ac60e8e0c8e5f0ab1c5"
+    },
+    {
+      "week": 343,
+      "offset": 49637484,
+      "bytes": 160880,
+      "rows": 28938,
+      "balances": 4416,
+      "menu_prices": 391,
+      "product_weeks": 60,
+      "uncompressed_sha256": "d2c54652a072546f52f5a812ded3294d4d5408a6b6fb8630e887172ddc10c2e9"
+    },
+    {
+      "week": 344,
+      "offset": 49798364,
+      "bytes": 175188,
+      "rows": 31652,
+      "balances": 4422,
+      "menu_prices": 422,
+      "product_weeks": 60,
+      "uncompressed_sha256": "c2c6d2d652eef36e1dc154ea500880efe0b94f512249e2e46f2dc675a5ff88f5"
+    },
+    {
+      "week": 345,
+      "offset": 49973552,
+      "bytes": 162953,
+      "rows": 29415,
+      "balances": 4360,
+      "menu_prices": 396,
+      "product_weeks": 60,
+      "uncompressed_sha256": "e667079042158e7ef07c84290c906b45feab01598059226e4107a2e80c88f85f"
+    },
+    {
+      "week": 346,
+      "offset": 50136505,
+      "bytes": 141315,
+      "rows": 25447,
+      "balances": 4333,
+      "menu_prices": 342,
+      "product_weeks": 60,
+      "uncompressed_sha256": "ab04d8dd45a934f9531bbd85e7fdfd2c673d234474f5882854406015ddccde99"
+    },
+    {
+      "week": 347,
+      "offset": 50277820,
+      "bytes": 148261,
+      "rows": 26812,
+      "balances": 4377,
+      "menu_prices": 358,
+      "product_weeks": 60,
+      "uncompressed_sha256": "b836b512afe3d6b203ae878cf437b669847199d9a2e70122cc21764674540095"
+    },
+    {
+      "week": 348,
+      "offset": 50426081,
+      "bytes": 145892,
+      "rows": 26237,
+      "balances": 4423,
+      "menu_prices": 345,
+      "product_weeks": 60,
+      "uncompressed_sha256": "ebb183133a4d036bf8090c22b34834d956dcb8f7ee9014e0f122756ea1d013b2"
+    },
+    {
+      "week": 349,
+      "offset": 50571973,
+      "bytes": 149953,
+      "rows": 26913,
+      "balances": 4187,
+      "menu_prices": 358,
+      "product_weeks": 57,
+      "uncompressed_sha256": "e3c215027c4d99808d163d0211a33ae9406df5b7a80e5c306bbe11c4eb546ca7"
+    },
+    {
+      "week": 350,
+      "offset": 50721926,
+      "bytes": 145397,
+      "rows": 26008,
+      "balances": 4068,
+      "menu_prices": 344,
+      "product_weeks": 56,
+      "uncompressed_sha256": "46ad3de9ccee450a2ef20775d2a813b4736b8ce624b4b3c32dd6edc82ffa22c8"
+    },
+    {
+      "week": 351,
+      "offset": 50867323,
+      "bytes": 173022,
+      "rows": 30743,
+      "balances": 4034,
+      "menu_prices": 414,
+      "product_weeks": 56,
+      "uncompressed_sha256": "b95309fc664d643e0164c3418a1a69456166366a46c69dc2ed495986a09a1f78"
+    },
+    {
+      "week": 352,
+      "offset": 51040345,
+      "bytes": 154256,
+      "rows": 27393,
+      "balances": 3996,
+      "menu_prices": 373,
+      "product_weeks": 56,
+      "uncompressed_sha256": "b453b966715a853dca417729bacc720ae289e60332f880120bbd2932a70ca457"
+    },
+    {
+      "week": 353,
+      "offset": 51194601,
+      "bytes": 149489,
+      "rows": 26686,
+      "balances": 4091,
+      "menu_prices": 358,
+      "product_weeks": 56,
+      "uncompressed_sha256": "c3805aa29c9bfc357db8ae7d54702b971014940c13f036450a0169bcf8482914"
+    },
+    {
+      "week": 354,
+      "offset": 51344090,
+      "bytes": 157455,
+      "rows": 28086,
+      "balances": 4121,
+      "menu_prices": 376,
+      "product_weeks": 56,
+      "uncompressed_sha256": "b9ba5b71be75efe62d013bf78a0bcfe0091acc3ffa4abac4a4b94e3ffc944bee"
+    },
+    {
+      "week": 355,
+      "offset": 51501545,
+      "bytes": 160791,
+      "rows": 28745,
+      "balances": 3956,
+      "menu_prices": 395,
+      "product_weeks": 56,
+      "uncompressed_sha256": "fa9fb81920a918ae05a3f2b163cf7ccf41958ec32632448fe1765c2ac6c1cb43"
+    },
+    {
+      "week": 356,
+      "offset": 51662336,
+      "bytes": 156041,
+      "rows": 27789,
+      "balances": 4225,
+      "menu_prices": 384,
+      "product_weeks": 60,
+      "uncompressed_sha256": "08028ea9adce3a1bac8ddd0dafd266598e49a068d50170102f5930cf65b0cd14"
+    },
+    {
+      "week": 357,
+      "offset": 51818377,
+      "bytes": 184546,
+      "rows": 32800,
+      "balances": 4388,
+      "menu_prices": 438,
+      "product_weeks": 61,
+      "uncompressed_sha256": "b693a1af0ddbded9b4ff7e236b148c708ed811592e270a66868f18b00ed81e38"
+    },
+    {
+      "week": 358,
+      "offset": 52002923,
+      "bytes": 162148,
+      "rows": 28960,
+      "balances": 4125,
+      "menu_prices": 389,
+      "product_weeks": 57,
+      "uncompressed_sha256": "d1d104791bc025440f5446903cf2caa65c0a824698406b1868c13a469add5f66"
+    },
+    {
+      "week": 359,
+      "offset": 52165071,
+      "bytes": 119886,
+      "rows": 21561,
+      "balances": 4047,
+      "menu_prices": 293,
+      "product_weeks": 56,
+      "uncompressed_sha256": "efd546b22ff176f7cbce36aaa12a5d2499f15f788da44f0330e008d8fa959436"
+    },
+    {
+      "week": 360,
+      "offset": 52284957,
+      "bytes": 121635,
+      "rows": 21864,
+      "balances": 3994,
+      "menu_prices": 293,
+      "product_weeks": 55,
+      "uncompressed_sha256": "9c25b96f762b99a5c8dc77c27e472ec9763b0e349d2ca2a1ee00084e2d6f083b"
+    },
+    {
+      "week": 361,
+      "offset": 52406592,
+      "bytes": 107344,
+      "rows": 19324,
+      "balances": 4044,
+      "menu_prices": 258,
+      "product_weeks": 55,
+      "uncompressed_sha256": "d027a0867aad019b8a5abdaaa1c3f2272d28a563d5ab6cfec8a0d59436b02689"
+    },
+    {
+      "week": 362,
+      "offset": 52513936,
+      "bytes": 101295,
+      "rows": 18280,
+      "balances": 3679,
+      "menu_prices": 243,
+      "product_weeks": 50,
+      "uncompressed_sha256": "33bd2cc5bc331bae806d055c906f7bbe856e64ba970b995625f111cc30af3f44"
+    },
+    {
+      "week": 363,
+      "offset": 52615231,
+      "bytes": 130468,
+      "rows": 23245,
+      "balances": 4039,
+      "menu_prices": 311,
+      "product_weeks": 55,
+      "uncompressed_sha256": "d60f4e5f08af79270a2286f6c60ab0cdb609260d636bf37401aa665af917f048"
+    },
+    {
+      "week": 364,
+      "offset": 52745699,
+      "bytes": 137365,
+      "rows": 24597,
+      "balances": 4111,
+      "menu_prices": 335,
+      "product_weeks": 57,
+      "uncompressed_sha256": "877084c50930490911b6c9bc8a8dd6523043633dd84f088885fb132da77c8c68"
+    },
+    {
+      "week": 365,
+      "offset": 52883064,
+      "bytes": 118834,
+      "rows": 21326,
+      "balances": 4115,
+      "menu_prices": 289,
+      "product_weeks": 57,
+      "uncompressed_sha256": "1cdb4cc5e5fabf09827325f141f7d0dada4263bbe584d3fa5e2d0178c9cb6666"
+    },
+    {
+      "week": 366,
+      "offset": 53001898,
+      "bytes": 144828,
+      "rows": 25832,
+      "balances": 4160,
+      "menu_prices": 347,
+      "product_weeks": 58,
+      "uncompressed_sha256": "662262ed25c42c56779b443738029afd99372cc53abb9967fec9ec9f5ec78ed4"
+    },
+    {
+      "week": 367,
+      "offset": 53146726,
+      "bytes": 148762,
+      "rows": 26403,
+      "balances": 4109,
+      "menu_prices": 358,
+      "product_weeks": 57,
+      "uncompressed_sha256": "7ec01020087a598b9412671422bfc3051296c49e5caa0206e393614287e8b207"
+    },
+    {
+      "week": 368,
+      "offset": 53295488,
+      "bytes": 142121,
+      "rows": 25121,
+      "balances": 4012,
+      "menu_prices": 339,
+      "product_weeks": 55,
+      "uncompressed_sha256": "3b931fe2daa5b04d667f7d82fb14669bc20cc8c65805fada956f0bc7de2edd8b"
+    },
+    {
+      "week": 369,
+      "offset": 53437609,
+      "bytes": 151623,
+      "rows": 26713,
+      "balances": 4042,
+      "menu_prices": 351,
+      "product_weeks": 54,
+      "uncompressed_sha256": "c9399f149d42a8fee6df8eda2a8c98c91e4ac9c59a9aa8853dfb5cabe99a3b37"
+    },
+    {
+      "week": 370,
+      "offset": 53589232,
+      "bytes": 151949,
+      "rows": 26783,
+      "balances": 4014,
+      "menu_prices": 347,
+      "product_weeks": 53,
+      "uncompressed_sha256": "da332402accf80f170c3224b23ea98ece26840fa1b1baf03ed31b80cb56fe866"
+    },
+    {
+      "week": 371,
+      "offset": 53741181,
+      "bytes": 134758,
+      "rows": 23967,
+      "balances": 3905,
+      "menu_prices": 306,
+      "product_weeks": 50,
+      "uncompressed_sha256": "5161b8e3b4acce9bfb6e1276fef720af310976dcd28f91d80c5ea99c1923e6a4"
+    },
+    {
+      "week": 372,
+      "offset": 53875939,
+      "bytes": 129070,
+      "rows": 22974,
+      "balances": 3844,
+      "menu_prices": 306,
+      "product_weeks": 51,
+      "uncompressed_sha256": "48dd08c6e211d0def756126e048918a577f885e5422d04c1be3cab9a506b1150"
+    },
+    {
+      "week": 373,
+      "offset": 54005009,
+      "bytes": 138908,
+      "rows": 24862,
+      "balances": 4242,
+      "menu_prices": 332,
+      "product_weeks": 57,
+      "uncompressed_sha256": "39a7e91ca5acbcc54eb206a7e88c5a60ac1f192340a43b86d8530766339d6475"
+    },
+    {
+      "week": 374,
+      "offset": 54143917,
+      "bytes": 141995,
+      "rows": 25409,
+      "balances": 4284,
+      "menu_prices": 337,
+      "product_weeks": 57,
+      "uncompressed_sha256": "e1a6be2343ab41d4023c15cdc1b70a626ba97131e355319bce3e15afae4e9483"
+    },
+    {
+      "week": 375,
+      "offset": 54285912,
+      "bytes": 161197,
+      "rows": 29103,
+      "balances": 4355,
+      "menu_prices": 389,
+      "product_weeks": 58,
+      "uncompressed_sha256": "3dffca3c3edb75beef0709482e141f68972dd0102a068155cf3d124aea8195f0"
+    },
+    {
+      "week": 376,
+      "offset": 54447109,
+      "bytes": 163831,
+      "rows": 29543,
+      "balances": 4319,
+      "menu_prices": 399,
+      "product_weeks": 58,
+      "uncompressed_sha256": "e6c6a2f9c90c4563d84ac45769ccee18ccd22de20c56aa5487f2005aa590e5f0"
+    },
+    {
+      "week": 377,
+      "offset": 54610940,
+      "bytes": 169845,
+      "rows": 30631,
+      "balances": 4373,
+      "menu_prices": 409,
+      "product_weeks": 58,
+      "uncompressed_sha256": "4f224d18da4873c5cf99320c7a21757b8da9fafc55697f217c8ee4c27f0ea0ba"
+    },
+    {
+      "week": 378,
+      "offset": 54780785,
+      "bytes": 129787,
+      "rows": 23494,
+      "balances": 4515,
+      "menu_prices": 307,
+      "product_weeks": 59,
+      "uncompressed_sha256": "3d9d525964e48d1ceb78a2f54c6120d92d88e5cb1c7772aa097d87b85343bc50"
+    },
+    {
+      "week": 379,
+      "offset": 54910572,
+      "bytes": 179322,
+      "rows": 32456,
+      "balances": 4448,
+      "menu_prices": 428,
+      "product_weeks": 59,
+      "uncompressed_sha256": "52991967c91d847a55471855e12b53706f98e3b937d5751430af55798ad2d3ca"
+    },
+    {
+      "week": 380,
+      "offset": 55089894,
+      "bytes": 131801,
+      "rows": 23593,
+      "balances": 4035,
+      "menu_prices": 314,
+      "product_weeks": 54,
+      "uncompressed_sha256": "bc42a9897a221f34012b9ac20de9abd4e755c3d5223e4361e22c36b931dc386c"
+    },
+    {
+      "week": 381,
+      "offset": 55221695,
+      "bytes": 129547,
+      "rows": 23234,
+      "balances": 4095,
+      "menu_prices": 308,
+      "product_weeks": 54,
+      "uncompressed_sha256": "471fce3e1c537b3edc115d4406c8ed1bf8ba92060d9153b0c8f7eb12b573a07a"
+    },
+    {
+      "week": 382,
+      "offset": 55351242,
+      "bytes": 126420,
+      "rows": 22652,
+      "balances": 4175,
+      "menu_prices": 293,
+      "product_weeks": 54,
+      "uncompressed_sha256": "4d91380ca9b4994305db29ef68ab6f0867ba761ff54a4f01e5b39c1bff265dda"
+    },
+    {
+      "week": 383,
+      "offset": 55477662,
+      "bytes": 110104,
+      "rows": 19774,
+      "balances": 4044,
+      "menu_prices": 253,
+      "product_weeks": 52,
+      "uncompressed_sha256": "e5c5e1cff9fe07a95e0d0a763201d1edc050c92c59fef91827e0466f4f4a0cc0"
+    },
+    {
+      "week": 384,
+      "offset": 55587766,
+      "bytes": 111833,
+      "rows": 20017,
+      "balances": 4015,
+      "menu_prices": 257,
+      "product_weeks": 52,
+      "uncompressed_sha256": "8129113b06f4a54c79bd6ab387c6b65a244706764bc7f4399e0197de6500e1e8"
+    },
+    {
+      "week": 385,
+      "offset": 55699599,
+      "bytes": 113773,
+      "rows": 20304,
+      "balances": 4007,
+      "menu_prices": 258,
+      "product_weeks": 51,
+      "uncompressed_sha256": "b814221e081077e71ffe7815f6326920292ecdc944c6c4c419beef1a98d31fa0"
+    },
+    {
+      "week": 386,
+      "offset": 55813372,
+      "bytes": 112068,
+      "rows": 19888,
+      "balances": 3487,
+      "menu_prices": 249,
+      "product_weeks": 44,
+      "uncompressed_sha256": "b6af23137efefa4db69313f44ff1a5c772e457cac97e293bc2b23d89581cf931"
+    },
+    {
+      "week": 387,
+      "offset": 55925440,
+      "bytes": 80957,
+      "rows": 14408,
+      "balances": 3392,
+      "menu_prices": 181,
+      "product_weeks": 43,
+      "uncompressed_sha256": "ddbbfc4b697697437c4c97b19ee96651b30c3a3c0e8da68447fb0f0bfb7b5f71"
+    },
+    {
+      "week": 388,
+      "offset": 56006397,
+      "bytes": 82243,
+      "rows": 14666,
+      "balances": 3438,
+      "menu_prices": 186,
+      "product_weeks": 44,
+      "uncompressed_sha256": "95b285f80a9c443e5342fb0519b57219d5c77187d811b9767996ef50f69160ca"
+    },
+    {
+      "week": 389,
+      "offset": 56088640,
+      "bytes": 85087,
+      "rows": 15114,
+      "balances": 3514,
+      "menu_prices": 188,
+      "product_weeks": 44,
+      "uncompressed_sha256": "1fb94662eb7572bfa87582ffccc52674a4d1550d306b2d5ceee46fdbfd917e9e"
+    },
+    {
+      "week": 390,
+      "offset": 56173727,
+      "bytes": 80575,
+      "rows": 14255,
+      "balances": 3251,
+      "menu_prices": 181,
+      "product_weeks": 42,
+      "uncompressed_sha256": "70f0d7ecc653e2724754eb38c53d19b14b8be5a0243013eff1de6cbdff6213c7"
+    },
+    {
+      "week": 391,
+      "offset": 56254302,
+      "bytes": 99986,
+      "rows": 17822,
+      "balances": 3688,
+      "menu_prices": 237,
+      "product_weeks": 50,
+      "uncompressed_sha256": "b2cda7e614b68f337a18fbf0ad6cddcfd69080e3c955fcc24a653ab5b56cd780"
+    },
+    {
+      "week": 392,
+      "offset": 56354288,
+      "bytes": 101783,
+      "rows": 18094,
+      "balances": 3679,
+      "menu_prices": 240,
+      "product_weeks": 50,
+      "uncompressed_sha256": "954da594c22d5d2d58a9c8496757522cae74cae380ffd74215ccd3dfa99dc609"
+    },
+    {
+      "week": 393,
+      "offset": 56456071,
+      "bytes": 89424,
+      "rows": 15999,
+      "balances": 3431,
+      "menu_prices": 213,
+      "product_weeks": 47,
+      "uncompressed_sha256": "14f16dbba5af6a5134ee0092a373e445205c03b36dedbcd9328a8344b6c584fd"
+    },
+    {
+      "week": 394,
+      "offset": 56545495,
+      "bytes": 87252,
+      "rows": 15625,
+      "balances": 3380,
+      "menu_prices": 201,
+      "product_weeks": 44,
+      "uncompressed_sha256": "01953e1bc181fcaf987fdd960dabe52e36895b00e02b89d0ec54df0b8c783af1"
+    },
+    {
+      "week": 395,
+      "offset": 56632747,
+      "bytes": 84633,
+      "rows": 15098,
+      "balances": 3545,
+      "menu_prices": 191,
+      "product_weeks": 46,
+      "uncompressed_sha256": "a6390f4de5659af70b3808252b0ef626554854eaa773aa3e8951a13f22fb113a"
+    },
+    {
+      "week": 396,
+      "offset": 56717380,
+      "bytes": 80257,
+      "rows": 14319,
+      "balances": 3514,
+      "menu_prices": 183,
+      "product_weeks": 46,
+      "uncompressed_sha256": "a08c71c1a213a578d6d4dff00f35dedb9280c12bf4c85306686fb6dc38f73a56"
+    },
+    {
+      "week": 397,
+      "offset": 56797637,
+      "bytes": 77161,
+      "rows": 13723,
+      "balances": 3408,
+      "menu_prices": 178,
+      "product_weeks": 45,
+      "uncompressed_sha256": "b118caaddbe8667bafbfc1ce862ec98e1e0fca68398537f9ae678dbb2dea1a21"
+    },
+    {
+      "week": 398,
+      "offset": 56874798,
+      "bytes": 71479,
+      "rows": 12667,
+      "balances": 2896,
+      "menu_prices": 167,
+      "product_weeks": 39,
+      "uncompressed_sha256": "706ecd06b389cf3b6ce62a48e744841ce71d65c8c80db0d8fe93025ccd34391a"
+    },
+    {
+      "week": 399,
+      "offset": 56946277,
+      "bytes": 76272,
+      "rows": 13498,
+      "balances": 3289,
+      "menu_prices": 177,
+      "product_weeks": 44,
+      "uncompressed_sha256": "d3b32e6035d68f1a9e044f62a6fbda1f674faebacdf34816994b6da46e16d3dc"
+    }
+  ]
+}
