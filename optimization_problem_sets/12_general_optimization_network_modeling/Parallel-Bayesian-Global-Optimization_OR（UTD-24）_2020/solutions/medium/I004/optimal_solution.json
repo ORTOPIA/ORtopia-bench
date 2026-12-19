@@ -1,0 +1,1 @@
+{"instance_sha256":"62eea3067dc70e77d590c344dc608427d9d5f8f30c3dd14cc853430b423d2ddc","witness":{"chosen_rule":"All pairs cheaper than cutoff, fill ties by index; use cheaper member, tie left.","cutoff":-164,"first_batch":[393,403],"last_batch":[-803910,-803738],"learnt":[3,-3,-5],"new_queries":4,"startup":[561,454]},"objective_value":-803910,"scope":"original_instance"}
