@@ -1,0 +1,16 @@
+{
+  "decisions": {
+    "instance_id": "large_01",
+    "objective_value": null,
+    "point_sha256": null,
+    "returned_original_policy": "policy.npz"
+  },
+  "instance_sha256": "e29837e5d20abd39fc1c9146474a0069485fad2f9d778c8fcdd03db309c3d5ba",
+  "instructions": {
+    "en": "Fill in the instance ID, objective, sibling NPZ file name and its SHA-256. Enter the input SHA-256 and remove the template marker.",
+    "zh": "填写实例标识、原目标值、同目录 NPZ 文件名和该文件的 SHA-256，填入实例原始字节 SHA-256 并移除 template 标记。"
+  },
+  "problem_id": "P0521",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

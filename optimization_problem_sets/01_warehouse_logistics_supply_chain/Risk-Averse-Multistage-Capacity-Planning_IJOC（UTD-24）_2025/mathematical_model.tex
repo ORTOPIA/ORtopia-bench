@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\DeclareMathOperator{\CVaR}{CVaR}
+\DeclareMathOperator{\VaR}{VaR}
+\begin{document}
+\section*{Risk-averse multistage capacity planning: extensive form (8)}
+\begin{equation}
+z_R^{MS}=\min_{\substack{\bm{x}_n,\bm{y}_n,\ n\in\mathcal T\\ \eta_n,\ n\in\mathcal T\setminus\mathcal L\\ u_n,\ n\in\mathcal T\setminus\{1\}}}
+\sum_{n\in\mathcal T}p_n\left(
+\tilde{\bm f}_n^{\mathsf T}\sum_{m\in\mathcal P(n)}\bm{x}_m
++\tilde{\bm c}_n^{\mathsf T}\bm{y}_n
++\tilde\lambda_n\eta_n+\tilde\alpha_n u_n\right).
+\tag{8a}
+\end{equation}
+\begin{alignat}{2}
+\text{s.t.}\qquad \bm A_{t_n}\bm y_n &= \bm d_n, &&\qquad \forall n\in\mathcal T, \tag{8b}\\
+\bm B_{t_n}\bm y_n &\le \sum_{m\in\mathcal P(n)}\bm x_m, &&\qquad \forall n\in\mathcal T, \tag{8c}\\
+u_n+\eta_{a(n)} &\ge \bm f_{t_n}^{\mathsf T}\sum_{m\in\mathcal P(n)}\bm x_m+\bm c_{t_n}^{\mathsf T}\bm y_n, &&\qquad \forall n\in\mathcal T\setminus\{1\}. \tag{8d}
+\end{alignat}
+The decision domains are
+\begin{align*}
+\bm x_n&\in\mathbb Z_+^M,\quad \bm y_n\in\mathbb R_+^{MN\times1} &&(n\in\mathcal T),\\
+\eta_n&\in\mathbb R &&(n\in\mathcal T\setminus\mathcal L),\\
+u_n&\ge0 &&(n\in\mathcal T\setminus\{1\}).
+\end{align*}
+The four node coefficients are defined by
+\begin{align*}
+\tilde{\bm f}_n&=\begin{cases}\bm f_{t_n},&n=1,\\(1-\lambda_{t_n})\bm f_{t_n},&n\ne1,\end{cases}
+&\tilde{\bm c}_n&=\begin{cases}\bm c_{t_n},&n=1,\\(1-\lambda_{t_n})\bm c_{t_n},&n\ne1,\end{cases}\\[3pt]
+\tilde\lambda_n&=\begin{cases}0,&n\in\mathcal L,\\\lambda_{t_n+1},&n\in\mathcal T\setminus\mathcal L,\end{cases}
+&\tilde\alpha_n&=\begin{cases}0,&n=1,\\\dfrac{\lambda_{t_n}}{1-\alpha_{t_n}},&n\ne1.\end{cases}
+\end{align*}
+The printed sum in (8a) places all four terms inside the same parentheses. With the variable ranges printed under the minimum, its threshold contribution is $\sum_{n\in\mathcal T\setminus\mathcal L}p_n\tilde\lambda_n\eta_n$ and its excess contribution is $\sum_{n\in\mathcal T\setminus\{1\}}p_n\tilde\alpha_n u_n$. Row (8d) measures excess against the full period cost using $\bm f_{t_n}$ and $\bm c_{t_n}$.
+
+\paragraph{Scenario tree and decision timing}
+Write $[k]=\{1,\ldots,k\}$. Demand $\bm d_t\in\mathbb R_+^N$ is observed in period $t\in[T]$. The first demand $\bm d_1$ is deterministic, and $(\bm d_2,\ldots,\bm d_T)$ has a known discrete joint distribution with finitely many realizations. In the scenario tree $\mathcal T$, node $n$ has period $t_n$ and realized demand $\bm d_n$. The period sets, root and leaves satisfy
+\[
+\mathcal T_t=\{n\in\mathcal T:t_n=t\},\qquad \mathcal T_1=\{1\},\qquad \mathcal L=\mathcal T_T.
+\]
+Each $n\ne1$ has a unique parent $a(n)\in\mathcal T_{t_n-1}$. Its root-to-node path $\mathcal P(n)$ includes both endpoints. Thus $\mathcal P(1)=\{1\}$ and $\mathcal P(n)=\mathcal P(a(n))\cup\{n\}$ for $n\ne1$. Write $\mathcal C(n)$ for the children of $n$. The fixed probability $p_n$ is the unconditional probability of the history $\{\bm d_m\}_{m\in\mathcal P(n)}$. At a leaf this is the probability of the complete scenario. In particular,
+\[
+p_1=1,\qquad \sum_{n\in\mathcal T_t}p_n=1\quad(t\in[T]),\qquad
+\sum_{m\in\mathcal C(n)}p_m=p_n\quad(n\in\mathcal T\setminus\mathcal L).
+\]
+At node $n$, both the acquisition $\bm x_n$ and the allocation $\bm y_n$ are chosen after observing $\bm d_n$. For $t=2,\ldots,T$, the stage threshold $\eta_t$ is chosen using $\bm d_{[t-1]}=(\bm d_1,\ldots,\bm d_{t-1})$, and the excess $u_t$ is chosen in period $t$. Hence each $n\in\mathcal T_t$ uses the threshold $\eta_{a(n)}$ shared by the children of its parent and has its own excess $u_n$. The coefficient of the threshold chosen at a nonleaf $n$ consequently uses the next period $t_n+1$.
+
+\paragraph{Period costs and physical constraints}
+For facility $i\in[M]$, customer site $j\in[N]$ and period $t\in[T]$, $f_{ti}$ is the cost of maintaining one resource unit, $h_{ti}$ is the number of customers one such unit can serve, $c_{tij}$ is the cost of serving one unit of site $j$'s demand at facility $i$, and $d_{tj}$ is site $j$'s demand. The decision $x_{ti}\in\mathbb Z_+$ counts newly acquired units and $y_{tij}\in\mathbb R_+$ is the amount served. Along a realized history, $\bm x_{1:t}=(\bm x_1,\ldots,\bm x_t)$, and the period cost in (1a), (2a) and (7) is
+\begin{align*}
+g_t(\bm x_{1:t},\bm y_t)
+&=\bm f_t^{\mathsf T}\sum_{\tau=1}^{t}\bm x_\tau+\bm c_t^{\mathsf T}\bm y_t\\
+&=\sum_{i=1}^M f_{ti}\sum_{\tau=1}^{t}x_{\tau i}+\sum_{i=1}^M\sum_{j=1}^N c_{tij}y_{tij},\qquad t\in[T].
+\end{align*}
+The components of demand balance and cumulative capacity are
+\begin{align}
+\sum_{i=1}^{M}y_{tij}&=d_{tj} &&(j\in[N],\ t\in[T]),\tag{1b}\\
+\sum_{j=1}^{N}y_{tij}&\le h_{ti}\sum_{\tau=1}^{t}x_{\tau i} &&(i\in[M],\ t\in[T]).\tag{1c}
+\end{align}
+These rows define the matrices in (2b)--(2c) and (8b)--(8c). With allocation columns indexed by $(i,j)\in[M]\times[N]$, $\bm A_t\in\mathbb R^{N\times MN}$ and $\bm B_t\in\mathbb R^{M\times MN}$ have entries
+\[
+(\bm A_t)_{k,(i,j)}=\begin{cases}1,&k=j,\\0,&k\ne j,\end{cases}\quad k\in[N],\qquad
+(\bm B_t)_{\ell,(i,j)}=\begin{cases}1/h_{ti},&\ell=i,\\0,&\ell\ne i,\end{cases}\quad \ell\in[M].
+\]
+The stage feasible sets following (7), expressed by (8b)--(8d) on the tree, are
+\begin{align*}
+X_1(\bm d_1)&=\bigl\{(\bm x_1,\bm y_1)\in\mathbb Z_+^M\times\mathbb R_+^{MN\times1}:\ 
+\bm A_1\bm y_1=\bm d_1,\ \bm B_1\bm y_1\le\bm x_1\bigr\},\\
+X_t(\bm x_{1:t-1},\eta_t,\bm d_t)
+&=\Bigl\{(\bm x_t,\bm y_t,u_t)\in\mathbb Z_+^M\times\mathbb R_+^{MN\times1}\times\mathbb R_+:\ \bm A_t\bm y_t=\bm d_t,\\
+&\hspace{2em}\bm B_t\bm y_t\le\sum_{\tau=1}^{t}\bm x_\tau,\quad u_t+\eta_t\ge g_t(\bm x_{1:t},\bm y_t)\Bigr\},\qquad t=2,\ldots,T.
+\end{align*}
+
+\paragraph{Expected conditional risk measure}
+On $(\Xi,\mathcal F,P)$, the information available through period $t$ is $\mathcal F_t$, where $\mathcal F_1=\{\varnothing,\Xi\}\subset\mathcal F_2\subset\cdots\subset\mathcal F_T=\mathcal F$. Let $\mathcal Z_t$ be the space of $\mathcal F_t$-measurable costs from $\Xi$ to $\mathbb R$ and $\mathcal Z=\mathcal Z_1\times\cdots\times\mathcal Z_T$. Page~6 writes $\bm d_t\in\mathcal Z_t$ for $t\in[T]$; for the vector demand this measurability applies to each component. With $g_t=g_t(\bm x_{1:t},\bm y_t)$, the multiperiod risk function $\mathbb F:\mathcal Z\to\mathbb R$ uses the one-step maps $\rho_t^{\bm d_{[t-1]}}:\mathcal Z_t\to\mathcal Z_{t-1}$. Its additive and nested-expectation expressions are
+\begin{equation}
+\mathbb F(g_1,\ldots,g_T)=g_1+\rho_2(g_2)+\sum_{t=3}^{T}\mathbb E_{\bm d_{[t-1]}}\!\left[\rho_t^{\bm d_{[t-1]}}(g_t)\right].\tag{3}
+\end{equation}
+\begin{multline}
+\mathbb F(g_1,\ldots,g_T)=g_1+\rho_2(g_2)+\mathbb E_{\bm d_2}\Bigl[\rho_3^{\bm d_{[2]}}(g_3)
++\mathbb E_{\bm d_3\mid\bm d_{[2]}}\Bigl[\rho_4^{\bm d_{[3]}}(g_4)+\cdots\\
+{}+\mathbb E_{\bm d_{T-1}\mid\bm d_{[T-2]}}\bigl[\rho_T^{\bm d_{[T-1]}}(g_T)\bigr]\cdots\Bigr]\Bigr].\tag{4}
+\end{multline}
+Here $\mathbb E_{\bm d_t\mid\bm d_{[t-1]}}$ integrates over period-$t$ demand conditional on the realized history. For each $t=2,\ldots,T$, the risk weight $\lambda_t\in[0,1]$ and confidence level $\alpha_t\in(0,1)$ are fixed inputs. The selected one-step measure is
+\begin{equation}
+\rho_t^{\bm d_{[t-1]}}(g_t)=(1-\lambda_t)\mathbb E[g_t\mid\bm d_{[t-1]}]+\lambda_t\CVaR_{\alpha_t}^{\bm d_{[t-1]}}[g_t].\tag{5}
+\end{equation}
+For each realized prior history,
+\begin{equation}
+\CVaR_{\alpha_t}^{\bm d_{[t-1]}}[g_t]
+=\inf_{\eta_t\in\mathbb R}\left\{\eta_t+\frac{1}{1-\alpha_t}\mathbb E\!\left[[g_t-\eta_t]_+\mid\bm d_{[t-1]}\right]\right\},\qquad [a]_+=\max\{a,0\}.\tag{6}
+\end{equation}
+The linearization uses $u_t\ge0$ and $u_t\ge g_t-\eta_t$ for $t=2,\ldots,T$. The choice $\lambda_t=1$ gives conditional CVaR at that stage. If $\lambda_t=0$ for every $t=2,\ldots,T$, (8) minimizes expected total cost.
+
+\paragraph{Printed expressions}
+In the penultimate stage of (7), the paper prints $g_{T-1}(\bm x_{1:T-1},\bm y_t)$. The prose following (6) prints $\eta_t^*=\VaR_{\alpha_t}[g_t]:=\inf\{v:\mathbb P(g_t\le v)\ge\alpha_t\}$ and describes CVaR as $\mathbb E[g_t\mid g_t>\eta_t^*]$. Equation (6) conditions on the prior history, and the proof of Theorem~4 in Appendix~B takes the quantile over the children of the current node. For a finite distribution, the strict-tail expression can omit probability mass at the quantile.
+
+\paragraph{Source-derived identity}
+Substituting $t=T-1$ into the period-cost definition with the allocation in $X_{T-1}$ gives the penultimate cost used by (8),
+\[
+\left.g_t(\bm x_{1:t},\bm y_t)\right|_{t=T-1}=g_{T-1}(\bm x_{1:T-1},\bm y_{T-1})
+=\bm f_{T-1}^{\mathsf T}\sum_{\tau=1}^{T-1}\bm x_\tau+\bm c_{T-1}^{\mathsf T}\bm y_{T-1}.
+\]
+For the tail expression, fix $t\in\{2,\ldots,T\}$ and a prior history $H$ of positive probability. At the conditional quantile $q=\inf\{v:\mathbb P(g_t\le v\mid H)\ge\alpha_t\}$, substituting $[g_t-q]_+=(g_t-q)\mathbf1_{\{g_t>q\}}$ into (6) gives
+\[
+\CVaR_{\alpha_t}^{H}[g_t]
+=q+\frac{\mathbb E[[g_t-q]_+\mid H]}{1-\alpha_t}
+=\frac{\mathbb E[g_t\mathbf1_{\{g_t>q\}}\mid H]+q\bigl(\mathbb P(g_t\le q\mid H)-\alpha_t\bigr)}{1-\alpha_t}.
+\]
+This identity evaluates (6) at a minimizing threshold. The threshold in (8) remains a real decision at the parent node.
+
+\smallskip\noindent\textit{Source.} Xian Yu and Siqian Shen, \emph{On the Value of Risk-Averse Multistage Stochastic Programming in Capacity Planning}, Section~2, pp.~4--9, and Online Supplement, Appendix~B. The supplied PDF text gives the matrix definitions on p.~5 and the continuation of (8) on p.~9. Page images for those two pages were unavailable for visual verification.
+\end{document}

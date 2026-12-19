@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Stochastic ship refueling dynamic program}
+This is the original formulation in \S3 of \emph{Dynamic programming for optimal ship refueling decision} (physical PDF pp.~5--8). The ship follows a fixed port sequence. Special refueling contracts and carbon emissions are outside the model's scope (p.~5).
+
+\paragraph{Route, data, and information (pp.~5--6, 8, and 15).}
+Let $I$ be the port set in the definition $n:=|I|$. The ports are indexed in voyage order by $i=1,\ldots,n$. Leg $i$ goes from port $i$ to port $i+1$, for $i=1,\ldots,n-1$. The tank capacity is $V$.
+
+Let $\tilde p_i$ be the random fuel unit price on arrival at port $i$, $\tilde q_i^c$ the random fuel consumption on leg $i$, and $\tilde q_i^r$ the random fuel remaining on arrival at port $i$. Their realizations are $p_i$, $q_i^c$, and $q_i^r$, respectively. The price and consumption distributions are known (p.~15). The price bounds and mean, consumption bounds, and physical range of arrival fuel are
+\begin{align*}
+ p_i^{low}\le p_i\le p_i^{high},\qquad
+ \bar p_i=\mathbb E\{\tilde p_i\},\qquad
+ 0\le q_i^r\le V &\quad (i=1,\ldots,n),\\
+ q_i^{cMin}\le q_i^c\le q_i^{cMax} &\quad (i=1,\ldots,n-1).
+\end{align*}
+At each nonterminal port $i$, the policy chooses the fuel purchase $x_i$ after observing the arrival state $(p_i,q_i^r)$. The realized consumption on leg $i$ and the price on arrival at port $i+1$ are still unknown at that decision.
+
+\paragraph{Fuel balance and purchase bounds (pp.~6--7, Eqs.~(1)--(4)).}
+For each $i=1,\ldots,n-1$, the stochastic balance and its realized form are
+\begin{align}
+ \tilde q_{i+1}^r &= \tilde q_i^r+x_i-\tilde q_i^c, \tag{1}\\
+ q_{i+1}^r &= q_i^r+x_i-q_i^c. \tag{2}
+\end{align}
+Here $x_i$ is the purchase chosen at the observed state. The feasible purchases satisfy
+\begin{align}
+ x_i &\ge \max\{0;\,q_i^{cMax}-q_i^r\}, \tag{3}\\
+ x_i &\le V-q_i^r. \tag{4}
+\end{align}
+The lower bound covers the maximum consumption on leg $i$ at any current price. The upper bound enforces tank capacity after refueling. Together they give the closed purchase interval used in Eq.~(5).
+
+\paragraph{Cost-to-go and recursion (p.~7, Eqs.~(5)--(6)).}
+The function $c_i(p_i,q_i^r,x_i)$ is the minimum expected purchase cost from port $i$ to the end of the voyage with the current purchase fixed at $x_i$ and subsequent purchases optimized. The value $u_i(p_i,q_i^r)$ also optimizes the current purchase. For $i=1,\ldots,n-1$,
+\begin{equation}
+ u_i(p_i,q_i^r)=
+ \min_{x_i\in[\max\{0;\,q_i^{cMax}-q_i^r\},\,V-q_i^r]}
+ \{c_i(p_i,q_i^r,x_i)\}. \tag{5}
+\end{equation}
+The Bellman equation as printed is
+\begin{equation}
+\begin{aligned}
+ c_i(p_i,q_i^r,x_i)
+ &= x_i\cdot p_i+\mathbb E\{u_{i+1}(\tilde p_{i+1},\tilde q_{i+1}^r)\}\\
+ &= x_i\cdot p_i+\mathbb E\{u_{i+1}(\tilde p_{i+1},q_i^r+x_i-\tilde q_i^c)\}.
+\end{aligned} \tag{6}
+\end{equation}
+The expectation retains uncertainty in the next-port price and the current leg's fuel consumption. Section~3 leaves their dependence structure and the conditional transition law unspecified.
+
+\paragraph{Terminal condition and objective (p.~8, Eq.~(7)).}
+There is no purchase decision at port $n$. The terminal cost is zero for every terminal state,
+\begin{equation}
+ u_n(p_n,q_n^r)=0. \tag{7}
+\end{equation}
+Terminal fuel may be positive. Starting from the observed first-port state $(p_1,q_1^r)$, choose the refueling policy that minimizes the total expected purchase cost. Its minimum is $u_1(p_1,q_1^r)$ from the recursion.
+
+\end{document}

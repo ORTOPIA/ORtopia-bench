@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks
+\begin{document}
+
+\section*{Feeder bus design without schedule coordination}
+This is the fixed-route continuous-approximation model in Zhen and Gu, \emph{Feeder bus service design under spatially heterogeneous demand}, Section 2.4. Page references use the physical PDF page count.
+
+\subsection*{Service region, decisions, and inputs}
+Section 2.1 (pp.~6--7) uses symmetry to design service for one quarter of a rectangular catchment on a dense street grid. The modeled region is
+\[
+\Omega=[0,L]\times[0,W],\qquad \text{terminal at }(0,0).
+\]
+Buses collect or distribute patrons along the $y$ direction with stops and run nonstop along the $x$ direction to or from the terminal. The given continuous, time-invariant demand densities are $\lambda_p(x,y)$ from $(x,y)$ to the terminal and $\lambda_d(x,y)$ in the reverse direction, in patrons per unit area per hour.
+
+The spatial decisions are the line spacing $S_I(x)$ and the regular collection and distribution headways $H_{Ip}(x)$ and $H_{Id}(x)$, all integrable on $[0,L]$, and the stop spacing $B(x,y)$, integrable on $\Omega$. Spacings and headways are positive lengths and times in the cost formulas. Equation (15) specifies headway bounds and gives no separate numerical bounds or endpoint values for the spacing functions.
+
+Each patron uses the nearest stop on the closest line. Patrons arrive randomly at feeder stops without consulting a timetable, and the next bus takes all patrons waiting at the terminal or a feeder stop. The design uses the given demand densities. The paper specifies no arrival-process distribution or initial and terminal states. Costs are measured in hours for one hour of operation. Fares are excluded as transfers between patrons and the agency.
+
+The given trunk-line headway is $H_t$, and $H_{\min}$ and $H_{\max}$ are the feeder headway limits. The common bus capacity $K$ is measured in patrons per vehicle. Appendix A (p.~25) lists $K$ among the design variables. The spatial optimization is stated below for a given $K$. Section 4.3 (p.~17) reports selecting $K$ by exhaustive search. Equation (15) supplies no admissible set or search range for $K$.
+
+The walking speed is $v_W$ and the bus cruise speed is $v_I$. The fixed time loss per stop for deceleration, acceleration, and door operation is $\tau_0$. The alighting and boarding times per patron are $\tau_a$ and $\tau_b$, respectively. The transfer delays per patron are $t_{f-t}$ from feeder to trunk and $t_{t-f}$ from trunk to feeder, as in (3)--(4) (p.~8). The two transfer rows in Appendix A (p.~26) both print $t_{f-t}$, a duplicate label. Table 2 (p.~15) uses the two distinct labels.
+
+The average value of time $\theta$ converts agency costs to hours. The rates $\pi_s,\pi_v,\pi_m$ are the amortized cost per stop per operating hour, the cost per bus-kilometer, and the cost per bus-hour, respectively. Appendix D (p.~28) gives the following rate specification when rates depend on capacity, with cost coefficients $a_m,b_m,c_m,a_v,b_v$.
+\begin{align}
+\pi_m&=a_m+b_mK+c_m\theta,\tag{D1}\\
+\pi_v&=a_v+b_vK.\tag{D2}
+\end{align}
+
+\subsection*{Continuous optimization problem}
+Use the demand integrals in (20d)--(20g) (p.~12), for $r\in\{p,d\}$:
+\begin{align*}
+\Lambda_{rx}(x)&=\int_0^W\lambda_r(x,y)\,dy &&(x\in[0,L]),\\
+\Lambda_{rxy}(x,y)&=\int_y^W\lambda_r(x,z)\,dz &&((x,y)\in\Omega).
+\end{align*}
+The first integral gives demand across the full line swath per unit of its width. The second gives the corresponding on-board flow per unit width at $y$. It equals $\Lambda_{rx}(x)$ at $y=0$ and vanishes at $y=W$ by definition.
+
+The model in Section 2.4 (p.~10) is
+\begin{align}
+GC&=C_S+C_{vk}+C_{vh}+C_A+C_W+C_T,\tag{15a}\\
+&\min_{S_I,B,H_{Ip},H_{Id}}\ GC,\tag{15b}\\
+&\text{subject to the following for every }x\in[0,L],\notag\\
+&\Lambda_{px}(x)S_I(x)H_{Ip}(x)\le K,\tag{15c}\\
+&\Lambda_{dx}(x)S_I(x)H_{Id}(x)\le K,\tag{15d}\\
+&H_{\min}\le H_{Ip}(x)\le H_{\max},\tag{15e}\\
+&\max\{H_{\min},H_t\}\le H_{Id}(x)\le H_{\max}.\tag{15f}
+\end{align}
+The two capacity inequalities limit directional passenger loads per bus. The distribution headway must be at least the trunk headway. The interval in (15f) is nonempty only if $\max\{H_{\min},H_t\}\le H_{\max}$. The uppercase $C_S$ in (15a) denotes the stop infrastructure term printed as $C_s$ in (9) (p.~9).
+
+\subsection*{Patron costs}
+In (1)--(8), $S_I,H_{Ip},H_{Id},\Lambda_{px},\Lambda_{dx}$ are evaluated at $x$. The functions $B,\lambda_p,\lambda_d,\Lambda_{pxy},\Lambda_{dxy}$ are evaluated at $(x,y)$.
+
+The access and egress cost in (1) (p.~7) uses the mean walking distance $(S_I+B)/4$.
+\begin{equation}
+C_A=\int_0^L\int_0^W\frac{S_I+B}{4v_W}(\lambda_p+\lambda_d)\,dy\,dx.
+\tag{1}
+\end{equation}
+Waiting and transfer costs in (2)--(4) (pp.~7--8) are
+\begin{align}
+C_W&=C_{Wp}+C_{Wd},\tag{2}\\
+C_{Wp}&=\int_0^L\int_0^W
+ \left[\frac{H_{Ip}}{2}+\frac{\tau_a}{2}S_IH_{Ip}\Lambda_{px}
+      +t_{f-t}+\frac{H_t}{2}\right]\lambda_p\,dy\,dx,\tag{3}\\
+C_{Wd}&=\int_0^L\int_0^W
+ \left[t_{t-f}+\frac{H_{Id}}{2}+\frac{\tau_b}{2}S_IH_t\Lambda_{dx}\right]
+ \lambda_d\,dy\,dx.\tag{4}
+\end{align}
+The collection direction includes feeder waiting at stops and trunk waiting at the terminal. The distribution direction includes feeder waiting at the terminal. Its boarding loss uses $H_t$ and its waiting term uses $H_{Id}/2$.
+
+In-vehicle costs in (5)--(8) (pp.~8--9) cover cruising, fixed stop losses, and delay to on-board patrons from boarding and alighting.
+\begin{align}
+C_T&=C_{T1}+C_{T2}+C_{T3},\tag{5}\\
+C_{T1}&=\int_0^L\int_0^W\frac{x+y}{v_I}(\lambda_p+\lambda_d)\,dy\,dx,\tag{6}\\
+C_{T2}&=\tau_0\int_0^L\int_0^W\frac{\Lambda_{pxy}+\Lambda_{dxy}}{B}\,dy\,dx,\tag{7}\\
+C_{T3}&=\int_0^L\int_0^W\left[\tau_b S_IH_{Ip}\lambda_p\Lambda_{pxy}
+              +\tau_a S_IH_{Id}\lambda_d\Lambda_{dxy}\right]dy\,dx.\tag{8}
+\end{align}
+
+\subsection*{Agency costs and required fleet}
+The agency terms in (9)--(11) (p.~9) cover stop infrastructure, vehicle distance, and vehicle time. The required fleet in Section 2.3 (pp.~9--10) is $V_h=V_{h1}+V_{h2}+V_{h3}$, with contributions from cruising, fixed stop losses, and passenger boarding and alighting.
+
+\paragraph{Printed differential-order conflict.} Equations (9) and (13) have an outer $x$ limit and an inner $y$ limit, followed by $dx\,dy$ in print.
+\begin{align}
+C_s&=\frac{\pi_s}{\theta}\int_{x=0}^L\int_{y=0}^W
+          \frac{1}{S_I(x)B(x,y)}\,dx\,dy,\tag{9}\\
+V_{h2}&=\int_{x=0}^L\int_{y=0}^W\frac{\tau_0}{S_I(x)B(x,y)}
+        \left(\frac{1}{H_{Ip}(x)}+\frac{1}{H_{Id}(x)}\right)dx\,dy.\tag{13}
+\end{align}
+The corresponding area terms in (B1) (p.~26) use $dy\,dx$. With that order, the rectangular area integrals used in the objective are
+\begin{align*}
+C_s&=\frac{\pi_s}{\theta}\int_0^L\int_0^W\frac{1}{S_I(x)B(x,y)}\,dy\,dx,\\
+V_{h2}&=\int_0^L\int_0^W\frac{\tau_0}{S_I(x)B(x,y)}
+       \left(\frac{1}{H_{Ip}(x)}+\frac{1}{H_{Id}(x)}\right)dy\,dx.
+\end{align*}
+The remaining agency and fleet terms in (10)--(12) and (14) (pp.~9--10) are
+\begin{align}
+C_{vk}&=\frac{\pi_v}{\theta}\int_0^L\frac{W+x}{S_I(x)}
+       \left(\frac{1}{H_{Ip}(x)}+\frac{1}{H_{Id}(x)}\right)dx,\tag{10}\\
+C_{vh}&=\frac{\pi_m}{\theta}V_h,\tag{11}\\
+V_{h1}&=\int_0^L\frac{W+x}{S_I(x)v_I}
+       \left(\frac{1}{H_{Ip}(x)}+\frac{1}{H_{Id}(x)}\right)dx,\tag{12}\\
+V_{h3}&=(\tau_a+\tau_b)\int_0^L\int_0^W(\lambda_p+\lambda_d)\,dy\,dx.\tag{14}
+\end{align}
+
+\subsection*{Author's coordinatewise optimality conditions}
+Section 3.1 (pp.~12--13) and Appendix B (pp.~26--27) give necessary conditions by optimizing one spatial decision at a time with the other decisions and $K$ fixed. These conditions accompany the optimization model. The feasible set is specified by (15c)--(15f) and the decision domains above. For $r\in\{p,d\}$, the remaining quantities in (20a)--(20c) and (20h)--(20i) (p.~12) are
+\begin{align*}
+\Lambda_r&=\int_0^L\int_0^W\lambda_r(x,y)\,dy\,dx,
+&\Lambda&=\Lambda_p+\Lambda_d,\\
+M_{rx}(x)&=\int_0^W\lambda_r(x,y)\Lambda_{rxy}(x,y)\,dy.
+\end{align*}
+The coefficients in (21a)--(21d) (p.~12) are defined for $x\in[0,L]$.
+\begin{align}
+\alpha(x)&=\frac{1}{\theta}\left[\pi_v(W+x)+\frac{\pi_m(W+x)}{v_I}
+                   +\pi_m\tau_0\int_0^W\frac{dy}{B(x,y)}\right],\tag{21a}\\
+\beta_p(x)&=\tau_a[\Lambda_{px}(x)]^2+2\tau_b M_{px}(x),\tag{21b}\\
+\beta_d(x)&=2\tau_a M_{dx}(x),\tag{21c}\\
+\gamma(x)&=\frac{\pi_s}{\theta}\int_0^W\frac{dy}{B(x,y)}.\tag{21d}
+\end{align}
+In (22a)--(22d) below, arguments at the same $x$ or $(x,y)$ are suppressed and $\alpha,\gamma$ are evaluated at the starred stop spacing. The operator $\operatorname{mid}$ takes the middle of its three arguments, as stated after (B5) (p.~27). That sentence prints the formal list $\operatorname{mid}\{z_1,z_2,z_2\}$, with the second label repeated. Equations (22a)--(22b) (p.~13) give the three arguments explicitly.
+\begin{align}
+H_{Ip}^*&=\operatorname{mid}\left\{H_{\min},
+ \min\left\{\frac{K}{\Lambda_{px}S_I^*},H_{\max}\right\},
+ \sqrt{\frac{2\alpha(S_I^*)^{-1}}{\Lambda_{px}+\beta_p S_I^*}}\right\},\tag{22a}\\
+H_{Id}^*&=\operatorname{mid}\Biggl\{\max\{H_{\min},H_t\},
+ \min\left\{\frac{K}{\Lambda_{dx}S_I^*},H_{\max}\right\},\notag\\
+ &\hspace{7em}\sqrt{\frac{2\alpha(S_I^*)^{-1}}{\Lambda_{dx}+\beta_d S_I^*}}\Biggr\},\tag{22b}\\
+S_I^*&=\min\Biggl\{\sqrt{\frac{2\alpha[(H_{Ip}^*)^{-1}+(H_{Id}^*)^{-1}]+2\gamma}
+ {\dfrac{\Lambda_{px}+\Lambda_{dx}}{2v_W}+\tau_b[\Lambda_{dx}]^2 H_t
+                  +\beta_p H_{Ip}^*+\beta_d H_{Id}^*}},\notag\\
+ &\hspace{7em}\frac{K}{\Lambda_{px}H_{Ip}^*},\quad
+                    \frac{K}{\Lambda_{dx}H_{Id}^*}\Biggr\}.\tag{22c}
+\end{align}
+
+\paragraph{Printed stop-spacing notation conflict.} The following is (22d) as printed on p.~13. Equation (B5) (p.~27) repeats it.
+\begin{equation}
+B^*=\sqrt{\frac{4v_w\left[\dfrac{1}{\mu S_I^*}
+       \left(\pi_s+\dfrac{\pi_m\tau_0}{H_{Ip}^*}+\dfrac{\pi_m\tau_0}{H_{Id}^*}\right)
+          +\tau_0(\Lambda_{pxy}+\Lambda_{dxy})\right]}{\lambda_p+\lambda_d}}.
+\tag{22d}
+\end{equation}
+Equation (1) (p.~7) uses $v_W$ for walking speed. The last group of (B1) (p.~26) uses $v_W$ and $\theta$. Its terms depending on $B$ can be written at fixed $S_I,H_{Ip},H_{Id}$ as
+\begin{align*}
+&\frac{\lambda_p+\lambda_d}{4v_W}B+\frac{A_B}{B},\\
+A_B&=\frac{1}{\theta S_I}\left[\pi_s+\pi_m\tau_0(H_{Ip}^{-1}+H_{Id}^{-1})\right]
+                +\tau_0(\Lambda_{pxy}+\Lambda_{dxy}).
+\end{align*}
+The positive finite interior minimizer, for $\lambda_p+\lambda_d>0$ and $A_B>0$, is $B_{\mathrm{int}}=\sqrt{4v_W A_B/(\lambda_p+\lambda_d)}$. This expression is rederived from the base cost terms. A separate conflict occurs in the first group of (B1), which prints $\frac{\pi_m}{\mu}(\tau_a+\tau_b)\Lambda$. Equations (11) and (14) give $\frac{\pi_m}{\theta}(\tau_a+\tau_b)\Lambda$. The paper gives no definition equating $\mu$ and $\theta$.
+
+The headway conditions assume nonempty conditional intervals from (15c)--(15f). Zero directional line demand makes the corresponding capacity inequality $0\le K$. Zero line or local demand can make a quotient in (22) undefined. The paper gives no general convention for these quotients.
+
+Section 2.5 (pp.~10--11) gives the separate schedule-coordination extension. Section 3.2 (pp.~13--14) uses (22) in a heuristic iteration on a lattice. Appendix C (p.~27) converts a computed design into specific line and stop locations. The demand profiles, walking exclusion, and parameters in Section 4.1 (pp.~15--16) belong to the numerical experiments.
+
+\end{document}

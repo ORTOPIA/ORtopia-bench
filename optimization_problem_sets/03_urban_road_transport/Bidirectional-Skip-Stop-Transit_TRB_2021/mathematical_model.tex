@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks
+\begin{document}
+
+\section*{Joint bidirectional AB-type loop-corridor design}
+This is the continuous-approximation model in Section 2.5 of \emph{Planning skip-stop transit service under heterogeneous demands}. Equation and page references identify the original paper and its physical PDF pages.
+
+\subsection*{Service design and operating assumptions (pp.~2, 4, and 9)}
+The corridor is a closed loop of length $L$. Write $\mathcal D=\{cw,ccw\}$ for the clockwise and counterclockwise directions. For $d\in\mathcal D$, the scalar decisions are the line count $m_d$ and the directional dispatch headway $H_d$. Dispatches cycle through the lines in each direction at regular intervals $H_d$, so the headway of an individual line is $m_dH_d$.
+
+Both directions use the same physical stop set. A skip-stop bay spans two consecutive transfer stops. All lines serve transfer stops, and the AB pattern alternates line assignments at non-transfer stops (Figure~1, p.~2). The function decisions $s(x)$ and $T(x)$ are continuous, slowly varying approximations to the local stop spacing and the number of stops in a bay, respectively. They are defined on $[0,L)$. The local bay length is approximated by $T(x)s(x)$. A line count of one gives all-stop service in that direction. Section 2.1 identifies $m_{cw}=m_{ccw}=1$ with $T(x)=1$ everywhere as the bidirectional all-stop special case.
+
+Passengers use the stops nearest their origins and destinations and arrive at origin stops randomly without consulting schedules. Each vehicle loses a fixed time $\tau$ at each stop it serves. For a trip that requires backtracking, the passenger chooses the lower-cost option of backtracking before or after the transfer. The design is jointly chosen for a given time-invariant demand. Passenger times and agency costs are evaluated per hour of operation.
+
+\subsection*{Joint optimization (p.~9, Section 2.5)}
+\begin{equation}
+\begin{gathered}
+\min_{m_{cw},m_{ccw},H_{cw},H_{ccw},s(\cdot),T(\cdot)} GC,\\
+GC=UT_a+UT_w+UT_v+UT_t+AC_K+AC_H+AC_I+AC_S.
+\end{gathered}\tag{14a}
+\end{equation}
+The constraints are
+\begin{align}
+m_{cw},m_{ccw}&\in\{1,2,3,4\},\tag{14b}\\
+H_{cw}&\ge H_{\min}+I(m_{cw}>1)\tau,\tag{14c}\\
+H_{ccw}&\ge H_{\min}+I(m_{ccw}>1)\tau,\tag{14d}\\
+H_{cw}&\le\frac{K}{\displaystyle\max_{0\le x<L}\left\{C_{cw}(x)+\tfrac12 T(x)s(x)[b_{cw}(x)+b_{ccw}(x)]\right\}},\tag{14e}\\
+H_{ccw}&\le\frac{K}{\displaystyle\max_{0\le x<L}\left\{C_{ccw}(x)+\tfrac12 T(x)s(x)[b_{cw}(x)+b_{ccw}(x)]\right\}},\tag{14f}\\
+s(x)&>0,\qquad T(x)\ge1,\qquad x\in[0,L).\tag{14g}
+\end{align}
+Here $H_{\min}$ is the minimum vehicle separation threshold described on p.~2, $I(A)$ is one when $A$ holds and zero otherwise, and $K$ is passenger capacity per vehicle. Each direction receives half of the added backtracking flow. For trips involving a transfer without backtracking, passengers randomly select a transfer stop between their endpoints, distributing their flow evenly across lines.
+
+Equation (14g) gives the pointwise bounds on the continuous decisions. The paper specifies no further endpoint equalities, integrality or upper bound for $T$, or equality between the directional headways or line counts. Equations (14e)--(14f) use a maximum on the half-open interval and give no separate convention for an unattained maximum or a zero denominator.
+
+\subsection*{Given demand and directional flows (pp.~4--6)}
+The given OD density $\lambda(x,y)$ is nonnegative, integrable, time invariant, and slowly varying in space, in trips per square kilometre per hour. Origin $x$ and destination $y$ are measured clockwise on $[0,L)$. Passengers choose the shorter direction, with the rule printed on p.~5 given by
+\[
+\begin{cases}
+\mathrm{CW},&0<y-x\le L/2\ \text{or }y-x\le-L/2,\\
+\mathrm{CCW},&-L/2<y-x\le0\ \text{or }y-x>L/2.
+\end{cases}
+\]
+To evaluate integrals across the coordinate seam, Section 2.2 gives single-coordinate shifts and the text following (5) adds simultaneous shifts. For $x,y\in[0,L)$ these are
+\begin{gather*}
+\lambda(x\pm L,y)\equiv\lambda(x,y\pm L)\equiv\lambda(x,y),\\
+\lambda(x+L,y+L)\equiv\lambda(x-L,y-L)\equiv\lambda(x,y).
+\end{gather*}
+The model gives no separate rule for a bay integral that extends beyond the explicitly listed copies.
+
+The directional origin densities $P_d$, destination densities $Q_d$, and hourly demand totals $\Lambda_d$ are
+\begin{align}
+P_{cw}(x)&=\int_x^{x+L/2}\lambda(x,y)\,dy,&
+P_{ccw}(x)&=\int_{x-L/2}^{x}\lambda(x,y)\,dy,\tag{1a}\\
+Q_{cw}(y)&=\int_{y-L/2}^{y}\lambda(x,y)\,dx,&
+Q_{ccw}(y)&=\int_y^{y+L/2}\lambda(x,y)\,dx,\tag{1b}\\
+\Lambda_d&=\int_0^L P_d(x)\,dx=\int_0^L Q_d(y)\,dy,
+&&d\in\mathcal D.\tag{2}
+\end{align}
+The approximate on-board flows at $0\le x<L$ are
+\begin{equation}
+\begin{aligned}
+C_{cw}(x)&=\int_{x-L/2}^{x}\int_x^{z+L/2}\lambda(z,y)\,dy\,dz,\\
+C_{ccw}(x)&=\int_x^{x+L/2}\int_{z-L/2}^{x}\lambda(z,y)\,dy\,dz.
+\end{aligned}\tag{3}
+\end{equation}
+These flows do not account for exact stop locations. The paper describes the approximation as good when stop spacings are much smaller than the average trip length.
+
+\subsection*{Access, backtracking, and waiting (pp.~6--7)}
+With walking speed $v_w$, the hourly access and egress time is
+\begin{equation}
+UT_a=\int_0^L\frac{s(x)}{4v_w}\sum_{d\in\mathcal D}[P_d(x)+Q_d(x)]\,dx.\tag{4}
+\end{equation}
+Backtracking is required when both endpoint stops are non-transfer stops on different lines in the same bay. Set $a_\pm(x)=x\pm T(x)s(x)/2$. The CW backtracking density is printed as
+\begin{equation}
+b_{cw}(x)\approx
+\frac{(m_{cw}-1)(T(x)-1)^2}{m_{cw}T(x)^3s(x)}
+\int_{z=a_-(x)}^{a_+(x)}\int_{y=z}^{a_+(x)}\lambda(z,y)\,dz\,dy.
+\tag{5}
+\end{equation}
+\textit{Suspected differential-order misprint.} The printed $dz\,dy$ conflicts with the labelled outer variable $z$ and inner variable $y$. The reading suggested by those labels and by the nesting convention in (3) is
+\[
+\int_{z=a_-(x)}^{a_+(x)}\int_{y=z}^{a_+(x)}\lambda(z,y)\,dy\,dz.
+\]
+Page~7, lines 206--207, directs the reader to obtain $b_{ccw}(x)$ by replacing $m_{cw}$ with $m_{ccw}$ in (5), with the same integral. A direction-based reading of short CCW trips in the bay would instead use the opposite triangle $a_-(x)\le y\le z\le a_+(x)$, in line with the CCW direction rule on p.~5. Section 2.3.2 gives no separate CCW integral. Both readings are recorded here as source issues while (5) retains the printed expression.
+
+The hourly wait at origin and transfer stops is
+\begin{equation}
+\begin{aligned}
+UT_w={}&\sum_{d\in\mathcal D}\frac{(2m_d-1)H_d\Lambda_d}{2}\\
+&+\int_0^L\Biggl[-\sum_{d\in\mathcal D}\frac{(m_d-1)H_d[P_d(x)+Q_d(x)]}{2T(x)}\\
+&\hspace{3em}+\frac{m_{ccw}H_{ccw}-m_{cw}H_{cw}}{2}
+[b_{cw}(x)-b_{ccw}(x)]\Biggr]dx.
+\end{aligned}\tag{6}
+\end{equation}
+
+\subsection*{Commercial speed, in-vehicle time, and transfers (pp.~7--8)}
+Let $v$ be the vehicle cruise speed. Equation (7) and its CCW definition on p.~8 give the inverse commercial speed
+\begin{equation}
+v_d(x)^{-1}=v^{-1}+\tau\frac{(T(x)-1)/m_d+1}{T(x)s(x)},
+\qquad d\in\mathcal D.\tag{7}
+\end{equation}
+The extra time per backtracking trip is $T(x)s(x)[v_{cw}(x)^{-1}+v_{ccw}(x)^{-1}]/6$. The in-vehicle component in (14a) uses the printed (8), including $m_{cw}$ in both baseline terms:
+\begin{equation}
+\begin{aligned}
+UT_v=\int_0^L\Biggl[&C_{cw}(x)\left(v^{-1}+\tau\frac{(T(x)-1)/m_{cw}+1}{T(x)s(x)}\right)\\
+&+C_{ccw}(x)\left(v^{-1}+\tau\frac{(T(x)-1)/m_{cw}+1}{T(x)s(x)}\right)\\
+&+[b_{cw}(x)+b_{ccw}(x)]\left[\frac{T(x)s(x)}{3v}+\frac{\tau}{6}\left(
+\frac{T(x)-1}{m_{cw}}+\frac{T(x)-1}{m_{ccw}}+2\right)\right]\Biggr]dx.
+\end{aligned}\tag{8}
+\end{equation}
+\textit{Suspected line-count subscript misprint.} The CCW speed definition on p.~8, lines 212--213, suggests the competing baseline term
+\[
+C_{ccw}(x)v_{ccw}(x)^{-1}=C_{ccw}(x)\left(v^{-1}+\tau\frac{(T(x)-1)/m_{ccw}+1}{T(x)s(x)}\right).
+\]
+This coefficient also appears in the CCW part of the heuristic's (16b) on p.~10. It can differ from (8) for unequal line counts and is recorded as a competing reading.
+
+Trips between non-transfer stops on different lines incur one transfer, with or without backtracking. With time penalty $C_t$ per transfer, the model uses the following hourly approximation:
+\begin{equation}
+\begin{aligned}
+UT_t\approx C_t\Biggl[&\sum_{d\in\mathcal D}\frac{m_d-1}{m_d}\Lambda_d\\
+&-\int_0^L\frac{2T(x)-1}{2T(x)^2}
+\sum_{d\in\mathcal D}\frac{m_d-1}{m_d}[P_d(x)+Q_d(x)]\,dx\Biggr].
+\end{aligned}\tag{9}
+\end{equation}
+
+\subsection*{Agency costs (pp.~8--9)}
+The operating rates $\pi_k$ and $\pi_h$ are costs per vehicle-kilometre and per vehicle-hour. The rates $\pi_i$ and $\pi_s$ are amortized hourly construction and maintenance costs per kilometre of line and per stop, respectively. The passenger value of time $\mu$ converts hourly monetary costs to time equivalents.
+\begin{align}
+AC_K&=\frac{\pi_k L}{\mu}\left(H_{cw}^{-1}+H_{ccw}^{-1}\right),\tag{10}\\
+AC_H&=\frac{\pi_h}{\mu}\int_0^L\sum_{d\in\mathcal D}H_d^{-1}v_d(x)^{-1}\,dx,\tag{11}\\
+AC_I&=\frac{2\pi_i L}{\mu},\tag{12}\\
+AC_s&=\frac{\pi_s}{\mu}\int_0^L\frac{1}{s(x)}\,dx.\tag{13}
+\end{align}
+Equation (13) prints $AC_s$. This is the same stop cost denoted by $AC_S$ in (14a).
+
+\end{document}

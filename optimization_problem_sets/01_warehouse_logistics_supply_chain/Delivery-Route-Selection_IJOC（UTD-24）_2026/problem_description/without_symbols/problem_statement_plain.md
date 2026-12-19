@@ -1,0 +1,7 @@
+# Selecting Delivery Routes to Serve Every Customer Once
+
+A delivery planner chooses from a given finite collection of feasible routes to serve a given finite collection of customers. Every route has a fixed real-valued route cost and a fixed zero-or-one customer-coverage record for each customer. A record of one means that the route serves that customer, and zero means that it does not. Costs are not required to be strictly positive or even nonnegative in this general task. Each route’s customer records and cost must correspond to that same route.
+
+The planner chooses a zero-or-one route-selection state for every supplied route. For each customer, multiply that customer’s coverage record on each route by the route’s selection state and add over all routes. The total must be exactly one. No customer may be omitted or served by several selected routes, and an individual candidate route cannot be selected fractionally or more than once.
+
+The total cost is obtained by adding each selected route’s fixed cost once, and the planner seeks the least expensive selection meeting every customer’s exact-service requirement. The task does not separately limit the number of selected routes. Any customer-demand, vehicle-load or timing condition that makes an individual route feasible must already be reflected in the supplied candidate routes; no additional fleet-wide capacity or route-building choice is introduced here. The result is evaluated over the supplied finite route collection, without a claim that omitted routes were also considered.

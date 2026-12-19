@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Z}{\mathbb P(\X)}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathbb H}
+\begin{document}
+\section*{Undiscounted infinite-horizon POMDP}
+This is the model of Feinberg, Kasyanov, and Zgurovsky in \emph{Partially Observable Total-Cost Markov Decision Processes with Weakly Continuous Transition Probabilities}, Section~2, with $\alpha=1$ under Assumption~(P). Page references use physical PDF numbering.
+
+\paragraph{Inputs (p.~4).}
+The POMDP is $(\X,\Y,\A,P,Q,c)$. The state space $\X$, observation space $\Y$, and common action set $\A$ are Borel subsets of Polish spaces. Write $\B(S)$ for the Borel $\sigma$-field of $S$ and $\mathbb P(S)$ for its probability measures. The prior $p\in\Z$ is given. The transition kernel $P(dx'\mid x,a)$ is on $\X$ given $\X\times\A$, the observation kernel $Q(dy\mid a,x)$ is on $\Y$ given $\A\times\X$, and the initial observation kernel $Q_0(dy\mid x)$ is on $\Y$ given $\X$. All kernels are Borel measurable in their conditioning variables. The one-step cost $c\colon\X\times\A\to\overline{\mathbb R}=\mathbb R\cup\{+\infty\}$ is Borel and bounded below.
+
+\paragraph{Information and decisions (p.~4).}
+The controller uses the observable histories
+\begin{align*}
+h_0&=(p,y_0)\in\HH_0, & \HH_0&=\Z\times\Y,\\
+h_t&=(p,y_0,a_0,\ldots,y_{t-1},a_{t-1},y_t)\in\HH_t,
+&\HH_t&=\HH_{t-1}\times\A\times\Y\quad(t\geq1).
+\end{align*}
+The decision variable is a policy $\pi=\{\pi_t\}_{t=0}^{\infty}$. The feasible class $\Pi$ consists of all such sequences with $\pi_t$ a Borel stochastic kernel on $\A$ given $\HH_t$. Each $\pi_t(\cdot\mid h_t)$ is a probability measure on the common action set. A policy is nonrandomized if every such measure is concentrated at one point.
+
+\paragraph{Initialization and timing (p.~4).}
+First draw the hidden state $x_0\sim p$, then generate the observed signal $y_0$ from $Q_0(\cdot\mid x_0)$. At each epoch $t=0,1,\ldots$, draw $a_t$ from $\pi_t(\cdot\mid h_t)$ and incur $c(x_t,a_t)$. Then draw $x_{t+1}$ from $P(\cdot\mid x_t,a_t)$ and $y_{t+1}$ from $Q(\cdot\mid a_t,x_{t+1})$. The state $x_t$ is hidden at every epoch. For each $p$ and $\pi$, these draws determine the trajectory law $P_p^\pi$ on $(\X\times\Y\times\A)^\infty$ with its product Borel $\sigma$-field. Write $\mathbb E_p^\pi$ for expectation under that law.
+
+\paragraph{Criterion and boundary conditions (pp.~4--5).}
+The finite-horizon criterion on p.~4 is
+\begin{equation}
+V_{T,\alpha}^{\pi}(p):=\mathbb E_p^\pi\!\left[\sum_{t=0}^{T-1}\alpha^t c(x_t,a_t)\right],\qquad p\in\Z,\quad \pi\in\Pi.
+\tag{1}
+\end{equation}
+Here $T=0,1,\ldots$, $\alpha\geq0$, and $V_{0,\alpha}^{\pi}(p)=0$. Assumption~(P) on p.~5 requires $c\geq0$ on $\X\times\A$ and $\alpha\in[0,1]$. With $T=\infty$ and $\alpha=1$, the objective for each fixed prior is
+\begin{align*}
+V_1^\pi(p)&=\mathbb E_p^\pi\!\left[\sum_{t=0}^{\infty}c(x_t,a_t)\right],\\
+V_1(p)&=\inf_{\pi\in\Pi} V_1^\pi(p).
+\end{align*}
+The criterion allows the value $+\infty$. A policy is optimal in the paper's sense if it attains $V_1(p)$ for every $p\in\Z$. The horizon has no terminal epoch. Section~2 specifies no target set, stopping time, post-arrival cost condition, or reachability requirement.
+
+\section*{Published belief-state equivalent}
+Section~3 gives the following equivalent completely observable MDP (COMDP). The belief space $\Z$ carries the weak topology and its Borel $\sigma$-field.
+
+\paragraph{Transition (pp.~6--7, (4)--(8)).}
+For $B\in\B(\X)$, $C\in\B(\Y)$, $z\in\Z$, and $a\in\A$, the joint and observation kernels are
+\begin{align}
+R(B\times C\mid z,a)&:=\int_{\X}\int_B Q(C\mid a,x')P(dx'\mid x,a)z(dx),\tag{4}\\
+R'(C\mid z,a)&:=\int_{\X}\int_{\X}Q(C\mid a,x')P(dx'\mid x,a)z(dx).\tag{5}
+\end{align}
+A stochastic kernel $H$ on $\X$ given $\Z\times\A\times\Y$ satisfies
+\begin{equation}
+R(B\times C\mid z,a)=\int_C H(B\mid z,a,y)R'(dy\mid z,a).
+\tag{6}
+\end{equation}
+Write $H(z,a,y)=H(\cdot\mid z,a,y)$ as a belief. The posterior update and its induced transition law are
+\begin{align}
+z_{t+1}&=H(z_t,a_t,y_{t+1}),\tag{7}\\
+q(D\mid z,a)&:=\int_{\Y}\mathbf I\{H(z,a,y)\in D\}R'(dy\mid z,a),
+\qquad D\in\B(\Z).\tag{8}
+\end{align}
+Here $\mathbf I$ denotes an indicator. For each $(z,a)$, $H(z,a,\cdot)$ is unique up to $R'(\cdot\mid z,a)$-null sets, so $q$ is independent of the chosen version.
+
+\paragraph{Initialization and stage cost (p.~7, (9)--(11)).}
+For the same $B,C$ and a given $p$, define
+\[
+R_0(B\times C\mid p):=\int_B Q_0(C\mid x)p(dx),\qquad
+R'_0(C\mid p):=R_0(\X\times C\mid p).
+\]
+The initial posterior kernel $H_0$ on $\X$ given $\Z\times\Y$ satisfies
+\begin{equation}
+R_0(B\times C\mid p)=\int_C H_0(B\mid p,y)R'_0(dy\mid p).
+\tag{9}
+\end{equation}
+The initial posterior is $z_0=H_0(p,y_0)$, with $H_0(p,y)=H_0(\cdot\mid p,y)$. Its law in the COMDP is $q_0(p)$, where
+\begin{equation}
+q_0(p)(D)=q_0(D\mid p):=\int_{\Y}\mathbf I\{H_0(p,y)\in D\}R'_0(dy\mid p),\qquad D\in\B(\Z).
+\tag{10}
+\end{equation}
+The COMDP is $(\Z,\A,q,\bar c)$, with $\A$ available at every belief and
+\begin{equation}
+\bar c(z,a):=\int_{\X}c(x,a)z(dx),\qquad (z,a)\in\Z\times\A.
+\tag{11}
+\end{equation}
+
+\paragraph{Policies and value identity (pp.~7--8, (12)).}
+In the COMDP, $z_0\sim q_0(p)$. At each epoch, $a_t\sim\delta_t(\cdot\mid i_t)$ and $z_{t+1}\sim q(\cdot\mid z_t,a_t)$. The history $i_t=(z_0,a_0,\ldots,z_{t-1},a_{t-1},z_t)$ belongs to $I_t=\Z\times(\A\times\Z)^t$, with $i_0=z_0$ and $I_0=\Z$. The class $\Delta$ consists of all sequences of Borel stochastic kernels $\delta_t$ on $\A$ given $I_t$. The induced POMDP policy is
+\begin{equation}
+\pi_t^\delta(\cdot\mid h_t):=\delta_t(\cdot\mid i_t(h_t)),\qquad h_t\in H_t,\quad t=0,1,\ldots .
+\tag{12}
+\end{equation}
+Equation (12) prints $H_t$ for the history space denoted by $\HH_t$ on p.~4. The history $i_t(h_t)$ follows from $H_0(p,y_0)$ and the updates in (7) using the recorded actions and observations. The value identity on p.~8, specialized to $\alpha=1$, is
+\[
+V_1(p)=\bar v_1(q_0(p))
+=\inf_{\delta\in\Delta}\mathbb E_{q_0(p)}^\delta\!\left[\sum_{t=0}^{\infty}\bar c(z_t,a_t)\right].
+\]
+
+\paragraph{Source qualifications.}
+Theorem~3.5 (p.~9) gives sufficient conditions for the COMDP to satisfy $(W^*)$. Under (P), these are $\mathbb K$-inf-compactness of $c$, weak continuity of $P$, and total variation continuity of $Q$. They are hypotheses for the optimality results of Theorem~3.1 (p.~8). The cost-shift paragraph on p.~5 prints $c(x,a)+M$ and describes $M$ as a lower bound for $c$. With that description the printed shift need not yield the nonnegativity required by (P). The model above uses (P) directly.
+\end{document}

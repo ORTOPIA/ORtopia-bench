@@ -1,0 +1,204 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Two-class, two-server queueing control problem}
+For each system $n\in\mathbb N$, the discounted cost and the value are
+\begin{equation}
+\widehat J^n(T^n)=\mathbb E\!\left[\int_0^\infty e^{-\gamma t}h\bigl(\widehat X^n(t)\bigr)\,dt\right],\qquad T^n\in\mathcal A^n. \tag{2.6}
+\end{equation}
+\[
+\widehat V^n=\inf\bigl\{\widehat J^n(T^n):T^n\in\mathcal A^n\bigr\}.
+\]
+The discount rate and holding costs are fixed constants with $\gamma>0$, $h_1>0$, and $h_2>0$. The cost function and queue-length scaling are
+\[
+h(x)=h_1x_1+h_2x_2,\qquad \widehat X_i^n(t)=n^{-1/2}X_i^n(t),\quad i=1,2.
+\]
+Thus the process appearing in the cost is
+\begin{equation}
+\widehat H_t^n=h\bigl(\widehat X^n(t)\bigr)=h_1\widehat X_1^n(t)+h_2\widehat X_2^n(t). \tag{2.11}
+\end{equation}
+
+\subsection*{Admissible controls and queue balances}
+All systems are defined on one probability space $(\Omega,\mathcal F,\mathbb P)$. Time ranges over $[0,\infty)$. The class index is $i\in\{1,2\}$ and the server index is $k\in\{1,2\}$. Each server can serve each class, giving four activities $j=(i,k)\in\{1,2\}^2$. The control $T^n=(T_{ik}^n)$ records the cumulative time that each server devotes to each class. The allocation $\Xi_{ik}^n(t)$ is the fraction of server $k$'s effort devoted to class $i$ at time $t$. The supplied text of page~6 gives the effort relation for $T_{ik}^n$ as
+\[
+T_{ik}(t)=\int_0^t\Xi_{ik}^n(s)\,ds,\qquad
+\sum_{i=1}^2\Xi_{ik}^n(t)\leq 1\quad(k=1,2).
+\]
+The left side reads $T_{ik}(t)$ in that text. The surrounding definition and the balances below use $T_{ik}^n(t)$. The original PDF on page~6 also omits the superscript on the left of this display.
+
+The system starts empty, $X^n(0)=0$ for every $n$. Given class arrivals $A_i^n$ and potential service completions $S_{ik}^n$, the control determines activity departures $D_{ik}^n$, the number $X_i^n$ of class-$i$ customers in the system (including those in service), and cumulative server idleness $I_k^n$ by
+\begin{align}
+D_{ik}^n(t)&=S_{ik}^n\bigl(T_{ik}^n(t)\bigr), &&(i,k)\in\{1,2\}^2, \tag{2.2}\\
+X_i^n(t)&=A_i^n(t)-\sum_{k=1}^2D_{ik}^n(t), &&i=1,2, \tag{2.3}\\
+I_k^n(t)&=t-\sum_{i=1}^2T_{ik}^n(t), &&k=1,2. \tag{2.4}
+\end{align}
+Write $C_{\mathbb R}[0,\infty)$ for the continuous real-valued paths, with the topology of uniform convergence on compact intervals. The path classes used for admissibility are
+\begin{align*}
+C_{\mathbb R}^{+}[0,\infty)
+ &=\{f\in C_{\mathbb R}[0,\infty): f\text{ is nonnegative and nondecreasing}\},\\
+C_{\mathbb R}^{0,+}[0,\infty)
+ &=\{f\in C_{\mathbb R}^{+}[0,\infty): f(0)=0\}.
+\end{align*}
+For every activity $(i,k)$, the sample paths of $T_{ik}^n$ must belong to $C_{\mathbb R}^{0,+}[0,\infty)$ and be $1$-Lipschitz, so that
+\[
+\bigl|T_{ik}^n(t)-T_{ik}^n(s)\bigr|\leq t-s,\qquad 0\leq s\leq t.
+\]
+The associated processes in (2.2)--(2.4) must satisfy the path restrictions
+\begin{equation}
+X_i^n(t)\geq 0\quad(t\geq0,\ i=1,2),\qquad
+I_k^n(\cdot)\in C_{\mathbb R}^{0,+}[0,\infty)\quad(k=1,2). \tag{2.5}
+\end{equation}
+The auxiliary process $\Upsilon=(\Upsilon(l),\,l\in\mathbb N)$ takes values in a Polish space $\mathcal S_{\mathrm{rand}}$. It is common to the systems and independent of the stochastic primitives $(\check A,\check S)$. The control $T^n$ must be adapted to the filtration $\{\mathcal F_t^n\}$ given by
+\[
+\mathcal F_t^n=\sigma\bigl\{(A^n(s),D^n(s),\ s\in[0,t]),\,\Upsilon\bigr\},\qquad t\geq0.
+\]
+Here $A^n=(A_i^n)$ and $D^n=(D_{ik}^n)$. The set $\mathcal A^n$ consists of all controls satisfying these path, balance, and adaptation conditions.
+
+\subsection*{Renewal inputs and rate scaling}
+The stochastic primitives are the six mutually independent renewal processes $\check A_i$ and $\check S_{ik}$, with right-continuous sample paths. Within each process the successive interarrivals, denoted respectively by $\check a_i(l)$ and $\check u_{ik}(l)$ for $l\in\mathbb N$, are independent and identically distributed. Their laws are strictly positive, with
+\[
+\mathbb E[\check a_i(l)]=1,\qquad \mathbb E[\check u_{ik}(l)]=1.
+\]
+The respective squared coefficients of variation satisfy
+\[
+0<C_{A_i}^{2}<\infty\quad(i=1,2),\qquad
+0<C_{S_{ik}}^{2}<\infty\quad((i,k)\in\{1,2\}^2).
+\]
+The given arrival rates $\lambda_i^n$ and service rates $\mu_{ik}^n$ satisfy, as $n\to\infty$,
+\begin{align*}
+\widehat\lambda_i^n&:=n^{-1/2}(\lambda_i^n-n\lambda_i)\longrightarrow\widehat\lambda_i,
+&\lambda_i&\in(0,\infty),&\widehat\lambda_i&\in\mathbb R,\\
+\widehat\mu_{ik}^n&:=n^{-1/2}(\mu_{ik}^n-n\mu_{ik})\longrightarrow\widehat\mu_{ik},
+&\mu_{ik}&\in(0,\infty),&\widehat\mu_{ik}&\in\mathbb R.
+\end{align*}
+The arrival process counts class-$i$ arrivals by time $t$. The potential service process counts class-$i$ completions after server $k$ has devoted $t$ units of time to that class. Their time changes and successive interarrivals are
+\[
+A_i^n(t)=\check A_i(\lambda_i^n t),\qquad S_{ik}^n(t)=\check S_{ik}(\mu_{ik}^n t),
+\]
+\begin{equation}
+a_i^n(l)=\frac{1}{\lambda_i^n}\check a_i(l),\qquad
+u_{ik}^n(l)=\frac{1}{\mu_{ik}^n}\check u_{ik}(l),\qquad l\in\mathbb N. \tag{2.1}
+\end{equation}
+The parameter list at the end of \S2.1 reads
+\[
+(\lambda_i),\ (\mu_{ik}),\ (\widehat\lambda_i),\ (\widehat\mu_{ik}),\ (C_i),\ (C_{ik}),\ \gamma,\ (h_i).
+\]
+That list uses $C_i,C_{ik}$ where the renewal definitions use $C_{A_i},C_{S_{ik}}$.
+
+\subsection*{Extended heavy-traffic assumptions on the first-order data}
+For the fixed first-order rates $(\lambda_i),(\mu_{ik})$, let $\rho^*$ be the optimal objective value of the static allocation linear program. Its unknowns are $\xi=(\xi_{ik})\in\mathbb R_+^{2\times2}$ and $\rho\in\mathbb R$, where $\mathbb R_+=[0,\infty)$.
+\begin{equation}
+\begin{aligned}
+\underset{\xi,\rho}{\operatorname{minimize}}\quad &\rho\\
+\text{subject to}\quad &\sum_{k=1}^2\xi_{ik}\mu_{ik}=\lambda_i, &&i=1,2,\\
+&\sum_{i=1}^2\xi_{ik}\leq\rho, &&k=1,2,\\
+&\xi_{ik}\geq0, &&(i,k)\in\{1,2\}^2.
+\end{aligned} \tag{2.7}
+\end{equation}
+Assumption~2.2 requires extended heavy traffic with multiplicity. Thus $\rho^*=1$ and there exist distinct allocations $\xi^{(1)}\ne\xi^{(2)}$ such that both $(\xi^{(1)},1)$ and $(\xi^{(2)},1)$ satisfy the constraints in (2.7). The same assumption requires nondegeneracy,
+\begin{equation}
+\lambda_i\ne\mu_{ik}\qquad\text{for all }(i,k)\in\{1,2\}^2. \tag{2.8}
+\end{equation}
+Under this assumption the service rates have product form. The paper normalizes the factors by $\sum_{k=1}^2\beta_k=1$, giving the first-order identities
+\[
+\mu_{ik}=\alpha_i\beta_k\quad((i,k)\in\{1,2\}^2),\qquad
+\sum_{i=1}^2\frac{\lambda_i}{\alpha_i}=\sum_{k=1}^2\beta_k=1.
+\]
+\subsection*{Workload control in the heavy-traffic limit}
+Under Assumption~2.2 the optimal allocation matrices of (2.7) form the segment
+$\mathcal S_{\rm LP}=\operatorname{conv}\{\xi^{*,1},\xi^{*,2}\}$. Each endpoint
+has one zero activity. Define the unscaled and scaled workloads and order the
+two classes as in (2.10) and (2.12):
+\[
+ W^n(t)=\sum_i X_i^n(t)/\alpha_i,\qquad
+ \widehat W^n(t)=n^{-1/2}W^n(t),\qquad h_p\alpha_p\ge h_q\alpha_q .
+\]
+If the products are equal, $p=1$ and $q=2$. For $\xi\in\mathcal S_{\rm LP}$ let
+$\sigma_{A,i}=\sqrt{\lambda_i}\,C_{A_i}$ and
+$\sigma_{S,ik}=\sqrt{\mu_{ik}}\,C_{S_{ik}}$. Equations (2.13)--(2.14) give
+\[
+ b(\xi)=\sum_i\frac{\widehat\lambda_i-\sum_k\widehat\mu_{ik}\xi_{ik}}{\alpha_i},
+ \qquad
+ \sigma^2(\xi)=\sum_i\frac{\sigma_{A,i}^2+\sum_k\sigma_{S,ik}^2\xi_{ik}}{\alpha_i^2},
+ \qquad
+ (b_j,\sigma_j)=(b(\xi^{*,j}),\sigma(\xi^{*,j})).
+\]
+For $z\ge0$, an admissible system for (2.15) consists of a filtered probability
+space, a standard Brownian motion $B$ that is a martingale there, a progressively
+measurable control $\Xi$ in $\mathcal S_{\rm LP}$ almost everywhere almost surely,
+and continuous adapted processes $Z,L$ satisfying almost surely
+\[
+ Z_t=z+\int_0^t b(\Xi_s)\,ds+\int_0^t\sigma(\Xi_s)\,dB_s+L_t,\qquad
+ Z_t\ge0,\quad L_0=0,\quad L\ \text{nondecreasing},\quad
+ \int_{[0,\infty)}Z_t\,dL_t=0.
+\]
+Thus the regulator acts only at zero. Over all such systems $\mathbb S$,
+(2.16) defines $V_{\rm WCP}(z)=\inf_{\mathbb S}
+\mathbb E_{\mathbb S}\int_0^\infty e^{-\gamma t} Z_t\,dt$.
+Equations (2.17)--(2.18) characterize $u=V_{\rm WCP}$ as the classical
+$C^2$ solution with $u'(0)=0$, $u(z)<c(1+z)$ for some constant $c$, and
+\[
+ \min_{j=1,2}\{b_j u'(z)+\tfrac12\sigma_j^2u''(z)\}+z-\gamma u(z)=0
+ \quad(z>0).
+\]
+
+\subsection*{Conditions for the policy limit}
+Assumption~2.6 requires one order $m>2$ such that
+\[
+ \max\Big\{\max_i\mathbb E[\check a_i(1)^m],\
+           \max_{i,k}\mathbb E[\check u_{ik}(1)^m]\Big\}<\infty .
+\]
+Write $m_0=(5+\sqrt{17})/2$. If a mode has both drift and volatility no
+greater than the other mode's, use that single active mode $\xi^A$ under
+(2.19). In case (2.20), denote the smaller-drift, larger-volatility mode by
+$\xi^H$ and the other by $\xi^L$. The diffusion uses $\xi^L$ up to and
+including the switching workload $z^*>0$ and $\xi^H$ above it, as in (2.25).
+Let $i_1(\xi)$ and $i_2(\xi)$ be the classes with one and two basic activities
+at the endpoint $\xi$. Theorem~2.11 imposes Assumptions~2.2 and 2.6 in all
+six cases; the following table gives the required strict moment order.
+\[
+\begin{array}{c|l|c|c}
+ \text{part} &\text{position of }p &\text{policy}&\text{moment}\\ \hline
+ 1(a)&p=i_1(\xi^A)&P&m>2\\
+ 1(b)&p=i_2(\xi^A)&T_2&m>m_0\\
+ 2(a)&p=i_1(\xi^L)=i_1(\xi^H)&PP&m>2\\
+ 2(b)&p=i_2(\xi^L)=i_2(\xi^H)&T_2T_2&m>m_0\\
+ 2(c)&p=i_1(\xi^L)=i_2(\xi^H)&T_1T_2&m>m_0\\
+ 2(d)&p=i_2(\xi^L)=i_1(\xi^H)&T_2T_1&m>2
+\end{array}
+\]
+A queue threshold, where used, is $\Theta^n=\lceil n^{\bar a}\rceil$, with
+\[
+ \tfrac12-\bar\zeta(m)<\bar a<\tfrac12,\qquad
+ \bar\zeta(m)=
+ \begin{cases}
+ (m-2)/(4m),&2<m\le m_0,\\
+ \min\{(m-2)/(4m),(m^2-5m+2)/(2m(3m-2))\},&m>m_0 .
+ \end{cases}
+\]
+These are (2.28)--(2.29). Under Definitions~2.7--2.10, service is
+nonpreemptive. The single-activity server is dedicated to the dual-activity
+class. The other server first serves the single-activity class under $P$.
+Under $T_1$ or $T_2$, it first serves the respective single- or dual-activity
+class when that class's population reaches $\Theta^n$, and otherwise first
+serves the other class. For $PP$ and $T_2T_2$, sample on completions at the
+current single-activity server. For $T_1T_2$ and $T_2T_1$, sample at each
+arrival or completion. At a sampling event use the low mode when
+$W^n<\sqrt n\,z^*$ and the high mode otherwise.
+Under Theorems~2.3 and 2.11, from the empty initial state the chosen policy
+has $(\widehat X_p^n,\widehat W^n)\Rightarrow(0,Z)$, where $Z$ starts at
+zero and follows the active mode or the switching rule. Its scaled cost and
+the finite-system optimum converge to $h_q\alpha_q V_{\rm WCP}(0)$.
+
+\section*{Heavy-traffic sequence for each registered queue}
+For a positive integer system index $n$, the registered family uses the rate
+$nf+\lfloor\sqrt n\rfloor d+1/32$ with first- and second-order coefficients
+$f,d$. Each family keeps its primitive laws, shared streams, costs and
+empty initial state fixed. Each of the six primitive laws has finite
+positive support. For each law the reported eighth moment is the sum of
+its probabilities times its atoms raised to the eighth power. Hence $m=8$
+meets the requirement of every policy branch. With $m=8$, (2.28) gives
+$75/176<\bar a<1/2$; the registered value is $\bar a=9/20$. The sequence
+certificate reports its Theorem~2.11 branch, workload coefficients and
+limiting cost alongside the finite-index cost interval.
+\end{document}

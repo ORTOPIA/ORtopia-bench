@@ -1,0 +1,14 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "at_maturity": null,
+    "exercise_at_root": null,
+    "exercise_bits_by_date": null,
+    "expected_exact": null
+  }
+}

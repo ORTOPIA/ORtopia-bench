@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Single-period data-driven newsvendor under true expected cost}
+\[
+\min_{q\geq 0}\; C(q)\triangleq E\bigl[b(D-q)^+ + h(q-D)^+\bigr].
+\]
+Here $q$ is one real order quantity for a single perishable product, chosen before the sales-period demand $D$ is realized. The positive part is $x^+\triangleq\max(0,x)$. The fixed coefficients $b>0$ and $h>0$ are the costs per unit of unmet demand and per unsold unit, respectively. Unsold units are discarded at the end of the period. The expectation is with respect to $D$, whose true cumulative distribution function is $F$, so $F(q)=\Pr(D\leq q)$.
+
+\paragraph{Information available at ordering.}
+The true cdf $F$ is not an input. The only information about it is the observed realization $\{d^1,d^2,\ldots,d^N\}$ of a random, independent sample $\{D^1,D^2,\ldots,D^N\}$ of size $N$ drawn from $F$. Each $D^k$ has cdf $F$, for $k=1,\ldots,N$. The history is observed before choosing $q$; the sales-period realization of $D$ is not. The objective uses the true demand law, not the empirical law of the history.
+
+\paragraph{Population benchmark when $F$ is known.}
+Section~2 gives the convexity of $C$ and its right and left derivatives, respectively, as
+\[
+\partial_{+}C(q)=-b+(b+h)F(q),\qquad
+\partial_{-}C(q)=-b+(b+h)\Pr(D<q).
+\]
+For a feasible order, $\partial_{-}C(q)\leq 0$ and $\partial_{+}C(q)\geq 0$ suffice for optimality. The paper gives the critical quantile as
+\[
+q^*\triangleq\inf\left\{q:F(q)\geq\frac{b}{b+h}\right\}.
+\]
+The infimum is printed without an explicit $q\geq0$ restriction; its interpretation as an optimal order requires that the quantile be feasible. The constraint in the population objective remains $q\geq0$.
+
+\paragraph{Printed notation.}
+The introduction prints $q^*=\min_{q\geq0}C(q)$ while describing $q^*$ as an order quantity. The right-hand side denotes a cost, not an order quantity.
+
+\paragraph{Source-derived identity} When $C$ is finite and the printed critical quantile is feasible, the Section~2 definition and derivative formulas imply
+\[
+q^*\in\operatorname*{arg\,min}_{q\geq0}C(q),\qquad
+C(q^*)=\min_{q\geq0}C(q).
+\]
+Indeed, the cdf and the infimum definition give $\Pr(D<q^*)\leq b/(b+h)\leq F(q^*)$. Substitution yields $\partial_{-}C(q^*)\leq0\leq\partial_{+}C(q^*)$. Thus zero is a subgradient of the convex cost at the feasible order $q^*$, proving the displayed relations as consequences of Section~2 rather than as the literal equality printed in the introduction.
+
+\paragraph{Linked sample approximation, not the population objective.}
+For a realized history, the paper's sample average approximation assigns weight $1/N$ to each observation and solves
+\begin{equation}
+\min_{q\geq0}\;\widehat C_N(q)\triangleq \frac{1}{N}\sum_{k=1}^N\bigl(b(d^k-q)^+ + h(q-d^k)^+\bigr).
+\tag{1}
+\end{equation}
+The random empirical cdf and the paper's choice of sample quantile are
+\[
+\widehat F_N(q)\triangleq\frac{1}{N}\sum_{k=1}^N\mathbf{1}_{[D^k\leq q]},
+\]
+\begin{equation}
+\widehat Q_N\triangleq\inf\left\{q:\widehat F_N(q)\geq\frac{b}{b+h}\right\}.
+\tag{2}
+\end{equation}
+The sample quantile in (2), when feasible, exactly minimizes (1). It is random before the history is observed and is not in general an exact minimizer of the true expected cost.
+
+\paragraph{Evaluation under the true law.}
+The paper evaluates the sample-based order using the regret $C(\widehat Q_N)-C(q^*)$ and, where defined, the relative regret
+\[
+\frac{C(\widehat Q_N)-C(q^*)}{C(q^*)}.
+\]
+Theorems~1 and~2 give probability bounds for this relative regret to be at most $\epsilon$, for $\epsilon>0$; they do not give an exact population optimizer from the sample. An information lower bound for arbitrary sample-based decisions is a separate derived question, not a constraint or result of this formulation. Exponential distributions used as instances in such an argument do not restrict $F$ in the published model.
+\end{document}

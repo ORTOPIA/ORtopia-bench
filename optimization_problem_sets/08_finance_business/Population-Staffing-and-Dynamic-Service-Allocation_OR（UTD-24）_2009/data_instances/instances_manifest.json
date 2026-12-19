@@ -1,0 +1,105 @@
+{
+  "model_sha256": "eabdcd92c69561a5d8bb418ab42814737581791875b48e049252f46889177b72",
+  "cases": [
+    {
+      "id": "I001",
+      "source_id": "small_01",
+      "folder": "data_instances/small/I001",
+      "anchor_file": "instance_generator/anchors/I001.json",
+      "anchor_sha256": "c7b742cd5f72e4d38abde1f4a270bb34061901c5498d36c23baf00afd21fd201",
+      "seed": 878420142,
+      "variables": 108,
+      "constraints": 144
+    },
+    {
+      "id": "I002",
+      "source_id": "small_02",
+      "folder": "data_instances/small/I002",
+      "anchor_file": "instance_generator/anchors/I002.json",
+      "anchor_sha256": "b7d4b94cc6371c8bd506741aa1cdf08190cd0da3a32ab92a64b233764986d652",
+      "seed": 3875664475,
+      "variables": 108,
+      "constraints": 144
+    },
+    {
+      "id": "I003",
+      "source_id": "small_03",
+      "folder": "data_instances/small/I003",
+      "anchor_file": "instance_generator/anchors/I003.json",
+      "anchor_sha256": "5ac17c18464891c4004789808debae62ecf44ad90964bf7203e6e6af22341df3",
+      "seed": 2075794367,
+      "variables": 108,
+      "constraints": 144
+    },
+    {
+      "id": "I004",
+      "source_id": "medium_01",
+      "folder": "data_instances/medium/I004",
+      "anchor_file": "instance_generator/anchors/I004.json",
+      "anchor_sha256": "811a4aeef0fc0c5371297990ccc79ff96d201adf4731a989b463670b37870ec8",
+      "seed": 3777627929,
+      "variables": 10584,
+      "constraints": 12096
+    },
+    {
+      "id": "I005",
+      "source_id": "medium_02",
+      "folder": "data_instances/medium/I005",
+      "anchor_file": "instance_generator/anchors/I005.json",
+      "anchor_sha256": "7ad96b21b2c0ecfca498e6c91214901a555f17578aaf87dfc605687aad043163",
+      "seed": 4015761021,
+      "variables": 10584,
+      "constraints": 12096
+    },
+    {
+      "id": "I006",
+      "source_id": "medium_03",
+      "folder": "data_instances/medium/I006",
+      "anchor_file": "instance_generator/anchors/I006.json",
+      "anchor_sha256": "1d984337b9bd4d83f6af65e2deaa336fc239f9914244737f5e1bd2c6881d9467",
+      "seed": 3615359152,
+      "variables": 10584,
+      "constraints": 12096
+    },
+    {
+      "id": "I007",
+      "source_id": "medium_04",
+      "folder": "data_instances/medium/I007",
+      "anchor_file": "instance_generator/anchors/I007.json",
+      "anchor_sha256": "6b78e971dc372d5b66cb21575474c7bf74558cd15c6b0573e064a6c29525a67c",
+      "seed": 119384378,
+      "variables": 10584,
+      "constraints": 12096
+    },
+    {
+      "id": "I008",
+      "source_id": "large_01",
+      "folder": "data_instances/large/I008",
+      "anchor_file": "instance_generator/anchors/I008.json",
+      "anchor_sha256": "ffd3cc5570e593e171130465cd5229145fd58120e9200fd22d3b8889dbf38972",
+      "seed": 4241141764,
+      "variables": 1228800,
+      "constraints": 1310720
+    },
+    {
+      "id": "I009",
+      "source_id": "large_02",
+      "folder": "data_instances/large/I009",
+      "anchor_file": "instance_generator/anchors/I009.json",
+      "anchor_sha256": "7ef76709a8d1904eb4823caa8870539a0648771e0ac10e69ff9f789338cbc2a6",
+      "seed": 2580267176,
+      "variables": 1228800,
+      "constraints": 1310720
+    },
+    {
+      "id": "I010",
+      "source_id": "large_03",
+      "folder": "data_instances/large/I010",
+      "anchor_file": "instance_generator/anchors/I010.json",
+      "anchor_sha256": "a122a41fbb21d635762833db65844335dcdafcbd40212918bc444f4d79acd7c6",
+      "seed": 3054485521,
+      "variables": 1228800,
+      "constraints": 1310720
+    }
+  ]
+}

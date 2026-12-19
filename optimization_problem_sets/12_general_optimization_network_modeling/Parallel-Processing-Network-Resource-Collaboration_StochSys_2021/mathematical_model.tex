@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\begin{document}
+\section*{Diffusion-scaled stochastic scheduling control problem (13)}
+For each system $r\in\mathbb N_+$, the decision is a scheduling policy $\pi^r:=(T_j^r,j\in\mathcal J)$. The objective is
+\begin{equation}
+\argmin_{\pi^r\in\Pi^r}\;\sum_{j\in\mathcal J}h_j\,\mathbf E\!\left[\int_0^\infty e^{-\delta t}\widehat Q_j^{\pi,r}(t)\,dt\right].\tag{13}
+\end{equation}
+Here $h_j>0$ is the holding cost per type $j$ job per unit time for every $j\in\mathcal J$, and $\delta>0$ is the discount parameter. The superscript $\pi,r$ denotes the process in system $r$ under $\pi^r$. All random variables and stochastic processes are defined on the same complete probability space $(\Omega,\mathcal F,\mathbf P)$, and $\mathbf E$ denotes expectation under $\mathbf P$. The domains are $\mathbb N=\{0,1,2,\ldots\}$, $\mathbb N_+=\{1,2,\ldots\}$, and $\mathbb R_+=[0,\infty)$.
+
+\subsection*{Admissible policies}
+The set $\Pi^r$ consists of the policies satisfying Definition~2. The control $T_j^r(t)$ is the cumulative time spent processing type $j$ jobs during $[0,t]$. The induced processes $I_i^r(t)$ and $Q_j^r(t)$ are the cumulative idle time of resource $i$ during $[0,t]$ and the number of type $j$ jobs in the system at $t$, including the job in service. For every $t\in\mathbb R_+$,
+\begin{align}
+ I_i^r(t)&:=t-\sum_{j\in\mathcal J_i}T_j^r(t) &&\forall i\in\mathcal I,\tag{1}\\
+ Q_j^r(t)&=Q_j^r(0)+E_j^r(t)-S_j\!\left(T_j^r(t)\right)\geq 0 &&\forall j\in\mathcal J.\tag{2}
+\end{align}
+Within each buffer the paper specifies head-of-the-line, first-in-first-out service, with
+\begin{equation}
+ V_j\!\left(S_j(T_j^r(t))\right)\leq T_j^r(t)<V_j\!\left(S_j(T_j^r(t))+1\right)
+ \qquad\forall j\in\mathcal J,\quad t\in\mathbb R_+.\tag{3}
+\end{equation}
+For all $i\in\mathcal I$, $j\in\mathcal J$, and $t\in\mathbb R_+$, Definition~2 further requires
+\begin{gather}
+ T_j^r(t)\text{ is }\mathcal F\text{-measurable},\tag{4a}\\
+ T_j^r\text{ and }I_i^r\text{ are continuous and nondecreasing},\qquad T_j^r(0)=I_i^r(0)=0,\tag{4b}\\
+ i\in\mathcal I^H\quad\Longrightarrow\quad
+ \left(I_i^r(t)\text{ increases}\quad\Longleftrightarrow\quad\sum_{j\in\mathcal J_i}Q_j^r(t)=0\right).\tag{4c}
+\end{gather}
+The parenthetical in the printed (4a) reads $T_j^r(t)\in\mathcal F$, although $\mathcal F$ is a $\sigma$-field of events. The stated measurability condition uses the full $\mathcal F$ and permits anticipation. Condition (4c) can require preemption for a heavy-traffic resource. A light-traffic resource may idle with jobs present that it can process. The physical network description assigns at most one job to a resource at a time. Definition~2 explicitly admits divisible allocations in which $T_j^r$ and $T_l^r$ increase simultaneously for distinct $j,l\in\mathcal J_i$.
+
+\subsection*{Network and collaboration architecture}
+There are $J\in\mathbb N_+$ job types $\mathcal J:=\{1,\ldots,J\}$ and $I\in\mathbb N_+$ resources $\mathcal I:=\{1,\ldots,I\}$. Each type has its own buffer, and each job is processed once. The fixed $I\times J$ incidence matrix is given by
+\[
+ A_{ij}:=\begin{cases}1,&\text{if resource }i\text{ is required to process a type }j\text{ job},\\0,&\text{otherwise},\end{cases}
+ \qquad i\in\mathcal I,\quad j\in\mathcal J.
+\]
+The resources in $\mathcal I_j$ collaborate simultaneously to process a type $j$ job. The incidence sets satisfy
+\begin{align*}
+ \mathcal I_j&:=\{i\in\mathcal I:A_{ij}=1\}, & |\mathcal I_j|&\geq1 &&(j\in\mathcal J),\\
+ \mathcal J_i&:=\{j\in\mathcal J:A_{ij}=1\}, & |\mathcal J_i|&\geq1 &&(i\in\mathcal I).
+\end{align*}
+The paper identifies redundant resource pairs so that, for all distinct $i,k\in\mathcal I$,
+\[
+ \mathcal J_i\not\subset\mathcal J_k\quad\text{and}\quad\mathcal J_k\not\subset\mathcal J_i.
+\]
+Assumption~1 imposes the hierarchical architecture of Definition~1,
+\[
+ \mathcal I_j\cap\mathcal I_l\ne\varnothing\quad\Longrightarrow\quad
+ \mathcal I_j\subset\mathcal I_l\ \text{ or }\ \mathcal I_l\subset\mathcal I_j,
+ \qquad j,l\in\mathcal J.
+\]
+The collaboration graph has job types as nodes, with an edge between distinct types sharing a resource. The paper assumes this graph is connected, treating disconnected components separately.
+
+\subsection*{Renewal primitives}
+For each $j\in\mathcal J$, the service times $\{v_{jn}:n\in\mathbb N_+\}$ and the base interarrival times $\{\bar u_{jn}:n\in\mathbb N_+\}$ are each strictly positive i.i.d. sequences. These sequences are mutually independent across types and between service and arrivals, and independent of all other stochastic primitives. The service sequence is common to all systems. For every $j\in\mathcal J$, $n\in\mathbb N_+$, and $r\in\mathbb N_+$,
+\begin{align*}
+ \mathbf E[v_{jn}]&=1/\mu_j, & \operatorname{CV}(v_{jn})&=\sigma_j,\\
+ \mathbf E[\bar u_{jn}]&=1, & \operatorname{Var}(\bar u_{jn})&=\beta_j^2,\\
+ u_{jn}^r&:=\bar u_{jn}/\lambda_j^r, & \lambda_j^r&>0,\\
+ \mathbf E[u_{jn}^r]&=1/\lambda_j^r, & \operatorname{CV}(u_{jn}^r)&=\beta_j.
+\end{align*}
+Here $\mu_j>0$ is the service rate, $\operatorname{CV}$ denotes the coefficient of variation, and $u_{jn}^r$ is the time between the $(n-1)$st and $n$th type $j$ arrivals in system $r$. For $j\in\mathcal J$, $r,n\in\mathbb N_+$, and $t\in\mathbb R_+$, the renewal sums and counts are
+\begin{align*}
+ V_j(0)&:=0, & V_j(n)&:=\sum_{k=1}^n v_{jk}, & S_j(t)&:=\sup\{n\in\mathbb N:V_j(n)\leq t\},\\
+ U_j^r(0)&:=0, & U_j^r(n)&:=\sum_{k=1}^n u_{jk}^r, & E_j^r(t)&:=\sup\{n\in\mathbb N:U_j^r(n)\leq t\}.
+\end{align*}
+Thus $S_j$ counts completions on the type $j$ service clock, and $E_j^r$ counts external arrivals on the system clock. Assumption~2 requires a common $\bar\alpha>0$ such that for every $\alpha\in(-\bar\alpha,\bar\alpha)$,
+\[
+ \mathbf E[e^{\alpha\bar u_{j1}}]<\infty,\qquad \mathbf E[e^{\alpha v_{j1}}]<\infty,
+ \qquad\forall j\in\mathcal J.
+\]
+
+\subsection*{Traffic regime and initial state}
+For each $r\in\mathbb N_+$, the load on resource $i$ is $\rho_i^r:=\sum_{j\in\mathcal J_i}\lambda_j^r/\mu_j$ for all $i\in\mathcal I$. Assumption~3 requires, as $r\to\infty$,
+\begin{align*}
+ \lambda_j^r&\longrightarrow\lambda_j>0 &&\forall j\in\mathcal J,\\
+ r(\rho_i^r-1)&\longrightarrow\theta_i\in\mathbb R\cup\{-\infty\} &&\forall i\in\mathcal I.
+\end{align*}
+The resource and job classes on page~10 are
+\begin{align*}
+ \mathcal I^L&:=\{i\in\mathcal I:\theta_i=-\infty\}, &
+ \mathcal I^H&:=\{i\in\mathcal I:\theta_i\in\mathbb R\},\qquad \mathcal I^H\ne\varnothing,\\
+ \mathcal J^H&:=\{j\in\mathcal J:\mathcal I_j\cap\mathcal I^H\ne\varnothing\}, &
+ \mathcal J^L&:=\mathcal J\setminus\mathcal J^H,\\
+ \mathcal J^{HL}&:=\{j\in\mathcal J:\mathcal I_j\cap\mathcal I^H\cap\mathcal I^L\ne\varnothing\}.
+\end{align*}
+The heavy-resource limits imply $\sum_{j\in\mathcal J_i}\lambda_j/\mu_j=1$ for every $i\in\mathcal I^H$, as stated in the electronic companion, Section~EC.1.3. The printed triple intersection makes $\mathcal J^{HL}$ empty because $\mathcal I^H$ and $\mathcal I^L$ are disjoint. The accompanying description repeats ``light traffic'' for both resource groups.
+
+For each $r\in\mathbb N_+$, the initial queue vector $(Q_j^r(0),j\in\mathcal J)$ takes values in $\mathbb N^J$ and is independent of all stochastic primitives. For every $j\in\mathcal J$, $t\in\mathbb R_+$, and $r\in\mathbb N_+$, the queue scalings used in (13) are
+\begin{align}
+ \bar Q_j^r(t)&:=r^{-2}Q_j^r(r^2t),\tag{7c}\\
+ \widehat Q_j^r(t)&:=r\bar Q_j^r(t).\tag{8c}
+\end{align}
+In particular, $\widehat Q_j^{\pi,r}(t)=r^{-1}Q_j^{\pi,r}(r^2t)$ under policy $\pi^r$. The initial-state assumptions on page~13 are componentwise as $r\to\infty$,
+\[
+ \bar Q_j^r(0)\xrightarrow{\mathrm{a.s.}}0,\qquad
+ \widehat Q_j^r(0)\Rightarrow\widetilde Q_j(0),\qquad \forall j\in\mathcal J,
+\]
+where $\Rightarrow$ denotes weak convergence. The vector $(\widetilde Q_j(0),j\in\mathcal J)$ is a random vector in $\mathbb R_+^J$, with the printed restriction
+\[
+ \widetilde Q_j(0)=0\qquad\forall j\in\mathcal J^L\cup\mathcal J^{HL}.
+\]
+\end{document}

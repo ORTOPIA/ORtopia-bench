@@ -1,0 +1,15 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "H_seconds": null,
+    "direction_order": null,
+    "exact_objective": null,
+    "m": null,
+    "runs_exclusive_end_and_catalog_index": null
+  }
+}

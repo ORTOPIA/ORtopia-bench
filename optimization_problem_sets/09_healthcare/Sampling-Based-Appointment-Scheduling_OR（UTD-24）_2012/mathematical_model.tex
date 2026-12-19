@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Appointment scheduling problem (ASP)}
+A single processor handles $n$ real jobs in the fixed order $1,\ldots,n$, followed by a dummy job $n+1$. The scheduler chooses the entire row vector $\mathbf A=(A_1,\ldots,A_{n+1})$ at time zero, before processing starts and before any job duration is realized. Job $i$ is unavailable before its appointment $A_i$. The terminal appointment $A_{n+1}$ is the planned makespan and is chosen with the other appointments (physical pp.~1--3, \S\S1.1--1.2 and 2).
+
+\paragraph{Inputs and observations.}
+The duration vector is $\mathbf p=(p_1,\ldots,p_n,0)$, with $p_i\in\mathbb Z_{\ge 0}$ in a common base unit and $p_{n+1}=0$. The underage and overage rate vectors are $\mathbf u=(u_1,\ldots,u_n)$ and $\mathbf o=(o_1,\ldots,o_n)$, with $u_i,o_i\ge 0$ for $1\le i\le n$. The maximum possible duration of job $i$ is denoted by $\bar p_i$, and $\bar p_{\max}=\max\{\bar p_1,\ldots,\bar p_n\}$ (physical p.~3, \S2). The true discrete joint duration law is unknown. The available duration data are $N$ independent observations $\mathbf p^k=(p_1^k,\ldots,p_n^k)$ from that joint law, with the dummy zero omitted. Durations within one observation may be dependent (physical pp.~2 and 5, \S\S1.2 and 3).
+
+\paragraph{Realized timing and cost.}
+For a schedule and a realization of $\mathbf p$, the actual start and completion times satisfy
+\[
+\begin{aligned}
+S_1&=A_1=0, & C_1&=p_1,\\
+S_i&=\max\{A_i,C_{i-1}\}, & C_i&=S_i+p_i \qquad (2\le i\le n+1).
+\end{aligned}
+\]
+With $(x)^+=\max\{0,x\}$, the realized total cost is
+\[
+F(\mathbf A\mid\mathbf p)
+=\sum_{i=1}^{n}\bigl[o_i(C_i-A_{i+1})^+ + u_i(A_{i+1}-C_i)^+\bigr].
+\]
+Underage charges processor idle time. Overage charges the next job's waiting and/or processor overtime. The last term assesses job $n$ against $A_{n+1}$, and the dummy contributes no separate term (physical p.~1, \S1.1, and p.~3, \S2, before Eq.~(1)).
+
+\paragraph{Population objective and appointment domain.}
+\[
+\begin{aligned}
+\min_{\mathbf A}\quad &F_{\mathbf p}(\mathbf A)
+  =\mathbb E_{\mathbf p}\bigl[F(\mathbf A\mid\mathbf p)\bigr]\\
+\text{subject to}\quad &\mathbf A\in\mathbb Z^{n+1},\qquad A_1=0.
+\end{aligned}
+\]
+The expectation is under the true joint law, and $\mathbf A^*$ denotes a minimizer. Section~2 states that integer appointments suffice without loss of optimality. The model statement gives no separate ordering constraints or bounds on the appointment times (physical p.~3, \S2, before Eq.~(1), and p.~5, \S3).
+
+\paragraph{Cost condition and due-date variant.}
+The convexity and sampling analysis uses $\alpha$-monotone costs. In Definition~1, there exist $\alpha_i\in\mathbb R$ with $0\le\alpha_i\le o_i$ for $1\le i\le n$ such that $u_i+\alpha_i$ is nonincreasing in $i$. Remark~3 describes a variant in which a given integer due date $D$, with $0\le D\le\sum_{i=1}^n\bar p_i$, replaces the choice of $A_{n+1}$ (physical p.~4, \S2).
+
+\paragraph{Sampling-ASP (physical p.~5, \S3).}
+With the same appointment domain and realized cost, the empirical problem minimizes
+\[
+F_{\hat{\mathbf p}}(\mathbf A)
+=\mathbb E_{\hat{\mathbf p}}\bigl[F(\mathbf A\mid\hat{\mathbf p})\bigr]
+=\frac{1}{N}\sum_{k=1}^{N}F(\mathbf A\mid\mathbf p^k),
+\]
+where each observation is extended by the dummy zero when evaluating $F$. Its minimizer is denoted by $\hat{\mathbf A}(N)$. In real-job notation, the left column prints
+\[
+\operatorname{Prob}\{\hat{\mathbf p}=\mathbf p^k\}=1/N,\qquad 1\le k\le N.
+\]
+Read as a probability for a vector value, this display conflicts with the right-column event-frequency formula when observations repeat. The latter prints
+\[
+\operatorname{Prob}_{\hat{\mathbf p}}\{O(\mathbf p)\}
+=\frac{1}{N}\sum_{k=1}^N 1\{O(\mathbf p^k)\}.
+\]
+The empirical average above follows this formula and counts every occurrence.
+
+\paragraph{Source.}
+M.~A. Begen, R. Levi, and M. Queyranne, \emph{Technical Note---A Sampling-Based Approach to Appointment Scheduling}, Operations Research 60(3), 675--681 (2012). Page references above count PDF pages from one.
+
+\end{document}

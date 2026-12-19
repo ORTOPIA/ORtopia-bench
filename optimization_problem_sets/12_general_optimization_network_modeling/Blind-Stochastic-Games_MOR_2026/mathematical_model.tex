@@ -1,0 +1,127 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Exact uniform value of an ergodic blind stochastic game}
+
+\paragraph{Objective and uniform guarantees (Definition 2.1).}
+Player 1 maximizes and Player 2 minimizes the expected average stage reward. For $N\in\mathbb N^*$ and $(\sigma,\pi)\in\Sigma\times\Pi$, the payoff and the finite-horizon value are
+\begin{align*}
+\gamma_N^{b_1}(\sigma,\pi)&:=\mathbb E_{\sigma,\pi}^{b_1}\!\left(\frac{1}{N}\sum_{m=1}^{N}G_m\right),\\
+v_N(b_1)&:=\max_{\sigma\in\Sigma}\min_{\pi\in\Pi}\gamma_N^{b_1}(\sigma,\pi)
+=\min_{\pi\in\Pi}\max_{\sigma\in\Sigma}\gamma_N^{b_1}(\sigma,\pi).
+\end{align*}
+The exact target at the given initial belief is $v(b_1)$, where $v:\Delta(\mathcal K)\to[0,1]$ satisfies
+\begin{gather*}
+\forall b_1\in\Delta(\mathcal K)\quad\forall\varepsilon>0:\quad
+\exists(\sigma^*,\pi^*)\in\Sigma\times\Pi,
+\ \exists\bar n\in\mathbb N^*,\\
+\forall N\in\mathbb N^*\text{ with }N\ge\bar n,
+\quad\forall(\sigma,\pi)\in\Sigma\times\Pi:\\
+\gamma_N^{b_1}(\sigma^*,\pi)\ge v(b_1)-\varepsilon,
+\qquad
+\gamma_N^{b_1}(\sigma,\pi^*)\le v(b_1)+\varepsilon.
+\end{gather*}
+The guaranteeing strategies may depend on $b_1$ and $\varepsilon$, but the same pair must work for every $N\ge\bar n$. In particular, $v_N(b_1)\to v(b_1)$ as $N\to+\infty$.
+
+\paragraph{Fixed inputs and stage dynamics (Section 2.1).}
+The game is $\Gamma=(\mathcal K,\mathcal I,\mathcal J,p,g)$, where $\mathcal K$ is the finite state set and $\mathcal I,\mathcal J$ are the finite action sets of Players 1 and 2, respectively. For a finite set $\mathcal C$, $\Delta(\mathcal C)$ denotes its probability distributions:
+\[
+\Delta(\mathcal C)=\left\{b:\mathcal C\to[0,1]\ \middle|\ \sum_{c\in\mathcal C}b(c)=1\right\}.
+\]
+The transition data, reward data, and initial belief of $\Gamma(b_1)$ are
+\begin{gather*}
+p:\mathcal K\times\mathcal I\times\mathcal J\to\Delta(\mathcal K),
+\qquad p(k'\mid k,i,j):=p(k,i,j)(k'),\\
+[P(i,j)]_{k,k'}=p(k'\mid k,i,j)
+\quad(k,k'\in\mathcal K,\ (i,j)\in\mathcal I\times\mathcal J),\\
+g:\mathcal K\times\mathcal I\times\mathcal J\to[0,1],
+\qquad b_1\in\Delta(\mathcal K).
+\end{gather*}
+The initial state is drawn as $K_1\sim b_1$. At each integer stage $m\ge1$ the players choose $I_m$ and $J_m$ simultaneously. The stage reward and the distribution used to draw the next state are
+\[
+G_m:=g(K_m,I_m,J_m),
+\qquad K_{m+1}\text{ drawn according to }p(K_m,I_m,J_m).
+\]
+Both players know $b_1$ and observe both past actions. They do not observe the realized states or rewards and receive no other information about the environment.
+
+\paragraph{Admissible strategies and induced law.}
+For each integer $m\ge1$, the public history before stage $m$ is
+\[
+H_m:=\bigl((I_1,J_1),\ldots,(I_{m-1},J_{m-1})\bigr)\in\mathcal H_m,
+\qquad
+\mathcal H_m:=(\mathcal I\times\mathcal J)^{m-1},
+\qquad (\mathcal I\times\mathcal J)^0:=\{\emptyset\}.
+\]
+The strategy sets $\Sigma$ and $\Pi$ consist, respectively, of all maps
+\[
+\sigma:\bigcup_{m\ge1}\mathcal H_m\longrightarrow\Delta(\mathcal I),
+\qquad
+\pi:\bigcup_{m\ge1}\mathcal H_m\longrightarrow\Delta(\mathcal J).
+\]
+At $h_m\in\mathcal H_m$, the probabilities of choosing $i\in\mathcal I$ and $j\in\mathcal J$ are $\sigma(i\mid h_m)$ and $\pi(j\mid h_m)$, respectively. The law $\mathbb P_{\sigma,\pi}^{b_1}$ is induced by $b_1$ and $(\sigma,\pi)$ on $\Omega=(\mathcal K\times\mathcal I\times\mathcal J)^{\mathbb N}$, and $\mathbb E_{\sigma,\pi}^{b_1}$ is its expectation. For $N\in\mathbb N^*$ and $h_N=((i_1,j_1),\ldots,(i_{N-1},j_{N-1}))\in\mathcal H_N$, the history law is
+\[
+\mathbb P_{\sigma,\pi}^{b_1}(H_N=h_N)=
+\prod_{m=1}^{N-1}\sigma(i_m\mid h_m)\pi(j_m\mid h_m),
+\]
+where $h_m$ is the history before the $m$-th action pair in $h_N$.
+
+\paragraph{Ergodicity restriction on the fixed transition data (Section 3.1).}
+For integer $n\ge1$, let $a^n=(a_1,\ldots,a_n)\in(\mathcal I\times\mathcal J)^n$, with $a_m=(i_m,j_m)$ for $m\in[1..n]=\{1,\ldots,n\}$. The forward product, with $P(a_m)=P(i_m,j_m)$, is
+\[
+T^n(a^n):=P(a_1)P(a_2)\cdots P(a_n),
+\qquad T^n(a^n)=T^n=(t^n_{k,k'})_{k,k'\in\mathcal K}
+\quad\text{when the sequence is clear}.
+\]
+A matrix $P=(p_{k,k'})_{k,k'\in\mathcal K}$ is stochastic if
+\[
+p_{k,k'}\ge0\quad(k,k'\in\mathcal K),
+\qquad \sum_{k'\in\mathcal K}p_{k,k'}=1\quad(k\in\mathcal K).
+\]
+A stochastic matrix is stable if its rows are all identical. A coefficient of ergodicity is a scalar function continuous on the set of $|\mathcal K|\times|\mathcal K|$ stochastic matrices and satisfying $0\le\tau_1(P)\le1$ there. It is proper if $\tau_1(P)=0$ if and only if $P=\mathbf 1 b^\top$ for some $b\in\Delta(\mathcal K)$, where $\mathbf 1=(1,\ldots,1)\in\mathbb R^{|\mathcal K|}$. The particular proper coefficient used in the game restriction is
+\[
+\tau_1(P):=\frac12\max_{k,\bar k\in\mathcal K}
+\sum_{k'=1}^{|\mathcal K|}\bigl|p_{k,k'}-p_{\bar k,k'}\bigr|,
+\]
+with the columns enumerated in the sum. For all stochastic matrices $P,Q$ on $\mathcal K\times\mathcal K$, it satisfies $\tau_1(PQ)\le\tau_1(P)\tau_1(Q)$. For a fixed infinite sequence of stochastic matrices, weak ergodicity of its forward products means
+\[
+\lim_{n\to\infty}\bigl(t^n_{k,k'}-t^n_{\bar k,k'}\bigr)=0
+\qquad\text{for all }k,\bar k,k'\in\mathcal K,
+\]
+equivalently $\lim_{n\to\infty}\tau_1(T^n)=0$. The selected game class requires the uniform condition of Definition 3.3: for every $\varepsilon>0$ there exists an integer $n_0$ such that
+\begin{equation}
+\tau_1\bigl(T^n(a^n)\bigr)\le\varepsilon
+\qquad\text{for all lengths }n\ge n_0\text{ and all }a^n\in(\mathcal I\times\mathcal J)^n.
+\tag{1}
+\end{equation}
+This is a restriction on the input, not on the histories permitted to either strategy. It does not require entrywise convergence of the products.
+
+\paragraph{Exact decision and scope of the results.}
+For $\Gamma$ with a uniform value, $b_1\in\Delta(\mathcal K)$, and a given $x\in[0,1]$, Definition 2.2 asks which of
+\[
+v(b_1)>x\qquad\text{or}\qquad v(b_1)\le x
+\]
+holds. Theorem 3.5 proves existence for every ergodic blind stochastic game and decidability of the distinct approximation question (Definition 2.3): given also $\varepsilon>0$, distinguish $v(b_1)>x+\varepsilon$ from $v(b_1)<x-\varepsilon$, with either answer permitted otherwise. The finite abstract game of Section 4.1 is used for approximation, not as an exact replacement for $\Gamma$. Theorem 3.7 gives $v(b_1)=v(b'_1)$ for all $b_1,b'_1\in\Delta(\mathcal K)$ in each ergodic game.
+
+Theorem 3.6 establishes undecidability of the exact decision problem already on the subclass of Markov blind MDPs. There is no Player 2 choice in this subclass, and for every $i\in\mathcal I$ its transition matrix $P(i)$ has a strictly positive column, i.e., $\exists k'\in\mathcal K\;\forall k\in\mathcal K:\ [P(i)]_{k,k'}>0$. The reduction in Section 4.2 uses the strict threshold $x=1/2$. Example 3.1 is a machine-maintenance instance of the one-player model, not a separate hardness result. Although the example cites $\tau_1(P(i))<1$ to explain why its matrices are Markov, that test alone does not imply a strictly positive column. The positive columns in Table 1 are Fair for Wait, Fair for Basic Maintenance, and Good for Critical Repair.
+
+\paragraph{Printed discrepancy in the proof of Theorem 3.6 (p.~22).}
+The converse direction prints the following block-payoff expression, omitting the dilution of the restart reward by the length of the block:
+\[
+\frac12<\mathbb E_{\sigma}^{\delta_{k_1}}\!\left(\frac1{N+1}\sum_{m=1}^{N+1}G_m\right)
+=(1-\theta)^N\mathbb P_w^{\delta_{k_1}}(K_{N+1}\in\mathcal B)
++\bigl(1-(1-\theta)^N\bigr)\frac12.
+\]
+This discrepancy is in the reduction proof, not in the definition of the game or its uniform value.
+
+\paragraph{Source-derived identity}
+For the Section 4.2 reduction only, let $w$ consist of $N=|w|$ original actions followed in the blind MDP by $\mathrm{Restart}$, starting at $\delta_{k_1}$, and let $q_w:=\mathbb P_w^{\delta_{k_1}}(K_{N+1}\in\mathcal B)$ be the acceptance probability in the original probabilistic finite automaton. The printed transitions with $0<\theta<1$ send mass $\theta$ to $\hat k$ on each original action from an original state, multiply the original transition probabilities by $1-\theta$, and keep $\hat k$ absorbing under those actions. Thus after $w$ the mass in the original states is $s:=(1-\theta)^N$, with accepting mass $s q_w$. The first $N$ rewards equal $1/2$. At restart, the reward is $1/2$ on the mass $1-s$ at $\hat k$, is $1$ in $\mathcal B$, and is $0$ at other original states. Consequently, the block identity implied by these rows is
+\[
+\mathbb E_{\sigma}^{\delta_{k_1}}\!\left(\frac1{N+1}\sum_{m=1}^{N+1}G_m\right)
+=\frac{\frac N2+\frac{1-s}{2}+s q_w}{N+1}
+=\frac12+\frac{(1-\theta)^N}{N+1}\left(q_w-\frac12\right).
+\]
+The coefficient of $q_w-1/2$ is fixed by the transition data and block length. It is strictly positive, so the block average exceeds $1/2$ exactly when $q_w>1/2$; restart then returns the state to $k_1$. This equality is a consequence of the printed premises, not the equality printed in the converse display.
+
+\paragraph{Source.}
+Chatterjee, Lurie, Saona, and Ziliotto, \emph{Uniform Value and Decidability in Ergodic Blind Stochastic Games} (2026, journal first-online year). Formulas and page references are from the supplied author manuscript, arXiv:2405.12583v2. The journal version and any separate official supplement were not supplied for independent verification.
+\end{document}

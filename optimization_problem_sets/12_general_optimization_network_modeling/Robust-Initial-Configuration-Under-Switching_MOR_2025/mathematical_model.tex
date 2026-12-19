@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Exact arbitrary-switching R-UTVLD-LP}
+\begin{equation}
+\begin{aligned}
+\underset{x\in\mathbb R^n}{\operatorname{minimize}}\quad & c^T x\\
+\text{subject to}\quad & Gx\in P,\qquad \forall G\in\mathcal G^*.
+\end{aligned}
+\tag{3.4}
+\end{equation}
+The decision variable is the initial state $x$. The fixed input data and the given polyhedron are
+\[
+A\in\mathbb R^{m\times n},\qquad b\in\mathbb R^m,\qquad c\in\mathbb R^n,\qquad G_1,\ldots,G_s\in\mathbb R^{n\times n},
+\qquad
+P=\{x\in\mathbb R^n\mid Ax\le b\}.
+\]
+The product sets are
+\begin{align*}
+\mathcal G&:=\{G_1,\ldots,G_s\},\qquad \mathcal G^0=\{I_n\},\\
+\mathcal G^k&=\{G_{i_k}\cdots G_{i_1}\mid (i_1,\ldots,i_k)\in\{1,\ldots,s\}^k\},
+\qquad k=1,2,\ldots,\\
+\mathcal G^*&=\bigcup_{k=0}^{\infty}\mathcal G^k.
+\end{align*}
+Here $I_n$ is the $n\times n$ identity matrix. The $s^k$ index words at length $k$ need not give distinct matrices. For each $G\in\mathcal G^*$, the row $Gx\in P$ means $AGx\le b$ componentwise, including $Ax\le b$ at $k=0$. The published feasible set is
+\begin{equation}
+\mathcal S:=\bigcap_{k=0}^{\infty}\{x\in\mathbb R^n\mid AGx\le b,\ \forall G\in\mathcal G^k\}.
+\tag{3.5}
+\end{equation}
+As stated on p.~25, $\mathcal S$ is closed, convex, and invariant under each $G_i$; it need not be polyhedral, even when $s=1$.
+
+\paragraph{Trajectory meaning.} The source defines the uncertainty at each step by
+\begin{equation}
+x_{k+1}\in\operatorname{conv}\{G_1,\ldots,G_s\}x_k,\qquad k=0,1,2,\ldots,
+\tag{3.1}
+\end{equation}
+where, for $x\in\mathbb R^n$,
+\[
+\operatorname{conv}\{G_1,\ldots,G_s\}x
+:=\left\{\sum_{i=1}^s\lambda_iG_i x\ \middle|\ \lambda_i\ge 0\ (i=1,\ldots,s),\quad\sum_{i=1}^s\lambda_i=1\right\}.
+\]
+The original trajectory statement of the same problem is
+\begin{equation}
+\min_{x_0\in\mathbb R^n}\left\{c^Tx_0:\ \begin{gathered}
+x_k\in P\quad\text{for }k=0,1,2,\ldots,\\[-2pt]
+\text{u.t.d. }x_{k+1}\in\operatorname{conv}\{G_1,\ldots,G_s\}x_k
+\end{gathered}\right\}.
+\tag{3.3}
+\end{equation}
+Here ``u.t.d.'' means ``under the dynamics.'' The initial state $x_0=x$ is chosen before switching, and safety must hold for every trajectory. The matrix may change at each step without any restriction linking successive choices. The paper equivalently uses $x_{k+1}\in\{G_1x_k,\ldots,G_sx_k\}$ at every step: each length-$k$ product of convex combinations expands into a convex combination of length-$k$ products of the given matrices. Thus convexity of $P$ gives sufficiency of the product tests, and the inclusion of each $G_i$ in the hull gives necessity. This is an exact replacement, not a sampled or finite-horizon constraint.
+
+\paragraph{Printed dimension.} Page~23 calls the hull a polytope ``in the space of $s\times s$ matrices.'' The same passage and the input declaration on p.~24 specify $n\times n$ matrices; $s$ counts the supplied matrices.
+
+\paragraph{Source-derived identity} For every admissible set of convex weights, the hull matrix $M=\sum_{i=1}^s\lambda_iG_i$ satisfies $M_{pq}=\sum_{i=1}^s\lambda_i(G_i)_{pq}$ for $p,q=1,\ldots,n$. Since each summand has exactly those row and column ranges and each weight is scalar, the sum is $n\times n$. Thus the hull lies in $\mathbb R^{n\times n}$, a consequence of the given domains and convex-hull definition, not an additional input or an equality printed by the authors.
+
+\paragraph{Scope.} The published model uses real data and leaves $c$ abstract. The catalogue's rational-data interpretation is a restriction, not a change to the real decision domain. If coordinate $j$ already measures a production share, maximizing that coordinate is the specialization $c=-e_j$, with $e_j$ the $j$th coordinate vector; the paper imposes no share normalization. Neither boundedness of $P$ nor $0\in\operatorname{int}P$ is a premise of (3.4). Theorem~3.2 gives finite truncation under the joint spectral radius condition $\rho(\mathcal G)<1$ together with those two premises; the permutation-matrix result in \S3.3 is also restricted. The introduction reports undecidability of membership for the general R-UTVLD-LP. Rote's Theorem~1 and \S1.1 were not supplied and remain unverified here. A reduction from membership to exact continuous optimal value is not part of the published formulation.
+\end{document}

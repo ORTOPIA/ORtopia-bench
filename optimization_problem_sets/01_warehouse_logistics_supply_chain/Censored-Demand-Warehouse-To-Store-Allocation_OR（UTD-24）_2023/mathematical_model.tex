@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{One-warehouse multistore inventory control with censored demand}
+
+\begin{equation}
+\begin{aligned}
+V^* &:= \min_{\pi}\sum_{t=1}^{T}\sum_{i=1}^{N}
+  \Bigl(\mathbb{E}\bigl[b_i(D_{i,t}-y_{i,t}^{\pi})^+ + h_i(y_{i,t}^{\pi}-D_{i,t})^+\bigr] \\
+&\hspace{8em} {}+ c'_i\mathbb{E}\bigl[y_{i,t}^{\pi}-I_{i,t}^{\pi}\bigr]\Bigr)+wW \\
+\text{subject to}\quad & \sum_{t=1}^{T}\sum_{i=1}^{N}(y_{i,t}^{\pi}-I_{i,t}^{\pi})\le W, \\
+& I_{i,t+1}^{\pi}=(y_{i,t}^{\pi}-D_{i,t})^+,
+  \qquad t\in[T],\ i\in[N], \\
+& y_{i,t}^{\pi}\ge I_{i,t}^{\pi},
+  \qquad t\in[T],\ i\in[N].
+\end{aligned}
+\tag{P}\label{eq:P}
+\end{equation}
+All three constraints hold almost surely. The store and period index sets are $[N]=\{1,\ldots,N\}$ and $[T]=\{1,\ldots,T\}$. The positive part is $x^+=\max(x,0)$.
+
+\paragraph{Costs and inventory.}
+The unit holding cost $h_i$, lost-sales cost $b_i$, and shipment cost $c_i$ satisfy
+\[
+ h_i>0,\qquad b_i>0,\qquad c_i\ge 0,\qquad c'_i=c_i-w,
+ \qquad i\in[N].
+\]
+The central warehouse starts with fixed stock $W$ and receives no external replenishment during the horizon. Inventory is nonperishable, and shipments go only from the warehouse to the stores. Each unit left at the warehouse at the end of period $T$ incurs disposal cost $w\in\mathbb{R}$, with $w>0$ denoting a cost and $w<0$ a residual value.
+
+\paragraph{Policy and observations.}
+At the start of period $t$, the decision maker observes the on-hand inventory $I_{i,t}^{\pi}$ at every store and the remaining warehouse inventory. The first-period store inventories $I_{i,1}^{\pi}$ enter as observed opening stocks with unspecified values. Using the information available before period-$t$ demand, the inventory control policy $\pi$ chooses the shipments. Store $i$ immediately receives $y_{i,t}^{\pi}-I_{i,t}^{\pi}$ units at cost $c_i(y_{i,t}^{\pi}-I_{i,t}^{\pi})$, bringing its stock to the order-up-to level $y_{i,t}^{\pi}$. Demand $D_{i,t}$ then realizes. The demand feedback is the observed sales quantity $\min\{y_{i,t}^{\pi},D_{i,t}\}$. Unmet demand is lost, and unsold store inventory carries over.
+
+\paragraph{Demand law (Assumption 1).}
+For each store $i$, demands are independent and identically distributed over time with unknown distribution function $F_i$. Demands are independent across stores, whose distributions may differ. In the bounded continuous case,
+\[
+ 0<\underline{D}<\overline{D}<\infty,\qquad
+ D_{i,t}\in[\underline{D},\overline{D}]\quad\text{almost surely},
+ \qquad i\in[N],\ t\in[T].
+\]
+For every $i\in[N]$, the function $F_i:[\underline{D},\overline{D}]\to[0,1]$ is continuous and has a probability density $f_i$ satisfying
+\[
+ 0<\underline{f}\le f_i(d)\le\overline{f}<\infty,
+ \qquad i\in[N],\quad d\in[\underline{D},\overline{D}].
+\]
+The four bounds $\underline{D},\overline{D},\underline{f},\overline{f}$ are known.
+
+\paragraph{Policy cost and regret (Definition 1).}
+For a feasible policy $\pi$, $V^{\pi}$ is its total expected cost in the original system, given by the objective of \eqref{eq:P} evaluated at $\pi$. The clairvoyant optimum $V^*$ is the minimum expected cost when the demand distributions are known. The expected regret is
+\[
+ \mathcal{R}(\pi)=V^{\pi}-V^*.
+\]
+\section*{Control under unknown demand}
+Fix public costs, capacities, opening stocks, the time horizon, and the support
+and density bounds in Assumption 1. The store laws $F=(F_i)_{i=1}^N$ are
+unknown to the learner. A single nonanticipating rule $\pi_t(H_t)$ must give
+the same shipments after identical histories for all such laws. Here $H_t$
+contains the observed stocks, previous shipments and past censored sales.
+The evaluator may use the true $F$ to integrate costs. The oracle $V^*(F)$
+defined by (P) may use $F$ when selecting its policy but still acts before the
+current demand. Definition 1 compares the same-law objectives
+$R_\pi(F)=V^\pi(F)-V^*(F)$. The original learning objective is to keep
+these expected costs and regrets small without demand-law information.
+
+The supplied feasible policy probes all stores at level $e$ for $m$ periods,
+counts sales equal to $e$, then orders the $k$ highest-ranked stores up to
+$H$ and all remaining stores up to $L$. With $s_i$ stockouts after probing,
+the score is $(b_i+h_i)(s_i+1)/(m+2)-h_i-(c_i-w)$, with ties resolved by
+store index. The remaining warehouse limits shipments and inventory cannot
+be removed. Each registered environment has a numerical expected probe cost
+and an enclosure of its regret. The accompanying certificate also proves
+$0\le R_\pi(F)\le U$ simultaneously for every product law with the public
+design and bounds. The finite-horizon $U$ belongs to this probe policy; the
+exact worst-case regret, the optimal learner, and DBS's asymptotic regret
+theorem are outside its claim.
+With the archived experimental tuning DBS is evaluated by simulation. Its separately tuned execution below also has an analytic finite-horizon cost for the registered laws.
+
+\section*{Source DBS and its performance guarantee}
+In the paper's relaxation (PS), define \(S_\pi=\sum_{t,i}\mathbb E[y_{i,t}^\pi-I_{i,t}^\pi]\) and \(J_{i,T}^\pi=(y_{i,T}^\pi-D_{i,T})^+\). For a given demand law, \(V^\pi\) in the next display denotes the same cost functional as in (P), evaluated with the store dynamics and nonnegative shipments but with the warehouse capacity relaxed. The optimal dual variable in equation (2) is defined by
+\[
+ \widetilde V^\lambda=\min_\pi\left\{V^\pi-\sum_i c_i'\mathbb E J_{i,T}^\pi
+ +\lambda\left(S_\pi-W-\sum_i\mathbb E J_{i,T}^\pi\right)\right\},
+ \qquad \lambda^*\in\arg\max_{\lambda\ge0}\widetilde V^\lambda .
+\]
+Thus the relaxation allows end-of-horizon sell-back. Write \(a_i=b_i-c_i'\) and \(g_i=h_i+a_i\), with \(c_i'=c_i-w\). From physical PDF page 6 onward the paper writes \(c_i\) for this adjusted cost. Assumption 2 requires \(0\le\lambda^*\le\min_i a_i\). For the ten registered problems the \(a_i\) coincide. The general upper bound \(\lambda^*\le\max_i a_i\) on page 6 then certifies Assumption 2.
+
+Use Algorithms 1 and 2 (physical PDF pages 9--10) with observable stocks and censored sales. At store \(i\) and target \(y\), the paper's gradient sample is
+\[
+ a_i-\lambda_\tau-(g_i-\lambda_\tau)\mathbf 1_{\{D_{i,t}\le y\}}.
+\]
+The observable indicator \(\mathbf 1_{\{\min(D_{i,t},y)<y\}}\) agrees almost surely under Assumption 1 because the target is chosen before the independent continuous demand. Average the sales from the most-sampled trial level for each store. Use their sum less \(W/T\) and the confidence interval of Algorithm 2 to update the inventory price for the next epoch.
+
+\newpage
+\paragraph{Theorem 1 (physical PDF page 10).}
+Set \(E=\lceil\log_2(T\overline D)\rceil\), and use natural logarithms wherever no base is shown. Under Assumptions 1 and 2 the theorem takes positive common parameters satisfying
+\begin{align*}
+ 1<\beta&\le4, & C_0&\ge\max\{4/\beta^2,2E\},\\
+ C_1&\ge \sqrt{3/2}\,g_i\sqrt{\log T} &&(i\in[N]),\\
+ C_2&\ge \left(\overline D+\frac{C_1}{h_i\underline f}\right)
+                  \sqrt{2\log(NT)E} &&(i\in[N]),\\
+ C_3&\ge \max\left\{\sqrt{C_0}\min_i a_i,\ 
+                    \frac{2C_2}{\displaystyle\min_i\frac{h_i^2}{g_i^3\overline f}}\right\}.
+\end{align*}
+With these parameters the theorem states \(\mathcal R(\pi^{\rm DBS})\le\widetilde O(N\sqrt T)\). The order bound has no specified finite-horizon multiplier.
+The theorem-tuned controller used for the ten instances chooses \(\beta=4\) and \(C_0=2E\). Its public cost and density data determine conservative \(C_1,C_2,C_3\). For each registered law report the cost \(V^{\rm DBS}(F)\), the enclosure of \(V^{\rm DBS}(F)-V^*(F)\), and the checks of the theorem's hypotheses.
+\end{document}

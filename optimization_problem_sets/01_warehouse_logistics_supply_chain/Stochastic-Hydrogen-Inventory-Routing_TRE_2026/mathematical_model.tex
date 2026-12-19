@@ -1,0 +1,64 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Infinite-horizon stochastic direct-delivery DIRP}
+The objective is to minimize the expected long-run average cost per day:
+\begin{equation}
+Z^*=\min_{a_t\in A_t(x)}\left(\lim_{T\to\infty}\frac{1}{T}\,\mathbb{E}\left[\sum_{t=0}^{T-1}\bigl(c_x(a_t)+c_s(\phi_t)\bigr)\right]\right).
+\tag{9}
+\end{equation}
+The location set is $\mathcal{N}^{0}:=\{0,1,\ldots,N\}$, with supplier $0$ and customers $i\in\mathcal{N}:=\{1,2,\ldots,N\}$. Each period $t\in\mathcal{T}:=\{0,1,2,\ldots\}$ is one day. For each $i\in\mathcal{N}^{0}$, $U_i$ is the inventory capacity and $x_i$ is the inventory at the start of the day. The state space and state are
+\[
+\mathcal{X}=[0,U_0]\times[0,U_1]\times\cdots\times[0,U_N],\qquad x:=\{x_0,x_1,\ldots,x_N\}\in\mathcal{X}.
+\]
+At state $x$, the supplier chooses the quantity $a_0$ to sell externally, the quantity $a_i$ to deliver directly to each customer $i\in\mathcal{N}$, and the number $b_i$ of vehicles dispatched to that customer. The homogeneous fleet has $q$ vehicles of capacity $C$ each. Each vehicle can make at most one trip per period, and several vehicles may deliver to the same customer in a period.
+
+The daily feasible action set, written $A_t(x)$ in (9), is defined as $A(x)$ at a generic state. It consists of the tuples $(a_0,a_1,\ldots,a_N)$ satisfying the following constraints with the vehicle assignments $b_i$:
+\begin{align}
+\sum_{i\in\mathcal{N}^{0}}a_i &\le x_0, && \tag{1}\\
+x_i+a_i &\le U_i && \forall i\in\mathcal{N}, \tag{2}\\
+a_i &\le Cb_i && \forall i\in\mathcal{N}, \tag{3}\\
+\sum_{i\in\mathcal{N}}b_i &\le q, && \tag{4}\\
+a_i &\ge 0 && \forall i\in\mathcal{N}^{0}, \tag{5}\\
+b_i &\in\mathbb{Z}_{\ge 0} && \forall i\in\mathcal{N}. \tag{6}
+\end{align}
+For customer $i$, $d_i$ is its distance from the supplier, $W$ is the fixed cost per vehicle, and $w$ is the cost per unit distance. The transportation cost is
+\[
+c_i^{T}(b_i):=b_i\bigl(W+2w d_i\bigr),\qquad i\in\mathcal{N}.
+\]
+With profit $\rho$ per unit sold externally, the action cost is
+\begin{equation}
+c_x(a):=-\rho a_0+\sum_{i=1}^{N}c_i^{T}(b_i).
+\tag{7}
+\end{equation}
+The printed action tuple contains only the inventory quantities, although (7) also depends on the vehicle assignments.
+
+After sales and deliveries, the post-decision inventory state is $s:=\{s_0,s_1,\ldots,s_N\}$, with
+\[
+s_0=x_0-\sum_{i=0}^{N}a_i,\qquad s_i=x_i+a_i\quad\forall i\in\mathcal{N}.
+\]
+At this point, exogenous supply $O_0$ at the supplier and demand $O_i$ at each customer $i\in\mathcal{N}$ are realized. Their distributions are known and stationary, with independent draws across locations and periods. The random quantities, their discrete supports, and their realizations are denoted by
+\[
+O:=\{O_0,O_1,\ldots,O_N\},\qquad \Phi:=\{\Phi_0,\Phi_1,\ldots,\Phi_N\},\qquad \phi:=\{\phi_0,\phi_1,\ldots,\phi_N\}.
+\]
+For each $i\in\mathcal{N}^{0}$, a realization $\phi_i\in\Phi_i$ has probability $\mathbb{P}(O_i=\phi_i)$.
+
+At the end of the day the supplier must sell any stock above $U_0$ externally. The unit holding costs are $h_s$ at the supplier and $h_c$ at each customer. Unmet customer demand incurs a lost-sale penalty of $\ell$ per unit. The realization cost is
+\begin{equation}
+\begin{aligned}
+c_s(\phi):={}&-\rho\bigl(s_0+\phi_0-U_0\bigr)^{+}+h_s\min\{s_0+\phi_0,U_0\}\\
+&+\sum_{i=1}^{N}\left(h_c\bigl(s_i-\phi_i\bigr)^{+}+\ell\bigl(s_i-\phi_i\bigr)^{-}\right),
+\end{aligned}
+\tag{8}
+\end{equation}
+where $(\cdot)^{+}$ and $(\cdot)^{-}$ denote the positive and negative parts, respectively. The next day's pre-decision state is $x':=\{x'_0,x'_1,\ldots,x'_N\}$, with
+\[
+x'_0=\min\{s_0+\phi_0,U_0\},\qquad x'_i=(s_i-\phi_i)^{+}\quad\forall i\in\mathcal{N}.
+\]
+The paper defines $V_t(x)$ as the expected cumulative future cost from state $x$ in period $t$ under the optimal policy. Here $O_t$ and $\phi_t$ denote the random quantities and their joint realization for period $t$. The associated recursion is
+\begin{equation}
+V_t(x)=\min_{a_t\in A_t(x)}\left\{c_x(a_t)+\sum_{\phi_t\in\Phi_t}\mathbb{P}\{O_t=\phi_t\}\bigl(c_s(\phi_t)+V_{t+1}(x')\bigr)\right\}.
+\tag{10}
+\end{equation}
+The introduction describes discounted costs. Section~3 specifies the undiscounted average in (9) and prints (10) as a cumulative-cost recursion without an average-cost adjustment.
+\end{document}

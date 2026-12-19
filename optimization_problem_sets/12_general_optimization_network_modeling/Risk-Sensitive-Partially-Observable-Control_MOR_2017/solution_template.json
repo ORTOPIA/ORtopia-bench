@@ -1,0 +1,16 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "actions_preorder": null,
+    "exact": null,
+    "horizon": null,
+    "infinite_lower": null,
+    "infinite_upper": null,
+    "tail_rule": null
+  }
+}

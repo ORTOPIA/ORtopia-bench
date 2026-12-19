@@ -1,0 +1,139 @@
+{
+  "model_sha256": "65c87a15d5ea6fcab75a1d75e76d886876dda8a0de3b536567bee83f7020e4e1",
+  "code_sha256": {
+    "solver_code/algorithm.py": "3db2ba89956cb4675c6d07ec722fedd675d961258617748c93d6e64cf88cc557",
+    "solver_code/verify.py": "98197a74c588e628d45538996bfc39f3eebb272b5eb331deac9b5ac39f15e4c7"
+  },
+  "instances": [
+    {
+      "id": "I001",
+      "source_id": "small_01",
+      "tier": "small",
+      "minimum": 100,
+      "seed": 3770503899,
+      "variables": 7217,
+      "constraints": 1534777,
+      "files": {
+        "instance.json": "c69c29c7938b3c66371f09c0033387c844bb615e8320784989f88cb5c4180622"
+      },
+      "source_sha256": "7e7c932f9fca634d87351e10d2ba5d17331d94546561f73010acc561a9eb02d9"
+    },
+    {
+      "id": "I002",
+      "source_id": "small_02",
+      "tier": "small",
+      "minimum": 100,
+      "seed": 1811202795,
+      "variables": 14417,
+      "constraints": 6117687,
+      "files": {
+        "instance.json": "e9beb74c98ebb28db3fef3f90b555d2b90195fb329132164c5b08e4337a0a567"
+      },
+      "source_sha256": "76243695806cc7e8c689201c73a13f4330f5b0e1c2c201a4afc7ce8490c1547c"
+    },
+    {
+      "id": "I003",
+      "source_id": "small_03",
+      "tier": "small",
+      "minimum": 100,
+      "seed": 1575326570,
+      "variables": 7217,
+      "constraints": 1534777,
+      "files": {
+        "instance.json": "00d8b97f8848e84ac0e9bcccfbcafed5fbe9d21eec95df1f09a946b9c9b8f4e1"
+      },
+      "source_sha256": "7151ac053e4f25ffa214ff506953e7f121c0deb480fe56f111e501aa7a482fef"
+    },
+    {
+      "id": "I004",
+      "source_id": "medium_01",
+      "tier": "medium",
+      "minimum": 10000,
+      "seed": 3792165190,
+      "variables": 32437,
+      "constraints": 13859057,
+      "files": {
+        "instance.json": "5c898d23a836a92d9a93d066661b07905c725aef14d336f6ac20b3a38ace1716"
+      },
+      "source_sha256": "b652d08e3c35f6131c696445cd550df552e38a098c2d812fe2e3d78545a3f575"
+    },
+    {
+      "id": "I005",
+      "source_id": "medium_02",
+      "tier": "medium",
+      "minimum": 10000,
+      "seed": 1890207790,
+      "variables": 16237,
+      "constraints": 3476597,
+      "files": {
+        "instance.json": "be48be1beaef750bb14ce8c839cf3eec1e83443620fa316b234c05144849fa1d"
+      },
+      "source_sha256": "de85387135e33015a556ed7649e60f300cb563ee8c1d7c218505a937a0c45596"
+    },
+    {
+      "id": "I006",
+      "source_id": "medium_03",
+      "tier": "medium",
+      "minimum": 10000,
+      "seed": 3835342503,
+      "variables": 32437,
+      "constraints": 13859057,
+      "files": {
+        "instance.json": "5ebe44e955c9c88e5dec656e979b860e1d87f7d98fd351d5dea73bb225f7a713"
+      },
+      "source_sha256": "3d69158ce4436d4ce0838047fd59f15ad08f56f2c5355a1b42be087b0a82afd1"
+    },
+    {
+      "id": "I007",
+      "source_id": "medium_04",
+      "tier": "medium",
+      "minimum": 10000,
+      "seed": 152231870,
+      "variables": 16237,
+      "constraints": 3476597,
+      "files": {
+        "instance.json": "f1fd6b8a1799eccbd810b96746d1c9ceb2a1084c7dd792f8b1838ac3b25f0b09"
+      },
+      "source_sha256": "1ed7d5f7fc1e26d573e92437471cebd11ce08e2c76deb307a35022fe719355a5"
+    },
+    {
+      "id": "I008",
+      "source_id": "large_01",
+      "tier": "large",
+      "minimum": 1000000,
+      "seed": 578487314,
+      "variables": 1008225,
+      "constraints": 2160814465,
+      "files": {
+        "instance.json": "c2bdd2f9c51a56352e730d204dd1abb5be8d9d367df172ea87ce5b7df6ef8a30"
+      },
+      "source_sha256": "f6cabad00f88f699c16bf2857a2dbd2d996ff80c8c47a5303738d49689802843"
+    },
+    {
+      "id": "I009",
+      "source_id": "large_02",
+      "tier": "large",
+      "minimum": 1000000,
+      "seed": 2922162022,
+      "variables": 1008225,
+      "constraints": 2160831891,
+      "files": {
+        "instance.json": "84aef625c31ce05ac98814743d4fb5012ea55ce6bd528bb684b0f1dcba5786fe"
+      },
+      "source_sha256": "f2dc12da5c824ebd3e3738b5f54d360bfa006c2e08927d144bf362230bb1cea8"
+    },
+    {
+      "id": "I010",
+      "source_id": "large_03",
+      "tier": "large",
+      "minimum": 1000000,
+      "seed": 2791803875,
+      "variables": 1008225,
+      "constraints": 2160825089,
+      "files": {
+        "instance.json": "2872dd0f139e16f8b70768252846c42640887ffe0c4916cd664f5bbee58f8900"
+      },
+      "source_sha256": "92851b059757347fe995fbae836210221afb5e88b818f448bea32f109f8d7727"
+    }
+  ]
+}

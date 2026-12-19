@@ -1,0 +1,19 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "bias": null,
+    "dyadic_precision": null,
+    "exact_policy_rule": null,
+    "finite_value_enclosure": null,
+    "stationary": null,
+    "stationary_denominator": null,
+    "support_by_remaining": null,
+    "uniform_lower": null,
+    "uniform_upper": null
+  }
+}

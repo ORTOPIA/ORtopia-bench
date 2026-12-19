@@ -1,0 +1,55 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{MP: General multiple-expansion capacity planning}
+\begin{align}
+\mathrm{MP}\qquad \min\quad & \sum_{n\in\mathcal N}\phi_n\mathbf c_n^{\top}\mathbf x'_n
+ +\sum_{n\in\mathcal N}\sum_{j\in J_n}\phi_n\mathbf q_n^{\top}\widehat{\mathbf y}_n^{\,j}w_n^j \tag{12}\\
+\text{s.t.}\quad & \sum_{j\in J_n}\widehat{\mathbf x}_{hn}^{\,j}w_n^j\leq\mathbf x'_h
+ && \forall n\in\mathcal N,\ h\in\mathcal P_n, \tag{13}\\
+& \sum_{j\in J_n}w_n^j=1 && \forall n\in\mathcal N, \tag{14}\\
+& w_n^j\in\{0,1\} && \forall n\in\mathcal N,\ j\in J_n, \notag\\
+& \mathbf x'_n\in\{0,1\} && \forall n\in\mathcal N. \notag
+\end{align}
+The master decisions are the expansion grants $\mathbf x'_n$ and the plan selectors $w_n^j$. For each facility $f$, $x'_{fn}=1$ if the facility is expanded at node $n$, and $0$ otherwise. A facility may be expanded at multiple nodes along a scenario. The selector $w_n^j$ equals $1$ if plan $j$ is chosen at node $n$, and $0$ otherwise. Binary membership for a vector and the inequalities in (13) apply componentwise. Each grant $\mathbf x'_h$ is shared by all nodes whose plans can request expansion at $h$.
+
+\paragraph{Scenario tree and data} The finite scenario tree $\mathcal T$ represents a discrete-time process on a finite probability space over decision stages $t=1,\ldots,T$. A node $n\in\mathcal N$ at stage $t$ represents states indistinguishable through that stage. Its probability of occurrence is $\phi_n$. Stage~1 contains only the root $n=1$, common to every scenario. The set $\mathcal P_n$ contains $n$ and all its ancestors, and $\mathcal T_n$ contains $n$ and all its descendants. Thus $h\in\mathcal P_n$ exactly when $n\in\mathcal T_h$. For a leaf $n$, the path $\mathcal P_n$ defines a scenario.
+
+At node $n$, $\mathbf c_n$ and $\mathbf q_n$ are the discounted expansion and operating cost vectors, respectively. The vector $\mathbf u_0$ gives initial facility capacities. The matrix $V_n$ maps the continuous and/or discrete operating decisions $\mathbf y_n$ to capacity utilization. The set $\mathcal Y_n$ specifies the node's operating requirements independently of all expansion grants. For every $n\in\mathcal N$ and $h\in\mathcal P_n$, the matrix $U_{hn}\geq 0$ entrywise maps expansions at $h$ to capacity available at $n$. Its dependence on both nodes allows for installation lags and changes in available capacity after installation.
+
+\paragraph{Feasible expansion plans} For each $n\in\mathcal N$, the binary vector $\mathbf x_{hn}$ records which facility expansions at $h\in\mathcal P_n$ are requested for operation at $n$. The source defines the set of feasible request tuples by
+\begin{equation}
+X_n=\left\{(\mathbf x_{hn})_{h\in\mathcal P_n}\;\middle|\;
+\begin{aligned}
+ V_n\mathbf y_n &\leq \mathbf u_0+\sum_{h\in\mathcal P_n}U_{hn}\mathbf x_{hn},\\
+ \mathbf x_{hn}&\in\{0,1\}\quad \forall h\in\mathcal P_n,\\
+ \mathbf y_n&\in\mathcal Y_n
+\end{aligned}\right\}. \tag{11}
+\end{equation}
+Membership in $X_n$ requires the existence of an operating vector $\mathbf y_n$ satisfying (11). Each element of $X_n$ is a feasible expansion plan. Its components can be ordered from $n$ back to the root by following the direct predecessor $p(n)$ at each nonroot node.
+
+The finite index set $J_n$ enumerates all feasible expansion plans at $n$. The paper assumes a nonempty plan set at every node:
+\[
+ X_n=\left\{(\widehat{\mathbf x}_{hn}^{\,j})_{h\in\mathcal P_n}\mid j\in J_n\right\},
+ \qquad J_n\neq\varnothing\quad\forall n\in\mathcal N.
+\]
+For each $n\in\mathcal N$, the unnumbered selection identity following (11) is
+\[
+ (\mathbf x_{hn})_{h\in\mathcal P_n}
+ =\sum_{j\in J_n}(\widehat{\mathbf x}_{hn}^{\,j})_{h\in\mathcal P_n}w_n^j,
+ \qquad \sum_{j\in J_n}w_n^j=1,
+ \qquad w_n^j\in\{0,1\}\quad\forall j\in J_n.
+\]
+Substituting this expression for each request in the ancestor link $\mathbf x_{hn}\leq\mathbf x'_h$ gives (13). For every $n\in\mathcal N$ and $j\in J_n$, the authors assume that at least one optimal operating plan exists for the fixed requests $(\widehat{\mathbf x}_{hn}^{\,j})_{h\in\mathcal P_n}$. One such plan $\widehat{\mathbf y}_n^{\,j}$ and the corresponding request vectors are fixed column data in MP.
+
+\paragraph{Printed operating-cost notation} The prose following (11) on page~10 writes $\mathbf q^{\top}\widehat{\mathbf y}_n^{\,j}$ for the operating cost attached to $w_n^j$, omitting the node subscript on $\mathbf q$. The node data on page~6, objective (12), and the column description on page~12 all use $\mathbf q_n$.
+
+\paragraph{Source-derived identity} For every $n\in\mathcal N$ and $j\in J_n$, fixing the requests of plan $j$ in (11) gives its available capacity. Equation (5) assigns the operating vector at that node the discounted cost $\mathbf q_n^{\top}\mathbf y_n$. Since the associated plan attains the minimum for those requests, its cost satisfies
+\[
+ \mathbf q_n^{\top}\widehat{\mathbf y}_n^{\,j}
+ =\min_{\mathbf y_n\in\mathcal Y_n}
+ \left\{\mathbf q_n^{\top}\mathbf y_n\;\middle|\;
+ V_n\mathbf y_n\leq\mathbf u_0+\sum_{h\in\mathcal P_n}U_{hn}\widehat{\mathbf x}_{hn}^{\,j}\right\}.
+\]
+This equality follows from the stated optimality of the associated plan. Substitution of $\widehat{\mathbf y}_n^{\,j}$ into the node operating term of (5) gives $\phi_n\mathbf q_n^{\top}\widehat{\mathbf y}_n^{\,j}$, the coefficient of $w_n^j$ in (12).
+\end{document}

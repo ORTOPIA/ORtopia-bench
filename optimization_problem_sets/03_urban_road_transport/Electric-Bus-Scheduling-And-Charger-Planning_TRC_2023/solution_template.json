@@ -1,0 +1,33 @@
+{
+  "decisions": {},
+  "instance_sha256": "95e8e21b3c3b10246cb6fbcc5c8231864411ae40582ca63cf172671b97f1d5c6",
+  "instructions": {
+    "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
+    "model_records": {
+      "en": "Supply each mathematical variable by its solver name and numeric value, including explicit zeroes. Replace {i} in the naming examples with indices from the selected instance; these patterns do not specify valid index combinations.",
+      "name_examples": [
+        "A[CS{i}]",
+        "B[T{i}]",
+        "G[T{i},{i},CS{i}]",
+        "T[T{i},T{i},K{i}MD]",
+        "T[T{i},T{i},K{i}M]",
+        "V[T{i},{i},CS{i}]",
+        "W[T{i},{i},CS{i}]",
+        "X[T{i},T{i},K{i}MD]",
+        "X[T{i},T{i},K{i}M]",
+        "X[T{i},f_CS{i},K{i}MD]",
+        "X[T{i},f_CS{i},K{i}M]",
+        "X[s_CS{i},T{i},K{i}MD]",
+        "X[s_CS{i},T{i},K{i}M]",
+        "Y[T{i},CS{i}]",
+        "Z[CS{i}]",
+        "tau[T{i},CS{i}]"
+      ],
+      "zh": "以模型变量名为键、数值为值，零也要填写。命名示例中的 {i} 表示随实例变化的索引；哪些组合有效取决于当前实例。"
+    },
+    "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
+  },
+  "problem_id": "P0124",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

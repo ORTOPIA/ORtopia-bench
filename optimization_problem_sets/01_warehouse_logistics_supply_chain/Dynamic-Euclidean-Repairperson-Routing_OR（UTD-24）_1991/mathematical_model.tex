@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,mathrsfs}
+\begin{document}
+\section*{Single-vehicle dynamic traveling repairman problem}
+\[
+\begin{aligned}
+&\underset{\text{service policy}}{\operatorname{minimize}}
+  &&T\equiv\lim_{i\to\infty}\mathrm{E}[T_i]\\
+&\text{subject to}
+  &&\text{real-time routing with the information available at decision time},\\
+&&&\text{one vehicle traveling at constant unit speed between demand locations},\\
+&&&\text{no preemption of on-site service}.
+\end{aligned}
+\]
+The optimal system time is denoted by \(T^*\). The decision is the service policy. It governs which outstanding demand to serve. The policy may specify where the vehicle waits when idle, but Section~2 does not introduce a separate standby-location decision variable. Future demands are known only through their stochastic description. Providing the policy with a list of realized future demands would change the information available at decision time.
+
+\paragraph{Region and stochastic inputs.}
+The vehicle serves a bounded, convex Euclidean region \(\mathscr{A}\subseteq\mathbb{R}^2\) of area \(A\). Demands arrive over time according to a Poisson process of rate \(\lambda\). Their locations are independent and uniformly distributed in \(\mathscr{A}\). For demands \(i=1,2,\ldots\), the on-site service durations \(s_i\) are independent and identically distributed, with
+\[
+\mathrm{E}[s_i]=\bar{s},\qquad
+\bar{s}>0,\qquad
+\mathrm{E}[s_i^2]=\overline{s^2}.
+\]
+The symbol \(\rho\) denotes the fraction of time the server spends in on-site service. For stable systems,
+\[
+\rho=\lambda\bar{s}.
+\]
+
+\paragraph{Times induced by the policy.}
+For demand \(i\), \(T_i\) is the elapsed time from its arrival until the server completes its on-site service. Its waiting time and the steady-state waiting time are defined by
+\[
+W_i=T_i-s_i,\qquad W\equiv T-\bar{s}.
+\]
+The quantity \(d_i\) is the travel time from the location of the demand served immediately before demand \(i\) to the location of demand \(i\). The steady-state expected travel time is
+\[
+\bar{d}\equiv\lim_{i\to\infty}\mathrm{E}[d_i],
+\]
+where this limit is assumed to exist. The two components of the total service requirement are \(d_i\) and \(s_i\). Travel times are generally dependent.
+
+\paragraph{Source and scope.}
+The formulation follows Bertsimas and van Ryzin, \emph{A Stochastic and Dynamic Vehicle Routing Problem in the Euclidean Plane}, \emph{Operations Research} 39(4), 1991, pp.~601--615, using the abstract and introduction on pp.~601--602 and the unnumbered model definitions in Section~2 on p.~604. The mobile repair example on p.~601 is an application motivation and supplies no observed repair records. The abstract reports optimality in light traffic and constant-factor performance in heavy traffic for particular policies. These are regime-specific results. The supplied images of journal pp.~603 and 613--614 were checked. The numerical comparison uses model-based calculations and simulations, not observed repair records. In particular, the simulated nearest-neighbor performance is not a proved guarantee. No official supplement was supplied for verification; none is needed for the selected Section~2 formulation.
+\end{document}

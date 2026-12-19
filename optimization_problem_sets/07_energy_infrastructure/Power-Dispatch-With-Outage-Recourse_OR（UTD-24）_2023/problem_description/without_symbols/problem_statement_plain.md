@@ -1,0 +1,9 @@
+# Scheduling Three Generators for Normal Operation and One Outage
+
+A power dispatcher jointly plans normal operation and one specified outage for exactly three generators. Demand is one in each operating case. It chooses continuous real generator outputs for each generator in both cases. In normal operation, the first and second generators each produce between zero and one, and the third produces between zero and 0.25. Their normal outputs must total exactly one, with no normal-operation shortage.
+
+In the outage case, the first generator produces zero and the second keeps exactly its normal output. The third generator’s outage output equals its normal output plus a continuous signed response adjustment, and its outage output must remain between zero and 0.25. The response adjustment may be positive or negative and has no separate finite bounds; its permitted magnitude follows from the two output levels.
+
+Choose a nonnegative continuous outage shortage. Total outage generation plus this shortage must equal demand of one. The shortage has no independent finite upper bound. Together, the six output quantities, shortage and response adjustment are eight continuous choices; none is required to be an integer.
+
+The dispatcher seeks the smallest combined generation and shortage expense. Square each of the three normal outputs and add them, then add twice the third generator’s normal output. Add ten times the square of outage shortage and three times the shortage. These are the direct charge coefficients, with no extra division by two. Outage output and response adjustment carry no separate direct charge. The supplied numerical values, generator count and identity of the failed generator are fixed; transmission-network decisions or additional outages are not part of this task.

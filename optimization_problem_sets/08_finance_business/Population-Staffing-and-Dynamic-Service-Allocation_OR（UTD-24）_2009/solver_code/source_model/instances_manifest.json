@@ -1,0 +1,88 @@
+{
+  "paper": "IV-04",
+  "generator_sha256": "c6639e431bd6e1e876705379d8f2f35eade16e6d87a59b2d5c29376b6106472f",
+  "batch_seed": 20261202,
+  "source_model_sha256": "eabdcd92c69561a5d8bb418ab42814737581791875b48e049252f46889177b72",
+  "instances": [
+    {
+      "id": "small_01",
+      "seed": 878420142,
+      "anchor_sha256": "c7b742cd5f72e4d38abde1f4a270bb34061901c5498d36c23baf00afd21fd201",
+      "parameter_sha256": "14fa7578336961696e032a4f1666d4ce05fd188495a59e348dce0a07f2e86ac4",
+      "file": "cases/small_01/instance.json",
+      "sha256": "345872959354f0251c412a1d10e6a86fb439b8e26ae93c6d33d688cbf7649d43"
+    },
+    {
+      "id": "small_02",
+      "seed": 3875664475,
+      "anchor_sha256": "b7d4b94cc6371c8bd506741aa1cdf08190cd0da3a32ab92a64b233764986d652",
+      "parameter_sha256": "f7627203fbb3127e7a4ff49b435502b82674bb4c415cac760a341efc18620edf",
+      "file": "cases/small_02/instance.json",
+      "sha256": "a808bd13c6a6bf0e9ea7636fc6ccdb0cd10093a5af6c795b47338538e79ba3f1"
+    },
+    {
+      "id": "small_03",
+      "seed": 2075794367,
+      "anchor_sha256": "5ac17c18464891c4004789808debae62ecf44ad90964bf7203e6e6af22341df3",
+      "parameter_sha256": "3b02319d23966565eb8faaf3bbaaaef480b438245b3c12883c71fea8aa5f79db",
+      "file": "cases/small_03/instance.json",
+      "sha256": "2e3dc1843bf406f46b90d0d9bba3712ebf20d6d21afd9872eaaefdc89f37dad9"
+    },
+    {
+      "id": "medium_01",
+      "seed": 3777627929,
+      "anchor_sha256": "811a4aeef0fc0c5371297990ccc79ff96d201adf4731a989b463670b37870ec8",
+      "parameter_sha256": "51e04bf8cdeeda89fd7b71bd767cda215c3a47ea86fefee4d45af66c63f976ab",
+      "file": "cases/medium_01/instance.json",
+      "sha256": "cf153dcf09e5ea4c25034b060ea75a46a4636fb6709f7d40dd373923170b987c"
+    },
+    {
+      "id": "medium_02",
+      "seed": 4015761021,
+      "anchor_sha256": "7ad96b21b2c0ecfca498e6c91214901a555f17578aaf87dfc605687aad043163",
+      "parameter_sha256": "051bd90585985487bd637fc988aebc33c4711b7021dd8b238b07867da79f19e8",
+      "file": "cases/medium_02/instance.json",
+      "sha256": "4649b18c25a97a77e7bc364cd88b67ffaaf576ae4dfe542a46a02527a5a22851"
+    },
+    {
+      "id": "medium_03",
+      "seed": 3615359152,
+      "anchor_sha256": "1d984337b9bd4d83f6af65e2deaa336fc239f9914244737f5e1bd2c6881d9467",
+      "parameter_sha256": "13060329430f0ab50afbc5a09af0b0c8de9c84024659b1220d23f4fb3eab12d8",
+      "file": "cases/medium_03/instance.json",
+      "sha256": "e78fc5ba46d0e6d2fff961409b23c4e8a0d230d7eb39a4c4ae79bffad1ff180f"
+    },
+    {
+      "id": "medium_04",
+      "seed": 119384378,
+      "anchor_sha256": "6b78e971dc372d5b66cb21575474c7bf74558cd15c6b0573e064a6c29525a67c",
+      "parameter_sha256": "6f4a9fb49872d7a5a5f5f6f4dd7f3bd2e0f2c8706e481e2dca13a7d577397bcc",
+      "file": "cases/medium_04/instance.json",
+      "sha256": "082b237cfb9c8bfa681c2602df8e858a3b3d9154c7386081aa30023ee64862e2"
+    },
+    {
+      "id": "large_01",
+      "seed": 4241141764,
+      "anchor_sha256": "ffd3cc5570e593e171130465cd5229145fd58120e9200fd22d3b8889dbf38972",
+      "parameter_sha256": "95518d37a4d3176cd8299bf315634ea61f8ce16e8e991c414f8d5682594222a6",
+      "file": "cases/large_01/instance.json",
+      "sha256": "59b40ebba7e6dad55eefee68980a7f239b772737732f8e0a5030591f4d7279cc"
+    },
+    {
+      "id": "large_02",
+      "seed": 2580267176,
+      "anchor_sha256": "7ef76709a8d1904eb4823caa8870539a0648771e0ac10e69ff9f789338cbc2a6",
+      "parameter_sha256": "f1493b20da64d587dc9df439e0f6fe9125d5b2c6f60b9dca5668115fa533ec1a",
+      "file": "cases/large_02/instance.json",
+      "sha256": "1fd5ef46cfceb6d9fd357206cf384c50c8c6a2a1812f2290b8107e2d64a0a45b"
+    },
+    {
+      "id": "large_03",
+      "seed": 3054485521,
+      "anchor_sha256": "a122a41fbb21d635762833db65844335dcdafcbd40212918bc444f4d79acd7c6",
+      "parameter_sha256": "4dd58309a8fb6d7a25b051e4debdc138624fbf767a9e2d3ffb7549c3bf9d7e59",
+      "file": "cases/large_03/instance.json",
+      "sha256": "ff833bf5fc47bd396aee69237f724eb22cc8c20e95254a582f6d10c2fecc64e9"
+    }
+  ]
+}

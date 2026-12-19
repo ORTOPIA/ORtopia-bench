@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator{\Rank}{Rank}
+\begin{document}
+
+\section*{Integer semidefinite optimization with rank at most one}
+
+The closest published formulation in \emph{Mixed-Projection Conic Optimization: A New Paradigm for Modeling Rank Constraints} is the integer rank-constrained semidefinite problem in Appendix~A.3, Theorem~6 (physical PDF p.~41, unnumbered display). Setting \(k=1\) gives
+\[
+\begin{aligned}
+\min_{\mathbf X\in\mathbb Z^{n\times n}}\quad
+  &\langle\mathbf C,\mathbf X\rangle\\
+\text{subject to}\quad
+  &\langle\mathbf A_i,\mathbf X\rangle=b_i &&\forall i\in[m],\\
+  &\Rank(\mathbf X)\le 1,\\
+  &\mathbf X\succeq 0.
+\end{aligned}
+\]
+
+The sole decision variable is the entrywise integer matrix \(\mathbf X\). In the notation of Section~1.1 (physical p.~3), \([m]=\{1,\ldots,m\}\), \(\langle\mathbf U,\mathbf V\rangle=\sum_{a=1}^{n}\sum_{b=1}^{n}U_{ab}V_{ab}\) for two matrices of order \(n\), and \(\mathbf X\succeq 0\) means that \(\mathbf X\) is symmetric positive semidefinite. The matrix order \(n\), measurement count \(m\), objective coefficient matrix \(\mathbf C\), and measurement matrices and scalar right-hand sides \((\mathbf A_i,b_i)\) are fixed before the decision. Theorem~6 specifies no separate arithmetic domain for the coefficient data. This is a single deterministic optimization with no time index, staged information, or initial or terminal conditions.
+
+The zero matrix is feasible exactly when all \(b_i=0\). Every nonzero feasible matrix has rank one. The formulation specifies no factor variable, fixed entry, norm bound, or regularization term. Theorem~6 states undecidability even for \(k=1\) with a binary-valued objective. Remark~2 (physical p.~9) describes the decision test as whether the optimal value is zero. Binary objective values describe a special class of instances in that result. The squared loss in the real matrix completion model (physical p.~3, Eq.~(2)) belongs to a separate formulation.
+
+\paragraph{Printed proof and source discrepancies.}
+Equation~(47) on physical p.~41 starts the proof with the linear objective \(\langle\mathbf c,\mathbf x\rangle\) over \(\mathbf x\in\mathbb Z^n\) and the inequalities \(\langle\mathbf x,\mathbf Q_i\mathbf x\rangle+\langle\mathbf a_i,\mathbf x\rangle\le b_i\) for all \(i\in[m]\). The lift on physical p.~42 prints \(\langle\mathbf Q_i,\mathbf X\rangle+\langle\mathbf a_i,\mathbf x\rangle\le b_i\) and imposes positive semidefiniteness and rank at most one on the block matrix with leading entry \(1\). The proof does not give a conversion from these inequalities to the equalities printed in Theorem~6.
+
+The proof on physical p.~42 prints the rank identity
+\[
+\Rank\!\begin{pmatrix}1&\mathbf x^\top\\\mathbf x&\mathbf X\end{pmatrix}
+=\Rank(\mathbf X)+\Rank(\mathbf X-\mathbf x\mathbf x^\top).
+\]
+The cited Lemma~C.2 on physical p.~47 prints, with its block matrix denoted here by \(\mathbf M\),
+\[
+\mathbf M=\begin{pmatrix}\mathbf A&\mathbf B\\\mathbf B^\top&\mathbf C\end{pmatrix},
+\qquad
+\Rank(\mathbf M)=\Rank(\mathbf A)+\Rank(\mathbf C-\mathbf B\mathbf C^\dagger\mathbf B^\top).
+\]
+These printed formulas do not directly correspond. The subtraction in Lemma~C.2 is dimensionally incompatible when the diagonal blocks have unequal orders. In the p.~42 formula, taking \(\mathbf x=0\) and \(\mathbf X=0\) gives left and right sides of \(1\) and \(0\), respectively. The proof's next sentence also allows rank zero for a block with leading entry \(1\). These discrepancies occur in the proof. The model above follows the display in Theorem~6.
+
+\end{document}

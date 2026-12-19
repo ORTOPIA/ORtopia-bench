@@ -1,0 +1,12 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "exact": null,
+    "policy_bits": null
+  }
+}

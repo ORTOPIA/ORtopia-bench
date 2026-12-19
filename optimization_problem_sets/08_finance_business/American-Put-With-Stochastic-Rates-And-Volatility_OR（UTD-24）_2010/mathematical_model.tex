@@ -1,0 +1,143 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Nonanticipative American put with observed variance and stochastic rates}
+\begin{equation}
+\begin{aligned}
+\sup_{\alpha}\quad &\mathbb E\!\left[\sum_{t=0}^{T}-\phi_t(s_t-K)\,\mathbf{1}_{\{a_t(\omega)=\mathrm{exercise}\}}\right]\\
+\text{subject to}\quad &\alpha\colon\Omega\longrightarrow A,\\
+&(a_0(\omega),\ldots,a_T(\omega))=\alpha(\omega),\qquad \omega\in\Omega,\\
+&(a_0,\ldots,a_t)\text{ is }\mathcal F_t\text{-measurable},\qquad t=0,\ldots,T.
+\end{aligned}
+\tag{1, specialized}
+\end{equation}
+This is the specialization of Brown, Smith, and Sun's published primal objective (1) to the put reward and observed-state information pattern in \S4.1. The decision is the policy $\alpha$. The strike $K$ and the risk-neutral law of the price, variance, and rate paths are fixed inputs. As in endnote~1, feasible action sequences do not depend on the outcome, and outcome probabilities do not depend on the actions.
+
+\section*{Feasible actions, observations, and rewards}
+The discrete approximation divides the time to expiration into $T$ steps of length $\delta$. With $\tau_t=t\delta$ for $t=0,\ldots,T$, the outcomes on the probability space $(\Omega,\mathcal F,\mathbb P)$ have the form
+\[
+\omega=((s_0,v_0,\gamma_0),\ldots,(s_T,v_T,\gamma_T)).
+\]
+Here $s_t$ is the stock price, $v_t$ is the instantaneous variance, and $\gamma_t$ is the risk-free rate at date $t$. The selected version observes all three quantities at each date. Its natural filtration, including the initial-information condition of \S2.1, is
+\[
+\begin{gathered}
+\mathbb F=(\mathcal F_0,\ldots,\mathcal F_T),\qquad
+\mathcal F_t=\sigma\!\left((s_i,v_i,\gamma_i):0\le i\le t\right),\quad t=0,\ldots,T,\\
+\mathcal F_0=\{\varnothing,\Omega\},\qquad
+\mathcal F_t\subseteq\mathcal F_{t+1}\subseteq\mathcal F,\quad t=0,\ldots,T-1.
+\end{gathered}
+\]
+The initial observed state is fixed under this information pattern. The feasible action sequences are
+\[
+\begin{aligned}
+A_t&=\{\mathrm{exercise},\ \text{do not exercise}\}, &&t=0,\ldots,T,\\
+A&=\left\{a=(a_0,\ldots,a_T)\in A_0\times\cdots\times A_T:
+\sum_{t=0}^T\mathbf{1}_{\{a_t=\mathrm{exercise}\}}\le 1\right\}.
+\end{aligned}
+\]
+Exercise is available at every date while the put is unexercised, including $t=T$. The option may expire unexercised. The policy classes underlying (1) are
+\[
+\begin{aligned}
+\mathcal A&=\{\alpha:\Omega\to A\},\\
+\mathcal A_{\mathbb F}&=\bigl\{\alpha\in\mathcal A:
+\{\omega:(a_0(\omega),\ldots,a_t(\omega))\in R\}\in\mathcal F_t\\[-2pt]
+&\hspace{7em}\text{for each }t=0,\ldots,T\text{ and each Borel set }R
+\text{ in the range of that prefix}\bigr\}.
+\end{aligned}
+\]
+The discount factor and rewards are
+\[
+\begin{aligned}
+\phi_t&=\exp\!\left(-\delta\sum_{i=0}^{t-1}\gamma_i\right), && t=0,\ldots,T,\\
+r_t(a,\omega)&=\begin{cases}
+-\phi_t(s_t-K),&a_t=\mathrm{exercise},\\
+0,&a_t=\text{do not exercise},
+\end{cases} && t=0,\ldots,T,\\
+r(a,\omega)&=\sum_{t=0}^T r_t(a,\omega),\qquad
+r(\alpha)(\omega)=r(\alpha(\omega),\omega).
+\end{aligned}
+\]
+The empty discount sum at $t=0$ gives $\phi_0=1$. For each fixed action sequence, $r_t$ is $\mathcal F_t$-measurable and depends on the actions only through $(a_0,\ldots,a_t)$. The option to decline exercise is represented in $A$. The printed exercise reward is $-\phi_t(s_t-K)$.
+
+\section*{Primal Bellman recursion}
+For $t=1,\ldots,T$ and each prefix $(a_0,\ldots,a_{t-1})$ of an element of $A$, the conditional feasible set in \S2.1 specializes to
+\[
+A_t(a_0,\ldots,a_{t-1})=
+\begin{cases}
+A_t,& a_i=\text{do not exercise}\text{ for all }i=0,\ldots,t-1,\\
+\{\text{do not exercise}\},& a_i=\mathrm{exercise}\text{ for some }i=0,\ldots,t-1.
+\end{cases}
+\]
+The paper prints the conditional-set notation $A_t(a_0,\ldots,a_{t-1})$ throughout (2), including $t=0$, while its definition of the conditional sets is stated for $t>0$.
+
+\paragraph{Source-derived identity} At $t=0$ the empty-prefix feasible set is $A_0()=A_0$. This follows from the definition of $A_t(a_0,\ldots,a_{t-1})$ as the actions feasible after the stated prefix and from the put's at-most-once rule. A feasible first action belongs to $A_0$, and each action in $A_0$ extends to an element of $A$ by choosing do not exercise at all later dates.
+
+With the outcome argument suppressed as in \S2.1, the terminal and recursive rows are
+\[
+V_{T+1}(a_0,\ldots,a_T)=0,\qquad (a_0,\ldots,a_T)\in A,
+\]
+\begin{equation}
+\begin{aligned}
+V_t(a_0,\ldots,a_{t-1})
+={}&\sup_{a_t\in A_t(a_0,\ldots,a_{t-1})}\Big\{
+ r_t(a_0,\ldots,a_t)\\
+&\hspace{6em}+\mathbb E\!\left[V_{t+1}(a_0,\ldots,a_t)\mid\mathcal F_t\right]\Big\},
+\qquad t=0,\ldots,T.
+\end{aligned}
+\tag{2}
+\end{equation}
+The recursion is evaluated for feasible prefixes, with the empty prefix at $t=0$. Its initial value $V_0$ equals the supremum in (1) for the specified discrete path law.
+
+\section*{Risk-neutral process inputs}
+Between dividends the continuous-time model underlying the approximation is
+\begin{equation}
+\begin{aligned}
+ds_\tau&=\gamma_\tau s_\tau\,d\tau+\sqrt{v_\tau}\,s_\tau\,dz^s_\tau,\\
+d\gamma_\tau&=-\kappa_\gamma(\gamma_\tau-\bar\gamma)\,d\tau
+ +\sigma_\gamma\sqrt{\gamma_\tau}\,dz^\gamma_\tau,\\
+dv_\tau&=-\kappa_v(v_\tau-\bar v)\,d\tau
+ +\sigma_v\sqrt{v_\tau}\,dz^v_\tau.
+\end{aligned}
+\tag{19}
+\end{equation}
+The bars denote long-run average levels. The $\kappa$ parameters are mean-reversion rates and the $\sigma$ parameters are the corresponding instantaneous volatility coefficients. The variance $v_\tau$ is the square of the stock volatility. The stipulated increment correlations are
+\[
+\operatorname{Corr}(dz^s_\tau,dz^v_\tau)=\rho_{sv},\qquad
+\operatorname{Corr}(dz^\gamma_\tau,dz^s_\tau)=
+\operatorname{Corr}(dz^\gamma_\tau,dz^v_\tau)=0.
+\]
+At a dividend time $\tau$, the dividend $d_\tau$ and the stock price immediately before the dividend $s_{\tau-}$ give the jump
+\[
+s_\tau=s_{\tau-}-d_\tau.
+\]
+The parameters of (19) incorporate any required risk premiums. Between dividends, the paper's discounted-stock martingale condition is
+\[
+\mathbb E\!\left[\exp\!\left(-\int_{\tau_1}^{\tau_2}\gamma_u\,du\right)s_{\tau_2}\,\middle|\,\mathcal H_{\tau_1}\right]=s_{\tau_1},
+\]
+where $\tau_1\le\tau_2$ are in the same interval between dividends and $\mathcal H_{\tau_1}$ denotes the observed process history through $\tau_1$ in continuous time. The discrete exercise objective uses the discount factor $\phi_t$ above.
+
+\section*{Reported numerical specification and scope}
+The numerical cases in \S4.5 use
+\[
+\begin{gathered}
+\tau_T=1\ \text{year},\qquad T=100,\qquad s_0=100,\\
+\kappa_v=1.58,\qquad \sigma_v=20\%,\qquad v_0=\bar v=0.04,\\
+\kappa_\gamma=.26,\qquad \sigma_\gamma=8\%,\qquad \bar\gamma=\gamma_0=4\%,\\
+K\in\{90,100,110\},\qquad \rho_{sv}\in\{-0.25,0,0.25\}.
+\end{gathered}
+\]
+Dividends are stated as $1\%$ of the stock price at $\tau=0.25,0.50,0.75,1.00$. The numerical paragraph leaves the side of the jump used as the percentage base implicit.
+
+The experiment uses a common 101-stage trinomial stock lattice for the heuristic policy valuation and both information relaxations, with exercise available at every stage for the put. Stock nodes are fixed, and transition probabilities are chosen to match the conditional stock-price mean and variance each period given the volatility and interest-rate information. In notation for this moment-matching description, let $x_j$ be the fixed successor stock prices at a node, $p_j$ their probabilities, and $m$ and $q$ the target conditional mean and variance of the next stock price at that node, given the supplied rate and volatility paths in that trial. The stated matching conditions are
+\[
+ p_j\ge0\quad(j=1,2,3),\qquad
+ \sum_{j=1}^3p_j=1,\qquad
+ \sum_{j=1}^3p_jx_j=m,\qquad
+ \sum_{j=1}^3p_j(x_j-m)^2=q.
+\]
+These quantities describe the approximation used in the experiment. In the primal exercise problem, the future rate and variance path is unavailable to the policy. The supplied numerical description leaves the stock-node layout and the full joint discrete transition law unspecified. The electronic companion, including Appendix A.8 cited for a conditional mean in the relaxed calculation, and the cited Medvedev--Scaillet working paper were unavailable and remain unverified here.
+
+The reported bounds use $5{,}000$ simulation trials. For $K=110$ and $\rho_{sv}=-0.25$, Table~2 reports $13.417$ for the heuristic-policy lower-bound estimate and $13.520$ for the penalized imperfect-information upper-bound estimate, rounded in \S4.6 to $13.42$ and $13.52$. They are point estimates for the computational approximation and by themselves give no guaranteed enclosure of the true option value. In the separate inventory example, the finite Markov DP with observed demand distributions and zero penalty is solved directly for a lower bound on expected inventory cost (\S3.5).
+
+\end{document}

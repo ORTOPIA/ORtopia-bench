@@ -1,0 +1,18 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "action_alphabet": null,
+    "decoding": null,
+    "exact_value": null,
+    "initial_action_ticks": null,
+    "policy_words": null,
+    "scope": null,
+    "support_sizes": null,
+    "tie_break": null
+  }
+}

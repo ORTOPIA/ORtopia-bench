@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\begin{document}
+
+\section*{\(P_4\): Joint pricing and inventory control with censored demand}
+\[
+\begin{aligned}
+\underset{\{(p_t,y_t)\}_{t\ge 1}\ \text{admissible}}{\operatorname{maximize}}
+ &\quad \sum_{t=1}^{T}\mathbb E[q_t] \\
+\text{subject to}
+ &\quad p_t\in[\underline p,\bar p],\qquad y_t\ge x_t,\\
+ &\quad D_t=\lambda(p_t)+\varepsilon_t,\\
+ &\quad o_t=\min\{D_t,y_t\},\\
+ &\quad x_{t+1}=\max\{y_t-D_t,0\}.
+\end{aligned}
+\]
+The period relations hold for \(t=1,\ldots,T\) for a single product. At the beginning of period \(t\), the firm observes its inventory \(x_t\). It chooses the price \(p_t\) and order-up-to level \(y_t\) before demand realizes, using the observed inventory and only the past decisions and censored sales \(\{(p_s,y_s,o_s):1\le s<t\}\). The order of \(y_t-x_t\) units arrives immediately. The replenishment lead time and per-unit purchasing cost are both zero.
+
+The deterministic demand curve \(\lambda(\cdot)\) and the noise law \(\mu\) are unknown to the firm. The shocks satisfy
+\[
+\varepsilon_t\overset{\mathrm{i.i.d.}}{\sim}\mu,\qquad \mathbb E_{\mu}[\varepsilon_t]=0.
+\]
+Write \(f_{\mu}\) and \(F_{\mu}\) for the density and cumulative distribution function of \(\mu\). With per-unit lost-sales penalty \(b\) and per-unit holding cost \(h\), the period profit is
+\begin{equation}
+\begin{aligned}
+q_t &= p_t\min\{D_t,y_t\}-b(D_t-y_t)^+-h(y_t-D_t)^+\\
+    &= p_tD_t-(b+p_t)(D_t-y_t)^+-h(y_t-D_t)^+.
+\end{aligned}\tag{1}
+\end{equation}
+The firm observes sales \(o_t\) and hence the monetary amount \(p_t\min\{D_t,y_t\}-h(y_t-D_t)^+\). Unmet demand \((D_t-y_t)^+\) is lost and unobservable, so the realized profit \(q_t\) is unobservable. Table~1 lists both unbiased reward feedback and unbiased full-gradient feedback as unavailable for \(P_4\).
+
+\section*{Clairvoyant benchmark and cumulative regret}
+For the benchmark with known \(\lambda(\cdot)\) and \(\mu\), the paper gives the myopic policy
+\begin{equation}
+(p_t,y_t)\equiv(p^*,y^*)=\argmax_{p,y}Q(p,y),\qquad t=1,\ldots,T.
+\tag{2}
+\end{equation}
+Here \(Q\) is the expected instantaneous reward, with \(\varepsilon\sim\mu\):
+\begin{equation}
+\begin{aligned}
+Q(p,y) &:= p\mathbb E_{\mu}\!\left[\min\{\lambda(p)+\varepsilon,y\}\right]
+  -b\mathbb E_{\mu}\!\left[(\lambda(p)+\varepsilon-y)^+\right]\\
+ &\qquad -h\mathbb E_{\mu}\!\left[(y-\lambda(p)-\varepsilon)^+\right]\\
+ &=p\lambda(p)-(b+p)\mathbb E_{\mu}\!\left[(\lambda(p)+\varepsilon-y)^+\right]
+  -h\mathbb E_{\mu}\!\left[(y-\lambda(p)-\varepsilon)^+\right].
+\end{aligned}\tag{3}
+\end{equation}
+\emph{Initial inventory.} Equation~(2) prescribes \(y_1=y^*\). Section~2.1 leaves \(x_1\) unspecified, although feasibility of that first action requires \(x_1\le y^*\).
+
+For every \(p\in[\underline p,\bar p]\), the untruncated expected revenue, optimal order-up-to level at that price, and corresponding expected reward satisfy
+\[
+\begin{aligned}
+r(p)&:=p\lambda(p)=d\lambda^{-1}(d),\qquad d=\lambda(p),\\
+y^*(p)&:=\argmax_y Q(p,y),\\
+G(p)&:=\max_y Q(p,y)=Q\bigl(p,y^*(p)\bigr).
+\end{aligned}
+\]
+The cumulative regret of an admissible policy is
+\[
+\operatorname{regret}=\mathbb E\!\left[\sum_{t=1}^{T}\bigl(Q(p^*,y^*)-Q(p_t,y_t)\bigr)\right].
+\]
+
+\section*{Admissible inputs and benchmark interiority (Assumption 1)}
+\begin{enumerate}
+\item The price and demand-rate endpoints satisfy
+\[
+0\le\underline p<\bar p<\infty,\qquad 0\le\underline d<\bar d<\infty.
+\]
+The demand curve is strictly decreasing and admits the inverse shown below:
+\[
+\lambda:[\underline p,\bar p]\to[\underline d,\bar d],\qquad
+\lambda^{-1}:[\underline d,\bar d]\to[\underline p,\bar p].
+\]
+It is twice continuously differentiable on \((\underline p,\bar p)\), and for some constant \(\Lambda<\infty\),
+\[
+\sup_{p\in(\underline p,\bar p)}\max\bigl\{|\lambda'(p)|,|\lambda''(p)|\bigr\}\le\Lambda.
+\]
+\item The joint clairvoyant solution satisfies
+\[
+p^*\in(\underline p,\bar p),\qquad y^*\in(0,\bar y)
+\]
+for some known upper bound \(\bar y\).
+\item The noise law \(\mu\) is supported on a compact domain in \(\mathbb R\) and satisfies \(\mathbb E_{\mu}[\varepsilon\mid p]=0\). For every \(u\) satisfying
+\[
+\frac{b+\underline p}{b+\underline p+h}\le F_{\mu}(u)\le\frac{b+\bar p}{b+\bar p+h},
+\]
+the density satisfies both bounds
+\[
+0<\kappa\le f_{\mu}(u)\le K<\infty,\qquad |f'_{\mu}(u)|\le K.
+\]
+The constants \(\kappa\) and \(K\) are known, with \(\kappa\le 1\le K\) without loss of generality.
+\end{enumerate}
+
+\section*{Properties of the benchmark (Proposition 1)}
+Under Assumption~1, for each \(p\in[\underline p,\bar p]\), \(Q(p,y)\) is concave and continuously differentiable in \(y\). For all \(y\in[0,\bar y]\),
+\[
+\begin{aligned}
+\frac{\partial Q}{\partial y}(p,y)&=b+p-(b+p+h)F_{\mu}\bigl(y-\lambda(p)\bigr),\\
+\frac{\partial^2 Q}{\partial y^2}(p,y)&=-(b+p+h)f_{\mu}\bigl(y-\lambda(p)\bigr)\le 0.
+\end{aligned}
+\]
+At each such price, the benchmark order-up-to level and reward are given by
+\[
+\begin{aligned}
+y^*(p)&=\lambda(p)+z_p,\\
+F_{\mu}(z_p)&=\int_{-\infty}^{z_p}f_{\mu}(t)\,dt=\frac{b+p}{b+p+h}=: \phi(p),\\
+G(p)&=p\mathbb E\!\left[\min\{\lambda(p)+\varepsilon,y^*(p)\}\right]
+-b\mathbb E\!\left[(\varepsilon-z_p)^+\right]-h\mathbb E\!\left[(z_p-\varepsilon)^+\right].
+\end{aligned}
+\]
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "empirical_cost_exact": null,
+    "epigraph_rule": null,
+    "order_ticks": null,
+    "rank": null,
+    "true_policy_cost_exact": null
+  }
+}

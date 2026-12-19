@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\allowdisplaybreaks
+\newcommand{\R}{\mathbf R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bdiag}{\operatorname{bdiag}}
+\title{Reduced Equivalent Workload Formulation with the Section 7 Decoupled Control Matrix}
+\author{Formulation of V. Pesic and R. J. Williams}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Objective and admissible controls}
+For the fixed matrix $\widetilde G$ of Definition 7.2, Definitions 4.7--4.8 and Theorem 6.1 give
+\begin{equation}
+\begin{aligned}
+\widehat J^{*,\widetilde G}
+ &=\inf_{\widehat U\in\widehat{\mathcal A}(\widetilde G)}\widehat J^{\widetilde G}(\widehat U),\\
+\widehat J^{\widetilde G}(\widehat U)
+ &=\mathbf E\!\left[\int_0^\infty e^{-\gamma t}g(\widehat W(t))\,dt\right]
+ =\mathbf E\!\left[\int_0^\infty e^{-\gamma t}\,\kappa\cdot\widehat W(t)\,dt\right],\qquad \gamma>0 .
+\end{aligned}\tag{4.7}
+\end{equation}
+The discount $\gamma$ is fixed. The decision is an adapted $\mathbb L$-dimensional process $\widehat U$ on some filtered probability space $(\Lambda,\mathcal E,\{\mathcal E_t\},\mathbf Q)$ supporting adapted $\mathbb L$-dimensional processes $\widehat W,\widehat\xi$. The space and its Brownian motion are part of the specification of the control, and $\mathbf E$ is expectation under its $\mathbf Q$. The set $\widehat{\mathcal A}(\widetilde G)$ is defined by the following conditions:
+\begin{align*}
+ &\widehat W(t)=\widehat\xi(t)+\widetilde G\widehat U(t)\in\R_+^{\mathbb L}
+       \quad\text{for all }t\ge0,\quad \mathbf Q\text{-a.s.},\\
+ &\widehat U(0)\ge0,\quad \widehat U_\ell(s)\le\widehat U_\ell(t)
+       \quad(0\le s\le t<\infty,\ 1\le\ell\le\mathbb L),\quad \mathbf Q\text{-a.s.},\\
+ &\widehat\xi\text{ is an }\{\mathcal E_t\}\text{-Brownian motion starting at the origin,}\\[-2pt]
+ &\hspace{2em}\text{with drift }M\theta\text{ and covariance matrix }M\Sigma M'.
+\end{align*}
+Here $\R_+=[0,\infty)$, inequalities are componentwise, and a prime denotes transpose. All continuous-time processes have paths in the appropriate Skorokhod space $D^m$ of functions $[0,\infty)\to\R^m$ that are right continuous with finite left limits on $(0,\infty)$. In the paper's notation $D^m_+=\{\omega\in D^m:\omega(0)\ge0\}$.
+
+The filtration satisfies $\mathcal E_s\subseteq\mathcal E_t\subseteq\mathcal E$ for $0\le s\le t<\infty$. Adaptedness means measurability at each $t$ with respect to $\mathcal E_t$ and the Borel sets in the process's state space. In the Brownian convention of Section 1.5, $\widehat\xi$ has continuous paths, $\widehat\xi(0)=0$ almost surely, and, writing $Z_i(t)=\widehat\xi_i(t)-(M\theta)_it$, the processes
+\[
+ Z_i(t),\qquad Z_i(t)Z_j(t)-(M\Sigma M')_{ij}t,\qquad t\ge0,
+\]
+are $\{\mathcal E_t\}$-martingales for every $i$, respectively every $i,j$, in $\{1,\ldots,\mathbb L\}$. The filtration may be larger than the natural filtration. At every $t\ge0$, $\mathcal E_t$ is independent under $\mathbf Q$ of the Brownian increments from $t$ onward.
+
+In Definition 7.3, $\mathcal V$ indexes these spaces with their Brownian motions. For $\upsilon\in\mathcal V$, let $\widehat{\mathcal A}^{\upsilon}$ be the controls on $(\Lambda^{\upsilon},\mathcal E^{\upsilon},\{\mathcal E_t^{\upsilon}\},\mathbf Q^{\upsilon})$ with the associated $\widehat\xi^{\upsilon}$. Suppressing the fixed $\widetilde G$ as in Section 7.3,
+\begin{equation}
+ \widehat{\mathcal A}=\bigcup_{\upsilon\in\mathcal V}\widehat{\mathcal A}^{\upsilon},\qquad
+ \widehat J^{\upsilon,*}=\inf_{\widehat U\in\widehat{\mathcal A}^{\upsilon}}\widehat J(\widehat U),\qquad
+ \widehat J^*=\inf_{\upsilon\in\mathcal V}\widehat J^{\upsilon,*} .\tag{7.2 and Remark 7.3}
+\end{equation}
+A least control in $\widehat{\mathcal A}^{\upsilon}$ is a member $\widehat U^{\upsilon,*}$ satisfying $\widehat U^{\upsilon,*}_\ell\le\widehat U_\ell$ as processes for each $\ell=1,\ldots,\mathbb L$ and every $\widehat U\in\widehat{\mathcal A}^{\upsilon}$. Under the Section 7 hypotheses below, Theorem 7.3 gives $\widehat J(\widehat U^{\upsilon,*})=\widehat J^{\upsilon,*}=\widehat J^*$ for the unique least control on each such space.
+
+\section*{Network data and Brownian statistics}
+The initially empty system has positive finite numbers $\mathbb I,\mathbb K,\mathbb J$ of infinite-capacity class buffers, servers and activities, with $\mathbb J\le\mathbb I\mathbb K$. Their index sets are $\mathcal I=\{1,\ldots,\mathbb I\}$, $\mathcal K=\{1,\ldots,\mathbb K\}$ and $\mathcal J=\{1,\ldots,\mathbb J\}$. Each job arrives from outside and leaves after a single service. Activity $j$ processes class $i(j)$ at server $k(j)$. The deterministic matrices $C$ and $A$ have entries
+\begin{align}
+ C_{ij}&=\begin{cases}1&i=i(j),\\0&\text{otherwise},\end{cases}
+ &&i\in\mathcal I,\ j\in\mathcal J,\tag{2.1}\\
+ A_{kj}&=\begin{cases}1&k=k(j),\\0&\text{otherwise},\end{cases}
+ &&k\in\mathcal K,\ j\in\mathcal J.\tag{2.2}
+\end{align}
+Each column of each matrix contains exactly one $1$. Each row of each matrix contains at least one $1$.
+
+On the complete probability space for the network primitives, the interarrival times $u_i(n)$ and potential service times $v_j(n)$ are strictly positive. Each sequence is i.i.d., and all the sequences indexed by $i\in\mathcal I$ and $j\in\mathcal J$ are mutually independent. Section 2.2 gives
+\[
+ \mathbf E[u_i(1)]=\lambda_i^{-1}\in(0,\infty),\qquad
+ \frac{\operatorname{Var}(u_i(1))}{(\mathbf E[u_i(1)])^2}=a_i^2\in[0,\infty),
+\]
+\[
+ \mathbf E[v_j(1)]=\mu_j^{-1}\in(0,\infty),\qquad
+ \frac{\operatorname{Var}(v_j(1))}{(\mathbf E[v_j(1)])^2}=b_j^2\in[0,\infty).
+\]
+The systems have the same incidence matrices and are indexed by $r$ tending to infinity through a sequence in $[1,\infty)$. For each such $r$, $i\in\mathcal I$, $j\in\mathcal J$ and $n=1,2,\ldots$,
+\begin{equation}
+ u_i^r(n)=\frac{1}{\lambda_i^r}\check u_i(n),\qquad
+ v_j^r(n)=\frac{1}{\mu_j^r}\check v_j(n).\tag{3.1}
+\end{equation}
+The rates are strictly positive. The standardized sequences are independent of $r$, have mean one, and retain the mutual independence and the respective squared coefficients of variation. The sentence immediately below (3.1) prints $\check v_i(n)$ and $b_i^2$. Equation (3.1), Section 2.2 and Definition 4.1 index service by $j$.
+
+Assumptions 3.1--3.3 specify the fixed first-order rates and nominal allocation by
+\[
+ \lambda^r\to\lambda\in\R_+^{\mathbb I},\qquad \mu^r\to\mu\in\R_+^{\mathbb J},\qquad
+ \lambda_i>0\ (i\in\mathcal I),\qquad \mu_j>0\ (j\in\mathcal J),\qquad R=C\operatorname{diag}(\mu).
+\]
+The program defining $(\rho^*,x^*)$ is
+\begin{equation}
+ \underset{\rho,x}{\operatorname{minimize}}\ \rho
+ \qquad\text{subject to}\quad Rx=\lambda,\qquad Ax\le\rho\one,\qquad x\ge0.\tag{3.2}
+\end{equation}
+Its optimal pair is unique and satisfies both $\rho^*=1$ and $Ax^*=\one$, where $\one$ is the $\mathbb K$-vector of ones. The nominal fluid allocation is $\overline T^*(t)=x^*t$ for $t\ge0$. For some $\theta\in\R^{\mathbb I}$,
+\begin{equation}
+ R^r=C\operatorname{diag}(\mu^r),\qquad r(\lambda^r-R^r x^*)\longrightarrow\theta\qquad(r\to\infty).\tag{3.9}
+\end{equation}
+The class-space Brownian motion $\widetilde X$ of Definition 4.1 starts at the origin, has drift $\theta$, and has diagonal covariance $\Sigma$ given by
+\[
+ \Sigma_{ii}=\lambda_i a_i^2+\sum_{j=1}^{\mathbb J}C_{ij}\mu_j b_j^2 x_j^*\quad(i\in\mathcal I),\qquad
+ \Sigma_{ii'}=0\quad(i,i'\in\mathcal I,\ i\ne i').
+\]
+Section 1.5 states its Brownian-motion definition for a symmetric strictly positive definite covariance matrix. The variability ranges in Section 2.2 permit zeros, so the displayed covariance formula can have a zero diagonal entry for data in those ranges.
+
+The discount and holding function in (4.7) come from (3.13). With $T^r$ denoting cumulative service allocations and $Q^r$ the class counts including jobs in service, the source cost is
+\begin{equation}
+ \widehat Q^r(t)=r^{-1}Q^r(r^2t),\qquad
+ \widehat J^r(T^r)=\mathbf E\!\left[\int_0^\infty e^{-\gamma t}f(\widehat Q^r(t))\,dt\right].\tag{3.12--3.13}
+\end{equation}
+The selected holding function is the linear one in Assumption 6.1 below.
+
+\section*{Activity partition and workload dimension}
+The sets of basic and non-basic activities, in the source order, are
+\[
+ \mathcal B=\{j\in\mathcal J:x_j^*>0\}=\{1,\ldots,\mathbb B\},\qquad
+ \mathcal N=\{j\in\mathcal J:x_j^*=0\}=\{\mathbb B+1,\ldots,\mathbb J\},\qquad
+ \mathbb N=|\mathcal N|=\mathbb J-\mathbb B .
+\]
+Write $\mathbb P=\mathbb K+\mathbb N$. In this partition,
+\begin{align}
+ R&=[H\mid J],\qquad A=[B\mid N],\tag{3.10}\\
+ K&=\begin{pmatrix}B&N\\0&-I\end{pmatrix}\in\R^{\mathbb P\times\mathbb J},\qquad
+ \operatorname{range}(K)=\R^{\mathbb P},\tag{3.11 and Lemma 3.1}
+\end{align}
+where $I$ in the lower right block is the $\mathbb N\times\mathbb N$ identity. The reversible displacements and workload dimension are
+\begin{equation}
+ \mathcal R=\{\delta\in\R^{\mathbb I}:\delta=Rx,\ Kx=0,\ x\in\R^{\mathbb J}\},\qquad
+ \mathbb L=\dim\mathcal R^\perp=\mathbb I+\mathbb K-\mathbb B .\tag{4.2 and Proposition 4.1}
+\end{equation}
+A workload matrix has $\mathbb L$ rows spanning $\mathcal R^\perp$. Its associated full control matrix satisfies $MR=GK$.
+
+The undirected graph $\mathcal G$ has the buffers and servers as nodes, with edge $j$ joining buffer $i(j)$ to server $k(j)$ for each $j\in\mathcal B$. By Theorem 5.2 it is a forest of $\mathbb L$ trees $\mathcal T_\ell$, $\ell\in\mathcal L=\{1,\ldots,\mathbb L\}$. Write $\mathcal I_\ell,\mathcal K_\ell,\mathcal B_\ell$ for their buffer, server and basic-activity index sets, of sizes $\mathbb I_\ell,\mathbb K_\ell,\mathbb B_\ell$. In each tree $\mathbb B_\ell=\mathbb I_\ell+\mathbb K_\ell-1$. For $\ell,m\in\mathcal L$ define
+\begin{align*}
+ \mathcal N^{\ell,c}&=\{j\in\mathcal N:i(j)\in\mathcal I_\ell\},&
+ \mathcal N^{m,p}&=\{j\in\mathcal N:k(j)\in\mathcal K_m\},\\
+ \mathcal N^\ell_m&=\mathcal N^{\ell,c}\cap\mathcal N^{m,p},&
+ \mathbb N^\ell_m&=|\mathcal N^\ell_m|,\\
+ \mathbb N^{\ell,c}&=|\mathcal N^{\ell,c}|=\sum_{m=1}^{\mathbb L}\mathbb N^\ell_m,&
+ \mathbb N^{m,p}&=|\mathcal N^{m,p}|=\sum_{\ell=1}^{\mathbb L}\mathbb N^\ell_m .
+\end{align*}
+Convention 5.1 orders buffers and servers by increasing tree index. It orders basic activities by increasing buffer index whenever the buffers differ. It orders non-basic activities first by tree of consumption, then, for a fixed tree of consumption, by tree of processing.
+
+In this order the blocks in (5.1)--(5.2) are the following restrictions, with $\bdiag$ denoting a block diagonal matrix, including for rectangular blocks:
+\begin{align*}
+ H^\ell&=R_{\mathcal I_\ell,\mathcal B_\ell},& B^\ell&=A_{\mathcal K_\ell,\mathcal B_\ell},\\
+ J^\ell_m&=R_{\mathcal I_\ell,\mathcal N^\ell_m},& N^\ell_m&=A_{\mathcal K_m,\mathcal N^\ell_m},\\
+ J^\ell&=[J^\ell_1\mid\cdots\mid J^\ell_{\mathbb L}].&&
+\end{align*}
+\begin{align}
+ R&=\big[\bdiag(H^1,\ldots,H^{\mathbb L})\mid\bdiag(J^1,\ldots,J^{\mathbb L})\big],\tag{5.1}\\
+ A&=\big[\bdiag(B^1,\ldots,B^{\mathbb L})\mid
+ \bdiag(N^1_1,\ldots,N^1_{\mathbb L})\mid\cdots\mid
+ \bdiag(N^{\mathbb L}_1,\ldots,N^{\mathbb L}_{\mathbb L})\big].\tag{5.2}
+\end{align}
+In the block notation of (5.7)--(5.10), $\lambda_\ell$ is the subvector of arrival rates for $\mathcal I_\ell$ and $\one_\ell$ is the $\mathbb K_\ell$-vector of ones. Thus
+\[
+ \lambda=(\lambda_1,\ldots,\lambda_{\mathbb L}),\quad
+ \one_{\mathbb K}=(\one_1,\ldots,\one_{\mathbb L}),\qquad
+ H^\ell(x^*)_{\mathcal B_\ell}=\lambda_\ell,\quad B^\ell(x^*)_{\mathcal B_\ell}=\one_\ell\quad(\ell\in\mathcal L).
+\]
+
+\section*{Local programs and the decoupled matrices}
+For each $\ell\in\mathcal L$, $\widetilde{\mathcal T}_\ell$ consists of $\mathcal T_\ell$ together with the internal non-basic activities $\mathcal N^\ell_\ell$. Set
+\begin{equation}
+ R_\ell=[H^\ell\mid J^\ell_\ell],\qquad A_\ell=[B^\ell\mid N^\ell_\ell].\tag{6.1}
+\end{equation}
+Here $x_\ell^*$ in Section 6 is the restriction of $x^*$ to all $\mathbb B_\ell+\mathbb N^\ell_\ell$ activities of $\widetilde{\mathcal T}_\ell$, including the zero entries on $\mathcal N^\ell_\ell$. The local primal has unique optimal allocation $x_\ell^*$ and optimal load $1$, with $A_\ell x_\ell^*=\one_\ell$:
+\begin{equation}
+ \underset{\rho,x_\ell}{\operatorname{minimize}}\ \rho\qquad\text{subject to}\quad
+ R_\ell x_\ell=\lambda_\ell,\quad A_\ell x_\ell\le\rho\one_\ell,\quad x_\ell\ge0 .\tag{6.2}
+\end{equation}
+The local workload and server rows $(y^\ell,z^\ell)$ are the unique optimal solution of
+\begin{equation}
+ \underset{\widetilde y^\ell,\widetilde z^\ell}{\operatorname{maximize}}\ \widetilde y^\ell\cdot\lambda_\ell
+ \qquad\text{subject to}\quad
+ \widetilde y^\ell R_\ell\le\widetilde z^\ell A_\ell,\quad
+ \widetilde z^\ell\cdot\one_\ell=1,\quad \widetilde z^\ell\ge0 .\tag{6.3}
+\end{equation}
+The dual variables have $\mathbb I_\ell$ and $\mathbb K_\ell$ coordinates respectively. At the optimum,
+\[
+ y^\ell>0,\qquad z^\ell>0,\qquad y^\ell H^\ell=z^\ell B^\ell,\qquad
+ y^\ell J^\ell_\ell<z^\ell N^\ell_\ell .
+\]
+The last comparison is over the internal non-basic columns. The local reversible space satisfies $y^\ell\in\mathcal R_\ell^\perp$, with
+\begin{equation}
+ \mathcal R_\ell=\{R_\ell x_\ell:K_\ell x_\ell=0,\ x_\ell\in\R^{\mathbb B_\ell+\mathbb N^\ell_\ell}\},\qquad
+ K_\ell=\begin{pmatrix}B^\ell&N^\ell_\ell\\0&-I^\ell\end{pmatrix},\tag{6.4--6.5}
+\end{equation}
+where $I^\ell$ is the $\mathbb N^\ell_\ell$-dimensional identity matrix.
+
+Augment $y^\ell,z^\ell$ to system-wide rows $\widehat y^\ell,\widehat z^\ell$. In buffer and server block $m$, respectively,
+\begin{equation}
+ (\widehat y^\ell)_{\mathcal I_m}=\begin{cases}y^\ell&m=\ell,\\0&m\ne\ell,\end{cases}
+ \qquad
+ (\widehat z^\ell)_{\mathcal K_m}=\begin{cases}z^\ell&m=\ell,\\0&m\ne\ell.\end{cases}\tag{6.6, 6.8}
+\end{equation}
+The $\widehat y^\ell$ form a basis for $\mathcal R^\perp$. Fix $c\in\R_+^{\mathbb L}$ with $c_\ell>0$ for every $\ell\in\mathcal L$. Section 7 uses the following fixed row-scaled matrices from Lemma 6.5, suppressing the superscript $c$:
+\begin{align*}
+ M=M^c&=\bdiag(c_1y^1,\ldots,c_{\mathbb L}y^{\mathbb L}),& M_{\ell i}&=c_\ell\widehat y_i^\ell,\\
+ \Pi^c&=\bdiag(c_1z^1,\ldots,c_{\mathbb L}z^{\mathbb L}),& (\Pi^c)_{\ell k}&=c_\ell\widehat z_k^\ell .
+\end{align*}
+\begin{equation}
+ G=G^c=[\Pi^c\mid\Pi^cN-M^cJ]\in\R^{\mathbb L\times\mathbb P},\qquad MR=GK .\tag{6.15, 4.3}
+\end{equation}
+For $c=\one$ these are (6.7), (6.9) and (6.10). The normalization in (6.3) applies to the local dual solution before scaling. The identity $(\Pi^c)B=MH$ gives $GK=[(\Pi^c)B\mid MJ]=MR$. For the fixed $M$, surjectivity of $K$ in Lemma 3.1 determines $G$ from this identity, although the opening sentence of page 22 describes the choice of $G$ as usually nonunique.
+
+Equations (6.12)--(6.14) partition the columns as $G=[\Upsilon^0\mid\Upsilon^1\mid\cdots\mid\Upsilon^{\mathbb L}]$. Here $\Upsilon^0=\Pi^c$ contains the idle-time columns, and $\Upsilon^\ell$ contains the non-basic columns consuming from $\mathcal T_\ell$, grouped by processing tree $m$. For the selected scaling, row $s$ in group $m$ of $\Upsilon^\ell$ is
+\[
+ \mathbf 1_{\{s=m\}}c_m z^m N^\ell_m-\mathbf 1_{\{s=\ell\}}c_\ell y^\ell J^\ell_m,\qquad s,\ell,m\in\mathcal L .
+\]
+In particular, with $G^d$ denoting column $d$ and $e_m$ the $m$th standard basis vector of $\R^{\mathbb L}$,
+\begin{align*}
+ G^k&=c_m\widehat z^m_k e_m &&(k\in\mathcal K_m),\\
+ G^{\mathbb K+j-\mathbb B}&=c_m\widehat z^m_{k(j)}e_m-c_\ell\mu_j\widehat y^\ell_{i(j)}e_\ell
+ &&(j\in\mathcal N^\ell_m).
+\end{align*}
+Thus an internal non-basic column is strictly positive in its own row and zero elsewhere. An external non-basic column is positive in its processing row and negative in its consumption row. The offset $\mathbb K+j-\mathbb B$ places global activity $j$ among the last $\mathbb N$ columns of $G$.
+
+\section*{Holding cost and continuous selection}
+Assumption 6.1 fixes
+\begin{equation}
+ f(q)=h\cdot q\quad(q\in\R_+^{\mathbb I}),\qquad h=(h_1,\ldots,h_{\mathbb I})',\qquad h_i>0\quad(i\in\mathcal I).\tag{6.16}
+\end{equation}
+For the selected $M$, Lemma 6.3, Theorem 6.1 and Remark 6.1 give
+\begin{align}
+ \mathcal W&=M\R_+^{\mathbb I}=\R_+^{\mathbb L},\notag\\
+ g(w)&=\inf\{f(q):Mq=w,\ q\in\R_+^{\mathbb I}\}\tag{4.4}\\
+ &=\min\{h\cdot q:Mq=w,\ q\in\R_+^{\mathbb I}\}=\kappa\cdot w,\qquad w\in\mathcal W,\tag{6.17--6.18}\\
+ \kappa_\ell&=\min_{i\in\mathcal I_\ell}\frac{h_i}{c_\ell\widehat y_i^\ell}>0,\qquad \ell\in\mathcal L .\tag{6.19, scaled}
+\end{align}
+For each $\ell$ fix any $i_\ell^*\in\mathcal I_\ell$ attaining that minimum. Since $(Mq)_\ell=c_\ell\widehat y^\ell\cdot q$, the continuous selection $\phi(w)=q^*(w)$ is given, for every $w\in\mathcal W$ and $\ell\in\mathcal L$, by
+\begin{equation}
+ q^*_{i_\ell^*}(w)=\frac{w_\ell}{c_\ell\widehat y^\ell_{i_\ell^*}},\qquad
+ q^*_i(w)=0\quad(i\in\mathcal I_\ell\setminus\{i_\ell^*\}).\tag{6.20, scaled}
+\end{equation}
+This realizes Assumption 4.1: $g:\mathcal W\to\R_+$ is continuous, its infimum is attained for each $w$, and $\phi:\mathcal W\to\R_+^{\mathbb I}$ is continuous with $M\phi(w)=w$ and $f(\phi(w))=g(w)$.
+
+\section*{External activities and the selected reduced columns}
+Definition 7.1 adds to $\mathcal G$ the undirected edges of the external non-basic activities:
+\[
+ \mathcal N^{\mathrm{ext}}=\bigcup_{\substack{\ell,m\in\mathcal L\\\ell\ne m}}\mathcal N^\ell_m,\qquad
+ \mathbb N^{\mathrm{ext}}=|\mathcal N^{\mathrm{ext}}|,\qquad
+ E(\mathcal H)=\mathcal B\cup\mathcal N^{\mathrm{ext}} .
+\]
+The nodes of $\mathcal H$ are the buffers and servers, and edges are identified by activity. Assumption 7.1 requires both
+\[
+ \mathbb N^{\ell,p}\le\mathbb N^\ell_\ell+1\quad(\ell\in\mathcal L),\qquad \mathcal H\text{ is connected} .
+\]
+For $j\in\mathcal N^{\mathrm{ext}}$, define $t_c(j),t_p(j)$ by $i(j)\in\mathcal I_{t_c(j)}$, $k(j)\in\mathcal K_{t_p(j)}$. Then
+\[
+ a_c(\ell)=\{j\in\mathcal N^{\mathrm{ext}}:t_c(j)=\ell\},\qquad
+ a_p(\ell)=\{j\in\mathcal N^{\mathrm{ext}}:t_p(j)=\ell\}.
+\]
+The set $a_c(\ell)$ may be empty or contain several activities. The set $a_p(\ell)$ contains at most one activity. As in the source, its sole member is also denoted $a_p(\ell)$ whenever it exists. Connectedness and the processing bound imply $\mathbb L-1\le\mathbb N^{\mathrm{ext}}\le\mathbb L$. For each $\ell$, choose a server $k_\ell^*\in\mathcal K_\ell$ that can serve the selected buffer $i_\ell^*$ by a basic activity, so $i(j)=i_\ell^*$ and $k(j)=k_\ell^*$ for some $j\in\mathcal B_\ell$.
+
+Definition 7.2 specifies $\widehat G=\widetilde G\in\R^{\mathbb L\times\mathbb L}$, hence $\mathbb D=\mathbb L$ in Definitions 4.7--4.8.
+
+\paragraph{Case I.} If $\mathbb N^{\mathrm{ext}}=\mathbb L$, $\mathcal H$ contains a loop and each $a_p(\ell)$ is a singleton. The columns are
+\[
+ \widetilde G^\ell=G^{\mathbb K+a_p(\ell)-\mathbb B},\qquad 1\le\ell\le\mathbb L .
+\]
+\paragraph{Case II.} If $\mathbb N^{\mathrm{ext}}=\mathbb L-1$, $\mathcal H$ is a tree. Convention 7.1 numbers the unique tree with $a_p(\ell)=\varnothing$ last, so $a_p(\mathbb L)=\varnothing$. The columns are
+\[
+ \widetilde G^\ell=G^{\mathbb K+a_p(\ell)-\mathbb B}\quad(1\le\ell\le\mathbb L-1),\qquad
+ \widetilde G^{\mathbb L}=G^{k_{\mathbb L}^*} .
+\]
+Each selected external column $\widetilde G^\ell$ has a positive entry in row $\ell$, a negative entry in row $t_c(a_p(\ell))$, and zeros in every other row. The selected idle-time column in Case II has only its positive entry in row $\mathbb L$. In both cases Remark 7.2 and Assumption 7.2 give
+\begin{gather}
+ \widetilde G=\widetilde G^++\widetilde G^-,\qquad
+ \widetilde G^+=\operatorname{diag}(\widetilde G^1_1,\ldots,\widetilde G^{\mathbb L}_{\mathbb L}),\qquad
+ \widetilde G^\ell_\ell>0\quad(\ell\in\mathcal L),\tag{7.1}\\
+ (\widetilde G^-)_{\ell\ell}=0,\qquad (\widetilde G^-)_{\ell m}\le0\quad(\ell\ne m),\qquad
+ \kappa\cdot\widetilde G^\ell>0\quad\text{for every }\ell\in\mathcal L .\notag
+\end{gather}
+Each column has at most one negative entry. The strict cost inequality is a hypothesis on the fixed data of the selected formulation.
+
+\section*{Cone equality and correspondence of controls}
+For an $\mathbb L\times\mathbb D$ matrix $H$, $1\le\mathbb D\le\mathbb P$, its column cone is
+\[
+ \mathcal C(H)=\{v\in\R^{\mathbb L}:v=Hu,\ u\in\R_+^{\mathbb D}\}
+ =\left\{\sum_{d=1}^{\mathbb D}u_dH^d:u_d\in[0,\infty)\right\}.
+\]
+For Definition 7.2, Theorem 7.1 gives $\mathcal C(\widetilde G)=\mathcal C(G)$. To express the link in Lemma 4.1, let $\widetilde U$ be an admissible full workload control. It is $\mathbb P$-dimensional, adapted and componentwise nondecreasing, with $\widetilde U(0)\ge0$ and $\widetilde W(t)=\widetilde\xi(t)+G\widetilde U(t)\in\mathcal W$ for all $t\ge0$ almost surely. Its $\widetilde\xi$ has the Brownian statistics in Definition 4.7. The first $\mathbb K$ control coordinates represent idleness and the last $\mathbb N$ represent allocations to non-basic activities. For each full column choose $u^d\in\R_+^{\mathbb L}$ with $G^d=\widetilde G u^d$. On the same space,
+\begin{equation}
+ \widehat U=\sum_{d=1}^{\mathbb P}u^d\widetilde U_d,\qquad
+ \widetilde G\widehat U=G\widetilde U,\qquad
+ \widehat\xi=\widetilde\xi,\qquad \widehat W=\widetilde W .\tag{4.6}
+\end{equation}
+This is the displacement identity of Lemma 4.1. The first line of the proof of Theorem 4.2 prints $\widetilde G\widetilde U=\widehat G\widehat U$ before using $G\widetilde U=\widehat G\widehat U$ in its state equation.
+
+On corresponding controls, the full workload cost in (4.5) satisfies $\check J(\widetilde U)=\mathbf E[\int_0^\infty e^{-\gamma t}g(\widetilde W(t))\,dt]=\widehat J^{\widetilde G}(\widehat U)$. With Assumption 4.1 realized by (6.18)--(6.20), Theorems 4.1--4.2 identify the optimal values $\widehat J^{*,\widetilde G}=\check J^*=\widetilde J^*$, where $\widetilde J^*$ is the Brownian control problem value.
+
+For an optimal $\widehat U^*$, Theorem 7.2 states the full-control assignment in the following printed form, for $1\le d\le\mathbb P$:
+\[
+ \widetilde U_d^*=\begin{cases}
+ \widehat U_\ell^*,&G^d=\widetilde G^\ell\text{ for some }\ell,\\
+ 0,&G^d\text{ is not a column of }\widetilde G .
+ \end{cases}
+\]
+The paragraph preceding the theorem describes copying the controls into the retained column positions and setting discarded coordinates to zero. The displayed equality test can also match a discarded column if its entries equal those of the retained idle-time column. Definition 7.2 identifies that retained position by the server $k_{\mathbb L}^*$.
+\section*{Finite renewal network, separately evaluated}
+For each member \(r=r_0+n\), \(n\in\mathbb Z_+\), of the input rate sequence, the
+initially empty network satisfies (2.7)--(2.17). \(T_j(s)\) is cumulative effort
+of its associated server, starts at zero, is measurable, Lipschitz with
+constant one and nondecreasing. \(I(s)=s{\bf1}-AT(s)\) starts at zero and is
+continuous and nondecreasing. \(Q(s)=E^r(s)-CS^r(T(s))\ge0\) counts jobs in
+system, including service. Processing respects job availability and capabilities.
+The source does not impose a separate nonanticipation condition on all controls
+(p.~15). For each finite \(r\), minimize
+\(E\int_0^\infty e^{-\gamma t} h\cdot Q(r^2t)/r\,dt\), (3.12)--(3.13).
+The finite-instance bounds below use the specified iid independent two-point
+laws, not the Brownian approximation. For a standardized second moment \(1+v\)
+the two standardized durations are \(1/2,1+2v\), with probabilities
+\(4v/(1+4v),1/(1+4v)\); divide by the applicable indexed rate.
+The benchmark rates are limit plus offset divided by \(r\);
+\(r_0=1+\max|\mathrm{offset}|/\mathrm{limit}\) over all rates.
+
+Set \(\delta=\gamma/r^2\) and \(b(x)=\max(1-x,2^{-\lceil2x\rceil})\le e^{-x}\).
+For class \(i\) let \(a_i,A_i\) be its shortest and longest interarrival;
+for its capable activities \(j\), let \(s_j,S_j\) be their shortest and longest
+service. On the event that the first class arrival is short and the first
+service at every capable activity is long, no completion from this class can
+occur before \(D_i=\min_j S_j\) in physical time, since \(T_j(s)\le s\).
+From \(a_i\) to \(D_i\) there is at least one class job if \(D_i>a_i\).
+The event probability \(P_i\) is the product of the independent specified
+masses. Thus every feasible control incurs at least
+\(\sum_i h_i P_i (D_i-a_i)^+ b(\delta D_i)/r^3\) expected scaled holding cost.
+The events across classes need not be disjoint because cost adds by class.
+
+For a feasible upper policy, scan activities in supplied order and select an
+activity whenever neither its server nor its class already has a selection.
+Each selected server serves that class in arrival order whenever possible.
+Others idle. For each class \(i\) define \(\bar\phi_i=E[1/(1+\delta U_i)]<1\)
+from the interarrival law. Summing discounted arrival epochs gives upper bound
+\(\bar\phi_i/(1-\bar\phi_i)\) since each epoch is a sum of iid interarrivals.
+For a selected activity \(j\), the \(k\)-th FIFO completion occurs by
+\(A_i+S_j+(k-1)\max(A_i,S_j)\), by induction on the FIFO completion recursion.
+The resulting lower bound on discounted completion credits is
+\(L_i=b(\delta(A_i+S_j))/(1-b(\delta\max(A_i,S_j)))\); take zero for unserved classes.
+Integrating each unit of population from arrival to departure using physical
+time gives the feasible policy upper bound
+\(\sum_i h_i[\bar\phi_i/(1-\bar\phi_i)-L_i]/(r\gamma)\).
+For each network the main table uses the first index \(n=0\) with \(r=r_0>0\).
+The same intact network is additionally solved at indices 1, 10 and 1000;
+the solver accepts any nonnegative integer \(n\) in the supplied sequence. This physical-system
+interval and the separate Section~7 diffusion interval have different domains.
+No finite optimality, convergence rate, or proof of Conjecture~8.1 is claimed.
+
+\end{document}

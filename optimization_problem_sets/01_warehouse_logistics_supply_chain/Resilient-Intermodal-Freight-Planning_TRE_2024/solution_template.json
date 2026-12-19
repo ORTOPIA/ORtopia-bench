@@ -1,0 +1,21 @@
+{
+  "decisions": {
+    "first_stage_cost": null,
+    "fleet": [],
+    "objective": null,
+    "preparedness": {},
+    "scenario_solutions": []
+  },
+  "instance_sha256": "14e83b1f4d3accfc778ab2db801a74731727a7de450936238b1014d850c7c3df",
+  "instructions": {
+    "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
+    "native_decisions": {
+      "en": "Fill the native fields for the complete solution. Empty arrays or objects denote structures sized from the selected input.",
+      "zh": "填写本题的完整决策。数组或对象的长度、实体编号等取自当前实例。"
+    },
+    "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
+  },
+  "problem_id": "P0199",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,bm}
+\begin{document}
+
+\section*{Outer deterministic black-box global minimization}
+\[
+  \min_{\bm{x}\in\mathbb{A}} f(\bm{x}).
+\]
+The decision is the continuous design vector \(\bm{x}\). The application supplies the feasible domain \(\mathbb{A}\subseteq\mathbb{R}^{d}\), and \(f\colon\mathbb{A}\to\mathbb{R}\) is the true objective. Section~2.1 assumes that the function defining \(\mathbb{A}\) is easy to evaluate and that projection from \(\mathbb{R}^{d}\) to a nearest point in \(\mathbb{A}\) can be performed quickly.
+
+\paragraph{Evaluation interface.}
+Each expensive evaluation is deterministic. In the paper's notation, completed evaluations give
+\[
+  y^{(i)}=f(\bm{x}^{(i)}),\qquad \bm{x}^{(i)}\in\mathbb{A},\qquad i=1,\ldots,n.
+\]
+The query returns only this scalar value. Gradients and Hessians are unavailable through the query interface. Sections~2.2--2.3 use the records
+\[
+  \bm{x}^{(1:n)}=(\bm{x}^{(1)},\ldots,\bm{x}^{(n)}),\qquad
+  \bm{y}^{(1:n)}=(y^{(1)},\ldots,y^{(n)}).
+\]
+The recorded points \(\bm{x}^{(1:n)}\) are required to be distinct, and \(n=0\) when no previous values are available. Several points may be evaluated simultaneously. In the synchronous setting, \(q\geq 1\) is the number of evaluations in a batch, with \(q=1\) for sequential evaluation.
+
+\paragraph{Gaussian-process prior for the search.}
+In Section~2.2 the Bayesian model treats \(f\) as drawn by nature before any evaluations. Its prior is specified by the mean function \(\mu\colon\mathbb{A}\to\mathbb{R}\) and the positive semidefinite covariance function \(k\colon\mathbb{A}\times\mathbb{A}\to\mathbb{R}\):
+\[
+  f\sim\mathcal{GP}(\mu,k).
+\]
+For a collection \(\bm{X}:=(\bm{x}_1,\ldots,\bm{x}_q)\) with \(\bm{x}_i\in\mathbb{A}\) for \(i=1,\ldots,q\), write \(f(\bm{X})=(f(\bm{x}_1),\ldots,f(\bm{x}_q))\). The joint prior is
+\begin{equation}
+  f(\bm{X})\sim\mathcal{N}(\bm{\mu}^{(0)},\bm{\Sigma}^{(0)}),
+  \tag{1}
+\end{equation}
+where
+\[
+  \bm{\mu}^{(0)}_i=\mu(\bm{x}_i),\qquad
+  \bm{\Sigma}^{(0)}_{ij}=k(\bm{x}_i,\bm{x}_j),\qquad i,j\in\{1,\ldots,q\}.
+\]
+The optional empirical-Bayes discussion on p.~5 prints ``parameters specifying \(m\) and \(k\)''. The mean in the defining prior and Eq.~(1) is \(\mu\).
+
+\paragraph{Finite-query interpretation.}
+The displayed minimum is the published outer objective. The catalogue task takes this objective with the paper's limited evaluation budget and value-only access to the realized \(f\). The search aims to find a high-quality approximate design. The paper's inner optimization chooses the next evaluation locations, and its one-step Bayesian criterion concerns that choice. Section~5.1 reports empirical performance using the best solutions found. Giving the optimizer the analytic expression for a fixed test function would supply additional information beyond the query interface.
+
+\paragraph{Benchmark reporting note.}
+Section~5.1 prints \(\mathrm{regret}=f^*-\text{best solution so far}\). If \(f^*\) is the global minimum value and the second term is the best observed objective value, this difference is nonpositive, which conflicts with the real \(\log_{10}(\mathrm{regret})\) plotted in the figures. The printed expression concerns benchmark reporting.
+
+\end{document}

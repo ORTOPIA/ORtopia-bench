@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Unrestricted distorted transport for Example 2}
+\[
+\begin{aligned}
+\text{minimize over }\pi\quad & \int_0^2 h\!\left(\pi\bigl(\{(x,y)\in I\times I:x+y>z\}\bigr)\right)\,\mathrm{d}z \\
+\text{subject to}\quad & \pi\in\Pi(I\times I), \\
+& \pi(A\times I)=\lambda(A) && \text{for every }A\in\mathcal B(I), \\
+& \pi(I\times B)=\lambda(B) && \text{for every }B\in\mathcal B(I).
+\end{aligned}
+\]
+
+\paragraph{Fixed marginals, cost, and coupling.}
+The fixed data in Example~2 are
+\[
+I=[0,1],\qquad \mu=\nu=\lambda=U[0,1],\qquad
+\lambda(A)=\int_A\mathrm{d}x\quad\text{for every }A\in\mathcal B(I).
+\]
+The cost is \(c:\mathbb R^2\to\mathbb R\), with \(c(x,y)=x+y\) for all \((x,y)\in\mathbb R^2\). For a Polish space \(S\), \(\Pi(S)\) denotes all Borel probability measures on \((S,\mathcal B(S))\); the square is equipped with \(\mathcal B(I)\otimes\mathcal B(I)\). The displayed probability-measure and marginal rows define the paper's transport-plan set \(\Pi(\mu,\nu)\) on this square. In the paper's real-line setting, any joint law with these marginals assigns mass zero to \((\mathbb R\setminus I)\times\mathbb R\) and to \(\mathbb R\times(\mathbb R\setminus I)\), so restriction to the square removes no coupling.
+
+\paragraph{Fixed distortion.}
+The paper denotes by \(\mathcal H\) the set of nondecreasing functions \(h:[0,1]\to[0,1]\) satisfying \(h(0)=1-h(1)=0\). In Example~2 the continuous inverse-S-shaped distortion and its inflection point are fixed as
+\[
+h(t)=
+\begin{cases}
+2t-2t^2, & t\in[0,0.5],\\
+1-2t+2t^2, & t\in[0.5,1],
+\end{cases}
+\qquad p=0.5.
+\]
+The two printed branches agree at \(t=0.5\). This \(h\) is strictly concave on \((0,p)\) and strictly convex on \((p,1)\).
+
+\paragraph{Distorted expectation and its use in the objective.}
+On the fixed atomless probability space \((\Omega,\mathcal A,\mathbb P)\), let \(\mathcal X\) be the set of bounded random variables. For \(h\in\mathcal H\), the distorted expectation \(\mathcal E^h:\mathcal X\to\mathbb R\) is defined, for \(Z\in\mathcal X\), by
+\begin{equation}
+\mathcal E^h[Z]=\int_0^\infty h\bigl(\mathbb P(Z>z)\bigr)\,\mathrm{d}z
++\int_{-\infty}^0\bigl(h\bigl(\mathbb P(Z>z)\bigr)-1\bigr)\,\mathrm{d}z.
+\tag{2}
+\end{equation}
+For \(Z\geqslant 0\) almost surely, this reduces to
+\[
+\mathcal E^h[Z]=\int_0^\infty h\bigl(\mathbb P(Z>z)\bigr)\,\mathrm{d}z.
+\]
+The opening block is the joint-law specialization of the published objective \(\mathcal E^h[c(X,Y)]\) in (9), using \(\mathcal E=\mathcal E^h\) in the additive block (10), with \(X\overset{d}{\sim}\mu\) and \(Y\overset{d}{\sim}\nu\). If \(\pi\) is the law of \((X,Y)\), then
+\[
+\mathbb P(X+Y>z)=\pi\bigl(\{(x,y)\in I\times I:x+y>z\}\bigr),\qquad z\in\mathbb R.
+\]
+Since \(0\leqslant X+Y\leqslant 2\) almost surely, the nonnegative specialization applies, and the integrand vanishes for \(z\geqslant 2\) by \(h(0)=0\). Thus the finite integral in the opening block is exact, not a sample approximation.
+
+\paragraph{Scope of the published comparison.}
+Example~2 does not print a separate optimization block or solve this unrestricted instance. For the standard-uniform pairs \((X,Y)\) and \((X',Y')\) with copulas \(C^{\pm}_{0.5}\) and \(C^*\), respectively, Figure~5 and the accompanying text give the comparison
+\[
+\mathcal E^h[X+Y]\approx 0.9167
+>\mathcal E^h[X'+Y']\approx 0.9087.
+\]
+The paper explicitly omits the detailed computation. The latter number is the reported rounded value of a feasible coupling, not a proved minimum. The optimality statement for \(C^{\pm}_{0.5}\) in Proposition~3 is restricted to copulas \(C\) satisfying \(C(0.5,0.5)=0.5\); this equality is not a constraint in the opening block. The labor-matching example in Section~8 instead maximizes a range-average quality and does not solve the selected minimization.
+\end{document}

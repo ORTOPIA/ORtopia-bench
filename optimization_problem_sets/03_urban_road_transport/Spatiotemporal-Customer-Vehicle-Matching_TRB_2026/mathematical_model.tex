@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks
+\begin{document}
+\section*{Continuum optimal control of spatiotemporal random bipartite matching}
+\begin{align}
+ \min_{\mathbf u(\cdot)}\quad & \phi[\mathbf x(\mathcal T)]+\int_0^{\mathcal T}\mathcal L[\mathbf x(t),\mathbf u(t)]\,\mathrm dt \tag{33}\\
+ \text{subject to}\quad & (30),\ (34)\text{--}(36),\notag\\
+ & \frac{1}{\lambda_z(t)V_z}\leq\tau(t)\leq\mathcal T,\qquad 0\leq r_z(t)\leq 1,
+ \qquad \forall z\in Z,\ t\in[0,\mathcal T]. \tag{37}
+\end{align}
+The pooling interval $\tau(t)$ is shared across all zones. Its lower bound applies in each zone so that at least one demand arrival is expected there during a pooling interval. Each demand vertex has the maximum matching radius of its own zone.
+
+\subsection*{Data, state and controls}
+The region lies in a $D$-dimensional $L^p$ space, with distance unit $\mathrm{du}$ and time unit $\mathrm{tu}$. The fixed partition is $Z=\{1,\ldots,|Z|\}$, with zone volumes $V_z$ in $\mathrm{du}^D$. The zones are approximately round, approximately homogeneous internally, and large enough to contain at least a few vertices of each type. The continuum approximation assumes that vertex densities vary slowly over space and time. Units are chosen so that the mean vehicle travel speed is $1\,\mathrm{du}/\mathrm{tu}$, making mean deadheading time numerically equal to expected matching distance.
+
+On the planning horizon $[0,\mathcal T]$, demand and supply arrive independently according to spatially homogeneous Poisson processes within each zone $z$, with given time-dependent rates $\lambda_z(t)$ and $\mu_z(t)$, respectively, per unit volume per unit time. The state components $m_z(t)$ and $n_z(t)$ are the mean densities of demand vertices and available supply vertices, respectively, per unit volume. The initial data and the assumed supply--demand ordering are
+\[
+ (m_z(0),n_z(0))\ \text{given for every }z\in Z,\qquad
+ n_z(t)\geq m_z(t)\quad \forall z\in Z,\ t\in[0,\mathcal T].
+\]
+The state, control and local parameter profile are
+\begin{align*}
+ \mathbf x(t)&=[m_1(t),\ldots,m_{|Z|}(t),n_1(t),\ldots,n_{|Z|}(t)]^T,\\
+ \mathbf u(t)&=[\tau(t),r_1(t),\ldots,r_{|Z|}(t)]^T,\\
+ \chi_z(t)&=(m_z(t),n_z(t),r_z(t),V_z),\qquad z\in Z,\quad t\in[0,\mathcal T].
+\end{align*}
+Here $r_z(t)$ is a dimensionless proportion of the radius of a hyper-ball of volume $V_z$. The trajectories $\tau(\cdot)$ and $r_z(\cdot)$, $z\in Z$, are chosen jointly.
+
+\subsection*{Costs and density dynamics}
+The terminal penalty counts all leftover demand and supply vertices. The three terms in the running cost represent travel to matched demand, waiting by new demand, and further waiting by unmatched demand, respectively.
+\begin{align}
+ \phi[\mathbf x(\mathcal T)]
+ &=\sum_{z\in Z}[m_z(\mathcal T)+n_z(\mathcal T)]V_z,\tag{34}\\
+ \mathcal L[\mathbf x(t),\mathbf u(t)]
+ &\approx\sum_{z\in Z}\left\{
+ \frac{m_z(t)\,p[\chi_z(t)]\,d[\chi_z(t)]}{\tau(t)}
+ +\lambda_z(t)\frac{\tau(t)}{2}
+ +m_z(t)\bigl[1-p[\chi_z(t)]\bigr]\right\}.\tag{35}
+\end{align}
+Both state equations remove the same density of matched pairs per unit time:
+\begin{equation}
+ \begin{aligned}
+ \dot m_z(t)&=\lambda_z(t)-\frac{p[\chi_z(t)]\,m_z(t)}{\tau(t)},\\
+ \dot n_z(t)&=\mu_z(t)-\frac{p[\chi_z(t)]\,m_z(t)}{\tau(t)},
+ \end{aligned}
+ \qquad \forall z\in Z,\ t\in[0,\mathcal T].\tag{36}
+\end{equation}
+
+\subsection*{Local matching relations used in the control problem}
+At a fixed time, write $\chi_z=(m_z,n_z,r_z,V_z)$ and $\boldsymbol\chi=(\chi_1,\ldots,\chi_{|Z|})$. Matching takes place across the region. For zones with sufficiently many neighbors and unbalanced demand and supply in surrounding zones, the paper approximates the zonal matching distance $d_z(\boldsymbol\chi)$ by the within-zone distance $d_z^l(\boldsymbol\chi)$. It uses the homogeneous matching functions at the local profile for both distance and probability:
+\begin{equation}
+ d_z(\boldsymbol\chi)\approx d(\chi_z),\qquad
+ p_z(\boldsymbol\chi)\approx p(\chi_z),\qquad \forall z\in Z.\tag{28}
+\end{equation}
+Here $p(\chi_z)$ is the probability of a successful match for a demand vertex, and $d(\chi_z)$ is the expected distance per successfully matched vertex. For every $z\in Z$ and $t\in[0,\mathcal T]$, the two rows of the local estimate are
+\begin{align}
+ p[\chi_z(t)]\approx{}&\frac{1}{m_z(t)V_z}\sum_{i=1}^{m_z(t)V_z}\Biggl[
+ \sum_{k=1}^{i}\left(\frac{i-1}{n_z(t)V_z}\right)^{k-1}
+ \left(1-\frac{i-1}{n_z(t)V_z}\right)
+ I_{r_z^D(t)}\bigl(k,n_z(t)V_z-k+1\bigr)\notag\\
+ &\hspace{30mm}+\left(\frac{i-1}{n_z(t)V_z}\right)^i
+ I_{r_z^D(t)}\bigl(i,n_z(t)V_z-i+1\bigr)\Biggr],\notag\\[3pt]
+ d[\chi_z(t)]\approx{}&
+ \frac{\bigl(\Gamma(D/p+1)\bigr)^{1/D}}
+ {2\Gamma(1/p+1)\,m_z(t)V_z^{1-1/D}}
+ \sum_{i=1}^{m_z(t)V_z}\Biggl[
+ \sum_{k=1}^{i}\left(\frac{i-1}{n_z(t)V_z}\right)^{k-1}
+ \left(1-\frac{i-1}{n_z(t)V_z}\right)\notag\\
+ &\hspace{24mm}\cdot
+ \frac{\mathrm B\bigl(r_z^D(t);k+1/D,n_z(t)V_z-k+1\bigr)}
+ {\mathrm B\bigl(r_z^D(t);k,n_z(t)V_z-k+1\bigr)}\notag\\
+ &\hspace{12mm}+\left(\frac{i-1}{n_z(t)V_z}\right)^i
+ \frac{\mathrm B\bigl(r_z^D(t);i+1/D,n_z(t)V_z-i+1\bigr)}
+ {\mathrm B\bigl(r_z^D(t);i,n_z(t)V_z-i+1\bigr)}\Biggr].\tag{30}
+\end{align}
+The upper summation limit in (30) is the mean count $m_z(t)V_z$. The paper gives no convention for a nonintegral upper limit. At the allowed endpoint $r_z(t)=0$, both incomplete beta functions in each distance ratio vanish, and the paper gives no value for the ratio there. Equations (30) and (37) likewise supply no separate rule for a zero density or arrival rate appearing in a denominator.
+
+\subsection*{Rank weights, radius scale and conditional distance}
+In the unit-volume homogeneous hyper-ball of Section~2.1, $m$ and $n$ denote counts of uniformly distributed demand and supply vertices, with $n\geq m$. Let $X$ be the optimal matching distance of a randomly selected demand vertex before radius truncation, $X_k$ its distance to the $k$-th nearest supply vertex, and $P(k)$ the probability of matching to that rank. The unit-volume CDF and moment formulas and their defining quantities are
+\begin{align}
+ F_X(x)&\approx\sum_{k=1}^{m}P(k)F_{X_k}(x)
+ =\sum_{k=1}^{m}P(k)I_{(x/R)^D}(k,n-k+1),\tag{1}\\
+ \mathbb E[X^M]&\approx\sum_{k=1}^{m}P(k)\,\mathbb E[X_k^M],\tag{2}\\
+ P(k)&=\frac{1}{m}\left[\left(\frac{k-1}{n}\right)^{k-1}
+ +\sum_{i=k+1}^{m}\left(\frac{i-1}{n}\right)^{k-1}
+ \left(1-\frac{i-1}{n}\right)\right],\qquad k=1,\ldots,m,\tag{3}\\
+ \mathbb E[X_k^M]&=R^M\frac{\Gamma(n+1)}{\Gamma(n+1+M/D)}
+ \frac{\Gamma(k+M/D)}{\Gamma(k)},\qquad k=1,\ldots,m,\tag{4}\\
+ R&=\frac{\bigl(\Gamma(D/p+1)\bigr)^{1/D}}{2\Gamma(1/p+1)}.\tag{5}
+\end{align}
+Here $M$ is the moment order and $R$ is the unit-volume hyper-ball radius. The $p$ in (5) is the exponent of the spatial metric $L^p$. The special functions used in (1)--(5) and (30) are
+\begin{align*}
+ I_z(a,b)&=\frac{\mathrm B(z;a,b)}{\mathrm B(a,b)}, &
+ \mathrm B(z;a,b)&=\int_0^z t^{a-1}(1-t)^{b-1}\,\mathrm dt,\\
+ \mathrm B(a,b)&=\int_0^1 t^{a-1}(1-t)^{b-1}\,\mathrm dt
+ =\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}, &
+ \Gamma(z)&=\int_0^\infty t^{z-1}e^{-t}\,\mathrm dt.
+\end{align*}
+For a hyper-ball of volume $V>0$, Sections~2.2--2.3 use $m,n$ for densities. The corresponding counts in the rank weights (3) are $mV,nV$. The profile, hyper-ball radius and normalized cutoff are
+\[
+ \chi=(m,n,r,V),\qquad R_V=RV^{1/D},\qquad r\in[0,1].
+\]
+A pair at distance greater than $rR_V$ is infeasible. Thus a demand vertex in zone $z$ at time $t$ has physical cutoff $r_z(t)R_{V_z}=r_z(t)R V_z^{1/D}$. The homogeneous probability is $p(\chi)=\Pr\{X\leq rR_V\}$, estimated by
+\begin{equation}
+ p(\chi)\approx\sum_{k=1}^{mV}P(k)F_{X_k}(rR_V)
+ =\sum_{k=1}^{mV}P(k)I_{r^D}(k,nV-k+1).\tag{15}
+\end{equation}
+The truncation retains the rank weights and gives the rank-specific conditional moment
+\[
+ \mathbb E[X_k^M\mid X_k\leq rR_V]
+ =\frac{\displaystyle\int_0^{rR_V} x^M\,\mathrm dF_{X_k}(x)}{F_{X_k}(rR_V)}.
+\]
+The resulting conditional moment and its first-moment distance formula are
+\begin{align}
+ \mathbb E[X^M\mid X\leq rR_V]
+ &\approx\sum_{k=1}^{mV}P(k)\,\mathbb E[X_k^M\mid X_k\leq rR_V]\notag\\
+ &=\sum_{k=1}^{mV}P(k)
+ \frac{\displaystyle\int_0^{rR_V}x^M\,\mathrm dI_{(x/R_V)^D}(k,nV-k+1)}
+ {I_{r^D}(k,nV-k+1)}\notag\\
+ &=R^M V^{M/D}\sum_{k=1}^{mV}P(k)
+ \frac{\mathrm B(r^D;k+M/D,nV-k+1)}{\mathrm B(r^D;k,nV-k+1)},\tag{16}\\
+ d(\chi)&=R V^{1/D}\sum_{k=1}^{mV}P(k)
+ \frac{\mathrm B(r^D;k+1/D,nV-k+1)}{\mathrm B(r^D;k,nV-k+1)}.\tag{17}
+\end{align}
+At $r=1$ the paper gives $p(\chi)=1$ and the untruncated moment from (2) at the corresponding volume scale.
+
+\subsection*{Epoch relations underlying the continuum approximation}
+At the shared decision epochs $t_i$, $i=0,1,\ldots$, the pooling interval is $\tau(t_i)=t_{i+1}-t_i$, and the radii are $r_z(t_i)$ for $z\in Z$. Equation (36) is the continuum form of the following epoch balances:
+\begin{equation}
+ \begin{aligned}
+ m_z(t_{i+1})&=\lambda_z(t_i)\tau(t_i)+m_z(t_i)-p[\chi_z(t_i)]m_z(t_i),\\
+ n_z(t_{i+1})&=\mu_z(t_i)\tau(t_i)+n_z(t_i)-p[\chi_z(t_i)]m_z(t_i),
+ \end{aligned}
+ \qquad \forall z\in Z.\tag{31}
+\end{equation}
+The interval cost on $[t_i,t_{i+1})$ from which the paper obtains (35) is printed as
+\begin{equation}
+ \sum_{z\in Z}\Bigl\{m_z(t_i)\cdot p[\chi_z(t_i)]\cdot d[\chi_z(t_i)]
+ +\lambda_z(t_i)\frac{\tau^2(t_i)}{2}
+ +m_z(t_i)\cdot\bigl[1-p[\chi_z(t_i)]\cdot\tau(t_i)\Bigr\}.\tag{32}
+\end{equation}
+The opening square bracket before $1$ in (32) has no printed closing bracket. The continuum cost used in (33) has the explicit leftover-demand term $m_z(t)\bigl[1-p[\chi_z(t)]\bigr]$ in (35).
+\end{document}

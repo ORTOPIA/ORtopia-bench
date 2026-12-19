@@ -1,0 +1,21 @@
+{
+  "decisions": {},
+  "instance_sha256": "55300c9309858caf1326fdec61232be7a2051e0efc50c726ef8dce744072750e",
+  "instructions": {
+    "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
+    "model_records": {
+      "en": "Supply each mathematical variable by its solver name and numeric value, including explicit zeroes. Replace {i} in the naming examples with indices from the selected instance; these patterns do not specify valid index combinations.",
+      "name_examples": [
+        "f_cost_{i}",
+        "u_{i}",
+        "x_{i}",
+        "y_{i}"
+      ],
+      "zh": "以模型变量名为键、数值为值，零也要填写。命名示例中的 {i} 表示随实例变化的索引；哪些组合有效取决于当前实例。"
+    },
+    "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
+  },
+  "problem_id": "P0057",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

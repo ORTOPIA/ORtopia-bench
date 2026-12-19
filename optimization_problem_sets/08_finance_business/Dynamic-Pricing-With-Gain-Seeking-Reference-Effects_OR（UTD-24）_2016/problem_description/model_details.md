@@ -1,0 +1,9 @@
+Weekly shelf pricing with a remembered price
+
+A supermarket sets one shelf price each week for a canned-tuna product. Shoppers judge it against a reference price formed from the prices they have seen. A discount relative to that reference attracts a stronger aggregate demand response per unit of price difference than an equally large surcharge. A discount also brings down the reference price for the next week, changing how shoppers will judge the next offer.
+
+The pricing manager knows the base demand intercept b>0, the direct price sensitivity a>0, the gain and loss sensitivities η⁺>η⁻≥0, and a cap U satisfying b/(2a)≤U≤b/(a+η⁻). Each week the manager can post any real price p from zero through U. At reference price r, start with base sales b−ap. If p is below r, add η⁺ times the discount r−p. If p is above r, subtract η⁻ times the surcharge p−r. At equal prices, use base sales. Marginal cost is zero, so weekly profit is the posted price times these sales.
+
+The first reference price r₀ is given in [0,U]. After each week the new reference is αr+(1−α)p, where the fixed memory factor satisfies 0≤α<1. Choose prices for all weeks to maximize total discounted profit. The first week's weight is one, and each subsequent weight equals the preceding weight times a fixed γ in [0,1). When γ is zero, only the first week's profit contributes. An answer gives the maximum from r₀ and a price sequence or rule that attains it.
+
+For a concrete planning case, the paper's rescaled canned-tuna example uses b=581.96, a=569.39, η⁺=2671.2, η⁻=0, U=1, r₀=0.8, α=0 and γ=0.9. Here this week's shelf price becomes next week's reference. These figures can be used directly in the weekly decision above over the infinite horizon.

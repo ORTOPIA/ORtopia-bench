@@ -1,0 +1,21 @@
+# When should a household empty its tank, and how much water should it buy?
+
+A household buys water at the beginning of each day. It seeks a rule for managing its tank indefinitely, starting with a given amount of water and a given number of days since the last flush. The rule must minimize the expected sum of discounted daily costs. Today's cost counts in full. Each later day receives the preceding day's weight multiplied by a fixed nonnegative discount factor smaller than one. A zero factor counts only today's cost.
+
+## What a daily rule must do
+
+At the start of the day, use the current inventory, the elapsed days and any earlier observations to decide whether to empty the whole tank. After making that decision, choose how much water to buy. Both choices must be made before today's demand is known. The household may buy nothing or any amount, including a fractional amount, that fits in the space then available. Emptying the tank creates space for a purchase on the same day. Keeping the water preserves both the stored amount and the elapsed days until the purchase. The capacity is nonnegative. If the initial amount exceeds capacity, the household must empty the tank before buying.
+
+Daily demand is nonnegative, independent from day to day and drawn each day from the same distribution. The household uses as much water as it can up to that demand. Water left over carries into tomorrow. Demand that cannot be met today is lost. The elapsed time is a nonnegative whole number of days. It returns to zero immediately upon a flush and advances by one for the next morning. Buying water or using up the tank does not restart the count. The starting count cannot exceed the prescribed maximum. Flushing is allowed earlier and required upon reaching that maximum. The interval must allow at least one day of operation.
+
+Count four charges each day. Pay the purchase rate on the amount bought, the shortage rate on unmet demand, and the flushing rate on the water actually discarded. Apply the health rate to the amount consumed, using the time since flushing in effect that day. A flush uses the fresh-water rate immediately. All rates are nonnegative. The unit health cost is a function of elapsed time that can stay constant or rise as the tank goes longer between flushes. The printed objective charges a positive amount for a positive shortfall whenever the shortage rate is positive. The source defines the negative part as the smaller of the net surplus and zero, and subtracts that signed quantity times the shortage rate.
+
+## Which data belong to an instance
+
+The water model in Section two point one of Lee and colleagues' *Optimal Policy for Inventory Management with Periodic and Controlled Resets* gives the daily rules on physical pages nine through eleven. It leaves the initial water and age, numerical capacity, deadline, unit costs, exact health schedule and demand distribution unspecified. Water already present on the first morning may have value and may cost money to discard. The expected cost from that morning and the expected cost from a freshly emptied tank are separate quantities.
+
+## What was computed
+
+The supplied results concern ten synthetic cases with exact rational amounts, costs and probabilities. Each case has finitely many possible daily demands. The calculation weighs all their outcomes. It prices a fresh start by following decisions to the next compulsory or voluntary flush, charging for the water discarded then, and using the same fresh-start cost for what follows. The calculation also compares the feasible choices at the given first morning. Purchases remain continuous. For these inputs, a minimizing fill level can always be found among the present inventory and eligible endpoints of intervals aligned with the demand amounts and capacity.
+
+For the one-unit synthetic tank, consider the specified first morning with three quarters of a unit and an age of one day, as well as an empty tank at age zero. Compare the cost of flushing with keeping water whenever both are allowed, and include all feasible purchase amounts. Give the two expected discounted costs separately. The paper’s numerical illustration uses a separate continuous demand distribution.

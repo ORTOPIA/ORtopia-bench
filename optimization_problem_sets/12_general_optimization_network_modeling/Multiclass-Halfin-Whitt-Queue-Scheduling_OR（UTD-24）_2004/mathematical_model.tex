@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs}
+\title{Halfin--Whitt diffusion control for multiclass scheduling}
+\author{Formulation of J. Michael Harrison and Assaf Zeevi (2004)}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Discounted diffusion control problem}
+For each initial state $x\in\mathbb R^m$, the decision is a stationary Markov scheduling policy $\pi$. Its objective is
+\begin{align}
+ V(x)&=\inf_{\pi\in\Pi}\mathscr J(x,\pi), \tag{20}\\
+ \mathscr J(x,\pi)&=\mathbb E_x^\pi\!\left\{\int_0^\infty e^{-\alpha t}
+ c\bigl(X(t),\pi(X(t))\bigr)\,dt\right\},\qquad \alpha>0. \tag{19}
+\end{align}
+The controlled state and the admissible actions satisfy
+\begin{align}
+ dX(t)&=b\bigl(X(t),\pi(X(t))\bigr)\,dt+\Sigma\,dW(t),\qquad X(0)=x, \tag{18}\\
+ \mathbb U(x)&=\{u\in\mathbb R^m:u\le x,\ e\cdot u=(e\cdot x)\wedge 0\},
+ \qquad x\in\mathbb R^m, \tag{17}\\
+ \Pi&=\{\pi:\mathbb R^m\to\mathbb R^m:\pi\text{ is measurable and }
+ \pi(x)\in\mathbb U(x)\text{ for every }x\in\mathbb R^m\}. \notag
+\end{align}
+Here $e=(1,\ldots,1)\in\mathbb R^m$, the dot denotes the usual scalar product, vector inequalities hold componentwise, and $r\wedge s=\min\{r,s\}$. Section~6 describes $\mathbb U(x)$ as compact at each fixed $x$. The lack of a uniform bound discussed in Sections~4--5 concerns actions over the entire state space.
+
+The drift and infinitesimal covariance in Section~4 are
+\begin{align}
+ b_i(x,u)&=-\theta\mu_i-\gamma_i(x_i-u_i)-\mu_i u_i,
+ \qquad i=1,\ldots,m, \tag{16}\\
+ \Sigma&=\operatorname{diag}(\sigma_1,\ldots,\sigma_m),\qquad
+ \sigma_i^2=2\mu_i z_i,\qquad i=1,\ldots,m,\notag\\
+ \Sigma^2&=\operatorname{diag}(2\mu_1z_1,\ldots,2\mu_mz_m).\notag
+\end{align}
+The covariance is independent of $x$ and $u$. The implementation discussion on p.~249 calls $\Sigma$ the covariance matrix. In (18), $\Sigma$ multiplies the Brownian increment, and p.~248 specifies $\Sigma^2$ as the covariance.
+
+On the reference complete filtered probability space $(\Omega,\mathcal F,\{\mathcal F_t\},\mathbb P)$, the filtration satisfies the usual conditions and $W=(W(t):t\ge0)$ is an adapted standard Brownian motion in $\mathbb R^m$. For every $x\in\mathbb R^m$ and $\pi\in\Pi$, (18) admits a strong solution and its law is unique. The expectation $\mathbb E_x^\pi$ is under this path law. The policy cost in (19) is defined as an extended nonnegative real number.
+
+There are $m$ classes, indexed by $i=1,\ldots,m$. The holding cost $h_i$ is incurred per waiting customer per unit time, and $p_i$ is the penalty per abandonment. The fixed cost data satisfy
+\[
+ h_i\ge0,\qquad p_i>0,\qquad c_i:=h_i+\gamma_i p_i>0\qquad(i=1,\ldots,m).
+\]
+The authors use $c$ both for the vector $(c_1,\ldots,c_m)$ and for the instantaneous expected cost rate. Applying (5) to the diffusion state and action gives
+\[
+ c(x,u)=c\cdot(x-u)=\sum_{i=1}^m c_i(x_i-u_i),\qquad
+ c\bigl(X(t),\pi(X(t))\bigr)=c\cdot\bigl(X(t)-\pi(X(t))\bigr).
+\]
+Section~4 prints $c:\mathbb R^m\times\mathbb R^m\to\mathbb R_+$. The formula is nonnegative on the feasible pairs in (17) and can be negative elsewhere on the printed product domain.
+
+\section*{Queueing data and origin of the diffusion coefficients}
+In the finite system, $N$ identical servers can serve any class. Class $i$ arrivals form independent Poisson streams of rates $\lambda_i>0$. The service rate is $\mu_i>0$ and the abandonment rate per waiting customer is $\gamma_i\ge0$, for every $i=1,\ldots,m$. Service times are exponential with mean $1/\mu_i$. For $\gamma_i>0$, patience is exponential with mean $1/\gamma_i$ and is measured in accumulated waiting time. The case $\gamma_i=0$ allows any or all classes to have no abandonment. Service and patience variables are independent of one another, across customers, and of the arrival processes. Customers within each class are served in arrival order. Service can be interrupted and resumed without penalty or loss of efficiency.
+
+The population $Q_i(t)$ counts class $i$ customers waiting or in service. For a state $q$ and an allocation $a$, $a_i$ are in service and $q_i-a_i$ are waiting. The finite-system state space, nonidling action set, and cost rate are
+\begin{align}
+ S&:=\mathbb Z_+^m,\qquad q\in S,\notag\\
+ \mathbb A(q)&=\{a\in\mathbb Z_+^m:a\le q,\ e\cdot a=(e\cdot q)\wedge N\},\qquad q\in S, \tag{1}\\
+ c(q,a)&=c\cdot(q-a). \tag{5}
+\end{align}
+For $Q(0)=q$ and initial action $a\in\mathbb A(q)$, the class $i$ probabilities over a small interval of length $t>0$ are
+\[
+\begin{array}{ll}
+ \text{arrival} & \lambda_i t+o(t),\\
+ \text{service completion} & a_i\mu_i t+o(t),\\
+ \text{abandonment} & (q_i-a_i)\gamma_i t+o(t).
+\end{array}
+\]
+The expected cost over that interval is $c(q,a)t+o(t)$. The corresponding first, second, and cross moments of the population increments are printed as
+\begin{align}
+ \mathbb E[Q_i(t)-q_i]&=[\lambda_i-\gamma_i(q_i-a_i)-\mu_i a_i]t+o(t), \tag{2}\\
+ \mathbb E[Q_i(t)-q_i]^2&=[\lambda_i+\gamma_i(q_i-a_i)+\mu_i a_i]t+o(t), \tag{3}\\
+ \mathbb E\{[Q_i(t)-q_i][Q_j(t)-q_j]\}&=o(t),\qquad i\ne j. \tag{4}
+\end{align}
+Here $i,j\in\{1,\ldots,m\}$ and $o(t)/t\to0$ as $t\downarrow0$.
+
+The relative workload contributions $z=(z_1,\ldots,z_m)$ and traffic intensity $\rho$ are
+\begin{align}
+ z_i&=\frac{\lambda_i/\mu_i}{\sum_{j=1}^m\lambda_j/\mu_j},\qquad i=1,\ldots,m, \tag{8}\\
+ \rho&=N^{-1}\sum_{j=1}^m\frac{\lambda_j}{\mu_j}. \tag{9}
+\end{align}
+Thus $z_i>0$ for each $i$ and $e\cdot z=1$. As $N$ varies, the workload shares and service rates are fixed. Only the total arrival rate varies with the server count. For one fixed excess-capacity parameter $\theta\in\mathbb R$, with $\theta<0$ denoting a capacity shortfall, the paper specifies the exact scaling
+\begin{align}
+ \sqrt N(1-\rho^N)&=\theta,\qquad \rho^N=1-\frac{\theta}{\sqrt N},
+ &&N=1,2,\ldots, \tag{10}\\
+ \lambda_i^N&=z_i\mu_i(N-\theta\sqrt N),
+ &&i=1,\ldots,m,\quad N=1,2,\ldots. \tag{11}
+\end{align}
+The printed all-$N$ range of (11) gives $\lambda_i^N\le0$ whenever $\theta\ge\sqrt N$, in conflict with the positive arrival-rate premise for such $N$.
+
+For the $N$th system let $\pi^N:S\to\mathbb Z_+^m$ be a stationary Markov policy with $\pi^N(q)\in\mathbb A(q)$ for every $q\in S$. The nominal class allocations are $z_iN$. For $t\ge0$, $i=1,\ldots,m$, and $N=1,2,\ldots$, the actual allocation and the centered state and control are
+\begin{align}
+ A^N(t)&=\pi^N(Q^N(t)),\notag\\
+ X_i^N(t)&:=\frac{Q_i^N(t)-z_iN}{\sqrt N}, \tag{12}\\
+ X^N(t)&:=\frac{Q^N(t)-zN}{\sqrt N},\qquad
+ U^N(t):=\frac{A^N(t)-zN}{\sqrt N}.\notag
+\end{align}
+Centering and scaling (1) in this way and taking the formal limit gives (17). To specify the local moments at fixed $N$, Section~4 sets
+\[
+ q:=Q^N(0),\qquad a:=\pi^N(q)=A^N(0),\qquad
+ x_i:=X_i^N(0)=\frac{q_i-Nz_i}{\sqrt N},\qquad
+ u_i:=U_i^N(0)=\frac{a_i-Nz_i}{\sqrt N}.
+\]
+For small $t>0$ the printed centered moment equations are
+\begin{align}
+ \mathbb E[X_i^N(t)-x_i]
+ &=\bigl[-\theta\mu_i-\gamma_i(x_i-u_i)-\mu_i u_i\bigr]t+o(t), \tag{13}\\
+ \mathbb E[X_i^N(t)-x_i]^2
+ &=N^{-1/2}\bigl[-\theta\mu_i+\gamma_i(x_i-u_i)+\mu_i u_i\bigr]t
+   +2\mu_i z_i t+o(t), \tag{14}\\
+ \mathbb E\{[X_i^N(t)-x_i][X_j^N(t)-x_j]\}&=o(t),\qquad i\ne j. \tag{15}
+\end{align}
+Equations (13)--(14) apply for every $i=1,\ldots,m$, and (15) applies to distinct indices in that range. In (11), the centered arrival contribution $(\lambda_i^N-Nz_i\mu_i)/\sqrt N$ equals $-\theta z_i\mu_i$. Equations (13), (14), and the defining diffusion drift (16) print $-\theta\mu_i$ for this term.
+
+\section*{Value function and optimal scheduling policy}
+The Hamilton--Jacobi--Bellman equation holds on all of $\mathbb R^m$ without boundary conditions. The equation and its Hamiltonian $\mathscr H:\mathbb R^m\times\mathbb R^m\to\mathbb R$ are
+\begin{align}
+ \frac12\sum_{i=1}^m\sigma_i^2\frac{\partial^2 V(x_i)}{\partial x_i^2}
+ +\mathscr H(x,\nabla V(x))-\alpha V(x)&=0,\qquad x\in\mathbb R^m, \tag{21}\\
+ \mathscr H(x,\delta)&:=\inf\{b(x,u)\cdot\delta+c(x,u):u\in\mathbb U(x)\}. \tag{22}
+\end{align}
+The numerator in (21) carries the printed argument $x_i$. Equation (20) defines $V$ with the vector argument $x\in\mathbb R^m$. Theorem~1 identifies (20) as the unique solution of (21) in the class
+\[
+ \mathscr C^2:=\left\{f\in C^2(\mathbb R^m):f\ge0\ \text{and}\ 
+ \sup_{x\in\mathbb R^m}\frac{f(x)}{1+\lVert x\rVert}<\infty\right\}.
+\]
+Here $C^2(\mathbb R^m)$ consists of twice continuously differentiable functions on $\mathbb R^m$.
+
+Theorem~2 gives a policy attaining (20). For every $x\in\mathbb R^m$, set
+\[
+ \delta(x)=\nabla V(x),\qquad
+ i^*(x)=\max\!\left(\operatorname*{arg\,min}_{i\in\{1,\ldots,m\}}
+ \bigl\{c_i+(\mu_i-\gamma_i)\delta_i(x)\bigr\}\right).
+\]
+With $r\vee s=\max\{r,s\}$, the optimal allocation is
+\begin{equation}
+ \pi_i^*(x)=\begin{cases}
+ x_i-[(e\cdot x)\vee0],&i=i^*(x),\\
+ x_i,&\text{otherwise},
+ \end{cases}\qquad i=1,\ldots,m. \tag{23}
+\end{equation}
+\section*{Finite population Markov scheduling problem}
+Evaluate the integer control problem (1)--(7) separately from (16)--(20).
+For any specified initial population \(q\in{\mathbb Z}_+^m\), choose a measurable
+stationary Markov policy assigning integer counts \(0\le a_i(q)\le q_i\),
+with \(\sum_i a_i(q)=\min(N,\sum_i q_i)\). Arrivals of class \(i\) have Poisson rate
+\(\lambda_i\); departures come from service at rate \(\mu_i a_i\) and abandonment
+at rate \(\gamma_i(q_i-a_i)\). The source assumes independent exponential
+services and patience (no abandonment if \(\gamma_i=0\)); service is preemptive
+with resumption, and within each class service is in arrival order. Minimize the
+expected integral to infinity of \(e^{-\alpha t}\sum_i c_i(Q_i-a_i(Q))\) with
+\(c_i=h_i+\gamma_i p_i\), \(\alpha>0\).
+This cost is in physical units; no diffusion scaling is applied.
+
+Let \(q_+=\sum_i q_i\), \(\Lambda=\sum_i\lambda_i\) and \(M=\max_i(\mu_i,\gamma_i)\).
+Up to the first event, cost is at least \(\min_i c_i (q_+-N)^+\); the total
+event rate is at most \(\Lambda+Mq_+\). Integration over the first sojourn
+therefore gives a lower bound \(\min_i c_i(q_+-N)^+/(\alpha+\Lambda+Mq_+)\)
+on every stationary policy. For an upper bound use increasing-class priority
+with FIFO within classes and a fresh integer nonidling allocation at each event.
+Set \(v_i=c_i/(\alpha+\min(\mu_i,\gamma_i))\) and
+\(U(q)=\sum_i v_i(q_i+\lambda_i/\alpha)\). For every feasible action, the finite
+queue generator satisfies
+\[
+ (\alpha-\mathcal L^a)U(q)=\sum_i v_i[\alpha q_i+\mu_i a_i+
+                     \gamma_i(q_i-a_i)]\ge\sum_i c_i q_i\ge c(q,a).
+\]
+Apply discounted Dynkin's identity stopped on finite sets. Population is bounded
+on finite horizons by initial counts plus exogenous Poisson arrivals, so there
+is no explosion and the stopped cost bounds extend by monotone convergence.
+The nonnegative terminal term may be dropped. The full infinite-horizon
+optimal value is bounded above by \(U(q)\). These bounds allow all finite
+allocations and do not require a diffusion error estimate.
+
+The original discrete model is a value function for every nonnegative integer
+\(q\). We additionally evaluate the supplied integer pre-event example as a
+separately specified initial population. This choice is a benchmark evaluation,
+not a claim that the paper originally prescribes that population as an initial
+condition. Compute \(q_x=Nz+\sqrt{N}x\) exactly. An additional same-initial-state
+physical result is supplied only when every coordinate is a nonnegative integer.
+Otherwise the diffusion start has no exact finite counterpart; the integer
+event example is identified separately and does not substitute for it.
+The program also accepts a user-supplied integer population.
+
+\end{document}

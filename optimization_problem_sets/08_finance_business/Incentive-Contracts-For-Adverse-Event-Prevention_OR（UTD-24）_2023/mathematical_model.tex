@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathrsfs}
+\allowdisplaybreaks
+\DeclareMathOperator{\bd}{bd}
+\DeclareMathOperator{\cl}{cl}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\section*{Profit-maximizing EIC contract for symmetric agents}
+\begin{gather*}
+\underset{\Gamma=(\{\bm L_t\}_{t\ge0},\{\bm X_t\}_{t\ge0})}{\operatorname{maximize}}\quad U(\Gamma),\\
+U(\Gamma):=\frac{R^p-\lambda C}{\rho}-\E_{\bar{\bm\Lambda}}\!\left[\int_0^\infty e^{-\rho t}\sum_{i\in\mathcal I}\dd L_{i,t}\right]. \tag{2.6}
+\end{gather*}
+Subject to Definition~2.1, the payment and allocation processes are predictable with respect to the observed arrival history. There must exist a right-continuous promised utility process $\bm W_t=(W_{i,t})_{i\in\mathcal I}$ with
+\[
+W_{i,0}=u_i(\Gamma,\bar{\bm\Lambda}),\qquad \forall i\in\mathcal I.
+\]
+The following rows hold for every $t\ge0$ and $i\in\mathcal I$. The promise-keeping row is displayed in the rate notation of Lemma~2.1 and is evaluated at full effort, $\lambda_{j,t}=\lambda$ for every $j\in\mathcal I$, in the selected problem.
+\begin{align*}
+&X_{i,t}\ge0,\qquad \sum_{i=1}^n X_{i,t}=1, \tag{FX}\\
+&H_{ii,t}\ge\beta X_{i,t}, \tag{IC}\\
+&W_{i,t}\ge0, \tag{IR}\\
+&\begin{aligned}
+\dd W_{i,t}={}&\left[\rho W_{i,t-}-\bigl(R^a+b\mathbf1_{\{\lambda_{i,t}=\bar\lambda\}}\bigr)X_{i,t}+\sum_{j\in\mathcal I}\lambda_{j,t}H_{ij,t}\right]\dd t\\
+&-\sum_{j\in\mathcal I}H_{ij,t}\dd N_{j,t}-\dd L_{i,t},
+\end{aligned} \tag{PK}\\
+&\dd L_{i,t}\ge0, \tag{LL}\\
+&W_{i,t}\le\bar w. \tag{UB}
+\end{align*}
+
+\subsection*{Primitives, information and utilities}
+The agent set is $\mathcal I=\{1,\ldots,n\}$. The resource flow is one per unit time. The principal and the symmetric agents are risk-neutral, share a discount rate $\rho>0$, and have common revenue rates $R^p\ge0$ for the principal and $R^a\ge0$ for the receiving agent, per unit of resource and time. Total societal revenue per unit is $R:=R^p+R^a$. The parameter $\bar w$ is the principal's finite upper bound on each agent's promised utility.
+
+An adverse event at agent $i$ at time $t$ costs the principal $C X_{i,t}$. Effort reduces the agent's Poisson arrival rate from $\bar\lambda$ to $\lambda=\bar\lambda-\Delta\lambda$, with $\Delta\lambda>0$. Shirking gives the agent a benefit rate $b X_{i,t}$. The effort process and the incentive coefficient are
+\[
+\bm\Lambda=\{\bm\lambda_t\}_{t\ge0}=\{(\lambda_{i,t})_{i\in\mathcal I}\}_{t\ge0},\qquad
+\lambda_{i,t}\in\{\lambda,\bar\lambda\},\qquad \beta:=\frac{b}{\Delta\lambda}.
+\]
+The principal observes the counting process $\bm N_t=(N_{i,t})_{i\in\mathcal I}$, where $N_{i,t}$ counts adverse events at $i$ up to $t$. It generates the filtration $\mathcal F^N=\{\mathcal F_t^N\}_{t\ge0}$. Effort is unobservable. The notation $\E_{\bm\Lambda}$ denotes expectation under the law of arrivals induced by $\bm\Lambda$. Both contract processes $\bm X_t=(X_{i,t})_{i\in\mathcal I}$ and $\bm L_t=(L_{i,t})_{i\in\mathcal I}$ are $\mathcal F^N$-predictable. The latter gives cumulative payments, with instantaneous payments $I_{i,t}$ and flow payment rates $l_{i,t}$ specified by
+\[
+\dd L_{i,t}=I_{i,t}+l_{i,t}\dd t,\qquad \bm I_t=(I_{i,t})_{i\in\mathcal I}\in\R_+^n,\qquad \bm l_t=(l_{i,t})_{i\in\mathcal I}\in\R_+^n.
+\]
+For a contract $\Gamma$ and an effort process $\bm\Lambda$, the agents' utilities are
+\begin{align*}
+u_i(\Gamma,\bm\Lambda)&:=\E_{\bm\Lambda}\!\left[\int_0^\infty e^{-\rho t}\left(\dd L_{i,t}+\bigl(R^a+b\mathbf1_{\{\lambda_{i,t}=\bar\lambda\}}\bigr)X_{i,t}\dd t\right)\right],\quad i\in\mathcal I, \tag{2.1}\\
+W_{i,t}(\Gamma,\bm\Lambda)&:=\E_{\bm\Lambda}\!\left[\left.\int_t^\infty e^{-\rho(s-t)}\left(\dd L_{i,s}+\bigl(R^a+b\mathbf1_{\{\lambda_{i,t}=\bar\lambda\}}\bigr)X_{i,t}\dd s\right)\right|\mathcal F_t^N\right],\quad t\ge0,\ i\in\mathcal I. \tag{2.2}
+\end{align*}
+Equation~(2.2) prints $\lambda_{i,t}$ and $X_{i,t}$ in the flow term of the integral over $s$. Its payment term is indexed by $s$.
+
+With $W_{i,t-}:=\lim_{s\uparrow t}W_{i,s}$, the initial values satisfy $W_{i,0}(\Gamma,\bm\Lambda)=W_{i,0-}(\Gamma,\bm\Lambda)=u_i(\Gamma,\bm\Lambda)$. For any $\Gamma$ and $\bm\Lambda$, Lemma~2.1 gives an $\mathcal F^N$-predictable process $\bm H_t=(H_{ij,t})_{i,j\in\mathcal I}$ and the general integral form of (PK),
+\begin{align*}
+W_{i,t_2}&=W_{i,t_1}+\int_{(t_1,t_2]}\dd W_{i,s},&&0\le t_1<t_2,\quad i\in\mathcal I. \tag{2.3}
+\end{align*}
+The jump bound required by (IR) is
+\begin{equation*}
+H_{ij,t}\le W_{i,t-},\qquad \forall t\ge0,\quad \forall i,j\in\mathcal I. \tag{2.4}
+\end{equation*}
+An arrival at $j$ contributes $-H_{ij,t}$ to the utility of $i$. The off-diagonal terms have unrestricted sign. The prose immediately preceding Proposition~3.5 interchanges the two agents. The indices here follow Lemma~2.1, (PK) and (4.8).
+
+Full effort and a unilateral deviation by $i$ are the effort profiles specified by
+\begin{align*}
+\bar{\bm\Lambda}&:=\{\lambda_{j,t}=\lambda,\ \forall j\in\mathcal I,\ \forall t\ge0\},\\
+\widetilde{\bm\Lambda}^{i}&:\quad \{\lambda_{i,t}\}_{t\ge0}\text{ is }\mathcal F^N\text{-predictable},\qquad
+\lambda_{j,t}=\lambda\quad(\forall j\ne i,\ \forall t\ge0).
+\end{align*}
+The deviating agent's rates take values in $\{\lambda,\bar\lambda\}$. Proposition~2.1 identifies (IC) with the condition
+\begin{equation*}
+u_i(\Gamma,\bar{\bm\Lambda})\ge u_i(\Gamma,\widetilde{\bm\Lambda}^{i}),\qquad \forall i\in\mathcal I,\quad \forall\widetilde{\bm\Lambda}^{i}. \tag{2.5}
+\end{equation*}
+
+\subsection*{Achievable promises and the support operator}
+The achievable set for the same EIC constraints is
+\begin{equation*}
+\mathcal U:=\left\{\bm w=(w_i)_{i\in\mathcal I}\in[0,\bar w]^n\ \middle|\ \exists\text{ an EIC contract }\Gamma,\quad w_i=u_i(\Gamma,\bar{\bm\Lambda})\ \forall i\in\mathcal I\right\}. \tag{3.1}
+\end{equation*}
+By Definition~3.1, $\mathcal A\subseteq[0,\bar w]^n$ is self-generating if, for every $\bm W_0\in\mathcal A$, there exist $\mathcal F^N$-predictable processes $\bm H,\bm X,\bm L$ and an $\mathcal F^N$-adapted process $\bm W$ starting from $\bm W_0$ that satisfy (FX), (IC), (IR), (PK), (LL) and (UB), with $\bm W_t\in\mathcal A$ for every $t\ge0$. Every such $\mathcal A$ satisfies $\mathcal A\subseteq\mathcal U$, and $\mathcal U$ is itself self-generating (Propositions~3.1 and~3.2).
+
+For $\mathcal A\subset\R^n$, the paper introduces $\phi_{\mathcal A}:\R^n\to\R$ and specifies its lower support values by
+\[
+\phi_{\mathcal A}(\bm\alpha):=\inf_{\bm w\in\mathcal A}\bm\alpha^\top\bm w,\qquad \forall\bm\alpha\in\R_+^n\text{ with }\|\bm\alpha\|_1=1.
+\]
+The supporting hyperplane is $\{\bm x\mid\bm\alpha^\top\bm x=\phi_{\mathcal A}(\bm\alpha)\}$. Within the promise box, a componentwise increase of an achievable vector is achievable. The associated closed convex set satisfies
+\begin{align*}
+\mathscr G(\phi)&:=\left\{\bm w\in[0,\bar w]^n\ \middle|\ \bm\alpha^\top\bm w\ge\phi(\bm\alpha),\quad \forall\bm\alpha\in\R_+^n,\ \|\bm\alpha\|_1=1\right\}, \tag{3.2}\\
+\mathcal A&\subseteq\mathscr G(\phi_{\mathcal A}),\qquad \forall\mathcal A\subseteq[0,\bar w]^n. \tag{3.3}
+\end{align*}
+For a given $\phi:\R_+^n\to\R$ and $\bm\alpha\in\R_+^n$, the operator used to characterize $\mathcal U$ and construct the policy is
+\[
+[T\phi](\bm\alpha):=\inf_{\substack{\bm w,\bm x,\bm y\in\R^n\\\bm H,\bm Z\in\R^{n\times n}}}\bm\alpha^\top\bm w
+\]
+subject to
+\begin{align*}
+&\sum_{i=1}^n x_i=1,\qquad x_i\ge0, &&\forall i\in\mathcal I, \tag{FXs}\\
+&H_{ii}\ge\beta x_i, &&\forall i\in\mathcal I, \tag{ICs}\\
+&y_i=\rho w_i-R^a x_i+\lambda\sum_{j\in\mathcal I}H_{ij}, &&\forall i\in\mathcal I, \tag{PKy}\\
+&Z_{ij}=w_i-H_{ij}, &&\forall i,j\in\mathcal I, \tag{PKz}\\
+&\widehat{\bm\alpha}^{\top}\bm w\ge\phi(\widehat{\bm\alpha}), &&\forall\widehat{\bm\alpha}\in\R_+^n,\ \lVert\widehat{\bm\alpha}_{1}\rVert=1, \tag{SGw}\\
+&\bm\alpha^\top\bm y\ge0, && \tag{SGy}\\
+&\widehat{\bm\alpha}^{\top}\bm Z_{\cdot j}\ge\phi(\widehat{\bm\alpha}), &&\forall j\in\mathcal I,\ \forall\widehat{\bm\alpha}\in\R_+^n,\ \lVert\widehat{\bm\alpha}\rVert_1=1, \tag{SGz}\\
+&w_i\ge0, &&\forall i\in\mathcal I, \tag{IRs}\\
+&w_i\le\bar w, &&\forall i\in\mathcal I. \tag{UBs}
+\end{align*}
+In the printed (SGw) row the subscript $1$ is inside the closing norm bars. Equation~(3.2), (SGz) and the discussion of directions for (SGw) and (SGz) on the following page use the unit $1$-norm.
+
+Here $\bm w$ is the current promise, $\bm x$ is the allocation, and $\bm Z_{\cdot j}=(Z_{ij})_{i\in\mathcal I}$. To identify the drift $\bm y$ and the post-arrival promises $\bm Z_{\cdot j}$, the paper displays the full-effort dynamics with payments omitted,
+\begin{equation*}
+\dd W_{i,t}=\left(\rho W_{i,t-}-R^a X_{i,t}+\lambda\sum_{j\in\mathcal I}H_{ij,t}\right)\dd t-\sum_{j\in\mathcal I}H_{ij,t}\dd N_{j,t},\qquad \forall t\ge0,\ \forall i\in\mathcal I. \tag{3.4}
+\end{equation*}
+The prose following (3.4) calls $Z_{ij}$ a change. In (PKz) it is the post-arrival level, and its change in (4.8) is $Z_{ij}^*-w_i^*$.
+
+For normalized nonnegative $\bm\alpha$, the paper gives $[T\phi](\bm\alpha)=\bm\alpha^\top\bm w\ge\phi(\bm\alpha)$ at an optimum and states
+\begin{equation*}
+\mathscr G(T\phi)\subseteq\mathscr G(\phi). \tag{3.5}
+\end{equation*}
+By Lemma~3.1, a self-generating $\mathcal A$ satisfies $\mathcal A\subseteq\mathscr G(T\phi_{\mathcal A})$, and $\mathscr G(\phi_{\mathcal A})$ is self-generating. Conversely, a convex $\mathcal A$ satisfying $\mathcal A\subseteq\mathscr G(T\phi_{\mathcal A})$ is self-generating. The resulting fixed-point condition for $\mathscr G(\phi)$ is $\mathscr G(\phi)=\mathscr G(T\phi)$. Theorem~3.1 gives
+\[
+\mathcal U^0=[0,\bar w]^n,\qquad T^k\phi=T(T^{k-1}\phi)\quad(k>1),\qquad
+\lim_{k\to\infty}\mathscr G(T^k\phi_{\mathcal U^0})=\mathcal U=\mathscr G(T\phi_{\mathcal U})=\mathscr G(\phi_{\mathcal U}).
+\]
+The set $\mathcal U$ is closed and convex. Proposition~3.3 states the existence conditions
+\[
+\begin{aligned}
+n\ge2:&\quad \mathcal U\ne\varnothing\quad\Longleftrightarrow\quad \bar w\ge\bar\omega,\\
+n=1:&\quad \mathcal U=\varnothing.
+\end{aligned}
+\]
+The threshold $\bar\omega$ depends on $n,\rho,b,\lambda,\bar\lambda$ and is nonincreasing in $n$. The single-agent argument in Section~2.3 uses a positive arrival rate $\lambda$ and finite $\bar w$.
+
+\subsection*{Optimal initial promises and boundary policy}
+For the $n$-agent set $\mathcal U=\mathcal U(n)$, the boundary used by the authors is
+\[
+\bd(\mathcal U(n)):=\cl\left\{\bm w\in\mathcal U,\ \bm w>\bm0\ \middle|\ \exists\bm\alpha\in\R_+^n,\ \|\bm\alpha\|_1=1,\quad \bm\alpha^\top\bm w=\phi_{\mathcal U}(\bm\alpha)\right\}.
+\]
+Strict positivity here is componentwise. Write $u_i(\Gamma):=u_i(\Gamma,\bar{\bm\Lambda})$ and $\bm u(\Gamma):=(u_i(\Gamma))_{i\in\mathcal I}$. For an EIC contract $\widehat\Gamma$ with
+\[
+\bm W_0=\bm u(\widehat\Gamma)\in\bd(\mathcal U),\qquad u_i(\widehat\Gamma)=u_j(\widehat\Gamma)\quad(\forall i,j\in\mathcal I,\ i\ne j),
+\]
+Theorem~4.1 gives the principal's profit comparison
+\[
+U(\widehat\Gamma)=\frac{R-\lambda C}{\rho}-\sum_{i\in\mathcal I}u_i(\widehat\Gamma)\ \ge\ U(\Gamma),\qquad \forall\text{ EIC contracts }\Gamma.
+\]
+
+Write $\bm H^*(\bm\alpha),\bm w^*(\bm\alpha),\bm x^*(\bm\alpha),\bm y^*(\bm\alpha),\bm Z^*(\bm\alpha)$ for the optimal variables of $[T\phi_{\mathcal U}](\bm\alpha)$. Lemma~4.1 states that at any such optimum
+\begin{align*}
+&H_{ii}^*=\beta x_i^*\quad(\forall i\in\mathcal I),\qquad \bm\alpha^\top\bm y^*=0,\\
+&\widehat{\bm\alpha}^{\top}\bm w^*=\phi_{\mathcal U}(\widehat{\bm\alpha})\quad\text{for }\widehat{\bm\alpha}=\bm\alpha/\|\bm\alpha\|_1,\\
+&\forall j\in\mathcal I,\quad \exists\widehat{\bm\alpha}\in\R_+^n,\ \|\widehat{\bm\alpha}\|_1=1,\quad \widehat{\bm\alpha}^\top\bm Z_{\cdot j}^*=\phi_{\mathcal U}(\widehat{\bm\alpha}).
+\end{align*}
+The lemma prints $\bm\alpha/\|\bm\alpha\|_1$ without specifying an exception at $\bm\alpha=\bm0$ in the operator's stated domain.
+
+For $\bm w\in\R_+^n$, its projection $\Pi(\bm w)\in\bd(\mathcal U)$ is a solution of
+\begin{equation*}
+\min_{\bm\xi\in\bd(\mathcal U)}\|\bm w-\bm\xi\|_2. \tag{4.1}
+\end{equation*}
+The normal mapping $\check{\bm\alpha}:\R_+^n\to\R_+^n$ satisfies
+\begin{equation*}
+\check{\bm\alpha}(\bm w)^\top\Pi(\bm w)=\phi_{\mathcal U}\bigl(\check{\bm\alpha}(\bm w)\bigr). \tag{4.2}
+\end{equation*}
+For each $\bm w\in\mathcal U$, the paper gives $\bm w-\Pi(\bm w)=c(\bm w)\check{\bm\alpha}(\bm w)$ for some $c(\bm w)\in\R_+$. At $\bm w\in\bd(\mathcal U)$, $\check{\bm\alpha}(\bm w)$ is a normal vector.
+
+For $n=2$ every boundary promise is componentwise positive. For $n>2$ up to $n-2$ components may be zero. The active-agent map and the boundary in the reduced dimension are
+\[
+\mathscr C(\bm w):=(w_i)_{i:w_i>0},\qquad
+\bm w\in\bd(\mathcal U(n)),\quad m=\dim\mathscr C(\bm w)<n\quad\Longrightarrow\quad \mathscr C(\bm w)\in\bd(\mathcal U(m)).
+\]
+Starting at any $\bm W_0\in\bd(\mathcal U)$, the boundary construction replaces (2.3) by (4.3). The process $\{\bm\alpha_t\}_{t\ge0}$ is $\mathcal F^N$-adapted. With $r^+:=\max\{r,0\}$, the policy is
+\begin{align*}
+\bm W_{t_2}&=\mathscr C\!\left(\left(W_{i,t_1}+\int_{(t_1,t_2]}\dd W_{i,s}\right)_{i:W_{i,t_1}>0}\right),\qquad \forall t_1<t_2, \tag{4.3}\\
+\bm\alpha_t&:=\check{\bm\alpha}(\bm W_t), \tag{4.4}\\
+\bm X_t&:=\bm x^*(\bm\alpha_{t-}), \tag{4.5}\\
+\bm H_t&:=\bm H^*(\bm\alpha_{t-}), \tag{4.6}\\
+\dd L_{i,t}&:=\bigl(y_i^*(\bm\alpha_{t-})\bigr)^+\mathbf1_{\{w_i^*(\bm\alpha_{t-})=\bar w\}}\dd t, \tag{4.7}\\
+\dd W_{i,t}&:=y_i^*(\bm\alpha_{t-})\dd t+\sum_{j\in\mathcal I}\bigl(Z_{ij}^*(\bm\alpha_{t-})-w_i^*(\bm\alpha_{t-})\bigr)\dd N_{j,t}-\dd L_{i,t}. \tag{4.8}
+\end{align*}
+Proposition~4.1 states that these processes satisfy (FX), (IC), (IR), (PK), (LL) and (UB), with $\bm W_t\in\bd(\mathcal U)$ for all $t\ge0$. The equal-component initial promise in Theorem~4.1 selects the profit-maximizing contract from this construction. For the payment policy (4.7), Remark~4.1 gives $I_{i,t}=0$ and $w_i^*-H_{ij}^*\le\bar w$ upon an arrival at $j$. Its flow payment to $i$ occurs only at the upper promise bound for $i$.
+
+\medskip\noindent\emph{Source.} Liang, Sun, Tang and Zhang, ``Efficient Resource Allocation Contracts to Reduce Adverse Events,'' Sections~2--4, doi:10.1287/opre.2022.2322. The cited online appendix, including the proof of upward closure in Lemma~EC.3.1, is unverified from the supplied material.
+\end{document}

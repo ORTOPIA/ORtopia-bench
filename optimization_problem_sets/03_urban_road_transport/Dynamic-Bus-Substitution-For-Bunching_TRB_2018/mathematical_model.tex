@@ -1,0 +1,249 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\allowdisplaybreaks[2]
+\title{Infinite-horizon dynamic bus substitution policy}
+\author{Formulation of Antoine Petit, Yanfeng Ouyang, and Chao Lei}
+\date{Transportation Research Part B 115 (2018), 1--16}
+\begin{document}
+\maketitle
+
+\section*{Objective and constraints}
+At decision time $t$, the agency chooses whether standby bus $m$ will replace operating bus $n$ at $t+\Delta$. The infinite-horizon objective is
+\begin{equation}
+\min\;\sum_{t=0}^{\infty}\sum_{n=1}^{N}
+\left\{\mathbb{E}\!\left[\int_t^{t+\Delta}C_n^{\mathrm{pax}}(t)\,dt\right]
++\sum_{m=1}^{M}C_{m,n}^{R}(t)\right\}.
+\tag{20}
+\end{equation}
+The problem is subject to the between-epoch dynamics (7)--(14) below and the following constraints. Each row (21)--(29) applies for every $t\in\{0,1,2,\ldots\}$.
+\begin{align}
+\epsilon_n(t+\Delta)
+&=\left(1-\sum_{m=1}^{M}z_{m,n}(t)\right)
+\bigl(Y_n(t+\Delta)-y_n(t+\Delta)\bigr),
+&&\forall n\in\mathcal N, \tag{21}\\
+\tau_m^R(t+\Delta)
+&=\left(1-\sum_{n=1}^{N}z_{m,n}(t)\right)
+\max\{\tau_m^R(t)-\Delta,0\}\notag\\
+&\quad+\sum_{n=1}^{N}z_{m,n}(t)\,\tau_m(t+\Delta),
+&&\forall m\in\mathcal M, \tag{22}\\
+y_m^R(t+\Delta)
+&=\sum_{n=1}^{N}z_{m,n}(t)\,y_n(t+\Delta),
+&&\forall m\in\mathcal M, \tag{23}\\
+\sum_{m=1}^{M}z_{m,n}(t)&\leq 1,
+&&\forall n\in\mathcal N, \tag{24}\\
+\sum_{n=1}^{N}z_{m,n}(t)&\leq u_m(t),
+&&\forall m\in\mathcal M, \tag{25}\\
+-u_m(t)&<\tau_m^R(t),
+&&\forall m\in\mathcal M, \tag{26}\\
+\tau_m^R(t)&\leq\bigl(\tau_m^R(t)+\Delta\bigr)\bigl(1-u_m(t)\bigr),
+&&\forall m\in\mathcal M, \tag{27}\\
+u_m(t)&\in\{0,1\},
+&&\forall m\in\mathcal M, \tag{28}\\
+z_{m,n}(t)&\in\{0,1\},
+&&\forall n\in\mathcal N,\ m\in\mathcal M. \tag{29}
+\end{align}
+A decision $z_{m,n}(t)=1$ makes the substitution at $t+\Delta$, and $z_{m,n}(t)=0$ means that this pair is not used. The vehicles exchange indices on substitution. Index $n$ continues in service at its scheduled position, with deviation reset to zero. Index $m$ follows the retiring vehicle from the position $y_n(t+\Delta)$ reached just before substitution.
+
+Equation (20) sums over unit indices $t$ and uses the same $t$ as the integration variable. The stated interval between decisions is $\Delta$ system steps. Equation (23) gives $y_m^R(t+\Delta)=0$ when $m$ receives no assignment, including for an idle bus. The retirement description places an idle bus where it became empty or at nearby available parking. Equations (25)--(28) test $\tau_m^R(t)$ at time $t$. The text following (29) describes $u_m(t)$ as indicating availability at $t+\Delta$.
+
+\section*{Route, schedule, and operating buses}
+The route is a loop of length $L$ with two diametrically opposite termini. The model follows one direction of bidirectional service. The operating and standby fleets, respectively, have fixed index sets
+\[
+\mathcal N=\{1,\ldots,N\},\qquad \mathcal M=\{1,\ldots,M\}.
+\]
+The system has unit time steps $t\in\{0,1,2,\ldots\}$ and time-invariant parameters. In the homogeneous case the expected spacing is $S=L/N$. The route coordinate $x_n(t)\in[0,L)$ measures position from an arbitrary origin $x=0$. Taking one terminus as the origin places the other at $L/2$. Bus $n-1$ precedes bus $n$, and index $0$ refers to bus $N$. Buses preserve their order, so spacing is nonnegative. The paper notes that the indices can be exchanged if two buses pass. For every $n\in\mathcal N$ and $t\in\{0,1,2,\ldots\}$,
+\begin{equation}
+s_n(t)=\begin{cases}
+x_{n-1}(t)-x_n(t),&x_{n-1}(t)-x_n(t)\geq 0,\\
+x_{n-1}(t)-x_n(t)+L,&\text{otherwise}.
+\end{cases}
+\tag{1}
+\end{equation}
+The trajectory $\{y_n(t)\}_{t\geq0}$ records the absolute distance traveled from the origin. Its route coordinate is
+\begin{equation}
+x_n(t)=y_n(t)-\left\lfloor\frac{y_n(t)}{L}\right\rfloor\,L.
+\tag{2}
+\end{equation}
+The common cruising speed is $E$, and the passenger arrival rate per unit distance and time is $\lambda$, uniform over space and time. The per-passenger alighting and boarding times are $A$ and $B$, respectively. The paper describes $A$ as typically smaller than $B$. In-service buses handle boarding and alighting simultaneously, with boarding determining dwell time when passengers board. Speeds are distances traveled per system step. Under even spacing, the long-term commercial speed $V$ satisfies
+\[
+V=\left(\frac{1}{E}+B\,\frac{\lambda S}{V}\right)^{-1}.
+\]
+The resulting speed, scheduled trajectories, and equilibrium occupancy are
+\begin{gather}
+V=E(1-\lambda BS), \tag{3}\\
+\begin{aligned}
+Y_n(t+1)&=Y_n(t)+V, &&\forall n\in\mathcal N,\ t\in\{0,1,2,\ldots\},\\
+Y_n(0)&=(N-n)\,S, &&\forall n\in\mathcal N,
+\end{aligned}\tag{4}\\
+O_{\mathrm{eq}}=\frac{\lambda S}{(2-2V/L)\,2V/L}. \tag{5}
+\end{gather}
+For the instantaneous commercial speed $v_n(t)$, the approximation holds spacing-generated demand constant over a step and distributes dwell time continuously along the route. The time per unit distance includes $1/E$ for cruising and $\lambda B s_n(t)/v_n(t)$ for service. The additive trajectory disturbances $\widetilde\omega_n(t)$ are independent and identically distributed across buses and time steps, with law $\mathcal N(0,\sigma^2)$. For every $n\in\mathcal N$ and $t\in\{0,1,2,\ldots\}$, the speed, uncontrolled motion, schedule deviation, and actual occupancy are given by
+\begin{align}
+v_n(t)&\approx E\bigl(1-\lambda B s_n(t)\bigr), \tag{6}\\
+y_n(t+1)&=y_n(t)+v_n(t)+\widetilde\omega_n(t), \tag{7}\\
+\epsilon_n(t)&=Y_n(t)-y_n(t), \tag{8}\\
+O_n(t+1)&\approx\max\left\{O_n(t)\left[1-\frac{v_n(t)}{L/2}
+\left(2-\frac{v_n(t)}{L/2}\right)\right],0\right\}+\lambda s_n(t). \tag{9}
+\end{align}
+Positive $\epsilon_n(t)$ means that bus $n$ is late, and negative $\epsilon_n(t)$ means that it is early.
+
+\section*{Insertion, retirement, and availability}
+Standby buses are positioned along the route. The interval $\Delta$ between consecutive decisions is a positive integer multiple of the unit system step and covers every required lead time for moving a standby bus to its insertion location:
+\[
+\Delta\in\{1,2,3,\ldots\},\qquad
+\Delta\geq\max\{\text{required insertion lead times}\}.
+\]
+Suppose operating bus $n$ becomes retiring bus $m$ at $t+\Delta$. It continues dropping off its onboard passengers without taking on new passengers. At insertion its position and occupancy are initialized by
+\[
+y_m^R(t+\Delta)=y_n(t+\Delta),\qquad O_m^R(t+\Delta)=O_n(t+\Delta).
+\]
+These initial conditions refer to the outgoing vehicle. The epoch transitions (21)--(23) give no separate occupancy reset for the entering in-service vehicle.
+
+In the following retirement equations, every unit-step relation in $t'$ holds for all $t'\in\{t+\Delta,t+\Delta+1,\ldots\}$. The retiring trajectory, instantaneous commercial speed, occupancy, and deviation from the schedule of the swapped bus are
+\begin{equation}
+y_m^R(t'+1)=y_m^R(t')+v_m^R(t').
+\tag{10}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+&v_m^R(t')\approx{}\\[-2pt]
+&\begin{cases}
+\displaystyle\left[E^{-1}+\max\left\{
+\frac{A}{L/2+y_m^R(t+\Delta)-y_m^R(t')}
+\left(2-\frac{1}{L/2+y_m^R(t+\Delta)-y_m^R(t')}\right)O_m^R(t'),0\right\}\right]^{-1},
+&O_m^R(t')>0,\\[6pt]
+0,&\text{otherwise}.
+\end{cases}
+\end{aligned}
+\tag{11}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+O_m^R(t'+1)\approx\max\Biggl\{O_m^R(t')\Biggl[1
+&-\frac{v_m^R(t')}{L/2+y_m^R(t+\Delta)-y_m^R(t')}\\[-2pt]
+&\cdot\left(2-\frac{v_m^R(t')}{L/2+y_m^R(t+\Delta)-y_m^R(t')}\right)\Biggr],0\Biggr\}.
+\end{aligned}
+\tag{12}
+\end{equation}
+\begin{equation}
+\epsilon_{m,n}^{R}(t')=Y_n(t')-y_m^{R}(t').
+\tag{13}
+\end{equation}
+Equation (10) omits the trajectory disturbance for a retiring bus. Bidirectional service gives a maximum remaining passenger trip distance of $L/2$. An empty bus stops. At a traveled distance of exactly $L/2$ since retirement, the denominator in (12) vanishes. Equation (11) gives a separate empty-bus speed case, and (12) gives no separate occupancy case at that endpoint.
+
+For the running time until the bus empties, the paper conservatively uses the full distance $L/2$. The duration $\tau_m(t+\Delta)$ is random at decision time $t$ because the insertion occupancy is random:
+\begin{equation}
+\tau_m(t+\Delta)=\frac{L}{2E}+A\,O_m^R(t+\Delta).
+\tag{14}
+\end{equation}
+The residual time $\tau_m^R$ before reassignment and the associated availability indicator $u_m$ are defined by
+\begin{gather}
+\begin{aligned}
+\tau_m^R(t+\Delta)&=\tau_m(t+\Delta),\\
+\tau_m^R(t'+1)&=\max\{\tau_m^R(t')-1,0\},&&\forall t'\in\{t+\Delta,t+\Delta+1,\ldots\},
+\end{aligned}\tag{15}\\
+u_m(t')=\begin{cases}
+1,&\tau_m^R(t')=0,\\
+0,&\tau_m^R(t')>0,
+\end{cases}
+\qquad\forall t'\in\{t+\Delta,t+\Delta+1,\ldots\}. \tag{16}
+\end{gather}
+
+\section*{Passenger and substitution costs}
+The average value of passenger time is $\mu$. The passenger cost rate for operating bus $n$ combines delay at alighting with out-of-vehicle waiting time. Only positive schedule delay contributes to the alighting term. The expected wait per boarding passenger is half the current headway. For all $t$ and all $n\in\mathcal N$,
+\begin{equation}
+C_n^{\mathrm{pax}}(t)=\mu\left[
+\max\left\{\frac{\epsilon_n(t)}{V},0\right\}
+\frac{O_n(t)v_n(t)}{L/2}\left(2-\frac{v_n(t)}{L/2}\right)
++\frac{1}{2}\lambda\frac{s_n^2(t)}{v_n(t)}\right].
+\tag{17}
+\end{equation}
+The agency operating cost per unit of operation time is $c_M$. Drivers receive wages regardless of substitution, so the substitution charge excludes their wages. The function $\delta(y_1,y_2)$ gives the shortest deadheading distance along the bus route between its two arguments. A standby bus deadheads from $y_m^R(t)$ to $Y_n(t+\Delta)$ at cruising speed $E$. For all $t$, $n\in\mathcal N$, and $m\in\mathcal M$,
+\begin{equation}
+\begin{aligned}
+C_{m,n}^R(t)=\Biggl\{&\frac{c_M}{E}\,\delta\bigl(y_m^R(t),Y_n(t+\Delta)\bigr)\\
+&+\mathbb E\!\left[c_M\,\tau_m(t+\Delta)
++\int_{t+\Delta}^{t+\Delta+\tau_m(t+\Delta)}C_{m,n}^{\mathrm{pax}}(t)\,dt'\right]\Biggr\}\,z_{m,n}(t).
+\end{aligned}
+\tag{18}
+\end{equation}
+Equation (18) prints $C_{m,n}^{\mathrm{pax}}(t)$ inside the integral with differential $dt'$. This cost accounts for alighting delays on the retiring vehicle. With boarding closed, it takes the following form for all $t$, $n\in\mathcal N$, and $m\in\mathcal M$:
+\begin{equation}
+\begin{aligned}
+C_{m,n}^{\mathrm{pax}}(t)
+&=\mu\max\left\{\frac{\epsilon_{m,n}^R(t)}{V},0\right\}
+\frac{O_m^R(t)v_m^R(t)}{L/2+\epsilon_{m,n}^R(t)-Y_n(t)+y_m^R(t+\Delta)}\\
+&\quad\cdot\left(2-\frac{v_m^R(t)}{L/2+\epsilon_{m,n}^R(t)-Y_n(t)+y_m^R(t+\Delta)}\right).
+\end{aligned}
+\tag{19}
+\end{equation}
+
+\section*{Full-state Bellman equation}
+Each decision epoch is a stage. At the beginning of a stage the continuous state consists of the operating buses' schedule deviations and occupancies and the standby buses' residual times and positions:
+\[
+\begin{aligned}
+\boldsymbol\epsilon&=\{\epsilon_n(0)\}_{n\in\mathcal N}, &
+\mathbf O&=\{O_n(0)\}_{n\in\mathcal N},\\
+\boldsymbol\tau^R&=\{\tau_m^R(0)\}_{m\in\mathcal M}, &
+\mathbf y^R&=\{y_m^R(0)\}_{m\in\mathcal M},\\
+\Omega&=\mathbb R^N\times\mathbb R^N\times\mathbb R^M\times\mathbb R^M.
+\end{aligned}
+\]
+For every $(\boldsymbol\epsilon,\mathbf O,\boldsymbol\tau^R,\mathbf y^R)\in\Omega$, the paper writes
+\begin{equation}
+\begin{aligned}
+J(\boldsymbol\epsilon,\mathbf O,\boldsymbol\tau^R,\mathbf y^R)
+={}&\min_{\mathbf z\in\{0,1\}^{N\times M}}
+\sum_{n=1}^{N}\left(\mathbb E\!\left[\int_0^{\Delta}C_n^{\mathrm{pax}}(t)\,dt\right]
++\sum_{m=1}^{M}C_{m,n}^R(\Delta)\right)\\
+&+\mathbb E\!\left[J(\boldsymbol\epsilon',\mathbf O',\boldsymbol\tau^{R\prime},\mathbf y^{R\prime})\right].
+\end{aligned}
+\tag{30}
+\end{equation}
+The second expectation is over the transitioned states $(\boldsymbol\epsilon',\mathbf O',\boldsymbol\tau^{R\prime},\mathbf y^{R\prime})\in\Omega$. Equation (30) prints $C_{m,n}^R(\Delta)$ for the stage beginning at zero. Equations (18) and (20) index that charge by the decision time $t$. The binary array in (30) has the printed dimensions $N\times M$, with individual decisions denoted by $z_{m,n}$ in (18)--(29).
+
+\section*{Appendix A. Alighting fraction and occupancy}
+Passenger origins and destinations are uniformly distributed along the line. For an arbitrary passenger and $dx\to0^+$,
+\begin{equation}
+\Pr\bigl(\text{destination}\in[x,x+dx]\bigr)=\frac{dx}{L}.
+\tag{34}
+\end{equation}
+The maximum passenger trip distance is $L/2$. For a passenger onboard at $y$, the text places destination $x$ between $y$ and $y+L/2$. For given $x$, it gives the origin interval from $-L/2+y+x$ to $y$. The resulting marginal and conditional probabilities are printed as
+\begin{equation}
+\Pr(\text{onboard at }y)=
+\int_{x=0}^{L/2}\int_{y=-L/2+x}^{0}\frac{dy}{L/2}\,\frac{dx}{L}=\frac14.
+\tag{35}
+\end{equation}
+\begin{equation}
+\Pr\bigl(\text{onboard at }y\mid\text{destination}\in[x,x+dx]\bigr)
+=\begin{cases}
+1-\dfrac{2(x-y)}{L},&y\in[x-L/2,x],\\[3pt]
+0,&\text{otherwise}.
+\end{cases}
+\tag{36}
+\end{equation}
+\begin{equation}
+\Pr\bigl(\text{destination}\in[x,x+dx]\mid\text{onboard at }y\bigr)
+=2\,(L/2-x)\left(\frac L2\right)^{-2}dx.
+\tag{37}
+\end{equation}
+The paper obtains (37) by multiplying (34) by (36) and dividing by (35). Equation (35) uses $y$ also as the inner integration variable, with upper limit zero. Equation (37) prints the density in $x$ alone despite the conditioning location $y$. The stated triangular density has lower limit zero, upper limit $L/2$, and mode zero.
+
+Let $\bar O_n(t)$ denote the scheduled occupancy in the absence of disturbances, and let $f$ denote the fraction of passengers alighting during a step. With $\lambda S$ boardings per step,
+\begin{align}
+\bar O_n(t+1)&\approx\bar O_n(t)(1-f)+\lambda S,
+&&\forall n\in\mathcal N,\ t\in\{0,1,2,\ldots\}, \tag{38}\\
+f&=\frac{V}{L/2}\left(2-\frac{V}{L/2}\right). \tag{39}
+\end{align}
+Under the stated condition
+\[
+1-\frac{V}{L/2}\left(2-\frac{V}{L/2}\right)<1,
+\]
+the scheduled occupancy sequence converges to
+\begin{equation}
+O_{\mathrm{eq}}=\frac{\lambda S}{(2V/L)(2-2V/L)}.
+\tag{40}
+\end{equation}
+For (9), the appendix substitutes $v_n(t)$ for $V$ and $s_n(t)$ for $S$. For (12), it uses the retiring speed and replaces $L/2$ by $L/2-y$, where $y$ is the distance traveled since substitution. The appendix calls that speed $v'_n(t)$ in its closing sentence. Equations (10)--(12) use $v_m^R(t')$ and give the distance traveled as $y_m^R(t')-y_m^R(t+\Delta)$.
+\end{document}

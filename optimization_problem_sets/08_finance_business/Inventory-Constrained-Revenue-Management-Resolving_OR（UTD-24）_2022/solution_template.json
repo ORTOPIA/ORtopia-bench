@@ -1,0 +1,31 @@
+{
+  "decisions": {
+    "instance_id": null,
+    "objective_value": null,
+    "reference_evaluation": {
+      "value": null,
+      "value_type": null,
+      "value_scope": null
+    },
+    "variables": {
+      "policy_file": null,
+      "policy_sha256": null
+    }
+  },
+  "instance_sha256": "003af0706e1f12d7501b12fe52ce44ee688af908876cfb320ea883eda19bd0ea",
+  "instructions": {
+    "en": "Fill in the instance identifier, policy variables and its evaluation. Use null for objective_value when the evaluation is an interval or a vector. Supply the SHA-256 of the raw input and remove the template marker. The problem README describes the supported policy representation.",
+    "zh": "填写实例编号、策略变量及其评价。评价为区间或向量时，objective_value 填 null。填写输入文件原始字节的 SHA-256，提交前移除 template 标记。可提交的策略形式见本题 README。",
+    "submission": "Return exactly schema_version, problem_id, instance_sha256 and decisions. Remove template and instructions. Put only fields required by the decisions contract in decisions. Preserve the assigned input digest.",
+    "module": "Before your solver functions, assign one top-level Python literal MODEL_FORMULATION. Exactly four keys: latex (your nonempty formulation), coverage (\"complete\" or \"partial\"), omitted (list of strings), and model (a formula-meaning-1 object with version, sense, axes, symbols and formulas). For complete coverage use []; for partial coverage list the actual omissions. Use the expression grammar in the system instructions. This Python declaration is separate from the solution JSON.",
+    "registered_policy": "decisions.instance_id uses the input case identifier. The evaluator checks variables and reference_evaluation. Its supported evaluation contains value, value_type, and value_scope. When a policy references an asset, its bytes and digest must agree. A policy outside the evaluator’s registered family may receive an inconclusive verdict.",
+    "registered_variables_fields": [
+      "policy_file",
+      "policy_sha256"
+    ],
+    "selected_representation": "registered_policy"
+  },
+  "problem_id": "P0515",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

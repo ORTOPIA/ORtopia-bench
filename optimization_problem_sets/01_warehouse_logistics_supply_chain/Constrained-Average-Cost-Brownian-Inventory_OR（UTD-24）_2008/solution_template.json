@@ -1,0 +1,16 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0523",
+  "instance_sha256": "ce56fc3d0f5e552c268e0ed2df631898801433d599a46820f2b46fa2c42485ca",
+  "decisions": {
+    "instance_id": null,
+    "objective_value": null,
+    "reference_evaluation": null,
+    "variables": null
+  },
+  "instructions": {
+    "en": "Fill all decision fields, identify the model scope and bind the raw instance SHA-256. Supply exact rational coordinates and a certified interval. Remove the template marker.",
+    "zh": "填写实例编号、目标模型、精确坐标和值区间，并填写实例原始字节的 SHA-256。提交前移除 template 标记。"
+  }
+}

@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Stochastic on-time arrival in transit networks}
+\paragraph{Continuous problem.}
+A passenger enters a directed network independently of the service schedule.
+\(S_y^X\) denotes a station node with nonempty candidate set \(X\) at station
+\(y\), \(A_y^{i,X}\) an arrival node for line \(i\) with \(X\) still available,
+and \(L_y^i\) a line node. Only the first service of each line during a station
+visit is a candidate. With known continuous waiting and ride-time densities,
+there are no simultaneous arrivals in the model. At a fresh station visit the
+elapsed wait is zero. An adaptive policy \(\pi\) selects outgoing links at
+arrival nodes using only observed history. For a specified origin station node \(O\),
+destination station node \(D\) and deadline \(T\), the objective is
+\[
+ V_O(T,0)=\sup_{\pi}\Pr_{\pi}\{\tau_D\le T\},
+\]
+where \(\tau_D\) is the first visit to that exact node. Time is real valued. A
+path that misses \(D\) by the deadline fails. Let \(t\) denote the remaining
+budget and \(r\) the elapsed wait at the present station. Reachable states
+satisfy \(0\le r\le T\), \(0\le t\le T-r\).
+At the destination \(V_D(t,r)=1\) on this domain; a visit after
+the deadline fails. With zero travel time on decision links a passenger may
+reach \(D\) at the deadline via an available instantaneous link.
+
+\paragraph{Conditioning and transitions.}
+For each line \(i\) at \(y\), let \(f_i\) be the density of the first wait after
+entry and \(H_i(s)=1-\int_0^s f_i(v)\,dv\). At station entry use
+\(w_i(h,0)=f_i(h)\) and \(R_i(h,0)=H_i(h)\) for \(0\le h\le T\).
+After a positive elapsed wait, the source's Eq.~(1) and its survival form are
+\[
+ w_i(h,r)=\frac{f_i(r+h)}{H_i(r)}, \qquad
+ R_i(h,r)=\frac{H_i(r+h)}{H_i(r)}, \qquad
+ 0<r\le T,\quad 0\le h\le T-r,\quad H_i(r)>0 .
+\]
+Histories with zero survival cannot occur for a still-pending line.
+The original law retains any mass beyond the deadline. The integral below
+uses only \(0\le h\le t\); its successor satisfies
+\((t-h)+(r+h)=t+r\le T\). At \(r=T\) only \(t=h=0\) is reachable.
+The paper's product of conditional survivals gives the continuous first-arrival law.
+At a nonterminal station,
+\[
+ V_{S_y^X}(t,r)=\sum_{i\in X}\int_0^t w_i(h,r)
+ \prod_{j\in X\setminus\{i\}}R_j(h,r)\,
+ V_{A_y^{i,X\setminus\{i\}}}(t-h,r+h)\,dh.
+\]
+At an arrival node, maximize over its existing instantaneous links: boarding
+gives \(V_{L_y^i}(t,0)\), and waiting or alighting to \(S_y^X\), when available,
+gives \(V_{S_y^X}(t,r)\). A declined arrival removes the observed line from
+consideration for this visit and leaves the other clocks running. From a line
+node \(l\) the unique ride reaches its arrival successor \(a\), with density
+\(p_{l,a}\), and resets the station wait:
+\[
+ V_l(t,0)=\int_0^t p_{l,a}(h)V_a(t-h,0)\,dh .
+\]
+The initial objective, entry assumptions, network, Eq.~(1), and Definitions
+1--3 occur on physical PDF pp.~4--9. The author's discretization (Eq.~(2),
+Definition~4 and the grid recursion) is a separate numerical model.
+
+\paragraph{Illustrative two-station continuous example.}
+The origin is the station-1 node waiting for \(a,b\); the destination is the
+station-2 node waiting for \(b\). These inputs specify independent entry clocks
+at each fresh visit and independent rides. Each delay mass in bin \(k\),
+including tail mass at its recorded bin, is uniform on
+\([(k-3/4)\Delta,(k-1/4)\Delta]\) seconds with \(\Delta=15\) seconds. These
+assumptions specify synthetic laws for the benchmark. They do not follow from
+the grid masses alone.
+
+If \(W_i\) and \(D_i\) are the origin entry wait and potential first ride of
+line \(i\), let \(q_i=\Pr(W_i+D_i\le T)\). Always taking line \(a\), declining
+\(b\) if it arrives first, and alighting at the specified destination gives
+success probability \(q_a\). Any successful policy must finish its first ride
+on \(a\) or \(b\) by \(T\). Couple the two potential first rides independently
+with both clocks, revealing only the observed ride. The exact inequalities for
+each specified continuous input are
+\[
+ q_a\le V_O(T,0)\le 1-(1-q_a)(1-q_b).
+\]
+For this two-station example the endpoints can be obtained by integrating these continuous laws.
+A positive gap leaves the exact optimum undetermined.
+\paragraph{The ten published layered transit networks.}
+The inputs specialize the continuous model to a directed network with \(L\)
+legs from station \(0\) in layer \(0\) to a single destination in layer \(L\).
+The deadline in minutes is \(T=D+1/2\) for integer \(D\).
+On entry to any station the two line waits have nominal values \(1,2\).
+Their nominal ride supports are respectively \((1,2,8,9)\) and \((2,3,4,5)\).
+The instance specifies the next station \(n_{kja}\) in layer \(k+1\) and
+ride probabilities \(p_{kjas}\) (integer weights over 32) for each line
+\(a\) at station \(j\) in layer \(k\). Each wait and ride adds an independent
+\(\mathrm{Uniform}[0,1/(8L)]\) perturbation. All times are in minutes.
+Line 1 always arrives first. At its arrival the passenger can board or wait
+for line 2, which is weakly preferable to abandoning the trip once line 1
+has been declined. A new station draws fresh waits and ride durations.
+
+The perturbations along a trip sum to at most \(1/4\) minute. Thus arrival by
+\(T\) is equivalent to cumulative integer nominal time \(e\le D\).
+The observed fractional part cannot predict a future draw. The exact
+continuous-time objective on these inputs obeys the rational recursion
+\[
+ V_{kj}(e)=\max_{a=1,2}\sum_{s=1}^4 p_{kjas}
+       V_{k+1,n_{kja}}(e+d_{as}),\qquad V_{L,0}(e)=\mathbf{1}_{\{e\le D\}},
+\]
+where \(d_{1\cdot}=(2,3,9,10)\) and \(d_{2\cdot}=(4,5,6,7)\) include the
+complete wait from station entry. The initial objective is \(V_{0,0}(0)\).
+With \(\ell=L-k\) remaining legs, \(e+2\ell>D\) implies failure;
+\(e+7\ell\le D\) guarantees success by always waiting for line~2.
+Each other reachable state has one value variable and two Bellman action
+inequalities. The stored policy attains equality for one of them. Exact
+rational backward evaluation yields the maximum on-time probability for
+each of these continuous instances.
+
+\end{document}

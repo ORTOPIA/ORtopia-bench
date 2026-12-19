@@ -1,0 +1,16 @@
+{
+  "decisions": {
+    "instance_id": "large_01",
+    "objective_value": null,
+    "reference_evaluation": null,
+    "variables": null
+  },
+  "instance_sha256": "e5e316a47be6bd791df014e6ef00324486328a0dc1e230da2b5e984e26eb6730",
+  "instructions": {
+    "en": "Enter the instance identifier, grant and selector decisions, and exact policy cost. Fill in the input SHA-256 and remove the template flag. See the README for the two selector encodings.",
+    "zh": "填入实例编号、扩容与选列决策、准确成本和输入哈希，移除 template 标记。列编号的两种编码见题目说明。"
+  },
+  "problem_id": "P0520",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

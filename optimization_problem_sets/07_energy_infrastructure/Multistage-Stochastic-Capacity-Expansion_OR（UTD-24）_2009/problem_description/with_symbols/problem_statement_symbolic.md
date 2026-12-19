@@ -1,0 +1,33 @@
+# General multiple-expansion capacity planning on a scenario tree
+
+A facility planner must decide when to expand facilities and how to operate them as demand, costs, and other conditions become known. The planner knows the finite scenario tree $\mathcal T$, its probabilities, and the data at each node. At a node $n$ in the node set $\mathcal N$, the planner observes the history through the current stage, decides which facilities to expand, and selects an operating plan. All scenarios with that history share both decisions. A facility may be expanded at several distinct nodes along one scenario path.
+
+## Decision stages and probabilities
+
+The planning horizon has $T$ stages, indexed by $t=1,\ldots,T$. Root $1$ is the sole first-stage node and is common to every scenario. Each edge advances one stage. Every leaf lies in the final stage $T$, including every leaf with probability zero. Every root-to-leaf path defines one scenario and visits exactly one node in each of the $T$ stages. The path $\mathcal P_n$ includes $n$ and all its ancestors, obtained by following the parent $p(n)$ back to the root. The subtree $\mathcal T_h$ includes $h$ and all its descendants. Thus $h\in\mathcal P_n$ exactly when $n\in\mathcal T_h$.
+
+The leaf probabilities lie in $[0,1]$ and sum to one. The unconditional probability $\phi_n$ of reaching node $n$ is the sum of the probabilities of all leaves in $\mathcal T_n$. At each nonleaf node, the child probabilities therefore sum to the node’s probability. The root has $\phi_1=1$, including when it is the only node.
+
+## Feasible requests and their operating costs
+
+At each node $n$, the vector $\mathbf c_n$ gives the discounted cost of expanding each of the $F$ facilities, and $\mathbf q_n$ gives the discounted unit costs of the $m_n$ operating activities. Both cost vectors have finite real entries of unrestricted sign. The application specifies the set $\mathcal Y_n$ of operating vectors $\mathbf y_n$. Its coordinate domains may be continuous or discrete, and its operating requirements may be linear or nonlinear. These requirements are independent of expansion requests and grants.
+
+The initial capacity vector $\mathbf u_0$ supplies the same $R$ capacity rows at every node. The matrix $V_n$ maps operating activities to utilization in those rows. Both $\mathbf u_0$ and $V_n$ have finite real entries. For every $h\in\mathcal P_n$, the matrix $U_{hn}$ has one row per capacity limit and one column per facility, with finite nonnegative entries. Its entries give the capacity available at $n$ from expansions at $h$. Dependence on both nodes allows for installation lags and for capacity contributions to rise or fall after installation.
+
+A candidate plan for $n$ contains one request vector $\mathbf x_{hn}\in\{0,1\}^F$ for every $h\in\mathcal P_n$, including $h=n$. A component of one requests use at $n$ of the corresponding facility’s expansion at $h$. Starting with $\mathbf u_0$, each such request adds the corresponding column of $U_{hn}$ to available capacity. The complete tuple belongs to $X_n$ exactly when there exists a single $\mathbf y_n\in\mathcal Y_n$ satisfying $V_n\mathbf y_n\leq\mathbf u_0+\sum_{h\in\mathcal P_n}U_{hn}\mathbf x_{hn}$ in every row. Each $X_n$ is assumed nonempty. The finite set $J_n$ indexes each distinct tuple in $X_n$ exactly once.
+
+For each $j\in J_n$, fix its request vectors $\widehat{\mathbf x}_{hn}^{\,j}$ along the entire path. Among all $\mathbf y_n\in\mathcal Y_n$ satisfying $V_n\mathbf y_n\leq\mathbf u_0+\sum_{h\in\mathcal P_n}U_{hn}\widehat{\mathbf x}_{hn}^{\,j}$, minimize $\mathbf q_n^{\top}\mathbf y_n$. A finite minimum is assumed to be attained for every such tuple, including at nodes with $\phi_n=0$. Fix any attaining vector $\widehat{\mathbf y}_n^{\,j}$. The request tuple, its operating vector, and its minimum discounted operating cost $\mathbf q_n^{\top}\widehat{\mathbf y}_n^{\,j}$ form one column of the master problem, even if several operating vectors attain the minimum.
+
+## Expansion grants, plan selection, and objective
+
+In the finite binary linear master problem $\mathrm{MP}$, the grant vector $\mathbf x'_n\in\{0,1\}^F$ has $x'_{fn}=1$ if facility $f$ is expanded at $n$ and zero otherwise. For each $n\in\mathcal N$ and $j\in J_n$, the selector $w_n^j\in\{0,1\}$ equals one if plan $j$ is chosen and zero otherwise. At every node, $\sum_{j\in J_n}w_n^j=1$ selects exactly one complete tuple and its associated operating plan.
+
+For every $n\in\mathcal N$ and $h\in\mathcal P_n$, the selected request is $\mathbf x_{hn}=\sum_{j\in J_n}\widehat{\mathbf x}_{hn}^{\,j}w_n^j$ and must satisfy $\mathbf x_{hn}\leq\mathbf x'_h$ componentwise. A request of one requires a grant at that facility and node. A request of zero permits either grant value, subject to the other nodes’ requests. Every plan selected in $\mathcal T_h$, including the plan at $h$, is subject to the same grant vector $\mathbf x'_h$.
+
+The planner minimizes expected discounted cost, $\sum_{n\in\mathcal N}\phi_n\mathbf c_n^{\top}\mathbf x'_n+\sum_{n\in\mathcal N}\sum_{j\in J_n}\phi_n\mathbf q_n^{\top}\widehat{\mathbf y}_n^{\,j}w_n^j$. The first term charges each expansion once at its grant node, weighted by the probability of reaching that node, however many plans use the expansion. The second weights the selected plan’s minimum operating cost by the probability of its operating node. A zero-probability node contributes zero to both terms and must still satisfy every feasibility, grant, and selection requirement.
+
+## Scope and numerical instances
+
+This problem uses the general multiple-expansion master problem on pages 10–11 of the 2005 author manuscript. The 2009 journal article calls the same master SV-MP on page 1275. The application supplies the operating set in (11). The solver accepts operating sets defined by rational linear constraints and bounds on continuous, integer or binary variables. For explicit columns, it checks coverage and conditional optimality. For this batch, fallback service meets demand for every request word. The number of requested units determines its exact minimum operating cost, covering the full index set at each node.
+
+The ten synthetic cases use one expandable facility and two activities with distinct operating costs that jointly meet demand. Their small, medium and large trees span five, ten and sixteen stages, respectively. The complete request columns are represented exactly. Small cases are also materialized and solved by Gurobi. The medium and large cases use exact dynamic programming on the same mathematical model. The journal article gives its application-specific distribution-network model CF-E in equations (42)–(50) on page 1278.

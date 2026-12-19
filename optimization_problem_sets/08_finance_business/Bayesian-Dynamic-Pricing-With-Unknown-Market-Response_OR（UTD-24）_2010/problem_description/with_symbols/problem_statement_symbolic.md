@@ -1,0 +1,16 @@
+Bayesian dynamic pricing of finite inventory with a hidden Poisson arrival rate
+
+Data and information. Let x₀∈{0,1,…} be finite, α>0, K∈{1,2,…}, a₀,b₀∈(0,∞)^K and w₀∈[0,1]^K with Σ_k w₀ₖ=1. The reservation CDF F has nonnegative support, differentiable density f on the positive half-line and nondecreasing hazard ρ=f/q, where q=1−F and q>0 in the ratio. Draw λ once with density h(λ)=Σ_{k=1}^K w₀ₖ b₀ₖ^{a₀ₖ}λ^{a₀ₖ−1}e^{−b₀ₖλ}/Γ(a₀ₖ), λ>0. Its mean is μ₀=Σ_k w₀ₖa₀ₖ/b₀ₖ and its variance is Σ_k w₀ₖa₀ₖ(a₀ₖ+1)/b₀ₖ²−μ₀². Given λ, arrivals are Poisson of rate λ. An independent reservation price at least as large as the prevailing price causes a one-unit purchase if x>0. Only purchases are observed.
+
+State and decision. For purchase times T_j define n_t=Σ_j 1{T_j≤t}, x_t=x₀−n_t, τ₀=inf{t:x_t=0}, and u_t=∫₀ᵗq(p_v)dv through depletion. Set z_t=(x_t,a_t,b_t,w_t), z₀=z, a_{t,k}=a₀ₖ+n_t and b_{t,k}=b₀ₖ+u_t. Choose π∈Π, the measurable state feedbacks real-valued for positive inventory and satisfying π(0,a,b,w)=+∞. Post p_t=π(z_t), with a sale earning the price in force immediately beforehand. The source prints S=ℕ×ℝ₊ᵏ×ℝ₊ᵏ×ℝ₊ᵏ. The three vectors have K entries, with positive shapes and rates and probability weights on reachable states.
+
+Objective. For t∈[0,∞), maximize over π by taking
+J*(z)=sup_{π∈Π} J^π(z),
+J^π(z)=E_{z,π}[Σ_{j:T_j≤τ₀} e^{−αT_j}p_{T_j−}]=E_{z,π}[∫₀^{τ₀} e^{−αt}p_t λq(p_t)dt].
+The expectation includes λ. If x=0 then J^π=J*=0. At positive stock, clipping negative prices to zero leaves sales and exposure unchanged and weakly increases each affected payment.
+
+Transitions and source ambiguity. Write m_k=a_k/b_k and μ(z)=Σ_k w_km_k. A sale gives z′=(x−1,a+1,b,w′), w′_k=w_km_k/μ. The conditional sale intensity is λq(p), and its predictive intensity is μq(p). Page 4 prints dw_k=w_k[(m_k−μ)dn/μ+(m_k−μ)dt]. The page 5 HJB uses q(p)w_k(μ−m_k)dt between sales. The likelihood λⁿe^{−λu} gives component probabilities proportional to w₀ₖ b₀ₖ^{a₀ₖ}Γ(a₀ₖ+n)/[Γ(a₀ₖ)(b₀ₖ+u)^{a₀ₖ+n}], yielding the page 5 drift. The two printed versions disagree for unequal active means.
+
+Bellman characterization. The paper's containing set is S_{x̃,ã,b̃}={z∈S:a+x=ã+x̃, b≥b̃, w≥0, 1ᵀw=1}, with componentwise scalar addition. Its class 𝒥 has bounded |J| on each indicated set and bounded b and w derivatives. The printed boundedness quantifier names x̃ and b̃>0. For x>0 let H^πJ=q(π(z))[μ(z)(π(z)+J(z′)−J(z))+DJ(z)]−αJ(z). The printed D is Σ_k w_k(μ−m_k)∂_{w_k}J+∂_{b_k}J, leaving k free in the last term. The common rate increment gives the derived rate-direction term Σ_k∂_{b_k}J. The source gives HJ=sup_π H^πJ, HJ*=0, and optimality iff H^πJ*=0. Section 4.3 writes max_{p≥0} q(p)[μ(p+J*(z′)−J*(z))+DJ*]=αJ*. This characterization is applied at live states.
+
+For the benchmark, \(q(p)=\exp(-p/r)\) for \(p\ge0\), and \(q(p)=1\) for \(p<0\), where \(r>0\). All active prior components share the same shape and rate parameters; the hidden arrival rate remains uncertain. The inventory and mixture-size pairs are \((1,2),(2,3),(3,4)\). Return rigorous bounds on \(J^*\), bounds on the initial optimal price and an executable feedback with a bound on its loss over the full admissible policy domain.

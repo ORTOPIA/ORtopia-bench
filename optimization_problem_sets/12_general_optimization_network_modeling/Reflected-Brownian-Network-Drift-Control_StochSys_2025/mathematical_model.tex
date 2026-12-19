@@ -1,0 +1,96 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Discounted feed-forward RBM input control with linear costs}
+This is the infinite-horizon discounted reflected Brownian motion (RBM) drift-control problem of Section~3.1 with the linear-cost feed-forward data of Sections~6.1--6.2. Page references are to physical PDF pages.
+
+\subsection*{State, decision, and reflection (pp.~4--5, 22, 27)}
+Let $d=K+1$ for $K=0,1,\ldots$, with buffers indexed by $k=0,\ldots,K$. Fix an initial state $z\in\mathbb R_+^d$. The decision is a measurable stationary Markov policy $u$, with
+\begin{align}
+\mathcal U&=\{u:\mathbb R_+^d\to\Theta\mid u\text{ is measurable}\},\notag\\
+\theta(t)&=u(Z^u(t)),\qquad t\ge 0,\tag{9}\\
+Z^u(t)&=z+W(t)-\int_0^t\theta(s)\,\mathrm ds+RY^u(t),\qquad t\ge0.\tag{8}
+\end{align}
+The control is non-anticipating and uses the current full state; the actual drift is $-\theta(t)$. The process $W$ is a $d$-dimensional zero-drift Brownian motion with $W(0)=0$ and fixed positive-definite covariance matrix $A$. For all $t\ge0$, $Z^u(t)\in\mathbb R_+^d$ and $Z^u(0)=z$. For each $k=0,\ldots,K$, $Y_k^u$ is continuous and nondecreasing with $Y_k^u(0)=0$ (3), and increases only when $Z_k^u(t)=0$ (4).
+
+For $K\ge1$, buffer zero routes completed jobs to buffer $k$ with probability $p_k>0$, where $\sum_{k=1}^Kp_k=1$; jobs leave after downstream service. With $p=(p_1,\ldots,p_K)^\top$, the reflection matrix is
+\begin{equation}
+R=\begin{pmatrix}1&0\\-p&I_K\end{pmatrix}\quad(K\ge1),\qquad R=[1]\quad(K=0).\tag{63}
+\end{equation}
+For $K=0$ there is no downstream routing (p.~31, Section~7.1). This $R$ has the form $R=I-Q$ with $Q$ entrywise nonnegative and $\rho(Q)<1$ (1). Its column $k$ gives the direction of reflection on $S_k=\{z\in\mathbb R_+^d:z_k=0\}$. At $z=0$, (8) gives the component equations (77)--(78) on p.~27, with $W=\chi$ and downstream pushing term $Y_k-p_kY_0$. The cross-reference there to (2) is inconsistent: (2) on p.~4 has the constant drift term $-\mu t$, while (8) has the controlled integral in (77)--(78).
+
+\subsection*{Action set and admission interpretation (pp.~22--27)}
+Regular jobs enter only buffer zero and must be admitted. The policy regulates the external thin arrival stream at each buffer, not routing or service capacity. In the queueing interpretation, $\eta_k$ is the thin-stream rate parameter, $\mu_k$ is the baseline service rate, and $\beta_k$ is its heavy-traffic correction. Assumption~1 (p.~25) gives $\lambda^n=n\lambda$, $\eta_k^n=\sqrt n\,\eta_k$, and $\mu_k^n=n\mu_k+\sqrt n\,\beta_k$, with nonnegative parameters and balance $\lambda=\mu_0=\mu_k/p_k$ for downstream $k$. These are data for the queueing interpretation, not restrictions on the policy.
+
+On p.~26 the thin-stream shutoff fraction is $\delta_k(t)\in[0,1]$, with cumulative shutoff time $\Delta_k(t)=\int_0^t\delta_k(s)\,\mathrm ds$. The published change of variables is
+\begin{align*}
+\theta_0(t)&=\eta_0\delta_0(t)-(\eta_0-\beta_0),\\
+\theta_k(t)&=\eta_k\delta_k(t)-(\eta_k+p_k\beta_0-\beta_k),\qquad 1\le k\le K.
+\end{align*}
+The same page sets $Y_k(t)=\mu_k I_k(t)$, where $I_k$ is cumulative idleness in the diffusion limit.
+
+\paragraph{Printed endpoint labels (p.~27; inconsistent with (64)).}
+The top of p.~27 prints
+\begin{align*}
+\underline\theta_0&=\beta_0, &\overline\theta_0&=\beta_0-\eta_0,\\
+\underline\theta_k&=\beta_k-p_k\beta_0,
+&\overline\theta_k&=\beta_k-\eta_k-p_k\beta_0\qquad (1\le k\le K).
+\end{align*}
+With the lower-before-upper convention of (64) on p.~22, these labels give an empty interval in any coordinate with $\eta_k>0$.
+
+\paragraph{Ordered endpoints from the p.~26 conversion (used here).}
+The images of $\delta_k=0$ and $\delta_k=1$ are respectively the lower and upper endpoints:
+\begin{align*}
+\underline\theta_0&=\beta_0-\eta_0, &\overline\theta_0&=\beta_0,\\
+\underline\theta_k&=\beta_k-\eta_k-p_k\beta_0,
+&\overline\theta_k&=\beta_k-p_k\beta_0\qquad (1\le k\le K).
+\end{align*}
+This reading agrees with the shutoff interpretation later on p.~27 and the endpoint convention on p.~31. The endpoints coincide when $\eta_k=0$; otherwise the lower endpoint admits the thin stream and the upper endpoint shuts it off. The admissible action set is the full box
+\begin{equation}
+\Theta=\prod_{k=0}^K[\underline\theta_k,\overline\theta_k]\subset\mathbb R^d.\tag{64}
+\end{equation}
+
+\subsection*{Brownian covariance (pp.~26 and 46)}
+Write $a^2$ for the squared coefficient of variation of regular interarrival times and $s_k^2$ for that of service times at buffer $k$. The covariance entries in Section~6.2 and the final matrix in Appendix~C are
+\begin{align*}
+A_{00}&=\mu_0(s_0^2+a^2),\\
+A_{0k}=A_{k0}&=-\mu_0p_ks_0^2 &&(1\le k\le K),\\
+A_{kk}&=\mu_0\bigl[p_k(1-p_k)+p_k^2s_0^2+p_ks_k^2\bigr] &&(1\le k\le K),\\
+A_{k\ell}&=\mu_0p_kp_\ell(s_0^2-1) &&(1\le k,\ell\le K,\ k\ne\ell).
+\end{align*}
+For $K=0$ only $A_{00}$ is present. Positive definiteness of $A$ is the premise in Section~2 (p.~4).
+
+\subsection*{Infinite-horizon discounted objective (pp.~5--6, 22, 27)}
+Let $h,c\in\mathbb R_+^d$ be the holding and control cost coefficient vectors. The linear-cost family has
+\begin{equation}
+c(z,\theta)=h^\top z+c^\top\theta,\qquad (z,\theta)\in\mathbb R_+^d\times\Theta.\tag{65}
+\end{equation}
+This continuous rate satisfies the uniform polynomial-growth condition (10), $|c(z,\theta)|\le\alpha_2(1+|z|^{\beta_2})$ for some $\alpha_2,\beta_2>0$, since $\Theta$ is bounded. The parent model allows boundary penalty rates $\kappa\in\mathbb R_+^d$; this family sets $\kappa=0$ (p.~22). For a given discount rate $r>0$, the cumulative cost and objective are
+\begin{align}
+C^u(t)&=\int_0^t c(Z^u(s),u(Z^u(s)))\,\mathrm ds+\kappa\cdot Y^u(t),\qquad t\ge0,\tag{11}\\
+V^u(z)&=\mathbb E_z\!\left[\int_0^\infty e^{-rt}\,\mathrm dC^u(t)\right],\tag{12}\\
+V(z)&=\min_{u\in\mathcal U} V^u(z),\qquad z\in\mathbb R_+^d.\tag{13}
+\end{align}
+Here $\mathbb E_z$ conditions on $Z^u(0)=z$. This is a continuous-time objective with no terminal cost. The expanded integrand of (12) on p.~6 ends in $\kappa\cdot\mathrm dY^u(t))]$, with an extra closing parenthesis. Equations (11) and the first equality of (12) define the cost measure. In the network family this gives
+\[
+V^u(z)=\mathbb E_z\!\left[\int_0^\infty e^{-rt}
+\bigl(h^\top Z^u(t)+c^\top u(Z^u(t))\bigr)\,\mathrm dt\right].
+\]
+Page~27 notes that the limiting queueing cost proxy $\xi(t)$ differs from $C^u(t)$ by a control-independent term. With the ordered endpoints above, the p.~26 conversion gives $\xi(t)-C^u(t)=t\sum_{k=0}^K c_k(\eta_k-\overline\theta_k)$ for the same trajectory.
+
+\subsection*{Conditional HJB characterization (pp.~4, 7, 23, 28, 41)}
+Using network indices, the operators in (5)--(6) are
+\begin{align}
+\mathcal L f(z)&=\frac12\sum_{k,\ell=0}^K A_{k\ell}\frac{\partial^2f}{\partial z_k\partial z_\ell}(z),\tag{5}\\
+\mathcal D f(z)&=R^\top\nabla f(z).\tag{6}
+\end{align}
+The discounted HJB equation and its boundary conditions are
+\begin{align}
+\mathcal L V(z)-\max_{\theta\in\Theta}\{\theta\cdot\nabla V(z)-c(z,\theta)\}
+ &=rV(z), &&z\in\mathbb R_+^d,\tag{17}\\
+\mathcal D_kV(z)&=-\kappa_k=0, &&z\in S_k,\quad k=0,\ldots,K.\tag{18}
+\end{align}
+Equation (19) selects $u^*(z)$ from the maximizers in (17). For (64)--(65), the selector on p.~28 chooses $\overline\theta_k$ when $(\nabla V(z))_k\ge c_k$ and $\underline\theta_k$ otherwise. At equality both endpoints maximize. The endpoint property (66) describes a maximizing policy, not a constraint on $\mathcal U$.
+
+Appendix~B.1, Proposition~7, verifies the HJB characterization if a $C^2$ solution exists and both the solution and its gradient have polynomial growth. Here $C^2$ on the orthant means $C^2$ on an open neighborhood of it. These are verification hypotheses, not constraints on the stochastic control model. The paper does not establish existence of such a classical solution.
+\end{document}

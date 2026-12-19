@@ -1,0 +1,40 @@
+{
+  "case_id": null,
+  "model_scope": null,
+  "claim": null,
+  "objective_sense": null,
+  "value": null,
+  "policy": {
+    "staffing": null,
+    "priority": null,
+    "rule": null
+  },
+  "search": {
+    "training_seeds": null,
+    "selection_seeds": null,
+    "training_candidates": null,
+    "selection_shortlist": null
+  },
+  "evaluation": {
+    "paths": null,
+    "seeds": null,
+    "atom_indices": null,
+    "abandonment_costs": null,
+    "compensator_costs": null,
+    "personnel_cost": null,
+    "mean_cost": null,
+    "mean_compensator_cost": null,
+    "standard_error": null,
+    "confidence": null,
+    "policy_mean_confidence_interval": null,
+    "confidence_method": null,
+    "truncation_arrivals": null,
+    "poisson_mean_cap": null,
+    "truncation_cost": null,
+    "truncation_expected_excess_upper": null,
+    "deterministic_policy_upper": null
+  },
+  "trace": null,
+  "solve_wall_seconds": null,
+  "global_optimality_proved": null
+}

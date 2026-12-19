@@ -1,0 +1,19 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0471",
+  "instance_sha256": "9786f76901e307a1c279a24f73dbf59748089c403b986009c097da2ac2a4e574",
+  "decisions": {
+    "instance_id": null,
+    "status": null,
+    "selected_regime": null,
+    "objective": null,
+    "actions": null,
+    "regimes": null,
+    "certificate": null
+  },
+  "instructions": {
+    "en": "Fill the mathematical decisions for the selected input, use its raw SHA-256, and remove the template marker. The problem README states the supported policy or certificate representation.",
+    "zh": "填写当前实例的数学决策和输入文件原始字节的 SHA-256，提交时删除 template 标记。可提交的策略或证书形式见本题 README。"
+  },
+  "template": true
+}

@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Nonparametric minimax regret for dynamic pricing}
+The seller chooses an admissible pricing policy to minimize worst-case regret,
+\begin{equation}
+\inf_{\pi\in\mathcal P}\;\sup_{\lambda\in\mathcal L}\mathcal R^\pi(x,T;\lambda).\tag{8}
+\end{equation}
+For a fixed policy $\pi\in\mathcal P$, nature chooses a demand function from the nonparametric class $\mathcal L$, giving the worst-case regret
+\begin{equation}
+\sup_{\lambda\in\mathcal L}\mathcal R^\pi(x,T;\lambda).\tag{7}
+\end{equation}
+For each $\pi\in\mathcal P$ and $\lambda\in\mathcal L$, regret is the relative revenue loss
+\begin{equation}
+\mathcal R^\pi(x,T;\lambda)=1-\frac{J^\pi(x,T;\lambda)}{J^D(x,T\mid\lambda)}.\tag{6}
+\end{equation}
+
+\paragraph{Inventory, prices, and demand.}
+The seller starts with $x>0$ units of one product. Sales end at time $T>0$, and unsold inventory has zero salvage value. The price interval has endpoints $0<\underline p<\bar p<\infty$. The seller also knows a shutoff price $p_\infty>0$. At a finite shutoff price, every admissible demand function satisfies $\lambda(p_\infty)=0$ and the revenue rate is zero. The paper's notation $[\underline p,\bar p]\cup p_\infty$ adjoins this single price to the interval.
+
+A regular demand function $\lambda:\mathbb R_+\to\mathbb R_+$ is non-increasing in price and has inverse demand function $\gamma$. Writing $l$ for a demand rate, the revenue rate $r(l):=l\gamma(l)$ is concave in $l$, and
+\[
+r(\lambda(p))=p\lambda(p),\qquad p\in[\underline p,\bar p].
+\]
+For the exceptional case $p_\infty=\infty$, the paper assumes the limiting revenue condition
+\[
+r(\lambda(p_\infty)):=\lim_{p\to p_\infty}r(\lambda(p))=0,
+\qquad\text{which implies}\qquad \lim_{p\to p_\infty}\lambda(p)=0.
+\]
+
+\paragraph{Nonparametric demand class (Assumption 1).}
+Fix finite positive constants $M,\underline K,\bar K,m$ with $\underline K\le\bar K$. The class $\mathcal L:=\mathcal L(M,\underline K,\bar K,m)$ consists of the regular demand functions above satisfying
+\begin{alignat*}{2}
+\text{(i)}\quad &|\lambda(p)|\le M &&\qquad \forall p\in[\underline p,\bar p],\\
+\text{(ii)}\quad &|\lambda(p)-\lambda(p')|\le\bar K|p-p'| &&\qquad \forall p,p'\in[\underline p,\bar p],\\
+&|\gamma(l)-\gamma(l')|\le\underline K^{-1}|l-l'| &&\qquad \forall l,l'\in[\lambda(\bar p),\lambda(\underline p)],\\
+\text{(iii)}\quad &\max_{p\in[\underline p,\bar p]}p\lambda(p)\ge m. &&
+\end{alignat*}
+The exact accent glyphs on page~11 remain visually unverified in the supplied material. Section~6.3 and the proof of Lemma~3 distinguish the upper demand Lipschitz constant from the lower constant whose reciprocal bounds inverse demand. The rate interval runs from demand at the highest price to demand at the lowest price.
+
+\paragraph{Information, controlled demand, and admissibility.}
+The seller knows the class $\mathcal L$ and continuously observes realized demand over $[0,T]$. The true $\lambda\in\mathcal L$ is unknown. A policy $\pi$ induces a price process $p(\cdot)$ with right-continuous paths and left limits. Let $N(\cdot)$ be a unit-rate Poisson process. At each $t\in[0,T]$, the demand intensity is $\lambda_t=\lambda(p(t))$. Cumulative demand $D(t)$ under $\pi$ is
+\begin{equation}
+N^\pi(t):=N\!\left(\int_0^t\lambda(p(s))\,ds\right)=D(t),\qquad 0\le t\le T.\tag{1}
+\end{equation}
+The policy is nonanticipating. For each $t\in[0,T]$, $p(t)$ depends only on past prices and demand observations, namely $\{p(s):0\le s<t\}$ and $\{D(s):0\le s<t\}$. The set $\mathcal P$ consists of such policies whose induced processes satisfy, for every $\lambda\in\mathcal L$,
+\begin{align}
+&\int_0^T dN^\pi(s)\le x\qquad\text{almost surely},\tag{2}\\
+&p(s)\in[\underline p,\bar p]\cup\{p_\infty\},\qquad 0\le s\le T.\tag{3}
+\end{align}
+With expectation under the true demand law, the policy earns expected revenue
+\begin{equation}
+J^\pi(x,T;\lambda):=\mathbb E\!\left[\int_0^T p(s)\,dN^\pi(s)\right].\tag{4}
+\end{equation}
+
+\paragraph{Full-information deterministic benchmark.}
+For each fixed $\lambda\in\mathcal L$, the benchmark knows $\lambda$ at time zero and chooses a deterministic price path. Its value is
+\begin{equation}
+\begin{aligned}
+J^D(x,T\mid\lambda)&=\sup_{p(\cdot)}\int_0^T r\bigl(\lambda(p(s))\bigr)\,ds\\
+\text{subject to}\quad &\int_0^T\lambda(p(s))\,ds\le x,\\
+&p(s)\in[\underline p,\bar p]\cup\{p_\infty\},\qquad \forall s\in[0,T].
+\end{aligned}\tag{5}
+\end{equation}
+For every $\pi\in\mathcal P$ and $\lambda\in\mathcal L$, $J^\pi(x,T;\lambda)\le J^D(x,T\mid\lambda)$ and $\mathcal R^\pi(x,T;\lambda)\in[0,1]$.
+\end{document}

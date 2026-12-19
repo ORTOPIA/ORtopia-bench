@@ -1,0 +1,113 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator{\VaR}{VaR}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\begin{document}
+
+\section*{Gaussian worst-case value-at-risk}
+\begin{equation*}
+\begin{aligned}
+\VaR_\alpha^{\mathfrak M}(w):={}&\sup_{\mu}\ \VaR_\alpha^\mu[-w^\top\xi]\\
+\text{subject to }&\mu\in\mathfrak M,
+\qquad \mathfrak M:=\{\mu\in\mathcal P(\Xi): W_1(\mu,\nu)\le\theta\}.
+\end{aligned}
+\end{equation*}
+This is the distributional supremum of \S4.3 with the Gaussian nominal law and Wasserstein order of Example~10. The portfolio is fixed; the distribution $\mu$, not the allocation $w$, is varied. The strict convention used in \S4.3 is
+\[
+\VaR_\alpha^\rho[Z]:=\inf\{t\in\mathbb R:\mathbb P_\rho\{Z<t\}>1-\alpha\}.
+\]
+Here $Z$ is a real-valued loss. The paper introduces this convention for the nominal law $\nu$ with positive density on an interval and uses it for the perturbed laws as well.
+
+\subsection*{Fixed inputs and Wasserstein distance}
+For $K\in\mathbb Z_{>0}$ assets, $\xi=(\xi_1,\ldots,\xi_K)$ is the return vector, with $\xi_k$ the return of asset $k$, $k=1,\ldots,K$. The fixed inputs satisfy
+\begin{gather*}
+w=(w_1,\ldots,w_K),\qquad w_k\ge0\quad(k=1,\ldots,K),\qquad \sum_{k=1}^K w_k=1,\\
+(\Xi,d)=(\mathbb R^K,\|\cdot\|),\qquad d(\xi,\zeta)=\|\xi-\zeta\|\quad(\xi,\zeta\in\Xi),\\
+\alpha\in(0,1),\qquad \theta>0,\qquad p=1,\qquad \nu=N(\bar\mu,\Sigma).
+\end{gather*}
+The ground norm is left abstract. Proposition~5 assumes that $\nu$ has a positive density on $\mathbb R^K$. Thus in this Gaussian specialization $\bar\mu\in\mathbb R^K$ and the covariance $\Sigma$ is symmetric positive definite; a singular Gaussian is outside the stated premise. The ambiguity set does not restrict $\mu$ to be Gaussian.
+
+Let $\mathcal B(\Xi)$ denote the Borel $\sigma$-algebra, $\mathcal B_\nu(\Xi)$ its completion with respect to $\nu$, and $\mathcal P(\Xi)$ the Borel probability measures on $\Xi$. Section~2 defines the finite-moment domain by
+\[
+\mathcal P_p(\Xi):=\left\{\mu\in\mathcal P(\Xi):\int_\Xi d^p(\xi,\zeta^0)\,\mu(d\xi)<\infty\ \text{for some }\zeta^0\in\Xi\right\},\qquad p\in[1,\infty).
+\]
+For a measurable map $T:\Xi\to\Xi'$ and a Borel measure $\nu$, Definition~1 gives
+\[
+T_\#\nu(A):=\nu(T^{-1}(A))=\nu\{\zeta\in\Xi:T(\zeta)\in A\},\qquad A\in\mathcal B(\Xi').
+\]
+For $i\in\{1,2\}$ let $\pi^i(\xi^1,\xi^2)=\xi^i$. The marginals of $\gamma\in\mathcal P(\Xi\times\Xi)$ are
+\[
+\pi^1_\#\gamma(A)=\gamma(A\times\Xi),\qquad \pi^2_\#\gamma(A)=\gamma(\Xi\times A),\qquad A\in\mathcal B(\Xi).
+\]
+For $\mu,\nu\in\mathcal P_p(\Xi)$, Definition~2 gives
+\begin{equation}
+W_p^p(\mu,\nu):=\min_{\gamma\in\mathcal P(\Xi\times\Xi)}\left\{\int_{\Xi\times\Xi}d^p(\xi,\zeta)\,\gamma(d\xi,d\zeta):\ \pi^1_\#\gamma=\mu,\ \pi^2_\#\gamma=\nu\right\}.
+\tag{1}
+\end{equation}
+Equation~(1) is used at $p=1$. The ball uses the notation of p.~4; since $\nu\in\mathcal P_1(\Xi)$, the triangle inequality and finite transport cost imply $\mu\in\mathcal P_1(\Xi)$ for every $\mu$ in that ball.
+
+\subsection*{Selected scalar equation}
+The law $\nu_w$ in Proposition~5 is defined by
+\[
+\nu_w(( -\infty,s)):=\nu\{\xi\in\Xi:-w^\top\xi<s\},\qquad s\in\mathbb R.
+\]
+Under $\nu$, $-w^\top\xi\sim N(-w^\top\bar\mu,w^\top\Sigma w)$. Write
+\begin{gather*}
+m:=-w^\top\bar\mu,\qquad \sigma:=\sqrt{w^\top\Sigma w}>0,\\
+a:=\VaR_\alpha^\nu[-w^\top\xi]=-w^\top\bar\mu+\sqrt{w^\top\Sigma w}\,\Phi^{-1}(1-\alpha),\\
+\nu_w(dy)=\phi_{m,\sigma}(y)\,dy,
+\qquad \phi_{m,\sigma}(y):=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\!\left(-\frac{(y-m)^2}{2\sigma^2}\right),\qquad y\in\mathbb R.
+\end{gather*}
+In the inverse above, $\Phi$ is the standard normal CDF (Example~10 writes $\Phi=N(0,1)$). The dual norm in Appendix~C.2 is
+\[
+\|w\|_*:=\sup\{|w^\top\xi|:\xi\in\Xi,\ \|\xi\|=1\}=w^\top\xi_w^*,\qquad \xi_w^*\in\Xi,\quad \|\xi_w^*\|=1.
+\]
+Proposition~5 prints $\int_a^q(q-s)^p\nu_w(ds)=\theta^p\|w\|_*^p$. The proposition does not display the root branch beside this equation; Appendix~C.2 establishes it on $[a,\infty)$. In the selected case $p=1$, the scalar unknown is $q\in[a,\infty)$ and the equation is
+\begin{equation}
+f(q):=\frac{1}{\sqrt{2\pi w^\top\Sigma w}}\int_{\VaR_\alpha^\nu[-w^\top\xi]}^q(q-y)\exp\!\left(-\frac{(y+w^\top\bar\mu)^2}{2w^\top\Sigma w}\right)dy
+=\theta\|w\|_*.
+\tag{41}
+\end{equation}
+The left side is $\int_a^q(q-y)\phi_{m,\sigma}(y)\,dy$. Figure~6 depicts it as the area between the nominal loss CDF and height $1-\alpha$ from $a$ to $q$. On the stated branch, $f$ is continuous and strictly increasing from $f(a)=0$ and is unbounded above. Its unique root at the prescribed right-hand side satisfies $q>a$ and equals $\VaR_\alpha^{\mathfrak M}(w)$. This is the paper's exact Gaussian characterization, not a sample approximation; a one-dimensional search computes the root to a prescribed numerical precision.
+
+\subsection*{Halfspace and transport relations used in the characterization}
+For $q\in\mathbb R$, put $C_q:=\{\zeta\in\Xi:-w^\top\zeta<q\}$. The open-halfspace relation in \S4.3, using Example~7, is
+\[
+\inf_{\mu\in\mathfrak M}\mathbb P_\mu\{-w^\top\xi<q\}
+=\inf_{\mu\in\mathfrak M}\mathbb E_\mu[\mathbb 1_{C_q}(\xi)]
+=\min_{\mu\in\mathfrak M}\mu(C_q).
+\]
+For $q>a$, the amount of nominal mass to be removed from $C_q$ in the least-cost construction is $\nu_w(( -\infty,q))-(1-\alpha)$. Appendix~C.2 transports the closest mass to $\partial C_q$. For $\zeta\in C_q$ and $s=-w^\top\zeta<q$, its boundary destination and distance are
+\begin{gather*}
+\xi_\zeta:=\zeta-\frac{q-s}{\|w\|_*}\xi_w^*,\qquad -w^\top\xi_\zeta=q,\\
+\xi_\zeta\in\argmin_{\xi\in\Xi\setminus C_q}\|\xi-\zeta\|,\qquad
+\min_{\xi\in\Xi\setminus C_q}\|\xi-\zeta\|=\frac{q+w^\top\zeta}{\|w\|_*}=\frac{q-s}{\|w\|_*}.
+\end{gather*}
+For $q>a$ and $t<q$ the appendix gives the law obtained by moving the slice $t\le-w^\top\zeta<q$:
+\begin{align*}
+\mu_t^q(A)&=\nu\bigl([A\cap C_t]\cup\{\zeta:t\le-w^\top\zeta<q,\ \xi_\zeta\in A\}\cup[A\cap(\Xi\setminus C_q)]\bigr),
+\qquad A\in\mathcal B_\nu(\Xi),\\
+\VaR_\alpha^{\mu_t^q}[-w^\top\xi]&=
+\begin{cases}q,&t\le a,\\a,&t>a.\end{cases}
+\end{align*}
+The transport cost is nonincreasing in $t$. At $t=a$, its cost in the selected order is
+\[
+W_1(\mu_a^q,\nu)=\int_a^q\frac{q-s}{\|w\|_*}\,\nu_w(ds)=\frac{f(q)}{\|w\|_*},\qquad q>a.
+\]
+At the root of (41), the cost is $\theta$ and $\mu_a^q$ attains the distributional supremum.
+
+\paragraph{Printed threshold comparison.}
+Section~4.3 prints the threshold expression equated to the supremum as
+\[
+\min\left\{q:\inf_{\mu\in\mathfrak M}\mathbb P_\mu\{-w^\top\xi<q\}>1-\alpha\right\}.
+\]
+With the printed strict comparisons, the displayed minimum does not exist in the selected Gaussian setting. This expression is not imposed as a constraint.
+
+\paragraph{Source-derived identity}
+For the positive-density Gaussian nominal law, $p=1$, $\alpha\in(0,1)$ and $\theta>0$, let $q_\star>a$ be the root of (41). The strict VaR definition and the halfspace and transport relations imply, rather than explicitly print, the identity
+\[
+q_\star=\VaR_\alpha^{\mathfrak M}(w)=\inf\left\{q\in\mathbb R:\inf_{\mu\in\mathfrak M}\mathbb P_\mu\{-w^\top\xi<q\}>1-\alpha\right\}.
+\]
+Indeed, $\mu_a^{q_\star}(C_{q_\star})=\nu(C_a)=1-\alpha$ by the slice construction and the continuous nominal CDF, so the strict condition fails for all $q\le q_\star$. If $q>q_\star$, each feasible law has VaR at most $q_\star$ and hence has $\mu(C_q)>1-\alpha$ by the strict VaR definition. The halfspace minimum is attained, so its value is also strictly greater than $1-\alpha$. The threshold set is therefore $(q_\star,\infty)$, which has the displayed infimum but no minimum.
+
+\end{document}

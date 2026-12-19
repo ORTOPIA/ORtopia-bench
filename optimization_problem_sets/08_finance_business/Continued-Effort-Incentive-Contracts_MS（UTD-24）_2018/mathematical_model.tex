@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\title{Basic Continuous-Time Contract to Induce Continued Effort}
+\author{Model of Peng Sun and Feng Tian (2018)}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Principal's objective and feasible contracts}
+\begin{align}
+\underset{\Gamma=(L,\tau)}{\operatorname{maximize}}\quad & U(\Gamma)=\E^{\bar\nu}\!\left[\int_0^\tau e^{-rt}\bigl(R\dd N_t-\mathrm{d}L_t\bigr)+e^{-r\tau}\underline v\right] \tag{6}\\
+\text{subject to}\quad & u(\Gamma,\bar\nu)\ge u(\Gamma,\nu)\qquad\text{for every effort process }\nu, \tag{IC}\\
+& \mathrm{d}L_t=I_t+l_t\dd t,\qquad I_t\ge0,\quad l_t\ge0,\qquad t\ge0, \notag\\
+& L=\{L_t\}_{t\ge0}\text{ is }\mathcal F^N\text{-adapted},\qquad \tau\in[0,\infty]\text{ is an }\mathcal F^N\text{-stopping time}. \notag
+\end{align}
+The risk-neutral principal commits to the cumulative payment process $L$ and the termination time $\tau$. The instantaneous payment is $I_t$ and the flow payment rate is $l_t$. Their nonnegativity expresses the agent's limited liability. At finite $\tau$, the principal receives the continuation value of the baseline arrival stream,
+\begin{equation}
+\underline v:=\frac{\underline\mu R}{r}. \tag{5}
+\end{equation}
+The choice $\tau=\infty$ allows the collaboration to continue throughout the horizon.
+
+\paragraph{Arrivals, effort, and fixed data.} Each Poisson arrival yields revenue $R$. The risk-neutral agent's unobserved effort raises the arrival rate from $\underline\mu$ to $\mu$ at cost $c$ per unit time. The principal discounts at rate $r$ and the agent at rate $\rho$, with
+\[
+0\le\underline\mu<\mu,\qquad \rho\ge r>0.
+\]
+The rate difference and the bonus per arrival satisfy
+\begin{align}
+\Delta\mu&:=\mu-\underline\mu, & \beta&:=\frac{c}{\Delta\mu}, \tag{1}\\
+&& \beta&\le R. \tag{2}
+\end{align}
+The observable process $N=\{N_t\}_{t\ge0}$ counts arrivals up to and including $t$, and $\mathcal F^N$ is its generated filtration. The quantifier in (IC) ranges over all $\mathcal F^N$-predictable processes
+\[
+\nu=\{\nu_t\}_{t\in[0,\infty)},\qquad \nu_t\in\{\mu,\underline\mu\}.
+\]
+Under the law defining $\E^\nu$, $N$ has instantaneous arrival rate $\nu_t$. The full-effort process is $\bar\nu:=\{\nu_t=\mu\}_{t\ge0}$.
+
+\paragraph{Agent's utility and continuation utility.} For a contract $\Gamma$ and an effort process $\nu$,
+\begin{align}
+u(\Gamma,\nu)&=\E^\nu\!\left[\int_0^\tau e^{-\rho t}\bigl(\mathrm{d}L_t-c\,\ind_{\{\nu_t=\mu\}}\dd t\bigr)\right], \tag{3}\\
+W_t(\Gamma,\nu)&=\E^\nu\!\left[\left.\int_t^\tau e^{-\rho(s-t)}\bigl(\mathrm{d}L_s-c\,\ind_{\{\nu_s=\mu\}}\dd s\bigr)\,\right|\,\mathcal F_t^N\right]\ind_{\{t<\tau\}}. \tag{4}
+\end{align}
+Thus $W_0(\Gamma,\nu)=u(\Gamma,\nu)$ and $W_t(\Gamma,\nu)=0$ for $t\ge\tau$. By Lemma~1, (IC) is equivalent to
+\[
+W_t(\Gamma,\bar\nu)\ge W_t(\Gamma,\nu)\quad\text{almost surely, for every }t\ge0\text{ and every effort process }\nu.
+\]
+The reference contract $\bar\Gamma$ pays $\mathrm{d}L_t=\beta\dd N_t$, has $l_t=0$ and $\tau=\infty$, and satisfies (IC) with equality. Its continuation promise defines the level used in both score dynamics,
+\begin{equation}
+W_t(\bar\Gamma,\bar\nu)=\bar w:=\frac{\mu\beta-c}{\rho}. \tag{7}
+\end{equation}
+
+\section*{Equal discount rates: $\rho=r$}
+For each given $w_0\in[0,\bar w]$, Definition~1 specifies $\Gamma^*(w_0)=(L^*,\tau^*)$ by
+\begin{align}
+\mathrm{d}w_t&=\bigl[r(w_t-\bar w)\dd t+\min\{\bar w-w_t,\beta\}\dd N_t\bigr]\ind_{\{w_t>0\}}, \tag{DW}\\
+\mathrm{d}L_t^*&=(w_t+\beta-\bar w)^+\dd N_t,\qquad \tau^*=\min\{t:w_t=0\}. \notag
+\end{align}
+The agent's actual effort process $\nu$ generates $N$ in both equations. Endnote~1 gives a unique score process with $w_t\in[0,\bar w]$ almost surely. Both $0$ and $\bar w$ are absorbing scores. For every such $w_0$, every $\nu$, and every $t\ge0$, Lemma~2 gives
+\[
+W_t(\Gamma^*(w_0),\nu)=w_t\quad\text{almost surely},\qquad u(\Gamma^*(w_0),\nu)=w_0.
+\]
+The principal's value $F$ and the societal value $V(w)=F(w)+w$ satisfy, on $[0,\bar w]$,
+\begin{align}
+(c-\mu\beta+rw)F'(w)&=(\mu+r)F(w)\notag\\[-2pt]
+&\quad-\mu\bigl[R-(w+\beta-\bar w)^++F(\min\{w+\beta,\bar w\})\bigr], \tag{12}\\
+0&=(\mu+r)V(w)-\mu V(\min\{w+\beta,\bar w\})\notag\\[-2pt]
+&\quad+r(\bar w-w)V'(w)+(c-\mu R), \tag{13}\\
+F(0)&=V(0)=\underline v. \notag
+\end{align}
+Lemma~3 gives the upper value and its full domain,
+\begin{equation}
+V(w)=\bar V:=\frac{\mu R-c}{r},\qquad \forall\,w\ge\bar w. \tag{14}
+\end{equation}
+The sentence following (12) cites (15) for $\underline v$. Equation (5) defines $\underline v$, and (15) defines its discrete-time counterpart.
+
+Propositions~1 and~2 give
+\begin{align*}
+U(\Gamma^*(w_0))&=F(w_0) &&\text{for every }w_0\in[0,\bar w],\\
+F\bigl(u(\Gamma,\bar\nu)\bigr)&\ge U(\Gamma) &&\text{for every }\Gamma\text{ satisfying (IC)}.
+\end{align*}
+Theorem~1 describes $F$ as strictly concave on $[0,\bar w]$ and takes its unique maximizer as the initial promise,
+\[
+w^*=\argmax_{w\in[0,\bar w]}F(w),\qquad U(\Gamma^*(w^*))\ge U(\Gamma)\quad\text{for every }\Gamma\text{ satisfying (IC)}.
+\]
+\emph{Scope at equality in (2).} Appendix~B.3 uses $R>\beta$, equivalently $\underline v<\bar V$, to prove strict concavity. The printed assumption (2) includes $R=\beta$. At that endpoint $\underline v=\bar V$, and the constant $V(w)=\bar V$ satisfies (13), (14), and the boundary condition at zero.
+
+\section*{Threshold and optimal contract for different discount rates}
+For $r<\rho$, Proposition~4 specifies a unique threshold $\hat w\in[0,\bar w)$ and a unique societal value function $V_d$ on $[0,\hat w]$. Their defining equations are
+\begin{align}
+0&=(r+\mu)V_d(w)-\mu V_d(\min\{w+\beta,\hat w\})\notag\\[-2pt]
+&\quad+\rho(\bar w-w)V_d'(w)+(c-\mu R)+(\rho-r)w,
+\qquad w\in[0,\hat w], \tag{22}\\
+V_d(0)&=\underline v,\qquad V_d(\hat w)=\bar V_d:=\bar V+\frac{r-\rho}{r}\hat w. \tag{23}
+\end{align}
+In Proposition~4, each trial endpoint $\tilde w\in[0,\bar w)$ gives the unique solution $\tilde V_{\tilde w}$ of (22) on $[0,\tilde w]$ with clipping point $\tilde w$ and endpoint value
+\[
+\tilde V_{\tilde w}(\tilde w)=\bar V+\frac{r-\rho}{r}\tilde w,\qquad \tilde V_{\tilde w}'(\tilde w)=0.
+\]
+The value $\tilde V_{\tilde w}(0)$ decreases with $\tilde w$. The selected endpoint satisfies $\tilde V_{\hat w}(0)=\underline v$ and $V_d'(\hat w)=0$. Appendix~D.1 uses the constant continuation $V_d(w)=V_d(\hat w)$ for $w\ge\hat w$. Its claim that the constant also solves the differential equation beyond the threshold conflicts with (22), whose right-hand side then equals $(\rho-r)(w-\hat w)$. Proposition~4 states (22) on $[0,\hat w]$.
+
+For each given $w_0\in[0,\hat w]$, Definition~2 specifies $\Gamma_d^*(w_0)=(L^*,\tau^*)$ by
+\begin{align}
+\mathrm{d}w_t&=\bigl[\rho(w_t-\bar w)\dd t+\min\{\beta,\hat w-w_t\}\dd N_t\bigr]\ind_{\{w_t>0\}}, \tag{DWd}\\
+\mathrm{d}L_t^*&=(w_t+\beta-\hat w)^+\dd N_t,\qquad \tau^*=\min\{t:w_t=0\}. \notag
+\end{align}
+The effort process $\nu$ generates $N$ in both equations. Endnote~2 gives a unique score process with $w_t\in[0,\hat w]$ almost surely. Lemma~5 and Proposition~6 give
+\begin{align*}
+W_t(\Gamma_d^*(w_0),\nu)&=w_t\quad\text{almost surely} &&\text{for every }w_0\in[0,\hat w],\ \nu,\ t\ge0,\\
+U(\Gamma_d^*(w_0))&=F_d(w_0) &&\text{for every }w_0\in[0,\hat w],\\
+F_d\bigl(u(\Gamma,\bar\nu)\bigr)&\ge U(\Gamma) &&\text{for every }\Gamma\text{ satisfying (IC)}.
+\end{align*}
+Theorem~2 states its result for $\rho\ge r$, with concave $V_d$ and $\hat w\in[0,\bar w]$ determined by (22)--(23). The principal's value and the choice of initial promise are
+\[
+F_d(w):=V_d(w)-w,\qquad w_d^*\in\argmax_{w\in[0,\hat w]}F_d(w).
+\]
+The resulting contract satisfies
+\[
+U(\Gamma_d^*(w_d^*))\ge U(\Gamma)\qquad\text{for every }\Gamma\text{ satisfying (IC)}.
+\]
+At $\rho=r$, Section~4.4 identifies $\hat w=\bar w$, so (22) reduces to (13) and (DWd) reduces to (DW).
+
+\paragraph{Zero baseline arrival rate.} At $\underline\mu=0$, (1) and (7) give $\mu\beta=c$ and $\bar w=0$. Section~3.1 states that $\Gamma^*$ then reduces to $\bar\Gamma$, whose stopping time is $\infty$. Definition~1 instead gives $\tau^*=0$ at the only admissible initial score $w_0=0$. Also, (14) places $\bar V$ at $w=0$, where the lower boundary requires $\underline v=0$; these values agree only if $R=\beta$. For $r<\rho$, the interval $[0,\bar w)$ printed in Proposition~4 is empty at this baseline rate.
+\end{document}

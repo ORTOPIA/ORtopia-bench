@@ -1,0 +1,13 @@
+# Individual Marketing Allocation under Group Policies
+
+A marketing planner chooses how strongly to allocate each of the available actions to each of the individuals. Each allocation intensity is continuous between zero and one, allowing fractions or probabilities rather than requiring all-or-nothing choices. The given predicted benefit of every individual-action pair is multiplied by its allocation intensity and added across all pairs. The planner seeks the greatest total predicted benefit.
+
+The individuals belong to specified policy groups, with the number of groups and each group size known. Group memberships need not form a partition. Every group used in an average comparison must have members so that division by its size is meaningful. For every group and action, sum the allocation intensities of that action over all group members. This exposure total must be no smaller than its lower exposure requirement and no larger than its upper exposure allowance.
+
+Each individual-action pair has given resource consumption per unit of intensity. For each group, multiply each member’s intensity for each action by that consumption and add across all members and actions. The resulting group consumption must lie between its resource minimum and resource maximum. The same allocation participates in every applicable group check, including when memberships overlap.
+
+For every action and every ordered pair of distinct groups, compare their average allocation intensities for that action, with each group’s total divided by its own size. The average in the first group cannot exceed the given exposure multiplier times the average in the second group plus the given exposure tolerance. The reverse ordered comparison is also required, using its own supplied multiplier and tolerance; the rule does not by itself require equality of the averages.
+
+A separate comparison uses the given outcome weight for each individual-action pair. For each group, add outcome weight times intensity over its members and all actions, then divide by that group’s size. For every ordered pair of distinct groups, the first group’s resulting average cannot exceed the given outcome multiplier times the second group’s average plus the corresponding outcome tolerance. These outcome weights need not be the benefit weights used to evaluate the plan.
+
+Finally, for each individual, the sum of allocation intensities across all actions cannot exceed that person’s given total intervention allowance. There is no requirement that this sum equal one, and it is not replaced by a one-action-only rule. All group exposure, resource and ordered comparison requirements apply simultaneously to the same set of individual allocations.

@@ -1,0 +1,11 @@
+# Continuous Control Intensities Under Uncertain Quantum Evolution
+
+An experimental planner chooses continuous control intensities between zero and one for a supplied number of channels, time steps and scenarios. All scenarios share the same intensities, which need not be restricted to zero or one. Step duration is strictly positive, and scenario probabilities are nonnegative and sum to one. Drift matrix, channel matrices, initial matrix, desired final matrix and real scenario-time perturbations are supplied. All complex matrices have common dimension.
+
+For each scenario and step, evolution matrix equals the drift matrix multiplied by one plus its drift perturbation, plus all channel matrices multiplied by their control intensities and one plus their respective perturbations. Every scenario starts at the supplied initial matrix. Next state is obtained by subtracting the imaginary unit times step duration times the evolution matrix from the identity matrix, then multiplying that whole result by the preceding state on its right. This stepwise approximation is retained rather than replaced by exact exponential evolution.
+
+Scenario terminal loss is one minus the complex magnitude of the trace of desired-final conjugate transpose times actual-final state, divided by matrix dimension. No normalization, unitarity requirement or artificial state bound is added, and losses are not clipped to zero through one. This approximation can yield negative losses and does not guarantee a physically unitary trajectory.
+
+The planner also chooses a signed tail-loss threshold and nonnegative scenario excesses, each at least its scenario loss minus the threshold. Risk amount is the threshold plus the probability-weighted sum of excesses divided by tail fraction, which is strictly positive and at most one. This definition permits equal or tied scenario losses rather than relying on a possibly empty strict tail.
+
+The overall assessment should be as low as possible. Mean-versus-risk weight lies between zero and one. Multiply the probability-weighted mean loss by that weight and the tail-risk amount by one minus it, then add nonnegative penalty weight times channel-sum penalty. At each step, this penalty squares total channel intensity minus one, then sums over steps. It charges for deviation without requiring channel intensities to sum exactly to one.

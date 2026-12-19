@@ -1,0 +1,483 @@
+{
+  "BeliefCompact": {
+    "file": "lemmas/BeliefCompact.lean",
+    "sha256": "3309b41427c72cf96db977190845583b527212713bd0b3059c91455535606b04",
+    "targets": [
+      "ClaudeBelief538.conditionalCoefficient",
+      "ClaudeBelief538.finiteNet",
+      "ClaudeBelief538.initialMixture",
+      "ClaudeBelief538.mixBound",
+      "ClaudeBelief538.uniformStrategies",
+      "ClaudeBelief538.uniformValues",
+      "ClaudeBelief538.valueLipschitz"
+    ]
+  },
+  "BlockAverage": {
+    "file": "lemmas/BlockAverage.lean",
+    "sha256": "d02ba09a1f4db22fb76bee470596fef848808dbd9965911fe503e35b1dc2c183",
+    "targets": [
+      "BlockAverage.cutoffs",
+      "BlockAverage.eventualCutoffs"
+    ]
+  },
+  "BlockDynamics": {
+    "file": "lemmas/BlockDynamics.lean",
+    "sha256": "ceaf4830288729c90117e6d194561f47bcf3d3166997b4b8aa3de50aad2af782",
+    "targets": [
+      "ClaudeBlocks538.cumMono",
+      "ClaudeBlocks538.fullBlock"
+    ]
+  },
+  "BusinessReformulation": {
+    "file": "lemmas/BusinessReformulation.lean",
+    "sha256": "6b4913bca4ab6c5c8dbca245156e48abc3a94e44532d3c25d01ddc8364195f05",
+    "targets": [
+      "BusinessReformulation.Witness.refutes",
+      "BusinessReformulation.acceptanceAloneCannotRefute",
+      "BusinessReformulation.dropsDomainTest",
+      "BusinessReformulation.sameBest",
+      "BusinessReformulation.transfers"
+    ]
+  },
+  "ExactMax538": {
+    "file": "lemmas/ExactMax538.lean",
+    "sha256": "374e7d6e9e8aab7eafe6893929fd0b9818f17405fffede17216e7e3fed442587",
+    "targets": [
+      "BlindGame.allBeliefs",
+      "BlindGame.atBelief",
+      "BlindGame.commonWeights",
+      "BlindGame.convergence",
+      "BlindGame.curryRoundtrip",
+      "BlindGame.factorLast",
+      "BlindGame.precision",
+      "BlindGame.referenceProjection",
+      "BlindGame.rewards",
+      "BlindGame.smallPrecision",
+      "BlindGame.unique",
+      "ClaudeBlind538.exactMaxFromOne",
+      "ClaudeBlind538.maxIffAttained",
+      "ClaudeBlind538.valueLUB"
+    ]
+  },
+  "Hidden538": {
+    "file": "lemmas/Hidden538.lean",
+    "sha256": "26dd5a01416d7a57df91c00b2ab65a16a3561d0fac250b8f316c9128534c1018",
+    "targets": [
+      "ClaudeKernel538.avgBounds",
+      "ClaudeKernel538.avgLaw",
+      "ClaudeKernel538.cumUnit",
+      "ClaudeKernel538.gameUnit",
+      "ClaudeKernel538.law"
+    ]
+  },
+  "ObjectiveUnits": {
+    "file": "lemmas/ObjectiveUnits.lean",
+    "sha256": "9d1d9f775fe10c4e80f51053854a6b2e2b8df3910405f0d45cb73b82dd126908",
+    "targets": [
+      "BusinessReformulation.decodeGraph",
+      "BusinessReformulation.ranking",
+      "BusinessReformulation.restored"
+    ]
+  },
+  "P0520": {
+    "file": "topics/P0520.lean",
+    "sha256": "fba7ae216d42361e7eb028d5a7df661a53e9a10285ae5eb5867ff0a4a2225908",
+    "targets": [
+      "Expansion.optimalColumn",
+      "Expansion.whole"
+    ]
+  },
+  "P0521": {
+    "file": "topics/P0521.lean",
+    "sha256": "86f137d57c3d4d0fd6e135b9cba2f88fcf32728442b9d919be4609dac53975c6",
+    "targets": [
+      "Capacity.capacityDiv",
+      "Capacity.combine",
+      "Capacity.denseExtension",
+      "Capacity.incidenceSum",
+      "Capacity.indicatorLookup",
+      "Capacity.padded",
+      "Capacity.relabel",
+      "Capacity.scaleCost",
+      "Capacity.staged",
+      "Capacity.stocks",
+      "Capacity.sumCost",
+      "Capacity.whole"
+    ]
+  },
+  "P0522": {
+    "file": "topics/P0522.lean",
+    "sha256": "17472324b194c9bacd367c68f19be80b916085c9332b50a2848e582852799907",
+    "targets": [
+      "Pricing24.branchIdentity",
+      "Pricing24.capped",
+      "Pricing24.clockCrossing",
+      "Pricing24.countBound",
+      "Pricing24.demandContradiction",
+      "Pricing24.essentialLower",
+      "Pricing24.finiteEpi",
+      "Pricing24.inconsistentClass",
+      "Pricing24.missingFinite",
+      "Pricing24.optimization",
+      "Pricing24.tight"
+    ]
+  },
+  "P0523": {
+    "file": "topics/P0523.lean",
+    "sha256": "e839e3be99838e0ff63a098d10719160d68e071fdc4b659ea0fa4e8a6512afed",
+    "targets": [
+      "Bands.balancesN",
+      "Bands.balancesZ",
+      "Bands.expCross",
+      "Bands.extendN",
+      "Bands.extendZ",
+      "Bands.nonzeroCost",
+      "Bands.whole",
+      "Bands.zeroCost",
+      "DeepSeek.optima",
+      "DeepSeek.projectedGraph"
+    ]
+  },
+  "P0524": {
+    "file": "topics/P0524.lean",
+    "sha256": "9bcdd98ed0fe57f44c1672eee6d4128a02fdf01a47b0a0233131b905adda2764",
+    "targets": [
+      "PrimitiveControl.boundedAuxiliary",
+      "PrimitiveControl.canonicalBehavior",
+      "PrimitiveControl.canonicalNative",
+      "PrimitiveControl.canonicalNativeGerm",
+      "PrimitiveControl.canonicalSection",
+      "PrimitiveControl.denseClock",
+      "PrimitiveControl.feedbackReal",
+      "PrimitiveControl.gridGerm",
+      "PrimitiveControl.integratedClockMeasurable",
+      "PrimitiveControl.legalRate",
+      "PrimitiveControl.noExtraCoin",
+      "PrimitiveControl.pathwiseUnique",
+      "PrimitiveControl.strictlyAdaptedRepresentative",
+      "Staffing.compensator",
+      "Staffing.costAtZero",
+      "Staffing.expectedSum",
+      "Staffing.incidence",
+      "Staffing.initialBalances",
+      "Staffing.integerBalance",
+      "Staffing.lowerBounds",
+      "Staffing.negativeStaffing",
+      "Staffing.noActivities",
+      "Staffing.optimalPair",
+      "Staffing.regularSub",
+      "Staffing.regularSum",
+      "Staffing.scorePushforward",
+      "Staffing.terminalIntegrable",
+      "Staffing.timeChange",
+      "Staffing.whole",
+      "Staffing.zeroInitial",
+      "StaffingClockRegular.rightClock",
+      "StaffingFeedback.actual",
+      "StaffingFeedback.agreeBefore",
+      "StaffingFeedback.jointClock",
+      "StaffingFeedback.measurableRecover"
+    ]
+  },
+  "P0525": {
+    "file": "topics/P0525.lean",
+    "sha256": "fa9b51610b2a04bcaf6f0108799f934209a7d9aff562b5741bd119eb6b69e43d",
+    "targets": [
+      "PortBellman.allMinimizers",
+      "PortBellman.bellmanEquality",
+      "PortBellman.fixedPolicy",
+      "PortEncoding.normalize",
+      "PortEncoding.restrictExtend",
+      "ShipAttainment.infVsMin",
+      "ShipRefuel.harnessCounterexample",
+      "Voyage.borelRepresentative",
+      "Voyage.deterministicFactor",
+      "Voyage.entireObservedGraph",
+      "Voyage.fullPolicyGraph",
+      "Voyage.measurablePolicyLift",
+      "Voyage.physicalDefault",
+      "Voyage.sameNextLaw"
+    ]
+  },
+  "P0526": {
+    "file": "topics/P0526.lean",
+    "sha256": "77a127044f9e2b1e63e8efc9c016096dce1e02aabb06fd16635c89d923ecdf49",
+    "targets": [
+      "Ambulance.attainable",
+      "Ambulance.boundaryCost",
+      "Ambulance.decodeEncode",
+      "Ambulance.encodeDecode",
+      "Ambulance.expectationDifferent",
+      "Ambulance.sameEvents",
+      "Ambulance.thresholdBoundary",
+      "Ambulance.whole",
+      "Ambulance.zeroDiff"
+    ]
+  },
+  "P0527": {
+    "file": "topics/P0527.lean",
+    "sha256": "29e0cf2cd53b8b9b326d65e2c49757a205b2ef08353aafc98592fc44f89426b9",
+    "targets": [
+      "P0527.counterexample",
+      "P0527.noProductLaw",
+      "P0527.squareMoments",
+      "P0527.stripMass",
+      "RepairTail.moments",
+      "RepairTail.reject"
+    ]
+  },
+  "P0528": {
+    "file": "topics/P0528.lean",
+    "sha256": "b677f5de81046d2711a2c4171efd8dd5884223217a38b73b6c78c9e821dab305",
+    "targets": [
+      "P0528.codex",
+      "P0528.gemini",
+      "P0528.gptDirect",
+      "P0528Witness.areaSpacingFinite",
+      "P0528Witness.cannotAssignCost",
+      "P0528Witness.regionDiverges"
+    ]
+  },
+  "P0529": {
+    "file": "topics/P0529.lean",
+    "sha256": "1c455690d9955594fce17169f8733e1e7026973cecc52cdab9fc8cccfee9b7b5",
+    "targets": [
+      "LoopBoundary.arbitrarilyGentle",
+      "LoopBoundary.boundaryPassengerCost",
+      "LoopBoundary.countInfinite",
+      "LoopBoundary.explicitDomain",
+      "LoopBoundary.negativeCost",
+      "LoopDesign.constantBay",
+      "LoopDesign.constantLoad",
+      "LoopDesign.divergentStops",
+      "LoopDesign.finiteComponents",
+      "LoopDesign.finiteDesign",
+      "LoopDesign.triangleKnown"
+    ]
+  },
+  "P0530": {
+    "file": "topics/P0530.lean",
+    "sha256": "52d149cc54a5514c37d8662896ad3bc02ed68b64c3515381355da431c79c0497",
+    "targets": [
+      "P0530.harness",
+      "P0530.singleRouteCovariance",
+      "P0530.singleRouteRejected",
+      "P0530Tilt.normalizedObjective",
+      "TiltIntegrability.bound",
+      "TiltIntegrability.boxed",
+      "TiltIntegrability.finiteExponential",
+      "TiltIntegrability.novikovBox"
+    ]
+  },
+  "P0531": {
+    "file": "topics/P0531.lean",
+    "sha256": "a64969bcf5c68b51c3a5fd34f990f9fc85264ca8d017fd343470576c096acfca",
+    "targets": [
+      "P0531.codex",
+      "P0531.codexLowerBounds",
+      "P0531.gptPhysical",
+      "P0531.harness",
+      "P0531.individualCost",
+      "P0531.intervals",
+      "P0531.outerObjectiveLosesOptimizer",
+      "P0531.sameIncrements",
+      "P0531.signedLimit",
+      "P0531.signedPartition",
+      "P0531Discount.integrationByParts",
+      "P0531Gemini.rejectedEveryPartition",
+      "P0531Gemini.sameGraph",
+      "P0531Holding.cv",
+      "P0531Holding.noRightLimit",
+      "P0531Holding.pieces",
+      "P0531Holding.positive",
+      "P0531Holding.slopeBound",
+      "P0531Holding.unboundedRight"
+    ]
+  },
+  "P0532": {
+    "file": "topics/P0532.lean",
+    "sha256": "72faf7dda1b891465c2aa230b26a1d0ba54c2d7419c8890eb0c1ed660448e2ce",
+    "targets": [
+      "DistortedTransport.atZero",
+      "DistortedTransport.lowerSupport",
+      "DistortedTransport.upperSupport",
+      "DistortedTransport.wholeGraph"
+    ]
+  },
+  "P0533": {
+    "file": "topics/P0533.lean",
+    "sha256": "5f15f40be3b7941a21e29d88f3139d8a691a18367558e3bde1c6a70facf4b6dd",
+    "targets": [
+      "PortfolioReports.thresholdGraph",
+      "StrictQuantile.exact_real_report",
+      "StrictQuantile.strict_threshold",
+      "StrictVar.aux_optimum",
+      "StrictVar.aux_upper_bounds",
+      "StrictVar.entireLawScoreGraph",
+      "StrictVar.imageLawGraph",
+      "StrictVar.projection"
+    ]
+  },
+  "P0534": {
+    "file": "topics/P0534.lean",
+    "sha256": "b9dc463b5ca14629f6dd2725d4844d8c535ccbb5ffcaadb980afab2b1068bb64",
+    "targets": [
+      "AmericanAudit.calendarWhole",
+      "AmericanAudit.expectedDomain",
+      "AmericanAudit.extension",
+      "AmericanAudit.nonnegative",
+      "AmericanAudit.spent",
+      "AmericanAudit.unspent",
+      "AmericanPrimal.decline",
+      "AmericanPrimal.whole",
+      "AmericanPutTail.dataOK",
+      "AmericanPutTail.known",
+      "AmericanPutTail.whole",
+      "NewsvendorTail.divergent",
+      "NewsvendorTail.inputFailure",
+      "NewsvendorTail.whole"
+    ]
+  },
+  "P0535": {
+    "file": "topics/P0535.lean",
+    "sha256": "692c06a7c139367502fed0782d3090480aa1e031dd95d9d7d915130a44494000",
+    "targets": [
+      "Demand.finiteTrueCost",
+      "Demand.moment",
+      "Demand.realizedHistoryGraph",
+      "Demand.unboundedMoment",
+      "NewsvendorTail.divergent",
+      "NewsvendorTail.inputFailure",
+      "NewsvendorTail.whole",
+      "NewsvendorWhole.couplingDifference",
+      "NewsvendorWhole.recouple",
+      "NewsvendorWhole.reportAndGraph",
+      "NewsvendorWhole.zeroCost",
+      "NewsvendorWhole.zeroHistory",
+      "RankLaw.binomial",
+      "RankLaw.providedStatistic",
+      "RankLaw.quantileCdf",
+      "RankLaw.quantileSlopes",
+      "RankLaw.ratio",
+      "RankLaw.recoverOrder",
+      "RankLaw.sameReport"
+    ]
+  },
+  "P0536": {
+    "file": "topics/P0536.lean",
+    "sha256": "81268e4a246a0bcd26f3ab586a3df40c83ddf6ef9b7996163004866cf0ce5833",
+    "targets": [
+      "Appointment.bothCosts",
+      "Appointment.scheduleGraph",
+      "Appointment.signedNatural"
+    ]
+  },
+  "P0537": {
+    "file": "topics/P0537.lean",
+    "sha256": "3721a05457f81a7737b0a2090fcfc69048897c5ed0db009f4932147bdfa06abc",
+    "targets": [
+      "Search.emptyHistoryWitness",
+      "Search.fixedDesignBayesScore",
+      "TerminalDesign.allRunLengths",
+      "TerminalDesign.uniformChoice",
+      "TerminalDesign.whole"
+    ]
+  },
+  "P0538": {
+    "file": "topics/P0538.lean",
+    "sha256": "de336bc66c568ca125effc9c775de291bdca0d6485f6b8f19cc4a37916d833a5",
+    "targets": [
+      "BlindGame.allBeliefs",
+      "BlindGame.atBelief",
+      "BlindGame.commonWeights",
+      "BlindGame.convergence",
+      "BlindGame.curryRoundtrip",
+      "BlindGame.factorLast",
+      "BlindGame.precision",
+      "BlindGame.referenceProjection",
+      "BlindGame.rewards",
+      "BlindGame.smallPrecision",
+      "BlindGame.unique"
+    ]
+  },
+  "P0539": {
+    "file": "topics/P0539.lean",
+    "sha256": "389b22159d90ac2600ce2f289f6a2e07198ff9a9ca19b19f3a0f158d00d55d9e",
+    "targets": [
+      "DecPomdp.extend_on_used_history",
+      "DecPomdp.sameValue",
+      "DecPomdp.whole",
+      "P0539.binaryAttainsIff",
+      "P0539.codexLookup",
+      "P0539.decodeBits",
+      "P0539.deepseek",
+      "P0539.gemini",
+      "P0539.gptLookup",
+      "P0539.harness",
+      "P0539.indicatorDecodes",
+      "P0539.obsSpecial",
+      "P0539.rawIff",
+      "P0539.threshold"
+    ]
+  },
+  "P0540": {
+    "file": "topics/P0540.lean",
+    "sha256": "1e6c61a0a1a1ac34cf4ffe525ff42017a0e15c7abb4e4a6257d4c2b42dcd0b41",
+    "targets": [
+      "BeliefHistory.filterStage",
+      "BeliefHistory.implement",
+      "BeliefHistory.matchPair",
+      "BeliefHistory.nullVersion",
+      "BeliefHistory.pathMatch",
+      "BeliefHistory.scoredPolicies",
+      "P0540.increasing",
+      "P0540.reachableCost"
+    ]
+  },
+  "P0541": {
+    "file": "topics/P0541.lean",
+    "sha256": "72c65c0e02f48cd0947abe3723434c38c1dd2f688828e218f1339e3d052f591e",
+    "targets": [
+      "P0541.legalDensityRejected",
+      "P0541.remainingData",
+      "P0541.sigmaFiniteInput",
+      "SquarePOMDP.bounds",
+      "SquarePOMDP.graph",
+      "SquarePOMDP.mixture",
+      "SquarePOMDP.nullExtension"
+    ]
+  },
+  "P0542": {
+    "file": "topics/P0542.lean",
+    "sha256": "99f4a2c3db8ead0bff663109ded8b4d155952af0ef7a9e16aef279f833cfaa21",
+    "targets": [
+      "Switching.whole",
+      "Switching.words"
+    ]
+  },
+  "P0543": {
+    "file": "topics/P0543.lean",
+    "sha256": "1e0f755b5ca7a63e98fd572e3350bec5fb571d8c5c29227980add7046c553324",
+    "targets": [
+      "MatrixReview.signedInteger",
+      "MatrixReview.wholeGram",
+      "MatrixReview.wholeMinors",
+      "MatrixReview.zeroBoundary"
+    ]
+  },
+  "Put534": {
+    "file": "lemmas/Put534.lean",
+    "sha256": "458875625b4d1f20f60d8e736b438ef01bf54d061dc930123dfea9ceac5078eb",
+    "targets": [
+      "AmericanAudit.expectedDomain",
+      "AmericanAudit.extension",
+      "AmericanAudit.nonnegative",
+      "AmericanAudit.spent",
+      "AmericanAudit.unspent",
+      "AmericanPrimal.decline",
+      "AmericanPrimal.whole",
+      "ClaudePut.businessGraph",
+      "ClaudePut.samePrefix"
+    ]
+  }
+}

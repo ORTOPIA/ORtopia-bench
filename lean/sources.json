@@ -1,0 +1,906 @@
+{
+  "P0001": {
+    "folder": "optimization_problem_sets/09_healthcare/Tandem-Clinic-Patient-Appointments_MSOM（UTD-24）_2024",
+    "model_sha256": "0d358b1e080cdd929d1087e5aaa4b4d6a6bf470e0a83b33ba3c683625ceb0fa1"
+  },
+  "P0004": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Crowdsourced-Last-Mile-Delivery_MSOM（UTD-24）_2022",
+    "model_sha256": "deac45bce9d1c7b89752de21195a115fe27cf675d805d9893bd638a11c1400d4"
+  },
+  "P0006": {
+    "folder": "optimization_problem_sets/02_industrial_production_scheduling/Uncertain-Supply-Demand-Production-Planning_IJOC（UTD-24）_2025",
+    "model_sha256": "093af87ef5df5929fc7e762841eaeea4afd6a9ccfa581f4266abab9c37a535f7"
+  },
+  "P0007": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Capacitated-Fixed-Charge-Freight-Routing_IJOC（UTD-24）_2010",
+    "model_sha256": "9444bda3cc01af2c922d24a3c56f212db5c5699fb7a28bcf337e919b3c787b84"
+  },
+  "P0008": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Diagnostic-Sample-And-Result-Transport_MSOM（UTD-24）_2023",
+    "model_sha256": "9c0b82eee1b084c40ec4cde53e3d0387bcb6b53186ab8660df53e42db99f62fa"
+  },
+  "P0009": {
+    "folder": "optimization_problem_sets/10_emergency_response/Hurricane-Relief-Supply-Planning_MSOM（UTD-24）_2026",
+    "model_sha256": "f11ad176458c36b1b1d52cf8de6f709ff23fe6ba1a12f28e841869c361640102"
+  },
+  "P0010": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Courier-Drone-Relay-Delivery_TRB_2025",
+    "model_sha256": "93e5c35293c47f1219ea9fa6c5d65b0ec2f86e793acfa56f06ec41b8549b3c9e"
+  },
+  "P0011": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Electric-Pickup-Delivery-With-Queues_TRC_2024",
+    "model_sha256": "9a8c20b7b3ae95204a876acdbc086fbf033f7b7c3e3130d92c0371ec08717421"
+  },
+  "P0012": {
+    "folder": "optimization_problem_sets/09_healthcare/Surgery-And-Recovery-Room-Scheduling_MSOM（UTD-24）_2022",
+    "model_sha256": "e6042e0018530f880ee8f5a060753267e17085b3f4409475719388a8a2ae0125"
+  },
+  "P0013": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Electricity-Market-Generation-And-Storage_IJOC（UTD-24）_2022",
+    "model_sha256": "9b3e66e3314a6144a50e5ef7d62bd46762d4f062de6b52da0b2698707df4ab10"
+  },
+  "P0015": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Day-Ahead-Paratransit-Itinerary-Planning_IJOC（UTD-24）_2026",
+    "model_sha256": "6b522188343ef55736e153d5a08e5e635826a6bc0cf5ec2f7af186365834ff60"
+  },
+  "P0018": {
+    "folder": "optimization_problem_sets/10_emergency_response/Opioid-Emergency-Drone-Base-Planning_OR（UTD-24）_2025",
+    "model_sha256": "2545b0cab06fc023f649675988704964165efaeb37b6defcb169f151f24cd584"
+  },
+  "P0019": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Real-Time-Ride-Sharing-Matching_StochSys_2020",
+    "model_sha256": "a7fc6d61aaa7afb6633d07fd8f9601ee6561061a59f9667fc998da60aa2d39eb"
+  },
+  "P0020": {
+    "folder": "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC（UTD-24）_2026",
+    "model_sha256": "523f7a25a64c048a935eebff24ab22c6dc67d8ee80cc9158e29757af01ab75c9"
+  },
+  "P0023": {
+    "folder": "optimization_problem_sets/09_healthcare/Patient-Appointments-With-Waiting-Guarantees_MSOM（UTD-24）_2026",
+    "model_sha256": "93d13be01acb12acadf30550d98e385cd228ba7641f582983a27ddc6f37e6593"
+  },
+  "P0024": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Food-Aid-Basket-And-Distribution_OR（UTD-24）_2025",
+    "model_sha256": "53d792027cf19a1f68df8da7435d62b35e5b2b7b4f421fd9c3806d486c57f82b"
+  },
+  "P0025": {
+    "folder": "optimization_problem_sets/09_healthcare/Multi-Hospital-Anesthesiologist-Staffing_OR（UTD-24）_2026",
+    "model_sha256": "c7f1ec71b6e89b70c0801274b8b54a094cab5efddf15f66d75d4a58f175bcf91"
+  },
+  "P0026": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/AC-Transmission-Line-Switching_IJOC（UTD-24）_2026",
+    "model_sha256": "46bdfb66c7ff5d7f506cec6fd3e43d83da6aaf0399a6a64a10e2b7a20a43c59a"
+  },
+  "P0027": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Adoption-Aware-Multimodal-Transit-Design_IJOC（UTD-24）_2024",
+    "model_sha256": "a80104f769039845485f2fc9200a1dc0afa840fee2d8c73529a923b210a29dfa"
+  },
+  "P0028": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Competitive-Multimodal-Freight-Service-Pricing_TRE_2023",
+    "model_sha256": "6554ff6e9b5545c233ee5ac7936f1fd3d513c0834e494a3e43e8401cabaad459"
+  },
+  "P0029": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Bin-Packing-With-Uncertain-Sizes_IJOC（UTD-24）_2021",
+    "model_sha256": "55644ec4e3bc9804828877a00dac0ace39ffff3630e856e03f37a94138d6c652"
+  },
+  "P0030": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Production-Distribution-With-Uncertain-Demand_OR（UTD-24）_2015",
+    "model_sha256": "70aa01e55301710724f1a0285e69817b9c333a24353ffc3d91786a791d0081a8"
+  },
+  "P0034": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Green-Hydrogen-Refueling-Infrastructure_MSOM（UTD-24）_2024",
+    "model_sha256": "e6ac1e19706b4590ee38c550456f1cb710e21a132456b44b72c960a0ac884bc0"
+  },
+  "P0035": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Vehicle-To-Grid-Frequency-Regulation_MSOM（UTD-24）_2024",
+    "model_sha256": "f8374ebd14316fd77a8eef4a9320027bdcf46dd629c877e8d4130dce68e6325d"
+  },
+  "P0036": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Inventory-Procurement-With-Demand-Risk_IJOC（UTD-24）_2025",
+    "model_sha256": "230f7a693ef904e3e80e22fdda0259b2669bd3ea19cb8049b9353ed2b101dee2"
+  },
+  "P0039": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Retail-Drone-Delivery-Network_POM（UTD-24）_2020",
+    "model_sha256": "124b2a99ad8f7d2ee3639604a24fd8c8e8f12b91ff8575f38a364be3ea32ed0e"
+  },
+  "P0041": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Drone-Multivisit-Pickup-Delivery_TRE_2023",
+    "model_sha256": "02d0e23a12a4255ed66056862e7d38a3e7b2caefae9534d6cc3fb5e78b191c65"
+  },
+  "P0044": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Cost-Uncertainty-And-Information-Acquisition_MS（UTD-24）_2026",
+    "model_sha256": "828b19e87560cfbd0b0d9fa1884769162c054173e65d21a649b2f718d25f1c06"
+  },
+  "P0045": {
+    "folder": "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci（UTD-24）_2025",
+    "model_sha256": "21e22605c6f0ef94f715753958b552282cf87efa9a25ac2e731f4c116abdb39d"
+  },
+  "P0046": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Disrupted-Flight-And-Aircraft-Recovery_TRB_2018",
+    "model_sha256": "9fb0708e3c82a53809107e937120e39cd31b0f22312bed4a306f2f560ee85eb6"
+  },
+  "P0047": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Dial-A-Ride-With-Passenger-Transfers_TRC_2023",
+    "model_sha256": "75beb1f23d01a1a404ca096ce94facc4e3c7be7f7b46cff0841063c36f64e18e"
+  },
+  "P0048": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Clustered-Customer-Vehicle-Routing_OR（UTD-24）_2014",
+    "model_sha256": "dbabe02b19d3b1b5b060b421a3e05de65c51264339d1443105f80ea406e899e8"
+  },
+  "P0049": {
+    "folder": "optimization_problem_sets/11_information_quantum_technology/Noise-Aware-Quantum-Circuit-Mapping_IJOC（UTD-24）_2025",
+    "model_sha256": "d7d61f780967d10fc37dfa33a757f3611eee547b92082e1774e9ed28219f01e4"
+  },
+  "P0051": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Split-Pickup-Delivery-Routing_IJOC（UTD-24）_2023",
+    "model_sha256": "a7152ca6f9598818d14d730358f3104a41e17deb2c232d1bd86669bef36d7c85"
+  },
+  "P0052": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Batteries-And-Charging_TRD_2023",
+    "model_sha256": "84358f4fa7d66ad5f5d45141ae48036fcae3f0173f1bb53a4fd66c66ae057b31"
+  },
+  "P0053": {
+    "folder": "optimization_problem_sets/09_healthcare/Equitable-Opioid-Treatment-Facility-Funding_MSOM（UTD-24）_2024",
+    "model_sha256": "28309cb829957c6be3acd145e95e311dc8f45adb0d387b84d423f868cafe1d86"
+  },
+  "P0055": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Ridesharing-With-Time-Priced-Charging_TRE_2025",
+    "model_sha256": "b955cb1361e515558f36a956d67ccbbe78db69ddc34d6c4d73f4e23fc9d023ac"
+  },
+  "P0056": {
+    "folder": "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC（UTD-24）_2025",
+    "model_sha256": "857034cab9f1f2c1570f28220fb03abec575165ffff11baf20f41f636eea7aa3"
+  },
+  "P0057": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Fuel-Constrained-Generator-Commitment_IJOC（UTD-24）_2022",
+    "model_sha256": "7a2e085f800354a7a0fc6761271d3bdf6f77d84ad03b4d037b6a1566e572a242"
+  },
+  "P0058": {
+    "folder": "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM（UTD-24）_2025",
+    "model_sha256": "6ceff43ff3094ae599fea0c6d65a4f314bfd225de4dc8d3575a89ca1ec5d0f6e"
+  },
+  "P0059": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Stochastic-Matching-With-Impatient-Participants_OR（UTD-24）_2022",
+    "model_sha256": "7806fd754339a3592a42f28302e89bd03bb80d7c692143e2dd0866d3cada0c23"
+  },
+  "P0060": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Scenario-Based-Resource-Allocation_IJOC（UTD-24）_2024",
+    "model_sha256": "cddaa16b6e9519bb2397ce3f316bccdc012532771448f8c3f2a54272b5b937c5"
+  },
+  "P0062": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR（UTD-24）_2023",
+    "model_sha256": "b67f31fee2bd76d917a212cedba8dc3693f94204afa65f31530c07a6990962ea"
+  },
+  "P0063": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Capacitated-Freight-Hub-Network-Design_OR（UTD-24）_2022",
+    "model_sha256": "16d30be78bebdc7206e240a1ae5dc470348e3a8e4f38e15bf0e61128af2f6825"
+  },
+  "P0067": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Store-Delivery-Dispatch-And-Routing_MSOM（UTD-24）_2023",
+    "model_sha256": "c12c567faaef2044b5fe5cf86d66636f37e017af9d1b45204b2a03308facdbbf"
+  },
+  "P0068": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Bike-Sharing-Rebalancing-Under-Uncertainty_TRB_2018",
+    "model_sha256": "631bb194cadb0f0af228c12a04ec27f6184c12b575f7da1f3745140ebdb00bd2"
+  },
+  "P0069": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Multi-Generator-Commitment-And-Reserves_OR（UTD-24）_2023",
+    "model_sha256": "d5abb1fdccbc79d3d4dec662484c39b7cd6cdac95ac0118f3cd1a21e7631ee79"
+  },
+  "P0071": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Airport-And-Airspace-Traffic-Scheduling_OR（UTD-24）_1998",
+    "model_sha256": "af3ad8680644a7cf9e8573a038a3324056542cf3c66859f4ec6f4905217180c0"
+  },
+  "P0072": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Two-Echelon-Truck-Drone-Delivery_TRB_2023",
+    "model_sha256": "9041e53d144592e68848b3b4b808420a94492f6b157fd8410d5abae43d7fc3d6"
+  },
+  "P0074": {
+    "folder": "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR（UTD-24）_2025",
+    "model_sha256": "975497222bba22284a685d36cbdd5ebffe7618095fbfb91a0b04d59c0af71b39"
+  },
+  "P0075": {
+    "folder": "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM（UTD-24）_2023",
+    "model_sha256": "b4a09004fb377d4faa238bea2f028572329682dc4df885065575aaa77fb8e669"
+  },
+  "P0077": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Transit-Disruption-Passenger-Rerouting_TRB_2023",
+    "model_sha256": "d1567064843a9871f473f201e028e247353caaec12823ba6eed0ced391eff313"
+  },
+  "P0078": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Security-Constrained-Unit-Commitment_IJOC（UTD-24）_2021",
+    "model_sha256": "00088b341fa07895e33f89392c0b412e2106a57eb65b47bd918573087b2e7ab9"
+  },
+  "P0079": {
+    "folder": "optimization_problem_sets/02_industrial_production_scheduling/Uncertain-Processing-Time-Job-Scheduling_IJOC（UTD-24）_2022",
+    "model_sha256": "5a18f28f8d230c45376bdab7bac18086e09f78bc3fc12e3effe340977fdf3cce"
+  },
+  "P0080": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Flight-Precancellation-And-Aircraft-Recovery_TRB_2025",
+    "model_sha256": "26d40dbadb08095d84fadfd3b6175d6641b362882730ccb0c02792b189b68b1b"
+  },
+  "P0081": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Station-Feeder-Ridesharing-With-Service-Preferences_TRE_2024",
+    "model_sha256": "b165cf619f6463c36dfb97a47cfca4d5d789d62b711a5a42963114b922f2eea9"
+  },
+  "P0082": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Multistage-Resource-Allocation-Under-Uncertainty_OR（UTD-24）_2024",
+    "model_sha256": "0b0982a6c63a08ea2d274c2a8af91aa96bd3aefe9ae3b1cc151d2814f5faa0b1"
+  },
+  "P0084": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Risk-Aware-Vehicle-Routing_MSOM（UTD-24）_2026",
+    "model_sha256": "a07a0d1026f3d6f38eb4d48a04dac86490a899de86d2d5400cd4e98155dabe25"
+  },
+  "P0085": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Drone-Delivery-With-Stop-Clustering_TRC_2020",
+    "model_sha256": "aaff8cb36fbfb1ecf6d6227b6c8dc6590910ad08db8e764e31728549b96673d0"
+  },
+  "P0087": {
+    "folder": "optimization_problem_sets/09_healthcare/Risk-Aware-Operating-Room-Anesthesiologist-Scheduling_OR（UTD-24）_2025",
+    "model_sha256": "71a379ce5506a7bb3ea5f780b72c23fcfa8823de74d908ff6ef09b51f7f9efa0"
+  },
+  "P0092": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Disrupted-Rail-Service-With-Short-Turns_TRB_2024",
+    "model_sha256": "0eadcddd0540b5c96ce4e926d198636360ec27208429fca3fa72c45c4c30032f"
+  },
+  "P0094": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Multitrip-Collection-With-Depot-Unloading-Queues_TRE_2021",
+    "model_sha256": "2fd11ef75a132473c3cff6dcebab57e4c1a32cb397d3f05015e6d4777a6f1795"
+  },
+  "P0095": {
+    "folder": "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM（UTD-24）_2024",
+    "model_sha256": "421b4522c96a0645e63823402c59d66012458a88a01da9fcd3b3089069e913ef"
+  },
+  "P0099": {
+    "folder": "optimization_problem_sets/11_information_quantum_technology/Interpretable-Binary-Classification-Rule-Selection_IJOC（UTD-24）_2024",
+    "model_sha256": "24eca001757d4ecbb5fdbd2689d75fafb020adb990956f2559be2a8d65a0c1c3"
+  },
+  "P0104": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Security-Constrained-AC-Power-Dispatch_OR（UTD-24）_2023",
+    "model_sha256": "99f18a35b4f82fc3617a7f172dbd6f05754c4669a7318c444d03e08aa409a85f"
+  },
+  "P0110": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Booking-Based-Autonomous-Bus-Scheduling_TRE_2025",
+    "model_sha256": "bb795de00941d30c2419bf571e4e539a1ccab4b87822eeafb62fc469eb9f3710"
+  },
+  "P0111": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Driver-Choice-Ride-Dispatch-Menus_TRB_2024",
+    "model_sha256": "ff7027d4431287fa085454876bb7e8715f2494043da14ff0aa5918064244f34f"
+  },
+  "P0112": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Microtransit-Routing-With-Synchronized-Transfers_TRE_2022",
+    "model_sha256": "fd6ea54c3d35a2cb1525a89a8983b05cabb424513d9fcbba0c0154912ab90ec7"
+  },
+  "P0114": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Dispatch-And-Terminal-Charging_TRC_2024",
+    "model_sha256": "321c29a41e6cc7eb77864321cf3c062a3e786ec056ab5446372c4649b78dfc70"
+  },
+  "P0115": {
+    "folder": "optimization_problem_sets/08_finance_business/Ridesharing-Pricing-And-Driver-Compensation_TRC_2022",
+    "model_sha256": "d9e7a005371c11386eff59e99f0130c5f76f578d05c029d460639255582522a6"
+  },
+  "P0122": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Capacitated-Single-Depot-Vehicle-Routing_IJOC（UTD-24）_2024",
+    "model_sha256": "03782ffbea6305f44e415570204eb3f1a7e32067d3cc8778b9ff3e51150a197f"
+  },
+  "P0123": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Fixed-Route-And-Demand-Responsive-Transit_TRC_2024",
+    "model_sha256": "034815afbe0c440f4fdac5da58fe6c4c03ad54fadd65ef48d83399526f9ca042"
+  },
+  "P0124": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Scheduling-And-Charger-Planning_TRC_2023",
+    "model_sha256": "86e8c8cd7784e434f0e27a3430f2ca843bc29414e32cc8875dee095fa932dd1b"
+  },
+  "P0145": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Drone-Delivery-With-Service-Rejection_TRE_2025",
+    "model_sha256": "78e44ab6df7ed130665d9a20cb5ddcc4f1a81d9dd1b40aaba634a6908def02b2"
+  },
+  "P0148": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Charging-With-Battery-Degradation_TRC_2024",
+    "model_sha256": "64f1ef0bf2457a1a7d9737f2b935602e6cf1d378ff7ed811bebccefcc1c3ecab"
+  },
+  "P0151": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Train-Platoon-And-Fleet-Scheduling_TRB_2024",
+    "model_sha256": "31aa6a062620cb16126f55159138ae6594de107b779543e89d1e3170de377442"
+  },
+  "P0152": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Demand-Responsive-Transit-Routing_TRD_2022",
+    "model_sha256": "ce6311ebc2b48a92780a43dfc386b57934575931e21f54838e630a4162418015"
+  },
+  "P0154": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Commuter-Metro-Train-Scheduling_TRC_2023",
+    "model_sha256": "48df5b152a0176a42a632bf6d9d5ece736023507aefb4fa1d9144ab4a4e43115"
+  },
+  "P0158": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Full-And-Short-Route-Rail-Timetabling_TRC_2024",
+    "model_sha256": "5316e73dc63f79ca90e89e155f9e0cbc6d21f35f458340dfc4725859dda5c104"
+  },
+  "P0159": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Fast-Charging-Bus-Fleet-Electrification_TRE_2023",
+    "model_sha256": "0d11e82038225319aefb9b9b145f21a661fda0b7703860dbff0c1e16974c9bb1"
+  },
+  "P0160": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Energy-Efficient-Electric-Fleet-Routing_TRE_2024",
+    "model_sha256": "6ee7a57a73f31ef7d64be709210ba88dd5e293980416e499e36c21b9abf821bb"
+  },
+  "P0161": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Shared-Urban-Air-Mobility-Scheduling_TRE_2026",
+    "model_sha256": "69891fb1487121b490fcb43596c2f2e629ad2e1bb7dc14ec31c8415f6c56b373"
+  },
+  "P0163": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Electric-Truck-Port-Drayage-And-Charging_TRC_2024",
+    "model_sha256": "73f1924476c47e563c53f69a62ad4a0216be8038d90885a5569a4801d6952394"
+  },
+  "P0164": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Drone-Relay-Charging-Network-Design_TRC_2022",
+    "model_sha256": "b31e9fc7d6301ea74c41f573a4ae982bd6b57f0d944f9d44420d1dd73aae4586"
+  },
+  "P0165": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Resilient-Power-And-Communication-Expansion_IJOC（UTD-24）_2020",
+    "model_sha256": "8a1a01c07ed9b6ac9e21525d9cb376a2ee4c457fde856312a2a00e796806c917"
+  },
+  "P0167": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Wind-Storage-And-Thermal-Generation-Scheduling_OR（UTD-24）_2023",
+    "model_sha256": "d2c7f97bc2004fe9998f9efabe5a3937d055edce6d20cfcffd3cf36dcf065b3a"
+  },
+  "P0168": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Adaptive-Unit-Commitment-Under-Uncertain-Demand_OR（UTD-24）_2016",
+    "model_sha256": "c7b523e2330e8ff377a0e1db52aadb88ec18052dd3030960f82835fac8c80403"
+  },
+  "P0169": {
+    "folder": "optimization_problem_sets/08_finance_business/Electricity-Trading-And-Generation-Portfolio_OR（UTD-24）_2006",
+    "model_sha256": "8c874f50b6039bea4d8092cdfef02d31327bf9dbd2ceefe3f2da2c0084125a0e"
+  },
+  "P0172": {
+    "folder": "optimization_problem_sets/09_healthcare/Veterans-HIV-Screening-And-Care-Planning_OR（UTD-24）_2015",
+    "model_sha256": "c1894050de5441ebf35f24578da0404a0005928fc6b71b507228ea4c06930a57"
+  },
+  "P0173": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Solar-And-Storage-Planning_TRD_2025",
+    "model_sha256": "c13e9c639705e91a69ecbb6a25db0e4c898b312565e478a19516a5546566ad0a"
+  },
+  "P0174": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Robot-And-Picker-Warehouse-Coordination_TS_2025",
+    "model_sha256": "6debe23551f0dff4f84ff49c293fc7bd3ae59554996afd5097100a68424adeb5"
+  },
+  "P0176": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/AC-Power-Flow-And-Generation-Dispatch_IJOC（UTD-24）_2023",
+    "model_sha256": "53e0cc12dee4ab5a9319f3ac8d3a10539b01dc674c566e8892479d6e1cd15fa6"
+  },
+  "P0177": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Truck-And-Robot-Delivery-Coordination_TRE_2020",
+    "model_sha256": "004fde66a20831f13b8a93f95afb5fbd3b3814bfcd5363b04767c20d76ea69e9"
+  },
+  "P0179": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Aircraft-Recovery-With-Cruise-Speed-Control_OR（UTD-24）_2014",
+    "model_sha256": "21ded56ca4b5ed0d4d6ef70ad793a56ab4b996db1a527e1ada3dc738c5e830a7"
+  },
+  "P0181": {
+    "folder": "optimization_problem_sets/09_healthcare/Surgery-Scheduling-With-Expected-Overtime-Costs_OR（UTD-24）_2017",
+    "model_sha256": "063ef57d71c5d853167dc12223708120650f7aeda942cd2e41d2ecbe1c93fc9e"
+  },
+  "P0182": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Plug-In-Hybrid-Delivery-Routing_IJOC（UTD-24）_2026",
+    "model_sha256": "8d6b8b2f671f001cd3d68b8e8abbcc5ccf28ea72c0c4f5aaac2dfaf517a4cd10"
+  },
+  "P0183": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Automotive-Inbound-Deliveries-And-Container-Returns_TRE_2022",
+    "model_sha256": "4636d1a252d881f471749cd7e8bdf15d69222ac53a270db491946e7a3d6875a5"
+  },
+  "P0184": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Supply-Chain-Expansion-Capacity-And-Pricing_TRE_2015",
+    "model_sha256": "852fa908a1bc6afa833adcd9f4e68ba06573da9ded0ae7d0b6c1dafff40fa095"
+  },
+  "P0189": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Supported-Drone-Delivery-Scheduling_TRE_2023",
+    "model_sha256": "c72a68c11698687529c0e116cfd7c89451247e8f44e63a00c07ab5e814391cb0"
+  },
+  "P0190": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Mixed-Traffic-Intersection-And-Lane-Coordination_TRC_2024",
+    "model_sha256": "612310c4ed4ac174116b1b8c713c1cea476429c809e974e9087ff867bd2a050c"
+  },
+  "P0191": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Multi-Drone-Delivery_TRE_2022",
+    "model_sha256": "7937b9019050e37183b1b58b0c2aca1e3d9a8173211d40e1e4fdb2f4c91cfeb0"
+  },
+  "P0193": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Shared-Trip-Parcel-Delivery_TRE_2024",
+    "model_sha256": "99a44bf4d639f0c21ffaa58443854f03ce2021e88fbc093c5fc24a2670de8803"
+  },
+  "P0195": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Rail-Express-Capacity-Planning_TRE_2023",
+    "model_sha256": "022149709dcd15e3874396b34b4e6dddb724ee0bcda93174354f8b87043ceacd"
+  },
+  "P0197": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Nonconvex-Quadratic-Planning_IJOC（UTD-24）_2026",
+    "model_sha256": "6bd618c149875261c712dc9d0962496d1a1c045ff6a95d1a901a0611ba6db67a"
+  },
+  "P0198": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC（UTD-24）_2026",
+    "model_sha256": "a22f353f793de0228cb124deb3454456901497c2f57fa52ec130bad8560b8404"
+  },
+  "P0199": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Resilient-Intermodal-Freight-Planning_TRE_2024",
+    "model_sha256": "bf63563b968e99fb0a2cbe063b3063dd54ecec034c6e9c747d2b0a66ad1bd2b4"
+  },
+  "P0201": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Wildfire-Aware-Transmission-Switching_IJOC（UTD-24）_2026",
+    "model_sha256": "b76c9f57f0acee6bb915bbd43f6af7f4635aae758a8a8515ab3bf8889adae298"
+  },
+  "P0202": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Two-Story-Container-Port-Planning_TRC_2024",
+    "model_sha256": "82accf22b575cdcd5368b412922678d408dd84f1bacb347a57d62de4e8d4970a"
+  },
+  "P0204": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Green-Berth-And-Crane-Scheduling_TRE_2023",
+    "model_sha256": "67feb462f366611cea343c227aa6b7e06b44992cf4ba28969fcf16fde8ea7f44"
+  },
+  "P0206": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Berth-Crane-Worker-Truck-Scheduling_TRE_2021",
+    "model_sha256": "fd0a131c3a09cbf6bba8dff0214067cf3ef74693bbb25ee68d4ae04e35467943"
+  },
+  "P0208": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Drinking-Water-Pump-Scheduling_IJOC（UTD-24）_2024",
+    "model_sha256": "046f34d4103f2eb0ca7b1f9e0bbeeb5690ccc008612be4af70b393e9582f4f19"
+  },
+  "P0209": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Zonal-Power-Market-Clearing_OR（UTD-24）_2021",
+    "model_sha256": "c2856eb05fb14d60efe791dfcc0743097bd79b8f1613ad756c362cf371cb85a3"
+  },
+  "P0210": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Power-Dispatch-With-Outage-Recourse_OR（UTD-24）_2023",
+    "model_sha256": "7677d9c9bfde87eb4a8ed3d41d3762f6b31f8200ea3f91fd2a0639a38e19d4db"
+  },
+  "P0213": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Gas-Network-Flow-Planning_IJOC（UTD-24）_2018",
+    "model_sha256": "cdd18df4affe62a2567e19854a2d85b763b8b81d39cc77b5bff6bf2a058a2a12"
+  },
+  "P0214": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Power-System-Maintenance-Scheduling_IJOC（UTD-24）_2024",
+    "model_sha256": "f88c90ec45a232959d6be464f79affe249bfcfcf6812906bbbf2ef9bf64c7a3d"
+  },
+  "P0215": {
+    "folder": "optimization_problem_sets/02_industrial_production_scheduling/Multi-Period-Mine-Port-Planning_MS（UTD-24）_2016",
+    "model_sha256": "29d58893d52b41dd135de2ae37403bbe41fa39fc3088dc10f92e247c48f664b0"
+  },
+  "P0270": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Flexible-Shuttle-Bus-Scheduling_TRC_2022",
+    "model_sha256": "5abd51f92beaa97e1cadd2a53e9ea8997f85100b26fff522ef2c4c424381905d"
+  },
+  "P0274": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Trip-Scheduling_TRC_2023",
+    "model_sha256": "d31d8e82df8d61a1ba34cba7d4f39a3dddde1c92e86a68009ece2be348d5f178"
+  },
+  "P0278": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Dynamic-LIFO-Pickup-Delivery_TRE_2023",
+    "model_sha256": "1d69cce41265d85b670a05dcd0812caa96b823f863fb6d8cc756e05329a9f70b"
+  },
+  "P0279": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Public-Transit-Parcel-Delivery_TRB_2023",
+    "model_sha256": "db75bd813a9af24676005e3228e1937e41162bf3fc37bfaef6f3bff1af27c39c"
+  },
+  "P0310": {
+    "folder": "optimization_problem_sets/10_emergency_response/Urgent-Relief-Supply-Allocation_TRE_2007",
+    "model_sha256": "cfdf90cd2142fc28ccea8a11fa500d73f212b48f65b4f2d28e33e20119b81591"
+  },
+  "P0322": {
+    "folder": "optimization_problem_sets/10_emergency_response/Relief-Delivery-And-Casualty-Evacuation_TRE_2012",
+    "model_sha256": "3df83bb9a58989f58189c5092e9d5e31edbe813a6db6396849cac2cbef4d1712"
+  },
+  "P0331": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Locker-Delivery-With-Occasional-Couriers_TRE_2022",
+    "model_sha256": "511a5a8b76efc6d00c3f5ecd51fe46b338ddc482713b3f77e58a0050961024d0"
+  },
+  "P0347": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Robot-Van-Parcel-Allocation_TRE_2025",
+    "model_sha256": "fc9a5f7b30f8984312abadb012993d238c4540b0bfa87282d5e52bd4d449e9cb"
+  },
+  "P0348": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Charging-Scheduling_TRE_2025",
+    "model_sha256": "7421eee50da84b5d603b2ad524e7282f2a675082b9c8905810589e9af92809ce"
+  },
+  "P0353": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Multi-Mode-Rail-Express-Planning_TRE_2023",
+    "model_sha256": "321cfcb5c8b03bc3b8524fc0b4ee09e53c1adad6c50a81254d5058264c30d973"
+  },
+  "P0360": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Metro-Scheduling-With-Energy-Storage_TRC_2024",
+    "model_sha256": "b2a3ff7f22734a04af63eb1ddaed336ab017d6afb6f521627f2eca452d802a72"
+  },
+  "P0363": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Electric-Delivery-Charging-Discharging_TRC_2021",
+    "model_sha256": "be108abfacdd504ae110199e4db4f3001392e5878235bd68be389fb6f7a92329"
+  },
+  "P0364": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Cooperative-Traffic-Signal-Control_TRC_2021",
+    "model_sha256": "0b7bd2554620ffa8d6c92f234f9b5993ebf4ecd5bf903d173900ac56a785ce8c"
+  },
+  "P0408": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Locker-Drone-Delivery-Repositioning_TRB_2024",
+    "model_sha256": "e7708d93d84040b68891ddb869d3e532c7b6747e34c4c048850fc4f2d1bcf4b6"
+  },
+  "P0409": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Metro-Fleet-Timetable-Planning_TRB_2023",
+    "model_sha256": "0a62cbf5c7e10aeea44a8dc151f51cedb8774a54d4f5b2aa6d3ef7cbffd92973"
+  },
+  "P0411": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Air-Cargo-Path-Allocation_TRB_2022",
+    "model_sha256": "0cd8d179994ec691564453c06d1522547da3bcf43884437a5d2c007e1bb68ab9"
+  },
+  "P0412": {
+    "folder": "optimization_problem_sets/04_urban_rail_transit/Passenger-Demand-Rail-Timetabling_TRB_2021",
+    "model_sha256": "47afd6a5313415ca9295bcb109c2dd07b3ee9e65323908fc560f38f37ed16986"
+  },
+  "P0414": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Facility-Or-Route-Service_TRB_2021",
+    "model_sha256": "d0b39719a44e1009d1c64d68536c8e1cbcd4df7b387da9025f806210dbdd7ebf"
+  },
+  "P0415": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Time-Dependent-Pickup-Delivery_TRB_2018",
+    "model_sha256": "ed9ea688852cb46c65056707357aae634f8e3d003b4da157f9e7cbc08f9ba574"
+  },
+  "P0416": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Extra-Freight-Train-Scheduling_TRB_2010",
+    "model_sha256": "2645e9982d189a873756fa8a4b25d78be94715929bce2a3481d2d6c1eeae990c"
+  },
+  "P0427": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Representative-Scenario-Selection_MSOM（UTD-24）_2025",
+    "model_sha256": "f011987b3c4b840019d6bd439d2a052f37041750422258252cc4ef31e77fdf26"
+  },
+  "P0429": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Cycling-Network-Accessibility-Design_MSOM（UTD-24）_2025",
+    "model_sha256": "e2f838cd056f6cd3a7109a8af408ebf51168a09ad6ed30b99961935af07fff72"
+  },
+  "P0431": {
+    "folder": "optimization_problem_sets/09_healthcare/Risk-Sensitive-Clinic-Appointments_IJOC（UTD-24）_2026",
+    "model_sha256": "4aab5bda7d36eeaf236fb6c7d3aca8b50c6ef2fc8b36bac5022d01dbfe698f0f"
+  },
+  "P0432": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC（UTD-24）_2026",
+    "model_sha256": "6c2190c18bf87473ceed34604fab5b35219fcba7c897a96cb31da14993b934be"
+  },
+  "P0433": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Delivery-Route-Selection_IJOC（UTD-24）_2026",
+    "model_sha256": "3d8cfc2fe1700076f3070b69989228ab179b070cd68595099ad22dd66014347d"
+  },
+  "P0435": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC（UTD-24）_2026",
+    "model_sha256": "1907a4f8aed36326f17ec2e700e133deeb003bcffc7b6cbae12f8ac791e93632"
+  },
+  "P0436": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Distribution-Grid-Storage-And-Recovery_IJOC（UTD-24）_2022",
+    "model_sha256": "55231f570b05983220dde89d61e7fbb3dad3236376f109b296adfdc67e131b70"
+  },
+  "P0437": {
+    "folder": "optimization_problem_sets/09_healthcare/Combination-Chemotherapy-Dose-Scheduling_IJOC（UTD-24）_2024",
+    "model_sha256": "6f88c5b95268a1338f84b063fd06f3f25a25b80370952a1a8251e050dfb5ed08"
+  },
+  "P0438": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/AC-Grid-Contingency-Dispatch_OR（UTD-24）_2023",
+    "model_sha256": "e79a0f92767033faa44f41e117a53182bbea3516deea1a5c0dda82b4cd0b3426"
+  },
+  "P0439": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/AC-Grid-Regional-Contingency-Response_OR（UTD-24）_2023",
+    "model_sha256": "8a7a645dc8109c628bfc6c1918345ec74e4afad8d8ba4feb078786bb64907d46"
+  },
+  "P0440": {
+    "folder": "optimization_problem_sets/08_finance_business/Trade-Credit-And-Inventory-Financing_MS（UTD-24）_2018",
+    "model_sha256": "77260612ac31db62bb6bdbb70c88be04ebb5a36646e49f337eafd335e60c1ed2"
+  },
+  "P0441": {
+    "folder": "optimization_problem_sets/08_finance_business/Purchase-Subsidies-And-Retail-Pricing_POM（UTD-24）_2017",
+    "model_sha256": "c68d7d177207cc5ba76b8ae84a703c62d71ef349a991e81de351f7f173c9e8de"
+  },
+  "P0442": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Mixed-Traffic-Speed-And-Spacing-Control_TRC_2023",
+    "model_sha256": "2188f2acbb1acfa607cb21179ad8a115074ddd6dc71599c983cc4bd7d6bee125"
+  },
+  "P0443": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Shipper-Choice-Freight-Network-Pricing_TRE_2024",
+    "model_sha256": "de8825d0592f1fea3d60e735ed1ddc4f67d54dee1d14b2c9daf5b0ecbeeb67e5"
+  },
+  "P0444": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Multitype-Fleet-Dispatch-And-Repositioning_IJOC（UTD-24）_2006",
+    "model_sha256": "7f9e9a2190fb6eedbc69bdaa727312d684380423049a33b9e423dbcb17dd6c7f"
+  },
+  "P0445": {
+    "folder": "optimization_problem_sets/08_finance_business/Deadline-Constrained-Dynamic-Inventory-Pricing_MS（UTD-24）_1994",
+    "model_sha256": "7250b13232c60e511e09f3a36e3df0ceb2dd78af6f86a7da19aacd35528ab900"
+  },
+  "P0446": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Airline-Network-Booking-Acceptance_MS（UTD-24）_1998",
+    "model_sha256": "84e6b49803588a2921891a472f974f189485819a760f17bd85ffb882882ee612"
+  },
+  "P0447": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Single-Leg-Airfare-Offer-Selection_MS（UTD-24）_2004",
+    "model_sha256": "5287bd27d48e1a192e5634aede36b972d7a303f42a3cd1b3484787c7b00160c1"
+  },
+  "P0448": {
+    "folder": "optimization_problem_sets/08_finance_business/Time-Dependent-Booking-Capacity-Allocation_OR（UTD-24）_2007",
+    "model_sha256": "601785461281435f54bef89c93515e4c0c030dd9225887613874fbed7eaee2f2"
+  },
+  "P0449": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Freight-Dispatch-Repositioning-And-Emergency-Outsourcing_OR（UTD-24）_2007",
+    "model_sha256": "1b0c08a4228847b074536e74024c32d2c5e5f4a2c86082510142dc183e2e984a"
+  },
+  "P0450": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Choice-Aware-Airline-Network-Revenue-Management_TS_2009",
+    "model_sha256": "4e183e9990e341c1ffbb064b3fda05d6cc128867d7a14d8bc0c4c4ea8dbaaffd"
+  },
+  "P0451": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Shared-Automated-Electric-Vehicle-Dispatch_TRE_2021",
+    "model_sha256": "7c68e47ef8ab0325d97c8ff2e8435257408383de19509add91657ffceb1e23da"
+  },
+  "P0452": {
+    "folder": "optimization_problem_sets/09_healthcare/Home-Care-Referral-And-Visit-Scheduling_TS_2024",
+    "model_sha256": "f9964a3b82cb1f0e212755df02a80b381be268585ed1a17fc9409108d53461f1"
+  },
+  "P0453": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Finite-Horizon-Resource-Budget-Allocation_MS（UTD-24）_2025",
+    "model_sha256": "25457d12a5c0f20c80372bd318a1b8a464910f1a313137f1ecbece237c777fa4"
+  },
+  "P0454": {
+    "folder": "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR（UTD-24）_2021",
+    "model_sha256": "1aad2975ea71f8c15d35d7b5e7ff4f0d7795b9b517e341a5e49ba6b5c0e5cfda"
+  },
+  "P0455": {
+    "folder": "optimization_problem_sets/08_finance_business/Supply-Contract-Pricing-And-Financial-Hedging_OR（UTD-24）_2009",
+    "model_sha256": "09c462d8720cd851b29382c69152d5a481acc564fd266147bab1773d1cf80b86"
+  },
+  "P0456": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Distributionally-Robust-Supply-Chain-Profit-Sharing_OR（UTD-24）_2018",
+    "model_sha256": "82ee389d67963113de8e8c06fd8e80cc0f0a3073e9e939ffbf8fe26cd80c7a01"
+  },
+  "P0457": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Martingale-Demand-Inventory-Replenishment_MOR_2022",
+    "model_sha256": "3efae4280f0bbcb8d111f253a804551bc9ebbb64cfed1d9824b909fdb6849044"
+  },
+  "P0458": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Budget-Constrained-Online-Probing-And-Allocation_OR（UTD-24）_2021",
+    "model_sha256": "28a57329eb906f9a44df38b9e0438a8ea06aad7b61f4dd09470a7922234a3329"
+  },
+  "P0459": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Stochastic-Request-Acceptance-And-Vehicle-Routing_TS_2019",
+    "model_sha256": "b4d06cd5cf038098eace1cdffc144bf4414aed4fd730c0452464b5a88fd76b27"
+  },
+  "P0460": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Dynamic-Less-Than-Truckload-Freight-Dispatch_TS_2023",
+    "model_sha256": "b0d566c3b81880d52826ad3d2edfd454ad6fd6ddc5519ff08bf143cd0e13f253"
+  },
+  "P0461": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Ghost-Kitchen-Meal-Preparation-And-Delivery_TS_2025",
+    "model_sha256": "9353998f3b7050d0ebab0cb558e52398cb1ba4f9ecb8784a66c47163c8917f4b"
+  },
+  "P0462": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Fair-Vehicle-Routing-With-Partial-Deliveries_TS_2026",
+    "model_sha256": "f3f15dae8c95111ebae8a87e09d17e8d0e9bfcd8ba77874ca26ddd1702ca91e1"
+  },
+  "P0463": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Chance-Constrained-Two-Echelon-Delivery_TS_2023",
+    "model_sha256": "5c9c5d63f66521fb7f06a3f59f276370abd3a6814231efb3b7d38d640801ae1a"
+  },
+  "P0464": {
+    "folder": "optimization_problem_sets/10_emergency_response/Disaster-Relief-Warehouse-And-Inventory-Prepositioning_TRC_2022",
+    "model_sha256": "db0f9eb153a9a41a566a6747cd87af6ea83333acc8a935d86ed05fe078b50dcb"
+  },
+  "P0465": {
+    "folder": "optimization_problem_sets/08_finance_business/Dynamic-Retail-Pricing-And-Replenishment-With-Unknown-Demand_MS（UTD-24）_2022",
+    "model_sha256": "06ae9bfea5afffcd5c4be1645c93b449d997980a245183a87caa50f30a2172d6"
+  },
+  "P0466": {
+    "folder": "optimization_problem_sets/08_finance_business/Single-Item-Dynamic-Pricing-With-Finite-Inventory_OR（UTD-24）_2026",
+    "model_sha256": "bddd0122f39b47426715912f33abf07917c30d036302f6825948a42780454f17"
+  },
+  "P0467": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Markov-Modulated-Multiclass-Queue-Control_StochSys_2019",
+    "model_sha256": "30b3983eb7d4a79f5af1d20f8ec6d74589f52fe3dfbf9986ddb96cda68ced39c"
+  },
+  "P0468": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Payoff-Learning-And-Routing-In-Skill-Based-Queues_StochSys_2026",
+    "model_sha256": "673d2185945b5810f101e6bc103b96db10d822ef86b4a9e35b0668cc654760b6"
+  },
+  "P0469": {
+    "folder": "optimization_problem_sets/08_finance_business/Dynamic-Assortment-Selection-With-Outlier-Customers_OR（UTD-24）_2023",
+    "model_sha256": "c1059b2b980ab1ef86c45e7e15f321b470032ab485c6501999de708aeaae21c5"
+  },
+  "P0470": {
+    "folder": "optimization_problem_sets/06_unmanned_aerial_vehicles/Multi-Visit-Truck-Drone-Routing-With-Soft-Time-Windows_TRB_2024",
+    "model_sha256": "48f1936830736e63061c334731f926468818f59465df7afaf8f95f42a7995f5f"
+  },
+  "P0471": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Retailer-Forecasting-Rebates-And-Returns_MS（UTD-24）_2009",
+    "model_sha256": "dd31c53077db6aa3638de32e63f755bd67bb110659cc26c067fe9dae122d1275"
+  },
+  "P0472": {
+    "folder": "optimization_problem_sets/08_finance_business/Information-Acquisition-And-Forecast-Based-Contracts_MS（UTD-24）_2016",
+    "model_sha256": "47fd9af48a0eea73ae5f3ecc4cfae3f59d6cb2f2b90ed136ef970ed3b50380a3"
+  },
+  "P0473": {
+    "folder": "optimization_problem_sets/08_finance_business/Green-Technology-Consumer-Subsidies_MS（UTD-24）_2016",
+    "model_sha256": "9df6d5e1abea1d353adb2aa06988ec7334204bbf530b1fd582e920067e02cb56"
+  },
+  "P0474": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Manufacturer-Sales-Agency-With-Asymmetric-Information_MSOM（UTD-24）_2014",
+    "model_sha256": "4aa1cc2f2481087eea1ff07755183826f6d8fd6a8e0ab3f809ebe1108699d1b6"
+  },
+  "P0475": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Multi-Manufacturer-And-Retailer-Supply-Chain-Competition_OR（UTD-24）_2011",
+    "model_sha256": "13ce62ad20afbf73c5bfb56c798eeedc145d78a34150df27963968c3085c599a"
+  },
+  "P0476": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Chance-Constrained-Public-Transport-Trajectory-Planning_TRB_2020",
+    "model_sha256": "aa8e5e08835d7276ac846daacdd302a8c48ff9f6b4af97873d5d34070d5b5748"
+  },
+  "P0477": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Predictive-Eco-Driving-On-Signalized-Arterials_TRB_2021",
+    "model_sha256": "72b19f0512dc41884f9e5951c9962543fb299d92a9356e4ab0fbde459304f61b"
+  },
+  "P0478": {
+    "folder": "optimization_problem_sets/05_aviation_rail_maritime_ports/Condition-Based-Railway-Infrastructure-Maintenance_TRC_2017",
+    "model_sha256": "0773d7021f8535b76260bd92a5e2739cf349b8744f48354d61e81a63a11d7842"
+  },
+  "P0479": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Human-Autonomous-Mixed-Platoon-Predictive-Control_TRC_2024",
+    "model_sha256": "c0064244bb4b082b675fd53c0bb89e6c8d12861124d2f427a23da738e7ce27cb"
+  },
+  "P0480": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Koopman-Robust-Predictive-Control-For-Mixed-Platoons_TRC_2026",
+    "model_sha256": "a7ef7c34bb354f77c6da391fa6bead699f82db0611b6b65f0aac67102d3c98ea"
+  },
+  "P0481": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Electric-Bus-Charging-And-Power-Flexibility_TRE_2025",
+    "model_sha256": "11218355730a0c87b201722c7099413b05c0778a7d9d85d0328fd776f1ccef72"
+  },
+  "P0482": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Distributed-Predictive-Control-And-Platoon-String-Stability_TRE_2025",
+    "model_sha256": "ac96e2635cb3dbf572c3ea023da80f24aeda09b643e0fa46fbf18aa0f7fe0dc1"
+  },
+  "P0483": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Hybrid-Adaptive-Pickup-And-Delivery-Control_TS_2009",
+    "model_sha256": "5fff329d8239f3f89f7256bebb871b99e594c9a29f865dc5e4723b51c7f8db91"
+  },
+  "P0484": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Evolutionary-Dynamic-Pickup-And-Delivery-Control_TS_2015",
+    "model_sha256": "ebb68840213dfd9710b55e2b9a912242df9fa828fc8fc7dbedaf4c4a78d6a678"
+  },
+  "P0485": {
+    "folder": "optimization_problem_sets/08_finance_business/Multiclass-Make-To-Order-Pricing-And-Lead-Times_MS（UTD-24）_2008",
+    "model_sha256": "ca0a4776d15939a85c3b163a53499e2fa758182d553dd3bdb89adc76ef2a1e8d"
+  },
+  "P0486": {
+    "folder": "optimization_problem_sets/08_finance_business/Dynamic-Pricing-With-Financial-Milestones_MS（UTD-24）_2012",
+    "model_sha256": "a6c4cdeb0d2f9ca6c5541904db5fa8a2d2c7bf010210accad536cc7a219ae52f"
+  },
+  "P0487": {
+    "folder": "optimization_problem_sets/08_finance_business/Debt-Constrained-Dynamic-Pricing_MS（UTD-24）_2018",
+    "model_sha256": "a728ee168acb419baceb7a22e8f2911e17a0b465628ed27f4180d3f8912940ed"
+  },
+  "P0488": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Lost-Sales-Inventory-With-Uncertain-Supply_MS（UTD-24）_2024",
+    "model_sha256": "b19ea3e80b40114dfdeb7a8c66d3a31ae971cca5c6b524fbd45df6bbfdad2eb2"
+  },
+  "P0489": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Inventory-Management-With-Periodic-And-Controlled-Resets_MSOM（UTD-24）_2025",
+    "model_sha256": "89a8ad4043ca3da94e5b0f5717b7c7580c2c08c19c3f876e5374ba6f781e74be"
+  },
+  "P0490": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Lost-Sales-Inventory-With-Long-Lead-Times_MOR_2016",
+    "model_sha256": "852c59df3d70f5c7d3c1faaf4cadaf14334605d236f2388c47ccbfda98da0c04"
+  },
+  "P0491": {
+    "folder": "optimization_problem_sets/08_finance_business/Bayesian-Dynamic-Pricing-With-Unknown-Market-Response_OR（UTD-24）_2010",
+    "model_sha256": "fc5564a5548fa3c1990cdb7f5b1b50b2d3b9319afa6c9c29443075394ab89802"
+  },
+  "P0492": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Stochastic-Inventory-Routing-With-Direct-Deliveries_TS_2002",
+    "model_sha256": "b3cf2eeb2b6841df9117d441952c7241f36548e6dbb8495989955b0643dd8f80"
+  },
+  "P0493": {
+    "folder": "optimization_problem_sets/07_energy_infrastructure/Stochastic-Electric-Vehicle-Fast-Charging-Facility-Deployment_TRE_2021",
+    "model_sha256": "7ca6f0402eb387ac9de58465f01853b4d4a50ec61a38796620a632b2a8bc78d0"
+  },
+  "P0494": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Last-Mile-Routing-With-Mobile-Parcel-Lockers_TRE_2023",
+    "model_sha256": "cf32ed5513e99b461600f16f9ade793249be698430278e7a52fb67ad17b6a993"
+  },
+  "P0495": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Ridesharing-Dispatch-Repositioning-And-Transit-Transfers_TRE_2019",
+    "model_sha256": "2ed38bba45337664d244e673701d13e4eec29aff7b2852c5ada6ee0533dc1000"
+  },
+  "P0496": {
+    "folder": "optimization_problem_sets/08_finance_business/Dynamic-Pricing-With-Uncertain-Capacities_MS（UTD-24）_2023",
+    "model_sha256": "c2aee053a0aa658fe3bc7a3e9cb264386314582ecffdaa34eee3a5cc7c53f47a"
+  },
+  "P0497": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Rich-Vehicle-Routing-With-Stochastic-Demands_TRB_2018",
+    "model_sha256": "3a2c6fa074c93ef6c8b20e5ced87a199e348d2ac2bfe2ceb0321547c0e67bcca"
+  },
+  "P0498": {
+    "folder": "optimization_problem_sets/08_finance_business/Privacy-Preserving-Dynamic-Personalized-Pricing_MS（UTD-24）_2021",
+    "model_sha256": "a748202e20bce8317582396c73dead31bbe283edfa4657009631352cce61c71d"
+  },
+  "P0499": {
+    "folder": "optimization_problem_sets/08_finance_business/Dynamic-Pricing-With-Gain-Seeking-Reference-Effects_OR（UTD-24）_2016",
+    "model_sha256": "8dc8e2f7bba97071708083268ff0eff769b645cf9e341f36a3f2713c7c7a682c"
+  },
+  "P0500": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Spatiotemporal-Customer-Vehicle-Matching_TRB_2026",
+    "model_sha256": "4b3b1d8c787a126b0d50b0235911b886f1c302e91bd013b65001abb0aa924855"
+  },
+  "P0501": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Stochastic-Hydrogen-Inventory-Routing_TRE_2026",
+    "model_sha256": "b7d7078ef93be9dc67c1ee475bfb7feb66dfbbbfdfbd865bd4d5914ab6e216b9"
+  },
+  "P0502": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Dynamic-Bus-Substitution-For-Bunching_TRB_2018",
+    "model_sha256": "a7a85fe39f0a30a7ae8fd4bf9a983f09d1c1e59ec24d34359adf8e61ad8556ff"
+  },
+  "P0503": {
+    "folder": "optimization_problem_sets/03_urban_road_transport/Stochastic-On-Time-Transit-Arrival_TRB_2019",
+    "model_sha256": "b5ee18385c6eddf5b2d7156b16778a514053f9553d3a84250e2c973d92222c0b"
+  },
+  "P0504": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Parallel-Processing-Network-Resource-Collaboration_StochSys_2021",
+    "model_sha256": "8214a373d6f515bfafde7d2404a393164c5792099f88ee94d2c1189b9da84173"
+  },
+  "P0505": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Heavy-Traffic-Switched-Parallel-Server-Control_StochSys_2024",
+    "model_sha256": "d64b5e1fe375cdc01cc7c05185e0eadc1b08d260bf5e2d0d94d1fd69c58625e6"
+  },
+  "P0506": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Brownian-Workload-Control-For-Parallel-Servers_StochSys_2016",
+    "model_sha256": "496251514e27d0eb0b2340d98a49a95743df70673991c0fd4e0e267637c2b931"
+  },
+  "P0507": {
+    "folder": "optimization_problem_sets/12_general_optimization_network_modeling/Multiclass-Halfin-Whitt-Queue-Scheduling_OR（UTD-24）_2004",
+    "model_sha256": "341187afede72738772d2fcb5723473270c83a07bb01b5d7101e2beccbb1ed96"
+  },
+  "P0508": {
+    "folder": "optimization_problem_sets/08_finance_business/Incentive-Contracts-For-Adverse-Event-Prevention_OR（UTD-24）_2023",
+    "model_sha256": "ee40c2ce6250897d174b9493bbc3543c555d4de951cd6cecbab88cfa1196c34b"
+  },
+  "P0509": {
+    "folder": "optimization_problem_sets/08_finance_business/Wait-Time-Based-Service-Pricing_MS（UTD-24）_2023",
+    "model_sha256": "c7dcd2e97af4fd7128b777d2d28768fb4b302159700a249ab5b87aa704ef351e"
+  },
+  "P0510": {
+    "folder": "optimization_problem_sets/08_finance_business/Dynamic-Screening-Contracts-With-Hidden-Effort_MS（UTD-24）_2013",
+    "model_sha256": "ec989d57ef0d965cd4423d0bec932b505644d8b18f6c6b96ae7a655c269efaec"
+  },
+  "P0511": {
+    "folder": "optimization_problem_sets/08_finance_business/Machine-Maintenance-And-Repair-Incentive-Contracts_OR（UTD-24）_2021",
+    "model_sha256": "ea2dc5e819a28c8e4d53a0e654286d5f9dcd81ff78cc43a3ab757e0b32354707"
+  },
+  "P0512": {
+    "folder": "optimization_problem_sets/08_finance_business/Performance-Suspension-And-Restart-Contracts_MS（UTD-24）_2024",
+    "model_sha256": "33035158a747c7da5f266c60b1d44b37a1dc6056a8f17e1d70b37bb2b699df35"
+  },
+  "P0513": {
+    "folder": "optimization_problem_sets/08_finance_business/Continued-Effort-Incentive-Contracts_MS（UTD-24）_2018",
+    "model_sha256": "cf80427cca1f26fff4193b98192e738383822246c84924f90635b570193e0be8"
+  },
+  "P0514": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Censored-Demand-Warehouse-To-Store-Allocation_OR（UTD-24）_2023",
+    "model_sha256": "60efbcc76891eaae39b1cd9f35bead12f462e6c69d33d5436432bdfc30c5453d"
+  },
+  "P0515": {
+    "folder": "optimization_problem_sets/08_finance_business/Inventory-Constrained-Revenue-Management-Resolving_OR（UTD-24）_2022",
+    "model_sha256": "e1da3f17729bd83e67b136587b509ba9f00e6926de7bb97605575495b4172901"
+  },
+  "P0516": {
+    "folder": "optimization_problem_sets/08_finance_business/Joint-Pricing-And-Inventory-With-Censored-Demand_MS（UTD-24）_2024",
+    "model_sha256": "44e029ed37bf13de1a8c1a4aff5d3c0ceaface6498717a55dd8bd37752034507"
+  },
+  "P0517": {
+    "folder": "optimization_problem_sets/08_finance_business/Price-Learning-Under-Finite-Inventories_OR（UTD-24）_2015",
+    "model_sha256": "74e8dc72cea530bb3d8a9197940ebddbc0334bb6d01a461799752d68a0cd206d"
+  },
+  "P0518": {
+    "folder": "optimization_problem_sets/08_finance_business/Context-Based-Pricing-With-Online-Clustering_POM（UTD-24）_2022",
+    "model_sha256": "078cc3169e803b2159edb2738f7ed773a0b177792dbb11ec2f78f8e0c8e58e09"
+  },
+  "P0519": {
+    "folder": "optimization_problem_sets/01_warehouse_logistics_supply_chain/Lost-Sales-Projected-Inventory-Level-Control_OR（UTD-24）_2024",
+    "model_sha256": "d20baea694a87518b0da9e1ffe2e1cf0d1566bdd4a6f3fe78c19abf77b40e627"
+  }
+}

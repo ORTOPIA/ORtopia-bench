@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Optimal projected inventory-level policy for the lost-sales system}
+The decision variable is the projected inventory level $U$. The optimization problem in Section~6.2 and its cost rate are
+\[
+  \min_{U\geq 0} C(\mathrm{P}^{U}), \qquad
+  U^*\in\operatorname*{arg\,min}_{U\geq 0} C(\mathrm{P}^{U}).
+\]
+\begin{equation}
+ C(\mathrm{P}^{U})=hU-h\mathbb{E}[D]
+ +(h+p)\limsup_{T\to\infty}\mathbb{E}\!\left[
+ \frac{1}{T-\tau+1}L[\tau,T](\mathrm{P}^{U})\right].
+ \tag{31}
+\end{equation}
+The unnumbered optimization display on p.~1799 prints $\min_{U\geq0}C(\mathrm{P}^{U}))$, with an extra closing parenthesis. Equation~(31) identifies the objective as $C(\mathrm{P}^{U})$.
+
+\paragraph{Data, timing, and state.}
+Reviews take place in periods $t\in\mathbb{N}_0:=\mathbb{N}\cup\{0\}$. The fixed lead time is $\tau\in\mathbb{N}_0$. An order $q_{t+\tau}$ placed at review $t$ arrives at the start of period $t+\tau$. The demands $\{D_t\}_{t=0}^{\infty}$ are i.i.d. For generic one-period demand $D$,
+\[
+ F(x):=P(D\leq x),\qquad \mu:=\mathbb{E}[D_t]=\mathbb{E}[D]<\infty.
+\]
+The holding cost is $h>0$ per unit of ending inventory per period, and the lost-sales penalty is $p>0$ per unit lost. At review $t$, $I_t$ is the inventory after receipt of $q_t$. The state and initial conditions are
+\[
+ \mathbf{x}_t=(I_t,q_{t+1},q_{t+2},\ldots,q_{t+\tau-1})\in\mathbb{R}_+^{\tau},
+ \qquad \mathbf{x}_0=\mathbf{0},
+\]
+\[
+ I_0=0,\qquad q_t=0\quad(t\in\mathbb{N}_0,\ t<\tau).
+\]
+A policy $\mathrm{A}=\{\mathrm{A}_t:t\in\mathbb{N}_0\}$ specifies the order using $t$ and $\mathbf{x}_t$, with $\mathrm{A}_t:\mathbb{R}_+^{\tau}\to\mathbb{R}_+$ and $q_{t+\tau}=\mathrm{A}_t(\mathbf{x}_t)\geq0$.
+
+\paragraph{Lost-sales dynamics.}
+Write $(x)^+:=\max(0,x)$. Demand is filled from available inventory. The unfilled quantity $L_t$, ending inventory $J_t$, and inventory after the next receipt follow the relations
+\begin{align}
+ L_t&=(D_t-I_t)^+, \tag{1}\\
+ J_t&=(I_t-D_t)^+, \tag{2}\\
+ I_t&=(I_{t-1}-D_{t-1})^++q_t=J_{t-1}+q_t. \tag{3}
+\end{align}
+Equations~(1) and~(2) apply in each period, with $I_0$ given above and subsequent inventories given by~(3). For period-indexed quantities, the interval sums include both endpoints:
+\[
+ X[a,b]:=\sum_{i=a}^{b}X_i,\qquad X\in\{D,I,J,q,L\}.
+\]
+
+\paragraph{Projected inventory-level ordering rule.}
+At every review $t\in\mathbb{N}_0$, the order under $\mathrm{P}^{U}$ is
+\begin{equation}
+\begin{aligned}
+ q_{t+\tau}=\mathrm{P}^{U}_t(\mathbf{x}_t)
+ &:=\bigl(U-\mathbb{E}[J_{t+\tau-1}\mid\mathbf{x}_t]\bigr)^+\\
+ &=\Bigl(U-I_t-q[t+1,t+\tau-1]\\
+ &\qquad{}-\mathbb{E}\bigl[L[t,t+\tau-1]\mid\mathbf{x}_t\bigr]+\tau\mu\Bigr)^+.
+\end{aligned}
+\tag{4}
+\end{equation}
+The conditional projection in this rule is
+\[
+\begin{aligned}
+ \mathbb{E}[J_{t+\tau-1}\mid\mathbf{x}_t]
+ &=I_t+q[t+1,t+\tau-1]-\tau\mu\\
+ &\quad{}+\mathbb{E}\bigl[L[t,t+\tau-1]\mid\mathbf{x}_t\bigr].
+\end{aligned}
+\]
+For a given $U\geq0$, Lemma~1 states that if $\mathbb{E}[J_{\tau-1}\mid\mathbf{x}_0]\leq U$, then a nonnegative order attains the target at every review:
+\[
+ \mathbb{E}[I_{t+\tau}\mid\mathbf{x}_t]=U\qquad(t\in\mathbb{N}_0).
+\]
+The paper applies this result from the zero initial state. The proof cited in Online Appendix~EC.1 is unverified from the supplied material. At the printed boundary $\tau=0$, the state lists $I_t$ while its stated dimension is zero, and (4) at $t=0$ uses $J_{-1}$. Section~3 gives no separate zero-lead-time state or initialization for $J_{-1}$.
+
+\paragraph{Period cost and averaging window.}
+For each period $t$, the cost is
+\[
+\begin{aligned}
+ c_t&:=hJ_t+pL_t\\
+ &=h(I_t-D_t)^++p(D_t-I_t)^+\\
+ &=h(I_t-D_t)+(h+p)(D_t-I_t)^+.
+\end{aligned}
+\]
+Section~6.2 calls $c_t$ the ``expected cost.'' Its displayed identity gives the cost for realized $I_t,D_t$. Section~3 takes the expectation in the policy cost rate:
+\[
+ c[a,b]:=\sum_{t=a}^{b}c_t,\qquad
+ C(\mathrm{A}):=\limsup_{T\to\infty}\mathbb{E}\!\left[
+ \frac{1}{T-\tau+1}c[\tau,T](\mathrm{A})\right].
+\]
+Here $c[\tau,T](\mathrm{A})$ is the cumulative cost under $\mathrm{A}$ for $T=\tau,\tau+1,\ldots$. Likewise, $L[\tau,T](\mathrm{P}^{U})$ in (31) is cumulative lost demand under (4). The equality $\mathbb{E}[I_t]=U$ used in (31) applies to the arrival periods $t\geq\tau$ in this averaging window. At $U=0$ with the zero initial state, all demand is lost and $C(\mathrm{P}^{0})=p\mu$.
+\section*{All admissible ordering policies and the PIL comparison}
+For each delivered instance $\tau\ge1$, let $\mathcal A$ consist of the time-dependent policies of Section~3. At review $t$, $A_t$ maps the observed after-receipt inventory and the $\tau-1$ outstanding orders to a nonnegative order arriving at $t+\tau$. Demand $D_t$ is independent of this review information. Equations (1)--(3), the empty initial pipeline, and $c_t=hJ_t+pL_t$ apply to every policy. Write
+\[
+ C^*=\inf_{A\in\mathcal A}\limsup_{T\to\infty}
+ \frac{\mathbb E\sum_{t=\tau}^T c_t(A)}{T-\tau+1},
+ \qquad C^*_{\rm PIL}=\inf_{U\ge0}C(P^U).
+\]
+Every policy (4) is admissible, hence $C^*\le C^*_{\rm PIL}$. For independent copies $D,D'$ conditional on any beginning inventory $i$, the one-period charge is at least $\min(h,p)|i-D|$. The triangle inequality yields the universal lower bound $L=\frac12\min(h,p)\mathbb E|D-D'|$. Positive lead time ensures independence of $i$ and current demand, including under time-dependent decisions. For phase mean $b$ and shape $1+\mathrm{Bernoulli}(w)$, $\Pr(D>x)=e^{-x/b}(1+wx/b)$. Integrating its square gives $L=b\min(h,p)(1/2+w/2-w^2/4)$. The lower bound holds for every term and hence for the expected average and its lower envelope.
+For any chosen $u\ge0$, start empty and use policy (4) at every review. The target is attainable by Lemma~1. Put $S=u+\tau\mathbb E D$, and let $Z$ be the sum of $\tau+1$ independent demands. Lemma~8 on physical p.~10 and (26) on p.~11 give
+\[
+ L\le C^*\le C^*_{\rm PIL}\le C(P^u)\le H(u)
+ =h\mathbb E(S-Z)^+ +p\mathbb E(Z-S)^+.
+\]
+The last comparator prices the stated stock $S$; it is used without any claim that $S$ optimizes the backorder system. For $u=0$ the empty-system cost is $p\mathbb E D$. The accompanying independent certificate evaluates a feasible target using an enclosing computation of the mixed Erlang tail. Its finite target search only chooses a witness for the upper bound. The infinite-horizon policy domains, original expectations and finite positive lead times are preserved. The gap can be positive, so neither attainment of either infimum nor equality between the two values follows. No delivered case has $\tau=0$. Statements in the paper about penalty or lead-time asymptotics concern limiting parameter regimes.
+
+\end{document}

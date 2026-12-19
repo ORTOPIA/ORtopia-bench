@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\E}{\mathbb E}
+\newcommand{\X}{\mathscr X}
+\newcommand{\B}{\mathscr B}
+\newcommand{\Redeploy}{\mathscr R}
+\newcommand{\Avail}{\mathscr A}
+\newcommand{\Cover}{\mathscr N}
+\newcommand{\Loss}{\mathscr L}
+\begin{document}
+\section*{Objective and feasible redeployment decisions}
+For a given initial state $s$, the published objective is to choose a policy $\mu$ minimizing
+\begin{equation}
+ J^\mu(s)=\E\!\left[\left.\sum_{k=1}^{\infty}\alpha^{\tau(s_k^\mu)}
+ c\bigl(s_k^\mu,\mu(s_k^\mu),s_{k+1}^\mu\bigr)\,\right|\,s_1^\mu=s\right]. \tag{2}
+\end{equation}
+The planning horizon is $[0,T]$ and the fixed discount factor satisfies $\alpha\in[0,1)$. A policy uses the current state, with $\mu(s)\in\X(s)$ where a redeployment decision is made. At other events the system evolves without redeployment. The binary cost in (1) concerns one transition; the expectation in (2) is over the stochastic trajectory and can be noninteger. The objective is a discounted count of late urgent calls, not a clinical outcome or a percentage. The six-basis policy below approximates the published dynamic program; replaying a fixed list of future calls does not solve the online policy problem in (2).
+
+Let $\B$ be the finite set of ambulance bases, which may also include other permissible places to park and rest. In the standard formulation of \S2.2,
+\[
+\Redeploy(s)=\begin{cases}
+\{i\},&e(s)=\text{``ambulance $i$ finishes at hospital''},\quad i=1,\ldots,N,\\
+\varnothing,&\text{otherwise}.
+\end{cases}
+\]
+For $i\in\Redeploy(s)$ and $b\in\B$, $x_{ib}(s)=1$ if ambulance $i$ is redeployed to $b$ and is $0$ otherwise. With $x(s)=\{x_{ib}(s):i\in\Redeploy(s),\ b\in\B\}$, the displayed feasible set is
+\[
+\X(s)=\left\{x(s)\in\{0,1\}^{|\Redeploy(s)|\times|\B|}:\
+\sum_{b\in\B}x_{ib}(s)=1\quad\forall i\in\Redeploy(s)\right\}.
+\]
+At a redeployment event there are $|\B|$ choices, one for each base. Ambulances at bases or in transit are not additional redeployment candidates. Dispatch to calls is fixed rather than optimized: calls are served in decreasing priority, first-in-first-out within each priority, using the closest available ambulance. If none is available, the call goes into the waiting queue, subject to its capacity.
+
+\paragraph{Printed no-decision branch.} The prose of \S2.2 writes $\Redeploy(s)=\varnothing\Rightarrow\X(s)=\varnothing$, and explicitly directs that the system evolve without interference in that case. Taken literally, an empty feasible set would not supply an action for (2) or a minimizer for (3) or (4).
+
+\paragraph{Source-derived identity}
+When $\Redeploy(s)=\varnothing$, the displayed feasible-set definition in \S2.2 (PDF p.~4, journal p.~269) gives $\X(s)=\{\varnothing\}$ as a set of indexed decision families. Indeed, $\Redeploy(s)\times\B=\varnothing$, so there is exactly one binary family on the empty index set, and the row-sum condition has no instances. This is a consequence of the displayed definition, not the prose equality printed by the authors. In this branch the action in (2) and the sole element of the action domain in (3) and (4) are the empty indexed family. The system takes the natural transition without redeployment.
+
+\section*{Event state, transitions, and late-call cost}
+The state just after event $k$ is $s_k$, $k=1,2,\ldots$. The state and its components are
+\begin{align*}
+ s&=(\tau,e,A,C), &\tau(s)&=\tau, & e(s)&=e,\\
+ A&=(a_1,\ldots,a_N), & a_i&=(\sigma_i,\ell_i,d_i,t_i), & i&=1,\ldots,N,\\
+ C&=(c_1,\ldots,c_M), & c_j&=(\delta_j,p_j,\zeta_j,\eta_j), & j&=1,\ldots,M.
+\end{align*}
+Here $N$ is the fleet size and $M$ is the maximum number of calls kept in the waiting queue; excess calls may be diverted. Ambulance status $\sigma_i$ is idle at base, going to the scene of a call, serving at the scene, going to hospital, transferring the patient at hospital, or returning to base. The origin and destination are $\ell_i$ and $d_i$, with $\ell_i=d_i$ if the ambulance is stationary. For a moving ambulance $t_i$ is the start of the movement; otherwise it is the start of the current service phase. A call slot records status $\delta_j$ (assigned to ambulance $i$ or queued for service), location $p_j$, arrival time $\zeta_j$, and priority $\eta_j$. A call is removed when an ambulance reaches its scene and starts service.
+
+The event types are a call arriving and entering position $j$; ambulance $i$ departing for the scene of call $j$; arriving at that scene; leaving the scene for hospital; arriving at hospital; finishing at hospital; and arriving at base. No decision between events is included. Calls arrive as a Poisson point process on $R\subset\mathbb R^2$ with known intensity $\{\Lambda(t,x,y):t\ge0,\ (x,y)\in R\}$. The activity-duration laws are known. The trajectory $\{(s_k,x_k):k=1,2,\ldots\}$, where $x_k$ is the decision, if any, at event $k$, obeys
+\[
+ s_{k+1}=f(s_k,x_k,\omega(s_k,x_k)),\qquad
+ s_{k+1}^{\mu}=f\bigl(s_k^\mu,\mu(s_k^\mu),\omega(s_k^\mu,\mu(s_k^\mu))\bigr).
+\]
+The transfer function $f$ and the random element $\omega$ are kept symbolic. Call times, locations and priorities, residual travel times for ambulances in motion, and residual service times at scenes and hospitals drive the next event. The state and action determine the relevant residual distributions; $\omega(s_k,x_k)$ captures the first event in their superposition. The policy does not observe that realization before choosing $x_k$.
+
+With a fixed response-time threshold $\Delta$ (on the order of eight minutes), the transition cost is
+\begin{equation}
+ c(s_k,x_k,s_{k+1})=
+ \begin{cases}
+ 1,&\begin{aligned}[t]
+ &e(s_{k+1})=\text{``ambulance $i$ arrives at scene of call $j$''},\\[-2pt]
+ &\text{call $j$ is urgent, and }\tau(s_{k+1})-\zeta_j>\Delta;
+ \end{aligned}\\
+ 0,&\text{otherwise}.
+ \end{cases} \tag{1}
+\end{equation}
+The arrival time $\zeta_j$ here is that of the call reached by the event. The horizon rule is $c(s,\cdot,\cdot)=0$ whenever $\tau(s)>T$. The printed rule concerns the time of the starting state of the transition, not the successor time, and does not set the cost to zero at $\tau(s)=T$.
+
+The published optimality equation is
+\begin{equation}
+\begin{aligned}
+ J(s)=\min_{x\in\X(s)}\Bigl\{\E\bigl[&c(s,x,f(s,x,\omega(s,x)))\\
+ &+\alpha^{\tau(f(s,x,\omega(s,x)))-\tau(s)}
+ J(f(s,x,\omega(s,x)))\bigr]\Bigr\}.
+\end{aligned} \tag{3}
+\end{equation}
+At a redeployment event the minimizing action is $\mu^*(s)$. Equation (2) prints the absolute event time in its discount exponent, whereas (3) values the current cost without a discount and discounts continuation by elapsed time. The printed interval for $\alpha$ includes zero; the normalization below does not apply there.
+
+\paragraph{Source-derived identity}
+For $0<\alpha<1$, the relative-time value of following $\mu$ from $s$ is $\alpha^{-\tau(s)}J^\mu(s)$. In (2), conditioning on $s_1^\mu=s$ makes $\alpha^{\tau(s)}$ common to all terms: $\alpha^{\tau(s_k^\mu)}=\alpha^{\tau(s)}\alpha^{\tau(s_k^\mu)-\tau(s)}$. After this factor is removed, the first cost has weight one; conditioning on the next state gives the continuation multiplier $\alpha^{\tau(s_2^\mu)-\tau(s)}$ of (3). The common factor is positive and policy-independent, so the value in (3) satisfies $J(s)=\alpha^{-\tau(s)}\min_{\mu}J^\mu(s)$ for $0<\alpha<1$, with $J^\mu(s)$ as printed in (2). This equality follows from the printed discounts.
+
+\section*{Six-basis approximate policy iteration}
+For a given function $\widehat J(\cdot)$, the printed greedy action set at a decision state $s$ is
+\begin{equation}
+\begin{aligned}
+ \operatorname*{arg\,min}_{x\in\X(s)}\Bigl\{\E\bigl[&c(s,x,f(s,x,\omega(s,x)))\\
+ &+\alpha^{\tau(f(s,x,\omega(s,x)))-\tau(s)}
+ \widehat J(f(s,x,\omega(s,x)))\bigr]\Bigr\}.
+\end{aligned} \tag{4}
+\end{equation}
+The selected approximation, with fixed basis functions and real tunable coefficients, is
+\begin{equation}
+ J(s,r)=\sum_{p=1}^{P}r_p\phi_p(s),\qquad P=6,\qquad r=(r_1,\ldots,r_P)\in\mathbb R^P. \tag{5}
+\end{equation}
+Initialize $n=1$ and choose $r^1$ (the experimental initialization is given below). At iteration $n$ use $\widehat J(\cdot)=J(\cdot,r^n)$ in (4) to induce $\mu^n$. In the implementation the expectation in (4) is estimated separately for each feasible action with common random numbers across the actions. Writing $H$ for the number of one-event replications and $s'_h(x)$ for the resulting successor samples, the unnumbered scoring rule in \S3 is
+\[
+ s'_h(x)=f(s,x,\omega_h(s,x)),\quad h=1,\ldots,H,\qquad
+ \mu^n(s)\in\operatorname*{arg\,min}_{x\in\X(s)}
+ \left\{\frac1H\sum_{h=1}^H\left[c(s,x,s'_h(x))+
+ \alpha^{\tau(s'_h(x))-\tau(s)}J(s'_h(x),r^n)\right]\right\}.
+\]
+Each replicate simulates only to the next event, not to the next redeployment opportunity. It samples the residual interarrival time and at most $N$ residual travel times and $N$ residual service times. The enumeration minimizes the sampled score, which is subject to sampling error even for a fixed $r^n$.
+
+Simulate $\mu^n$ over $[0,T]$ in $Q$ replications. For $q=1,\ldots,Q$, let $\{s_k^n(q):k=1,\ldots,K(q)\}$ be the resulting state trajectory and let $C_k^n(q)$ be the sampled discounted cost incurred by starting from $s_k^n(q)$ and continuing under $\mu^n$ in replication $q$. Step 3 describes these targets in prose; it does not print a separate summation specifying their discount origin or final sample index. In particular the absolute weights in (2) and the elapsed-time weights of (3) are not interchangeable as regression targets without the state-dependent normalization above. Step 4 uses the sampled targets as fixed data for the regression
+\[
+ r^{n+1}=\operatorname*{arg\,min}_{r\in\mathbb R^P}
+ \left\{\sum_{q=1}^{Q}\sum_{k=1}^{K(q)}
+ \bigl[C_k^n(q)-J(s_k^n(q),r)\bigr]^2\right\}.
+\]
+Increase $n$ by one and repeat from policy improvement. The projection and the one-event sample averages do not constitute an exact solution of (3).
+
+\section*{Basis functions and their input definitions}
+Use $1(\cdot)$ for the indicator and $d(\ell_1,\ell_2)$ for deterministic travel time between the indicated locations, as in the implementation of \S4.2. The baseline and unreachable-call bases are
+\begin{align*}
+ \phi_1(s)&=1,\\
+ G_j(s)&=\sum_{i=1}^{N}1(\sigma_i=\text{``going to scene of call $j$''})\,
+ 1(t_i+d(\ell_i,d_i)-\zeta_j\ge\Delta),\quad j=1,\ldots,M,\\
+ \phi_2(s)&=\sum_{j=1}^{M}G_j(s).
+\end{align*}
+The printed feature uses $\ge\Delta$, despite the prose saying ``more than'' and the actual cost using $>\Delta$. The printed product has no urgency indicator. It checks for an assigned ambulance going to the call; the paper does not give a numerical encoding of unused queue slots.
+
+Partition $R$ into $L$ subregions, with representative point or center of mass $\rho_l$ for subregion $l$. Denoting that subregion by $R_l$, the fixed input $\Lambda_l(t)$ is its total call arrival rate, i.e. $\Lambda_l(t)=\int_{R_l}\Lambda(t,x,y)\,dx\,dy$ in the spatial intensity notation, for $l=1,\ldots,L$, $t\ge0$. Let $\Avail(s)$ be the set of available ambulances, with statuses idle at base or returning to base, and let $\widehat\ell_i(s)$ be the actual location of ambulance $i$ at $\tau(s)$. Dispatch availability $\Avail(s)$ is distinct from redeployment eligibility $\Redeploy(s)$. The coverage count, its associated server set, and the uncovered-rate basis are
+\begin{align*}
+ N_l(s)&=\sum_{i\in\Avail(s)}1(d(\widehat\ell_i(s),\rho_l)\le\Delta),\qquad l=1,\ldots,L,\\
+ \Cover_l(s)&=\{i\in\Avail(s):d(\widehat\ell_i(s),\rho_l)\le\Delta\},\\
+ \phi_3(s)&=\sum_{l=1}^{L}\Lambda_l(\tau(s))\,1(N_l(s)=0).
+\end{align*}
+
+For subregion $l$, $P_l(s)$ denotes the probability that all ambulances that could reach a call there on time are busy. The missed-rate basis and its Erlang-loss approximation are
+\begin{align*}
+ \phi_4(s)&=\sum_{l=1}^L\Lambda_l(\tau(s))P_l(s),\\
+ \Loss(\lambda,\mu,n)&=\frac{(\lambda/\mu)^n/n!}{\displaystyle\sum_{k=0}^n(\lambda/\mu)^k/k!},\\
+ P_l(s)&\approx\Loss\bigl(\lambda_l(s),\mu_l(\tau(s)),|\Cover_l(s)|\bigr),\qquad l=1,\ldots,L.
+\end{align*}
+The implementation evaluates the basis with this approximation for $P_l$. The Erlang arguments are an arrival rate $\lambda\ge0$, a per-server service rate $\mu>0$, and a count $n$ of servers. In particular $|\Cover_l(s)|$ can be zero and is at most $N$; with zero servers every arrival is lost (the numerator and denominator of the degree-zero Erlang expression are the same constant term). The subregional service rate $\mu_l(t)$ is distinct from the policy $\mu$ and is kept abstract: the implementation estimates service time at the scene and transfer time at the hospital from data and includes a small travel-time padding. The EMS queue itself is not an Erlang loss system.
+
+The implementation uses (6) with the rate scaling stated immediately after it. Thus the only operative arrival-rate row for the loss approximation is
+\[
+ \lambda_l(s)=\sum_{i\in\Cover_l(s)}\sum_{k=1}^{L}
+ \kappa\Lambda_k(\tau(s))\,1(d(\widehat\ell_i(s),\rho_k)\le\Delta),\qquad l=1,\ldots,L.
+\]
+The literal row before the scaling is
+\begin{equation}
+ \lambda_l(s)=\sum_{i\in\Cover_l(s)}\sum_{k=1}^{L}
+ \Lambda_k(\tau(s))\,1(d(\widehat\ell_i(s),\rho_k)\le\Delta). \tag{6}
+\end{equation}
+The latter is not enforced alongside the replacement. The fixed calibration factor $\kappa$ scales rates only inside (6), not the outside $\Lambda_l$ weights or the rates of the underlying process. It can be smaller or larger than one. The summation counts a subregional rate once for each covering ambulance in the indicated server set; it is not a sum over the union counted once.
+
+For $s=(\tau,e,A,C)$, let every moving ambulance reach its destination and leave stationary ambulances at their locations. The projected state used in both remaining bases is
+\begin{align*}
+ \vec s(s)&=\left(\tau+\frac{1}{\sum_{l=1}^{L}\Lambda_l(\tau)},\ e,\ \vec A,\ C\right),\\
+ \vec A&=(\vec a_1,\ldots,\vec a_N),\\
+ \vec a_i&=\left(\vec\sigma_i,d_i,d_i,\tau+\frac{1}{\sum_{l=1}^{L}\Lambda_l(\tau)}\right),\qquad i=1,\ldots,N.
+\end{align*}
+Here $\vec\sigma_i$ is the ambulance status on reaching $d_i$ for a moving ambulance; stationary ambulances remain in place. The event and queue components are unchanged. The added time is the reciprocal of the aggregate current rate, a heuristic lookahead, not the exact expected delay to a nonhomogeneous Poisson arrival. The reciprocal in the projected-state definition of \S4.5 (PDF p.~9, journal p.~274) is defined when $\sum_{l=1}^{L}\Lambda_l(\tau)\ne0$. The paper supplies no projected clock for a zero aggregate rate. The last two bases are
+\begin{align*}
+ \phi_5(s)&=\sum_{l=1}^{L}\Lambda_l(\tau(\vec s(s)))\,1(N_l(\vec s(s))=0),\\
+ \phi_6(s)&=\sum_{l=1}^{L}\Lambda_l(\tau(\vec s(s)))P_l(\vec s(s)).
+\end{align*}
+In the action score these bases are evaluated at the sampled successor $s'_h(x)$, so their inner projection is $\vec s(s'_h(x))$. This projection is not a replacement for the stochastic next-event transition.
+
+\section*{Experimental inputs, not additional model constraints}
+For the two city data sets the authors used $T=14$ days, $\alpha=0.8$, $r_p^1=0$ for $p=1,\ldots,6$, and $Q=30$. The action expectations used 10 to 25 replications, distinct from the $Q$ whole-horizon replications. The preliminary search used $\kappa\in[0,3]$ and the reported settings were $0.1$ for Edmonton and $1.6$ for the second city. These are experimental choices. The selected architecture keeps all six bases and simulates to the next event for action scoring. The undiscounted percentage of missed calls reported in \S5.2 is an evaluation statistic, not a replacement for (2).
+
+\paragraph{Edmonton.} There are 16 identical ambulances operating all day, 11 bases, five hospitals, and a road network with 252 nodes and 934 arcs. Travel times are deterministic and time-of-day independent. On-scene service is exponential with mean 12 minutes. After on-scene treatment, transport occurs with probability $0.75$; the hospital selection law is inferred from historical data. Hospital time is Weibull with mean 30 minutes and standard deviation 13 minutes. Turnout is 45 seconds if notified at base and zero if already on the road. The response threshold is eight minutes. Section 5.1.1 supplies the no-transport probability through the transport law but does not give a separate redeployment-action row for a scene completion without transport.
+
+The representative Edmonton arrival model uses $20\times17$ subregions and $t$ measured in hours:
+\begin{align*}
+ \Lambda_l(t)&=\Lambda\bigl[\gamma_l+\beta_l\sin(2\pi t/24)\bigr],\qquad l=1,\ldots,340,\quad t\ge0,\\
+ \Lambda&\ge0,\qquad \gamma_l\ge|\beta_l|\quad(l=1,\ldots,340),\qquad
+ \sum_{l=1}^{340}\gamma_l=1,\qquad \sum_{l=1}^{340}\beta_l=0,\\
+ \sum_{l=1}^{340}\Lambda_l(t)&=\Lambda,\qquad
+ \frac1{24}\int_0^{24}\Lambda_l(t)\,dt=\Lambda\gamma_l.
+\end{align*}
+The fixed estimated aggregate rate is about four calls per hour. In this positive-rate instance the peak hours for $\beta_l>0$ are $6,30,54,\ldots$; for $\beta_l<0$ they are $18,42,66,\ldots$. The rate in a subregion is constant for $\beta_l=0$.
+
+\paragraph{Second city.} There are up to 97 ambulances at peak times, 88 bases, 22 hospitals, and a network with 4,955 nodes and 11,876 arcs. Turnout, scene, and hospital times are representative and described as comparable to Edmonton's, not fixed to the Edmonton values. The hospital law depends on the call location and is inferred from historical data, with usually no more than two or three possible hospitals for a given location. The arrival data are counts by hour of the week and by zone on a $100\times100$ grid; roughly 80\% of the zones have zero total counts and are excluded from the arrival dynamics and from smoothing. Only the remaining zones are grouped by average weekly intensity. For each low-intensity group and hour, the smoothed rate of each member is the group's total rate for that hour divided by the number of zones in the group; high-intensity zones retain their counts. The resulting representative average is 570 calls per day, with daily totals ranging from around 300 to around 750 across the week.
+
+\paragraph{Source scope.} This transcription uses Maxwell, Restrepo, Henderson, and Topaloglu, \emph{Approximate Dynamic Programming for Ambulance Redeployment}, \emph{INFORMS Journal on Computing} 22(2), 266--281 (2010), \S\S2--4 and 5.1--5.3. No official supplement or appendix supplying additional model rows was provided; any such material is unverified. The underlying historical records and numerical hospital-selection laws are not supplied as model tables in these sections.
+\end{document}

@@ -1,0 +1,76 @@
+{
+  "status": "verified",
+  "source_model_sha256": "eabdcd92c69561a5d8bb418ab42814737581791875b48e049252f46889177b72",
+  "files": {
+    "run_explicit.py": "b3d79cf9b97e17acfa352c9aa067cb04354589d69e95a76146db3487f74fed48",
+    "proposal.py": "11e45a383b542072fbb7f5451e8dbf737f40085b8801bba18136af28374b2976",
+    "policy_fit.py": "3c687059f69e3e040dcf9eedb76890dc290e50dc3e2896f3c63c0b670edb27b1",
+    "policy_matrix.py": "753f0b71450d299ba3613b9d908bd68df1b7c3a20cf3afe5451fc2f1cc0d2a96",
+    "table_events.py": "1a628069ccc410a933fb0ebb82747c7165980e39f28f0bd0743381ac13f66a21",
+    "audit_events.py": "39695a17430f6294343ff7604ca42620d2d0191efc15bb8240d34ed466461163",
+    "summarize_explicit.py": "ec498f534fd6082b4151e540b97b49b04932be70bf9d728cbae0e881b52599db",
+    "instances_manifest.json": "00b5808d74558d83d3d667eb5b3959dd71f82fbdfd5d3e59bed74e2741470cc3"
+  },
+  "cases": [
+    {
+      "case_id": "small_01",
+      "variables": 108,
+      "constraints": 144,
+      "cumulative_solve_seconds": 29.55304399999386
+    },
+    {
+      "case_id": "small_02",
+      "variables": 108,
+      "constraints": 144,
+      "cumulative_solve_seconds": 21.445580599995992
+    },
+    {
+      "case_id": "small_03",
+      "variables": 108,
+      "constraints": 144,
+      "cumulative_solve_seconds": 21.4848130999535
+    },
+    {
+      "case_id": "medium_01",
+      "variables": 10584,
+      "constraints": 12096,
+      "cumulative_solve_seconds": 27.305413900013264
+    },
+    {
+      "case_id": "medium_02",
+      "variables": 10584,
+      "constraints": 12096,
+      "cumulative_solve_seconds": 26.653306900019743
+    },
+    {
+      "case_id": "medium_03",
+      "variables": 10584,
+      "constraints": 12096,
+      "cumulative_solve_seconds": 27.264502299954074
+    },
+    {
+      "case_id": "medium_04",
+      "variables": 10584,
+      "constraints": 12096,
+      "cumulative_solve_seconds": 26.16034580001815
+    },
+    {
+      "case_id": "large_01",
+      "variables": 1228800,
+      "constraints": 1310720,
+      "cumulative_solve_seconds": 1211.9442287028469
+    },
+    {
+      "case_id": "large_02",
+      "variables": 1228800,
+      "constraints": 1310720,
+      "cumulative_solve_seconds": 1019.875715058879
+    },
+    {
+      "case_id": "large_03",
+      "variables": 1228800,
+      "constraints": 1310720,
+      "cumulative_solve_seconds": 810.1480964999664
+    }
+  ]
+}

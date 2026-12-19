@@ -1,0 +1,16 @@
+{
+  "decisions": {
+    "instance_id": null,
+    "objective_value": null,
+    "reference_evaluation": null,
+    "variables": null
+  },
+  "instance_sha256": "b245774dab24a4e4920823ed9784796af029d1b03b273a995c0f34d86eb257ca",
+  "instructions": {
+    "en": "Enter the finite pricing policy in variables.policy_tree, its evaluated minimax regret across the two markets in objective_value, and exact rational policy evaluation in reference_evaluation. Supply the input SHA-256 and remove the template marker.",
+    "zh": "填写有限定价策略、两种市场中的最坏遗憾及有理数评价，提供输入 SHA-256，提交前移除 template 标记。"
+  },
+  "problem_id": "P0522",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

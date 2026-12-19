@@ -1,0 +1,9 @@
+# Electric-bus operations on a time-and-location network
+
+A bus operator schedules vehicles on a supplied time-and-location network. Allowed connections represent specific departure, waiting, travel and service opportunities. Each has a supplied cost and energy use. Vehicles share a departure node, an end node and a total energy allowance. Every request has a supplied pickup-connection group and delivery-connection group. Inputs also explicitly give mutually exclusive connection groups and required-coverage groups; their membership is not inferred from missing timetable information.
+
+Each vehicle chooses whether to use each allowed connection, taking only zero or one. Every vehicle uses exactly one connection leaving the common departure node and exactly one entering the common end node. At every other network node, its selected outgoing count equals its selected incoming count, without an extra requirement that either count be at most one. For every vehicle and request, its total selected pickup connections equals its total selected delivery connections. This matches pickup and delivery counts without separately requiring every request to be served exactly once by one vehicle.
+
+A vehicle's total energy over all selected connections cannot exceed the common allowance. Within every mutually exclusive group, total use across all vehicles is at most one. Within every required-coverage group, total use across all vehicles is at least one. A connection may belong to multiple groups as supplied, and every group's requirement applies separately. Energy is checked as a route-wide total without adding station-level battery states or charging recurrences.
+
+The operator seeks the largest negative total connection cost across all vehicles, equivalently the smallest total of the given connection charges. Only the supplied cost of each selected connection is included; no separate fixed vehicle-activation charge is added.

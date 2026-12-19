@@ -1,0 +1,31 @@
+{
+  "decisions": {},
+  "instance_sha256": "52986019866a685065749206b60a0295c361aee5aefb6bf454e190a48aab02a4",
+  "instructions": {
+    "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
+    "model_records": {
+      "en": "Supply each mathematical variable by its solver name and numeric value, including explicit zeroes. Replace {i} in the naming examples with indices from the selected instance; these patterns do not specify valid index combinations.",
+      "name_examples": [
+        "earc[{i},{i},{i}]",
+        "enode[{i},{i}]",
+        "flight_time[{i},{i},{i}]",
+        "lmtz[{i},{i}]",
+        "s{i}[{i},{i}]",
+        "s{i}p[{i},{i}]",
+        "thov[{i},{i}]",
+        "thz{i}[{i},{i}]",
+        "tind[{i},{i}]",
+        "vload[{i},{i}]",
+        "wdpay[{i},{i}]",
+        "wpay[{i},{i}]",
+        "x{i}[{i},{i},{i}]",
+        "z{i}[{i},{i}]"
+      ],
+      "zh": "以模型变量名为键、数值为值，零也要填写。命名示例中的 {i} 表示随实例变化的索引；哪些组合有效取决于当前实例。"
+    },
+    "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
+  },
+  "problem_id": "P0041",
+  "schema_version": "benchmark.template.v1",
+  "template": true
+}

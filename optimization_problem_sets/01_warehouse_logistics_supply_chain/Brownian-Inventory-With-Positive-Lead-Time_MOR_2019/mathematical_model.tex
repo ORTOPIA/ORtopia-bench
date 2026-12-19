@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,mathrsfs}
+\newcommand{\X}{\mathscr X}
+\newcommand{\I}{\mathscr I}
+\newcommand{\D}{\mathbb D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\section*{Continuous-review Brownian inventory control with a positive replenishment lead time}
+For a fixed initial profile \(\X=\X_0\in\D\), the objective in Xu, Zhang, and Zhang (2019), \S3.1, is
+\begin{gather*}
+ C^*(\X)=\inf_{\pi\in\Pi}\{C(\X,\pi)\},\\
+ C(\X,\pi)=\E\!\left[\int_0^\infty e^{-\gamma t}h(\X_t(0))\,dt+
+ \int_0^\infty e^{-\gamma t}\bigl(k^\uparrow\,dY^\uparrow(t)+k^\downarrow\,dY^\downarrow(t)\bigr)\right].\tag{3}
+\end{gather*}
+The decision is the policy \(\pi=(Y^\uparrow,Y^\downarrow)=\{(Y^\uparrow(t),Y^\downarrow(t)):t\ge0\}\). The constraints and state evolution are
+\begin{gather*}
+ Y^i(t)\text{ is }\mathcal F_t\text{-measurable for every }t\ge0,\qquad i\in\{\uparrow,\downarrow\},\\
+ 0\le Y^i(r)\le Y^i(t)\qquad(0\le r\le t,\ i\in\{\uparrow,\downarrow\}),\\
+ \E\!\left[\int_0^\infty e^{-\gamma t}\bigl(dY^\uparrow(t)+dY^\downarrow(t)\bigr)\right]<\infty,\tag{4}\\
+ \X_t(u)=\begin{cases}
+ \X_0(u+t)+Y^\uparrow(t+u-\ell)-Y^\downarrow(t)+W_t,&0\le u\le\ell,\\
+ \X_t(\ell),&u>\ell,
+ \end{cases}\qquad t>0.\tag{2}
+\end{gather*}
+Here \(\Pi\) comprises the adapted, nondecreasing cumulative adjustment policies satisfying (4). The paper states that, under Assumption~1, feasibility is equivalent to finiteness of \(C(\X,\pi)\) for a control policy. Upward adjustments are charged when initiated and take effect after the fixed delay \(\ell>0\). Downward adjustments take effect immediately. The on-hand content is
+\[
+ H_t=\X_t(0)=\X_0(t)+Y^\uparrow(t-\ell)-Y^\downarrow(t)+W_t\qquad(t>0).
+\]
+The paper's observation about the amount of an optimal downward adjustment is given after Assumption~1. The admissibility definition (4) imposes no hard inventory bound.
+
+\subsection*{Fixed data, information and state space}
+The canonical sample space and information are
+\[
+ \Omega=C([0,\infty),\R),\quad W_t(\omega)=\omega(t),\quad
+ \mathcal F=\sigma(W_t:t\ge0),\quad \mathcal F_t=\sigma(W_s:0\le s\le t)\quad(t\ge0).
+\]
+Under \(\mathbb P\), \(W\) is Brownian motion with drift \(\mu\) and variance parameter \(\sigma^2\). Thus \(W_0=0\) almost surely and \(W_t-W_s\) is independent of \(\mathcal F_s\), with normal law of mean \((t-s)\mu\) and variance \((t-s)\sigma^2\), for \(0\le s<t\). The expectation \(\E\) is with respect to \(\mathbb P\). The discount rate is \(\gamma\), and \(k^\uparrow,k^\downarrow\) are fixed unit adjustment costs. Sections~3.1--3.2 give no separate strict inequalities for the unit costs. The charge for a single adjustment is
+\begin{equation*}
+ \phi(\xi^\uparrow,\xi^\downarrow)=k^\uparrow\xi^\uparrow+k^\downarrow\xi^\downarrow,
+ \qquad \xi^\uparrow,\xi^\downarrow\ge0.\tag{1}
+\end{equation*}
+Assumption~1 specifies a fixed \(h:\R\to\R^+\) that is convex and piecewise \(C^2\)-continuous, with
+\[
+ h(0)=0,\qquad \exists M>0\quad |h'(x)|\le M\quad\text{where }h'\text{ is defined}.
+\]
+For \(u\ge0\), \(\X_t(u)\) is the content at \(t\) plus the outstanding upward adjustments at \(t\) that are due by \(t+u\). The defining state restrictions in \S3.1.1 and the constant tail used in the Appendix are
+\[
+ \D=\left\{f:[0,\infty)\to\R:\begin{array}{l}
+ f\text{ is right-continuous on }[0,\infty)\text{ with left limits on }(0,\infty),\\
+ f\text{ is nondecreasing},\quad f(u)=f(\ell)\text{ for every }u\ge\ell
+ \end{array}\right\}.
+\]
+The constant-one profile is \(\I(u)=1\) for every \(u\ge0\), and \((\X+a)(u)=\X(u)+a\) for \(a\in\R\). Order and \(\wedge,\vee\) on profiles are pointwise. The paper's state metric and Proposition~1 are
+\begin{align*}
+ d(\X,\X')&=\int_0^\infty e^{-\gamma t}|\X(t)-\X'(t)|\,dt,\\
+ |C^*(\X)-C^*(\X')|&\le M d(\X,\X')\qquad(\X,\X'\in\D).
+\end{align*}
+The positivity \(\gamma>0\) is implicit in this metric, since its distance between the constant-zero and constant-one profiles must be finite. The paper asserts completeness under \(d\). Its Appendix uses the constant tail, which does control the tail value in a Cauchy sequence. The finite right limit at zero need not survive a weighted \(L^1\) limit. For example, the profiles equal to \(-\min\{n,(u\wedge\ell)^{-1/2}\}\) for \(u>0\) and \(-n\) at \(u=0\) are \(d\)-Cauchy and their almost-everywhere limit has no finite right limit at zero. The asserted completeness therefore does not follow for the printed state class.
+
+\paragraph{Source-derived identity}
+Equation (2) prints \(Y^\uparrow(t+u-\ell)\) even when its argument is negative, without displaying a negative-time row. In the branch \(0\le u\le\ell\), \(t>0\), write \(r=t+u-\ell\). The paragraph after (2) puts all orders from before time zero in \(\X_0(t+u)\) and counts only orders initiated over the control horizon in \(Y^\uparrow(r)\). For \(r<0\) that count is empty, so the term in (2) is \(Y^\uparrow(r)=0\) there. At \(r=0\), an initial action is included, consistently with (7) and the initial increment in (16). The given \(\X_0\) is the input before that action.
+
+\subsection*{Immediate adjustments and naturally reachable states}
+For \(\X\in\D\), the immediate adjustment map and the no-adjustment shift are
+\begin{align*}
+ \Phi_{\xi^\uparrow,\xi^\downarrow}(\X)
+ &=\{\X(u)-\xi^\downarrow+\xi^\uparrow\mathbf 1_{\{u\ge\ell\}}:u\ge0\},\tag{7}\\
+ \sigma_s(\X)&=\{\X(s+u):u\ge0\}\qquad(s\ge0).
+\end{align*}
+In particular, the profile immediately after a time-zero action is \(\Phi_{Y^\uparrow(0),Y^\downarrow(0)}(\X)\). The conditional cost given the immediate action and the two optimality relations in \S3.2 are
+\begin{align*}
+ C(\X,\xi^\uparrow,\xi^\downarrow)
+ &=\phi(\xi^\uparrow,\xi^\downarrow)+C^*(\Phi_{\xi^\uparrow,\xi^\downarrow}(\X)),\tag{8}\\
+ C^*(\X)&=\inf_{\xi^\uparrow\ge0,\,\xi^\downarrow\ge0}
+ \{\phi(\xi^\uparrow,\xi^\downarrow)+C^*(\Phi_{\xi^\uparrow,\xi^\downarrow}(\X))\},\tag{5}\\
+ C^*(\X)&=\inf_{s\ge0}\left\{\E\!\left[\int_0^s e^{-\gamma u}h(\X(u)+W_u)\,du
+ +e^{-\gamma s}C^*(\sigma_s(\X)+W_s)\right]\right\},\tag{6}
+\end{align*}
+where \(s\) in (6) is a stopping time. With no adjustment and a realization \(W_s=w\), the state is \(\sigma_s(\X)+w\). The naturally reachable profiles are \(\{\sigma_s(\X)+w:s>0,\ w\in\R\}\subseteq\D\). The coordinates used in the boundary formulas are \((w,s)\in\R\times\R_+\), with the formulas for the initial profile evaluated at \(s=0\). The associated value is
+\begin{equation*}
+ V_{\X}(w,s)=C^*(\sigma_s(\X)+w).\tag{11}
+\end{equation*}
+Write \(\partial_i C\) for \(\partial C/\partial\xi^i\), using the adjustment direction from within the nonnegative domain at zero. Lemmas~1--3 give continuity in the profile, nonnegativity, and the following comparisons at fixed \((\xi^\uparrow,\xi^\downarrow)\):
+\begin{align*}
+ \X_1\preceq\X_2,\ \X_1(\ell)=\X_2(\ell)&\ \Longrightarrow\ 
+ \partial_\uparrow C(\X_1,\xi^\uparrow,\xi^\downarrow)\ge\partial_\uparrow C(\X_2,\xi^\uparrow,\xi^\downarrow),\\
+ a>0&\ \Longrightarrow\ 
+ \partial_\uparrow C(\X+a,\xi^\uparrow,\xi^\downarrow)\ge\partial_\uparrow C(\X,\xi^\uparrow,\xi^\downarrow),\\
+ \X_1\preceq\X_2&\ \Longrightarrow\ 
+ \partial_\downarrow C(\X_1,\xi^\uparrow,\xi^\downarrow)\ge\partial_\downarrow C(\X_2,\xi^\uparrow,\xi^\downarrow).
+\end{align*}
+Part~3 of the Appendix proof prints an intermediate \(\ge\) for the derivatives at \(\X_1\succeq\X_2\). The displayed finite-difference inequality in that proof gives the direction in the lemma statement: moving the two terms with \(\xi\) to the other sides gives the increment at \(\X_2\) at least as large as the increment at \(\X_1\).
+\begin{align*}
+ \Xi_{\X}&=\{(w,s)\in\R\times\R_+:
+ \partial_\uparrow C(\sigma_s(\X)+w,0,0)>0,\ 
+ \partial_\downarrow C(\sigma_s(\X)+w,0,0)>0\},\tag{19}\\
+ w^\uparrow_{\X}(s)&=\max\{w\in\R:\partial_\uparrow C(\sigma_s(\X)+w,0,0)=0\},\tag{20}\\
+ w^\downarrow_{\X}(s)&=\min\{w\in\R:\partial_\downarrow C(\sigma_s(\X)+w,0,0)=0\},\tag{21}\\
+ \Xi_{\X}&=\{(w,s)\in\R\times\R_+:w^\uparrow_{\X}(s)<w<w^\downarrow_{\X}(s)\}.
+\end{align*}
+The extrema in (20)--(21) are kept as printed. The paper specifies no value for an empty zero set. Assumption~1 alone permits, for example, \(h\equiv0\) with positive unit costs, for which both zero sets are empty. The threshold characterization uses the branch where the required extrema are defined.
+
+\paragraph{Printed boundary discrepancies.}
+The sentence after (21) prints \(w<w^\uparrow_{\X}(s)\) for positivity of the downward derivative. The initial-state sentence prints \(w^\downarrow_{\X}(0)<0<w^\uparrow_{\X}(0)\) for \((0,0)\in\Xi_{\X}\). The flat tails in the prose are printed as \(w^i_0(\ell)+\X(\ell)\) for \(s\ge\ell\). The continuation of the Figure~1 discussion prints \(w_0^\downarrow(\ell)\ge w_0^\uparrow(\ell)\) as the condition for simultaneous adjustments, although the region with both strict triggers requires the downward curve to be below the upward curve.
+
+\paragraph{Source-derived identity}
+Where (20)--(21) attain their extrema, nonnegativity and the monotonicities in \(w\) give the upward zero set \(( -\infty,w^\uparrow_{\X}(s)]\) and the downward zero set \([w^\downarrow_{\X}(s),\infty)\). Thus downward marginal cost is positive for \(w<w^\downarrow_{\X}(s)\), and (19) at \(s=0,w=0\) gives \(w^\uparrow_{\X}(0)<0<w^\downarrow_{\X}(0)\). The simultaneous strict triggers in Figure~1 require \(w^\downarrow_{\X}(s)<w<w^\uparrow_{\X}(s)\). For \(s\ge\ell\), the shift gives \(\sigma_s(\X)+w=(\X(\ell)+w)\I\). Here \(0\) in the threshold subscript denotes the zero profile. The zero-set test is therefore the one at \((\X(\ell)+w,\ell)\) for the zero profile. Taking the same maximum or minimum in (20)--(21) after translation gives
+\[
+ w^i_{\X}(s)=w^i_0(\ell)-\X(\ell)\qquad(s\ge\ell,\ i\in\{\uparrow,\downarrow\}).
+\]
+For fixed \(\X\), \(\sigma_s(\X)\) is nondecreasing in \(s\) and has the same terminal coordinate for every \(s\). Lemma~1 thus gives a nondecreasing \(w^\uparrow_{\X}(s)\) and a nonincreasing \(w^\downarrow_{\X}(s)\), both constant for \(s\ge\ell\). Proposition~4 gives the following sufficient tests for no intervention in the indicated direction:
+\[
+ \X(\ell)>w^\uparrow_0(\ell)\ \Longrightarrow\ \partial_\uparrow C(\X,0,0)>0,
+ \qquad
+ \X(\ell)<w^\downarrow_0(\ell)\ \Longrightarrow\ \partial_\downarrow C(\X,0,0)>0.
+\]
+
+\subsection*{Value relations used in the characterization}
+Section~3.2 derives the HJB equation heuristically. Theorems~3--4 and Proposition~6 give the subsequent value characterization. With \(\Gamma=\partial_s+\frac{\sigma^2}{2}\partial_{ww}+\mu\partial_w\), the HJB expression at a profile is
+\begin{equation*}
+ [\Gamma V_{\X}(0,0)-\gamma V_{\X}(0,0)+h(\X(0))]
+ \wedge\partial_\uparrow C(\X,0,0)\wedge\partial_\downarrow C(\X,0,0)=0.\tag{13}
+\end{equation*}
+Theorem~3 gives
+\begin{equation*}
+ \partial_sV_{\X}(w,s)+\frac{\sigma^2}{2}\partial_{ww}V_{\X}(w,s)+\mu\partial_wV_{\X}(w,s)
+ -\gamma V_{\X}(w,s)+h(\X(s)+w)=0\quad\text{for a.e. }(w,s)\in\Xi_{\X}.\tag{22}
+\end{equation*}
+Proposition~6 gives the same left-hand side \(\ge0\) for almost every \((w,s)\in\R\times\R_+\). For \((w,s)\in\Xi_{\X}\), Corollary~1 uses \(\tau_{\X}\), the first exit time of \(\{(w+W_t,s+t):t\ge0\}\) from \(\Xi_{\X}\), and states
+\[
+ V_{\X}(w,s)=\E\!\left[\int_0^{\tau_{\X}}e^{-\gamma t}h(\X(s+t)+w+W_t)\,dt\right]
+ +\E\!\left[e^{-\gamma\tau_{\X}}V_{\X}(w+W_{\tau_{\X}},s+\tau_{\X})\right].
+\]
+The same representation holds with a stopping time \(\tau\le\tau_{\X}\) almost surely in place of \(\tau_{\X}\).
+
+\subsection*{Intervention sides and reflection}
+The displayed equation (29) is
+\begin{equation*}
+ \D^\uparrow=\{\X\in\D:w^\uparrow_{\X}(0)<0\},\qquad
+ \D^\downarrow=\{\X\in\D:w^\downarrow_{\X}(0)>0\}.\tag{29, printed}
+\end{equation*}
+Its inequalities conflict with the strict action sides in the immediately preceding prose and Figure~1. In particular, when \(w^\uparrow_0(\ell)<x<w^\downarrow_0(\ell)\), the literal (29) puts the constant profile \(x\I\) in both intervention sets. This contradicts the disjointness stated in Lemma~4 for that gap.
+
+\paragraph{Source-derived identity}
+On the branch with defined thresholds, use the strict intervention sides specified by \S5.2.1 and the prose before (29). An upward action is triggered at \(w<w^\uparrow_{\X}(s)\), and a downward action at \(w>w^\downarrow_{\X}(s)\). Substituting \(w=s=0\) gives the sets used below and their complements:
+\[
+ \begin{aligned}
+ \D^\uparrow&=\{\X\in\D:0<w^\uparrow_{\X}(0)\},&
+ \D^\downarrow&=\{\X\in\D:0>w^\downarrow_{\X}(0)\},\\
+ \overline{\D}^{\,i}&=\D\setminus\D^i&&(i\in\{\uparrow,\downarrow\}).
+ \end{aligned}
+\]
+These sides retain equality in the respective complements. Corollary~2 uses the following implications for \(\X,\X'\in\D\):
+\begin{align*}
+ \X\succeq\X',\ \X(\ell)=\X'(\ell),\ \X\in\overline{\D}^{\,\uparrow}
+ &\ \Longrightarrow\ \X'\in\overline{\D}^{\,\uparrow},\\
+ \X\in\overline{\D}^{\,\uparrow}&\ \Longrightarrow\ \X+a\in\overline{\D}^{\,\uparrow}\quad(a>0),\\
+ \X\succeq\X',\ \X\in\overline{\D}^{\,\downarrow}
+ &\ \Longrightarrow\ \X'\in\overline{\D}^{\,\downarrow}.
+\end{align*}
+The reflection theorem is developed in \S6 on the separated branch. Lemma~4 states
+\[
+ \D^\uparrow\cap\D^\downarrow=\varnothing\quad\Longleftrightarrow\quad
+ w_0^\downarrow(\ell)>w_0^\uparrow(\ell),
+\]
+with the printed sufficient condition
+\[
+ k^\uparrow+k^\downarrow>\frac{1-e^{-\gamma\ell}}{\gamma}\max_{x>0}h'(x).
+\]
+The maximum is left at its printed strength. Assumption~1 bounds the derivative and does not ensure attainment. The proof compares the cost of reducing both simultaneous adjustments by \(\epsilon\), when both reductions are possible. The holding-cost increase is bounded above by \(\epsilon\int_0^\ell e^{-\gamma t}\max_{x>0}h'(x)\,dt\), and the adjustment-cost saving is \((k^\uparrow+k^\downarrow)\epsilon\). The strict gap is used in the proofs of Proposition~10 and Theorem~5. In the touching case the strict trigger sets themselves cannot intersect: comparison with the constant profile \(\X(\ell)\I\) by Lemma~1 gives \(w^\uparrow_{\X}(0)\le w^\uparrow_0(\ell)-\X(\ell)\) and \(w^\downarrow_{\X}(0)\ge w^\downarrow_0(\ell)-\X(\ell)\), whenever these thresholds exist. Thus the printed equivalence cannot extend to equality for the strict action sides, and the policy result below retains the positive-gap premise.
+
+For a Brownian sample path \(\omega\) and a given opposite cumulative adjustment \(Y^j\), take \(i,j\in\{\uparrow,\downarrow\}\), \(i\ne j\). Equation (30) is the pathwise set of feasible one-sided adjustments:
+\begin{equation*}
+ \Pi^i(\X,Y^j,\omega)=\left\{Y^i:\begin{aligned}
+ \X_s&=\sigma_s(\X)-Y^\downarrow(s)
+ +\bigl[\sigma_{s-\ell}(Y^\uparrow)\wedge Y^\uparrow(s)\I\bigr]+\omega(s)
+ \in\overline{\D}^{\,i}\\[-2pt]
+ &\hspace{8em}\text{for all }s\ge0
+ \end{aligned}\right\}.\tag{30}
+\end{equation*}
+The shifted-control term is read using (2), with the negative arguments interpreted as above. At coordinate \(u\) it is \(Y^\uparrow(s+u-\ell)\wedge Y^\uparrow(s)\). For \(0\le u\le\ell\), monotonicity gives the first argument, and for \(u>\ell\) the minimum gives \(Y^\uparrow(s)\). At \(s=0\), this is the profile after the initial action in (7). In particular the terminal coordinate used in the reflection argument is
+\[
+ \X_s(\ell)=\X(s+\ell)-Y^\downarrow(s)+Y^\uparrow(s)+\omega(s).
+\]
+Proposition~10's proof prints \(\X(s_k)\) and \(\X(t_k^\downarrow)\) in its terminal-coordinate comparisons. Equation (2) at \(u=\ell\), or (7) at \(s=0\), gives the common constant-tail contribution \(\X(s+\ell)=\X(\ell)\) in those comparisons.
+
+The infimum is pointwise, \((\inf\mathbb S)(t)=\inf_{f\in\mathbb S}\{f(t)\}\) for \(t\ge0\). Definition~4 and Proposition~7 give
+\[
+ \psi^i(\X,Y^j,\omega)=\inf\Pi^i(\X,Y^j,\omega),\qquad
+ \psi^i(\X,Y^j,\omega)\in\Pi^i(\X,Y^j,\omega)\quad\text{(Proposition 7)}.
+\]
+Definition~4 prints \(\psi^i:(\D,\D,\D)\to\D\) and \(Y^j\in\D\). This signature conflicts with the state-space definition: the Brownian sample path and the full-horizon adjustment paths generally lack a constant tail from \(\ell\). Equation (30) uses a Brownian sample path and cumulative adjustments, with membership in the state space tested on \(\X_s\). The signature supplies no constant-tail constraint on the control in (3). The claim \(\inf\mathbb S\in\D\) for every nonempty \(\mathbb S\subseteq\D\) also needs qualifications, as the constant profiles \(-n\I\), \(n\ge1\), have pointwise infimum \(-\infty\). The external lemma cited from Whitt is unverified here.
+
+Proposition~8 gives a finite-horizon uniform bound, and Proposition~9 gives complementarity when \(\X_t\) is generated by the one-sided map with the opposite path fixed:
+\begin{gather*}
+ \sup_{0\le u\le t}|\psi^i(\X,Y^j_1,\omega)(u)-\psi^i(\X,Y^j_2,\omega)(u)|
+ \le \sup_{0\le u\le t}|Y^j_1(u)-Y^j_2(u)|\qquad(t\ge0),\\
+ \int_a^b\partial_i C(\X_t,0,0)\,d\psi^i(\X,Y^j,\omega)(t)=0\qquad(0\le a\le b\le\infty).
+\end{gather*}
+Proposition~8 prints that \(\psi^\uparrow\) decreases in \(Y^\downarrow\). Its proof gives the inclusion \(\Pi^\uparrow(\X,Y_1^\downarrow,\omega)\subseteq\Pi^\uparrow(\X,Y_2^\downarrow,\omega)\) when \(Y_1^\downarrow\succeq Y_2^\downarrow\). The infimum over the smaller set is at least the infimum over the larger one, giving \(\psi^\uparrow(\X,Y_1^\downarrow,\omega)\succeq\psi^\uparrow(\X,Y_2^\downarrow,\omega)\). This is the order used by the iterations in Proposition~10.
+
+Definition~5 gives the two-sided fixed point, and Proposition~10 states existence and uniqueness in the setting of \S6:
+\begin{align*}
+ Y^\uparrow&=\psi^\uparrow(\X,Y^\downarrow,\omega),\tag{34}\\
+ Y^\downarrow&=\psi^\downarrow(\X,Y^\uparrow,\omega).\tag{35}
+\end{align*}
+Its construction starts at \(Y_0^\downarrow=0\) and uses
+\begin{align*}
+ Y_k^\uparrow&=\psi^\uparrow(\X,Y_{k-1}^\downarrow,\omega),\tag{36}\\
+ Y_k^\downarrow&=\psi^\downarrow(\X,Y_k^\uparrow,\omega),\qquad k=1,2,\ldots.\tag{37}
+\end{align*}
+The paper obtains \(Y^{i*}(t)=\lim_{k\to\infty}Y_k^i(t)\) with stabilization at each fixed finite \(t\). The construction up to time \(t\) depends only on the path up to \(t\). Theorem~5 states that the pair \(\pi^*=(Y^{\uparrow *},Y^{\downarrow *})\) uses the minimum adjustments to keep the profile in the two complements and satisfies
+\[
+ C(\X,\pi^*)=C^*(\X)\qquad\text{for all }\X\in\D
+ \quad\text{in the separated case of Section 6}.
+\]
+
+\subsection*{Cost comparison in the proof of Theorem 5}
+For small \(\delta>0\), the proof shifts the regions to \(\D^\uparrow+\delta=\{\X'+\delta:\X'\in\D^\uparrow\}\) and \(\D^\downarrow-\delta=\{\X'-\delta:\X'\in\D^\downarrow\}\). With \(\X_t\) under \(\pi^*\), it uses the upward-first labeling
+\begin{align*}
+ \tau_1^\delta&=\inf\{t\ge0:\partial_\uparrow C(\X_t-\delta,0,0)=0\},\\
+ \tau_2^\delta&=\inf\{t>\tau_1^\delta:\partial_\downarrow C(\X_t+\delta,0,0)=0\},\\
+ \tau_{2j+1}^\delta&=\inf\{t>\tau_{2j}^\delta:\partial_\uparrow C(\X_t-\delta,0,0)=0\},\\
+ \tau_{2j+2}^\delta&=\inf\{t>\tau_{2j+1}^\delta:\partial_\downarrow C(\X_t+\delta,0,0)=0\},\qquad j=1,2,\ldots,\\
+ N(t)&=\max\{k:\tau_k^\delta\le t\},\qquad
+ \X_t^\delta=\begin{cases}
+ \X_t-\delta,&t<\tau_1^\delta,\\
+ \X_t+\delta,&\tau_{2j-1}^\delta\le t<\tau_{2j}^\delta,\\
+ \X_t-\delta,&\tau_{2j}^\delta\le t<\tau_{2j+1}^\delta,
+ \end{cases}\quad j=1,2,\ldots.
+\end{align*}
+Here \(N(t)\) counts the stated stopping times by \(t\). The derivative tests include contact. The paragraph later on the same page reverses the entry order when it describes downward entry at \(\tau_{2j-1}^\delta\) and upward entry at \(\tau_{2j}^\delta\). The displayed stopping-time definitions above fix the order used in (39).
+\begin{equation*}
+ \begin{aligned}
+ C^\delta(\X,\pi^*)=\E\!\bigg[&\int_0^\infty e^{-\gamma t}h(\X_t^\delta(0))\,dt
+ +k^\uparrow\int_0^\infty e^{-\gamma t}\,dY^{\uparrow *}(t)\\
+ &+k^\downarrow\int_0^\infty e^{-\gamma t}\,dY^{\downarrow *}(t)\bigg].
+ \end{aligned}\tag{39}
+\end{equation*}
+Only the holding term changes in (39). The prose prints \(\int_0^\infty e^{-\gamma t}t\,dt=M\delta/\gamma\). Lemma~5 states \(|C(\X,\pi^*)-C^\delta(\X,\pi^*)|\le M\delta/\gamma\).
+
+\paragraph{Source-derived identity}
+For all three branches of \(\X_t^\delta\), \(|\X_t^\delta(0)-\X_t(0)|=\delta\). Using Assumption~1, the integrand difference in the holding cost has absolute value at most \(M\delta e^{-\gamma t}\). Integrating that bound gives \(\int_0^\infty M\delta e^{-\gamma t}\,dt=M\delta/\gamma\) for \(\gamma>0\), the coefficient in Lemma~5. Likewise, for any constant profile shift \(a\), the metric gives \(d(\X,\X+a)=|a|/\gamma\) by direct integration.
+
+The Appendix defines the remainders in Lemma~6 by
+\begin{align*}
+ R_1(\X,\delta,T)&=\E\!\left[\int_0^T e^{-\gamma t}\partial_\uparrow C(\X_t^\delta,0,0)\,dY^{\uparrow *}(t)
+ +\int_0^T e^{-\gamma t}\partial_\downarrow C(\X_t^\delta,0,0)\,dY^{\downarrow *}(t)\right],\\
+ R_2(T)&=\E\!\left[\int_T^\infty e^{-\gamma t}h(\X_t^\delta(0))\,dt
+ +k^\uparrow\int_T^\infty e^{-\gamma t}\,dY^{\uparrow *}(t)
+ +k^\downarrow\int_T^\infty e^{-\gamma t}\,dY^{\downarrow *}(t)\right]\\
+ &\quad-\E[e^{-\gamma T}C^*(\X_T^\delta)].
+\end{align*}
+The printed notation \(R_2(T)\) suppresses the dependence through \(\X^\delta\). Equation (A.10) rearranges to the following printed bound for fixed \(T>0\):
+\begin{equation*}
+ C^\delta(\X,\pi^*)\le C^*(\X_0^\delta)+(2\E N(T)+2)M\delta-R_1(\X,\delta,T)+R_2(T).\tag{A.11}
+\end{equation*}
+Lemma~6 states, for fixed \(T\ge0\),
+\begin{equation*}
+ C^\delta(\X,\pi^*)\le C^*(\X)+(2\E N(T)+3)M\delta-R_1(\X,\delta,T)+R_2(T),\tag{40}
+\end{equation*}
+with \(R_1(\X,\delta,T)\to0\) as \(\delta\to0\) for fixed \(T\), and \(R_2(T)\to0\) as \(T\to\infty\). The Appendix prints \(|C^*(\X)-C^*(\X_0^\delta)|\le M\delta\) in the step from (A.11) to (40). For a shift of magnitude \(\delta\), the stated metric and Proposition~1 yield the bound \(M\delta/\gamma\). The printed factor in (40) is retained, with no additional discount normalization imposed.
+
+The counting argument in \S6.2 uses Brownian displacements of magnitude \((w_0^\downarrow(\ell)-w_0^\uparrow(\ell))/4\). It defines
+\begin{align*}
+ U_1&=\inf\{t>0:|W_t|=(w_0^\downarrow(\ell)-w_0^\uparrow(\ell))/4\},\\
+ U_j&=\inf\{t>U_{j-1}:|W_t-W_{U_{j-1}}|=(w_0^\downarrow(\ell)-w_0^\uparrow(\ell))/4\},\qquad j=1,2,\ldots,\\
+ N'(t)&=\max\{j:U_j\le t\}.
+\end{align*}
+The recurrence prints \(j=1,2,\ldots\) despite giving \(U_1\) separately and leaving \(U_0\) unspecified. The counting comparison in the proof is \(N(t)\le2N'(t)\) for \(t>0\), with \(\E N(t)<\infty\). At fixed \(T\), the proof lets \(\delta\to0\) in Lemmas~5--6 and writes
+\begin{equation*}
+ C(\X,\pi^*)\le C^*(\X)+R_2(T)\qquad(T\ge0).\tag{41}
+\end{equation*}
+It then lets \(T\to\infty\) and uses \(C^*(\X)\le C(\X,\pi^*)\). The shifted costs, stopping-time counts, and remainder bounds are proof quantities.
+
+The published optimization is the continuous-time problem (2)--(4). Theorem~5 is an exact structural characterization on its stated branch. The boundaries in (20)--(21) remain implicit in the optimal value. The paper supplies neither an executable boundary formula nor a finite program for general positive-lead-time profiles. The periodic-review models support the structural analysis by a limit, and the closed forms for the one-dimensional zero-lead-time case have that separate scope. Figure~1 is schematic, and the paper reports no enterprise measurements.
+\end{document}

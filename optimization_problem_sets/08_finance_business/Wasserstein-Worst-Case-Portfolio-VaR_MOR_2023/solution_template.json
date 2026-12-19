@@ -1,0 +1,14 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "active_atoms": null,
+    "excess_rule": null,
+    "gaussian_equation_41_numerical_root": null,
+    "threshold_exact": null
+  }
+}

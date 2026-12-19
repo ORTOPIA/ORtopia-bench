@@ -1,0 +1,109 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Population staffing with optimal dynamic service allocation}
+
+For the fixed staffing segment $[0,T]$, the population problem in Bassamboo and Zeevi (2009, \S\S2--3) is
+\begin{equation}
+\inf\{\mathcal V(b):b\in\mathbb R_+^r\}.
+\tag{7}
+\end{equation}
+Here $b=(b_1,\ldots,b_r)$ is a nonnegative real staffing vector: $b_k$ is the staffing of pool $k$ for the entire segment. Integrality is relaxed, and $b$ cannot be revised as demand is observed. For fixed $b$, the performance function is
+\begin{equation}
+\mathcal V(b)=\inf_{X\in\mathcal X(b)}\mathcal J(b,X),
+\tag{6}
+\end{equation}
+where $\mathcal X(b)$ is the set of admissible dynamic controls defined below. The cost of an admissible pair is
+\begin{equation}
+\begin{aligned}
+\mathcal J(b,X)
+&:=c\cdot b+\sum_{i=1}^{m}p_i\,\mathbb E\!\left[N_i^{(3)}\!\left(\int_0^T\gamma_iQ_i(s)\,ds\right)\right]\\
+&=c\cdot b+\mathbb E\!\left[\int_0^T p\cdot\Gamma Q(s)\,ds\right].
+\end{aligned}
+\tag{5}
+\end{equation}
+The fixed vector $p=(p_1,\ldots,p_m)$ gives the cost $p_i$ of one class-$i$ abandonment. The fixed vector $c=(c_1,\ldots,c_r)$ gives the cost $c_k$ of employing one pool-$k$ server for the \emph{whole} segment. The dot denotes the scalar product. The expectation in (5) is under the population law of the operated segment, not over a historical dataset.
+
+\paragraph{Printed notation in (5).} The second line prints $c\cdot b+\mathbb E[\int_0^T p\cdot\Gamma Q_i(s)\,ds]$, with an extra $i$ on $Q$. In (3)--(4), $Q_i$ is a scalar component, whereas $p$ and $\Gamma$ are the class penalty vector and the class-by-class diagonal rate matrix. The vector expression is also used in the first line of (19).
+
+\paragraph{Source-derived identity} For every $b\in\mathbb R_+^r$ and $X\in\mathcal X(b)$, the operative compensator identity is
+\[
+\sum_{i=1}^{m}p_i\,\mathbb E\!\left[N_i^{(3)}\!\left(\int_0^T\gamma_iQ_i(s)\,ds\right)\right]
+=\mathbb E\!\left[\int_0^T p\cdot\Gamma Q(s)\,ds\right].
+\]
+Indeed, the unit-rate abandonment clock in (4) has integrated intensity $\int_0^T\gamma_iQ_i(s)\,ds$, so its expected count equals the expectation of that integral. The integral is integrable since (3)--(4) give $0\leqslant Q_i(s)\leqslant Z_i(s)\leqslant F_i(s)$, and (1) gives $\mathbb E[F_i(T)]=\mathbb E[\int_0^T\Lambda_i(s)\,ds]<\infty$. Multiplication by $p_i$ and summation give the identity because $\sum_{i=1}^m p_i\gamma_iQ_i(s)=p\cdot\Gamma Q(s)$. Thus the operative vector expression is a consequence of the printed count formula and the definitions, not the literal second line of (5).
+
+Proposition 1 states that $\mathcal V:\mathbb R_+^r\to\mathbb R_+$ is Lipschitz continuous, hence differentiable almost everywhere with bounded derivative where it exists. The paper states that the minimum in (7) is attained by a vector $b_*$ and defines
+\begin{equation}
+\mathcal V_*=\mathcal V(b_*).
+\tag{8}
+\end{equation}
+Its attainment argument restricts the search to $\{b:c\cdot b\leqslant\mathcal V(0),\ b\in\mathbb R_+^r\}$, which it calls compact. This is not an additional constraint in (7). The cost definitions in \S3 give no explicit sign inequalities; the asserted compactness uses strictly positive personnel costs, since a zero-cost pool would leave its coordinate ray in the set.
+
+\section*{Activity and arrival primitives}
+There are $m$ customer classes, indexed by $i=1,\ldots,m$, and $r$ server pools, indexed by $k=1,\ldots,r$. Each class has a dedicated infinite-capacity waiting buffer. An activity $j=1,\ldots,\ell$ specifies a class $i(j)\in\{1,\ldots,m\}$ and a pool $k(j)\in\{1,\ldots,r\}$. Service times for activity $j$ are exponential with rate $\mu_j>0$ and mean $1/\mu_j$, independent of one another and of the arrival processes. The fixed activity matrices are
+\[
+\begin{aligned}
+R_{ij}&=\begin{cases}\mu_j,&i=i(j),\\0,&\text{otherwise},\end{cases}
+& R&\in\mathbb R^{m\times\ell},\\
+A_{kj}&=\begin{cases}1,&k=k(j),\\0,&\text{otherwise},\end{cases}
+& A&\in\mathbb R^{r\times\ell},\\
+B_{ij}&=\begin{cases}1,&i(j)=i,\\0,&\text{otherwise},\end{cases}
+& B&\in\mathbb R^{m\times\ell}.
+\end{aligned}
+\]
+A class-$i$ customer's impatience $\tau$ is exponential with mean $1/\gamma_i$, where $\gamma_i>0$. Impatience times are independent across customers and independent of service times and arrival processes. A customer abandons when total queue waiting time, excluding service time, reaches $\tau$. The abandonment rate matrix is $\Gamma=\operatorname{diag}(\gamma_1,\ldots,\gamma_m)$.
+
+For each $i$, the rate process $\Lambda_i=(\Lambda_i(t):0\leqslant t\leqslant T)$ is nonnegative with continuous sample paths and finite $\mathbb E[\int_0^T\Lambda_i(s)\,ds]$. Write $\Lambda(t)=(\Lambda_1(t),\ldots,\Lambda_m(t))$. The processes $N_i^{(d)}=(N_i^{(d)}(u):0\leqslant u<\infty)$, for $i=1,\ldots,m$ and $d=1,2,3$, are mutually independent unit-rate Poisson processes and are independent of the arrival rate processes. The cumulative class-$i$ arrivals are
+\begin{equation}
+F_i(t):=N_i^{(1)}\!\left(\int_0^t\Lambda_i(s)\,ds\right),
+\qquad i=1,\ldots,m,\quad 0\leqslant t\leqslant T.
+\tag{1}
+\end{equation}
+
+\section*{Admissible dynamic controls}
+For fixed $b$, $X=(X(t):0\leqslant t\leqslant T)$ is a stochastic process with right-continuous paths having left limits and Lebesgue-integrable sample paths. Its activity vector is $X(t)=(X_1(t),\ldots,X_\ell(t))\in\mathbb R_+^\ell$, where $X_j(t)$ is the number of servers engaged in activity $j$. The control paragraph prints the space $\mathbb R_+^n$; the explicit list of $\ell$ components and the $\ell$ columns in $A,B,R$ fix the activity dimension, independently of the historical sample size $n$.
+
+The control is nonanticipating. To write the filtration specified in \S2, denote the cumulative class-$i$ service completions and abandonments, respectively, by
+\[
+S_i(t):=N_i^{(2)}\!\left(\int_0^t(RX)_i(s)\,ds\right),\qquad
+H_i(t):=N_i^{(3)}\!\left(\int_0^t\gamma_iQ_i(s)\,ds\right),
+\qquad i=1,\ldots,m,\quad t\in[0,T].
+\]
+Then $X$ is adapted to $\mathcal F_t=\sigma\{\Lambda_i(s),F_i(s),S_i(s),H_i(s):0\leqslant s\leqslant t,\ i=1,\ldots,m\}$. In particular, the population control's filtration includes the arrival rate history, not only the observed arrival counts, and does not include future values.
+
+The set $\mathcal X(b)$ consists of such controls for which there exist processes $Z=(Z(t):0\leqslant t\leqslant T)$ and $Q=(Q(t):0\leqslant t\leqslant T)$, both valued in $\mathbb R_+^m$, jointly satisfying the following conditions for every $t\in[0,T]$. The pair is necessarily unique almost surely for a given admissible control.
+\begin{align}
+AX(t)&\leqslant b,\tag{2}\\
+Q(t)&=Z(t)-BX(t)\geqslant0,\tag{3}\\
+Z_i(t)&=F_i(t)-N_i^{(2)}\!\left(\int_0^t(RX)_i(s)\,ds\right)\notag\\
+&\qquad{}-N_i^{(3)}\!\left(\int_0^t\gamma_iQ_i(s)\,ds\right)\geqslant0,
+\qquad i=1,\ldots,m.\tag{4}
+\end{align}
+The vector inequalities are componentwise. The headcount $Z_i(t)$ includes all class-$i$ customers in the system; $Q_i(t)$ counts those waiting for service. The instantaneous class-$i$ service-completion and abandonment rates are $(RX)_i(t)=\sum_{j:i(j)=i}\mu_jX_j(t)$ and $\gamma_iQ_i(t)$, respectively. Equations (1) and (4) imply $Z(0)=0$, and (3) then implies $Q(0)=0$; there is no free initial backlog.
+
+\section*{Historical information and the population benchmark}
+The manager has the known nonarrival primitives and only class-specific call arrival epochs from $n$ previous segments with similar characteristics. In the paper's notation,
+\[
+\mathcal D_l:=\{F_i^l(t):0\leqslant t\leqslant T,\ i=1,\ldots,m\},
+\quad l=1,\ldots,n,
+\qquad
+\mathfrak D_n=\bigcup_{l=1}^{n}\mathcal D_l.
+\]
+Here $F_i^l$ is the cumulative arrival record for class $i$ in segment $l$. The paper assumes, for simplicity, that $\mathcal D_1,\ldots,\mathcal D_n$ are mutually independent and identically distributed. Conditional on the known primitives, a data-driven prescription is a measurable mapping from $\mathfrak D_n$ to $\hat b_n\in\mathbb R_+^r$. It does not observe the historical intensity paths or have the population law needed by the oracle benchmark. Its performance is $\mathbb E[\mathcal V(\hat b_n)]$, with this outer expectation over the historical data. The benchmark inequality is $\mathcal V(b)\geqslant\mathcal V(b_*)$ for all $b\in\mathbb R_+^r$, so $\mathbb E[\mathcal V(\hat b_n)]\geqslant\mathcal V_*$. The paper prints the relative comparison as
+\begin{equation}
+\frac{\mathbb E[\mathcal V(\hat b_n)]}{\mathcal V_*}\geqslant1.
+\tag{9}
+\end{equation}
+This ratio is defined only when $\mathcal V_*>0$; (7) itself permits zero optimal cost.
+
+The empirical pointwise stationary fluid method in \S4 is an approximation, not a replacement for the admissible-control constraints in (2)--(4). Sections 7--8 give approximation and data-related error analysis and asymptotic optimality under their regularity, scaling, and growing-data conditions, not exact recovery at each finite sample size. The strict-priority control used for the simulation benchmark in \S6 is specific to the example; its simulation-based estimates are not an exact solution of the general problem. The electronic companion (Appendices A and B) and the external proof cited for uniqueness in \S2 were not supplied and are unverified here.
+
+\section*{Derived finite-sample obstruction (not a published experiment)}
+Take a one-class, one-pool, one-activity instance with $i(1)=k(1)=1$, $T=1$, $\mu_1=\gamma_1=p_1=1$, and $c_1=1/12$. Hold all these known inputs fixed in two worlds. In each world the historical segments are independent copies of the segment to be staffed. In world A, $\Lambda_1(t)\equiv0$, so (1)--(4) give zero abandonment cost and the unique optimal staffing is $b=0$, with $\mathcal V_*=0$. In world B, $\Lambda_1(t)\equiv1$. At zero staffing, an arrival at time $s$ abandons by time $1$ with probability $1-e^{-(1-s)}$, so $\mathcal V(0)=\int_0^1(1-e^{-(1-s)})\,ds=e^{-1}$. With one server, the admissible work-conserving control $X_1(t)=\min\{1,Z_1(t)\}$ gives $Q_1(t)=(Z_1(t)-1)^+\leqslant(F_1(t)-1)^+$. Since $(a-1)^+\leqslant a(a-1)/2$ for a nonnegative integer $a$ and $F_1(t)$ is Poisson with mean $t$, (5) gives
+\[
+\mathcal V(1)\leqslant \mathcal J(1,X)\leqslant \frac{1}{12}+\int_0^1\frac{t^2}{2}\,dt=\frac14<e^{-1}.
+\]
+Thus every minimizing staffing level in world B is nonzero. The minimum is attained by the continuity and compact-sublevel argument with $c_1>0$, so its value is strictly positive, since any nonzero staffing incurs positive personnel cost. For every finite $n$, the historical record in which all $n$ segments are empty has probability one in world A and probability $e^{-n}>0$ in world B. On that record the known inputs and timestamps coincide but both the optimal values and the sets of optimal staffing levels differ. No mapping of just these inputs can recover the exact population optimum almost surely in both worlds. This conclusion follows from the information structure of the source model and does not contradict the paper's asymptotic guarantees.
+
+\end{document}

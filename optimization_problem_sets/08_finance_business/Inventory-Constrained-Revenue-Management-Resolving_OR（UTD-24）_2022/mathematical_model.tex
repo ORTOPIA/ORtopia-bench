@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\begin{document}
+\section*{Finite-horizon stochastic dynamic pricing with inventory-capped sales}
+\begin{gather*}
+\underset{\substack{\pi=(\pi_1,\ldots,\pi_T)\\ \pi\ \mathrm{admissible}}}{\operatorname{maximize}}\quad R^{\pi}(T,\mathbf{x}_T),\\
+R^{\pi}(T,\mathbf{x}_T):=\mathbb{E}\!\left[\left.\sum_{t=1}^{T}r_t\,\right|\,\mathbf{p}_t=\pi_t(\mathbf{y}_{t-1}),\ \forall t=1,\ldots,T\right].\tag{2}
+\end{gather*}
+\noindent Subject to the following relations in each forward selling period \(t=1,\ldots,T\),
+\[
+\mathbf{p}_t=\pi_t(\mathbf{y}_{t-1})\in\mathcal{P},\qquad \mathbf{p}_t\text{ is }\mathcal{F}_{t-1}\text{-measurable},
+\]
+\begin{equation}
+\begin{aligned}
+\mathbf{d}_t&=\mathbf{f}(\mathbf{p}_t)+\xi_t,\\
+r_t&=\mathbf{p}_t^{\top}\min\{\mathbf{d}_t,\mathbf{y}_{t-1}\},\\
+\mathbf{y}_t&=\max\{0,\mathbf{y}_{t-1}-\mathbf{d}_t\}.
+\end{aligned}\tag{1}
+\end{equation}
+The minimum gives sales componentwise. The maximum gives the remaining inventory of each product at the end of the period. The retailer posts the price before observing \(\mathbf{d}_t\).
+
+\paragraph{Fixed inputs and information.} There are \(n\) products and \(T\) consecutive selling periods. The fixed initial inventory and its normalization satisfy
+\[
+\mathbf{y}_0\in\mathbb{R}_+^n,\qquad \mathbf{x}_T:=\frac{\mathbf{y}_0}{T},\qquad \mathbf{y}_0=T\mathbf{x}_T.
+\]
+Prices range over a continuous, infinite set \(\mathcal{P}\subset\mathbb{R}_+^n\). Demand is stationary. The retailer knows the fixed demand function \(\mathbf{f}:\mathcal{P}\to\mathbb{R}_+^n\) and the demand distributions. On the filtered probability space \((\Omega,\mathcal{F},\{\mathcal{F}_t\}_{t=1}^{T},\Pr)\), the demand noise \(\{\xi_t\}_{t=1}^{T}\) is an adapted martingale difference sequence. Admissibility uses the history through the end of period \(t-1\). At \(t=1\) this condition refers to \(\mathcal{F}_0\), while the filtration displayed in Section~1 starts at \(t=1\).
+
+\subsection*{Single-product demand inputs (\(n=1\), Section 3)}
+\paragraph{A1.} The demand rate function \(f:[\underline p,\overline p]\to\mathbb{R}_+\) is strictly decreasing, with
+\[
+f(\underline p)=\overline d,\qquad f(\overline p)=\underline d.
+\]
+The cases \(\overline p=+\infty\) or \(\underline d=0\) are allowed. The inverse \(f^{-1}\) is defined on \([\underline d,\overline d]\).
+
+\paragraph{A2.} The revenue function at demand rate \(d\) is \(r(d)=d f^{-1}(d)\). It is strictly concave, and for some \(m>0\),
+\[
+r''(d)\le -m\quad(\forall d\in[\underline d,\overline d]),\qquad
+\argmax_{d\in[\underline d,\overline d]}r(d)\in(\underline d,\overline d).
+\]
+\paragraph{A3.} The third derivative exists and satisfies
+\[
+|r'''(d)|\le M\qquad(\forall d\in[\underline d,\overline d]).
+\]
+There exists \(C>0\) such that
+\[
+|r(d)-r(d')|\le C|d-d'|\qquad(\forall d,d'\in[\underline d,\overline d]).
+\]
+\paragraph{A4.} For every \(t=1,\ldots,T\), conditional on \(p_t\), the noise \(\xi_t\) is independent of \(\{\xi_1,\ldots,\xi_{t-1}\}\). Its conditional law is \(Q(p_t)\), and for some constant \(B_\xi<\infty\),
+\[
+\mathbb{E}[\xi_t\mid\mathcal{F}_{t-1}]=\mathbb{E}[\xi_t\mid p_t]=0\quad\text{a.s.},\qquad |\xi_t|\le B_\xi\quad\text{a.s.}
+\]
+\paragraph{A5.} There exists \(L>0\) such that
+\[
+W_2(Q(p),Q(p'))\le L|f(p)-f(p')|\qquad(\forall p,p'\in[\underline p,\overline p]),
+\]
+where the scalar \(L_2\)-Wasserstein distance is
+\[
+W_2(Q,Q'):=\inf_{\Xi}\sqrt{\mathbb{E}_{(\xi,\xi')\sim\Xi}\!\left[|\xi-\xi'|^2\right]}.
+\]
+The infimum ranges over all joint distributions \(\Xi\) with first marginal \(Q\) and second marginal \(Q'\).
+
+\subsection*{Multiple-product demand inputs (\(n\ge2\), Section 6)}
+Demand may be correlated across products. Write \([n]=\{1,\ldots,n\}\), \(\mathbf{x}_T=(x_T(1),\ldots,x_T(n))\), and \(\mathbf{p}_t=(p_t(1),\ldots,p_t(n))\).
+
+\paragraph{B1.} The demand rate function is a bijection with inverse
+\[
+\mathbf{f}:\mathcal{P}\to\mathcal{D},\qquad \mathbf{f}^{-1}:\mathcal{D}\to\mathcal{P},\qquad \mathcal{P}\subset\mathbb{R}_+^n,\quad \mathcal{D}\subset\mathbb{R}_+^n.
+\]
+The set \(\mathcal{D}\) is convex and compact, with \(\operatorname{int}(\mathcal{D})\ne\varnothing\) and \(\mathbf{0}\in\mathcal{D}\).
+
+\paragraph{B2.} At demand rate vector \(\mathbf{d}\), the revenue function is \(r(\mathbf{d})=\langle\mathbf{d},\mathbf{f}^{-1}(\mathbf{d})\rangle\). It is strictly concave, and for some \(m'>0\),
+\[
+\nabla^2 r(\mathbf{d})\preceq-m'I_n\quad(\forall\mathbf{d}\in\mathcal{D}),\qquad
+\argmax_{\mathbf{d}\in\mathcal{D}}r(\mathbf{d})\in\operatorname{int}(\mathcal{D}).
+\]
+\paragraph{B3.} The revenue function satisfies \(r\in C^3(\operatorname{int}(\mathcal{D}))\).
+
+\paragraph{B4.} In the printed statement of B4, \(t\) counts periods remaining, from \(T\) down to \(1\). In this indexing, \(\mathcal{F}_t\) records the noises \(\{\boldsymbol{\xi}_\tau\}_{\tau=t}^{T}\). For every \(t=1,\ldots,T\), conditional on any price vector \(\mathbf{p}_t\in\mathcal{P}\), the noise vector \(\boldsymbol{\xi}_t\) is independent of \(\{\boldsymbol{\xi}_T,\ldots,\boldsymbol{\xi}_{t+1}\}\). Its conditional law is \(Q(\mathbf{p}_t)\), and for some constant \(B_\xi<\infty\),
+\[
+\mathbb{E}[\boldsymbol{\xi}_t\mid\mathcal{F}_{t+1}]=\mathbb{E}[\boldsymbol{\xi}_t\mid\mathbf{p}_t]=\mathbf{0}\quad\text{a.s.},\qquad \|\boldsymbol{\xi}_t\|\le B_\xi\quad\text{a.s.}
+\]
+\paragraph{B5.} With \(\|\cdot\|\) the Euclidean norm, there exists \(L>0\) such that
+\[
+W_2(Q(\mathbf{p}),Q(\mathbf{p}'))\le L\|\mathbf{f}(\mathbf{p})-\mathbf{f}(\mathbf{p}')\|\qquad(\forall\mathbf{p},\mathbf{p}'\in\mathcal{P}),
+\]
+where
+\[
+W_2(Q,Q'):=\inf_{\Xi}\sqrt{\mathbb{E}_{(\boldsymbol{\xi},\boldsymbol{\xi}')\sim\Xi}\!\left[\|\boldsymbol{\xi}-\boldsymbol{\xi}'\|^2\right]}.
+\]
+Here \(\Xi\) ranges over all joint distributions of the two vectors with respective marginals \(Q,Q'\).
+
+\paragraph{Stockout treatment in the source.} Section~6 (pp.~20--21) separately prints \(r_t=\langle\mathbf{p}_t,\mathbf{d}_t\rangle\) and \(\mathbb{E}[r_t\mid\mathbf{p}_t]=\langle\mathbf{p}_t,\mathbf{f}(\mathbf{p}_t)\rangle\). If the inventory of product \(k\in[n]\) dips below zero, that passage requires \(p_t(k)=+\infty\) for all remaining periods, giving \(d_t(k)=0\) almost surely. These statements differ at a stockout from Eq.~(1), which caps current sales and keeps ending inventory nonnegative. Equation~(2) above uses the realized revenue from Eq.~(1).
+\end{document}

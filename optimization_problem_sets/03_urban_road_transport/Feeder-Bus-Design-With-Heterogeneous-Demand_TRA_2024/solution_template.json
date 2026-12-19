@@ -1,0 +1,20 @@
+{
+  "claim": null,
+  "lower_bound": null,
+  "proof": null,
+  "sense": null,
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "attained_cost_ticks": null,
+    "boundary": null,
+    "cell_rule": null,
+    "choice_order": null,
+    "cost_tick_scale": null,
+    "finite_lower_ticks": null,
+    "index_base": null,
+    "representation": null,
+    "strip_choices": null,
+    "undecided_strips": null
+  }
+}

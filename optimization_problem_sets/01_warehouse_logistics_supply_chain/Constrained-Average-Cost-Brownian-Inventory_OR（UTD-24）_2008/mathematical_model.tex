@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\newcommand{\AC}{\operatorname{AC}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\section*{Bounded-inventory, bounded-adjustment average-cost control band}
+\begin{equation*}
+\begin{aligned}
+\underset{q,Q,S}{\operatorname{minimize}}\quad &\AC(q,Q,S)\\
+\text{subject to}\quad &0<q\le Q<S\le M,\\
+&q\le u,\qquad s=S-Q\le d.
+\end{aligned}
+\end{equation*}
+Here \(M\) is the inventory capacity, \(u\) bounds the size of an increase, and \(d\) bounds the size of a decrease. All three are fixed, positive and finite in the selected problem. The fixed Brownian parameters are drift \(\mu\in\R\) and variance per unit time \(\sigma^2>0\). This same input determines \(\sigma_2=\sigma^2\) in the zero-drift branch of (39), as derived below. The fixed intervention costs satisfy \(K>0\), \(L>0\), the proportional rates satisfy \(k\ge0\), \(\ell\ge0\), and the holding cost per unit per unit time is \(h>0\).
+
+\paragraph{Inventory and policy space.}
+In \S2 of Ormeci, Dai and Vande Vate (2008),
+\[
+\Omega=C([0,\infty),\R),\qquad X_t(\omega)=\omega(t),\qquad
+\mathcal F=\sigma(X_t:t\ge0),\qquad
+\mathcal F_t=\sigma(X_r:0\le r\le t)\quad(t\ge0).
+\]
+For every \(x\in\R\), under \(\mathbb P_x\) on \((\Omega,\mathcal F)\), the coordinate process \(X\) is Brownian motion with drift \(\mu\), variance parameter \(\sigma^2\), and \(X_0=x\). Write \(\E_x\) for its expectation. A policy \(\varphi=\{(T_n,\xi_n):n\ge0\}\) applies signed impulses \(\xi_n\) at discrete stopping times \(T_n\) of \((\mathcal F_t)_{t\ge0}\). Each \(\xi_n\) is \(\mathcal F_{T_n-}\)-measurable. The resulting inventory and jump index are
+\[
+ Z_t=X_t+\sum_{\{n\ge0:T_n\le t\}}\xi_n,
+ \qquad N(t)=\sup\{n\ge0:T_n\le t\},\qquad t\ge0.
+\]
+Inventory paths are right-continuous on \([0,\infty)\) with left limits on \((0,\infty)\). The policy space \(\mathcal P\) consists of the nonanticipating policies satisfying
+\begin{equation}
+ \mathbb P_x\bigl(0\le Z_t\le M\text{ for all }t>0\bigr)=1
+ \qquad\text{for every }x\in\R_+=[0,\infty). \tag{4}
+\end{equation}
+The joint problem also imposes
+\[
+ -d\le\xi_i\le u\qquad(i=1,2,\ldots).
+\]
+
+\paragraph{Average cost.}
+For each initial state \(x\in\R_+\), the policy criterion is
+\begin{equation}
+\begin{aligned}
+\AC(x,\varphi)=\limsup_{n\to\infty}\E_x\!\Bigg[\frac{1}{T_n}\Bigg(
+ &\int_0^{T_n} hZ_t\,dt\\[-2pt]
+ &+\sum_{i=1}^{n}\Big[(K+k\xi_i)\mathbf1_{\{\xi_i>0\}}
+ +(L+\ell|\xi_i|)\mathbf1_{\{\xi_i<0\}}\Big]\Bigg)\Bigg].
+\end{aligned}\tag{1}
+\end{equation}
+The intervention cost and the deterministic-horizon expression given in \S2 are
+\begin{align}
+ \phi(\xi)&=\begin{cases}K+k\xi,&\xi>0,\\0,&\xi=0,\\L-\ell\xi,&\xi<0,\end{cases} \tag{2}\\
+ \AC(x,\varphi)&=\limsup_{T\to\infty}\frac{1}{T}\E_x\!\left[
+ \int_0^T hZ_t\,dt+\sum_{i=1}^{N(T)}\phi(\xi_i)\right]. \tag{3}
+\end{align}
+Both cost sums and the recurring impulse bounds start at index \(1\). Section~7 states that a control band attains the optimum over policies in \(\mathcal P\) satisfying those bounds.
+
+\paragraph{Boundary actions.}
+The initial reset is at \(T_0=0\), with
+\[
+ \xi_0=\begin{cases}
+ q-X_0,&X_0\le0,\\0,&0<X_0<S,\\Q-X_0,&X_0\ge S.
+ \end{cases}
+\]
+Thereafter \(T_n\) is the next boundary hit and the signed intervention is
+\[
+ \xi_n=\begin{cases}
+ q,&Z(T_n^-)=0,\\-s,&Z(T_n^-)=S,
+ \end{cases}\qquad n=1,2,\ldots .
+\]
+Thus the post-intervention levels are \(q\) and \(Q=S-s\), respectively. Page~621 literally writes \(T_n=\{t>T_{n-1}:Z_t=0\text{ or }Z_t=S\}\). Its right-hand side is a set of times, and the right-continuous \(Z(T_n)\) already includes the impulse. The first-hit equality implied by the adjoining text and reset equations is given below.
+
+\paragraph{Cost of a fixed band.}
+With \(q,Q,S\) fixed, Proposition~3 gives a unique scalar \(g\) and a relative value function \(V\in C^2([0,S])\), unique up to an additive constant. They satisfy
+\begin{align}
+ \Gamma f(x)&=\tfrac12\sigma^2 f''(x)+\mu f'(x), \tag{24}\\
+ \Gamma V(x)-hx+g&=0,\qquad 0\le x\le S, \tag{36}\\
+ V(0)&=V(q)-K-kq, \tag{37}\\
+ V(S)&=V(Q)-L-\ell s. \tag{38}
+\end{align}
+For every \(x\in\R_+\), \(\AC(x,\varphi)=\AC(q,Q,S)=g=-\Gamma V(0)\). Set \(\beta=2\mu/\sigma^2\). For the nonzero-drift branch the coefficients are determined by the band:
+\[
+ C=e^{-\beta q}-1,\qquad D=e^{-\beta S}-e^{-\beta Q}.
+\]
+In the \(\mu=0\) branch, (39) prints the two intervention terms as
+\[
+ +\frac{((K/q)+k)\sigma_2}{2S-s-q}
+ +\frac{((L/s)+\ell)\sigma_2}{2S-s-q}.
+\]
+With the common coefficient evaluated from the companion equations, the objective in (39) is
+\begin{equation}
+\AC(q,Q,S)=
+\begin{cases}
+\displaystyle\begin{aligned}
+ &h\left(\frac{(S^2-Q^2)C}{2(sC-qD)}-\frac{q^2D}{2(sC-qD)}-\frac{\sigma^2}{2\mu}\right)\\
+ &\quad+\frac{\big((L+\ell s)C+(K+kq)D\big)\mu}{sC-qD},
+\end{aligned}&\mu\ne0,\\[12pt]
+\displaystyle\begin{aligned}
+ &h\frac{3S^2-3Ss+s^2-q^2}{3(2S-s-q)}\\
+ &\quad+\frac{((K/q)+k)\sigma^2}{2S-s-q}
+       +\frac{((L/s)+\ell)\sigma^2}{2S-s-q},
+\end{aligned}&\mu=0.
+\end{cases}\tag{39}
+\end{equation}
+
+\paragraph{Joint determination of the optimal band.}
+Section~7, p.~628, uses the nonnegative unknowns \(\lambda,\eta,\tau,s,\Delta,Q\), with \(Q\ge\Delta\), and the definitions
+\[
+ \beta=\frac{2\mu}{\sigma^2},\qquad q\equiv Q-\Delta,\qquad S\equiv Q+s.
+\]
+The band ordering requires \(q>0\) and \(s>0\), and allows \(\Delta=0\). For \(\mu\ne0\) the paper characterizes the optimal band by the unique nonnegative solution of
+\begin{align}
+ L-\tau d
+ &=-h\left(\frac{s^2(1+e^{\beta s})}{2\mu(1-e^{\beta s})}+\frac{s}{\beta\mu}\right)
+   +\lambda\left(\frac{s}{1-e^{-\beta s}}-\frac{1}{\beta}\right), \tag{78}\\
+ k+\eta+\ell+\tau
+ &=-\frac{h\Delta}{\mu}-\frac{hs(1-e^{\beta\Delta})}{\mu(1-e^{-\beta s})}
+   +\lambda\left(\frac{e^{\beta\Delta}-1}{1-e^{-\beta s}}\right), \tag{79}\\
+ K-\eta u
+ &=\frac{h(Q-\Delta)s e^{\beta s}}{\mu(1-e^{\beta s})}
+   +\frac{h(\Delta^2-Q^2)}{2\mu}
+   +\frac{hs(e^{\beta Q}-e^{\beta\Delta})}{\mu\beta(1-e^{-\beta s})}\notag\\
+ &\quad -(\ell+\tau+k+\eta)(Q-\Delta)
+   +\lambda\left(\frac{e^{\beta Q}-e^{\beta\Delta}}{\beta(1-e^{-\beta s})}
+                -\frac{Q-\Delta}{1-e^{-\beta s}}\right), \tag{80}
+\end{align}
+with the joint feasibility and complementarity rows
+\[
+\begin{aligned}
+ \lambda(S-M)&=0, & S&\le M,\\
+ \tau(d-s)&=0, & s&\le d,\\
+ \eta(u-Q+\Delta)&=0, & Q-\Delta&\le u.
+\end{aligned}
+\]
+The introductory sentence in \S7 says ``an upper bound \(d\) and a lower bound \(u\) on the controls.'' Its displayed rows and the signed bound in \S2 give \(-d\le\xi_i\le u\) for \(i\ge1\). For \(\mu=0\), \S7 says only that ``(78)--(80) are modified accordingly.''
+
+\paragraph{Source-derived identity}
+For every \(n\ge1\), the inventory starting from the last reset follows the continuous increment \(X_t-X_{T_{n-1}}\) up to the next intervention. The hitting-time description and the two pre-intervention cases on p.~621 therefore give the operative equality
+\[
+ T_n=\inf\bigl\{t>T_{n-1}:Z(T_{n-1})+X_t-X_{T_{n-1}}\in\{0,S\}\bigr\}.
+\]
+At this time the expression inside the boundary test equals \(Z(T_n^-)\). This is the first-hit consequence of the printed policy rules.
+
+The supplied Appendix~B passages give the following premises for the coefficients in (39). In these identities \(Z\) denotes mean inventory, and \(\delta_0,\delta_S\) are the frequencies of interventions at \(0,S\), respectively:
+\begin{align}
+ \mu+q\delta_0-s\delta_S&=0, \tag{B.3}\\
+ \sigma^2+2\mu Z+q^2\delta_0+(Q^2-S^2)\delta_S&=0, \tag{B.4}\\
+ \AC(\varphi)&=hZ+(K+kq)\delta_0+(L+\ell s)\delta_S. \notag
+\end{align}
+The cost identity is the display below (B.5). For \(\mu\ne0\), \(f(x)=e^{-\beta x}\) satisfies \(\Gamma f=0\). Its changes at the two resets are \(C\) and \(-D\). In the expected change-of-function formula (23), the bounded endpoint difference divided by time tends to zero, giving \(C\delta_0-D\delta_S=0\). Solving this equality with (B.3), then substituting in (B.4), gives
+\[
+ \delta_0=\frac{\mu D}{sC-qD},\qquad
+ \delta_S=\frac{\mu C}{sC-qD},\qquad
+ Z=\frac{(S^2-Q^2)C-q^2D}{2(sC-qD)}-\frac{\sigma^2}{2\mu}.
+\]
+For \(\mu=0\) and any feasible band, (B.3) gives \(a=q\delta_0=s\delta_S\). Since \(S-Q=s\), (B.4) becomes \(\sigma^2+qa-(S+Q)a=0\). Thus \((2S-s-q)a=\sigma^2\), where \(2S-s-q=S+Q-q>0\). Applying (23) to \(f(x)=x^3\), for which \(\Gamma f(x)=3\sigma^2x\) on this branch, gives \(3\sigma^2 Z+q^3\delta_0+(Q^3-S^3)\delta_S=0\). Hence
+\[
+ \delta_0=\frac{\sigma^2}{q(2S-s-q)},\qquad
+ \delta_S=\frac{\sigma^2}{s(2S-s-q)},\qquad
+ Z=\frac{3S^2-3Ss+s^2-q^2}{3(2S-s-q)}.
+\]
+The cost identity below (B.5) gives \((K+kq)\delta_0=((K/q)+k)a\) and \((L+\ell s)\delta_S=((L/s)+\ell)a\) on the zero-drift branch. Comparing these costs with the two printed intervention terms in (39) yields the operative equality
+\[
+ \sigma_2=(2S-s-q)a=\sigma^2\qquad(\mu=0).
+\]
+
+For the joint design at \(\mu=0\), the modification stated on p.~628 has an algebraic consequence. Comparing (78)--(80) with (5)--(7) gives the replacement
+\[
+ (L,\ell,K,k)\longmapsto(L-\tau d,\ell+\tau,K-\eta u,k+\eta)
+\]
+in the parameter equations, with the inventory multiplier \(\lambda\) retained. Applying this replacement to the corresponding zero-drift rows (10)--(12) yields
+\[
+\begin{aligned}
+ L-\tau d&=\frac{hs^3}{6\sigma^2}+\frac{\lambda s}{2},\\
+ \ell+\tau+k+\eta&=\frac{h(\Delta^2+\Delta s)}{\sigma^2}
+                       +\frac{\lambda\Delta}{s},\\
+ K-\eta u&=\frac{Q^3h}{3\sigma^2}+\frac{Q^2hs}{2\sigma^2}
+      -\frac{\Delta^2hs}{2\sigma^2}-\frac{\Delta^3h}{3\sigma^2}\\
+ &\quad +(\Delta-Q)(\ell+\tau+k+\eta)
+       +\lambda\frac{Q^2-\Delta^2}{2s}.
+\end{aligned}
+\]
+These are derived zero-drift equalities with the same band domain and three complementarity rows. The intervention costs in the objective remain those in (2).
+
+\smallskip\noindent The supplied companion evidence covers (B.3), (B.4), and the cost identity below (B.5). The full companion and the external definition of \(\mathcal F_{T_n-}\) cited in \S2 (Jacod and Shiryaev, Definition~I.1.11) are unverified here.
+\end{document}
