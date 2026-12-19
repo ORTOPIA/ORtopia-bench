@@ -22,21 +22,24 @@ def project_raw(expr):
 def cases():
     path = Path(__file__).parent / "examples/P0450.json"
     model = json.loads(path.read_bytes())
-    value = project_raw(model["value"])
-    feasible = project_raw(model["feasible"])
-    private = dict(model, observe=["fst", ["raw"]], value=value)
+    def change(kind, transform, doc=model):
+        rows = [dict(row, expr=transform(row["expr"])) if row["kind"] == kind else row
+                for row in doc["formulas"]]
+        return dict(doc, formulas=rows)
+
+    private = change("objective", project_raw, change("constraint", project_raw))
+    private.update(observe=["fst", ["raw"]], roots={"raw": "方案与辅助量", "raw.fst": "原方案", "raw.snd": "辅助量"})
     redundant = dict(private, raw_type=["pairType", "Plan", "Nat"],
-                     feasible=["and", feasible, ["eq", ["snd", ["raw"]], 0]])
-    # One private branch retains every reference outcome; the other can report
-    # an extra value for that same plan. Only candidate-to-reference can fail.
+                     formulas=[*private["formulas"], {"kind": "constraint", "meaning": "辅助量为零",
+                                                      "expr": ["eq", ["snd", ["raw"]], 0]}])
     flag = ["eq", ["snd", ["raw"]], ["boolTrue"]]
-    extra = dict(private, raw_type=["pairType", "Plan", "Bool"], feasible=feasible,
-                 value=["if", flag, value, ["add", value, 1]])
+    extra = change("objective", lambda v: ["if", flag, v, ["add", v, 1]], private)
+    extra["raw_type"] = ["pairType", "Plan", "Bool"]
     return [
         ("independently-authored", model, "equivalent"),
         ("private-auxiliary", redundant, "equivalent"),
-        ("objective-increased", dict(model, value=["add", model["value"], 1]), "different"),
-        ("all-plans-excluded", dict(model, feasible=["false"]), "different"),
+        ("objective-increased", change("objective", lambda v: ["add", v, 1]), "different"),
+        ("all-plans-excluded", change("constraint", lambda v: ["false"]), "different"),
         ("extra-private-outcome", extra, "different"),
     ]
 
@@ -54,8 +57,9 @@ def main():
     public = general_terms.contract(pid, basis.rows.problem_dirs()[pid])
     if args.budget_regression:
         model = scenarios[0][1]
-        limited = dict(model, accepts=["and", model["accepts"],
-                       ["not", ["eq", ["field", ["parameter"], "later"], 2]]])
+        limited = dict(model, formulas=[*model["formulas"], {
+            "kind": "input", "meaning": "首期之外的时段数不等于二",
+            "expr": ["not", ["eq", ["field", ["parameter"], "later"], 2]]}])
         candidate = general_terms.compile_model(limited, public)
         for budget, expected in ((1, "unknown"), (2, "different")):
             with patch.dict(os.environ, {"RCO_COUNTEREXAMPLE_BUDGET": str(budget)}):

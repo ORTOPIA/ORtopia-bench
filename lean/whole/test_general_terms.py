@@ -1,3 +1,4 @@
+import copy
 import json
 import os
 import sys
@@ -18,32 +19,7 @@ class WholeModelTerms(unittest.TestCase):
         cls.example = json.loads((Path(__file__).parent / "examples/P0450.json").read_text("utf8"))
 
     def formulas(self):
-        doc = self.example.copy()
-        accepts = doc.pop("accepts")
-        feasible = doc.pop("feasible")
-        value = doc.pop("value")
-        self.assertEqual(accepts[0], "and")
-        meanings = [
-            "Positive leg count",
-            "Positive product count",
-            "Nonnegative arrival probability",
-            "Arrival probability at most one",
-            "Offer-choice probabilities are admissible",
-        ]
-        self.assertEqual(len(meanings), len(accepts) - 1)
-        doc["formulas"] = [
-            {"kind": "input", "meaning": meaning, "expr": part}
-            for meaning, part in zip(meanings, accepts[1:])
-        ]
-        doc["formulas"] += [
-            {
-                "kind": "constraint",
-                "meaning": "Bellman upper bound for every stock and offer",
-                "expr": feasible,
-            },
-            {"kind": "objective", "meaning": "Value at initial stock", "expr": value},
-        ]
-        return doc
+        return copy.deepcopy(self.example)
 
     def test_250_contracts_and_allowed_coordinate_families(self):
         self.assertEqual(len(self.folders), 250)
@@ -51,6 +27,9 @@ class WholeModelTerms(unittest.TestCase):
             with self.subTest(problem=pid):
                 c = ast.contract(pid, folder)
                 self.assertEqual(set(c["roots"]), {"parameter", "input", "plan", "value"})
+                for key, field in c["fields"].items():
+                    mapped = ast.Compiler(c, {"local": {"meaning": field["meaning"]}})
+                    self.assertEqual(mapped.mapping, {"local": key})
                 self.assertNotIn("Contract.Form", c["structures"])
                 self.assertNotIn("Pilot.Finding", c["variants"])
                 self.assertTrue(all(v["owner"] in c["structures"] for v in c["fields"].values()))
@@ -65,13 +44,15 @@ class WholeModelTerms(unittest.TestCase):
 
     def test_formula_sections_and_split_input_compile_identically(self):
         terms = ast.compile_model(self.example, self.public)
-        self.assertEqual(ast.compile_model(self.formulas(), self.public), terms)
+        renamed = self.formulas()
+        renamed["formulas"][-1]["meaning"] = "期初库存下的总估值"
+        self.assertEqual(ast.compile_model(renamed, self.public), terms)
         merged = self.formulas()
         merged["formulas"] = [
             {
                 "kind": "input",
-                "meaning": "All data are admissible",
-                "expr": self.example["accepts"],
+                "meaning": "全部输入条件成立",
+                "expr": ["and", *[row["expr"] for row in merged["formulas"] if row["kind"] == "input"]],
             },
             *merged["formulas"][-2:],
         ]
@@ -115,18 +96,18 @@ class WholeModelTerms(unittest.TestCase):
         original = self.formulas()
         for bad in (
             [],
-            [{"kind": "input", "meaning": "Rule", "expr": 0}],
+            [{"kind": "input", "meaning": "规则", "expr": 0}],
             [{"kind": "objective", "meaning": " ", "expr": 0}],
             [*original["formulas"], original["formulas"][-1]],
             [
-                {"kind": "objective", "meaning": "x", "expr": 1, "id": "q"},
-                {"kind": "input", "meaning": "y", "expr": ["true"], "id": "q"},
+                {"kind": "objective", "meaning": "常数", "expr": 1, "id": "q"},
+                {"kind": "input", "meaning": "条件", "expr": ["true"], "id": "q"},
             ],
         ):
             with self.subTest(bad=bad), self.assertRaises(ast.Invalid):
                 ast.compile_model({**original, "formulas": bad}, self.public)
         with self.assertRaises(ast.Invalid):
-            ast.compile_model({**self.example, "formulas": original["formulas"]}, self.public)
+            ast.compile_model({**self.example, "accepts": ["true"]}, self.public)
 
     def test_checked_bindings_and_safe_generated_names(self):
         drone = ast.contract("P0039", self.folders["P0039"])
@@ -155,7 +136,9 @@ class WholeModelTerms(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ast.Invalid):
                 c.expr(bad, {}, {"parameter", "input", "raw"})
         with self.assertRaises(ast.Invalid):
-            ast.compile_model({**self.example, "accepts": ["raw"]}, self.public)
+            bad_input = self.formulas()
+            bad_input["formulas"][0]["expr"] = ["raw"]
+            ast.compile_model(bad_input, self.public)
 
     def test_parameter_only_sense_and_auxiliary_types(self):
         p = ast.contract("P0448", self.folders["P0448"])
@@ -166,7 +149,7 @@ class WholeModelTerms(unittest.TestCase):
         self.assertIn("ModelJudge.Sense.max", term)
         with self.assertRaises(ast.Invalid):
             c.sense(["if", ["input"], "max", "min"])
-        aux = {**self.example, "raw_type": ["pairType", "Plan", "Nat"], "observe": ["fst", ["raw"]]}
+        aux = {**self.example, "roots": {"raw": "扩展方案", "raw.fst": "原方案"}, "raw_type": ["pairType", "Plan", "Nat"], "observe": ["fst", ["raw"]]}
         self.assertIn("Prod.fst", ast.compile_model(aux, self.public)["observe"])
 
     @unittest.skipUnless(os.environ.get("LEAN_BIN"), "requires Lean 4.8 and compiled mathlib")

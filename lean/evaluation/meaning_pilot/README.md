@@ -6,14 +6,19 @@
 python3 lean/evaluation/meaning_pilot/serve.py --port 8765
 ```
 
-在另一个终端中读取题面和公开字段。将 `P0543` 换成要检查的题号。
+将 `P0543` 替换为题号。在另一终端获取无符号题面，只将 `text` 交给 LLM，让它独立建模并用中文说明各符号和公式的业务含义。
 
 ```bash
 curl http://127.0.0.1:8765/v1/problems/P0543/statement
+```
+
+建模后查询 `coordinates.fields` 中的中文含义和类型。
+
+```bash
 curl http://127.0.0.1:8765/v1/problems/P0543/contract
 ```
 
-让 LLM 根据无符号题面建模，按[AST 格式](../../whole/WHOLE_AST.md)和公开字段生成 `model.json`，用同一题号检查。
+按 [AST 格式](../../whole/WHOLE_AST.md)填写 `roots`、`axes`、`bindings` 和 `formulas`，保存为 `model.json`。用同一题号检查。
 
 ```bash
 curl -H "Content-Type: application/json" --data-binary @model.json http://127.0.0.1:8765/v1/problems/P0543/evaluate

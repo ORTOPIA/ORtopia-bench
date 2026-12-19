@@ -29,8 +29,14 @@ def opposite_direction(pid, folder):
 
 
 def control(sense):
-    return {"version":"whole-model-1", "sense":sense, "raw_type":["pairType","Plan","Value"],
-            "accepts":["true"], "feasible":["false"], "observe":["fst",["raw"]], "value":["snd",["raw"]]}
+    return {"version": "whole-model-1", "sense": sense, "raw_type": ["pairType", "Plan", "Value"],
+            "axes": {}, "bindings": {}, "observe": ["fst", ["raw"]],
+            "roots": {"raw": "方案与申报目标值", "raw.fst": "业务方案", "raw.snd": "申报目标值"},
+            "formulas": [
+                {"kind": "input", "meaning": "允许任意输入", "expr": ["true"]},
+                {"kind": "constraint", "meaning": "排除所有方案", "expr": ["false"]},
+                {"kind": "objective", "meaning": "申报目标值", "expr": ["snd", ["raw"]]},
+            ]}
 
 
 def probe(pid, folder, lean):

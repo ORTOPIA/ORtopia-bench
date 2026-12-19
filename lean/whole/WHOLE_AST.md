@@ -1,63 +1,67 @@
-# 模型 AST 格式 whole-model-1
+# 带中文含义的模型 AST
 
-在评测包根目录导出题面和公开字段。将 `P0543` 换成要检查的题号。
+先用[无符号题面独立建模](../README.zh-CN.md)，由参评者自定义符号。建模完成后运行 `python3 lean/evaluate.py P0543 --schema --out schema.json` 获取该题的字段表。把 `P0543` 换成实际题号。使用 [HTTP 接口](../evaluation/meaning_pilot/README.md)时，字段表位于 `contract` 的 `coordinates` 中。
 
-```bash
-python3 lean/evaluate.py P0543 --input --lang zh --out input.json
-```
+将模型保存为单个 UTF-8 JSON 对象 `model.json`。英文题面也要填写中文含义。完整文件见 [P0543](examples/P0543.json) 和 [P0450](examples/P0450.json)。
 
-按 `input.json` 中的 `coordinates` 编写一份 UTF-8 JSON 对象，保存为 `model.json`。用同一题号运行[单题或批量检查](../README.zh-CN.md)。也可使用[本地 HTTP 接口](../evaluation/meaning_pilot/README.md)。
+## 顶层字段
 
-| 顶层字段 | 含义 |
+| 字段 | 填写要求 |
 |---|---|
-| `version` | 固定字符串 `whole-model-1` |
-| `sense` | `"min"`、`"max"`，或 `["if", 参数条件, 成立时方向, 否则方向]` |
-| `accepts` | 参数与输入必须满足的条件，结果为命题 |
-| `feasible` | 给定参数、输入和内部决策后，所有约束共同定义的可行性命题 |
-| `value` | 候选目标函数在该决策上的值，结果具有本题公开目标值类型 |
-| `raw_type` | 可选。候选的内部决策类型，可以依赖业务参数和输入，默认采用公开 `"Plan"` |
-| `observe` | 可选。从内部决策计算公开业务输出，默认 `["raw"]`。有辅助变量时可在这里投影出去 |
-| `bindings` | 可选。将参评者自选的字段名对应到题目公开坐标 |
+| `version` | 固定为 `"whole-model-1"` |
+| `sense` | `"min"`、`"max"` 或 `["if", 参数条件, 成立时方向, 否则方向]` |
+| `roots` | 必填。用 `raw` 描述整体决策。直接使用 `parameter`、`input` 或元组分量时，也填写相应中文含义 |
+| `axes` | 必填。将本地索引名、集合变量名和其他局部名映射到中文说明，没有时填 `{}` |
+| `bindings` | 必填。每个参数、输入、集合或决策字段都用本地名绑定到中文 `meaning`，没有时填 `{}` |
+| `formulas` | 必填。逐条填写输入条件、约束和目标函数 |
+| `raw_type` | 可选。内部决策类型，默认为 `"Plan"` |
+| `observe` | 可选。将内部决策投影为公开业务决策，默认为 `["raw"]` |
 
-也可以用一个 `formulas` 数组提交每条公式和中文或英文含义，以此替代 `accepts`、`feasible`、`value` 三个字段。每项含 `kind`、`meaning`、`expr`，可选本地唯一的 `id`。所有 `input` 项取合取作为数据域，所有 `constraint` 项取合取作为可行性，两类都允许为空，空合取为真。恰好一项 `objective` 给出目标表达式。例如下面是一段约束及其业务说明。
+### 符号及其含义
 
-```json
-{"kind":"constraint","id":"nonnegative-stock","meaning":"库存不能为负",
- "expr":["le",0,["field",["raw"],"stock"]]}
-```
-
-同一条约束可以拆为多项，也可以在一个 `expr` 内写合取。文字帮助读者复核提交，数学含义由 `expr` 确定。评分始终比较完整模型，提交时无须给出标准答案的公式编号。
-
-公开契约中的 `coordinates.observation` 说明最终比较哪些业务量。记录类型列出具名字段，变体类型列出构造器，乘积类型按顺序列出各分量类型和读取路径。例如 `["snd","fst"]` 表示先取右侧，再取其左侧分量。部分题目还提供原始决策类型 `decision_type`、业务字段的中文别名和可直接复用的坐标转换 AST `observe_from_decision`。例如 P0007 的公开输出第一项是按货物和路径索引的选择量，给定输入不允许的路径按 0 报告，第二项是各弧的启用量。该选择量的 `mask.axes=[0,1]` 表示使用本分量第 0、1 个索引读取输入掩码。P0427 第二个输出按批次与样本的成员关系屏蔽无效坐标。采用不同内部决策表示时，可以据此构建自己的 `observe`。
-
-### 例子
-
-[P0450 完整提交](examples/P0450.json)描述一个有限期收益管理模型。它把航段数量命名为 `channels`、库存上限命名为 `limit`，将二者分别绑定到公开参数 `WholeReference.Parameter.legs` 和公开输入 `WholeReference.Input.capacity`。模型对时期、库存向量和可售商品集合全称量化。每个选择集合下的收入由一项有限求和计算。候选将业务输出定义为其全部价格与常数决策，并在初始库存上计算目标值。该文件可以直接作为 HTTP 请求体提交。
-
-例如下面的子式表示对每个航段 `i`，给定的库存向量 `stock` 在 `i` 上的值不超过输入容量。局部符号 `stock` 由文件中的外层量词引入。
+`schema.json` 中的 `fields` 列出每个字段的中文 `meaning`、可用别名 `aliases` 和类型 `type`。在 `bindings` 中为每个本地名填写相应的中文含义。以下片段来自整数矩阵模型的字段声明。
 
 ```json
-["forall", "i", ["Fin", ["field", ["parameter"], "channels"]],
-  ["le",
-    ["app", ["var", "stock"], ["var", "i"]],
-    ["app", ["field", ["input"], "limit"], ["var", "i"]]]]
+{
+  "roots": {"raw": "待确定的整数矩阵"},
+  "axes": {"i": "矩阵行索引", "j": "矩阵列索引"},
+  "bindings": {
+    "n": {"meaning": "矩阵阶数"},
+    "x": {"meaning": "整数矩阵元素"},
+    "c": {"meaning": "成本系数"}
+  }
+}
 ```
 
-`bindings` 中一个条目可以是公开投影的全名，或者取形如 `{"meaning":"extra periods","owner":"WholeReference.Parameter"}` 的对象。匹配程序对本题已登记的字段名及别名作 Unicode 规范化、忽略大小写和分词标点，仅在目标唯一时自动绑定。需要区别同名字段时可以指定所有者 `owner`。坐标表中的 `aliases` 列出该题可直接匹配的措辞，部分字段含已登记的中文别名。使用明确的 `coordinate` 可以消除歧义。索引换序由参评 AST 中的函数应用、量词或公开输出投影表达。Lean 负责检查投影对应的结构类型、函数的各索引类型和最终公式。两个轴若具有同一 Lean 类型，交换实参可能仍然类型正确，此时其语义由整模命题检验。
+用 `["field", ["raw"], "x"]` 读取本地字段 `x`。`field` 和 `typeField` 均须使用已声明的本地名。只填完整坐标、只给英文名或缺少含义都会被退回。匹配时统一字符宽度、大小写和标点。优先使用字段表中的 `meaning`，也可填写能唯一匹配的已登记中文别名。未匹配或存在歧义时，查看 `submission_feedback` 并澄清相应的 `meaning`。
+
+在 `axes` 中声明所有引入的局部名，包括量词、求和、函数、局部定义及模式分支中的变量。不同含义应使用不同本地名。若有辅助变量，在 `roots` 中说明内部决策及各个直接读取的分量。例如 `["snd", ["fst", ["raw"]]]` 依次读取 `raw`、`raw.fst`、`raw.fst.snd`，分别注明含义。通过 `observe` 指定公开输出，输出结构见 `schema.json` 的 `observation`。如采用其中的 `observe_from_decision`，须将字段替换为本地名，在 `bindings` 中填写中文含义，并在 `axes` 中说明引入的索引。
+
+### 公式及其含义
+
+`formulas` 的每项包含 `kind`、中文 `meaning` 和数学表达式 `expr`，可另填唯一的 `id`。输入条件用 `input`，约束用 `constraint`，目标函数用 `objective`。以下是一条输入条件。
+
+```json
+{"kind":"input","meaning":"矩阵阶数为正","expr":["gt",["field",["parameter"],"n"],0]}
+```
+
+输入条件和约束各自取合取，未提供时对应条件为真。目标函数必须恰好一条。旧稿中的 `accepts`、`feasible` 和 `value` 要改写为相应的公式项，并逐条补充中文含义。
+
+评测器检查中文说明是否齐全，根据字段含义匹配公开坐标，并将表达式自动转换为 Lean 代码。Lean 检查优化方向、输入域及可实现的业务决策与目标值是否与参考模型等价。公式中文说明供读者核对，Lean 不验证自然语言描述与表达式是否语义一致。
 
 ### 表达式与类型
 
-表达式是 JSON 整数或前缀数组。字符串可以作为局部标识、类型名、坐标名或运算符。表达式中不存在可执行的 Lean 或 Python 字符串。整数绝对值上限为 10¹²，实数有理常数使用 `["rat", 分子, 正分母]`。命题常量写 `["true"]`、`["false"]`，布尔值写 `["boolTrue"]`、`["boolFalse"]`。参数、输入和内部决策分别是 `["parameter"]`、`["input"]`、`["raw"]`。
+表达式是 JSON 整数或前缀数组。字符串可以作为局部标识、类型名或运算符。表达式中不存在可执行的 Lean 或 Python 字符串。整数绝对值上限为 10¹²，实数有理常数使用 `["rat", 分子, 正分母]`。命题常量写 `["true"]`、`["false"]`，布尔值写 `["boolTrue"]`、`["boolFalse"]`。参数、输入和内部决策分别是 `["parameter"]`、`["input"]`、`["raw"]`。
 
 | 形式 | 语义 |
 |---|---|
-| `["field", 对象, 本地名或完整坐标]`、`["var", 局部名]`、`["app", 函数, 实参, …]` | 取字段、取局部量、按顺序应用函数 |
+| `["field", 对象, 已声明的本地名]`、`["var", 局部名]`、`["app", 函数, 实参, …]` | 取字段、取局部量、按顺序应用函数 |
 | `["forall" 或 "exists" 或 "lambda", 名, 类型, 主体]` | 全称量词、存在量词或函数。局部名只在主体中有效 |
 | `["sum" 或 "prod", 名, 有限类型, 主体]` | 对整个有限类型求和或求积 |
 | `["sumIn" 或 "prodIn", 名, 元素类型, 有限集合, 主体]` | 对给定有限集合求和或求积 |
 | `["and", 条件1, 条件2, …]`、`["or", …]` | 合取与析取。另有一元 `not` 和二元 `implies`、`iff` |
 | `eq, ne, lt, le, gt, ge, add, sub, mul, min, max, powNat` | 常见二元比较与运算。目标数域由类型确定，如自然数减法按截断减法解释 |
-| `["div", 分子, 非零整数字面量]`、`["divTotal", 分子, 分母]` | 除法。后者显式采用对应 Lean 数域的全定义除法，例如实数除以零取零；有定义域前提的模型可在 `accepts` 或 `feasible` 中声明 |
+| `["div", 分子, 非零整数字面量]`、`["divTotal", 分子, 分母]` | 除法。后者显式采用对应 Lean 数域的全定义除法，例如实数除以零取零；有定义域前提时，在 `formulas` 中用 `input` 或 `constraint` 说明 |
 | `["as", 类型, 项]`、`["cast", 类型, 项]` | 标注类型、按 Lean 已有的强制转换换型 |
 | `["if", 条件, 成立值, 否则值]`、`["let", 名, 类型, 定义, 主体]` | 条件选择、局部命名 |
 | `["tuple", 各字段值…]`、`pair, fst, snd` | 根据预期类型构造记录或元组，构造或拆解二元组 |

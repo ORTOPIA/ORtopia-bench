@@ -12,17 +12,21 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ### 1. 用 Lean 检查数学模型
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v2/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v3/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
 
-全部 250 题都使用 [lean/evaluate.py](lean/evaluate.py)。按[安装说明](lean/README.zh-CN.md)配置环境后，在仓库或评测包根目录运行命令。将两条命令中的 `P0543` 替换为同一个[题号](tools/generators/problem_index.json)。
+配置好 [Lean 环境](lean/README.zh-CN.md)后，在仓库或评测包根目录运行 [lean/evaluate.py](lean/evaluate.py)。全部 250 题都可使用以下流程，请将 `P0543` 统一替换为所选[题号](tools/generators/problem_index.json)。
 
-**导出无符号题面和公开字段。**
+**独立建模。** 只把 `input.json` 的 `statement` 交给 LLM。让它自定义符号，用中文说明集合、索引、参数、决策变量、每条约束和目标函数的业务含义。
 
 ```bash
 python3 lean/evaluate.py P0543 --input --lang zh --out input.json
 ```
 
-**生成数学模型。** 让 LLM 根据 `input.json` 中的 `statement` 建模，使用 `coordinates` 中的字段，按 [AST 规范](lean/whole/WHOLE_AST.md)输出 `whole-model-1` 格式的 JSON 抽象语法树，保存为 `model.json`。
+**生成带中文含义的 AST。** 建模完成后再导出字段表。按 [AST 格式](lean/whole/WHOLE_AST.md)将模型保存为 `model.json`。评测器根据 `bindings` 中的中文 `meaning` 匹配字段，自动将 AST 转为 Lean 代码。
+
+```bash
+python3 lean/evaluate.py P0543 --schema --out schema.json
+```
 
 **运行 Lean 检查。**
 

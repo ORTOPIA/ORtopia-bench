@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from . import basis, general_kernel, general_terms
+from . import basis, general_kernel, general_terms, meanings
 
 
 @lru_cache(maxsize=8)
@@ -36,6 +36,11 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
         if not isinstance(doc, dict):
             return invalid("提交须为 JSON 对象。")
         form = doc.get("version")
+        if form in ("formula-meaning-1", "structured-math-1"):
+            try:
+                meanings.check_legacy(doc)
+            except ValueError as error:
+                return dict(invalid(str(error)), reason_code="missing-business-meaning")
         if form == "structured-math-1":
             from . import supplemental_math
             supplemental_math.check(supplemental_math.read_json(raw))
@@ -58,7 +63,7 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
         issues = [{"local_id": error.local_key, "code": "unresolved-coordinate"}] if error.local_key else []
         return dict(receipt, stage="mapping-unresolved", reason=str(error),
                     submission_feedback={"action": "revise_mapping_text", "summary": str(error), "issues": issues,
-                                         "instruction": "请在 bindings 中注明本地字段对应的公开坐标或唯一别名。"})
+                                         "instruction": "请用本题字段表中唯一的中文含义填写 bindings 对应项的 meaning。"})
     except (ValueError, UnicodeError, RecursionError) as error:
         return invalid(str(error))
 
@@ -97,6 +102,8 @@ def dispatch(pid, raw, lean=None, *, validate_only=False):
     import judge
     from . import native_intake
     previous = _dispatch(pid, raw, lean, validate_only=validate_only)
+    if previous.get("reason_code") == "missing-business-meaning":
+        return previous
     if not validate_only and lean and (pid == "P0029" or previous.get("stage") == "structured-math-received"):
         from . import supplement_certificates
         try:

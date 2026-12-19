@@ -63,9 +63,17 @@ class InterfaceTests(unittest.TestCase):
     def test_invalid_submission_does_not_score(self):
         for tree in [["arbitraryLean","WholeReference.model"],["var","unbound"],
                      ["field",["raw"],"\ud800"]]:
-            self.doc["value"] = tree
+            self.doc["formulas"][-1]["expr"] = tree
             status, reply = self.call("P0450/evaluate", self.doc)
             self.assertEqual((status, reply["stage"], reply["whole"]), (422,"invalid-submission","not-graded"))
+
+    def test_annotations_required_before_proof(self):
+        for section in ("axes", "bindings", "roots", "formulas"):
+            bad = copy.deepcopy(self.doc)
+            bad.pop(section)
+            for method in ("validate", "evaluate"):
+                status, result = self.call("P0450/" + method, bad)
+                self.assertEqual((status, result["stage"]), (422, "invalid-submission"))
 
     def test_all_catalogued_contracts_are_reachable_over_http(self):
         with urlopen(self.url.rstrip("/")) as response:
@@ -87,7 +95,8 @@ class InterfaceTests(unittest.TestCase):
         original["bindings"][key] = {"meaning":"需要澄清的量"}
         status, receipt = self.call("P0450/evaluate", original)
         self.assertEqual((status,receipt["stage"]), (200,"mapping-unresolved"))
-        for revised in (dict(self.doc, sense="max" if self.doc["sense"]=="min" else "min"),
+        for revised in (dict(self.doc, version="formula-meaning-1"),
+                        dict(self.doc, sense="max" if self.doc["sense"]=="min" else "min"),
                         dict(self.doc, bindings={**self.doc["bindings"],other:self.doc["bindings"][key]})):
             status, reply = self.call("P0450/resubmit", {"original":original,"revised":revised,
                                                         "return_token":receipt["return_token"]})
@@ -117,7 +126,7 @@ class InterfaceTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("LEAN_BIN") or shutil.which("lean"), "requires Lean")
     def test_target_type_error_belongs_to_submission(self):
-        self.doc["value"] = ["true"]
+        self.doc["formulas"][-1]["expr"] = ["true"]
         status, reply = self.call("P0450/evaluate", self.doc)
         self.assertEqual((status,reply["stage"],reply["whole"]), (422,"invalid-submission","not-graded"), reply)
 

@@ -1,1 +1,69 @@
-{"version":"whole-model-1","sense":"min","accepts":["gt",["field",["parameter"],"WholeReference.Parameter.nAxis"],0],"feasible":["and",["forall","i0",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["forall","j1",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["eq",["app",["field",["raw"],"WholeReference.Plan.entry"],["var","i0"],["var","j1"]],["app",["field",["raw"],"WholeReference.Plan.entry"],["var","j1"],["var","i0"]]]]],["forall","m0",["Fin",["field",["parameter"],"WholeReference.Parameter.nMeasureRow"]],["eq",["sum","i1",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["sum","j2",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["mul",["app",["field",["input"],"WholeReference.Input.coefficient"],["var","m0"],["var","i1"],["var","j2"]],["cast","Real",["app",["field",["raw"],"WholeReference.Plan.entry"],["var","i1"],["var","j2"]]]]]],["app",["field",["input"],"WholeReference.Input.target"],["var","m0"]]]],["forall","v0",["arrow",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],"Real"],["ge",["sum","i1",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["sum","j2",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["mul",["mul",["app",["var","v0"],["var","i1"]],["cast","Real",["app",["field",["raw"],"WholeReference.Plan.entry"],["var","i1"],["var","j2"]]]],["app",["var","v0"],["var","j2"]]]]],0]],["forall","i0",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["forall","j1",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["forall","k2",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["forall","l3",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["eq",["mul",["app",["field",["raw"],"WholeReference.Plan.entry"],["var","i0"],["var","k2"]],["app",["field",["raw"],"WholeReference.Plan.entry"],["var","j1"],["var","l3"]]],["mul",["app",["field",["raw"],"WholeReference.Plan.entry"],["var","i0"],["var","l3"]],["app",["field",["raw"],"WholeReference.Plan.entry"],["var","j1"],["var","k2"]]]]]]]]],"value":["sum","i0",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["sum","j1",["Fin",["field",["parameter"],"WholeReference.Parameter.nAxis"]],["mul",["app",["field",["input"],"WholeReference.Input.cost"],["var","i0"],["var","j1"]],["cast","Real",["app",["field",["raw"],"WholeReference.Plan.entry"],["var","i0"],["var","j1"]]]]]]}
+{
+  "version": "whole-model-1",
+  "sense": "min",
+  "roots": {
+    "raw": "待确定的整数矩阵"
+  },
+  "axes": {
+    "i0": "矩阵行索引",
+    "j1": "矩阵列索引",
+    "m0": "测量行索引",
+    "i1": "矩阵行索引",
+    "j2": "矩阵列索引",
+    "v0": "检验半正定性的实向量",
+    "k2": "子式第一列",
+    "l3": "子式第二列"
+  },
+  "bindings": {
+    "nAxis": {
+      "meaning": "矩阵阶数"
+    },
+    "entry": {
+      "meaning": "整数矩阵元素"
+    },
+    "nMeasureRow": {
+      "meaning": "测量项数"
+    },
+    "coefficient": {
+      "meaning": "测量权重"
+    },
+    "target": {
+      "meaning": "测量目标值"
+    },
+    "cost": {
+      "meaning": "成本系数"
+    }
+  },
+  "formulas": [
+    {
+      "kind": "input",
+      "meaning": "矩阵阶数为正",
+      "expr": ["gt", ["field", ["parameter"], "nAxis"], 0]
+    },
+    {
+      "kind": "constraint",
+      "meaning": "整数矩阵对称",
+      "expr": ["forall", "i0", ["Fin", ["field", ["parameter"], "nAxis"]], ["forall", "j1", ["Fin", ["field", ["parameter"], "nAxis"]], ["eq", ["app", ["field", ["raw"], "entry"], ["var", "i0"], ["var", "j1"]], ["app", ["field", ["raw"], "entry"], ["var", "j1"], ["var", "i0"]]]]]
+    },
+    {
+      "kind": "constraint",
+      "meaning": "每项线性测量等于指定目标",
+      "expr": ["forall", "m0", ["Fin", ["field", ["parameter"], "nMeasureRow"]], ["eq", ["sum", "i1", ["Fin", ["field", ["parameter"], "nAxis"]], ["sum", "j2", ["Fin", ["field", ["parameter"], "nAxis"]], ["mul", ["app", ["field", ["input"], "coefficient"], ["var", "m0"], ["var", "i1"], ["var", "j2"]], ["cast", "Real", ["app", ["field", ["raw"], "entry"], ["var", "i1"], ["var", "j2"]]]]]], ["app", ["field", ["input"], "target"], ["var", "m0"]]]]
+    },
+    {
+      "kind": "constraint",
+      "meaning": "任意实向量的二次型非负",
+      "expr": ["forall", "v0", ["arrow", ["Fin", ["field", ["parameter"], "nAxis"]], "Real"], ["ge", ["sum", "i1", ["Fin", ["field", ["parameter"], "nAxis"]], ["sum", "j2", ["Fin", ["field", ["parameter"], "nAxis"]], ["mul", ["mul", ["app", ["var", "v0"], ["var", "i1"]], ["cast", "Real", ["app", ["field", ["raw"], "entry"], ["var", "i1"], ["var", "j2"]]]], ["app", ["var", "v0"], ["var", "j2"]]]]], 0]]
+    },
+    {
+      "kind": "constraint",
+      "meaning": "所有二阶子式为零",
+      "expr": ["forall", "i0", ["Fin", ["field", ["parameter"], "nAxis"]], ["forall", "j1", ["Fin", ["field", ["parameter"], "nAxis"]], ["forall", "k2", ["Fin", ["field", ["parameter"], "nAxis"]], ["forall", "l3", ["Fin", ["field", ["parameter"], "nAxis"]], ["eq", ["mul", ["app", ["field", ["raw"], "entry"], ["var", "i0"], ["var", "k2"]], ["app", ["field", ["raw"], "entry"], ["var", "j1"], ["var", "l3"]]], ["mul", ["app", ["field", ["raw"], "entry"], ["var", "i0"], ["var", "l3"]], ["app", ["field", ["raw"], "entry"], ["var", "j1"], ["var", "k2"]]]]]]]]
+    },
+    {
+      "kind": "objective",
+      "meaning": "矩阵所有元素的加权总成本",
+      "expr": ["sum", "i0", ["Fin", ["field", ["parameter"], "nAxis"]], ["sum", "j1", ["Fin", ["field", ["parameter"], "nAxis"]], ["mul", ["app", ["field", ["input"], "cost"], ["var", "i0"], ["var", "j1"]], ["cast", "Real", ["app", ["field", ["raw"], "entry"], ["var", "i0"], ["var", "j1"]]]]]]
+    }
+  ]
+}

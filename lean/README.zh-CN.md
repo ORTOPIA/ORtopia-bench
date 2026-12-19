@@ -6,7 +6,7 @@
 
 ## 配置环境
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v2/ORtopia-Lean.zip)或使用当前仓库。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v3/ORtopia-Lean.zip)或使用当前仓库。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
 
 已有环境时，将 `LEAN_BIN` 设为 Lean 可执行文件的绝对路径，将 `RCO_MATHLIB_ROOT` 设为包含 `lean-toolchain` 和 `.lake/build/lib` 的 mathlib 根目录。首次安装时，先安装 [elan](https://github.com/leanprover/elan) 和 Git，再运行以下 Bash 命令。
 
@@ -36,17 +36,21 @@ python3 lean/evaluate.py --list
 python3 lean/evaluate.py P0543 --input --lang zh --out input.json
 ```
 
-**3. 生成模型 AST。** 将 `input.json` 的 `statement` 字段交给 LLM，让它根据无符号题面建模。输出抽象语法树（AST）时提供 `coordinates` 和 [AST 格式](whole/WHOLE_AST.md)。不要提供参考模型、证明或示例答案。将输出保存为 `model.json`，只保留单个 UTF-8 JSON 对象，去掉 Markdown 代码围栏，文件上限为 128,000 字节。
+**3. 独立建模，再编码。** 只向 LLM 提供 `input.json` 中的 `statement`，让它自定义符号并用中文说明业务含义。先保存建模结果，再运行下面的命令获取字段含义和类型。编码时保持数学模型不变。
 
-| 字段 | 填写内容 |
+```bash
+python3 lean/evaluate.py P0543 --schema --out schema.json
+```
+
+按 [AST 格式](whole/WHOLE_AST.md)生成 `model.json`，保存为单个 UTF-8 JSON 对象，最多 128,000 字节。无论题面语言如何，以下说明都用中文填写。
+
+| 必填字段 | 填写内容 |
 | --- | --- |
-| `version` | 固定为 `"whole-model-1"` |
-| `sense` | 优化方向 |
-| `accepts` | 合法输入条件 |
-| `feasible` | 决策需要满足的全部约束 |
-| `value` | 目标函数表达式 |
-
-自定义字段名时，用 `bindings` 对应到公开字段。引入辅助变量时，用 `raw_type` 声明内部决策类型，用 `observe` 说明如何得到公开业务决策。
+| `version`、`sense` | `"whole-model-1"` 和优化方向 |
+| `roots` | `raw` 描述整个决策，直接使用的输入或元组分量也要注明含义 |
+| `axes` | 每个集合索引和局部变量的含义，无局部量时填 `{}` |
+| `bindings` | 每个本地字段名对应一个含 `meaning` 的对象。按 `schema.json` 的 `fields` 选择匹配的中文含义，无字段时填 `{}` |
+| `formulas` | 逐条给出输入条件、约束和目标函数的 `kind`、中文 `meaning` 与表达式 `expr` |
 
 **4. 运行 Lean 检查。**
 
@@ -54,7 +58,7 @@ python3 lean/evaluate.py P0543 --input --lang zh --out input.json
 python3 lean/evaluate.py P0543 model.json --out verdict.json
 ```
 
-如需单独检查格式，可加 `--validate-only`。正式评测时去掉该选项。
+加 `--validate-only` 可先检查格式和字段映射。若 `stage` 为 `invalid-submission`，按 `reason` 补齐或修正内容。若为 `mapping-unresolved`，检查 `submission_feedback` 指出的字段，按字段表澄清中文含义。去掉该选项后，评测器自动生成 Lean 代码并检查整模等价性。
 
 ## 批量检查
 
@@ -64,7 +68,13 @@ python3 lean/evaluate.py P0543 model.json --out verdict.json
 python3 lean/evaluate.py --export-all inputs --lang zh
 ```
 
-逐题生成 AST，保存到 `submissions/`，文件名与输入目录中的题号文件相同。题号不连续，请保留原文件名。输入和生成的模型分目录存放。
+完成独立建模后，将各题的字段表导出到另一目录。
+
+```bash
+python3 lean/evaluate.py --export-schemas schemas
+```
+
+按相同题号配对字段表与模型，逐题生成带中文含义的 AST，保存到 `submissions/`，文件名与输入目录中的题号文件相同。题号不连续，请保留原文件名。输入和生成的模型分目录存放。
 
 ```bash
 python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json

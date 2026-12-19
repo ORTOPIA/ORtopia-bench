@@ -23,9 +23,13 @@ ERROR_STAGES = {
 def input_bundle(pid, folder, lang):
     name = "problem_statement_plain_CN.md" if lang == "zh" else "problem_statement_plain.md"
     statement = folder / "problem_description/without_symbols" / name
-    contract = judge.public_contract(pid)
     return {"problem": pid, "language": lang, "statement": statement.read_text(encoding="utf-8-sig"),
-            "version": "whole-model-1", "coordinates": contract["coordinates"]}
+            "version": "whole-model-1"}
+
+
+def encoding_schema(pid):
+    """Keep field hints out of the statement seen during independent modeling."""
+    return judge.public_contract(pid)["coordinates"]
 
 
 def evaluate_one(pid, source, lean, validate_only):
@@ -51,7 +55,9 @@ def main():
     parser.add_argument("problem", nargs="?", help="Problem ID, e.g. P0450")
     parser.add_argument("model", nargs="?", type=Path, help="UTF-8 JSON model")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--input", action="store_true", help="Export the plain statement and public coordinates")
+    mode.add_argument("--input", action="store_true", help="Export the plain statement without field hints")
+    mode.add_argument("--schema", action="store_true", help="Export types and Chinese field meanings for encoding")
+    mode.add_argument("--export-schemas", type=Path, metavar="DIR", help="Export all encoding schemas separately")
     mode.add_argument("--export-all", type=Path, metavar="DIR", help="Export all inputs to a new directory")
     mode.add_argument("--list", action="store_true", help="Show the IDs registered for whole-model grading")
     mode.add_argument("--batch", type=Path, metavar="DIR", help="Read DIR/Pxxxx.json for each submitted ID")
@@ -63,10 +69,10 @@ def main():
     parser.add_argument("--out", type=Path, help="Write a JSON receipt instead of printing it")
     args = parser.parse_args()
     folders = judge.problem_folders()
-    catalogue = args.list or args.batch or args.export_all
+    catalogue = args.list or args.batch or args.export_all or args.export_schemas
     if catalogue and args.problem:
         parser.error("Do not combine catalogue operations with a positional problem ID")
-    if (args.input or args.list or args.export_all) and (args.model or args.validate_only):
+    if (args.input or args.list or args.export_all or args.schema or args.export_schemas) and (args.model or args.validate_only):
         parser.error("Use --validate-only with a model or --batch")
     if args.lang and not (args.input or args.export_all):
         parser.error("--lang requires --input or --export-all")
@@ -79,21 +85,27 @@ def main():
     if args.list:
         result = sorted(folders)
         failed = False
-    elif args.export_all:
+    elif args.export_all or args.export_schemas:
+        directory = args.export_all or args.export_schemas
         if args.out:
-            parser.error("--export-all writes one JSON file per problem. Omit --out")
+            parser.error("Bulk export writes one JSON file per problem. Omit --out")
         lang = args.lang or "en"
         try:
-            args.export_all.mkdir(parents=True, exist_ok=False)
+            directory.mkdir(parents=True, exist_ok=False)
             for pid in sorted(folders):
-                bundle = input_bundle(pid, folders[pid], lang)
-                dest = args.export_all / f"{pid}.json"
+                bundle = encoding_schema(pid) if args.export_schemas else input_bundle(pid, folders[pid], lang)
+                dest = directory / f"{pid}.json"
                 with dest.open("x", encoding="utf8") as f:
                     json.dump(bundle, f, ensure_ascii=False, indent=2, allow_nan=False)
                     f.write("\n")
         except OSError as exc:
-            parser.error(f"Use a new writable directory for --export-all ({exc})")
-        result = {"exported": len(folders), "language": lang, "directory": str(args.export_all)}
+            parser.error(f"Use a new writable directory for bulk export ({exc})")
+        result = {"exported": len(folders), "directory": str(directory)}
+        if args.export_all:
+            result["language"] = lang
+        failed = False
+    elif args.schema:
+        result = encoding_schema(args.problem)
         failed = False
     elif args.input:
         result = input_bundle(args.problem, folders[args.problem], args.lang or "en")

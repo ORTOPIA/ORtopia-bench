@@ -61,6 +61,8 @@ def whole_revision(pid, before, after):
         raise ValueError("bindings 必须为对象。")
     def mathematics(doc):
         frozen = {key: val for key, val in doc.items() if key != "bindings"}
+        for group in ("axes", "roots"):
+            frozen[group] = sorted(doc[group])
         if "formulas" in frozen:
             frozen["formulas"] = [{k: v for k, v in row.items() if k != "meaning"}
                                   for row in frozen["formulas"]]
@@ -72,6 +74,10 @@ def whole_revision(pid, before, after):
     changed = [f"/formulas/{i}/meaning"
                for i, (x, y) in enumerate(zip(before.get("formulas", ()), after.get("formulas", ()), strict=True))
                if x["meaning"] != y["meaning"]]
+    for group in ("axes", "roots"):
+        for key in sorted(before[group]):
+            if before[group][key] != after[group][key]:
+                changed.append("/" + group + "/" + key.replace("~", "~0").replace("/", "~1"))
     resolved = {}
     for key in sorted(original.keys() | revised.keys()):
         if key not in revised:
@@ -104,6 +110,8 @@ def resubmit(pid, original_raw, revised_raw, lean, *, verified_return=False):
         revised = judge.unpack(revised_raw)
         if not isinstance(original, dict) or not isinstance(revised, dict):
             raise ValueError("提交须为 JSON 对象。")
+        if original.get("version") != revised.get("version"):
+            return reject(pid, "model-changed", "复交须使用与原稿相同的格式。")
         for raw in (original_raw, revised_raw):
             validation = judge.validate_submission(pid, raw)
             if validation["stage"] not in ("valid-syntax", "mapping-unresolved"):

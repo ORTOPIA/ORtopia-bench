@@ -137,6 +137,10 @@ class NativeTests(unittest.TestCase):
         from unittest.mock import patch
 
         doc, _ = doc_and_point()
+        doc["axes"] = {"P": "路径", "L": "航段"}
+        doc["symbols"][0]["meaning"] = "运输量"
+        doc["formulas"][0]["meaning"] = "按航段加权的运输量"
+        doc["formulas"][1]["meaning"] = "各路径的运输量非负"
         folder = judge.problem_folders()["P0198"]
         self.assertIn(
             "formula-meaning-1",

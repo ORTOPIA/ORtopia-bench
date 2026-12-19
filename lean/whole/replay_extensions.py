@@ -26,11 +26,9 @@ def project(tree):
 
 def cases(pid):
     doc = json.loads((HERE / "examples" / f"{pid}.json").read_bytes())
-    # These fixtures have no private coordinates before the transformation.
-    if set(doc) != {"version", "sense", "accepts", "feasible", "value"}:
-        raise ValueError(f"unexpected fixture layout for {pid}")
     lifted = dict(doc, raw_type=["pairType", "Plan", "Unit"], observe=["fst", ["raw"]],
-                  feasible=project(doc["feasible"]), value=project(doc["value"]))
+                  roots={"raw": "原始方案与辅助变量", "raw.fst": doc["roots"]["raw"]},
+                  formulas=[dict(row, expr=project(row["expr"])) for row in doc["formulas"]])
     reversed_doc = dict(doc, sense={"min": "max", "max": "min"}[doc["sense"]])
     return {"reference": doc, "projection": lifted, "reversed": reversed_doc}
 

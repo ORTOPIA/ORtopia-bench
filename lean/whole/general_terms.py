@@ -9,7 +9,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from . import basis, observation
+from . import basis, meanings, observation
 
 
 class Invalid(ValueError):
@@ -244,6 +244,7 @@ def contract(pid, folder):
     _public_shapes(result)
     _field_aliases(pid, result["fields"])
     result["observation"] = observation.describe(pid, result, folder)
+    meanings.annotate(pid, result["fields"])
     return result
 
 
@@ -401,7 +402,8 @@ def _normal(s):
 
 
 class Compiler:
-    def __init__(self, public, bindings):
+    def __init__(self, public, bindings, *, annotations=None):
+        self.annotations = annotations
         self.public = public
         self.mapping = {}
         self.imports = set()
@@ -489,7 +491,7 @@ class Compiler:
                 raise Invalid("Unknown public record or variant type")
             return "(" + " ".join([name, *(val(a) for a in args[1:])]) + ")"
         if op == "typeField" and len(args) == 2:
-            return self.field(val(args[0]), args[1])
+            return self.field(self.expr(args[0], env, roots, depth + 1, field_base=True), args[1])
         if op == "subtype" and len(args) == 3:
             n, new = self.bind(args[0], env)
             return (
@@ -514,13 +516,20 @@ class Compiler:
             )
         raise Invalid("Unsupported whole-model type operator: " + op)
 
-    def bind(self, key, env):
+    def check_local(self, key):
         _label(key)
+        if self.annotations is not None and key not in self.annotations["axes"]:
+            raise Invalid(f"axes.{key} 缺少该索引、集合或局部量的中文含义。")
+
+    def bind(self, key, env):
+        self.check_local(key)
         var = "v" + str(self.nodes)
         return var, {**env, key: var}
 
     def field(self, base, key):
         _label(key)
+        if self.annotations is not None and key not in self.mapping:
+            raise Invalid(f"bindings.{key}.meaning 缺少该字段的中文含义。")
         name = self.mapping.get(key, key)
         if name not in self.public["fields"]:
             raise Unaligned("Unrecognised public field: " + key)
@@ -542,7 +551,7 @@ class Compiler:
             )
         raise Invalid("Expected min, max, or a parameter-dependent sense conditional")
 
-    def expr(self, t, env, roots, depth=0):
+    def expr(self, t, env, roots, depth=0, *, field_base=False):
         self.visit(depth)
         if type(t) is int and abs(t) <= 10**12:
             return f"({t})"
@@ -561,6 +570,18 @@ class Compiler:
 
         if op in IMPORTS:
             self.imports.add(IMPORTS[op])
+        # Records are described field by field. A bare scalar, function or
+        # tuple projection has no named field, so require its own description.
+        if self.annotations is not None and not field_base:
+            path = []
+            node = t
+            while isinstance(node, list) and len(node) == 2 and node[0] in ("fst", "snd"):
+                path.append(node[0])
+                node = node[1]
+            if isinstance(node, list) and len(node) == 1 and isinstance(node[0], str) and node[0] in ROOTS:
+                key = ".".join([node[0], *reversed(path)])
+                if key not in self.annotations["roots"]:
+                    raise Invalid(f"roots.{key} 缺少该量的中文含义。")
         if op in ROOTS and not args:
             if op not in roots:
                 raise Invalid("This expression cannot read " + op)
@@ -573,7 +594,7 @@ class Compiler:
                 raise Invalid("Unbound local variable: " + name)
             return env[name]
         if op == "field" and len(args) == 2:
-            return self.field(val(args[0]), args[1])
+            return self.field(self.expr(args[0], env, roots, depth + 1, field_base=True), args[1])
         if op == "app" and 2 <= len(args) <= 32:
             return call(val(args[0]), map(val, args[1:]))
         if (
@@ -646,6 +667,8 @@ class Compiler:
                 if ctor not in self.public["constructors"]:
                     raise Invalid("Unknown public variant constructor")
                 names = [_label(k) for k in branch[1]]
+                for key in names:
+                    self.check_local(key)
                 if len(set(names)) != len(names) or len(names) > 32:
                     raise Invalid("Invalid constructor pattern bindings")
                 self.visit(depth)
@@ -787,15 +810,17 @@ def _formula_sections(formulas):
 def compile_model(doc, public):
     if not isinstance(doc, dict) or doc.get("version") != "whole-model-1":
         raise Invalid("Expected whole-model-1")
-    if "formulas" in doc:
-        if doc.keys() & {"accepts", "feasible", "value"}:
-            raise Invalid("Use either formulas or the three expression sections")
-        doc = dict(doc)
-        doc.update(_formula_sections(doc.pop("formulas")))
+    try:
+        meanings.check_whole(doc)
+    except ValueError as exc:
+        raise Invalid(str(exc)) from exc
+    annotations = {"axes": doc["axes"], "roots": doc["roots"]}
+    doc = {k: v for k, v in doc.items() if k not in annotations}
+    doc.update(_formula_sections(doc.pop("formulas")))
     required = {"version", "sense", "accepts", "feasible", "value"}
     if not required <= doc.keys() or doc.keys() - required - {"observe", "bindings", "raw_type"}:
         raise Invalid("Unexpected or missing whole-model fields")
-    c = Compiler(public, doc.get("bindings", {}))
+    c = Compiler(public, doc["bindings"], annotations=annotations)
     roots = set(ROOTS)
     return {
         "accepts": c.expr(doc["accepts"], {}, {"parameter", "input"}),

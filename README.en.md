@@ -12,17 +12,21 @@ ORtopia-bench also includes two classes of problems that conventional mathematic
 
 ### 1. Check a mathematical model with Lean
 
-[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v2/ORtopia-Lean.zip) · [Setup and batch grading](lean/README.md) · [AST format](lean/whole/WHOLE_AST.md)
+[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v3/ORtopia-Lean.zip) · [Setup and batch grading](lean/README.md) · [AST format](lean/whole/WHOLE_AST.md)
 
-Use [lean/evaluate.py](lean/evaluate.py) to check a model for any of the 250 problems. After [setting up Lean](lean/README.md), run the commands from the repository or extracted package root. Replace `P0543` with the same [problem ID](tools/generators/problem_index.json) in both commands.
+After [setting up Lean](lean/README.md), run [lean/evaluate.py](lean/evaluate.py) from the repository or extracted package root. For any of the 250 problems, replace `P0543` throughout with your [problem ID](tools/generators/problem_index.json).
 
-**Export the plain statement and public fields.**
+**Formulate the model independently.** Give the LLM only the `statement` in `input.json`. Ask it to choose its own symbols and describe each set, index, parameter, decision variable, constraint and objective in Chinese.
 
 ```bash
 python3 lean/evaluate.py P0543 --input --lang en --out input.json
 ```
 
-**Generate the model.** Give the LLM the `statement` from `input.json`. Ask it to encode the mathematical model as a JSON abstract syntax tree using `coordinates` and the [whole-model-1 format](lean/whole/WHOLE_AST.md). Save the output as `model.json`.
+**Encode the model.** Once the formulation is complete, export the field dictionary. Save the [annotated JSON AST](lean/whole/WHOLE_AST.md) as `model.json`. The evaluator matches fields by their Chinese `meaning` in `bindings` and translates the AST into Lean automatically.
+
+```bash
+python3 lean/evaluate.py P0543 --schema --out schema.json
+```
 
 **Check the model with Lean.**
 
