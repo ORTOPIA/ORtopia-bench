@@ -2,7 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Registered problems](whole/readiness.json) · [P0450 AST](whole/examples/P0450.json) · [P0543 AST](whole/examples/P0543.json)
 
-All 250 problems accept new `whole-model-1` JSON submissions. Use the [Lean download](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) or the current repository. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. The separate dataset downloads predate this evaluator. No API key or external grading service is needed.
+All 250 problems accept new `whole-model-1` JSON submissions. Use the [evaluation kit](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip) or the current repository. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. The separate dataset downloads predate this evaluator. No API key or external grading service is needed.
+
+Use [evaluate.py](evaluate.py) for both single and batch grading. It exports inputs and checks JSON. Generate the AST with your own LLM between those steps. [general_terms.py](whole/general_terms.py) reads the expressions and [general_kernel.py](whole/general_kernel.py) runs the proof checks. For solver replay use the [separate guide](../tools/README.md).
 
 ## Check the installation
 
@@ -65,7 +67,7 @@ Use prefix arrays. For example, `["le", 0, ["field", ["input"], "traffic"]]` req
 
 ## Batch evaluation and results
 
-For a full run, export all 250 inputs to a new directory. Each file contains just the ID, language, plain statement, format version and public coordinates. Have the LLM generate an AST per input and save it separately as `submissions/Pxxxx.json`.
+For a full run, export all 250 inputs to a new directory. Preserve the exported IDs, which are nonconsecutive. Each file contains just the ID, language, plain statement, format version and public coordinates. Have the LLM generate an AST per input and save it separately as `submissions/Pxxxx.json`.
 
 ```bash
 python3 lean/evaluate.py --export-all inputs --lang en
@@ -81,7 +83,7 @@ For a partial run, place one submission per ID in a directory, named `P0007.json
 python3 lean/evaluate.py --batch submissions --out results.json
 ```
 
-The report covers the submitted files matching `Pxxxx.json`. It gives counts by `whole` and `stage`, the IDs with evaluator errors, and every receipt. Unregistered IDs stop the batch before grading. The `missing` array lists IDs absent from the full 250-problem catalogue. They are excluded from the receipt counts.
+The report covers the submitted files matching `Pxxxx.json`. It gives counts by `whole` and `stage`, the IDs with evaluator errors, and every receipt. Unregistered IDs stop the batch before grading. The `missing` array lists catalogue IDs that have no submission. They are excluded from the receipt counts.
 
 | `whole` | Interpretation |
 | --- | --- |

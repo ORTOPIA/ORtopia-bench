@@ -2,7 +2,9 @@
 
 [English](README.md) · **简体中文** · [逐题评测依据](whole/PROBLEMS.md) · [AST 语法](whole/WHOLE_AST.md)
 
-全部 250 题均可通过 `whole-model-1` 接口自动评测新生成的 JSON 模型。[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
+全部 250 题均可通过 `whole-model-1` 接口自动评测新生成的 JSON 模型。[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
+
+单题和批量评测都用 [evaluate.py](evaluate.py)。它负责导出输入和检查 JSON，中间的 AST 由你使用的 LLM 生成。[general_terms.py](whole/general_terms.py) 解析模型表达式，[general_kernel.py](whole/general_kernel.py) 调用 Lean 核验证明。求解代码回放请参阅[端到端求解指南](../tools/README.zh-CN.md)。
 
 ## 一、检查环境
 
@@ -61,7 +63,7 @@ python3 lean/evaluate.py P0450 model.json --out verdict.json
 
 ## 三、批量检查和阅读结果
 
-完整评测时，先将 250 道题的输入导出到新目录。每份输入只包含题号、语言、无符号题面、格式版本和公开字段。用 LLM 逐题生成 AST，并将结果按 `submissions/Pxxxx.json` 保存。将输入和模型分开存放。
+完整评测时，先将 250 道题的输入导出到新目录。题号不连续，请保留导出文件的题号。每份输入只包含题号、语言、无符号题面、格式版本和公开字段。用 LLM 逐题生成 AST，并将结果按 `submissions/Pxxxx.json` 保存。将输入和模型分开存放。
 
 ```bash
 python3 lean/evaluate.py --export-all inputs --lang zh

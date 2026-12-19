@@ -1,6 +1,14 @@
 # 整模参评格式 whole-model-1
 
-先从 `GET /v1/problems/{题号}/contract` 取得该题的参数、输入、公开决策和目标值类型，以及可引用的字段。将一份 UTF-8 JSON 对象提交至 `POST /v1/problems/{题号}/evaluate`。题号由 URL 确定。每个候选独立定义自己的数据域、可行性、业务输出和目标值，一次提交可以覆盖任意数量的约束。
+可以直接在仓库或评测包根目录使用本地命令。第一条导出无符号题面和公开字段。第二条另存包含评测范围的完整契约，供评测者核对。第三条用[随附的 P0543 模型](examples/P0543.json)检查环境。评测自己的模型时，把示例路径换成生成的 UTF-8 JSON 文件。
+
+```bash
+python3 lean/evaluate.py P0543 --input --lang zh --out input.json
+python3 lean/evaluation/meaning_pilot/judge.py P0543 --contract > contract.json
+python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json
+```
+
+也可通过[本地 HTTP 接口](../evaluation/meaning_pilot/README.md)使用 `GET /v1/problems/{题号}/contract` 读取字段，使用 `POST /v1/problems/{题号}/evaluate` 评测同一份 JSON。每个候选独立定义自己的数据域、可行性、业务输出和目标值，一次提交可以覆盖任意数量的约束。
 
 | 顶层字段 | 含义 |
 |---|---|

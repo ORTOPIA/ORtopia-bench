@@ -10,36 +10,52 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ## 如何评测
 
-通过[题号索引](tools/generators/problem_index.json)找到题目目录。请分开进行两项实验，每次只向大语言模型（LLM）提供该实验指定的输入。
+[下载评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip) · [建模环境配置](lean/README.zh-CN.md) · [求解代码与检查器](tools/README.zh-CN.md) · [题号索引](tools/generators/problem_index.json)
+
+评测包包含 **250 题的建模评测**和 **P0543 的小实例求解演示**。也可使用当前仓库。解压后在含有 `lean/` 和 `tools/` 的根目录运行命令，使用 Python 3.10 或更高版本。两项实验分别准备输入，评测脚本在本地运行，不调用 LLM。
+
+| 实验 | 给 LLM 的输入 | LLM 需要返回 | 评测代码 |
+| --- | --- | --- | --- |
+| 数学建模有效重构 | 无符号题面，输出 AST 时提供公开字段与类型 | 描述整个数学模型的 JSON 抽象语法树（AST） | [lean/evaluate.py](lean/evaluate.py) |
+| 端到端求解 | 有符号题面和同一个实例的完整数据 | 求解代码、解和目标值 | [tools/evaluate_solution.py](tools/evaluate_solution.py) |
 
 ### 1. 数学建模有效重构实验
 
-1. 将 `problem_description/without_symbols/` 中的**无符号题面**交给 LLM，让它根据自然语言描述建立数学模型。
-2. 让 LLM 用**抽象语法树**（AST）表示模型的目标函数和约束，注明优化方向、决策变量及各符号和索引的含义。
-3. 评测程序根据题号匹配参考模型，并用 [Lean](lean/) 自动验证 LLM 生成的模型是否为参考模型的有效重构。两个模型的优化方向必须一致，且对任意合法输入，两者能实现的业务决策及其对应的目标值都必须相同。
-
-**本地自动评测** · [下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) · [环境配置和批量评测](lean/README.zh-CN.md)
-
-通用 JSON 整模检查覆盖**全部 250 题**。解压后，在根目录运行以下命令，导出无符号题面和公开字段。将 LLM 生成的 AST 保存为 `model.json`，再用同一题号检查。
+按[安装指南](lean/README.zh-CN.md)配置 Lean 4.8.0 和 mathlib v4.8.0。先用[随附的 P0543 模型](lean/whole/examples/P0543.json)自测。第一条只检查格式，第二条实际运行 Lean，应返回 `"stage": "lean"` 和 `"whole": "equivalent"`。
 
 ```bash
-python3 lean/evaluate.py P0450 --input --lang zh --out input.json
-python3 lean/evaluate.py P0450 model.json --out verdict.json
+python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json --validate-only
+python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json
 ```
 
-完整评测时，用 `--export-all inputs --lang zh` 导出 250 份输入。将生成的 AST 按题号保存到 `submissions/`，运行 `python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json`。
+**评测自己的模型**时，先导出一道题，也可以一次导出 250 道题到新目录 `inputs/`。
 
-读取 `verdict.json` 的 `whole` 字段。只有 `equivalent` 表示已证等价，`unknown` 表示未判定。
+```bash
+python3 lean/evaluate.py P0543 --input --lang zh --out input.json
+python3 lean/evaluate.py --export-all inputs --lang zh
+```
 
-新增的 44 题（P0500–P0543）按各题的 [`reference_scope`](lean/whole/readiness.json) 核验。该字段说明检查范围、假设和两个模型共用的数学算子。P0502 只检查给定状态和续值下的一步 Bellman 递推，不覆盖无限期总和或四小时仿真。
+让 LLM 根据 `statement` 建模，按 `coordinates` 和 [AST 语法](lean/whole/WHOLE_AST.md)输出 `whole-model-1` JSON。不要提供参考模型或示例答案。单题保存为 `model.json`，全量评测按导出的题号保存为 `submissions/Pxxxx.json`。题号不连续。根据评测范围任选一条命令。
 
-原有的[证明回放工具](lean/README.zh-CN.md)仍可用于 20 题的重构证书（P0500–P0519）和 24 题的已登记证明（P0520–P0543）。检查新生成的 AST 请使用上面的 JSON 评测命令。
+```bash
+python3 lean/evaluate.py P0543 model.json --out verdict.json
+python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json
+```
+
+Lean 核对优化方向、合法输入域，以及任意合法输入下可实现的业务决策和对应目标值。以[逐题评测范围](lean/whole/readiness.json)为准，例如 P0502 仅检查一步 Bellman 递推。只有 `equivalent` 表示已证等价，`different` 表示已证不等价，`unknown` 表示未判定。批量结果见 `whole_counts`、`stage_counts` 和 `evaluator_errors`。只评部分题时去掉 `--require-all`，`missing` 会列出缺交题号。
 
 ### 2. 端到端求解实验
 
-1. 将 `problem_description/with_symbols/` 中的**有符号题面**和 `data_instances/` 下选定实例的完整数据交给 LLM，让它编写并运行求解代码，输出**求解代码、解和目标值**。
-2. 评测程序在同一实例上自动回放求解代码。独立检查器验证回放得到的解是否满足所有约束，并重新计算目标值。
-3. 对通过可行性检查的解，评测程序将复算的目标值与同一实例的已知最优值比较，计算相对差距 **Gap**。
+在独立环境中安装示例依赖，用[示例求解代码](tools/examples/solve_p0543.py)在 P0543 的小实例 I001 上回放并验解。请为 `--solution` 指定新文件名。
+
+```bash
+python3 -m pip install "numpy>=2,<3"
+python3 tools/evaluate_solution.py P0543 small I001 --solver tools/examples/solve_p0543.py --solution answer.json
+```
+
+[题内检查器](optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%EF%BC%88UTD-24%EF%BC%89_2022/solver_code/check_feasibility.py)应返回 `passed=true`，复算目标值 `objective=-2290`，公开最优值 `optimum=-2290`，相对差距 `gap=0`。
+
+正式实验使用 `problem_description/with_symbols/` 下的题面和 `data_instances/<档位>/<实例号>/` 中的完整数据。用已审阅的单文件 Python 程序替换 `--solver` 后的路径，或省略 `--solver` 直接检查已有解。回放会执行代码，请在隔离环境中运行。支持范围和输出格式由各题检查器决定，详见[求解指南](tools/README.zh-CN.md)。
 
 ## 分级下载
 

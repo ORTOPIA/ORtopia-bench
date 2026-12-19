@@ -10,36 +10,52 @@ ORtopia-bench also includes two classes of problems that conventional mathematic
 
 ## How to evaluate a model
 
-Use the [problem index](tools/generators/problem_index.json) to locate a problem directory. Run the two experiments separately. Give the large language model (LLM) only the inputs specified for each experiment.
+[Download the evaluation kit](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip) · [Lean setup](lean/README.md) · [Solver and checker guide](tools/README.md) · [Problem index](tools/generators/problem_index.json)
+
+The kit includes **model evaluation for all 250 problems** and **one small solving example for P0543**. You can also use the current repository. Run the commands from the directory containing `lean/` and `tools/` with Python 3.10 or newer. Keep the two experiments separate. The evaluators run locally and do not call an LLM.
+
+| Experiment | Input to the LLM | Required output | Evaluator |
+| --- | --- | --- | --- |
+| Valid reformulation | Plain statement without mathematical notation, plus public fields and types for encoding | A JSON abstract syntax tree (AST) for the entire model | [lean/evaluate.py](lean/evaluate.py) |
+| End-to-end solving | Statement with mathematical notation and complete data for one instance | Solver code, solution and objective value | [tools/evaluate_solution.py](tools/evaluate_solution.py) |
 
 ### 1. Valid reformulation of the mathematical model
 
-1. Give the LLM the **plain-language statement without mathematical notation** from `problem_description/without_symbols/` and ask it to formulate the optimization problem.
-2. Ask the LLM to represent the objective and constraints as **abstract syntax trees (ASTs)** and specify the optimization direction, decision variables and meanings of symbols and indices.
-3. The evaluator selects the reference model by problem ID and uses [Lean](lean/) to automatically check whether the LLM’s formulation is a valid reformulation. Both must optimize in the same direction and admit the same pairs of feasible business decisions and objective values for every valid input.
-
-**Local evaluation** · [Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) · [Setup and batch evaluation](lean/README.md)
-
-The whole-model JSON grader covers **all 250 problems**. From the extracted directory, export the plain statement and public fields. Save the LLM's AST as `model.json`, then check it with the same problem ID.
+Follow the [setup guide](lean/README.md) for Lean 4.8.0 and mathlib v4.8.0. Try the [included P0543 model](lean/whole/examples/P0543.json). The first command checks syntax only. The second runs Lean and should return `"stage": "lean"` and `"whole": "equivalent"`.
 
 ```bash
-python3 lean/evaluate.py P0450 --input --lang en --out input.json
-python3 lean/evaluate.py P0450 model.json --out verdict.json
+python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json --validate-only
+python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json
 ```
 
-For a full run, use `--export-all inputs --lang en` to export all 250 inputs. Save each generated AST under its problem ID in `submissions/`, then run `python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json`.
+**To evaluate your own models**, export a single input or all 250 inputs into a new directory.
 
-Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence. An `unknown` result is inconclusive.
+```bash
+python3 lean/evaluate.py P0543 --input --lang en --out input.json
+python3 lean/evaluate.py --export-all inputs --lang en
+```
 
-For the 44 newly covered problems (P0500–P0543), check each problem’s [`reference_scope`](lean/whole/readiness.json) for the assumptions and mathematical operators shared by both models. P0502 covers one Bellman step for a given state and continuation value. It does not verify the infinite-horizon sum or the four-hour simulation.
+Ask the LLM to formulate the problem from `statement` and encode it using `coordinates` and the [AST syntax](lean/whole/WHOLE_AST.md). Withhold reference models and example answers. Save the generated `whole-model-1` JSON as `model.json` for a single problem or as `submissions/Pxxxx.json` for each exported ID. IDs are nonconsecutive. Choose the corresponding command.
 
-The original [proof replay tools](lean/README.md) still support reformulation certificates for 20 problems (P0500–P0519) and registered proofs for 24 problems (P0520–P0543). Use the JSON grader above to check a new AST.
+```bash
+python3 lean/evaluate.py P0543 model.json --out verdict.json
+python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json
+```
+
+Lean checks the optimization direction, valid input domain and attainable pairs of public decisions and objective values on every valid input. See the [problem-specific scope](lean/whole/readiness.json). For instance, P0502 covers one Bellman step. Only `equivalent` certifies equivalence. `different` refutes it and `unknown` is inconclusive. Inspect `whole_counts`, `stage_counts` and `evaluator_errors` in the batch report. Omit `--require-all` for partial runs and check `missing` for absent IDs.
 
 ### 2. End-to-end problem solving
 
-1. Give the LLM the **statement with mathematical notation** from `problem_description/with_symbols/` and all files for one instance under `data_instances/`. Ask it to write and run the solver, then return the **solver code, solution and objective value**.
-2. The evaluator automatically reruns the generated code on the same instance. An independent checker verifies that the resulting solution satisfies all constraints and recomputes its objective value.
-3. For each feasible solution, the evaluator compares the recomputed objective value with the known optimum for that instance to calculate the relative **Gap**.
+Install the demo dependency in an isolated environment. Replay the [example solver](tools/examples/solve_p0543.py) on P0543 small instance I001 and check the result. Use a new filename for `--solution`.
+
+```bash
+python3 -m pip install "numpy>=2,<3"
+python3 tools/evaluate_solution.py P0543 small I001 --solver tools/examples/solve_p0543.py --solution answer.json
+```
+
+The [problem checker](optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%EF%BC%88UTD-24%EF%BC%89_2022/solver_code/check_feasibility.py) should return `passed=true`. Expect the recomputed objective `objective=-2290`, the published optimum `optimum=-2290` and a relative gap of zero.
+
+For an experiment, use the statement under `problem_description/with_symbols/` and every file under `data_instances/<tier>/<case>/`. Replace the example with a reviewed single-file Python solver, or omit `--solver` to check an existing solution. Replay executes code. Use an isolated environment. Each problem checker determines the supported instances and solution format. See the [solver guide](tools/README.md).
 
 ## Downloads
 
