@@ -1,0 +1,151 @@
+"""Check native decisions for P0523 on the registered input."""
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+from fractions import Fraction as F
+from decimal import Decimal
+
+PROBLEM_ID = "P0523"
+SOLVER = Path(__file__).resolve().parents[1] / "solver_code"
+
+
+def _read(path):
+    def unique(pairs):
+        values = dict(pairs)
+        if len(values) != len(pairs):
+            raise ValueError("Duplicate JSON property")
+        return values
+
+    def invalid(value):
+        raise ValueError("Invalid JSON number " + value)
+
+    def finite(value):
+        x = float(value)
+        if not math.isfinite(x):
+            raise ValueError("Nonfinite number")
+        return x
+
+    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique,
+                      parse_constant=invalid, parse_float=Decimal)
+
+
+def _candidate(instance, solution):
+    raw = _read(solution)
+    if type(raw) is not dict:
+        raise ValueError("Expected a submission object")
+    digest = hashlib.sha256(instance.read_bytes()).hexdigest()
+    if raw.get("instance_sha256", digest) != digest or raw.get("problem_id", PROBLEM_ID) != PROBLEM_ID:
+        raise ValueError("Wrong problem or instance identity")
+    if not any(key in raw for key in ("schema_version", "contract_sha256", "representation", "template")):
+        return raw, False
+    fields = {"schema_version", "problem_id", "instance_sha256", "decisions"}
+    if raw.get("schema_version") == "benchmark.template.v1":
+        if not fields <= raw.keys() <= fields | {"instructions"}:
+            raise ValueError("Fill the template and remove its blank marker")
+    else:
+        raise ValueError("Supply native decisions or a completed benchmark.template.v1")
+    if type(raw["decisions"]) is not dict or not raw["decisions"]:
+        raise ValueError("Missing decision object")
+    return raw["decisions"], True
+
+
+def check(pid, instance, solution, scratch):
+    if pid != PROBLEM_ID:
+        raise ValueError("Wrong problem")
+    if not __debug__:
+        raise RuntimeError("Enable Python assertions for mathematical verification")
+    try:
+        row, wrapped = _candidate(instance, solution)
+        report = _verify(instance, solution, scratch, row, wrapped)
+        if type(report) is not dict or type(report.get("passed")) is not bool:
+            raise RuntimeError("Mathematical checker gave no verdict")
+        return {**report, "problem_id": pid}
+    except (OSError, ImportError) as exc:
+        return {"passed": None, "problem_id": pid, "category": "check_error",
+                "reason": f"{type(exc).__name__}: {exc}"}
+    except (ValueError, KeyError, TypeError, ArithmeticError, IndexError, AttributeError, AssertionError) as exc:
+        return {"passed": False, "problem_id": pid, "error": f"{type(exc).__name__}: {exc}"}
+
+
+def _verify(ipath, spath, scratch, row, wrapped):
+    from grid_check import original, verify_grid
+    METHODS = SOLVER / "methods"
+    data = _read(ipath)
+    signed = hashlib.sha256(ipath.read_bytes()).hexdigest()
+    if wrapped:
+        if row.keys() != {"instance_id", "objective_value", "variables", "reference_evaluation"}:
+            raise ValueError("Missing or unexpected decisions")
+        payload = {"instance_sha256": signed}
+    else:
+        payload = row
+    signed=payload.get('instance_sha256',payload.get('solver_metadata',{}).get('instance_sha256'))
+    if signed!=hashlib.sha256(ipath.read_bytes()).hexdigest():
+        raise ValueError('Input fingerprint mismatch')
+    if 'original_optimum_certificate' in payload and 'reference_policy' in payload:
+        verified=original.audit_case(payload,ipath)
+        return dict(passed=True,target='continuous',**verified)
+    if 'selected_index' in payload and 'original_feasible_policy' in payload:
+        if payload['instance_id']!=data['metadata']['instance_id']:
+            raise ValueError('Incorrect instance identifier')
+        return dict(passed=True,target='grid',**verify_grid(ipath,payload))
+    if 'verified_feasible_coordinates' in payload and 'native_coordinates' in payload:
+        levels=tuple(F(payload['verified_feasible_coordinates'][key]) for key in ('q','Q','S'))
+        q,Q,S=levels
+        if payload['instance_id']!=data['metadata']['instance_id'] or not (0<q<=Q<S<=F(data['M']) and q<=F(data['u']) and S-Q<=F(data['d'])):
+            raise ValueError('Invalid continuous native policy')
+        original.mp.dps=original.iv.dps=85
+        value,exact=original.cost_from_ode(data,levels)
+        lo,hi=map(F,payload['verified_original_cost_interval'])
+        if not (lo<=exact<=hi if exact is not None else original.interval(lo)<=value<=original.interval(hi)):
+            raise ValueError('Native policy cost disagrees with the original boundary equations')
+        if hi-lo>F(1,10**12):
+            raise ValueError('Native policy cost interval is too wide')
+        return dict(passed=True,target='continuous',verification_scope='feasibility and cost of the corrected native policy')
+    if payload.get('template') or row['instance_id']!=data['metadata']['instance_id']:
+        raise ValueError('Instance identifier or submission state is invalid')
+    e=row['reference_evaluation']
+    scope=e['value_scope']
+    vals=e['value']
+    variables=row['variables']
+    policy={name:str(variables[name]) for name in ('q','Q','S')}
+    q,Q,S=(F(policy[name]) for name in ('q','Q','S'))
+    if not (0<q<=Q<S<=F(data['M']) and q<=F(data['u']) and S-Q<=F(data['d'])):
+        raise ValueError('Proposed band violates an original capacity or adjustment limit')
+    lo,hi=map(F,vals['interval'])
+    original.mp.dps=original.iv.dps=85
+    enclosed,exact=original.cost_from_ode(data,(q,Q,S))
+    if not (lo<=exact<=hi if exact is not None else original.interval(lo)<=enclosed<=original.interval(hi)):
+        raise ValueError('Proposed cost fails the original boundary-value equations')
+    if hi-lo>F(1,10**12):
+        raise ValueError('The submitted policy-cost interval must have width at most 1e-12')
+    scalar=row.get('objective_value')
+    if scalar is not None and abs(F(scalar)-(lo+hi)/2)>F(1,10**12):
+        raise ValueError('Scalar objective disagrees with the verified policy cost')
+    if scope=='grid':
+        if e['value_type']!='grid_optimal_cost_interval' or row.get('status','OPTIMAL_POLICY')!='OPTIMAL_POLICY':
+            raise ValueError('Inconsistent grid status or objective tag')
+        result=verify_grid(ipath,dict(instance_sha256=signed,selected_index=variables['grid_index'],
+                           original_feasible_policy=policy,original_policy_cost_interval=vals['interval']))
+        return dict(passed=True,target=scope,**result)
+    if scope!='continuous' or e['value_type']!='continuous_policy_cost_interval':
+        raise ValueError('Unknown model scope or objective type')
+    flag=row.get('status','EPSILON_OPTIMAL')
+    if flag not in ('EPSILON_OPTIMAL','OPTIMAL'):
+        raise ValueError('Unknown continuous optimality claim')
+    lower,upper=vals['continuous_optimum_interval']
+    cert=row.get('certificate')
+    if cert is None:
+        # A compact submission may omit a root box. Build a new one from
+        # the original inputs, then verify the submitted policy against it.
+        sys.path.insert(0,str(METHODS/'continuous'))
+        from band_math.solve import solve
+        cert=solve(data)['original_optimum_certificate']
+    candidate=dict(instance_id=row['instance_id'],instance_sha256=signed,variables=policy,
+                   reference_policy=policy,reference_cost_interval=vals['interval'],
+                   original_lower_bound=lower,original_upper_bound=upper,optimal_policy_gap_upper=vals['absolute_gap_upper'],
+                   original_optimum_certificate=cert,global_optimum_proved=flag=='OPTIMAL',status=flag,
+                   objective_value=float((lo+hi)/2))
+    checked=original.audit_case(candidate,ipath)
+    return dict(passed=True,target=scope,**checked)
