@@ -1,0 +1,18 @@
+{
+  "filename": "data.npz",
+  "size": 136823467,
+  "sha256": "9cb72e07df72ed6d6d2f1db36dbb4ea44b5247a55101be1ac4ff954574f7f2fc",
+  "join": "binary_concatenation_in_listed_order",
+  "parts": [
+    {
+      "name": "data.npz.part0001",
+      "size": 83886080,
+      "sha256": "ab1df62406fc893dfdc009db7d456e4204a854ea17191965f91e99802ae68976"
+    },
+    {
+      "name": "data.npz.part0002",
+      "size": 52937387,
+      "sha256": "40b7cc0f15c1cb64ff2c5feb7f0fc1b453fba936ccdba50828d11f8db87061a8"
+    }
+  ]
+}
