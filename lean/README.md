@@ -2,9 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Registered problems](whole/readiness.json) · [P0450 AST](whole/examples/P0450.json) · [P0543 AST](whole/examples/P0543.json)
 
-All 250 problems accept new `whole-model-1` JSON submissions. Use the [evaluation kit](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip) or the current repository. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. The separate dataset downloads predate this evaluator. No API key or external grading service is needed.
+All 250 problems accept new `whole-model-1` JSON submissions. Use the [Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) or the current repository. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. The separate dataset downloads predate this evaluator. No API key or external grading service is needed.
 
-Use [evaluate.py](evaluate.py) for both single and batch grading. It exports inputs and checks JSON. Generate the AST with your own LLM between those steps. [general_terms.py](whole/general_terms.py) reads the expressions and [general_kernel.py](whole/general_kernel.py) runs the proof checks. For solver replay use the [separate guide](../tools/README.md).
+Use [evaluate.py](evaluate.py) for both single and batch grading. It exports inputs and checks JSON. Generate the AST with your own LLM between those steps. [general_terms.py](whole/general_terms.py) reads the expressions and [general_kernel.py](whole/general_kernel.py) runs the proof checks. [ModelJudge.lean](lean_equivalence/ModelJudge.lean) defines the equivalence relation that Lean checks. The input is a model AST. No solution or solver program is required.
 
 ## Check the installation
 
@@ -37,6 +37,15 @@ python3 lean/test_evaluate.py -v
 ```
 
 Expect `equivalent` for P0450 and `"whole": "equivalent"` for [P0543](whole/examples/P0543.json), an integer semidefinite model with rank at most one. With Lean configured the tests also check that reversing the optimization direction produces `different`. The test suite exports both languages and checks the public interface on all 250 IDs.
+
+### Check that Lean detects a wrong direction
+
+Keep every constraint and the objective expression. Change only the direction of the P0543 model from minimization to maximization. The second command should return `"stage": "lean"` and `"whole": "different"`.
+
+```bash
+python3 -c 'import json; p=json.load(open("lean/whole/examples/P0543.json",encoding="utf-8")); p["sense"]="max"; print(json.dumps(p))' > wrong.json
+python3 lean/evaluate.py P0543 wrong.json
+```
 
 ## Evaluate a new model
 

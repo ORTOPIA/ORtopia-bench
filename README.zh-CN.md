@@ -10,52 +10,45 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ## 如何评测
 
-[下载评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip) · [建模环境配置](lean/README.zh-CN.md) · [求解代码与检查器](tools/README.zh-CN.md) · [题号索引](tools/generators/problem_index.json)
+### 1. 用 Lean 检查数学模型是否为有效重构
 
-评测包包含 **250 题的建模评测**和 **P0543 的小实例求解演示**。也可使用当前仓库。解压后在含有 `lean/` 和 `tools/` 的根目录运行命令，使用 Python 3.10 或更高版本。两项实验分别准备输入，评测脚本在本地运行，不调用 LLM。
+[下载 250 题 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip) · [安装与使用](lean/README.zh-CN.md) · [AST 语法](lean/whole/WHOLE_AST.md) · [逐题评测范围](lean/whole/readiness.json)
 
-| 实验 | 给 LLM 的输入 | LLM 需要返回 | 评测代码 |
-| --- | --- | --- | --- |
-| 数学建模有效重构 | 无符号题面，输出 AST 时提供公开字段与类型 | 描述整个数学模型的 JSON 抽象语法树（AST） | [lean/evaluate.py](lean/evaluate.py) |
-| 端到端求解 | 有符号题面和同一个实例的完整数据 | 求解代码、解和目标值 | [tools/evaluate_solution.py](tools/evaluate_solution.py) |
+让 LLM 读取**无符号题面**，把建立的数学模型表示成 JSON 抽象语法树（AST）。用 [lean/evaluate.py](lean/evaluate.py) 按题号读取模型并调用 Lean。检查只需要题号和模型 AST，无需实例数据、求解代码或最优解。
 
-### 1. 数学建模有效重构实验
+[Lean 中的等价定义](lean/lean_equivalence/ModelJudge.lean)要求两个模型的优化方向、合法输入域一致，并且对任意合法输入，一方能实现的每一组业务决策和目标值，另一方也能实现。允许引入辅助变量，只要投影后的业务决策和对应目标值保持一致。
 
-按[安装指南](lean/README.zh-CN.md)配置 Lean 4.8.0 和 mathlib v4.8.0。先用[随附的 P0543 模型](lean/whole/examples/P0543.json)自测。第一条只检查格式，第二条实际运行 Lean，应返回 `"stage": "lean"` 和 `"whole": "equivalent"`。
+**先运行一次 Lean 自测。** 按[安装说明](lean/README.zh-CN.md)配置 Python 3.10 及以上版本、Lean 4.8.0 和 mathlib v4.8.0。在解压后的根目录运行以下命令，检查[随附的 P0543 模型](lean/whole/examples/P0543.json)。
 
 ```bash
-python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json --validate-only
 python3 lean/evaluate.py P0543 lean/whole/examples/P0543.json
 ```
 
-**评测自己的模型**时，先导出一道题，也可以一次导出 250 道题到新目录 `inputs/`。
+回执应包含 `"stage": "lean"` 和 `"whole": "equivalent"`。加上 `--validate-only` 只检查格式，无法确认模型等价。
+
+**检查自己的模型。** 以下两条命令分别导出单题和全量输入。全量导出需要新目录。
 
 ```bash
 python3 lean/evaluate.py P0543 --input --lang zh --out input.json
 python3 lean/evaluate.py --export-all inputs --lang zh
 ```
 
-让 LLM 根据 `statement` 建模，按 `coordinates` 和 [AST 语法](lean/whole/WHOLE_AST.md)输出 `whole-model-1` JSON。不要提供参考模型或示例答案。单题保存为 `model.json`，全量评测按导出的题号保存为 `submissions/Pxxxx.json`。题号不连续。根据评测范围任选一条命令。
+让 LLM 根据 `statement` 建模，按 `coordinates` 和 [AST 语法](lean/whole/WHOLE_AST.md)输出 `whole-model-1` JSON。不要向 LLM 提供参考模型或示例答案。评测脚本在本地运行，不调用 LLM。单题保存为 `model.json`，全量评测按导出的题号保存为 `submissions/Pxxxx.json`。题号不连续。根据评测范围任选一条命令。
 
 ```bash
 python3 lean/evaluate.py P0543 model.json --out verdict.json
 python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out results.json
 ```
 
-Lean 核对优化方向、合法输入域，以及任意合法输入下可实现的业务决策和对应目标值。以[逐题评测范围](lean/whole/readiness.json)为准，例如 P0502 仅检查一步 Bellman 递推。只有 `equivalent` 表示已证等价，`different` 表示已证不等价，`unknown` 表示未判定。批量结果见 `whole_counts`、`stage_counts` 和 `evaluator_errors`。只评部分题时去掉 `--require-all`，`missing` 会列出缺交题号。
+单题读取 `whole`。只有 `equivalent` 表示已证等价，`different` 表示已证不等价，`unknown` 表示未判定。批量结果见 `whole_counts`、`stage_counts` 和 `evaluator_errors`。只评部分题时去掉 `--require-all`，`missing` 会列出缺交题号。
+
+全部 250 题均支持新模型的整模检查，以各题的 `reference_scope` 为准。例如 P0502 仅核验给定状态和续值下的一步 Bellman 递推。[建模指南](lean/README.zh-CN.md)另列了各题假设、条件判定和历史证明回放方法。
 
 ### 2. 端到端求解实验
 
-在独立环境中安装示例依赖，用[示例求解代码](tools/examples/solve_p0543.py)在 P0543 的小实例 I001 上回放并验解。请为 `--solution` 指定新文件名。
-
-```bash
-python3 -m pip install "numpy>=2,<3"
-python3 tools/evaluate_solution.py P0543 small I001 --solver tools/examples/solve_p0543.py --solution answer.json
-```
-
-[题内检查器](optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%EF%BC%88UTD-24%EF%BC%89_2022/solver_code/check_feasibility.py)应返回 `passed=true`，复算目标值 `objective=-2290`，公开最优值 `optimum=-2290`，相对差距 `gap=0`。
-
-正式实验使用 `problem_description/with_symbols/` 下的题面和 `data_instances/<档位>/<实例号>/` 中的完整数据。用已审阅的单文件 Python 程序替换 `--solver` 后的路径，或省略 `--solver` 直接检查已有解。回放会执行代码，请在隔离环境中运行。支持范围和输出格式由各题检查器决定，详见[求解指南](tools/README.zh-CN.md)。
+1. 将 `problem_description/with_symbols/` 中的**有符号题面**和 `data_instances/` 下选定实例的完整数据交给 LLM，让它编写并运行求解代码，输出**求解代码、解和目标值**。
+2. 评测程序在同一实例上自动回放求解代码。独立检查器验证回放得到的解是否满足所有约束，并重新计算目标值。
+3. 对通过可行性检查的解，评测程序将复算的目标值与同一实例的已知最优值比较，计算相对差距 **Gap**。
 
 ## 分级下载
 

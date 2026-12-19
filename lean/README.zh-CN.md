@@ -2,9 +2,9 @@
 
 [English](README.md) · **简体中文** · [逐题评测依据](whole/PROBLEMS.md) · [AST 语法](whole/WHOLE_AST.md)
 
-全部 250 题均可通过 `whole-model-1` 接口自动评测新生成的 JSON 模型。[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/evaluation-250-v1/ORtopia-Evaluation.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
+全部 250 题均可通过 `whole-model-1` 接口自动评测新生成的 JSON 模型。[下载独立评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v1/ORtopia-Lean.zip)，或使用当前仓库。解压后在同时包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的目录中运行命令。原来的分级数据包发布较早，未包含这套整模裁判。检查在本地完成，无需 API 密钥。
 
-单题和批量评测都用 [evaluate.py](evaluate.py)。它负责导出输入和检查 JSON，中间的 AST 由你使用的 LLM 生成。[general_terms.py](whole/general_terms.py) 解析模型表达式，[general_kernel.py](whole/general_kernel.py) 调用 Lean 核验证明。求解代码回放请参阅[端到端求解指南](../tools/README.zh-CN.md)。
+单题和批量评测都用 [evaluate.py](evaluate.py)。它负责导出输入和检查 JSON，中间的 AST 由你使用的 LLM 生成。[general_terms.py](whole/general_terms.py) 解析模型表达式，[general_kernel.py](whole/general_kernel.py) 调用 Lean 核验证明。[ModelJudge.lean](lean_equivalence/ModelJudge.lean) 定义 Lean 要证明的等价关系。输入为数学模型 AST，无需提交求解程序或数值解。
 
 ## 一、检查环境
 
@@ -41,6 +41,15 @@ python3 lean/test_evaluate.py -v
 ```
 
 第二条应输出 `equivalent`。第三条检查[秩至多为一的整数半正定模型 P0543](whole/examples/P0543.json)，回执应包含 `"whole": "equivalent"`。配置好 Lean 后，自测还会把优化方向反转，确认判定变成 `different`，并核对 250 题的中英文题面及公开接口。
+
+### 验证 Lean 能否识别错误模型
+
+保留 P0543 的全部约束和目标表达式，只把最小化改成最大化。第二条命令应返回 `"stage": "lean"` 和 `"whole": "different"`。
+
+```bash
+python3 -c 'import json; p=json.load(open("lean/whole/examples/P0543.json",encoding="utf-8")); p["sense"]="max"; print(json.dumps(p))' > wrong.json
+python3 lean/evaluate.py P0543 wrong.json
+```
 
 ## 二、评测自己的模型
 
