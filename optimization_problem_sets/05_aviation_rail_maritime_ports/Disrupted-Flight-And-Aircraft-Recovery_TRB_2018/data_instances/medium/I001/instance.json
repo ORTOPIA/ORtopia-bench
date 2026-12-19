@@ -1,0 +1,22 @@
+{
+  "recovery_routes": {
+    "aircraft": 3400,
+    "cost_seed": 3284450019750328566,
+    "routes_per_flight": [
+      "main",
+      "late"
+    ]
+  },
+  "slot_capacities": {
+    "early": 1700,
+    "late": 1700
+  },
+  "time_limit_seconds": 3600,
+  "metadata": {
+    "instance_id": "medium-202624461",
+    "size": "medium",
+    "scale": 3400,
+    "seed": 202624461,
+    "generator": "P0046"
+  }
+}

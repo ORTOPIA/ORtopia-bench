@@ -1,0 +1,11 @@
+{
+  "activity_fraction": 53,
+  "constraints": 20013,
+  "id": "medium_01",
+  "n": 10007,
+  "offset": 9,
+  "seed": 3579284131,
+  "switching": "In y=Mx units the two modes shift by +1 or -2 modulo n and contract by 1/5 or 1/6; M is unit lower bidiagonal.",
+  "target": 10000,
+  "variables": 10007
+}

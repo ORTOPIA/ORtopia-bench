@@ -1,0 +1,129 @@
+{
+  "instance_id": "paper11_medium_04_seed_20262219",
+  "paper": 11,
+  "family": "partial_69_psd_completion_v1",
+  "layout": "one_car_signal_grid",
+  "k": 17,
+  "PH": 3752,
+  "delta_t": "1/1024",
+  "tau_min": 1,
+  "s_jam": 2,
+  "x_obs": [
+    101,
+    11
+  ],
+  "u_min": "-1/256",
+  "u_max": "1/256",
+  "v_limit": 13,
+  "red_interval": [
+    1268,
+    2519
+  ],
+  "gamma1": "1/2",
+  "gamma2": "1/2",
+  "gamma3": 4194304,
+  "gamma4": 4194304,
+  "joint_support": "R4",
+  "static_joint": {
+    "coordinates": [
+      "l0",
+      "v0",
+      "lc",
+      "vc"
+    ],
+    "rows": [
+      [
+        120,
+        12,
+        101,
+        11
+      ],
+      [
+        124,
+        12,
+        101,
+        11
+      ],
+      [
+        122,
+        10,
+        101,
+        11
+      ],
+      [
+        122,
+        14,
+        101,
+        11
+      ],
+      [
+        122,
+        12,
+        99,
+        11
+      ],
+      [
+        122,
+        12,
+        103,
+        11
+      ],
+      [
+        122,
+        12,
+        101,
+        9
+      ],
+      [
+        122,
+        12,
+        101,
+        13
+      ]
+    ],
+    "weights": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "normalization": "weighted_population"
+  },
+  "stages": {
+    "encoding": "advancing_lead_vehicle_moments",
+    "count": 3753,
+    "first_lead_mean": [
+      122,
+      12
+    ],
+    "lead_position_slope": 11,
+    "raw_and_headway_offsets": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "raw_and_headway_weights": [
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

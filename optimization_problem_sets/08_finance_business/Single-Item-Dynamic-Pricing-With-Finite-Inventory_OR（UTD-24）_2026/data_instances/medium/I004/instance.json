@@ -1,0 +1,27 @@
+{
+  "q": 11530,
+  "t": 100,
+  "lambda": 290,
+  "valuation": {
+    "family": "exponential",
+    "mean": 1.75
+  },
+  "metadata": {
+    "instance_id": "medium_04",
+    "size": "medium",
+    "seed": 20260727,
+    "scale": 11530,
+    "generator": "A115_exponential_feedback"
+  },
+  "model": {
+    "N": {
+      "family": "poisson_process",
+      "rate": 1
+    }
+  },
+  "derived": {
+    "support": "nonnegative real prices",
+    "mean_valuation": 1.75,
+    "survival": "exp(-p/r)"
+  }
+}

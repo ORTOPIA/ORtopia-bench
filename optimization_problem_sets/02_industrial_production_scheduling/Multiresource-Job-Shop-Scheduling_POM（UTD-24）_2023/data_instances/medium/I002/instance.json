@@ -1,0 +1,4262 @@
+{
+  "operations": [
+    {
+      "operation_id": "J000000-O1",
+      "job_id": "J000000",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 12,
+        "T00": 9,
+        "T01": 12
+      }
+    },
+    {
+      "operation_id": "J000000-O2",
+      "job_id": "J000000",
+      "predecessors": [
+        "J000000-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 10,
+        "T00": 4,
+        "T01": 7
+      }
+    },
+    {
+      "operation_id": "J000001-O1",
+      "job_id": "J000001",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 14,
+        "T12": 11,
+        "T13": 12
+      }
+    },
+    {
+      "operation_id": "J000001-O2",
+      "job_id": "J000001",
+      "predecessors": [
+        "J000001-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 8,
+        "T12": 5,
+        "T13": 7
+      }
+    },
+    {
+      "operation_id": "J000002-O1",
+      "job_id": "J000002",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 13,
+        "T10": 11,
+        "T11": 14
+      }
+    },
+    {
+      "operation_id": "J000002-O2",
+      "job_id": "J000002",
+      "predecessors": [
+        "J000002-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 4,
+        "M2": 5,
+        "T10": 2,
+        "T11": 7
+      }
+    },
+    {
+      "operation_id": "J000003-O1",
+      "job_id": "J000003",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 13,
+        "T06": 11,
+        "T07": 14
+      }
+    },
+    {
+      "operation_id": "J000003-O2",
+      "job_id": "J000003",
+      "predecessors": [
+        "J000003-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 4,
+        "M1": 7,
+        "T06": 2,
+        "T07": 7
+      }
+    },
+    {
+      "operation_id": "J000004-O1",
+      "job_id": "J000004",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 14,
+        "T08": 10,
+        "T09": 14
+      }
+    },
+    {
+      "operation_id": "J000004-O2",
+      "job_id": "J000004",
+      "predecessors": [
+        "J000004-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 12,
+        "T08": 6,
+        "T09": 10
+      }
+    },
+    {
+      "operation_id": "J000005-O1",
+      "job_id": "J000005",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 13,
+        "T06": 9,
+        "T07": 13
+      }
+    },
+    {
+      "operation_id": "J000005-O2",
+      "job_id": "J000005",
+      "predecessors": [
+        "J000005-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 11,
+        "T06": 6,
+        "T07": 9
+      }
+    },
+    {
+      "operation_id": "J000006-O1",
+      "job_id": "J000006",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 15,
+        "T14": 10,
+        "T15": 13
+      }
+    },
+    {
+      "operation_id": "J000006-O2",
+      "job_id": "J000006",
+      "predecessors": [
+        "J000006-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 7,
+        "M2": 8,
+        "T14": 5,
+        "T15": 9
+      }
+    },
+    {
+      "operation_id": "J000007-O1",
+      "job_id": "J000007",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 15,
+        "T06": 10,
+        "T07": 15
+      }
+    },
+    {
+      "operation_id": "J000007-O2",
+      "job_id": "J000007",
+      "predecessors": [
+        "J000007-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 7,
+        "M1": 10,
+        "T06": 6,
+        "T07": 9
+      }
+    },
+    {
+      "operation_id": "J000008-O1",
+      "job_id": "J000008",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 14,
+        "T12": 9,
+        "T13": 13
+      }
+    },
+    {
+      "operation_id": "J000008-O2",
+      "job_id": "J000008",
+      "predecessors": [
+        "J000008-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 13,
+        "T12": 10,
+        "T13": 13
+      }
+    },
+    {
+      "operation_id": "J000009-O1",
+      "job_id": "J000009",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 13,
+        "T06": 9,
+        "T07": 12
+      }
+    },
+    {
+      "operation_id": "J000009-O2",
+      "job_id": "J000009",
+      "predecessors": [
+        "J000009-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 14,
+        "T06": 11,
+        "T07": 12
+      }
+    },
+    {
+      "operation_id": "J000010-O1",
+      "job_id": "J000010",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 9,
+        "T12": 8,
+        "T13": 10
+      }
+    },
+    {
+      "operation_id": "J000010-O2",
+      "job_id": "J000010",
+      "predecessors": [
+        "J000010-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 13,
+        "T12": 9,
+        "T13": 13
+      }
+    },
+    {
+      "operation_id": "J000011-O1",
+      "job_id": "J000011",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 10,
+        "T08": 7,
+        "T09": 10
+      }
+    },
+    {
+      "operation_id": "J000011-O2",
+      "job_id": "J000011",
+      "predecessors": [
+        "J000011-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 14,
+        "T08": 10,
+        "T09": 13
+      }
+    },
+    {
+      "operation_id": "J000012-O1",
+      "job_id": "J000012",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 9,
+        "M2": 10,
+        "T06": 8,
+        "T07": 12
+      }
+    },
+    {
+      "operation_id": "J000012-O2",
+      "job_id": "J000012",
+      "predecessors": [
+        "J000012-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 10,
+        "T06": 5,
+        "T07": 8
+      }
+    },
+    {
+      "operation_id": "J000013-O1",
+      "job_id": "J000013",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 9,
+        "M1": 13,
+        "T12": 9,
+        "T13": 11
+      }
+    },
+    {
+      "operation_id": "J000013-O2",
+      "job_id": "J000013",
+      "predecessors": [
+        "J000013-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 7,
+        "T12": 6,
+        "T13": 8
+      }
+    },
+    {
+      "operation_id": "J000014-O1",
+      "job_id": "J000014",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 14,
+        "T12": 11,
+        "T13": 13
+      }
+    },
+    {
+      "operation_id": "J000014-O2",
+      "job_id": "J000014",
+      "predecessors": [
+        "J000014-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 6,
+        "T12": 4,
+        "T13": 8
+      }
+    },
+    {
+      "operation_id": "J000015-O1",
+      "job_id": "J000015",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 16,
+        "T06": 11,
+        "T07": 14
+      }
+    },
+    {
+      "operation_id": "J000015-O2",
+      "job_id": "J000015",
+      "predecessors": [
+        "J000015-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 7,
+        "T06": 4,
+        "T07": 7
+      }
+    },
+    {
+      "operation_id": "J000016-O1",
+      "job_id": "J000016",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 10,
+        "T02": 6,
+        "T03": 11
+      }
+    },
+    {
+      "operation_id": "J000016-O2",
+      "job_id": "J000016",
+      "predecessors": [
+        "J000016-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 7,
+        "T02": 4,
+        "T03": 8
+      }
+    },
+    {
+      "operation_id": "J000017-O1",
+      "job_id": "J000017",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 11,
+        "T04": 8,
+        "T05": 9
+      }
+    },
+    {
+      "operation_id": "J000017-O2",
+      "job_id": "J000017",
+      "predecessors": [
+        "J000017-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 8,
+        "T04": 5,
+        "T05": 6
+      }
+    },
+    {
+      "operation_id": "J000018-O1",
+      "job_id": "J000018",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 7,
+        "T04": 4,
+        "T05": 7
+      }
+    },
+    {
+      "operation_id": "J000018-O2",
+      "job_id": "J000018",
+      "predecessors": [
+        "J000018-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 7,
+        "M2": 9,
+        "T04": 7,
+        "T05": 9
+      }
+    },
+    {
+      "operation_id": "J000019-O1",
+      "job_id": "J000019",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 8,
+        "T10": 3,
+        "T11": 8
+      }
+    },
+    {
+      "operation_id": "J000019-O2",
+      "job_id": "J000019",
+      "predecessors": [
+        "J000019-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 7,
+        "M1": 9,
+        "T10": 6,
+        "T11": 9
+      }
+    },
+    {
+      "operation_id": "J000020-O1",
+      "job_id": "J000020",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 9,
+        "T06": 7,
+        "T07": 9
+      }
+    },
+    {
+      "operation_id": "J000020-O2",
+      "job_id": "J000020",
+      "predecessors": [
+        "J000020-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 7,
+        "T06": 3,
+        "T07": 7
+      }
+    },
+    {
+      "operation_id": "J000021-O1",
+      "job_id": "J000021",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 10,
+        "T12": 8,
+        "T13": 10
+      }
+    },
+    {
+      "operation_id": "J000021-O2",
+      "job_id": "J000021",
+      "predecessors": [
+        "J000021-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 8,
+        "T12": 4,
+        "T13": 6
+      }
+    },
+    {
+      "operation_id": "J000022-O1",
+      "job_id": "J000022",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 12,
+        "T02": 7,
+        "T03": 11
+      }
+    },
+    {
+      "operation_id": "J000022-O2",
+      "job_id": "J000022",
+      "predecessors": [
+        "J000022-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 16,
+        "T02": 10,
+        "T03": 14
+      }
+    },
+    {
+      "operation_id": "J000023-O1",
+      "job_id": "J000023",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 12,
+        "T12": 6,
+        "T13": 11
+      }
+    },
+    {
+      "operation_id": "J000023-O2",
+      "job_id": "J000023",
+      "predecessors": [
+        "J000023-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 16,
+        "T12": 10,
+        "T13": 15
+      }
+    },
+    {
+      "operation_id": "J000024-O1",
+      "job_id": "J000024",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 10,
+        "T06": 4,
+        "T07": 7
+      }
+    },
+    {
+      "operation_id": "J000024-O2",
+      "job_id": "J000024",
+      "predecessors": [
+        "J000024-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 14,
+        "T06": 10,
+        "T07": 12
+      }
+    },
+    {
+      "operation_id": "J000025-O1",
+      "job_id": "J000025",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 7,
+        "T10": 5,
+        "T11": 7
+      }
+    },
+    {
+      "operation_id": "J000025-O2",
+      "job_id": "J000025",
+      "predecessors": [
+        "J000025-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 13,
+        "T10": 9,
+        "T11": 13
+      }
+    },
+    {
+      "operation_id": "J000026-O1",
+      "job_id": "J000026",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 4,
+        "M2": 6,
+        "T02": 3,
+        "T03": 7
+      }
+    },
+    {
+      "operation_id": "J000026-O2",
+      "job_id": "J000026",
+      "predecessors": [
+        "J000026-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 7,
+        "T02": 3,
+        "T03": 6
+      }
+    },
+    {
+      "operation_id": "J000027-O1",
+      "job_id": "J000027",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 4,
+        "M1": 5,
+        "T06": 3,
+        "T07": 7
+      }
+    },
+    {
+      "operation_id": "J000027-O2",
+      "job_id": "J000027",
+      "predecessors": [
+        "J000027-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 9,
+        "T06": 4,
+        "T07": 6
+      }
+    },
+    {
+      "operation_id": "J000028-O1",
+      "job_id": "J000028",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 15,
+        "T14": 12,
+        "T15": 15
+      }
+    },
+    {
+      "operation_id": "J000028-O2",
+      "job_id": "J000028",
+      "predecessors": [
+        "J000028-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 14,
+        "T14": 10,
+        "T15": 12
+      }
+    },
+    {
+      "operation_id": "J000029-O1",
+      "job_id": "J000029",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 14,
+        "T12": 10,
+        "T13": 13
+      }
+    },
+    {
+      "operation_id": "J000029-O2",
+      "job_id": "J000029",
+      "predecessors": [
+        "J000029-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 14,
+        "T12": 8,
+        "T13": 13
+      }
+    },
+    {
+      "operation_id": "J000030-O1",
+      "job_id": "J000030",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 8,
+        "T04": 4,
+        "T05": 7
+      }
+    },
+    {
+      "operation_id": "J000030-O2",
+      "job_id": "J000030",
+      "predecessors": [
+        "J000030-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 15,
+        "T04": 12,
+        "T05": 13
+      }
+    },
+    {
+      "operation_id": "J000031-O1",
+      "job_id": "J000031",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 8,
+        "T02": 4,
+        "T03": 8
+      }
+    },
+    {
+      "operation_id": "J000031-O2",
+      "job_id": "J000031",
+      "predecessors": [
+        "J000031-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 14,
+        "T02": 10,
+        "T03": 15
+      }
+    },
+    {
+      "operation_id": "J000032-O1",
+      "job_id": "J000032",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 13,
+        "T08": 11,
+        "T09": 14
+      }
+    },
+    {
+      "operation_id": "J000032-O2",
+      "job_id": "J000032",
+      "predecessors": [
+        "J000032-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 7,
+        "T08": 6,
+        "T09": 7
+      }
+    },
+    {
+      "operation_id": "J000033-O1",
+      "job_id": "J000033",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 16,
+        "T10": 10,
+        "T11": 15
+      }
+    },
+    {
+      "operation_id": "J000033-O2",
+      "job_id": "J000033",
+      "predecessors": [
+        "J000033-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 10,
+        "T10": 4,
+        "T11": 8
+      }
+    },
+    {
+      "operation_id": "J000034-O1",
+      "job_id": "J000034",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 7,
+        "M2": 9,
+        "T06": 5,
+        "T07": 9
+      }
+    },
+    {
+      "operation_id": "J000034-O2",
+      "job_id": "J000034",
+      "predecessors": [
+        "J000034-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 6,
+        "T06": 3,
+        "T07": 6
+      }
+    },
+    {
+      "operation_id": "J000035-O1",
+      "job_id": "J000035",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 7,
+        "M1": 9,
+        "T10": 7,
+        "T11": 10
+      }
+    },
+    {
+      "operation_id": "J000035-O2",
+      "job_id": "J000035",
+      "predecessors": [
+        "J000035-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 9,
+        "T10": 5,
+        "T11": 6
+      }
+    },
+    {
+      "operation_id": "J000036-O1",
+      "job_id": "J000036",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 14,
+        "T06": 9,
+        "T07": 12
+      }
+    },
+    {
+      "operation_id": "J000036-O2",
+      "job_id": "J000036",
+      "predecessors": [
+        "J000036-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 11,
+        "T06": 9,
+        "T07": 12
+      }
+    },
+    {
+      "operation_id": "J000037-O1",
+      "job_id": "J000037",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 15,
+        "T02": 10,
+        "T03": 14
+      }
+    },
+    {
+      "operation_id": "J000037-O2",
+      "job_id": "J000037",
+      "predecessors": [
+        "J000037-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 13,
+        "T02": 9,
+        "T03": 11
+      }
+    },
+    {
+      "operation_id": "J000038-O1",
+      "job_id": "J000038",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 9,
+        "M2": 12,
+        "T10": 8,
+        "T11": 12
+      }
+    },
+    {
+      "operation_id": "J000038-O2",
+      "job_id": "J000038",
+      "predecessors": [
+        "J000038-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 9,
+        "T10": 4,
+        "T11": 7
+      }
+    },
+    {
+      "operation_id": "J000039-O1",
+      "job_id": "J000039",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 9,
+        "M1": 10,
+        "T14": 8,
+        "T15": 10
+      }
+    },
+    {
+      "operation_id": "J000039-O2",
+      "job_id": "J000039",
+      "predecessors": [
+        "J000039-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 10,
+        "T14": 5,
+        "T15": 8
+      }
+    },
+    {
+      "operation_id": "J000040-O1",
+      "job_id": "J000040",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 7,
+        "M2": 9,
+        "T00": 6,
+        "T01": 10
+      }
+    },
+    {
+      "operation_id": "J000040-O2",
+      "job_id": "J000040",
+      "predecessors": [
+        "J000040-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 12,
+        "T00": 11,
+        "T01": 12
+      }
+    },
+    {
+      "operation_id": "J000041-O1",
+      "job_id": "J000041",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 7,
+        "M1": 10,
+        "T02": 6,
+        "T03": 9
+      }
+    },
+    {
+      "operation_id": "J000041-O2",
+      "job_id": "J000041",
+      "predecessors": [
+        "J000041-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 14,
+        "T02": 11,
+        "T03": 12
+      }
+    },
+    {
+      "operation_id": "J000042-O1",
+      "job_id": "J000042",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 12,
+        "T12": 7,
+        "T13": 11
+      }
+    },
+    {
+      "operation_id": "J000042-O2",
+      "job_id": "J000042",
+      "predecessors": [
+        "J000042-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 4,
+        "M2": 5,
+        "T12": 2,
+        "T13": 7
+      }
+    },
+    {
+      "operation_id": "J000043-O1",
+      "job_id": "J000043",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 11,
+        "T08": 7,
+        "T09": 11
+      }
+    },
+    {
+      "operation_id": "J000043-O2",
+      "job_id": "J000043",
+      "predecessors": [
+        "J000043-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 4,
+        "M1": 8,
+        "T08": 3,
+        "T09": 7
+      }
+    },
+    {
+      "operation_id": "J000044-O1",
+      "job_id": "J000044",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 15,
+        "T14": 12,
+        "T15": 13
+      }
+    },
+    {
+      "operation_id": "J000044-O2",
+      "job_id": "J000044",
+      "predecessors": [
+        "J000044-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 8,
+        "T14": 5,
+        "T15": 8
+      }
+    },
+    {
+      "operation_id": "J000045-O1",
+      "job_id": "J000045",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 16,
+        "T04": 12,
+        "T05": 14
+      }
+    },
+    {
+      "operation_id": "J000045-O2",
+      "job_id": "J000045",
+      "predecessors": [
+        "J000045-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 7,
+        "T04": 5,
+        "T05": 7
+      }
+    },
+    {
+      "operation_id": "J000046-O1",
+      "job_id": "J000046",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 9,
+        "M2": 10,
+        "T14": 7,
+        "T15": 11
+      }
+    },
+    {
+      "operation_id": "J000046-O2",
+      "job_id": "J000046",
+      "predecessors": [
+        "J000046-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 10,
+        "T14": 6,
+        "T15": 11
+      }
+    },
+    {
+      "operation_id": "J000047-O1",
+      "job_id": "J000047",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 9,
+        "M1": 11,
+        "T00": 9,
+        "T01": 11
+      }
+    },
+    {
+      "operation_id": "J000047-O2",
+      "job_id": "J000047",
+      "predecessors": [
+        "J000047-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 9,
+        "T00": 8,
+        "T01": 10
+      }
+    },
+    {
+      "operation_id": "J000048-O1",
+      "job_id": "J000048",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 9,
+        "M2": 11,
+        "T12": 9,
+        "T13": 12
+      }
+    },
+    {
+      "operation_id": "J000048-O2",
+      "job_id": "J000048",
+      "predecessors": [
+        "J000048-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 6,
+        "M2": 8,
+        "T12": 5,
+        "T13": 9
+      }
+    },
+    {
+      "operation_id": "J000049-O1",
+      "job_id": "J000049",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 9,
+        "M1": 10,
+        "T02": 9,
+        "T03": 10
+      }
+    },
+    {
+      "operation_id": "J000049-O2",
+      "job_id": "J000049",
+      "predecessors": [
+        "J000049-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T02",
+            "T03"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 6,
+        "M1": 10,
+        "T02": 5,
+        "T03": 8
+      }
+    },
+    {
+      "operation_id": "J000050-O1",
+      "job_id": "J000050",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 9,
+        "M2": 11,
+        "T06": 7,
+        "T07": 10
+      }
+    },
+    {
+      "operation_id": "J000050-O2",
+      "job_id": "J000050",
+      "predecessors": [
+        "J000050-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 9,
+        "T06": 6,
+        "T07": 11
+      }
+    },
+    {
+      "operation_id": "J000051-O1",
+      "job_id": "J000051",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 9,
+        "M1": 13,
+        "T10": 9,
+        "T11": 10
+      }
+    },
+    {
+      "operation_id": "J000051-O2",
+      "job_id": "J000051",
+      "predecessors": [
+        "J000051-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 10,
+        "T10": 8,
+        "T11": 10
+      }
+    },
+    {
+      "operation_id": "J000052-O1",
+      "job_id": "J000052",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 12,
+        "T00": 8,
+        "T01": 12
+      }
+    },
+    {
+      "operation_id": "J000052-O2",
+      "job_id": "J000052",
+      "predecessors": [
+        "J000052-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 11,
+        "T00": 9,
+        "T01": 11
+      }
+    },
+    {
+      "operation_id": "J000053-O1",
+      "job_id": "J000053",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 11,
+        "T14": 10,
+        "T15": 11
+      }
+    },
+    {
+      "operation_id": "J000053-O2",
+      "job_id": "J000053",
+      "predecessors": [
+        "J000053-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 13,
+        "T14": 8,
+        "T15": 12
+      }
+    },
+    {
+      "operation_id": "J000054-O1",
+      "job_id": "J000054",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 14,
+        "T14": 10,
+        "T15": 11
+      }
+    },
+    {
+      "operation_id": "J000054-O2",
+      "job_id": "J000054",
+      "predecessors": [
+        "J000054-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 7,
+        "M2": 8,
+        "T14": 5,
+        "T15": 9
+      }
+    },
+    {
+      "operation_id": "J000055-O1",
+      "job_id": "J000055",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 14,
+        "T08": 9,
+        "T09": 11
+      }
+    },
+    {
+      "operation_id": "J000055-O2",
+      "job_id": "J000055",
+      "predecessors": [
+        "J000055-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 7,
+        "M1": 11,
+        "T08": 6,
+        "T09": 10
+      }
+    },
+    {
+      "operation_id": "J000056-O1",
+      "job_id": "J000056",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 7,
+        "M2": 11,
+        "T08": 7,
+        "T09": 9
+      }
+    },
+    {
+      "operation_id": "J000056-O2",
+      "job_id": "J000056",
+      "predecessors": [
+        "J000056-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T08",
+            "T09"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 9,
+        "T08": 6,
+        "T09": 11
+      }
+    },
+    {
+      "operation_id": "J000057-O1",
+      "job_id": "J000057",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 7,
+        "M1": 11,
+        "T12": 5,
+        "T13": 10
+      }
+    },
+    {
+      "operation_id": "J000057-O2",
+      "job_id": "J000057",
+      "predecessors": [
+        "J000057-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 9,
+        "T12": 8,
+        "T13": 9
+      }
+    },
+    {
+      "operation_id": "J000058-O1",
+      "job_id": "J000058",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 11,
+        "T14": 9,
+        "T15": 12
+      }
+    },
+    {
+      "operation_id": "J000058-O2",
+      "job_id": "J000058",
+      "predecessors": [
+        "J000058-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 12,
+        "T14": 10,
+        "T15": 11
+      }
+    },
+    {
+      "operation_id": "J000059-O1",
+      "job_id": "J000059",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 13,
+        "T10": 10,
+        "T11": 13
+      }
+    },
+    {
+      "operation_id": "J000059-O2",
+      "job_id": "J000059",
+      "predecessors": [
+        "J000059-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 14,
+        "T10": 10,
+        "T11": 11
+      }
+    },
+    {
+      "operation_id": "J000060-O1",
+      "job_id": "J000060",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 12,
+        "T14": 9,
+        "T15": 13
+      }
+    },
+    {
+      "operation_id": "J000060-O2",
+      "job_id": "J000060",
+      "predecessors": [
+        "J000060-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 13,
+        "T14": 9,
+        "T15": 11
+      }
+    },
+    {
+      "operation_id": "J000061-O1",
+      "job_id": "J000061",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 11,
+        "T12": 8,
+        "T13": 13
+      }
+    },
+    {
+      "operation_id": "J000061-O2",
+      "job_id": "J000061",
+      "predecessors": [
+        "J000061-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 13,
+        "T12": 10,
+        "T13": 11
+      }
+    },
+    {
+      "operation_id": "J000062-O1",
+      "job_id": "J000062",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 12,
+        "T00": 10,
+        "T01": 14
+      }
+    },
+    {
+      "operation_id": "J000062-O2",
+      "job_id": "J000062",
+      "predecessors": [
+        "J000062-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 12,
+        "T00": 6,
+        "T01": 10
+      }
+    },
+    {
+      "operation_id": "J000063-O1",
+      "job_id": "J000063",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 12,
+        "T10": 10,
+        "T11": 12
+      }
+    },
+    {
+      "operation_id": "J000063-O2",
+      "job_id": "J000063",
+      "predecessors": [
+        "J000063-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 11,
+        "T10": 8,
+        "T11": 9
+      }
+    },
+    {
+      "operation_id": "J000064-O1",
+      "job_id": "J000064",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 10,
+        "T00": 6,
+        "T01": 9
+      }
+    },
+    {
+      "operation_id": "J000064-O2",
+      "job_id": "J000064",
+      "predecessors": [
+        "J000064-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 11,
+        "M2": 14,
+        "T00": 11,
+        "T01": 12
+      }
+    },
+    {
+      "operation_id": "J000065-O1",
+      "job_id": "J000065",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 12,
+        "T14": 8,
+        "T15": 10
+      }
+    },
+    {
+      "operation_id": "J000065-O2",
+      "job_id": "J000065",
+      "predecessors": [
+        "J000065-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 11,
+        "M1": 12,
+        "T14": 10,
+        "T15": 12
+      }
+    },
+    {
+      "operation_id": "J000066-O1",
+      "job_id": "J000066",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 12,
+        "M2": 16,
+        "T14": 10,
+        "T15": 15
+      }
+    },
+    {
+      "operation_id": "J000066-O2",
+      "job_id": "J000066",
+      "predecessors": [
+        "J000066-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T14",
+            "T15"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 9,
+        "T14": 8,
+        "T15": 10
+      }
+    },
+    {
+      "operation_id": "J000067-O1",
+      "job_id": "J000067",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 12,
+        "M1": 14,
+        "T04": 12,
+        "T05": 14
+      }
+    },
+    {
+      "operation_id": "J000067-O2",
+      "job_id": "J000067",
+      "predecessors": [
+        "J000067-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 12,
+        "T04": 6,
+        "T05": 11
+      }
+    },
+    {
+      "operation_id": "J000068-O1",
+      "job_id": "J000068",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 4,
+        "M2": 6,
+        "T04": 3,
+        "T05": 5
+      }
+    },
+    {
+      "operation_id": "J000068-O2",
+      "job_id": "J000068",
+      "predecessors": [
+        "J000068-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 6,
+        "T04": 3,
+        "T05": 6
+      }
+    },
+    {
+      "operation_id": "J000069-O1",
+      "job_id": "J000069",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 4,
+        "M1": 6,
+        "T10": 3,
+        "T11": 6
+      }
+    },
+    {
+      "operation_id": "J000069-O2",
+      "job_id": "J000069",
+      "predecessors": [
+        "J000069-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 6,
+        "T10": 3,
+        "T11": 8
+      }
+    },
+    {
+      "operation_id": "J000070-O1",
+      "job_id": "J000070",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 10,
+        "M2": 13,
+        "T00": 8,
+        "T01": 12
+      }
+    },
+    {
+      "operation_id": "J000070-O2",
+      "job_id": "J000070",
+      "predecessors": [
+        "J000070-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T00",
+            "T01"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 6,
+        "T00": 4,
+        "T01": 7
+      }
+    },
+    {
+      "operation_id": "J000071-O1",
+      "job_id": "J000071",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 10,
+        "M1": 14,
+        "T04": 8,
+        "T05": 11
+      }
+    },
+    {
+      "operation_id": "J000071-O2",
+      "job_id": "J000071",
+      "predecessors": [
+        "J000071-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 8,
+        "T04": 5,
+        "T05": 8
+      }
+    },
+    {
+      "operation_id": "J000072-O1",
+      "job_id": "J000072",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 4,
+        "M2": 7,
+        "T10": 2,
+        "T11": 6
+      }
+    },
+    {
+      "operation_id": "J000072-O2",
+      "job_id": "J000072",
+      "predecessors": [
+        "J000072-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T10",
+            "T11"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 5,
+        "M2": 7,
+        "T10": 5,
+        "T11": 8
+      }
+    },
+    {
+      "operation_id": "J000073-O1",
+      "job_id": "J000073",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 4,
+        "M1": 5,
+        "T04": 4,
+        "T05": 7
+      }
+    },
+    {
+      "operation_id": "J000073-O2",
+      "job_id": "J000073",
+      "predecessors": [
+        "J000073-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T04",
+            "T05"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 5,
+        "M1": 8,
+        "T04": 3,
+        "T05": 8
+      }
+    },
+    {
+      "operation_id": "J000074-O1",
+      "job_id": "J000074",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 4,
+        "M2": 6,
+        "T12": 4,
+        "T13": 6
+      }
+    },
+    {
+      "operation_id": "J000074-O2",
+      "job_id": "J000074",
+      "predecessors": [
+        "J000074-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T12",
+            "T13"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M1": 8,
+        "M2": 10,
+        "T12": 8,
+        "T13": 10
+      }
+    },
+    {
+      "operation_id": "J000075-O1",
+      "job_id": "J000075",
+      "predecessors": [],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 4,
+        "M1": 8,
+        "T06": 3,
+        "T07": 6
+      }
+    },
+    {
+      "operation_id": "J000075-O2",
+      "job_id": "J000075",
+      "predecessors": [
+        "J000075-O1"
+      ],
+      "necessary_resources": [
+        {
+          "necessary_resource_id": "machine",
+          "available_resources": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "necessary_resource_id": "technician",
+          "available_resources": [
+            "T06",
+            "T07"
+          ]
+        }
+      ],
+      "processing_time_by_resource": {
+        "M2": 8,
+        "M1": 11,
+        "T06": 6,
+        "T07": 9
+      }
+    }
+  ],
+  "synchronized_wave_schedule": true,
+  "shop_order_layout": "two-station-job-order-f64-v1"
+}

@@ -1,0 +1,111 @@
+{
+  "stores": 9,
+  "periods": 2,
+  "warehouse_units": 48,
+  "demand_labels": [
+    1,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "raw_support": [
+    0.75,
+    8.5
+  ],
+  "holding": [
+    0.6981144003629146,
+    1.0274923297576466,
+    1.0252620765997111,
+    0.708893838722699,
+    1.0415779657356676,
+    0.9912681427790111,
+    1.08970920789874,
+    1.0791243616803576,
+    0.7164777186836602
+  ],
+  "shortage": [
+    4.228504783348951,
+    4.032160333612791,
+    3.6220506363776996,
+    5.098421188618525,
+    4.076721330608105,
+    3.228768071695405,
+    4.6558534067347965,
+    4.176968408962452,
+    3.9991953718330033
+  ],
+  "shipping": [
+    0.4247080333186391,
+    0.3042453678008952,
+    0.5049296659781441,
+    0.3957620912571862,
+    0.40475124382652083,
+    0.4450393450480866,
+    0.28790702428815307,
+    0.54541948907111,
+    0.3079289668931492
+  ],
+  "disposal": 0.12,
+  "low_mass_by_type": [
+    0.24,
+    0.61
+  ],
+  "high_weights": [
+    [
+      0.08,
+      0.12,
+      0.2,
+      0.25,
+      0.35
+    ],
+    [
+      0.31,
+      0.22,
+      0.21,
+      0.16,
+      0.1
+    ]
+  ],
+  "prior_probability_type1": [
+    0.5556433026497046,
+    0.606997253341403,
+    0.46869179933300154,
+    0.6041883851920613,
+    0.44534736081722,
+    0.34160917489664183,
+    0.4716492925881659,
+    0.7290975846622717,
+    0.3330220648844911
+  ],
+  "first_delivery_menu": [
+    [
+      3,
+      2,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3
+    ]
+  ],
+  "model": "Censored two-period finite approximation: choose an initial feasible allocation; then optimize all integer shipments after the joint observable stockout history. Independent unknown store types with public priors.",
+  "continuous_reference": "Each label represents a cell with uniform conditional density; partition at midpoints of adjacent labels. Two fixed type profiles are evaluated separately.",
+  "case": "medium_01",
+  "paper": 15,
+  "minimum_per_dimension": 10000
+}

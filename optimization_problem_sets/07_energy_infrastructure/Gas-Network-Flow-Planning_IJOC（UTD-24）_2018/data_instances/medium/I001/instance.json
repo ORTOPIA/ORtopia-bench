@@ -1,0 +1,11 @@
+{
+  "gas_chain": {
+    "network": "district-meter-tree-v1",
+    "meters": 2020,
+    "district_size": 44,
+    "seed": 2902242794071083017,
+    "injection_cost": 2.7652560692742982
+  },
+  "model_variant": "coupled_extension",
+  "coupling": "A single supply gate and shared pressure-regulated headers serve all flexible deliveries."
+}

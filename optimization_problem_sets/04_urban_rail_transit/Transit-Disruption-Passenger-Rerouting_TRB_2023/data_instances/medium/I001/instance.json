@@ -1,0 +1,1 @@
+{"encoding":"diagonal_shared_demand_ball","od_pairs":1000,"periods":["morning","noon","evening"],"modes":["rail","bus","transfer"],"seed":8333072346468351006,"rho":0.9,"Gamma":1.09,"demand_factors":[0.94,1.06],"total_factors":[0.955,1.045]}

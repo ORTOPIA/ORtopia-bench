@@ -1,0 +1,13 @@
+{
+  "budget": "6515/524288",
+  "cells": 10024,
+  "constraints": 10025,
+  "id": "medium_01",
+  "loss_denominator": 68719476736,
+  "loss_mean": 0.017798185348510742,
+  "loss_sd": 0.3104053870761052,
+  "seed": 1094661725,
+  "tail": "41/256",
+  "target": 10000,
+  "variables": 10025
+}

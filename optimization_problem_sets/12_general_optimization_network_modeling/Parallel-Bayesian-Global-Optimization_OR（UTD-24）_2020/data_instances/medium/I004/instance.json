@@ -1,0 +1,14 @@
+{
+  "batch": 2,
+  "constraints": 10007,
+  "domain": "0<=x; x_2j+x_(2j+1)<=1 and sum_i x_i<=units",
+  "id": "medium_01",
+  "new_budget": 4,
+  "pairs": 10006,
+  "prior": "Known affine mean and three public feature sums with independent latent coefficients. The test realization has a fixed intercept and three rounded normal coefficients.",
+  "provider_seed": 3480083760,
+  "public_seed": 2216627780,
+  "target": 10000,
+  "units": 4402,
+  "variables": 20012
+}

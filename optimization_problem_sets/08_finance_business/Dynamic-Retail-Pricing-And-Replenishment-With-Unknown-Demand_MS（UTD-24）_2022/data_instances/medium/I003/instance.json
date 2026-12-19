@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "instance_id": "medium_03",
+    "size": "medium",
+    "scale": 12007,
+    "seed": 42,
+    "generator": "retail_uniform_finite_v1"
+  },
+  "T": 12007,
+  "x1": "-1/32",
+  "u": "9/4",
+  "b": "1/2",
+  "w": "1/16",
+  "k": "3/32",
+  "c": "3/8",
+  "h0": "3/32",
+  "ell": "3/2"
+}

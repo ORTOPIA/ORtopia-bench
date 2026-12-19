@@ -1,0 +1,32 @@
+{
+  "instance_id": "medium_01",
+  "size": "medium",
+  "I": 1,
+  "J": 10031,
+  "server_profile": {
+    "encoding": "one_class_capacity_v1",
+    "rate_denominator": 100000,
+    "ordinary_units": 3,
+    "hub_units": [
+      51561,
+      82877,
+      50964,
+      68782,
+      91052
+    ],
+    "unused_units": 1,
+    "reward_rotation": 417
+  },
+  "lambda": [
+    "375313/100000"
+  ],
+  "epsilon": "1/4012400000",
+  "payoff_family": "independent Bernoulli",
+  "alpha": 102611485126973200001,
+  "beta": 2,
+  "H0": 102611485126973200001,
+  "arrivals": "independent Poisson processes",
+  "service": "mutually independent exponential clocks, independent of arrivals and rewards",
+  "compatibility": "complete bipartite",
+  "seed": 54401
+}

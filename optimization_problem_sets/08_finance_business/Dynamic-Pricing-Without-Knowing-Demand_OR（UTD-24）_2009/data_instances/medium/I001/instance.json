@@ -1,0 +1,72 @@
+{
+  "instance_id": "medium_01",
+  "size": "medium",
+  "calendar_seed": 20260727,
+  "original_parameters": {
+    "initial_inventory": 6000,
+    "selling_horizon": 1,
+    "price_lower": 5,
+    "price_upper": 10,
+    "shutoff_price": {
+      "kind": "finite",
+      "value": 20
+    },
+    "demand_rate_bound": 19000,
+    "demand_slope_lower": 250.0,
+    "demand_slope_upper": 1125.0,
+    "minimum_peak_revenue_rate": 32000.004410743713,
+    "poisson_process": {
+      "family": "poisson",
+      "rate": 1
+    }
+  },
+  "ordinary_prices": [
+    6,
+    10
+  ],
+  "shutoff_price": {
+    "kind": "finite",
+    "value": 20
+  },
+  "demand_curves": [
+    {
+      "A": 12000,
+      "B": 600
+    },
+    {
+      "A": 12000,
+      "B": 1000
+    }
+  ],
+  "benchmark_original_eq5": [
+    "60000",
+    "36000"
+  ],
+  "epoch_durations": [
+    "70/569",
+    "91/569",
+    "74/569",
+    "85/569",
+    "80/569",
+    "81/569",
+    "88/569"
+  ],
+  "order_batch_units": [
+    2338,
+    3039,
+    2472,
+    2839,
+    2672,
+    2705,
+    2939
+  ],
+  "size_count": {
+    "reachable_nonterminal_histories": 11299,
+    "binary_decisions": 33897,
+    "continuous_variables": 1,
+    "variables": 33898,
+    "policy_flow_equalities": 11299,
+    "worst_curve_rows": 2,
+    "structural_rows": 11301
+  }
+}

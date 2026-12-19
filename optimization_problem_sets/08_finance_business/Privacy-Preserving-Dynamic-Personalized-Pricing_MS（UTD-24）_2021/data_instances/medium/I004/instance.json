@@ -1,0 +1,21 @@
+{
+  "schema": "full_rank_private_logistic_trajectory_v1",
+  "instance_id": "medium_04",
+  "d": 10301,
+  "T0": 67108864,
+  "T": 67108871,
+  "eps1": 1.0,
+  "delta1": 0.025,
+  "eps2": 1.0,
+  "delta2": 0.025,
+  "D_infinity": 20,
+  "rho": 67108864,
+  "gamma": 0.25,
+  "K": 10.0,
+  "random_seed": 6375620372842266,
+  "customer_features": "two adjacent preference attributes with loadings 4/5 and 3/5, rotating over one connected catalogue",
+  "model_family": "bernoulli_logistic_single_product",
+  "replications": 1,
+  "tier": "medium",
+  "explicit_logit_model": true
+}

@@ -1,0 +1,509 @@
+{
+  "model_variant": "baseline",
+  "stages": [
+    {
+      "id": "T0",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x5",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x5",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x6",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x5",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x6",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x7",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x5",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x6",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x7",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x8",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x5",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x6",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x7",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x8",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x9",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x5",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x6",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x7",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x8",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x9",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x10",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    },
+    {
+      "id": "T9",
+      "variables": [
+        {
+          "name": "x0",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x1",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x2",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x3",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x4",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x5",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x6",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x7",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x8",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x9",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x10",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        },
+        {
+          "name": "x11",
+          "lb": 0,
+          "ub": 7,
+          "vtype": "INTEGER"
+        }
+      ]
+    }
+  ],
+  "scenario_tree": {
+    "encoding": "full_binary_pcg64_shared_resources",
+    "seed": 4255673226618813941
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "block": 4,
+  "constraints": 10010,
+  "groups": 1430,
+  "id": "medium_01",
+  "offset": 15,
+  "order": 5720,
+  "seed": 3690689643,
+  "target": 10000,
+  "variables": 16362060
+}

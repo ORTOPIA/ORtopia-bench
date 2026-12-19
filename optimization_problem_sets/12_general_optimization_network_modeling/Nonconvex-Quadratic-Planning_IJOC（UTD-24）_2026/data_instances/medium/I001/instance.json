@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "generator": "calibrated bilinear budgets",
+    "seed": 2026113189,
+    "size": "large",
+    "instance_id": "P0197-large-2026113189"
+  },
+  "quadratic_chain": {
+    "n": 700,
+    "seed": 2026113189
+  },
+  "chain_allocation_layout": "priced-adjacent-allocation-f64-v1"
+}

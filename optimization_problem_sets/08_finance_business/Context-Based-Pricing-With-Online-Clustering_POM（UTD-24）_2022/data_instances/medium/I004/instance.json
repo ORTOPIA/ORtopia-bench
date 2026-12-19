@@ -1,0 +1,41 @@
+{
+  "products": 48,
+  "periods": 2,
+  "prices": [
+    1.5,
+    3.5,
+    6.0
+  ],
+  "price_interval": [
+    1.0,
+    7.0
+  ],
+  "context_dimension": 1,
+  "latent_prior": [
+    0.23,
+    0.32,
+    0.45
+  ],
+  "seed": 8400,
+  "model": "Two-period, three-prior-catalog Bayesian finite approximation. Unknown exact product clusters, first-period prices followed by one view and a purchase bit.",
+  "cluster_parameters": [
+    [
+      1.2,
+      0.65,
+      -0.43
+    ],
+    [
+      2.1,
+      -0.8,
+      -0.67
+    ],
+    [
+      0.3,
+      0.9,
+      -0.29
+    ]
+  ],
+  "case": "medium_04",
+  "paper": 19,
+  "minimum_per_dimension": 10000
+}

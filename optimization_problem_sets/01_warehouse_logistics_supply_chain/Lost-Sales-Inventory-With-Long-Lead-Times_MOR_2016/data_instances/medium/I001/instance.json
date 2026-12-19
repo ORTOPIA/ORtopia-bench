@@ -1,0 +1,23 @@
+{
+  "instance_id": "medium_01",
+  "T": 105,
+  "L": 1,
+  "h": 4,
+  "c": 1,
+  "demand_distribution": {
+    "kind": "finite_support",
+    "support": [
+      0,
+      1
+    ],
+    "probabilities": [
+      0.5,
+      0.5
+    ]
+  },
+  "I_0": 0,
+  "x_0": [
+    0
+  ],
+  "policy_layout": "binary_demand_inventory_grid_v1"
+}

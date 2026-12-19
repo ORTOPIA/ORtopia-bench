@@ -1,0 +1,1 @@
+{"m":1,"n":2,"tau":198001,"c":[1],"A":[[1,1]],"f":[54,134],"p":{"encoding":"shake256_u8_pairs_v1","seed":20261123,"denominator":1048576},"metadata":{"instance_id":"medium_04","size":"medium","seed":20261123,"generator":"code","scale":990004,"source":"P1 and D1 with two fare classes sharing one remaining booking, all four control offers and the empty state."}}

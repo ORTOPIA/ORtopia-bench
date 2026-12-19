@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "instance_id": "medium_01",
+    "size": "medium",
+    "seed": 20260730,
+    "size_axis": "inventory control-band grid resolution",
+    "original_decisions": 3,
+    "original_primal_inequalities": 6,
+    "origin": "synthetic",
+    "original_continuous_decisions": 3
+  },
+  "sigma_squared": 2.008090606498531,
+  "K": 2.2145613809815776,
+  "L": 0.9673000635101501,
+  "k": 0.2363647988473377,
+  "ell": 0.5816216393022593,
+  "h": 1.1358548535716122,
+  "mu": 0.0,
+  "derived": {
+    "beta": 0.0,
+    "sigma_2": 2.008090606498531
+  },
+  "M": 3.8100754486912107,
+  "u": 1.6098829409536113,
+  "d": 2.1105686244785478,
+  "grid": {
+    "levels": 23,
+    "distinct_feasible_policies": 12167,
+    "occupation_variables": 24334,
+    "structural_equalities": 12168,
+    "matrix_nonzeros": 48668,
+    "strict_size_threshold": 10000,
+    "coordinates": "q=u*i/n, s=d*j/n (1<=i,j<=n); discard q+s>M; Delta=(M-q-s)*k/(n-1), 0<=k<n; use k=0 only if q+s=M; Q=q+Delta, S=Q+s"
+  }
+}

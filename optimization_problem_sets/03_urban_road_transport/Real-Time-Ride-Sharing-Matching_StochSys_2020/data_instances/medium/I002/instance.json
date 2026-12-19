@@ -1,0 +1,42 @@
+{
+  "shared_driver_market": "dedicated-single-pool-affine-types-v1",
+  "passenger_count": 11000,
+  "passenger_label": "p000_ followed by the decimal zero-based index, at least two digits",
+  "driver_types": [
+    "d000"
+  ],
+  "initial_drivers": {
+    "d000": 2
+  },
+  "reward_per_match": 3.3021271405862613,
+  "horizon": 4,
+  "periods": [
+    {
+      "start": 0,
+      "end": 4,
+      "rate_order": [
+        10731,
+        7337
+      ],
+      "accept_order": [
+        9389,
+        7341
+      ],
+      "pickup_order": [
+        5557,
+        6532
+      ],
+      "short_patience_order": [
+        3593,
+        3450
+      ],
+      "long_patience_order": [
+        5757,
+        3930
+      ],
+      "supply_fraction": 0.8866023461481569,
+      "abandonment": 0
+    }
+  ],
+  "audit_seed": 202612247800
+}

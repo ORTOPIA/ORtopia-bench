@@ -1,0 +1,51 @@
+{
+  "route_generation": "single_depot_customer_cycle_v2",
+  "stops": 3626,
+  "shared_vehicles": 3626,
+  "dedicated_vehicles": 1,
+  "vehicle_capacity": 1,
+  "warehouse_to_stop_time": 7,
+  "order_compensation": 18,
+  "detour_compensation": 1,
+  "depot_leg_base_cost": 11,
+  "dedicated_fixed_fee": 4,
+  "discounted_stop": 2576,
+  "best_dedicated_discount": 6,
+  "terminal_detour_rates": [
+    3,
+    4,
+    4,
+    4,
+    1,
+    3,
+    2,
+    2,
+    2,
+    1,
+    3,
+    1
+  ],
+  "order_cost_offsets": [
+    6,
+    4,
+    4,
+    1,
+    2,
+    5,
+    6,
+    6,
+    1,
+    3,
+    5
+  ],
+  "ordinary_dedicated_discounts": [
+    -2,
+    0,
+    1,
+    2
+  ],
+  "order_window": "All parcels are ready at time zero and due at the warehouse-to-stop time R.",
+  "trip_window": "Shared car k can reach the warehouse at zero and must reach stop k by R+1. The dedicated car must return by 2R.",
+  "travel_metric": "A single connected wheel: every depot spoke has time R; adjacent stops have time one; all other travel times are shortest-path lengths.",
+  "arc_cost_rule": "Shared car k has identical origin-to-depot cost in each participating route, and a direct baseline equal to that cost plus the depot-leg base. The warehouse leg to j costs this base plus the order offset for j; a ring hop into k costs its terminal detour rate. Dedicated outward/return arc costs each equal one half of the order compensation plus offset minus discount minus its fixed fee."
+}

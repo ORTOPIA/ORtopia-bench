@@ -1,0 +1,309 @@
+{
+  "completed_learning": {
+    "seed": 309951,
+    "alpha": 0.1,
+    "gamma": 0.95,
+    "beta": 2,
+    "training_episodes": 2,
+    "evaluation_episodes": 2
+  },
+  "experimental_scenarios": [
+    {
+      "name": "Synthetic 4-region traffic control",
+      "completed_network": {
+        "coordinates": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            20.0
+          ],
+          [
+            20.0,
+            0.0
+          ],
+          [
+            20.0,
+            20.0
+          ],
+          [
+            40.0,
+            0.0
+          ],
+          [
+            40.0,
+            20.0
+          ],
+          [
+            60.0,
+            0.0
+          ],
+          [
+            60.0,
+            20.0
+          ]
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 15,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 14,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 6,
+            "phase_at_destination": 3
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 17,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 11,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 6,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 2,
+            "to": 4,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 12,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 7,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 8,
+            "phase_at_destination": 3
+          },
+          {
+            "from": 3,
+            "to": 5,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 13,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 4,
+            "to": 2,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 14,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 9,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 4,
+            "to": 6,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 9,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 13,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 5,
+            "to": 4,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 13,
+            "phase_at_destination": 3
+          },
+          {
+            "from": 5,
+            "to": 7,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 8,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 6,
+            "to": 4,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 20,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 2,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 22,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 7,
+            "to": 6,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 6,
+            "phase_at_destination": 3
+          }
+        ]
+      },
+      "agent_configuration": {
+        "agent_regions": [
+          {
+            "agent_id": 0,
+            "intersections": [
+              0,
+              1
+            ]
+          },
+          {
+            "agent_id": 1,
+            "intersections": [
+              2,
+              3
+            ]
+          },
+          {
+            "agent_id": 2,
+            "intersections": [
+              4,
+              5
+            ]
+          },
+          {
+            "agent_id": 3,
+            "intersections": [
+              6,
+              7
+            ]
+          }
+        ],
+        "k_nearest_neighbors": 2
+      },
+      "completed_periodic_green_seconds": 12,
+      "control_parameters": {
+        "num_preset_phases": 4,
+        "control_interval": 10,
+        "phase_min_duration": 5,
+        "phase_max_duration": 25,
+        "yellow_duration": 2,
+        "all_red_duration": 1
+      },
+      "traffic_flow": {
+        "simulation_duration": 80,
+        "origin_rate_multipliers": [
+          1.1683958540571544,
+          1.0858964402002154,
+          0.8903573458412207,
+          0.8126464117895807,
+          1.1794179826364375,
+          1.014635362150124,
+          0.8064447657186439,
+          1.0787507642945005
+        ],
+        "entry_rate_per_lane_per_second": 0.36
+      }
+    }
+  ]
+}

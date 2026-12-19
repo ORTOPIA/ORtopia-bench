@@ -1,0 +1,106 @@
+{
+  "constraints": 61531,
+  "id": "medium_01",
+  "parameters": {
+    "brownian_drift": 0.2421875,
+    "brownian_variance_rate": 1.2578125,
+    "discount_rate": 0.9140625,
+    "downward_unit_cost": 0.6171875,
+    "holding_cost": {
+      "negative_slope": 3.2265625,
+      "positive_slope": 1.2734375
+    },
+    "initial_profile": {
+      "initial_content": 5.231306904868688,
+      "receipts": [
+        {
+          "amount": 0.10986328125,
+          "due_time": 0.0625
+        },
+        {
+          "amount": 0.0654296875,
+          "due_time": 0.125
+        },
+        {
+          "amount": 0.107421875,
+          "due_time": 0.1875
+        },
+        {
+          "amount": 0.06640625,
+          "due_time": 0.25
+        },
+        {
+          "amount": 0.10205078125,
+          "due_time": 0.3125
+        },
+        {
+          "amount": 0.06396484375,
+          "due_time": 0.3828125
+        },
+        {
+          "amount": 0.1025390625,
+          "due_time": 0.4453125
+        },
+        {
+          "amount": 0.09619140625,
+          "due_time": 0.5078125
+        },
+        {
+          "amount": 0.091796875,
+          "due_time": 0.5703125
+        },
+        {
+          "amount": 0.1181640625,
+          "due_time": 0.6328125
+        },
+        {
+          "amount": 0.06298828125,
+          "due_time": 0.6953125
+        },
+        {
+          "amount": 0.07080078125,
+          "due_time": 0.765625
+        },
+        {
+          "amount": 0.08544921875,
+          "due_time": 0.828125
+        },
+        {
+          "amount": 0.09375,
+          "due_time": 0.890625
+        },
+        {
+          "amount": 0.10595703125,
+          "due_time": 0.953125
+        },
+        {
+          "amount": 0.1015625,
+          "due_time": 1.015625
+        }
+      ]
+    },
+    "lead_time": 1.0859375,
+    "upward_unit_cost": 0.3984375
+  },
+  "review": {
+    "discount": [
+      55543,
+      65536
+    ],
+    "down_limit": 8,
+    "lead_steps": 6,
+    "periods": 13,
+    "shock_weights": [
+      22379,
+      151850,
+      22379
+    ],
+    "stock_quantum": [
+      1,
+      1
+    ],
+    "up_limit": 2
+  },
+  "target": 10000,
+  "variables": 1131273
+}

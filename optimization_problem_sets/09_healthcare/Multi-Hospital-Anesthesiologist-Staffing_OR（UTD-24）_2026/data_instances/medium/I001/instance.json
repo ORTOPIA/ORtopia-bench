@@ -1,0 +1,13 @@
+{
+  "hospital_population": {
+    "count": 18,
+    "seed": 8287250715472107143
+  },
+  "parameters": {
+    "t_r": 8,
+    "c_L": 4,
+    "c_O": 4,
+    "c_I": 1,
+    "c_N": 1
+  }
+}

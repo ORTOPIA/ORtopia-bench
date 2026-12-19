@@ -1,0 +1,87 @@
+{
+  "type_graph": "periodic_reward_cycle_v1",
+  "type_count": 10000,
+  "seed": 202624591,
+  "type_groups": [
+    {
+      "arrival": 3,
+      "patience": 3,
+      "self_reward": 12
+    },
+    {
+      "arrival": 6,
+      "patience": 18,
+      "self_reward": 25
+    },
+    {
+      "arrival": 3,
+      "patience": 6,
+      "self_reward": 28
+    },
+    {
+      "arrival": 2,
+      "patience": 2,
+      "self_reward": 30
+    },
+    {
+      "arrival": 4,
+      "patience": 12,
+      "self_reward": 40
+    },
+    {
+      "arrival": 2,
+      "patience": 2,
+      "self_reward": 18
+    },
+    {
+      "arrival": 8,
+      "patience": 16,
+      "self_reward": 20
+    },
+    {
+      "arrival": 6,
+      "patience": 12,
+      "self_reward": 32
+    },
+    {
+      "arrival": 8,
+      "patience": 16,
+      "self_reward": 36
+    },
+    {
+      "arrival": 5,
+      "patience": 5,
+      "self_reward": 30
+    },
+    {
+      "arrival": 7,
+      "patience": 7,
+      "self_reward": 30
+    },
+    {
+      "arrival": 7,
+      "patience": 7,
+      "self_reward": 18
+    }
+  ],
+  "assignment": "zero-based type i uses group i modulo group count",
+  "edges": "edge i joins i and (i+1) modulo type_count; diagonal rewards are given by type group; all other edges have zero reward",
+  "cross_reward_fractions": [
+    [
+      1,
+      1
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      5,
+      8
+    ]
+  ]
+}

@@ -1,0 +1,2336 @@
+{
+  "instance_id": "medium_04",
+  "family": "marked_poisson_dispatch_with_parked_fleet",
+  "case_seed": 2046807326,
+  "policy": {
+    "delta": 1344,
+    "warmup": 0,
+    "mu0": "1/4",
+    "initial_time": 0,
+    "initial_epoch": 0
+  },
+  "graph": {
+    "nodes": {
+      "home0": {
+        "zone": 0,
+        "xy": [
+          0,
+          0
+        ],
+        "role": "request_point"
+      },
+      "home1": {
+        "zone": 1,
+        "xy": [
+          2092,
+          0
+        ],
+        "role": "request_point"
+      },
+      "center0": {
+        "zone": 0,
+        "xy": [
+          0,
+          0
+        ],
+        "role": "centroid"
+      },
+      "center1": {
+        "zone": 1,
+        "xy": [
+          2092,
+          0
+        ],
+        "role": "centroid"
+      },
+      "station0_0": {
+        "zone": 0,
+        "xy": [
+          -2,
+          0
+        ],
+        "role": "station"
+      },
+      "station0_1": {
+        "zone": 0,
+        "xy": [
+          2,
+          0
+        ],
+        "role": "station"
+      },
+      "station1_0": {
+        "zone": 1,
+        "xy": [
+          2090,
+          0
+        ],
+        "role": "station"
+      },
+      "station1_1": {
+        "zone": 1,
+        "xy": [
+          2094,
+          0
+        ],
+        "role": "station"
+      },
+      "dest0": {
+        "zone": 1,
+        "xy": [
+          2096,
+          0
+        ],
+        "role": "request_point"
+      },
+      "dest1": {
+        "zone": 1,
+        "xy": [
+          2099,
+          0
+        ],
+        "role": "request_point"
+      },
+      "pick0_0": {
+        "zone": 0,
+        "xy": [
+          1,
+          0
+        ],
+        "role": "request_point"
+      },
+      "pick0_1": {
+        "zone": 0,
+        "xy": [
+          3,
+          0
+        ],
+        "role": "request_point"
+      },
+      "pick1_0": {
+        "zone": 1,
+        "xy": [
+          2093,
+          0
+        ],
+        "role": "request_point"
+      },
+      "pick1_1": {
+        "zone": 1,
+        "xy": [
+          2096,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_0": {
+        "zone": 0,
+        "xy": [
+          270,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_1": {
+        "zone": 0,
+        "xy": [
+          272,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_2": {
+        "zone": 0,
+        "xy": [
+          270,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_3": {
+        "zone": 0,
+        "xy": [
+          272,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_4": {
+        "zone": 0,
+        "xy": [
+          270,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_5": {
+        "zone": 0,
+        "xy": [
+          272,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_6": {
+        "zone": 0,
+        "xy": [
+          270,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_7": {
+        "zone": 0,
+        "xy": [
+          272,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_8": {
+        "zone": 0,
+        "xy": [
+          270,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_9": {
+        "zone": 0,
+        "xy": [
+          272,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_10": {
+        "zone": 0,
+        "xy": [
+          270,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_11": {
+        "zone": 0,
+        "xy": [
+          272,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_12": {
+        "zone": 0,
+        "xy": [
+          270,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_0_13": {
+        "zone": 0,
+        "xy": [
+          274,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_0": {
+        "zone": 1,
+        "xy": [
+          2344,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_1": {
+        "zone": 1,
+        "xy": [
+          2346,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_2": {
+        "zone": 1,
+        "xy": [
+          2344,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_3": {
+        "zone": 1,
+        "xy": [
+          2346,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_4": {
+        "zone": 1,
+        "xy": [
+          2344,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_5": {
+        "zone": 1,
+        "xy": [
+          2346,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_6": {
+        "zone": 1,
+        "xy": [
+          2344,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_7": {
+        "zone": 1,
+        "xy": [
+          2346,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_8": {
+        "zone": 1,
+        "xy": [
+          2344,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_9": {
+        "zone": 1,
+        "xy": [
+          2346,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_10": {
+        "zone": 1,
+        "xy": [
+          2344,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_11": {
+        "zone": 1,
+        "xy": [
+          2346,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_12": {
+        "zone": 1,
+        "xy": [
+          2344,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior0_1_13": {
+        "zone": 1,
+        "xy": [
+          2349,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_0": {
+        "zone": 0,
+        "xy": [
+          180,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_1": {
+        "zone": 0,
+        "xy": [
+          182,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_2": {
+        "zone": 0,
+        "xy": [
+          180,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_3": {
+        "zone": 0,
+        "xy": [
+          182,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_4": {
+        "zone": 0,
+        "xy": [
+          180,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_5": {
+        "zone": 0,
+        "xy": [
+          182,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_6": {
+        "zone": 0,
+        "xy": [
+          180,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_7": {
+        "zone": 0,
+        "xy": [
+          184,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_8": {
+        "zone": 0,
+        "xy": [
+          182,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_9": {
+        "zone": 0,
+        "xy": [
+          184,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_10": {
+        "zone": 0,
+        "xy": [
+          182,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_11": {
+        "zone": 0,
+        "xy": [
+          184,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_12": {
+        "zone": 0,
+        "xy": [
+          182,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_0_13": {
+        "zone": 0,
+        "xy": [
+          184,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_0": {
+        "zone": 1,
+        "xy": [
+          2260,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_1": {
+        "zone": 1,
+        "xy": [
+          2262,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_2": {
+        "zone": 1,
+        "xy": [
+          2260,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_3": {
+        "zone": 1,
+        "xy": [
+          2262,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_4": {
+        "zone": 1,
+        "xy": [
+          2260,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_5": {
+        "zone": 1,
+        "xy": [
+          2262,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_6": {
+        "zone": 1,
+        "xy": [
+          2260,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_7": {
+        "zone": 1,
+        "xy": [
+          2265,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_8": {
+        "zone": 1,
+        "xy": [
+          2263,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_9": {
+        "zone": 1,
+        "xy": [
+          2265,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_10": {
+        "zone": 1,
+        "xy": [
+          2263,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_11": {
+        "zone": 1,
+        "xy": [
+          2265,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_12": {
+        "zone": 1,
+        "xy": [
+          2263,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior1_1_13": {
+        "zone": 1,
+        "xy": [
+          2265,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_0": {
+        "zone": 0,
+        "xy": [
+          135,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_1": {
+        "zone": 0,
+        "xy": [
+          139,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_2": {
+        "zone": 0,
+        "xy": [
+          137,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_3": {
+        "zone": 0,
+        "xy": [
+          139,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_4": {
+        "zone": 0,
+        "xy": [
+          137,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_5": {
+        "zone": 0,
+        "xy": [
+          139,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_6": {
+        "zone": 0,
+        "xy": [
+          137,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_7": {
+        "zone": 0,
+        "xy": [
+          139,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_8": {
+        "zone": 0,
+        "xy": [
+          137,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_9": {
+        "zone": 0,
+        "xy": [
+          139,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_10": {
+        "zone": 0,
+        "xy": [
+          137,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_11": {
+        "zone": 0,
+        "xy": [
+          139,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_12": {
+        "zone": 0,
+        "xy": [
+          137,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_0_13": {
+        "zone": 0,
+        "xy": [
+          139,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_0": {
+        "zone": 1,
+        "xy": [
+          2218,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_1": {
+        "zone": 1,
+        "xy": [
+          2223,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_2": {
+        "zone": 1,
+        "xy": [
+          2221,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_3": {
+        "zone": 1,
+        "xy": [
+          2223,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_4": {
+        "zone": 1,
+        "xy": [
+          2221,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_5": {
+        "zone": 1,
+        "xy": [
+          2223,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_6": {
+        "zone": 1,
+        "xy": [
+          2221,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_7": {
+        "zone": 1,
+        "xy": [
+          2223,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_8": {
+        "zone": 1,
+        "xy": [
+          2221,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_9": {
+        "zone": 1,
+        "xy": [
+          2223,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_10": {
+        "zone": 1,
+        "xy": [
+          2221,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_11": {
+        "zone": 1,
+        "xy": [
+          2223,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_12": {
+        "zone": 1,
+        "xy": [
+          2221,
+          0
+        ],
+        "role": "request_point"
+      },
+      "end_prior2_1_13": {
+        "zone": 1,
+        "xy": [
+          2223,
+          0
+        ],
+        "role": "request_point"
+      }
+    },
+    "home": [
+      "home0",
+      "home1"
+    ],
+    "centroid": [
+      "center0",
+      "center1"
+    ],
+    "stations": [
+      "station0_0",
+      "station0_1",
+      "station1_0",
+      "station1_1"
+    ],
+    "metric": "line",
+    "road_time_per_unit_right_left": [
+      1,
+      2
+    ],
+    "walk_time_multiplier": 3
+  },
+  "fleet": [
+    {
+      "id": "v0_000",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_001",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_002",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_003",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_004",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_005",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_006",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_007",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_008",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_009",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_010",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_011",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_012",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_013",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_014",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_000",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_001",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_002",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_003",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_004",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_005",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_006",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_007",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_008",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_009",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_010",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_011",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_012",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_013",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_014",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_015",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_00",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_01",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_02",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_03",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_04",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_05",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_06",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_07",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_08",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_09",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_10",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_11",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_12",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_13",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_14",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_15",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_16",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_17",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_18",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_19",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_20",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v0_representative_21",
+      "location": "home0",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_00",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_01",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_02",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_03",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_04",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_05",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_06",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_07",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_08",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_09",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_10",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_11",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_12",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_13",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_14",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_15",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_16",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_17",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_18",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_19",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_20",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    },
+    {
+      "id": "v1_representative_21",
+      "location": "home1",
+      "status": "available",
+      "tour": []
+    }
+  ],
+  "passenger_capacity": 2,
+  "history": [
+    {
+      "start": -4032,
+      "end": -2688,
+      "trips": [
+        {
+          "id": "prior0_0_0",
+          "vehicle": "v0_000",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_0",
+          "arrival": -4029,
+          "pickup": -4028,
+          "dropoff": -3759
+        },
+        {
+          "id": "prior0_0_1",
+          "vehicle": "v0_001",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_1",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3758
+        },
+        {
+          "id": "prior0_0_2",
+          "vehicle": "v0_002",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_2",
+          "arrival": -4028,
+          "pickup": -4027,
+          "dropoff": -3758
+        },
+        {
+          "id": "prior0_0_3",
+          "vehicle": "v0_003",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_3",
+          "arrival": -4029,
+          "pickup": -4028,
+          "dropoff": -3757
+        },
+        {
+          "id": "prior0_0_4",
+          "vehicle": "v0_004",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_4",
+          "arrival": -4029,
+          "pickup": -4028,
+          "dropoff": -3759
+        },
+        {
+          "id": "prior0_0_5",
+          "vehicle": "v0_005",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_5",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3758
+        },
+        {
+          "id": "prior0_0_6",
+          "vehicle": "v0_006",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_6",
+          "arrival": -4029,
+          "pickup": -4028,
+          "dropoff": -3759
+        },
+        {
+          "id": "prior0_0_7",
+          "vehicle": "v0_007",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_7",
+          "arrival": -4028,
+          "pickup": -4027,
+          "dropoff": -3756
+        },
+        {
+          "id": "prior0_0_8",
+          "vehicle": "v0_008",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_8",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3760
+        },
+        {
+          "id": "prior0_0_9",
+          "vehicle": "v0_009",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_9",
+          "arrival": -4031,
+          "pickup": -4030,
+          "dropoff": -3759
+        },
+        {
+          "id": "prior0_0_10",
+          "vehicle": "v0_010",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_10",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3760
+        },
+        {
+          "id": "prior0_0_11",
+          "vehicle": "v0_011",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_11",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3758
+        },
+        {
+          "id": "prior0_0_12",
+          "vehicle": "v0_012",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior0_0_12",
+          "arrival": -4028,
+          "pickup": -4027,
+          "dropoff": -3758
+        },
+        {
+          "id": "prior0_0_13",
+          "vehicle": "v0_013",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior0_0_13",
+          "arrival": -4031,
+          "pickup": -4028,
+          "dropoff": -3757
+        },
+        {
+          "id": "prior0_1_0",
+          "vehicle": "v1_000",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_0",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3778
+        },
+        {
+          "id": "prior0_1_1",
+          "vehicle": "v1_001",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_1",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3776
+        },
+        {
+          "id": "prior0_1_2",
+          "vehicle": "v1_002",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_2",
+          "arrival": -4028,
+          "pickup": -4027,
+          "dropoff": -3776
+        },
+        {
+          "id": "prior0_1_3",
+          "vehicle": "v1_003",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_3",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3776
+        },
+        {
+          "id": "prior0_1_4",
+          "vehicle": "v1_004",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_4",
+          "arrival": -4028,
+          "pickup": -4027,
+          "dropoff": -3776
+        },
+        {
+          "id": "prior0_1_5",
+          "vehicle": "v1_005",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_5",
+          "arrival": -4028,
+          "pickup": -4027,
+          "dropoff": -3774
+        },
+        {
+          "id": "prior0_1_6",
+          "vehicle": "v1_006",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_6",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3778
+        },
+        {
+          "id": "prior0_1_7",
+          "vehicle": "v1_007",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_7",
+          "arrival": -4031,
+          "pickup": -4030,
+          "dropoff": -3777
+        },
+        {
+          "id": "prior0_1_8",
+          "vehicle": "v1_008",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_8",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3778
+        },
+        {
+          "id": "prior0_1_9",
+          "vehicle": "v1_009",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_9",
+          "arrival": -4031,
+          "pickup": -4030,
+          "dropoff": -3777
+        },
+        {
+          "id": "prior0_1_10",
+          "vehicle": "v1_010",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_10",
+          "arrival": -4029,
+          "pickup": -4028,
+          "dropoff": -3777
+        },
+        {
+          "id": "prior0_1_11",
+          "vehicle": "v1_011",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_11",
+          "arrival": -4029,
+          "pickup": -4028,
+          "dropoff": -3775
+        },
+        {
+          "id": "prior0_1_12",
+          "vehicle": "v1_012",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior0_1_12",
+          "arrival": -4030,
+          "pickup": -4029,
+          "dropoff": -3778
+        },
+        {
+          "id": "prior0_1_13",
+          "vehicle": "v1_013",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior0_1_13",
+          "arrival": -4029,
+          "pickup": -4025,
+          "dropoff": -3772
+        }
+      ]
+    },
+    {
+      "start": -2688,
+      "end": -1344,
+      "trips": [
+        {
+          "id": "prior1_0_0",
+          "vehicle": "v0_000",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior1_0_0",
+          "arrival": -2685,
+          "pickup": -2684,
+          "dropoff": -2505
+        },
+        {
+          "id": "prior1_0_1",
+          "vehicle": "v0_001",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior1_0_1",
+          "arrival": -2687,
+          "pickup": -2686,
+          "dropoff": -2505
+        },
+        {
+          "id": "prior1_0_2",
+          "vehicle": "v0_002",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior1_0_2",
+          "arrival": -2685,
+          "pickup": -2684,
+          "dropoff": -2505
+        },
+        {
+          "id": "prior1_0_3",
+          "vehicle": "v0_003",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior1_0_3",
+          "arrival": -2686,
+          "pickup": -2685,
+          "dropoff": -2504
+        },
+        {
+          "id": "prior1_0_4",
+          "vehicle": "v0_004",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior1_0_4",
+          "arrival": -2684,
+          "pickup": -2683,
+          "dropoff": -2504
+        },
+        {
+          "id": "prior1_0_5",
+          "vehicle": "v0_005",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior1_0_5",
+          "arrival": -2685,
+          "pickup": -2684,
+          "dropoff": -2503
+        },
+        {
+          "id": "prior1_0_6",
+          "vehicle": "v0_006",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior1_0_6",
+          "arrival": -2687,
+          "pickup": -2686,
+          "dropoff": -2507
+        },
+        {
+          "id": "prior1_0_7",
+          "vehicle": "v0_007",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior1_0_7",
+          "arrival": -2685,
+          "pickup": -2682,
+          "dropoff": -2501
+        },
+        {
+          "id": "prior1_0_8",
+          "vehicle": "v0_008",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior1_0_8",
+          "arrival": -2686,
+          "pickup": -2683,
+          "dropoff": -2504
+        },
+        {
+          "id": "prior1_0_9",
+          "vehicle": "v0_009",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior1_0_9",
+          "arrival": -2685,
+          "pickup": -2682,
+          "dropoff": -2501
+        },
+        {
+          "id": "prior1_0_10",
+          "vehicle": "v0_010",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior1_0_10",
+          "arrival": -2686,
+          "pickup": -2683,
+          "dropoff": -2504
+        },
+        {
+          "id": "prior1_0_11",
+          "vehicle": "v0_011",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior1_0_11",
+          "arrival": -2685,
+          "pickup": -2682,
+          "dropoff": -2501
+        },
+        {
+          "id": "prior1_0_12",
+          "vehicle": "v0_012",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior1_0_12",
+          "arrival": -2687,
+          "pickup": -2684,
+          "dropoff": -2505
+        },
+        {
+          "id": "prior1_0_13",
+          "vehicle": "v0_013",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior1_0_13",
+          "arrival": -2685,
+          "pickup": -2682,
+          "dropoff": -2501
+        },
+        {
+          "id": "prior1_1_0",
+          "vehicle": "v1_000",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior1_1_0",
+          "arrival": -2685,
+          "pickup": -2684,
+          "dropoff": -2517
+        },
+        {
+          "id": "prior1_1_1",
+          "vehicle": "v1_001",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior1_1_1",
+          "arrival": -2685,
+          "pickup": -2684,
+          "dropoff": -2515
+        },
+        {
+          "id": "prior1_1_2",
+          "vehicle": "v1_002",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior1_1_2",
+          "arrival": -2687,
+          "pickup": -2686,
+          "dropoff": -2519
+        },
+        {
+          "id": "prior1_1_3",
+          "vehicle": "v1_003",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior1_1_3",
+          "arrival": -2687,
+          "pickup": -2686,
+          "dropoff": -2517
+        },
+        {
+          "id": "prior1_1_4",
+          "vehicle": "v1_004",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior1_1_4",
+          "arrival": -2687,
+          "pickup": -2686,
+          "dropoff": -2519
+        },
+        {
+          "id": "prior1_1_5",
+          "vehicle": "v1_005",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior1_1_5",
+          "arrival": -2686,
+          "pickup": -2685,
+          "dropoff": -2516
+        },
+        {
+          "id": "prior1_1_6",
+          "vehicle": "v1_006",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior1_1_6",
+          "arrival": -2685,
+          "pickup": -2684,
+          "dropoff": -2517
+        },
+        {
+          "id": "prior1_1_7",
+          "vehicle": "v1_007",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior1_1_7",
+          "arrival": -2686,
+          "pickup": -2682,
+          "dropoff": -2513
+        },
+        {
+          "id": "prior1_1_8",
+          "vehicle": "v1_008",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior1_1_8",
+          "arrival": -2686,
+          "pickup": -2682,
+          "dropoff": -2515
+        },
+        {
+          "id": "prior1_1_9",
+          "vehicle": "v1_009",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior1_1_9",
+          "arrival": -2687,
+          "pickup": -2683,
+          "dropoff": -2514
+        },
+        {
+          "id": "prior1_1_10",
+          "vehicle": "v1_010",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior1_1_10",
+          "arrival": -2684,
+          "pickup": -2680,
+          "dropoff": -2513
+        },
+        {
+          "id": "prior1_1_11",
+          "vehicle": "v1_011",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior1_1_11",
+          "arrival": -2686,
+          "pickup": -2682,
+          "dropoff": -2513
+        },
+        {
+          "id": "prior1_1_12",
+          "vehicle": "v1_012",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior1_1_12",
+          "arrival": -2686,
+          "pickup": -2682,
+          "dropoff": -2515
+        },
+        {
+          "id": "prior1_1_13",
+          "vehicle": "v1_013",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior1_1_13",
+          "arrival": -2687,
+          "pickup": -2683,
+          "dropoff": -2514
+        }
+      ]
+    },
+    {
+      "start": -1344,
+      "end": 0,
+      "trips": [
+        {
+          "id": "prior2_0_0",
+          "vehicle": "v0_000",
+          "mode": "r",
+          "origin": "pick0_0",
+          "destination": "end_prior2_0_0",
+          "arrival": -1341,
+          "pickup": -1340,
+          "dropoff": -1206
+        },
+        {
+          "id": "prior2_0_1",
+          "vehicle": "v0_001",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_1",
+          "arrival": -1340,
+          "pickup": -1337,
+          "dropoff": -1201
+        },
+        {
+          "id": "prior2_0_2",
+          "vehicle": "v0_002",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_2",
+          "arrival": -1341,
+          "pickup": -1338,
+          "dropoff": -1204
+        },
+        {
+          "id": "prior2_0_3",
+          "vehicle": "v0_003",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_3",
+          "arrival": -1342,
+          "pickup": -1339,
+          "dropoff": -1203
+        },
+        {
+          "id": "prior2_0_4",
+          "vehicle": "v0_004",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_4",
+          "arrival": -1343,
+          "pickup": -1340,
+          "dropoff": -1206
+        },
+        {
+          "id": "prior2_0_5",
+          "vehicle": "v0_005",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_5",
+          "arrival": -1343,
+          "pickup": -1340,
+          "dropoff": -1204
+        },
+        {
+          "id": "prior2_0_6",
+          "vehicle": "v0_006",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_6",
+          "arrival": -1342,
+          "pickup": -1339,
+          "dropoff": -1205
+        },
+        {
+          "id": "prior2_0_7",
+          "vehicle": "v0_007",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_7",
+          "arrival": -1342,
+          "pickup": -1339,
+          "dropoff": -1203
+        },
+        {
+          "id": "prior2_0_8",
+          "vehicle": "v0_008",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_8",
+          "arrival": -1340,
+          "pickup": -1337,
+          "dropoff": -1203
+        },
+        {
+          "id": "prior2_0_9",
+          "vehicle": "v0_009",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_9",
+          "arrival": -1341,
+          "pickup": -1338,
+          "dropoff": -1202
+        },
+        {
+          "id": "prior2_0_10",
+          "vehicle": "v0_010",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_10",
+          "arrival": -1340,
+          "pickup": -1337,
+          "dropoff": -1203
+        },
+        {
+          "id": "prior2_0_11",
+          "vehicle": "v0_011",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_11",
+          "arrival": -1343,
+          "pickup": -1340,
+          "dropoff": -1204
+        },
+        {
+          "id": "prior2_0_12",
+          "vehicle": "v0_012",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_12",
+          "arrival": -1340,
+          "pickup": -1337,
+          "dropoff": -1203
+        },
+        {
+          "id": "prior2_0_13",
+          "vehicle": "v0_013",
+          "mode": "r",
+          "origin": "pick0_1",
+          "destination": "end_prior2_0_13",
+          "arrival": -1341,
+          "pickup": -1338,
+          "dropoff": -1202
+        },
+        {
+          "id": "prior2_1_0",
+          "vehicle": "v1_000",
+          "mode": "r",
+          "origin": "pick1_0",
+          "destination": "end_prior2_1_0",
+          "arrival": -1342,
+          "pickup": -1341,
+          "dropoff": -1216
+        },
+        {
+          "id": "prior2_1_1",
+          "vehicle": "v1_001",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_1",
+          "arrival": -1342,
+          "pickup": -1338,
+          "dropoff": -1211
+        },
+        {
+          "id": "prior2_1_2",
+          "vehicle": "v1_002",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_2",
+          "arrival": -1343,
+          "pickup": -1339,
+          "dropoff": -1214
+        },
+        {
+          "id": "prior2_1_3",
+          "vehicle": "v1_003",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_3",
+          "arrival": -1342,
+          "pickup": -1338,
+          "dropoff": -1211
+        },
+        {
+          "id": "prior2_1_4",
+          "vehicle": "v1_004",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_4",
+          "arrival": -1341,
+          "pickup": -1337,
+          "dropoff": -1212
+        },
+        {
+          "id": "prior2_1_5",
+          "vehicle": "v1_005",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_5",
+          "arrival": -1342,
+          "pickup": -1338,
+          "dropoff": -1211
+        },
+        {
+          "id": "prior2_1_6",
+          "vehicle": "v1_006",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_6",
+          "arrival": -1341,
+          "pickup": -1337,
+          "dropoff": -1212
+        },
+        {
+          "id": "prior2_1_7",
+          "vehicle": "v1_007",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_7",
+          "arrival": -1343,
+          "pickup": -1339,
+          "dropoff": -1212
+        },
+        {
+          "id": "prior2_1_8",
+          "vehicle": "v1_008",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_8",
+          "arrival": -1341,
+          "pickup": -1337,
+          "dropoff": -1212
+        },
+        {
+          "id": "prior2_1_9",
+          "vehicle": "v1_009",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_9",
+          "arrival": -1340,
+          "pickup": -1336,
+          "dropoff": -1209
+        },
+        {
+          "id": "prior2_1_10",
+          "vehicle": "v1_010",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_10",
+          "arrival": -1341,
+          "pickup": -1337,
+          "dropoff": -1212
+        },
+        {
+          "id": "prior2_1_11",
+          "vehicle": "v1_011",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_11",
+          "arrival": -1341,
+          "pickup": -1337,
+          "dropoff": -1210
+        },
+        {
+          "id": "prior2_1_12",
+          "vehicle": "v1_012",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_12",
+          "arrival": -1341,
+          "pickup": -1337,
+          "dropoff": -1212
+        },
+        {
+          "id": "prior2_1_13",
+          "vehicle": "v1_013",
+          "mode": "r",
+          "origin": "pick1_1",
+          "destination": "end_prior2_1_13",
+          "arrival": -1340,
+          "pickup": -1336,
+          "dropoff": -1209
+        }
+      ]
+    }
+  ],
+  "open_exit_legs": [],
+  "demand": {
+    "law": "independent marked homogeneous Poisson arrivals by origin",
+    "origins": [
+      {
+        "origin": "home0",
+        "rate": "1/192",
+        "destinations": [
+          "pick0_1",
+          "pick1_1"
+        ],
+        "weights": [
+          2,
+          1
+        ]
+      },
+      {
+        "origin": "home1",
+        "rate": "1/168",
+        "destinations": [
+          "pick1_1",
+          "pick0_1"
+        ],
+        "weights": [
+          2,
+          1
+        ]
+      }
+    ],
+    "seed": 2046807326,
+    "events": [
+      {
+        "id": "z0_0",
+        "arrival": "316.1378948481238",
+        "desired_pickup": "316.1378948481238",
+        "origin": "home0",
+        "destination": "pick1_1"
+      },
+      {
+        "id": "z0_1",
+        "arrival": "401.79279880548927",
+        "desired_pickup": "401.79279880548927",
+        "origin": "home0",
+        "destination": "pick0_1"
+      },
+      {
+        "id": "z1_0",
+        "arrival": "407.88111819806284",
+        "desired_pickup": "407.88111819806284",
+        "origin": "home1",
+        "destination": "pick0_1"
+      },
+      {
+        "id": "z1_1",
+        "arrival": "572.1233716503309",
+        "desired_pickup": "572.1233716503309",
+        "origin": "home1",
+        "destination": "pick1_1"
+      },
+      {
+        "id": "z1_2",
+        "arrival": "684.3083046195514",
+        "desired_pickup": "684.3083046195514",
+        "origin": "home1",
+        "destination": "pick0_1"
+      },
+      {
+        "id": "z1_3",
+        "arrival": "701.999411302551",
+        "desired_pickup": "701.999411302551",
+        "origin": "home1",
+        "destination": "pick0_1"
+      },
+      {
+        "id": "z0_2",
+        "arrival": "814.7655555751292",
+        "desired_pickup": "814.7655555751292",
+        "origin": "home0",
+        "destination": "pick1_1"
+      },
+      {
+        "id": "z1_4",
+        "arrival": "830.0726692341211",
+        "desired_pickup": "830.0726692341211",
+        "origin": "home1",
+        "destination": "pick1_1"
+      },
+      {
+        "id": "z0_3",
+        "arrival": "964.8624708326003",
+        "desired_pickup": "964.8624708326003",
+        "origin": "home0",
+        "destination": "pick0_1"
+      }
+    ]
+  },
+  "dispatch": {
+    "gamma": "1/2",
+    "beta": "1/64",
+    "station_k": 2,
+    "nearby_road_time": 12
+  },
+  "transit": [
+    {
+      "entry": "station0_0",
+      "exit": "station1_0",
+      "headway": 12,
+      "phase": 0,
+      "in_train": 1
+    },
+    {
+      "entry": "station0_0",
+      "exit": "station1_1",
+      "headway": 15,
+      "phase": 2,
+      "in_train": 1
+    },
+    {
+      "entry": "station0_1",
+      "exit": "station1_0",
+      "headway": 16,
+      "phase": 0,
+      "in_train": 1
+    },
+    {
+      "entry": "station0_1",
+      "exit": "station1_1",
+      "headway": 13,
+      "phase": 5,
+      "in_train": 1
+    },
+    {
+      "entry": "station1_0",
+      "exit": "station0_0",
+      "headway": 14,
+      "phase": 5,
+      "in_train": 1
+    },
+    {
+      "entry": "station1_0",
+      "exit": "station0_1",
+      "headway": 18,
+      "phase": 5,
+      "in_train": 1
+    },
+    {
+      "entry": "station1_1",
+      "exit": "station0_0",
+      "headway": 16,
+      "phase": 2,
+      "in_train": 1
+    },
+    {
+      "entry": "station1_1",
+      "exit": "station0_1",
+      "headway": 11,
+      "phase": 2,
+      "in_train": 1
+    }
+  ],
+  "relocation": {
+    "limits": [
+      5221,
+      5251
+    ],
+    "theta": "1/2",
+    "flow_cost": [
+      [
+        5,
+        15
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "zone_time_per_unit_right_left": [
+      "1/4",
+      "1/3"
+    ]
+  },
+  "queue": {
+    "eta": "1/2",
+    "b": 0,
+    "definition": "Unique positive equality root of the decreasing left side of (16). Each pair is a certified lower/upper rational endpoint."
+  },
+  "admission_interval": [
+    0,
+    "1176"
+  ],
+  "service_horizon": "Run until the final admitted user and any induced transit exit rides have finished. Check the strict P2 trigger after each request, including induced requests beyond the ordinary admission interval.",
+  "parked_fleet": [
+    {
+      "id_prefix": "zz_reserved_0_",
+      "location": "home0",
+      "count": 4503
+    },
+    {
+      "id_prefix": "zz_reserved_1_",
+      "location": "home1",
+      "count": 4526
+    }
+  ]
+}

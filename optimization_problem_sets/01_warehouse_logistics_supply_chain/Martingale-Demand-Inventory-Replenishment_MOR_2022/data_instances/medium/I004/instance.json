@@ -1,0 +1,28 @@
+{
+  "T": 16,
+  "U": {
+    "numerator": 15,
+    "denominator": 2
+  },
+  "b": {
+    "numerator": 2,
+    "denominator": 1
+  },
+  "x_0": {
+    "numerator": 15,
+    "denominator": 8
+  },
+  "mu": {
+    "numerator": 27,
+    "denominator": 4
+  },
+  "holding_cost": 1,
+  "metadata": {
+    "instance_id": "medium_04",
+    "size": "medium",
+    "scale": 640,
+    "seed": 20261118,
+    "generator": "paper31_exact_source_rational_candidate_v1",
+    "size_axis": "source_theorem_coefficient_rational_count"
+  }
+}

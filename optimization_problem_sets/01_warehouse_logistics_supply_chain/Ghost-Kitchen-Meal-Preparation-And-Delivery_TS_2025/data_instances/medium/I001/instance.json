@@ -1,0 +1,549 @@
+{
+  "metadata": {
+    "instance_id": "medium_01",
+    "size": "medium",
+    "scale": 30,
+    "seed": 42,
+    "case_seed": 40601,
+    "generator": "ghost_kitchen_two_wave_40",
+    "reviewed_primitive_sha256": "ad3fd06ebae94c0cdc1197afc2362aa43d5199d79f33f48eb5ec4297018ec41d"
+  },
+  "sets": {
+    "orders": [
+      "order_a",
+      "order_b",
+      "order_aa",
+      "order_ab",
+      "order_ba",
+      "order_bb",
+      "order_aaa",
+      "order_aab",
+      "order_aba",
+      "order_abb",
+      "order_baa",
+      "order_bab",
+      "order_bba",
+      "order_bbb"
+    ],
+    "food_types": [
+      "hot",
+      "cold"
+    ],
+    "cooks": [
+      "cook_H",
+      "cook_C"
+    ],
+    "vehicles": [
+      "van_1",
+      "van_2"
+    ]
+  },
+  "resources": {
+    "cooks_by_food_type": {
+      "hot": [
+        "cook_H"
+      ],
+      "cold": [
+        "cook_C"
+      ]
+    }
+  },
+  "depot_id": "0",
+  "capture_horizon": 1.875,
+  "operation_horizon": 12,
+  "freshness": {
+    "hot": 0.5,
+    "cold": 0.5
+  },
+  "delivery_promise": 0.25,
+  "vehicle_capacity": 3,
+  "travel_times": {
+    "0": {
+      "0": 0,
+      "order_a": 0.25,
+      "order_b": 0.25,
+      "order_aa": 0.25,
+      "order_ab": 0.25,
+      "order_ba": 0.25,
+      "order_bb": 0.25,
+      "order_aaa": 0.25,
+      "order_aab": 0.25,
+      "order_aba": 0.25,
+      "order_abb": 0.25,
+      "order_baa": 0.25,
+      "order_bab": 0.25,
+      "order_bba": 0.25,
+      "order_bbb": 0.25
+    },
+    "order_a": {
+      "0": 4.75,
+      "order_a": 0,
+      "order_b": 0.125,
+      "order_aa": 0.125,
+      "order_ab": 0.25,
+      "order_ba": 0.25,
+      "order_bb": 0.25,
+      "order_aaa": 0.125,
+      "order_aab": 0.375,
+      "order_aba": 0.125,
+      "order_abb": 0.375,
+      "order_baa": 0.25,
+      "order_bab": 0.125,
+      "order_bba": 0.125,
+      "order_bbb": 0.375
+    },
+    "order_b": {
+      "0": 4.75,
+      "order_a": 0.375,
+      "order_b": 0,
+      "order_aa": 0.375,
+      "order_ab": 0.25,
+      "order_ba": 0.375,
+      "order_bb": 0.125,
+      "order_aaa": 0.125,
+      "order_aab": 0.125,
+      "order_aba": 0.375,
+      "order_abb": 0.25,
+      "order_baa": 0.375,
+      "order_bab": 0.5,
+      "order_bba": 0.5,
+      "order_bbb": 0.125
+    },
+    "order_aa": {
+      "0": 4.75,
+      "order_a": 0.375,
+      "order_b": 0.25,
+      "order_aa": 0,
+      "order_ab": 0.375,
+      "order_ba": 0.25,
+      "order_bb": 0.125,
+      "order_aaa": 0.25,
+      "order_aab": 0.375,
+      "order_aba": 0.375,
+      "order_abb": 0.125,
+      "order_baa": 0.375,
+      "order_bab": 0.375,
+      "order_bba": 0.25,
+      "order_bbb": 0.5
+    },
+    "order_ab": {
+      "0": 4.75,
+      "order_a": 0.375,
+      "order_b": 0.25,
+      "order_aa": 0.375,
+      "order_ab": 0,
+      "order_ba": 0.5,
+      "order_bb": 0.125,
+      "order_aaa": 0.125,
+      "order_aab": 0.5,
+      "order_aba": 0.5,
+      "order_abb": 0.25,
+      "order_baa": 0.25,
+      "order_bab": 0.5,
+      "order_bba": 0.125,
+      "order_bbb": 0.125
+    },
+    "order_ba": {
+      "0": 4.75,
+      "order_a": 0.5,
+      "order_b": 0.5,
+      "order_aa": 0.5,
+      "order_ab": 0.5,
+      "order_ba": 0,
+      "order_bb": 0.25,
+      "order_aaa": 0.5,
+      "order_aab": 0.375,
+      "order_aba": 0.25,
+      "order_abb": 0.125,
+      "order_baa": 0.375,
+      "order_bab": 0.125,
+      "order_bba": 0.125,
+      "order_bbb": 0.25
+    },
+    "order_bb": {
+      "0": 4.75,
+      "order_a": 0.25,
+      "order_b": 0.25,
+      "order_aa": 0.125,
+      "order_ab": 0.25,
+      "order_ba": 0.125,
+      "order_bb": 0,
+      "order_aaa": 0.375,
+      "order_aab": 0.125,
+      "order_aba": 0.125,
+      "order_abb": 0.375,
+      "order_baa": 0.5,
+      "order_bab": 0.125,
+      "order_bba": 0.5,
+      "order_bbb": 0.5
+    },
+    "order_aaa": {
+      "0": 0.75,
+      "order_a": 0.125,
+      "order_b": 0.125,
+      "order_aa": 0.5,
+      "order_ab": 0.25,
+      "order_ba": 0.5,
+      "order_bb": 0.25,
+      "order_aaa": 0,
+      "order_aab": 0.5,
+      "order_aba": 0.375,
+      "order_abb": 0.375,
+      "order_baa": 0.5,
+      "order_bab": 0.25,
+      "order_bba": 0.375,
+      "order_bbb": 0.375
+    },
+    "order_aab": {
+      "0": 0.5,
+      "order_a": 0.5,
+      "order_b": 0.25,
+      "order_aa": 0.5,
+      "order_ab": 0.25,
+      "order_ba": 0.5,
+      "order_bb": 0.25,
+      "order_aaa": 0.125,
+      "order_aab": 0,
+      "order_aba": 0.5,
+      "order_abb": 0.5,
+      "order_baa": 0.125,
+      "order_bab": 0.25,
+      "order_bba": 0.5,
+      "order_bbb": 0.25
+    },
+    "order_aba": {
+      "0": 0.5,
+      "order_a": 0.5,
+      "order_b": 0.5,
+      "order_aa": 0.125,
+      "order_ab": 0.125,
+      "order_ba": 0.125,
+      "order_bb": 0.5,
+      "order_aaa": 0.5,
+      "order_aab": 0.125,
+      "order_aba": 0,
+      "order_abb": 0.25,
+      "order_baa": 0.375,
+      "order_bab": 0.5,
+      "order_bba": 0.125,
+      "order_bbb": 0.5
+    },
+    "order_abb": {
+      "0": 0.25,
+      "order_a": 0.125,
+      "order_b": 0.5,
+      "order_aa": 0.125,
+      "order_ab": 0.25,
+      "order_ba": 0.125,
+      "order_bb": 0.25,
+      "order_aaa": 0.25,
+      "order_aab": 0.125,
+      "order_aba": 0.25,
+      "order_abb": 0,
+      "order_baa": 0.5,
+      "order_bab": 0.375,
+      "order_bba": 0.5,
+      "order_bbb": 0.5
+    },
+    "order_baa": {
+      "0": 0.5,
+      "order_a": 0.375,
+      "order_b": 0.5,
+      "order_aa": 0.25,
+      "order_ab": 0.25,
+      "order_ba": 0.125,
+      "order_bb": 0.375,
+      "order_aaa": 0.375,
+      "order_aab": 0.5,
+      "order_aba": 0.25,
+      "order_abb": 0.375,
+      "order_baa": 0,
+      "order_bab": 0.125,
+      "order_bba": 0.375,
+      "order_bbb": 0.25
+    },
+    "order_bab": {
+      "0": 0.5,
+      "order_a": 0.125,
+      "order_b": 0.125,
+      "order_aa": 0.125,
+      "order_ab": 0.375,
+      "order_ba": 0.375,
+      "order_bb": 0.375,
+      "order_aaa": 0.25,
+      "order_aab": 0.375,
+      "order_aba": 0.125,
+      "order_abb": 0.375,
+      "order_baa": 0.5,
+      "order_bab": 0,
+      "order_bba": 0.125,
+      "order_bbb": 0.125
+    },
+    "order_bba": {
+      "0": 0.5,
+      "order_a": 0.125,
+      "order_b": 0.25,
+      "order_aa": 0.5,
+      "order_ab": 0.25,
+      "order_ba": 0.125,
+      "order_bb": 0.5,
+      "order_aaa": 0.25,
+      "order_aab": 0.5,
+      "order_aba": 0.5,
+      "order_abb": 0.375,
+      "order_baa": 0.25,
+      "order_bab": 0.5,
+      "order_bba": 0,
+      "order_bbb": 0.375
+    },
+    "order_bbb": {
+      "0": 0.75,
+      "order_a": 0.25,
+      "order_b": 0.125,
+      "order_aa": 0.5,
+      "order_ab": 0.5,
+      "order_ba": 0.25,
+      "order_bb": 0.25,
+      "order_aaa": 0.25,
+      "order_aab": 0.5,
+      "order_aba": 0.25,
+      "order_abb": 0.25,
+      "order_baa": 0.125,
+      "order_bab": 0.125,
+      "order_bba": 0.125,
+      "order_bbb": 0
+    }
+  },
+  "orders": {
+    "food_type": {
+      "order_a": "hot",
+      "order_b": "hot",
+      "order_aa": "cold",
+      "order_ab": "cold",
+      "order_ba": "cold",
+      "order_bb": "cold",
+      "order_aaa": "cold",
+      "order_aab": "hot",
+      "order_aba": "hot",
+      "order_abb": "cold",
+      "order_baa": "hot",
+      "order_bab": "cold",
+      "order_bba": "cold",
+      "order_bbb": "hot"
+    },
+    "placement_time": {
+      "order_a": 0.25,
+      "order_b": 0.375,
+      "order_aa": 0.5,
+      "order_ab": 0.625,
+      "order_ba": 0.5,
+      "order_bb": 0.625,
+      "order_aaa": 1.25,
+      "order_aab": 1.375,
+      "order_aba": 1.25,
+      "order_abb": 1.375,
+      "order_baa": 1.25,
+      "order_bab": 1.375,
+      "order_bba": 1.25,
+      "order_bbb": 1.375
+    },
+    "preparation_time": {
+      "order_a": 1,
+      "order_b": 1,
+      "order_aa": 1,
+      "order_ab": 1,
+      "order_ba": 1,
+      "order_bb": 1,
+      "order_aaa": 1,
+      "order_aab": 1,
+      "order_aba": 1,
+      "order_abb": 1,
+      "order_baa": 1,
+      "order_bab": 1,
+      "order_bba": 1,
+      "order_bbb": 1
+    },
+    "location": {
+      "order_a": "customer_a",
+      "order_b": "customer_b",
+      "order_aa": "customer_aa",
+      "order_ab": "customer_ab",
+      "order_ba": "customer_ba",
+      "order_bb": "customer_bb",
+      "order_aaa": "customer_aaa",
+      "order_aab": "customer_aab",
+      "order_aba": "customer_aba",
+      "order_abb": "customer_abb",
+      "order_baa": "customer_baa",
+      "order_bab": "customer_bab",
+      "order_bba": "customer_bba",
+      "order_bbb": "customer_bbb"
+    }
+  },
+  "stochastic_information": {
+    "histories": [
+      {
+        "orders": [],
+        "probability": {
+          "numerator": 1,
+          "denominator": 4
+        }
+      },
+      {
+        "orders": [
+          "order_a"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 24
+        }
+      },
+      {
+        "orders": [
+          "order_b"
+        ],
+        "probability": {
+          "numerator": 3,
+          "denominator": 14
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_aa"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 16
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_ab"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 84
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_ba"
+        ],
+        "probability": {
+          "numerator": 3,
+          "denominator": 49
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_bb"
+        ],
+        "probability": {
+          "numerator": 3,
+          "denominator": 49
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_aa",
+          "order_aaa"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 16
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_aa",
+          "order_aab"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 24
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_ab",
+          "order_aba"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 168
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_ab",
+          "order_abb"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 42
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_ba",
+          "order_baa"
+        ],
+        "probability": {
+          "numerator": 3,
+          "denominator": 49
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_ba",
+          "order_bab"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 49
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_bb",
+          "order_bba"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 49
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_bb",
+          "order_bbb"
+        ],
+        "probability": {
+          "numerator": 3,
+          "denominator": 49
+        }
+      }
+    ]
+  },
+  "initial_state": [
+    0,
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

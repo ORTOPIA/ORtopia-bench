@@ -1,0 +1,21 @@
+{
+  "horizon": 114,
+  "inventory": 231,
+  "intercept": 6.57,
+  "continuous_price_interval": [
+    2.7052631578947373,
+    5.863157894736843
+  ],
+  "slope": 0.95,
+  "shock_tail": 0.265,
+  "demand_menu": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "model": "16: known demand, closed continuous price interval, four-price inner approximation",
+  "case": "medium_04",
+  "paper": 16,
+  "minimum_per_dimension": 10000
+}

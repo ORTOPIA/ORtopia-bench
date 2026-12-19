@@ -1,0 +1,35 @@
+{
+  "F": [
+    "f0",
+    "f1"
+  ],
+  "production_population": {
+    "count": 2000,
+    "seed": 3563771313159035486,
+    "modes": [
+      "low",
+      "high"
+    ],
+    "scenarios": [
+      "s0",
+      "s1"
+    ]
+  },
+  "product_primal_layout": "two-factory-product-primal-f64-v1",
+  "time_limit_seconds": 3600,
+  "starting_factory_prices": [
+    3.2830379266303753,
+    4.580863106402241
+  ],
+  "B_f": {
+    "f0": 6801.329614537548,
+    "f1": 4638.905996716369
+  },
+  "metadata": {
+    "instance_id": "medium-202624061",
+    "size": "medium",
+    "scale": 2000,
+    "seed": 202624061,
+    "generator": "P0006"
+  }
+}

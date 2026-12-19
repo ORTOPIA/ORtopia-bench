@@ -1,0 +1,16 @@
+{
+  "paper": 9,
+  "id": "medium_04",
+  "minimum_variables_and_rows": 10000,
+  "n_agents": 118,
+  "rho": 1,
+  "lambda_effort": 0.00847457627118644,
+  "lambda_shirk": 0.5084745762711864,
+  "b": 0.71875,
+  "R_agent": 4.3125,
+  "R_principal": 11.75,
+  "C": 2.875,
+  "W_max": 16,
+  "rotation_multiplier": 14,
+  "rotation_salt": 91
+}

@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "instance_id": "medium_03",
+    "scale": "medium",
+    "seed": 12104
+  },
+  "components": 11023,
+  "prediction_horizon": 6,
+  "control_horizon": 1,
+  "sample_time": 1,
+  "intervention_count": 1,
+  "summation_index_limit_p": 1,
+  "lambda": 1,
+  "mu": 1,
+  "mode_probabilities": [
+    "3/4",
+    "1/4"
+  ],
+  "scenario_law": "independent component modes, each mode persists throughout one prediction horizon",
+  "time_min": 0,
+  "same_type_separation": 1,
+  "time_max": 1,
+  "risk_budget_numerator": 6561,
+  "risk_budget_denominator": 65536,
+  "crew_capacity": 3,
+  "execution_days": 2,
+  "physical_track": {
+    "min_km": 0,
+    "max_km": "300",
+    "aggregation": "arithmetic mean of unit severities by component",
+    "renewal_and_realized_measurement": "For a treated unit in j, next measured severity equals renewed[j]. For every untreated unit in j add slow_increment[j]. This is the slow realization of the retained dynamics; per-unit dispersion is carried until treatment.",
+    "days_in_high_step": 1,
+    "coordinates": "3 uniformly spaced units per component over the single track",
+    "unit_deviations": [
+      "-1/4",
+      "0",
+      "1/4"
+    ]
+  },
+  "possession": {
+    "possible_slots": 2,
+    "time_breaks_hours": [
+      0,
+      21,
+      24
+    ],
+    "traffic_disruption_per_hour": [
+      1,
+      4
+    ],
+    "time_epsilon": "1/16",
+    "setup_hours": 1,
+    "min_slot_hours": 5,
+    "slot_setup_cost": 1,
+    "slot_weight": 10
+  },
+  "machine": {
+    "possible_clusters": 3,
+    "minimum_km": 1,
+    "maximum_km": 25,
+    "km_epsilon": "1/16",
+    "speed_on_kmh": "11/5",
+    "speed_off_kmh": 80,
+    "on_hours": "1/4",
+    "off_hours": "1/4",
+    "inactive_cluster_reward": 1
+  },
+  "time_estimator": "For the units of the selected components make a maximal left-to-right 25 km covering. Each active interval starts at the first uncovered unit and ends at the last covered unit or 1 km later, whichever is larger. Reserve any remaining intervals strictly above the track. Estimate the exact work/switch/travel time of this witness from (37), exclusive of the fixed slot setup. This generic estimate replaces no decision in the actual low-level problem.",
+  "layout": "indexed_single_track",
+  "indexed_inputs": {
+    "encoding": "SHAKE256 by field with byte-modulo ranges",
+    "flagged": [
+      111,
+      398,
+      1759,
+      3273,
+      3880,
+      5186,
+      6946,
+      8680,
+      8820,
+      9211
+    ],
+    "initial": [
+      5,
+      13
+    ],
+    "renewed": [
+      0,
+      2
+    ],
+    "slow_increment": [
+      1,
+      3
+    ],
+    "fast_extra": [
+      1,
+      3
+    ],
+    "cost_per_renewal": [
+      7,
+      22
+    ],
+    "reference_condition": 0,
+    "occurrence_limit": 1,
+    "flagged_limit_offset": -2,
+    "ordinary_additional_margin": 2
+  }
+}

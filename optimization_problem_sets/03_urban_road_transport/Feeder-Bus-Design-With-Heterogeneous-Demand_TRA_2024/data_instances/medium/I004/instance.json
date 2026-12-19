@@ -1,0 +1,122 @@
+{
+  "capacity_rows": 162,
+  "constraints": 10206,
+  "headway_percentages": [
+    [
+      0,
+      11,
+      22,
+      54,
+      100
+    ],
+    [
+      0,
+      8,
+      20,
+      50,
+      100
+    ]
+  ],
+  "id": "medium_01",
+  "nx": 81,
+  "ny": 124,
+  "parameters": {
+    "alighting_time": 0.0005555555555555556,
+    "boarding_time": 0.0011111111111111111,
+    "bus_capacity": 19,
+    "bus_cruise_speed": 25,
+    "capacity_rate_coefficients": {
+      "a_m": 2.068,
+      "a_v": 0.0314,
+      "b_m": 0.108,
+      "b_v": 0.0039,
+      "c_m": 2
+    },
+    "collection_demand": [
+      [
+        283.00000074,
+        308.00000051,
+        312.00000053,
+        332.00000001
+      ],
+      [
+        231,
+        254,
+        274,
+        298
+      ],
+      [
+        200,
+        223,
+        260,
+        276
+      ],
+      [
+        198,
+        215,
+        214,
+        253
+      ],
+      [
+        152,
+        166,
+        200,
+        197.1000203
+      ]
+    ],
+    "distribution_demand": [
+      [
+        163,
+        154,
+        122,
+        110
+      ],
+      [
+        188,
+        173,
+        145,
+        118
+      ],
+      [
+        211,
+        185,
+        181,
+        146
+      ],
+      [
+        228,
+        236,
+        195,
+        176
+      ],
+      [
+        272,
+        253,
+        214,
+        189.125
+      ]
+    ],
+    "feeder_to_trunk_transfer_delay": 0.05,
+    "fixed_stop_time": 0.0033333333333333335,
+    "maximum_feeder_headway": 0.5,
+    "minimum_feeder_headway": 0.05,
+    "region_length": 3,
+    "region_width": 2,
+    "stop_cost_rate": 0,
+    "trunk_headway": 0.08333333333333333,
+    "trunk_to_feeder_transfer_delay": 0.05,
+    "value_of_time": 20,
+    "walking_speed": 2
+  },
+  "seed": 3563018799,
+  "spacing_percentages": [
+    32,
+    52,
+    63,
+    82,
+    93,
+    100
+  ],
+  "target": 10000,
+  "variables": 20331
+}

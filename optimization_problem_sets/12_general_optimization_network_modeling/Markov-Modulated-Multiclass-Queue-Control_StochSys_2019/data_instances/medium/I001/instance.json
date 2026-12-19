@@ -1,0 +1,35 @@
+{
+  "d": 10021,
+  "K": 2,
+  "Q": [
+    [
+      -2,
+      2
+    ],
+    [
+      2,
+      -2
+    ]
+  ],
+  "alpha": 0.75,
+  "m": 1.25,
+  "c": 1.75,
+  "rate_profile": {
+    "encoding": "odd_load_class_rates_v1",
+    "rotation": 9796,
+    "mu": 3,
+    "gamma": 1.5,
+    "service_shift": 0.125,
+    "patience_shift": 0.5,
+    "arrival_shift": 0.75,
+    "workload_offset": 0.25
+  },
+  "metadata": {
+    "instance_id": "medium_01",
+    "size": "medium",
+    "scale": 10021,
+    "seed": 20260730,
+    "size_axis": "number of physical queue classes controlled by one simplex allocation",
+    "generator": "code"
+  }
+}

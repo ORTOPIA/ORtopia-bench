@@ -1,0 +1,1 @@
+{"instance_id":"medium_01","M":4,"N":10021,"P":1,"c":[["1523/2000"],["1521/2000"],["303/400"],["1519/2000"]],"sigma":"1/2","compact_diagonal_market":{"retailer_stride":3138,"retailer_offset":8479,"risk_offset":1,"alternating_gamma":["2/5","1/2"],"effective_intercept":"303/100","lower_intercept_retailer":null}}

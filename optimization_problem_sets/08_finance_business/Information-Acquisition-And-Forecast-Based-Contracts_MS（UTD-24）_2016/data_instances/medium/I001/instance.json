@@ -1,0 +1,1134 @@
+{
+  "instance_id": "medium_01",
+  "format": "P2-reciprocal-normal-tail-v1",
+  "mathematical_model_sha256": "47fd9af48a0eea73ae5f3ecc4cfae3f59d6cb2f2b90ed136ef970ed3b50380a3",
+  "metadata": {
+    "seed": 20261319,
+    "primary_source": "page 18",
+    "scale": "Parameter ID only. Every setting has two menu functions on R, all real type/report pairs, and precision in (0,1]. P2 specifies no finite structural tiers.",
+    "page_18": "Independent parameter settings in the original study. Together the ten files cover its 675 combinations.",
+    "finite_extension": "Free continuous commission ordinates on fixed real-report knots, exact utility envelope and flat commission tails; the original global P2 objective and all incentives are retained."
+  },
+  "parameters": {
+    "mu_theta": "10",
+    "sigma_theta": "1",
+    "sigma_epsilon": "0",
+    "information_cost": {
+      "family": "reciprocal",
+      "k": "1.9"
+    },
+    "operations_costs": {
+      "family": "normal_tail_inverse",
+      "rho": "0.3"
+    }
+  },
+  "page_18": [
+    {
+      "parameter_id": "p18_S3_k1.5_rho0.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.1_rho2.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.9_rho0.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.5_rho2.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k0.7_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.9_rho0.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k0.1_rho1.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k1.7_rho0.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.3_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.3_rho1.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.9_rho1.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.9_rho1.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k2.5_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k1.3_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.7_rho0.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k1.9_rho0.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.7_rho0.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.3_rho0.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.7_rho1.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.9_rho1.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.3_rho1.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.3_rho2.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.1_rho0.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k2.3_rho2.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.1_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k0.1_rho0.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.7_rho0.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.5_rho1.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k0.3_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k1.3_rho1.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.3_rho0.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k2.5_rho2.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k2.9_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.7_rho1.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.1_rho1.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.5_rho0.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.7_rho1.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k1.3_rho1.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.3_rho0.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.5_rho2.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.9_rho2.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k2.7_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.1_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k2.1_rho2.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k2.1_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k1.5_rho0.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.1_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k0.1_rho0.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k1.9_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k1.5_rho1.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k1.1_rho0.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.7_rho0.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.5_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k1.7_rho0.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k0.5_rho1.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k0.3_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k0.3_rho2.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k1.5_rho0.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k0.9_rho2.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.9"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.7_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.3_rho2.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "2.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k2.3_rho0.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.3"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k1.5_rho0.7",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.7"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k2.5_rho1.9",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "2.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.9"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k0.7_rho1.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S1_k0.1_rho0.5",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "1",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.1"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "0.5"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S2_k0.5_rho1.3",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "2",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "0.5"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.3"
+        }
+      }
+    },
+    {
+      "parameter_id": "p18_S3_k1.7_rho1.1",
+      "parameters": {
+        "mu_theta": "10",
+        "sigma_theta": "3",
+        "sigma_epsilon": "0",
+        "information_cost": {
+          "family": "reciprocal",
+          "k": "1.7"
+        },
+        "operations_costs": {
+          "family": "normal_tail_inverse",
+          "rho": "1.1"
+        }
+      }
+    }
+  ],
+  "conventions": {
+    "numbers": "Parameter strings are exact decimals. S=sigma_theta and e=sigma_epsilon are standard deviations.",
+    "normal_tail_inverse": "R=rho, p=Phi(-R), T=R/phi(R), v=0, c=T*(1-p), c_prime=T, sales_price=1+c.",
+    "reciprocal": "Gamma(w)=k*(1/w-1), 0<w<=1.",
+    "primitives": "theta~N(m,S^2), epsilon~N(0,e^2), eta~N(0,sigma_eta^2), independent. Signal s=theta+eta. Demand X=theta+a+epsilon. w^2=sigma_eta^2/(sigma_eta^2+S^2).",
+    "posterior": "M_w~N(m,S^2*(1-w^2)), M_1=m. Conditional theta variance S^2*w^2. At an interior w, M_w=w^2*m+(1-w^2)*s.",
+    "contract": "Producer offers alpha(r)>=0 and signed beta(r) for every r in R. Compensation alpha(r)*X+beta(r). Seller chooses acquisition, report and effort a>=0 with cost a^2/2.",
+    "constraints": "Global truthful IC1 for all real types and reports. Global fixed-menu IC2 on (0,1]. Ex ante IR at reservation zero, with commitment after acceptance.",
+    "objective": "m+E[alpha-alpha^2/2]-Gamma(w)-rho*sqrt(S^2*w^2+e^2)-seller_net(w), with seller_net(w)=E[U(M_w)]-Gamma(w). Production is optimized out."
+  },
+  "free_endpoint_menu": {
+    "kind": "free_lipschitz_endpoint_menu_v1",
+    "knots": 10001,
+    "type_knots": "m-S+2*S*j/(N-1), j=0,...,N-1",
+    "tails": "constant_commission_on_each_tail",
+    "utility": "U(m)+integral_m^x alpha(s) ds",
+    "transfer": "beta(x)=U(x)-x*alpha(x)-alpha(x)^2/2",
+    "slope_bounds": "0 <= alpha_prime <= k/(2*S^2)"
+  }
+}

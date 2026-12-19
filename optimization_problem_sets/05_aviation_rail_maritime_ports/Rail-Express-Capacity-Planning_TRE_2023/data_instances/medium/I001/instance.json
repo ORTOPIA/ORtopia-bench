@@ -1,0 +1,17 @@
+{
+  "rail_scenarios": {
+    "orders": 12,
+    "count": 310,
+    "seed": 511535274817904040
+  },
+  "trains": [
+    "Baggage",
+    "Reserved",
+    "Freight"
+  ],
+  "stations": [
+    "Origin",
+    "Midway",
+    "Terminal"
+  ]
+}

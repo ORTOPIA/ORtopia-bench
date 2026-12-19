@@ -1,0 +1,408 @@
+{
+  "id": "medium_01",
+  "case_id": "medium_01",
+  "seed": 3777627929,
+  "tier": "medium",
+  "parameters": {
+    "T": 120,
+    "activity_class": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      3
+    ],
+    "activity_pool": [
+      1,
+      2,
+      3,
+      4,
+      2,
+      3,
+      4
+    ],
+    "arrival_law": {
+      "atoms": [
+        {
+          "knots": [
+            0,
+            30,
+            60,
+            90,
+            120
+          ],
+          "rates": [
+            [
+              3.19844461,
+              3.8428975,
+              4.247208,
+              5.3451825
+            ],
+            [
+              3.2071625,
+              3.15785925,
+              3.900906,
+              4.25249475
+            ],
+            [
+              3.335449,
+              3.742648,
+              3.69198,
+              4.995144
+            ],
+            [
+              3.161079,
+              3.16814125,
+              3.99249,
+              4.995144
+            ],
+            [
+              2.96429,
+              3.778635,
+              4.212864,
+              6.004264
+            ]
+          ],
+          "weight": 1
+        },
+        {
+          "knots": [
+            0,
+            30,
+            60,
+            90,
+            120
+          ],
+          "rates": [
+            [
+              3.19844461,
+              3.8428975,
+              4.247208,
+              5.3451825
+            ],
+            [
+              3.2071625,
+              3.15785925,
+              3.900906,
+              4.25249475
+            ],
+            [
+              3.46374872,
+              3.876314,
+              3.815046,
+              5.15124225
+            ],
+            [
+              3.395233,
+              3.38663375,
+              4.25007,
+              5.29788
+            ],
+            [
+              3.2818925,
+              4.1564985,
+              4.60782,
+              6.534052
+            ]
+          ],
+          "weight": 2
+        },
+        {
+          "knots": [
+            0,
+            30,
+            60,
+            90,
+            120
+          ],
+          "rates": [
+            [
+              3.19844461,
+              3.8428975,
+              4.247208,
+              5.3451825
+            ],
+            [
+              3.2071625,
+              3.15785925,
+              3.900906,
+              4.25249475
+            ],
+            [
+              3.592022,
+              4.00998,
+              3.938112,
+              5.3073405
+            ],
+            [
+              3.629387,
+              3.60512625,
+              4.50765,
+              5.600616
+            ],
+            [
+              3.599495,
+              4.534362,
+              5.002776,
+              7.06384
+            ]
+          ],
+          "weight": 3
+        }
+      ]
+    },
+    "c": [
+      8,
+      9,
+      10,
+      8
+    ],
+    "derived": {
+      "A": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Gamma": [
+        [
+          0.125,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0.125,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0.125,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0.125
+        ]
+      ],
+      "R": [
+        [
+          0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.140625,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.140625,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.140625
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "ell": 7,
+    "gamma": [
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "m": 4,
+    "mu": [
+      0.125,
+      0.125,
+      0.125,
+      0.125,
+      0.140625,
+      0.140625,
+      0.140625
+    ],
+    "p": [
+      1.0,
+      1.25,
+      1.5,
+      1.75
+    ],
+    "poisson_clock_law": {
+      "rate": 1
+    },
+    "r": 4
+  },
+  "model_scope": "original equations (1)-(8), known joint intensity law, continuous time, empty at time zero",
+  "event_law": "Conditional on one sampled joint continuous piecewise-affine intensity path, use independent unit Poisson clocks for arrivals, service completions and abandonments of each class, with the source time changes; atoms have probability weight/sum(weights).",
+  "construction": {
+    "input_parameters_sha256": "6a93d6e2e5c224467a3dc3b61a8b3bc2f55620d1002f1b5b0d12308dd9e5f1dc",
+    "network_pct": 106,
+    "class_pct": [
+      94,
+      97,
+      108,
+      119
+    ],
+    "knot_and_class_pct": [
+      [
+        107,
+        115,
+        106,
+        113
+      ],
+      [
+        103,
+        91,
+        94,
+        87
+      ],
+      [
+        103,
+        104,
+        86,
+        99
+      ],
+      [
+        94,
+        85,
+        90,
+        96
+      ],
+      [
+        85,
+        98,
+        92,
+        112
+      ]
+    ],
+    "description": "Synthetic variation of joint call intensity. The activity graph, clock laws, cost and hazard units, horizon, original joint atom weights and information structure are inherited."
+  },
+  "scale_certificate": {
+    "source_formulation": "continuous-time, unbounded population, history-adapted controls",
+    "finite_lp_variables": null,
+    "finite_lp_constraints": null,
+    "target_per_family": 10000,
+    "probe_minute": 60.0,
+    "population_ranges_inclusive": [
+      [
+        22,
+        31
+      ],
+      [
+        25,
+        34
+      ],
+      [
+        26,
+        35
+      ],
+      [
+        35,
+        44
+      ]
+    ],
+    "distinct_reachable_populations": 10000,
+    "independently_selectable_activity_coordinates": 70000,
+    "distinct_pool_capacity_inequalities": 40000,
+    "meaning": "Lower bounds on distinct entries in a state-indexed policy and source capacity rows at one time. The simulator does not assemble an LP of this size or discard states outside this box.",
+    "reachability": "Choose one server per pool and zero dispatch until the probe. Conditional on each intensity path, each class has a Poisson arrival stream and independent exponential patience, hence independent Poisson live counts with strictly positive means integral(lambda_i(s)*exp(-gamma_i*(probe-s)) ds). Every integer vector in this box has positive probability. The box is centered on the unconditional zero-dispatch means.",
+    "controls": "At the probe the observed population selects its own branch. For every activity j that branch may assign one server to j or remain idle until the next event. All selected populations have at least one customer of every class. Arbitrary allocations in the open cube (0,1/(2*ell))^ell on each branch are simultaneously feasible. Thus the activity coordinates can be independently varied under the permitted real control domain. Equation (2) gives one physically distinct capacity row per pool and population; a dedicated unit assignment can bind any one such row. After the next event the policy may idle. This construction supplies feasible source policies without anticipating an event or intensity atom."
+  }
+}

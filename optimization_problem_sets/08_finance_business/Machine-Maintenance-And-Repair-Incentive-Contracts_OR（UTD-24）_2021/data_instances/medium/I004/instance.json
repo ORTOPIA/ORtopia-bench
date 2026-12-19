@@ -1,0 +1,14 @@
+{
+  "paper": 12,
+  "id": "medium_04",
+  "grid_or_stage_count": 11003,
+  "minimum_variables_and_rows": 10000,
+  "r": 1,
+  "mu_up": 11003,
+  "mu_up_shirk": 22006,
+  "mu_down": 22006,
+  "mu_down_shirk": 11003,
+  "c_up": 2.4375,
+  "c_down": 1.21875,
+  "R": 71
+}

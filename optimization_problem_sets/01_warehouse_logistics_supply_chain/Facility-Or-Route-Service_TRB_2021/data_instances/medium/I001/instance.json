@@ -1,0 +1,1486 @@
+{
+  "instance_parameters": {
+    "facility_candidates": [
+      {
+        "id": 0,
+        "x_coord": 9,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 1,
+        "x_coord": 19,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 2,
+        "x_coord": 25,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 3,
+        "x_coord": 36,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 4,
+        "x_coord": 47,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 5,
+        "x_coord": 57,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 6,
+        "x_coord": 63,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 7,
+        "x_coord": 70,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 8,
+        "x_coord": 79,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 9,
+        "x_coord": 88,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 10,
+        "x_coord": 95,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 11,
+        "x_coord": 101,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 12,
+        "x_coord": 111,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 13,
+        "x_coord": 119,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 14,
+        "x_coord": 130,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 15,
+        "x_coord": 137,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 16,
+        "x_coord": 149,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 17,
+        "x_coord": 155,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 18,
+        "x_coord": 167,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 19,
+        "x_coord": 176,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 20,
+        "x_coord": 185,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 21,
+        "x_coord": 191,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 22,
+        "x_coord": 198,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 23,
+        "x_coord": 205,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 24,
+        "x_coord": 216,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 25,
+        "x_coord": 223,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 26,
+        "x_coord": 232,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 27,
+        "x_coord": 241,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 28,
+        "x_coord": 248,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 29,
+        "x_coord": 256,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 30,
+        "x_coord": 268,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 31,
+        "x_coord": 279,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 32,
+        "x_coord": 291,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 33,
+        "x_coord": 301,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 34,
+        "x_coord": 308,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 35,
+        "x_coord": 315,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 36,
+        "x_coord": 323,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 37,
+        "x_coord": 334,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 38,
+        "x_coord": 344,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 39,
+        "x_coord": 352,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 40,
+        "x_coord": 364,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 41,
+        "x_coord": 376,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 42,
+        "x_coord": 386,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 43,
+        "x_coord": 393,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 44,
+        "x_coord": 405,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 45,
+        "x_coord": 411,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 46,
+        "x_coord": 417,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 47,
+        "x_coord": 425,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 48,
+        "x_coord": 437,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 49,
+        "x_coord": 443,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 50,
+        "x_coord": 455,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 51,
+        "x_coord": 462,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 52,
+        "x_coord": 473,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 53,
+        "x_coord": 484,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 54,
+        "x_coord": 491,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 55,
+        "x_coord": 499,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 56,
+        "x_coord": 509,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 57,
+        "x_coord": 521,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 58,
+        "x_coord": 531,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 59,
+        "x_coord": 543,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 60,
+        "x_coord": 551,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 61,
+        "x_coord": 563,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 62,
+        "x_coord": 569,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 63,
+        "x_coord": 580,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 64,
+        "x_coord": 590,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 65,
+        "x_coord": 601,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 66,
+        "x_coord": 609,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 67,
+        "x_coord": 619,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 68,
+        "x_coord": 628,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 69,
+        "x_coord": 634,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 70,
+        "x_coord": 642,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 71,
+        "x_coord": 648,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 72,
+        "x_coord": 654,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 73,
+        "x_coord": 662,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 74,
+        "x_coord": 668,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 75,
+        "x_coord": 678,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 76,
+        "x_coord": 684,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 77,
+        "x_coord": 695,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 78,
+        "x_coord": 702,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 79,
+        "x_coord": 713,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 80,
+        "x_coord": 720,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 81,
+        "x_coord": 730,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 82,
+        "x_coord": 736,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 83,
+        "x_coord": 743,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 84,
+        "x_coord": 751,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 85,
+        "x_coord": 759,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 86,
+        "x_coord": 770,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 87,
+        "x_coord": 780,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 88,
+        "x_coord": 786,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 89,
+        "x_coord": 798,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 90,
+        "x_coord": 805,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 91,
+        "x_coord": 816,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 92,
+        "x_coord": 828,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 93,
+        "x_coord": 835,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 94,
+        "x_coord": 844,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 95,
+        "x_coord": 851,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 96,
+        "x_coord": 861,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 97,
+        "x_coord": 869,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 98,
+        "x_coord": 877,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 99,
+        "x_coord": 886,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 100,
+        "x_coord": 893,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 101,
+        "x_coord": 902,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 102,
+        "x_coord": 910,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 103,
+        "x_coord": 919,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      },
+      {
+        "id": 104,
+        "x_coord": 926,
+        "y_coord": 0,
+        "fixed_cost": 9,
+        "capacity": 1,
+        "coverage_radius": 1261
+      }
+    ],
+    "customers": [
+      {
+        "id": 0,
+        "x_coord": 9.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 1,
+        "x_coord": 19.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 2,
+        "x_coord": 25.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 3,
+        "x_coord": 36.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 4,
+        "x_coord": 47.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 5,
+        "x_coord": 57.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 6,
+        "x_coord": 63.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 7,
+        "x_coord": 70.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 8,
+        "x_coord": 79.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 9,
+        "x_coord": 88.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 10,
+        "x_coord": 95.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 11,
+        "x_coord": 101.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 12,
+        "x_coord": 111.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 13,
+        "x_coord": 119.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 14,
+        "x_coord": 130.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 15,
+        "x_coord": 137.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 16,
+        "x_coord": 149.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 17,
+        "x_coord": 155.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 18,
+        "x_coord": 167.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 19,
+        "x_coord": 176.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 20,
+        "x_coord": 185.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 21,
+        "x_coord": 191.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 22,
+        "x_coord": 198.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 23,
+        "x_coord": 205.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 24,
+        "x_coord": 216.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 25,
+        "x_coord": 223.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 26,
+        "x_coord": 232.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 27,
+        "x_coord": 241.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 28,
+        "x_coord": 248.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 29,
+        "x_coord": 256.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 30,
+        "x_coord": 268.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 31,
+        "x_coord": 279.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 32,
+        "x_coord": 291.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 33,
+        "x_coord": 301.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 34,
+        "x_coord": 308.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 35,
+        "x_coord": 315.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 36,
+        "x_coord": 323.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 37,
+        "x_coord": 334.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 38,
+        "x_coord": 344.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 39,
+        "x_coord": 352.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 40,
+        "x_coord": 364.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 41,
+        "x_coord": 376.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 42,
+        "x_coord": 386.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 43,
+        "x_coord": 393.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 44,
+        "x_coord": 405.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 45,
+        "x_coord": 411.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 46,
+        "x_coord": 417.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 47,
+        "x_coord": 425.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 48,
+        "x_coord": 437.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 49,
+        "x_coord": 443.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 50,
+        "x_coord": 455.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 51,
+        "x_coord": 462.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 52,
+        "x_coord": 473.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 53,
+        "x_coord": 484.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 54,
+        "x_coord": 491.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 55,
+        "x_coord": 499.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 56,
+        "x_coord": 509.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 57,
+        "x_coord": 521.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 58,
+        "x_coord": 531.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 59,
+        "x_coord": 543.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 60,
+        "x_coord": 551.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 61,
+        "x_coord": 563.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 62,
+        "x_coord": 569.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 63,
+        "x_coord": 580.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 64,
+        "x_coord": 590.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 65,
+        "x_coord": 601.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 66,
+        "x_coord": 609.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 67,
+        "x_coord": 619.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 68,
+        "x_coord": 628.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 69,
+        "x_coord": 634.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 70,
+        "x_coord": 642.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 71,
+        "x_coord": 648.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 72,
+        "x_coord": 654.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 73,
+        "x_coord": 662.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 74,
+        "x_coord": 668.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 75,
+        "x_coord": 678.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 76,
+        "x_coord": 684.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 77,
+        "x_coord": 695.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 78,
+        "x_coord": 702.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 79,
+        "x_coord": 713.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 80,
+        "x_coord": 720.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 81,
+        "x_coord": 730.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 82,
+        "x_coord": 736.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 83,
+        "x_coord": 743.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 84,
+        "x_coord": 751.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 85,
+        "x_coord": 759.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 86,
+        "x_coord": 770.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 87,
+        "x_coord": 780.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 88,
+        "x_coord": 786.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 89,
+        "x_coord": 798.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 90,
+        "x_coord": 805.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 91,
+        "x_coord": 816.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 92,
+        "x_coord": 828.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 93,
+        "x_coord": 835.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 94,
+        "x_coord": 844.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 95,
+        "x_coord": 851.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 96,
+        "x_coord": 861.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 97,
+        "x_coord": 869.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 98,
+        "x_coord": 877.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 99,
+        "x_coord": 886.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 100,
+        "x_coord": 893.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 101,
+        "x_coord": 902.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 102,
+        "x_coord": 910.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 103,
+        "x_coord": 919.125,
+        "y_coord": 0,
+        "demand": 1
+      },
+      {
+        "id": 104,
+        "x_coord": 926.125,
+        "y_coord": 0,
+        "demand": 1
+      }
+    ],
+    "vehicle_capacity": 1,
+    "max_route_length": 0.5,
+    "cost_weights": {
+      "w_F": 1,
+      "w_R": 1,
+      "w_A": 0.5
+    },
+    "service_market": "unit-customer-market-v1"
+  }
+}

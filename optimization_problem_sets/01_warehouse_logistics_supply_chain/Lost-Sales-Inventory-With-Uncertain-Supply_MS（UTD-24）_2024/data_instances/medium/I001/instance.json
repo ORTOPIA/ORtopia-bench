@@ -1,0 +1,60 @@
+{
+  "paper": 28,
+  "instance_id": "medium_01",
+  "horizon": 65536,
+  "lead_time": 1,
+  "demand_upper_bound": 1.25,
+  "supply": {
+    "formulation": 2,
+    "lower_endpoint": 0.25,
+    "upper_endpoint": 1.25
+  },
+  "holding_cost": 1.5,
+  "lost_sales_penalty": 1,
+  "order_upper_bound": 1,
+  "kappa_2": {
+    "kind": "rational_over_log",
+    "numerator": 72,
+    "denominator": 1,
+    "log_argument": 4
+  },
+  "proof": {
+    "kappa_1": 1,
+    "lambda": 0.5
+  },
+  "environment": {
+    "joint_atoms": [
+      [
+        1,
+        0.25,
+        0.375
+      ],
+      [
+        1,
+        1,
+        0.1875
+      ],
+      [
+        1,
+        1.25,
+        0.1875
+      ],
+      [
+        1.25,
+        0.25,
+        0.125
+      ],
+      [
+        1.25,
+        1,
+        0.0625
+      ],
+      [
+        1.25,
+        1.25,
+        0.0625
+      ]
+    ],
+    "path_seed": "20263919/medium_01"
+  }
+}
