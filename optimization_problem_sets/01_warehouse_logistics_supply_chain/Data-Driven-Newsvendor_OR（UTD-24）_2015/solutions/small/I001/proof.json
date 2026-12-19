@@ -1,0 +1,1 @@
+{"instance_sha256":"e25d8365bd791839804a9b2fc89fe7a1f2c33db695c05c64d809a4950aaed1de","scope":"finite_instance","proof":"The truncated empirical critical quantile satisfies the one-sided convex subgradient conditions. The separate test-law expected cost evaluates this fixed order.","sense":"min","lower_bound":25.518224024772643,"upper_bound":25.518224024772643}

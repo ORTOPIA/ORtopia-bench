@@ -1,0 +1,1 @@
+{"instance_sha256":"f73e97d954683db1e8add34dadba1cb52fc01a92a420aeb57fc07a4e334f3ecc","witness":{"H_seconds":[218,389],"direction_order":["cw","ccw"],"exact_objective":["64552693802716862248389340150260841","20352480000000000000000000000000"],"m":[3,1],"runs_exclusive_end_and_catalog_index":[[128,3]]},"objective_value":3171.736014614281,"scope":"finite_instance"}

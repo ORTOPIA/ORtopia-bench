@@ -1,0 +1,1 @@
+{"instance_sha256":"828d2eec39a59f24c8853cd66b852de1590555f9e73994ca016e993522e1ac85","witness":{"active_atoms":95,"excess_rule":"max(0,q-y_i)","gaussian_equation_41_numerical_root":0.6345356569440235,"threshold_exact":"178126488199269/280719062466560"},"objective_value":0.6345364886664506,"scope":"finite_instance"}

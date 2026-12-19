@@ -1,0 +1,1 @@
+{"instance_sha256":"d872d6b1573d30ab35ff3c509526797a86d47874f41fba5daf8c6fc6a8bb1d03","policy":{"after_external_event":"a_ii=floor(n_i/2); a_ij=0 for i!=j"},"objective_value":307.1108993463547}

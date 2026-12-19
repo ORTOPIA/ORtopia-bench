@@ -1,0 +1,1 @@
+{"instance_sha256":"36669252c6d4dc23f20b14330468c3abcff4716bc5c86511da5d48da94130679","witness":{"cutoff":155,"state_reconstruction":"y_i=full above cutoff, empty below, fill ties in order. x_0=y_0 and x_i=y_i-x_(i-1).","tie_order":"ascending index","tie_units":1},"objective_value":-39504,"scope":"original_instance"}

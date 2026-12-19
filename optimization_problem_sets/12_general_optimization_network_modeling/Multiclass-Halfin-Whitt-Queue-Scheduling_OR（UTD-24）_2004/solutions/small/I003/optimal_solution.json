@@ -1,0 +1,1 @@
+{"instance_sha256":"d91a4ba0cef63fb4a89eb40ac71d8d09acddf75117b46e8797b011a2f49fd913","variables":{"kind":"all_waiting_in_one_class","rule":"Observe the current state y at time t. Put w_j=max(sum(y),0), w_i=0 otherwise. Use u=y-w in both drift and cost at t. The rule uses no future increments.","waiting_class_zero_based":0}}

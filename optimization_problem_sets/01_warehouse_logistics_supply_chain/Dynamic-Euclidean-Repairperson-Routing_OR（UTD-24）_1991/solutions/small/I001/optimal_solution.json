@@ -1,0 +1,1 @@
+{"instance_sha256":"62a55abd5daf1f402b1c093dbed21ce8aeba6cec1a700f75780a258acf199b7d","witness":{"exact":"1738055059/127401984","policy":"dispatch(instance, known_cells): choose the lexicographically first order attaining the least 3*d(depot,i)+2*d(i,j)+d(j,k)."},"objective_value":13.642291936364193,"scope":"finite_instance"}
