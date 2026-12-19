@@ -56,10 +56,16 @@ def check(pid, instance, solution, scratch):
         raise RuntimeError("Enable Python assertions for mathematical verification")
     try:
         row, wrapped = _candidate(instance, solution)
+        if not strict_mode():
+            result = public(instance, solution, row, scratch)
+            if result is not None:
+                return {**result, "problem_id": pid}
         report = _verify(instance, solution, scratch, row, wrapped)
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
         return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(passed=None, problem_id=pid, state="unsupported_policy", check_completed=False, reason=str(exc))
     except (OSError, ImportError) as exc:
         return {"passed": None, "problem_id": pid, "category": "check_error",
                 "reason": f"{type(exc).__name__}: {exc}"}
@@ -75,3 +81,63 @@ def _verify(instance, solution, scratch, row, wrapped):
         solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
     result = verify(instance, solution)
     return result if isinstance(result, dict) else {"passed": result}
+
+
+class Unsupported(Exception):
+    pass
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))
+
+
+def require_public(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def support(ok, message):
+    if not ok:
+        raise Unsupported(message)
+
+
+def public(instance, solution, row, scratch):
+    from fractions import Fraction as Q
+    if "continuous_certificate" in row or "schema" in row:
+        return None
+    d = _read(instance)
+    if "report_tariff_bands" not in d:
+        return None
+    a = row["actions"]
+    n, den = d["report_tariff_bands"], a["denominator"]
+    require_public(row.get("objective_scope") == "minimize_maximum_absolute_commission_implementation_error",
+                   "This compact menu needs an explicit finite-band objective scope")
+    require_public(type(n) is int and 0<n<=5000000 and type(den) is int and den>0 and a["bands"]==n,
+                   "Invalid menu dimension or denominator")
+    require_public(a["inactive_commission"]==a["rent_constant"]==0 and
+                   (a["type_coordinate"],a["rent_rule"],a["salary_rule"]) ==
+                   ("positive_part_raw_marginal_commission_over_margin","integral_of_posted_commission","source_envelope"),
+                   "Invalid participation or salary rules")
+    if a["format"]=="affine_scaled_numerators":
+        start,step = a["first"],a["step"]
+        require_public(type(start) is int and type(step) is int and step>=0, "Malformed tariff sequence")
+        levels = (start+j*step for j in range(n))
+    else:
+        require_public(a["format"]=="scaled_numerators" and len(a["values"])==n, "Wrong menu size")
+        levels = a["values"]
+    previous = error = 0
+    for j,x in enumerate(levels):
+        require_public(type(x) is int and previous<=x<=den, "Nonmonotone or out-of-domain rate")
+        error = max(error, abs(n*x-j*den), abs(n*x-(j+1)*den))
+        previous = x
+    obj = (Q(str(d["wholesale_price"]))-Q(str(d["c"])))*Q(error,n*den)
+    if row.get("status")=="optimal":
+        require_public(2*error == den, "Claimed minimax error is not attained")
+    if "objective_value" in row:
+        require_public(type(row["objective_value"]) in (int,float) and math.isclose(row["objective_value"],float(obj),abs_tol=1e-12,rel_tol=1e-12),
+                       "Incorrect maximum commission error")
+    if "objective_exact" in row:
+        require_public(Q(row["objective_exact"])==obj,"Incorrect exact commission error")
+    return dict(passed=True,feasible=True,objective_exact=str(obj),continuous_optimality_checked=False,
+                verification_scope="Finite tariff monotonicity, participation and exact error at both endpoints of every band")

@@ -5,14 +5,16 @@ from scipy import sparse
 
 def matrices(a):
     n = len(a['upper'])
-    m = n//2
+    group = a.get("choice_group",np.arange(n)//2)
+    m = int(group.max())+1
+    tier = a.get("pool_tier",np.arange(n)%2)
     edges = a['edges']
     eye = sparse.eye(n, format='csr')
     pair = sparse.coo_matrix((np.ones(2*len(edges)), (np.repeat(np.arange(len(edges)), 2), edges.ravel())),
                              shape=(len(edges), n)).tocsr()
     A = sparse.vstack((eye, -eye, pair), format='csr')
     b = np.r_[a['upper'], np.zeros(n), a['pair_cap']]
-    columns = np.tile(np.arange(n), 2)
+    columns = np.tile(np.arange(n), a['cost_row'].shape[1])
     coeff = [sparse.coo_matrix((value.ravel(), (row.ravel(), columns)), shape=(n,n)).tocsr()
              for row, value in zip(a['cost_row'], a['cost_value'])]
     pools = a['capacity'].shape[1]
@@ -20,19 +22,23 @@ def matrices(a):
     for t in range(3):
         rows, values = [], []
         for h in range(2):
-            rows.append(np.repeat(a['membership'][t,h] + h*pools, 2))
-            costly = (np.arange(n)%2 == np.repeat(a['high'][t], 2))
+            rows.append(a['membership'][t,h,group] + h*pools)
+            costly = (tier == a['high'][t,group])
             if h:
                 costly = ~costly
-            values.append(1. + np.repeat(a['offset'][t,h], 2) + 2.*costly)
-        budgets.append(sparse.coo_matrix((np.concatenate(values), (np.concatenate(rows), columns)),
+            values.append(1. + a['offset'][t,h,group] + 2.*costly)
+        budgets.append(sparse.coo_matrix((np.concatenate(values), (np.concatenate(rows), np.tile(np.arange(n), 2))),
                                          shape=(2*pools, n)).tocsr())
-    pick = sparse.csr_matrix((np.ones(n), (np.arange(n)//2, np.arange(n))), shape=(m,n))
+    pick = sparse.csr_matrix((np.ones(n), (group, np.arange(n))), shape=(m,n))
     return A, b, coeff, budgets, pick
 
 def verify(d, a, s):
     A, b, C, B, pick = matrices(a)
     tol = 3e-5
+    n,K,m=len(a['upper']),d['K'],len(b)
+    dims={'x':(n,),'w':(n,),'y':(K,n),'alpha':(K,),'beta':(m,),'beta_k':(K,m),'gamma':(K,n),'products':(K,3,n)}
+    if any(s[k].shape!=v for k,v in dims.items()):return dict(passed=False)
+    s={k:s[k].astype(float) for k in dims}
     x,w,y = s['x'], s['w'], s['y']
     ok = True
     for v in (x, w, *y):

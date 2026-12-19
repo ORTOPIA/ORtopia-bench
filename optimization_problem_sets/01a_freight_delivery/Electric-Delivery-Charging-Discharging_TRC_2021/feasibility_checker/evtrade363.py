@@ -2,6 +2,18 @@
 
 def verify(d,a,s):
     n,ns,K,T,delta,Q,B=(d[k] for k in ('customers','stations','fleet','periods','period_length','capacity','battery'));o=n+ns;p=o+1
+    import numpy as np
+    a=dict(a)
+    for key in ('arcs','charge','discharge'):
+        z=s[key]
+        if z.ndim!=2 or z.shape[0]!=3 or not np.all(np.isfinite(z)) or not np.all(z==np.rint(z)):
+            return dict(passed=False,objective=0.)
+        limits=(K,p+1,p+1) if key=='arcs' else (K,ns+2,T)
+        if any(np.any((row<0)|(row>=lim)) for row,lim in zip(z,limits)):
+            return dict(passed=False,objective=0.)
+        s[key]=z.astype('i8')
+    if any(s[key].shape!=(K,p+1) or not np.all(np.isfinite(s[key])) for key in ('arrival','battery','cargo')):
+        return dict(passed=False,objective=0.)
     remaining=set(range(n));edges=list(map(tuple,s['arcs'].T));total=0.;longest=0;gain=0;loss=0
     ch=set(map(tuple,s['charge'].T));di=set(map(tuple,s['discharge'].T));seen_events=set();tol=1e-4
     if ch&di or len(ch)!=s['charge'].shape[1] or len(di)!=s['discharge'].shape[1] or float(s['integer_error'][0])>1e-5:return dict(passed=False,objective=0.)

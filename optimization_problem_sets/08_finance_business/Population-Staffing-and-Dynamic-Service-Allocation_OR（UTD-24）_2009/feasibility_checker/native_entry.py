@@ -77,7 +77,11 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
     fingerprint = package.sha(instance)
     entry = next((r for r in official["instances"] if r["sha256"] == fingerprint), None)
     if entry is None or entry["id"] not in _HISTORY:
-        return {"passed": None, "reason": "Unsupported IV-04 instance fingerprint"}
+        return {"passed": None, "reason": "No authenticated historical baseline for this input. Use small_01, medium_01 or large_01."}
+    candidate = package.read(solution)
+    if not isinstance(candidate, dict) or "heldout" not in candidate:
+        return {"passed": None, "category": "missing_certificate",
+                "reason": "IV-04 requires a complete explicit policy certificate; bounds alone cannot be checked"}
     files = {name: solution.parent / name for name in engine.CASE_FILES}
     files.update({"instance.json": instance, "solution.json": solution})
     missing = [name for name, path in files.items() if not path.is_file()]

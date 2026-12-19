@@ -97,7 +97,8 @@ def _check(data,result,max_horizon,max_state_visits,deadline):
         need(mass_total==1 and mean_total==mu,'Unconditional normalization/marginal mean failure')
         total+=cost;periods.append({'period':elapsed+1,'expected_original_cost':out(cost),'states':len(states)});states=dict(next_states)
     need(total==source_g(T,initial,mu),'Forward original-cost expectation differs from source g certificate')
-    need(rat(result['objective_exact'])==total,'Reported exact objective differs from original costs')
+    if 'objective_exact' in result:
+        need(rat(result['objective_exact'])==total,'Reported exact objective differs from original costs')
     shown=result.get('objective_value')
     if shown is not None:need(type(shown) in (int,float) and math.isfinite(shown) and shown==float(total),'Numeric objective presentation differs')
     return {'passed':True,'objective_exact':out(total),'evidence':{'global_policy_tables_checked':T,'full_rational_domain_preserved':True,

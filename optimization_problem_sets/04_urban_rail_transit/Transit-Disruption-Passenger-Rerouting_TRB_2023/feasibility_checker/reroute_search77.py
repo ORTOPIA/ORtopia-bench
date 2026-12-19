@@ -16,11 +16,11 @@ class Model:
         self.rho = desc['rho']
         self.h = desc['periods']
         mean = arrays['mean']
-        self.cost = (mean[:, :, None] * arrays['beta']).reshape(-1, 3)
+        self.cost = (mean[:, :, None] * arrays['beta']).reshape(self.n, -1)
         local = desc['local_bound'] * mean.ravel()
         period = desc['period_bound'] * mean.sum(axis=1)
         self.b = np.r_[local, local, period, period, desc['total_upper'] * mean.sum()]
-        self.index = 3 * np.arange(self.n, dtype='int32')
+        self.index = self.cost.shape[1] * np.arange(self.n, dtype='int32')
         self.baseline = self.cost.min(axis=1).sum()
 
 def guarded_sum(x):
@@ -47,7 +47,7 @@ def replay(model,z,w,m):
     Target coefficients are the native IEEE costs, assembled AD and SD entries,
     and caps actually passed into the original SOCP; no solver quality flag enters.
     """
-    if (z.shape!=(model.q,) or w.shape!=(model.n,3) or m.shape!=model.b.shape or
+    if (z.shape!=(model.q,) or w.shape!=model.cost.shape or m.shape!=model.b.shape or
         w.dtype.kind not in 'iu' or np.any(w<0) or np.any(w>DEN) or
         np.any(w.sum(axis=1)!=DEN) or not np.isfinite(z).all() or
         not np.isfinite(m).all() or np.any(m<0)):
@@ -61,10 +61,10 @@ def replay(model,z,w,m):
         if np.any(np.nextafter(abs(v)+error,np.inf)>allowed):raise ValueError('Shock violates box')
     v,e=guarded_dot(model.S[-1],z)
     if np.nextafter(v+e,np.inf)>model.b[-1]:raise ValueError('Shock violates total bound')
-    # All three prices per market are evaluated with a conservative sparse
+    # All prices per market are evaluated with a conservative sparse
     # row-dot error before taking the minimum. Each row has <= q coefficients.
-    prices=model.cost+(model.A@z).reshape(-1,3)
-    noise=(2*model.q+12)*EPS*((abs(model.A)@abs(z)).reshape(-1,3)+abs(model.cost))+1e-290
+    prices=model.cost+(model.A@z).reshape(model.cost.shape)
+    noise=(2*model.q+12)*EPS*((abs(model.A)@abs(z)).reshape(model.cost.shape)+abs(model.cost))+1e-290
     lo,le=guarded_sum(np.nextafter(prices-noise,-np.inf).min(axis=1))
     p=w.astype(float)/DEN
     base,be=guarded_dot(model.cost,p)

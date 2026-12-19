@@ -7,7 +7,11 @@ def movements(h):
 
 def verify(d,a,sol):
     n,h=a['quote'].shape; k,l,s=movements(h); off=k!=l
-    x=sol['assignment'].astype('i4'); z=sol['service']; y=sol['flow']; volume=a['volume']
+    raw=sol['assignment']
+    if raw.shape!=(n,) or not np.all((raw>=0)&(raw<h)&(raw==np.rint(raw))):return dict(passed=False)
+    if sol['flow'].shape!=(n,len(k)) or sol['service'].shape!=(int(off.sum()),) or not np.all(np.isin(sol['service'],[0,1])):
+        return dict(passed=False)
+    x=raw.astype('i4'); z=sol['service']; y=sol['flow']; volume=a['volume']
     if np.any((x<0)|(x>=h)):return dict(passed=False,objective=0.)
     opened=x[:h]==np.arange(h); out=volume.sum(axis=1)
     ok=bool(np.all(opened[x]) and y.min()>=-1e-5)

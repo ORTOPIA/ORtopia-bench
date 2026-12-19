@@ -2,20 +2,32 @@
 
 import numpy as np
 
-def usage(a,times):
-    airports=a['airports'];sectors=a['sectors']
-    departures=np.zeros_like(a['depart_cap']);arrivals=np.zeros_like(a['arrive_cap'])
-    occupancy=np.zeros_like(a['sector_cap'])
-    np.add.at(departures,(airports[:,0],times[:,0]),1)
-    np.add.at(arrivals,(airports[:,1],times[:,3]),1)
-    for leg in (1,2):
-        idx=sectors[:,leg-1]
-        np.add.at(occupancy,(idx,times[:,leg]),1)
-        np.add.at(occupancy,(idx,times[:,leg+1]),-1)
-    return departures,arrivals,occupancy.cumsum(axis=1)
+def usage(a, times):
+    airports = a["airports"]
+    sectors = a["sectors"]
+    departures = np.zeros_like(a["depart_cap"])
+    arrivals = np.zeros_like(a["arrive_cap"])
+    occupancy = np.zeros_like(a["sector_cap"])
+    np.add.at(departures, (airports[:, 0], times[:, 0]), 1)
+    np.add.at(arrivals, (airports[:, 1], times[:, -1]), 1)
+    for leg in range(1,sectors.shape[1]+1):
+        use=sectors[:,leg-1]>=0
+        idx = sectors[use, leg - 1]
+        np.add.at(occupancy, (idx, times[use, leg]), 1)
+        np.add.at(occupancy, (idx, times[use, leg + 1]), -1)
+    return departures, arrivals, occupancy.cumsum(axis=1)
 
 def verify(d,a,sol):
-    t=sol['times'];base=a['base'];shift=t-base
+    t=sol['times']
+    base=a['base']
+    if t.shape!=base.shape or t.dtype.kind not in 'iu' or np.any(t<0) or np.any(t>=a['depart_cap'].shape[1]):
+        return dict(passed=False)
+    t=t.astype(np.int64)
+    if 'sector_count' in a:
+        last=t[np.arange(len(t)),a['sector_count']+1]
+        if np.any((np.arange(t.shape[1])>a['sector_count'][:,None]+1)&(t!=last[:,None])):
+            return dict(passed=False)
+    shift=t-base
     if np.any((shift<0)|(shift>d['width'])):return dict(passed=False,objective=0.)
     prev,nex=a['previous'],a['next'];dep,arr,sec=usage(a,t)
     ok=(np.all(np.diff(shift,axis=1)>=0) and np.all(t[prev,-1]+a['turn'][prev]<=t[nex,0])

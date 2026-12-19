@@ -76,7 +76,7 @@ def exact_market(d,a,t,h,p,primal,dual):
     return w,value
 
 def choose(d,a,i,point):
-    j=int(a['public_trace'][i]);k=int(a['sub_trace'][i]);row=point[j]
+    j=int(a.get('online_public',a['public_trace'])[i]);k=int(a['sub_trace'][i]);row=point[j]
     # Fixed ties agree with the archived implementation. First choose the
     # public-type action; only afterwards inspect the realized subtype.
     charges=[row[0],sum(row[2:]),row[1]];action=max(range(3),key=charges.__getitem__)

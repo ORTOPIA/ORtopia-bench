@@ -245,6 +245,14 @@ def check(pid, instance, solution, scratch):
     result_path = solution
     candidate = read_json(solution)
     data = read_json(instance)
+    # network_v2 omits two descriptive fields required by the legacy reader.
+    # Neither enters the model. Keep supplied values and all physical inputs intact.
+    metadata = data.get('metadata')
+    if isinstance(metadata, dict) and metadata.get('generator') == 'network_v2':
+        metadata = dict(metadata)
+        metadata.setdefault('instance_id', 'generated-' + sha(instance)[:16])
+        metadata.setdefault('scale', 1)
+        data = dict(data, metadata=metadata)
     candidate, identity = decode(pid, instance, data, candidate)
     solver = pr / 'solver_code/solver.py'
     ctx = dict(problem_id=pid, instance_id=iid, problem_root=pr, solver_path=solver, instance_path=instance, result_path=result_path, data=data, candidate=candidate, pair_spec={'adapter': {'kind': 'import_solve', 'function': 'solve', 'kwargs': {}}}, scratch=scratch, load_module=load_module, read_json=read_json, require_hash=require_hash, arbitrary_instance=True, export_values=False, name_map={}, strict_names=identity.get('representation') == 'model_records')

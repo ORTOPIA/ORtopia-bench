@@ -5,11 +5,12 @@ class InvalidEnvelope(ValueError):
 
 
 def normalize(packet, instance, scratch):
-    solution = packet.get("solution")
-    if not isinstance(solution, dict) or set(solution) != {"price", "shares"}:
-        raise InvalidEnvelope(
-            "The registered checker requires the price tick and the manufacturers' shares "
-            "as price and shares. A continuous clearing-price interval cannot be "
-            "converted to these decisions without changing the submission."
-        )
-    return {"decisions": solution}
+    s = packet.get("solution")
+    if type(s) is not dict:
+        raise InvalidEnvelope("Missing market submission")
+    if set(s) == {"price", "shares"}:
+        return {"decisions": s}
+    keys = {"price_ticks", "slope_ticks", "cost_ticks", "scale"}
+    if set(s) not in (keys, keys | {"rule"}) or ("rule" in s and type(s["rule"]) is not str):
+        raise InvalidEnvelope("Invalid clearing certificate fields")
+    return {"decisions": {k: s[k] for k in keys}}

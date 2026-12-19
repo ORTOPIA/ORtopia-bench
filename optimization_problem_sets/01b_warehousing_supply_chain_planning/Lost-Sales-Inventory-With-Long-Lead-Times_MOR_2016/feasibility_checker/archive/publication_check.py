@@ -1,0 +1,63 @@
+"""Check a submitted policy or certificate using this problem's mathematical verifier."""
+import importlib.util
+import json
+from pathlib import Path
+
+"""Exact binary-demand Bellman recursion over physical states rather than repeated histories."""
+def grid_input(case):
+    from fractions import Fraction as F
+    T=case['T'];law=case['demand_distribution']
+    if type(T) is not int or not 2<=T<=4000 or case['L']!=1 or case['I_0']!=0 or case['x_0']!=[0]:raise ValueError('single-stage lead-time state grid')
+    if law['kind']!='finite_support' or law['probabilities']!=[.5,.5] or law['support'][0]!=0:raise ValueError('fair finite binary demand required')
+    b=law['support'][1];h=case['h'];c=case['c']
+    if any(type(x) is not int or x<=0 for x in (b,h,c)):raise ValueError('positive integral capacities and charges required')
+    return T,b,h,c
+
+
+def binary_state_check(case,sol):
+    from fractions import Fraction as F
+    import base64,zlib
+    from collections import Counter
+    T,b,h,c=grid_input(case)
+    if sol['instance_id']!=case['instance_id'] or sol['policy_encoding']!='zlib unsigned-byte order lots; rows by inventory, then pipe, one initial row' or sol['direct_state_orders']!=1+T*(T-1) or len(sol['actions_by_time'])!=T:raise ValueError('conditional order policy schema')
+    policies=[]
+    for t,payload in enumerate(sol['actions_by_time'],1):
+        width=1 if t==1 else 2*(t-1);stream=zlib.decompressobj();raw=stream.decompress(base64.b64decode(payload,validate=True),width+1)
+        if len(raw)!=width or not stream.eof or stream.unconsumed_tail or stream.unused_data or any(x>1 for x in raw):raise ValueError('invalid number or domain of state orders')
+        policies.append(raw)
+    # Independent forward occupancy of the submitted policy, including both demand outcomes.
+    at={(0,0):1};value=F(0)
+    for t in range(1,T+2):
+        after=Counter();stage=0
+        for (stock,pipe),weight in at.items():
+            order=0 if t>T else policies[t-1][0 if t==1 else 2*stock+pipe]
+            for demand in (0,1):
+                diff=stock+pipe-demand;stage+=weight*b*(h*max(0,diff)+c*max(0,-diff));after[max(0,diff),order]+=weight
+        if t>1:value+=F(stage,1<<t)
+        if sum(after.values())!=1<<t:raise ValueError('incomplete product law')
+        at=after
+    if F(sol['objective_exact'])!=value or abs(float(value)-float(sol['objective']))>1e-9:raise ValueError('submitted return and reachable-state policy disagree')
+    # Backward Bellman inequalities on the whole finite support, including states
+    # not reached by the incumbent but reachable under alternative actions.
+    future=[0]*(2*(T+1));den=1
+    for t in range(T+1,0,-1):
+        n=1 if t==1 else 2*(t-1);curr=[]
+        for k in range(n):
+            stock,pipe=divmod(k,2);v=stock+pipe;w=max(v-1,0)
+            immediate=(h*(v+w)+c*(v==0))*b*den if t>1 else 0
+            candidates=[immediate+future[2*v+j]+future[2*w+j] for j in ((0,1) if t<=T else (0,))]
+            chosen=policies[t-1][k] if t<=T else 0
+            if sol['status']=='optimal' and candidates[chosen]!=min(candidates):raise ValueError('suboptimal state order')
+            curr.append(min(candidates))
+        future=curr;den*=2
+    if sol['status'] not in ('optimal','feasible') or sol['status']=='optimal' and value!=F(future[0],den):raise ValueError('optimality claim')
+    return dict(passed=True,checked_controllable_states=1+T*(T-1),global_lower_bound=str(F(future[0],den)),actual_expected_cost=str(value),physical_history_probability_checked=True)
+
+
+def check(instance_path, solution_path):
+    case=json.loads(Path(instance_path).read_bytes())
+    if case.get('T', 0) >= 1000 or case.get('policy_layout') == 'binary_demand_inventory_grid_v1':return binary_state_check(case,json.loads(solution_path.read_bytes()))
+    spec = importlib.util.spec_from_file_location("_P0490_verification", Path(__file__).with_name("verify_solution.py"))
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    return verifier.verify_documents(instance_path, solution_path)

@@ -10,6 +10,38 @@ H=1<<20
 
 KEYS=('service_ticks','traffic_mass','patience_ratio_ticks','environment_sign','raw_drift_mass','environment_service_percent','environment_patience_percent')
 
+def environmental_covariance(folder):
+    # Solve the centered CTMC Poisson equation using the supplied stationary
+    # law and off-diagonal intensities. Centering removes decimal rounding.
+    import numpy as np
+    with np.load(folder/'data.npz',allow_pickle=False) as a:
+        if 'environment_Q' not in a:return F(1)
+        Q=a['environment_Q']
+        pi=a['stationary']
+        z=a['environment_value']
+    n=len(pi)
+    check(Q.shape==(n,n) and z.shape==(n,) and np.max(abs(pi@Q))<1e-10)
+    pi=[F(float(x)) for x in pi]
+    pi=[x/sum(pi) for x in pi]
+    mean=sum(p*F(float(y)) for p,y in zip(pi,z))
+    z=[F(float(y))-mean for y in z]
+    A=[]
+    for i in range(n):
+        row=[-F(float(Q[i,j])) if j!=i else F(0) for j in range(n)]
+        row[i]=-sum(row)
+        A.append([x+p for x,p in zip(row,pi)]+[z[i]])
+    for j in range(n):
+        pivot=A[j][j]
+        check(pivot!=0)
+        A[j]=[x/pivot for x in A[j]]
+        for i in range(n):
+            if i!=j:
+                k=A[i][j]
+                A[i]=[x-k*y for x,y in zip(A[i],A[j])]
+    variance=2*sum(p*v*r[-1] for p,v,r in zip(pi,z,A))
+    check(variance>0)
+    return variance
+
 def primitives(folder,d):
     n=d['classes'];check(d['service_scale']==H and d['ratio_scale']==R and d['source_cost_power']==2)
     with ZipFile(folder/'data.npz') as z:mu,m,r,sign,l,sh,gh=(vector(z,k,n) for k in KEYS)
@@ -18,17 +50,17 @@ def primitives(folder,d):
     for a,w,v,s,f,q in zip(mu,m,r,sign,sh,gh):
         check(a>0 and w>0 and 0<v<2*R and v!=R and s in (-1,1) and 0<f<25 and 0<q<100 and not seen[a-base]);seen[a-base]=1
         idx=a//65536;band=bands.setdefault(idx,[a,a,0,0]);band[0]=min(band[0],a);band[1]=max(band[1],a);band[2+(s<0)]+=w*a;r2+=v*v
-    # With symmetric Q, source covariance is diag(2 lambda)+h h^T.
+    # The common environmental covariance multiplies h h^T.
     # Stationary OU aggregate variance adds sum h_i*h_j/(mu_i+mu_j).
     cov=F(0)
     for lo,hi,pos,neg in bands.values():
         for l2,h2,p2,n2 in bands.values():
             cov+=F(pos*p2+neg*n2,lo+l2)-F(pos*n2+neg*p2,hi+h2)
-    var=1+cov/(16*H*mass*mass)
+    var=1+environmental_covariance(folder)*cov/(16*H*mass*mass)
     check(var>=1)
     return b,var,mu,r,F(r2,R*R),dict(critical_load='1',classes_replayed=n,
           distinct_service_rates=n,full_covariance_rank_at_least=n,all_control_channels_nonzero=True,
-          source_environment_covariance='diag(2*lambda_i)+h*h^T; all classes have nonzero shared/environmental and separate shocks.',
+          source_environment_covariance='diag(2*lambda_i)+environmental_covariance*h*h^T; all classes have nonzero shared/environmental and separate shocks.',
           aggregate_uncontrolled_OU_variance_upper=str(var),source_workload_offset=str(b),
           patience_service_ratio_range=[str(F(min(r),R)),str(F(max(r),R))])
 

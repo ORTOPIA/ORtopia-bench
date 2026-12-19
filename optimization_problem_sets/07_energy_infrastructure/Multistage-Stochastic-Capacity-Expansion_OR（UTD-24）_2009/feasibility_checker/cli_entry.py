@@ -62,10 +62,16 @@ def check(pid, instance, solution, scratch):
         raise RuntimeError("Enable Python assertions for mathematical verification")
     try:
         row, wrapped = _candidate(instance, solution)
+        if not strict_mode():
+            result = public(instance, solution, row, scratch)
+            if result is not None:
+                return {**result, "problem_id": pid}
         report = _verify(instance, solution, scratch, row, wrapped)
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
         return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(passed=None, problem_id=pid, state="unsupported_policy", check_completed=False, reason=str(exc))
     except (OSError, ImportError) as exc:
         return {"passed": None, "problem_id": pid, "category": "check_error",
                 "reason": f"{type(exc).__name__}: {exc}"}
@@ -123,3 +129,87 @@ def _policy_lower_bound(data):
             bound[:, k] = np.minimum(*options)
         child = bound
     return Fraction(int(child[0, 0]), 1 << (stages-1))
+
+
+class Unsupported(Exception):
+    pass
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))
+
+
+def require_public(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def support(ok, message):
+    if not ok:
+        raise Unsupported(message)
+
+
+def public(instance, solution, row, scratch):
+    d = _read(instance)
+    if d.get("schema") != "multi-facility-MP-v2":
+        if "reference_evaluation" in row or "status" in row:
+            return None
+        sys.path.insert(0, str(SOLVER / "methods"))
+        from policy import evaluate
+        require_public(row.get("instance_id", d["instance_id"]) == d["instance_id"], "Wrong instance identifier")
+        cost = evaluate(d, row["variables"])
+        if "objective_value" in row:
+            require_public(type(row["objective_value"]) in (int,float) and Fraction(row["objective_value"]) == cost,
+                           "Incorrect policy cost")
+        return dict(passed=True, feasible=True, objective_value=float(cost), exact_policy_value=str(cost),
+                    verification_scope="Grant feasibility, selectors and expected cost")
+    import numpy as np
+    v = row["variables"]
+    require_public(row.get("instance_id", d["instance_id"]) == d["instance_id"], "Wrong instance identifier")
+    support(set(v) in ({"grants","flow","fallback"},{"grants","requests","flow","fallback"}),
+            "Expected grants, productive flow and fallback in heap order, with optional request bits")
+    def array(key, shape, binary=False):
+        a = np.asarray(v[key])
+        require_public(a.shape==shape and a.dtype.kind in "iuf" and np.isfinite(a).all() and np.min(a)>=0,
+                       "Invalid entries or dimensions for "+key)
+        if binary:
+            require_public(np.isin(a,[0,1]).all(), "Nonbinary grant")
+        return a.astype(float)
+    levels = d["levels"]
+    n = 2**len(levels)-1
+    grants = array("grants",(n,2),True)
+    flow = array("flow",(n,2,2))
+    fallback = array("fallback",(n,2))
+    requests = v.get("requests")
+    if requests is not None:
+        require_public(len(requests)==n, "Request count differs")
+    value = 0.
+    for t,stage in enumerate(levels):
+        count = 1<<t
+        ids = np.arange(count-1,2*count-1)
+        capacity = np.zeros((count,2))
+        if requests is not None:
+            req = np.asarray(requests[count-1:2*count-1])
+            require_public(req.shape==(count,t+1,2) and req.dtype.kind in "iuf" and np.isin(req,[0,1]).all(),
+                           "Invalid request word")
+        for h in range(t+1):
+            elapsed = t-h
+            ancestor = ((ids+1)>>elapsed)-1
+            local = ancestor+1-(1<<h)
+            choices = grants[ancestor] if requests is None else req[:,h]
+            require_public(np.all(choices<=grants[ancestor]), "Request without a grant")
+            parent = levels[h]
+            age = elapsed-np.asarray(parent["delay"])[local]
+            active = (age>=0)&(age<np.asarray(parent["life"])[local])
+            capacity += choices*active*np.asarray(parent["unit_capacity"])[local]
+        supply = flow[ids].sum(axis=1)+fallback[ids]
+        require_public(np.max(abs(supply-stage["demand"]))<=1e-7, "Demand imbalance")
+        require_public(np.max(flow[ids].sum(axis=2)-capacity)<=1e-7, "Facility capacity exceeded")
+        value += (np.sum(grants[ids]*stage["expansion_cost"])+np.sum(flow[ids]*stage["productive_cost"])+
+                  np.sum(fallback[ids]*stage["fallback_cost"]))/count
+    if "objective_value" in row:
+        require_public(type(row["objective_value"]) in (float,int) and math.isclose(value,row["objective_value"],
+                       rel_tol=1e-10, abs_tol=1e-7),"Incorrect policy cost")
+    return dict(passed=True, feasible=True, objective_value=float(value),
+                verification_scope="Feasible explicit operating flows, grant paths, delays, lifetimes and expected cost")

@@ -3,8 +3,14 @@
 import numpy as np
 
 def verify(d,a,s):
+    a=dict(a)
     n=len(a['site']);starts=s['starts'];ends=set(s['ends']);times=s['time'];used=s['used'];site=a['site']+1
-    if (len(starts)!=len(used) or len(starts)!=len(ends) or len(set(used))!=len(used)
+    if (any(s[key].ndim!=1 for key in ('tail','head','via_depot','starts','ends','time','used'))
+            or any(s[key].dtype.kind not in 'iu' for key in ('tail','head','starts','ends','used'))
+            or any(np.any((s[key]<0)|(s[key]>=n)) for key in ('tail','head','starts','ends'))
+            or not np.isin(s['via_depot'],[0,1]).all() or len(s['ends'])!=len(ends)
+            or len(s['tail'])!=len(s['head']) or len(s['tail'])!=len(s['via_depot']) or len(times)!=n
+            or len(starts)!=len(used) or len(starts)!=len(ends) or len(set(used))!=len(used)
             or np.any(used<0) or np.any(used>=len(a['fixed'])) or not np.isfinite(times).all()):
         return dict(passed=False,objective=0.)
     successor=dict(zip(s['tail'],zip(s['head'],s['via_depot'])))

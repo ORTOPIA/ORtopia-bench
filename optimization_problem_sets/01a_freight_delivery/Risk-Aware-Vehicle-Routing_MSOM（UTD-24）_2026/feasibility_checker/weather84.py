@@ -11,6 +11,12 @@ def verify(d,archive,s):
             any(v.ndim!=1 or not np.issubdtype(v.dtype,np.integer) for v in (truck,left,right)) or
             any(np.any((v<0)|(v>n)) for v in (left,right)) or np.any((truck<0)|(truck>=k)) or np.any(left==right)):
         return dict(passed=False,objective=0.)
+    # Published instances use 16 district/direction shocks. The new sampler
+    # attaches an independent residual to each directed non-diagonal edge.
+    shape = a["severity"].shape
+    if shape not in ((t,16),(t,(n+1)*n)):
+        raise ValueError("Unexpected scenario/edge counts")
+    individual = shape[1] == (n+1)*n
     seen=set()
     lengths=[]
     value=np.empty((k,t))
@@ -37,7 +43,8 @@ def verify(d,archive,s):
             dx,dy=a['xy'][j]-a['xy'][i]
             direction=int(dx<0) if abs(dx)>=abs(dy) else 2+int(dy<0)
             district=int(a['xy'][i,0]>=.5)+2*int(a['xy'][i,1]>=.5)
-            affine+=(np.hypot(dx,dy)+a['handling'][j])*a['severity'][:,4*district+direction]
+            bucket = int(i)*n + int(j) - int(j>i) if individual else 4*district+direction
+            affine+=(np.hypot(dx,dy)+a['handling'][j])*a['severity'][:,bucket]
         value[vehicle]=np.maximum(affine,0.)
     err=float(np.max(abs(value-u)))
     return dict(passed=bool(len(seen)==n and not any(np.diff(lengths)>0) and err<=1e-5),

@@ -53,7 +53,7 @@ def _candidate(instance, solution):
     return raw["decisions"], True
 
 
-def check(pid, instance, solution, scratch):
+def _registered(pid, instance, solution, scratch):
     if pid != PROBLEM_ID:
         raise ValueError("Wrong problem")
     if not __debug__:
@@ -138,3 +138,28 @@ def _policy(instance, submission, candidate, raw):
     return {"passed":True, "feasible":True, "check_completed":True, "state":"verified", "problem_id":PROBLEM_ID, "instance_id":result["instance_id"], "violations":[],
             "objective_value":result["objective_value"], "reference_evaluation":result["reference_evaluation"],
             "verification_scope":"Registered policy, mathematical value evaluation and referenced decision assets."}
+
+
+def check(pid, instance, solution, scratch):
+    import os
+    if pid != PROBLEM_ID:
+        raise ValueError("Wrong problem")
+    if os.getenv("ORTOPIA_STRICT") == "1" or os.getenv("ORTOPIA_OFFICIAL_DIR"):
+        result = _registered(pid, instance, solution, scratch)
+        if result.get("state") == "unsupported_policy":
+            return {**result, "passed": None, "reason": "Official evaluator does not cover this policy"}
+        return result
+    sys.path.insert(0, str(SOLVER / "methods"))
+    from policy_check import public_check, Unsupported
+    try:
+        row, wrapped = _candidate(instance, solution)
+        report = public_check(instance, solution, row, scratch)
+        return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(problem_id=pid, passed=None, feasible=None, check_completed=False,
+                    state="unsupported_policy", reason=str(exc))
+    except (OSError, ImportError) as exc:
+        return dict(problem_id=pid, passed=None, feasible=None, check_completed=False,
+                    state="check_error", reason=str(exc))
+    except (ValueError, TypeError, KeyError, ArithmeticError, IndexError, AttributeError, AssertionError) as exc:
+        return dict(problem_id=pid, passed=False, error=f"{type(exc).__name__}: {exc}")

@@ -109,8 +109,20 @@ def canonical_decisions(data,result):
 def _verify(instance, solution, scratch, row, wrapped):
     from check_13 import check as verify
     data = read_instance(instance)
+    if "metadata" not in data and not strict_mode():
+        # The native parser requires provenance fields even when they play no
+        # role in any mathematical row. Bind this unnamed input by its digest.
+        data["metadata"] = dict(instance_id=hashlib.sha256(instance.read_bytes()).hexdigest(),
+                                size="small", scale=1, seed=0, generator="unspecified")
+        if "instance_id" not in row:
+            row = dict(row, instance_id=data["metadata"]["instance_id"])
     if "instance_id" not in row and "instance_sha256" in row:
         row = dict(row, instance_id=data["metadata"]["instance_id"])
     decisions = canonical_decisions(data, row)
     decisions.update(status="SUBMITTED", error=None)
     return verify(data, decisions, source_path=SOLVER / "solver.py")
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))

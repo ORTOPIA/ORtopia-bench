@@ -263,7 +263,8 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
         if pid != 'P0039':
             raise ValueError('Incorrect problem ID')
         d = json.loads(Path(instance).read_bytes())
-        if d.get('problem') != pid or d.get('case') != 'H001':
+        fresh = d.get('problem', pid) == pid and d.get('case') != 'H001'
+        if not fresh and (d.get('problem') != pid or d.get('case') != 'H001'):
             raise ValueError('Unexpected input')
         import network39 as module
         special = None
@@ -271,9 +272,14 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
         arrays_path = Path(scratch) / 'data.npz'
         if not arrays_path.is_file():
             arrays_path = Path(instance).with_name('data.npz')
-        with np.load(arrays_path, allow_pickle=False) as arrays:
+        from contextlib import nullcontext
+        context = nullcontext({}) if fresh and not arrays_path.is_file() else np.load(arrays_path, allow_pickle=False)
+        with context as arrays:
             try:
                 with np.errstate(over='raise', invalid='raise'):
+                    if fresh:
+                        from generated_check import verify as check_generated
+                        return check_generated(d, arrays, sol, Path(instance), Path(scratch))
                     result = _replay(pid, module, special, d, arrays, sol)
             except Invalid:
                 raise

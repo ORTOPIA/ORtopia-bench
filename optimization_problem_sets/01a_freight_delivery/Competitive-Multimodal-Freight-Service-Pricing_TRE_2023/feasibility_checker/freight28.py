@@ -2,26 +2,30 @@
 
 import numpy as np
 
-def market(d,a):
-    paths=a['paths'][a['origin'],a['destination']]
-    wait=np.where(a['mode'][:,None]==0,0.,d['period']/(2*a['grids']))
-    base=a['travel'][paths].sum(axis=2)+a['transfer_time'][a['origin'],a['destination']]
-    unreliable=a['unreliable'][paths].sum(axis=2)
-    tariff=a['tariff'][paths].sum(axis=2)+a['transfer_tariff'][a['origin'],a['destination']]
-    reservation=np.where(a['competing'],np.minimum(a['outside'],a['competitor']),a['outside'])
+def market(d, a):
+    paths = a["paths"][a["origin"], a["destination"]]
+    wait = np.where(a["mode"][:, None] == 0, 0.0, d["period"] / (2 * a["grids"]))
+    def total(x):
+        return np.where(paths>=0,x[paths],0.).sum(axis=2)
+    base = total(a["travel"]) + a["transfer_time"][a["origin"], a["destination"]]
+    unreliable = total(a["unreliable"])
+    tariff = total(a["tariff"]) + a["transfer_tariff"][a["origin"], a["destination"]]
+    reservation = np.where(a["competing"], np.minimum(a["outside"], a["competitor"]), a["outside"])
     # Positive carrier flow requires both on-time delivery and a nonnegative
     # price at the cheapest competing/outside generalized cost.
-    maxwait=np.minimum(a['deadline'][:,None]-base,
-        (reservation[:,None]-a['vor'][:,None]*unreliable)/a['vot'][:,None]-base)
-    low=wait.min(axis=1)[paths].sum(axis=2)
-    high=wait.max(axis=1)[paths].sum(axis=2)
-    k,l=(z.astype(np.int32) for z in np.nonzero(low<=maxwait))
-    arcs=paths[k,l]
-    ceilings=maxwait[k,l]
-    upper=high[k,l]
-    uncertain=np.flatnonzero(ceilings<upper).astype(np.int32)
-    profit=reservation[k]-a['vot'][k]*base[k,l]-a['vor'][k]*unreliable[k,l]-tariff[k,l]
-    return k,l,arcs,uncertain,ceilings,upper,profit,wait
+    maxwait = np.minimum(
+        a["deadline"][:, None] - base,
+        (reservation[:, None] - a["vor"][:, None] * unreliable) / a["vot"][:, None] - base,
+    )
+    low = total(wait.min(axis=1))
+    high = total(wait.max(axis=1))
+    k, l = (z.astype(np.int32) for z in np.nonzero(low <= maxwait))
+    arcs = paths[k, l]
+    ceilings = maxwait[k, l]
+    upper = high[k, l]
+    uncertain = np.flatnonzero(ceilings < upper).astype(np.int32)
+    profit = reservation[k] - a["vot"][k] * base[k, l] - a["vor"][k] * unreliable[k, l] - tariff[k, l]
+    return k, l, arcs, uncertain, ceilings, upper, profit, wait
 
 def verify(d,data,s):
     a=dict(data) if hasattr(data,'files') else data
@@ -34,6 +38,7 @@ def verify(d,data,s):
     if (G.shape!=a['grids'].shape or flow.shape!=k.shape or f.shape!=gate.shape
             or h.shape!=(len(service),G.shape[1]) or not all(np.isfinite(v).all() for v in (G,flow,f,h))):
         return dict(passed=False,objective=0.)
+    G,flow,f,h=(v.astype(float,copy=False) for v in (G,flow,f,h))
     violation=0.
 
     def le(val):
@@ -47,7 +52,7 @@ def verify(d,data,s):
     le(abs(G.sum(axis=1)-1))
     y=(G*a['grids']).sum(axis=1)
     actualwait=(wait*G).sum(axis=1)
-    pwait=actualwait[path].sum(axis=1)
+    pwait=np.where(path>=0,actualwait[path],0.).sum(axis=1)
     le(-flow)
     le(flow-a['q'][k])
     le(flow[gate]-a['q'][k[gate]]*f)
@@ -57,18 +62,20 @@ def verify(d,data,s):
     # Reconstruct a price, outside/competitor allocation, and realized cash
     # margin directly from the original shipper-choice model.
     reservation=np.where(a['competing'],np.minimum(a['outside'],a['competitor']),a['outside'])
-    time=a['travel'][path].sum(axis=1)+a['transfer_time'][a['origin'][k],a['destination'][k],l]+pwait
-    general=a['vot'][k]*time+a['vor'][k]*a['unreliable'][path].sum(axis=1)
+    time=np.where(path>=0,a['travel'][path],0.).sum(axis=1)+a['transfer_time'][a['origin'][k],a['destination'][k],l]+pwait
+    general=a['vot'][k]*time+a['vor'][k]*np.where(path>=0,a['unreliable'][path],0.).sum(axis=1)
     charge=reservation[k]-general
     used=flow>1e-7
     le(-charge[used])
     le(time[used]-a['deadline'][k[used]])
-    tariff=a['tariff'][path].sum(axis=1)+a['transfer_tariff'][a['origin'][k],a['destination'][k],l]
+    tariff=np.where(path>=0,a['tariff'][path],0.).sum(axis=1)+a['transfer_tariff'][a['origin'][k],a['destination'][k],l]
     loads=np.zeros(len(y))
     wt=np.zeros(len(y))
     for edge in path.T:
-        loads+=np.bincount(edge,weights=flow,minlength=len(y))
-        wt+=np.bincount(edge,weights=flow*(a['vot'][k]+d['waiting_charge']),minlength=len(y))
+        keep=edge>=0
+        edge=edge[keep]
+        loads+=np.bincount(edge,weights=flow[keep],minlength=len(y))
+        wt+=np.bincount(edge,weights=flow[keep]*(a['vot'][k[keep]]+d['waiting_charge']),minlength=len(y))
     le(loads-a['capacity']*y)
     le(abs(h-wt[service,None]*G[service]))
     cash=float(np.dot(flow,charge-tariff-d['waiting_charge']*pwait)-a['fixed']@y

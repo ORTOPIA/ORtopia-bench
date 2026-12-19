@@ -109,8 +109,17 @@ def canonical_decisions(data,result):
 def _verify(instance, solution, scratch, row, wrapped):
     from check_24 import check as verify
     data = read_instance(instance)
+    if "metadata" not in data and not strict_mode():
+        data["metadata"] = {"instance_id": hashlib.sha256(instance.read_bytes()).hexdigest()}
+        if "instance_id" not in row:
+            row = dict(row, instance_id=data["metadata"]["instance_id"])
     if "instance_id" not in row and "instance_sha256" in row:
         row = dict(row, instance_id=data["metadata"]["instance_id"])
     decisions = canonical_decisions(data, row)
     decisions.update(status="SUBMITTED", error=None)
     return verify(data, decisions, source_path=SOLVER / "solver.py")
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))

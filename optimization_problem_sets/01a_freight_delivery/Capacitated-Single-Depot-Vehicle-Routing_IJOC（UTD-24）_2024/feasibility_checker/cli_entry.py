@@ -268,6 +268,17 @@ def check(pid, instance, solution, scratch):
         report = flow_report
     elif data.get('mathematical_model_data', {}).get('initial_routes') and ('routes' in candidate or 'decision_values' in candidate or 'variables' in candidate) and (not ctx['name_map']):
         report = load_module(solver.with_name('cvrp_sparse.py')).routing_check(data, candidate)
+        # routing_data has already validated the instance. The sparse route
+        # checker returns a candidate violation as an 'error' string.
+        if report.get('passed') is False and report.get('error') in {
+            'Fleet limit exceeded', 'Every route must start and finish at the depot',
+            'Invalid or duplicate customer', 'Route exceeds vehicle capacity',
+            'Missing customer', 'Broken path in arc assignment',
+            'Disconnected or surplus route arc', 'Nonbinary arc',
+            'Missing routes or full variable assignment', 'Nonfinite routing variable',
+            'Nonfinite route objective',
+        }:
+            report['violation'] = report.pop('error')
     else:
         if gp is None:
             raise ImportError('gurobipy is required for this model')

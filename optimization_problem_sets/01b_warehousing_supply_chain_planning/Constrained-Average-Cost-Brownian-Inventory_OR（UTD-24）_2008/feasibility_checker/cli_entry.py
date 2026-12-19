@@ -58,10 +58,16 @@ def check(pid, instance, solution, scratch):
         raise RuntimeError("Enable Python assertions for mathematical verification")
     try:
         row, wrapped = _candidate(instance, solution)
+        if not strict_mode():
+            result = public(instance, solution, row, scratch)
+            if result is not None:
+                return {**result, "problem_id": pid}
         report = _verify(instance, solution, scratch, row, wrapped)
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
         return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(passed=None, problem_id=pid, state="unsupported_policy", check_completed=False, reason=str(exc))
     except (OSError, ImportError) as exc:
         return {"passed": None, "problem_id": pid, "category": "check_error",
                 "reason": f"{type(exc).__name__}: {exc}"}
@@ -149,3 +155,48 @@ def _verify(ipath, spath, scratch, row, wrapped):
                    objective_value=float((lo+hi)/2))
     checked=original.audit_case(candidate,ipath)
     return dict(passed=True,target=scope,**checked)
+
+
+class Unsupported(Exception):
+    pass
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))
+
+
+def require_public(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def support(ok, message):
+    if not ok:
+        raise Unsupported(message)
+
+
+def public(instance, solution, row, scratch):
+    if "variables" not in row or "reference_evaluation" in row:
+        return None
+    from grid_check import original
+    d, v = _read(instance), row["variables"]
+    require_public(row.get("instance_id", d["metadata"]["instance_id"])==d["metadata"]["instance_id"], "Wrong instance")
+    require_public(set(v) in ({"q","Q","S"},{"q","Q","S","grid_index"}), "Incorrect policy fields")
+    require_public(all(type(v[n]) in (int,str,Decimal) for n in ("q","Q","S")), "Invalid band coordinates")
+    q,Q,S = (F(v[n]) for n in ("q","Q","S"))
+    M,u,delta = (F(d[n]) for n in ("M","u","d"))
+    require_public(0<q<=Q<S<=M and q<=u and S-Q<=delta, "Infeasible continuous band")
+    if "grid_index" in v:
+        n = d["grid"]["levels"]
+        i,j,k = (v["grid_index"][name] for name in ("i","j","k"))
+        require_public(all(type(x) is int for x in (i,j,k)) and 1<=i<=n and 1<=j<=n and 0<=k<n and
+                       q==u*i/n and S-Q==delta*j/n and Q==q+(M-q-delta*j/n)*k/(n-1), "Grid coordinates disagree")
+    original.mp.dps = original.iv.dps = 85
+    interval, exact = original.cost_from_ode(d,(q,Q,S))
+    value = float(exact if exact is not None else interval.mid)
+    if row.get("objective_value") is not None:
+        require_public(type(row["objective_value"]) in (int,Decimal) and
+                       math.isclose(value,float(row["objective_value"]),rel_tol=1e-11,abs_tol=1e-11),"Incorrect band cost")
+    return dict(passed=True,feasible=True,objective_value=value,
+                verification_scope="Band feasibility and independent boundary-value cost, without an optimality claim")

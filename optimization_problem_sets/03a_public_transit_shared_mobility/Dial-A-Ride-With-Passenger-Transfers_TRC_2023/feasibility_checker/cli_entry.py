@@ -264,6 +264,9 @@ def check(pid, instance, solution, scratch):
     except ImportError:
         gp = None
     flow_report = None
+    if not data.get('commuter_stop_population') and 'darpi_sparse' in candidate:
+        from sparse_routes import check as check_routes
+        flow_report = check_routes(data, candidate, load_module(solver))
     if flow_report is not None:
         report = flow_report
     elif data.get('commuter_stop_population') and ('transfer_plan' in candidate or 'decision_values' in candidate or 'variables' in candidate) and (not ctx['name_map']):

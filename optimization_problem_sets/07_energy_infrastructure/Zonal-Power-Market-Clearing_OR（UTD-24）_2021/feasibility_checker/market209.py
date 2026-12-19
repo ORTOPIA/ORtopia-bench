@@ -63,10 +63,60 @@ def facets(a):
     scales=np.max(np.abs(v),axis=1)
     return np.c_[v/scales[:,None],np.zeros(len(v))],1./scales
 
+def multi_bus_network(a,net,gamma,rho,phi,witness):
+    """DC redispatch and projected price support for every single-line outage.
+
+    gamma reshapes to (E+1,2,E+N): base, then line outages in order,
+    upper/lower multipliers on signed line flows and net node injections.
+    A disconnected line has zero flow and zero multiplier. Each outage's
+    weighted physical rows must be constant across buses in the same zone.
+    This is the extended-form dual of eliminating intrazonal injections.
+    """
+    zone=a["market"].astype(int);n=len(zone);e=len(a["tail"])
+    g=gamma.reshape(e+1,2,e+n)
+    if witness is not None:
+        witness=np.asarray(witness,dtype=float)
+        if witness.shape!=(e+1,n) or not np.isfinite(witness).all():
+            return np.inf,0.
+    z=np.eye(4)[zone].T
+    load=np.bincount(a["cn"],weights=a["load_qty"],minlength=n)
+    cap=np.bincount(a["gn"],weights=a["rtcap"],minlength=n)
+    thermal=a["thermal"].astype(float)
+    limits=np.stack((np.r_[thermal,cap-load],np.r_[thermal,load]))
+    incidence=np.eye(n)[a["tail"]]-np.eye(n)[a["head"]]
+    cumulative=rho+float(phi[0]);cost=0.;peak=0.
+    for scenario in range(e+1):
+        be=incidence*a["susceptance"][:,None]
+        if scenario:
+            be[scenario-1]=0
+            peak=max(peak,float(g[scenario,:,scenario-1].max()))
+        lap=incidence.T@be
+        ptdf=np.zeros((e,n))
+        ptdf[:,:-1]=np.linalg.solve(lap[:-1,:-1],be[:,:-1].T).T
+        rows=np.vstack((ptdf,np.eye(n)))
+        # The same zonal net must have a physical realization in each case.
+        # A submitted split is a witness, not an optimization request.
+        # Without a split the decision means equal shares inside each zone.
+        injection=(net/z.sum(axis=1))[zone] if witness is None else witness[scenario]
+        activity=rows@injection
+        normal=(g[scenario,0]-g[scenario,1])@rows
+        zonal=z@normal/z.sum(axis=1)
+        peak=max(peak,float(np.max(activity-limits[0])),float(np.max(-activity-limits[1])),
+                 float(np.max(abs(z@injection-net))),float(np.max(abs(normal-zonal[zone]))))
+        cumulative+=zonal
+        cost+=float((limits*g[scenario]).sum())
+    return max(peak,float(np.max(abs(cumulative)))),cost
+
 def verify(d,a,sol):
+    a=dict(a)
+    multi=len(a["market"])!=5
     G,H,K,C=(d[k] for k in ("generators","slow","orders_per_generator","consumers"));Z,R=4,2
-    V,W=facets(a);order=["u","v","w","x","y","p","sg","si","tau","nu","sc","sr","rho","price","phi","gamma"]
-    sizes=[H,G*K,G,C,R,Z,H,G*K,G,G,C,R,Z,R,1,len(W)]
+    if multi:
+        gamma_count=(len(a["tail"])+1)*2*(len(a["tail"])+len(a["market"]))
+    else:
+        V,W=facets(a);gamma_count=len(W)
+    order=["u","v","w","x","y","p","sg","si","tau","nu","sc","sr","rho","price","phi","gamma"]
+    sizes=[H,G*K,G,C,R,Z,H,G*K,G,G,C,R,Z,R,1,gamma_count]
     vals=[np.asarray(sol[k],dtype=float) for k in order]
     if any(v.shape!=(n,) or not np.isfinite(v).all() for v,n in zip(vals,sizes)):return dict(passed=False,objective=0.)
     u,v,w,x,y,net,sg,si,tau,nu,sc,sr,rho,pr,phi,gamma=vals
@@ -81,14 +131,21 @@ def verify(d,a,sol):
         q*(rho[gz,None]-nu[:,None]-a["bid_price"])-si,qr*(pr[r]-nu)-tau,qc*(rho[cz]-a["load_price"])-sc,
         rr*(1-y)-np.bincount(r,weights=reserve,minlength=R),rr*(pr-a["reserve_price"])-sr,
         abs(net-(np.bincount(gz,weights=supply+np.r_[ql*u,np.zeros(G-H)],minlength=Z)-np.bincount(cz,weights=qc*(1-x),minlength=Z))),
-        abs(rho+phi+V.T@gamma),abs(net.sum()),V@net-W]))
+        abs(net.sum())]))
+    if multi:
+        physical,network_cost=multi_bus_network(a,net,gamma,rho,phi,sol.get("node_injection"))
+        if physical>2e-5 and "node_injection" not in sol:
+            return dict(passed=False,objective=0.,reason="Check outage constraints. Supply node_injection of shape (E+1,N) for nonuniform intrazonal splits.")
+    else:
+        err=max(err,worst([abs(rho+phi+V.T@gamma),V@net-W]))
+        network_cost=W@gamma
+        physical=0.
     cost=float(a["start"]@u+np.sum(a["bid_price"]*q*v)+(qc*a["load_price"])@x+(rr*a["reserve_price"])@y)
-    support=rho@np.bincount(cz,weights=qc,minlength=Z)+rr@pr-sg.sum()+si[H:].sum()+tau[H:].sum()-a["qg"]@nu-sc.sum()-sr.sum()-W@gamma
+    support=rho@np.bincount(cz,weights=qc,minlength=Z)+rr@pr-sg.sum()+si[H:].sum()+tau[H:].sum()-a["qg"]@nu-sc.sum()-sr.sum()-network_cost
     err=max(err,float(cost-support))
     # Replay original physical DC inequalities before projecting away the intrazonal flow.
     # Each pair of signs bounds the admissible split of zone 0's injection.
-    physical=0.
-    for out in range(-1,len(a["tail"])):
+    for out in (() if multi else range(-1,len(a["tail"]))):
         lo=-np.inf;hi=np.inf
         for coeff,limit in physical_rows(a,out):
             qsplit=float(coeff[-1]);remaining=float(limit)-np.asarray(coeff[:3],dtype=float)@net[:3]

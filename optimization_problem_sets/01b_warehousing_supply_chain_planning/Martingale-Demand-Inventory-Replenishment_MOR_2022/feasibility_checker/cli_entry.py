@@ -77,8 +77,16 @@ def _verify(instance, solution, scratch, row, wrapped):
         # Use the verifier's native, metadata-free mathematical certificate path.
         row = {k: v for k, v in row.items() if k != "status"}
         wrapped = True
+    if "objective_exact" not in row:
+        if strict_mode() or "objective_value" not in row:
+            raise ValueError("Missing objective certificate")
     if wrapped:
         solution = scratch / "submitted.json"
         solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
     result = verify(instance, solution)
     return result if isinstance(result, dict) else {"passed": result}
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))

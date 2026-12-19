@@ -57,10 +57,16 @@ def check(pid, instance, solution, scratch):
         raise RuntimeError("Enable Python assertions for mathematical verification")
     try:
         row, wrapped = _candidate(instance, solution)
+        if not strict_mode():
+            result = public(instance, solution, row, scratch)
+            if result is not None:
+                return {**result, "problem_id": pid}
         report = _verify(instance, solution, scratch, row, wrapped)
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
         return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(passed=None, problem_id=pid, state="unsupported_policy", check_completed=False, reason=str(exc))
     except (OSError, ImportError) as exc:
         return {"passed": None, "problem_id": pid, "category": "check_error",
                 "reason": f"{type(exc).__name__}: {exc}"}
@@ -143,3 +149,65 @@ def _verify(path, solution, scratch, candidate, wrapped):
     return {"passed": True, "feasible": True, "check_completed": True, "state": "verified", "violations": [],
             "problem_id": problem_id, "instance_id": identifier, "objective_value": float(regret),
             "reference_evaluation": evaluation, "verified_status": claim}
+
+
+class Unsupported(Exception):
+    pass
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))
+
+
+def require_public(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def support(ok, message):
+    if not ok:
+        raise Unsupported(message)
+
+
+def public(instance, solution, row, scratch):
+    d = _read(instance)
+    v = row["variables"]
+    require_public(row.get("instance_id",d["instance_id"]) == d["instance_id"], "Wrong market identifier")
+    if "diagnostic_calendar" in d:
+        support(set(v) in ({"price"},{"prices"}), "Supply a constant or a predetermined price by calendar interval")
+        low,high = map(Fraction,d["price_interval"])
+        prices = [v["price"]] if "price" in v else v["prices"]
+        if "prices" in v:
+            require_public(len(prices)==len(d["diagnostic_calendar"]),"Missing prices")
+        for price in prices:
+            if price == d["shutoff_price"]:
+                continue
+            require_public(type(price) in (int,float,str) and low<=Fraction(str(price))<=high, "Price outside market")
+        support(row.get("objective_value") is None and not row.get("reference_evaluation"),
+                "The nonparametric objective is not determined by diagnostic demand curves")
+        return dict(passed=True, feasible=True, objective_verified=False,
+                    verification_scope="Nonanticipating calendar prices and shutdown on stockout")
+    if row.get("solver_metadata") or row.get("reference_evaluation"):
+        if all(instance.with_name(name).exists() for name in ("original_instance.json","original_reference.json")):
+            return None
+    sys.path.insert(0,str(SOLVER / "methods"))
+    from finite_model import data,evaluate
+    require_public(set(v)=={"policy_tree"}, "Missing or extra decision fields")
+    stock,batches,_,_ = data(d)
+    policy = v["policy_tree"]
+    decode_policy(policy,0,stock,batches)
+    revenues,ratios = evaluate(policy,d)
+    regret = 1-min(ratios)
+    if row.get("objective_value") is not None:
+        require_public(type(row["objective_value"]) in (int,float) and
+                       math.isclose(float(regret),row["objective_value"],rel_tol=0,abs_tol=1e-12), "Incorrect finite regret")
+    if row.get("reference_evaluation"):
+        e = row["reference_evaluation"]
+        require_public(Fraction(e["value"])==regret and list(map(Fraction,e["curve_specific_expected_revenue"]))==list(revenues),
+                       "Incorrect finite evaluation")
+        if "original_eq8_regret_bounds" in e or e.get("original_eq8_optimum") is not None:
+            return dict(passed=None,feasible=True,objective_value=float(regret),state="missing_certificate",
+                        reason="Finite policy verified. Original Eq. 8 claims require the original market and certificate.")
+    return dict(passed=True,feasible=True,objective_value=float(regret),objective_exact=str(regret),
+                verification_scope="Finite policy tree and exact expected revenues over the supplied market laws")

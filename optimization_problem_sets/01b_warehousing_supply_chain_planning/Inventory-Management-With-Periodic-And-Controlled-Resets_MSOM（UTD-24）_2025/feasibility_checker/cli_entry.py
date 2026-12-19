@@ -72,9 +72,27 @@ def _verify(instance, solution, scratch, row, wrapped):
     from publication_check import check as verify
     public = {"instance_sha256", "objective_sense", "status", "objective_value", "objective_exact",
               "fresh_target_half_lots", "policy_encoding", "actions_by_age"}
+    if (not strict_mode() and row.keys() == {"instance_sha256","fresh_target_half_lots","policy_encoding","actions_by_age","objective_value"}):
+        from fractions import Fraction
+        value = Fraction(row["objective_value"])
+        row = dict(row, objective_exact=str(value), objective_value=float(value), objective_sense="min", status="optimal")
     if row.keys() == public and row["status"] == "optimal" and not wrapped:
         row = _restore_policy_certificate(_read(instance), row)
         wrapped = True
+    if not strict_mode() and "actions_by_age" in row:
+        # A fresh instance need not have a serialization hint. Verify the
+        # complete packed certificate using the exact same admissible mesh
+        # and Bellman tests as a registered packed input.
+        from verify_solution import read_json, verify_inventory_mesh
+        data = read_json(instance)
+        if "mesh_encoding" not in data:
+            encoding = ("zlib-base64 little-endian signed int32, increasing inventory "
+                        "at each age; -1 means purge")
+            if row.get("policy_encoding") != encoding:
+                raise ValueError("Unknown action encoding")
+            checks = []
+            verify_inventory_mesh(data, row, checks)
+            return {"passed": True, "checks": checks}
     if wrapped:
         solution = scratch / "submitted.json"
         solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
@@ -127,3 +145,8 @@ def _restore_policy_certificate(data, row):
     count = (g["k"]+1) * n
     return dict(row, instance_id=data["instance_id"], objective=row["objective_exact"],
                 fresh_value=str(cost / (1-slope)), dimensions={"bellman_rows": count, "value_coordinates": count})
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))

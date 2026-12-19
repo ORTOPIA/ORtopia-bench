@@ -62,10 +62,16 @@ def check(pid, instance, solution, scratch):
         raise RuntimeError("Enable Python assertions for mathematical verification")
     try:
         row, wrapped = _candidate(instance, solution)
+        if not strict_mode():
+            result = public(instance, solution, row, scratch)
+            if result is not None:
+                return {**result, "problem_id": pid}
         report = _verify(instance, solution, scratch, row, wrapped)
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
         return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(passed=None, problem_id=pid, state="unsupported_policy", check_completed=False, reason=str(exc))
     except (OSError, ImportError) as exc:
         return {"passed": None, "problem_id": pid, "category": "check_error",
                 "reason": f"{type(exc).__name__}: {exc}"}
@@ -146,3 +152,39 @@ def _verify(instance, solution, scratch, sol, wrapped):
         raise ValueError("Incorrect objective value")
     return {"passed": True, "feasible": True, "check_completed": True, "objective_value": float(value),
             "scope": "original-model feasibility and objective"}
+
+
+class Unsupported(Exception):
+    pass
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))
+
+
+def require_public(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def support(ok, message):
+    if not ok:
+        raise Unsupported(message)
+
+
+def public(instance, solution, row, scratch):
+    if "variables" not in row:
+        return None
+    v = row["variables"]
+    d = _read(instance)
+    require_public(row.get("instance_id",d["metadata"]["instance_id"])==d["metadata"]["instance_id"], "Wrong instance")
+    require_public(set(v)=={"x","y","eta","u"}, "Expected all original policy coordinates")
+    arrays = {name:np.asarray(a) for name,a in v.items()}
+    require_public(all(a.dtype.kind in "iuf" and np.isfinite(a).all() for a in arrays.values()),
+                   "Non-numeric or nonfinite policy")
+    path = scratch / "policy_arrays.npz"
+    np.savez(path,**arrays)
+    packet = dict(instance_id=d["metadata"]["instance_id"], instance_sha256=checksum(instance),
+                  returned_original_policy=path.name, point_sha256=checksum(path), objective_value=row.get("objective_value"))
+    return _verify(instance, scratch/"candidate.json", scratch, packet, False)

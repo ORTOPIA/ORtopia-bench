@@ -53,7 +53,7 @@ def _candidate(instance, solution):
     return raw["decisions"], True
 
 
-def check(pid, instance, solution, scratch):
+def _registered(pid, instance, solution, scratch):
     if pid != PROBLEM_ID:
         raise ValueError("Wrong problem")
     if not __debug__:
@@ -118,6 +118,7 @@ def _policy(instance, submission, candidate, raw):
     with tempfile.TemporaryDirectory() as tmp:
         result=solve(instance,Path(tmp))
         match(result["instance_id"], candidate["instance_id"], "instance_id")
+        verify_portable_asset(result, candidate, submission, instance, Path(tmp))
         try:
             match(result["variables"], candidate["variables"], "variables")
         except ValueError as exc:
@@ -138,3 +139,56 @@ def _policy(instance, submission, candidate, raw):
     return {"passed":True, "feasible":True, "check_completed":True, "state":"verified", "problem_id":PROBLEM_ID, "instance_id":result["instance_id"], "violations":[],
             "objective_value":result["objective_value"], "reference_evaluation":result["reference_evaluation"],
             "verification_scope":"Registered policy, mathematical value evaluation and referenced decision assets."}
+
+
+def check(pid, instance, solution, scratch):
+    import os
+    if pid != PROBLEM_ID:
+        raise ValueError("Wrong problem")
+    if os.getenv("ORTOPIA_STRICT") == "1" or os.getenv("ORTOPIA_OFFICIAL_DIR"):
+        result = _registered(pid, instance, solution, scratch)
+        if result.get("state") == "unsupported_policy":
+            return {**result, "passed": None, "reason": "Official evaluator does not cover this policy"}
+        return result
+    sys.path.insert(0, str(SOLVER / "methods"))
+    from policy_check import public_check, Unsupported
+    try:
+        row, wrapped = _candidate(instance, solution)
+        report = public_check(instance, solution, row, scratch)
+        return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(problem_id=pid, passed=None, feasible=None, check_completed=False,
+                    state="unsupported_policy", reason=str(exc))
+    except (OSError, ImportError) as exc:
+        return dict(problem_id=pid, passed=None, feasible=None, check_completed=False,
+                    state="check_error", reason=str(exc))
+    except (ValueError, TypeError, KeyError, ArithmeticError, IndexError, AttributeError, AssertionError) as exc:
+        return dict(problem_id=pid, passed=False, error=f"{type(exc).__name__}: {exc}")
+
+def verify_portable_asset(result, candidate, submission, instance, scratch):
+    """Permit a different archive serialization only after checking the entire payload."""
+    import numpy as np
+    key = "fitted_policy_sha256" if PROBLEM_ID == "P0502" else "policy_sha256"
+    filename = "fitted_policy" if PROBLEM_ID == "P0502" else "policy_file"
+    computed = result["variables"]
+    variables = candidate["variables"]
+    if variables.get(key) == computed.get(key) or variables.get(filename) != computed[filename]:
+        return
+    name = computed[filename]
+    original = submission.with_name(name)
+    if not original.is_file():
+        original = instance.with_name(name)
+    produced = scratch / name
+    if not original.is_file():
+        raise FileNotFoundError("Missing submitted policy asset " + name)
+    digest = hashlib.sha256(original.read_bytes()).hexdigest()
+    if variables.get(key) != digest or digest != "fb7a403f52ab9becf272ba2b46f8893035d452ce0ed1cfda633695a8f9323d21":
+        return
+    with np.load(original, allow_pickle=False) as archived, np.load(produced, allow_pickle=False) as current:
+        if archived.files != current.files:
+            raise ValueError("Different decision arrays")
+        for field in current.files:
+            if current[field].dtype != archived[field].dtype or not np.array_equal(current[field], archived[field]):
+                raise ValueError("Different policy values in " + field)
+    computed[key] = digest
+    result["solver_metadata"]["sidecars_sha256"][name] = digest

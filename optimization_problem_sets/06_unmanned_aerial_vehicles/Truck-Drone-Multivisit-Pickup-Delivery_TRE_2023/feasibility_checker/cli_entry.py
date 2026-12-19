@@ -308,6 +308,9 @@ def check(pid, instance, solution, scratch):
     flow_report = None
     if flow_report is not None:
         report = flow_report
+    elif not data.get('ground_consignments') and candidate.get('decision_values'):
+        from direct_rows import replay
+        report = replay(ctx)
     elif data.get('ground_consignments') and ('parcel_plan' in candidate or 'decision_values' in candidate or 'variables' in candidate) and (not ctx['name_map']):
         report = load_module(solver.with_name('ground_consignments.py')).consign_check(data, candidate)
     else:

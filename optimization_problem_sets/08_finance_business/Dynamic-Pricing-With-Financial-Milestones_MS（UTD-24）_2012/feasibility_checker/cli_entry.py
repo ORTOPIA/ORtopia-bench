@@ -68,6 +68,10 @@ def check(pid, instance, solution, scratch):
 
 
 def _verify(instance, solution, scratch, row, wrapped):
+    if (_read(instance).get("F", {}).get("family") == "power"
+            and row.get("policy", {}).get("format") == "constant_price"):
+        from power_policy import verify
+        return verify(instance, row)
     sys.path.insert(0, str(SOLVER / "source"))
     from publication_check import check as verify
     if wrapped:

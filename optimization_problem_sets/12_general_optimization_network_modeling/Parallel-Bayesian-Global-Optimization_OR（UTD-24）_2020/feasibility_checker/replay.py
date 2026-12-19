@@ -264,7 +264,8 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
         if pid != 'P0537':
             raise ValueError('Incorrect problem ID')
         d = json.loads(Path(instance).read_bytes())
-        if d.get('problem') != pid or d.get('case') != 'H001':
+        fresh = d.get('case') in ('small','medium','large') and d.get('scale', d.get('case')) == d.get('case')
+        if d.get('problem') != pid or not (fresh or d.get('case') == 'H001'):
             raise ValueError('Unexpected input')
         import special_c as special
         module = None
@@ -275,7 +276,11 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
         with np.load(arrays_path, allow_pickle=False) as arrays:
             try:
                 with np.errstate(over='raise', invalid='raise'):
-                    result = _replay(pid, module, special, d, arrays, sol, Path(instance).with_name('design-oracle.npz'))
+                    from private_check import check as check_private
+                    private = check_private(d, arrays, sol, Path(instance), Path(scratch), fresh)
+                    if private is not None:
+                        return private
+                    result = _replay(pid, module, special, d, arrays, sol, (scratch / 'design-oracle.npz' if (scratch / 'design-oracle.npz').is_file() else Path(instance).with_name('design-oracle.npz')))
             except Invalid:
                 raise
             except KeyError as exc:

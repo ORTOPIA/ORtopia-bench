@@ -10,8 +10,32 @@ def routeids(d,a):
     return l1,l2,l3,direct
 
 def verify(d,a,s):
-    l1,l2,l3,direct=routeids(d,a);n,h=l1.shape;choice=s['route'];open_=np.unpackbits(s['opened'],count=len(a['capacity'])).astype(bool)
-    isvia=choice<h;r=np.flatnonzero(isvia);idx=choice[r];weights=a['demand'];arcs=[l[r,idx] for l in (l1,l2,l3)]+[direct[~isvia]]
-    loads=sum(np.bincount(v,weights=(weights[r] if j<3 else weights[~isvia]),minlength=len(open_)) for j,v in enumerate(arcs))
-    return dict(passed=bool(np.all((choice>=0)&(choice<=h)) and np.all(loads<=open_*a['capacity']+1e-6)),
-                objective=float(loads@a['unit_cost']+open_@a['fixed_cost']))
+    # Keep direct at index b*b. Indices b*b+1 through b*b+b are
+    # the new one-hub alternatives, after the original two-hub routes.
+    b,ns,nt=d['hubs_per_layer'],d['sources'],d['destinations']
+    n=len(a['demand'])
+    route=s['route']
+    cap=a['capacity']
+    begin=ns*b+b*b+b*nt+ns*nt
+    maxroute=b*b+(b if len(cap)>begin else 0)
+    if route.shape!=(n,) or route.dtype.kind not in 'iu' or np.any((route<0)|(route>maxroute)):return dict(passed=False)
+    route=route.astype(int)
+    opened=np.unpackbits(s['opened'],count=len(cap)).astype(bool)
+    loads=np.zeros_like(cap,dtype=float)
+    def add(take,ids):
+        np.add.at(loads,ids,a['demand'][take])
+    o,t=a['origin'],a['destination']
+    twostop=route<b*b
+    p,q=np.divmod(route[twostop],b)
+    add(twostop,o[twostop]*b+p)
+    add(twostop,ns*b+p*b+q)
+    add(twostop,ns*b+b*b+q*nt+t[twostop])
+    direct=route==b*b
+    add(direct,begin-ns*nt+o[direct]*nt+t[direct])
+    short=route>b*b
+    if short.any():
+        p=route[short]-b*b-1
+        add(short,o[short]*b+p)
+        add(short,begin+p*nt+t[short])
+    return dict(passed=bool(np.all(loads<=opened*cap+1.e-6)),
+                objective=float(loads@a['unit_cost']+opened@a['fixed_cost']))

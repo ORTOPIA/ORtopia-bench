@@ -13,6 +13,8 @@ def epigraph(a,x,beta):
     return np.maximum.reduce([np.sum(w*local,axis=1)-rate*beta+offset for w,rate,offset in coefficients(a)])
 
 def verify(d,a,s):
-    x=s['allocation'];beta=float(s['beta']);rho=s['rho'];minimum=epigraph(a,x,beta)
+    if s['allocation'].shape!=a['cost'].shape or s['beta'].size!=1 or s['rho'].shape!=(len(a['axis']),):
+        return dict(passed=False)
+    x=s['allocation'].astype(float);beta=float(s['beta'].item());rho=s['rho'].astype(float);minimum=epigraph(a,x,beta)
     violation=max(float(max(0,-x.min(),-beta)),float(np.max(minimum-rho)),abs(a['cost']@x-d['budget'])/max(1,d['budget']))
     return dict(passed=bool(violation<=1e-5),objective=float(-a['benefit']@x+d['theta']*beta+rho.sum()),largest_residual=float(violation))

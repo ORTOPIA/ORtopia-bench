@@ -21,7 +21,11 @@ def verify(d,a,sol):
     P,D,C,i,j,dist=network(d,a);N=len(dist);k=d["vehicles"];n=len(P);m=d["time_bands"]
     names=("x","T","L","B","R","SF","meter_band","meter_value")
     shapes=((k,len(i)),(k,N),(k,N),(k,N),(n,),(2,k,len(C)),(2,k,len(C),m),(2,k,len(C),m))
-    v=[np.asarray(sol[name]) for name in names]
+    # Promote compact numeric decisions before subtracting binary masks
+    # or multiplying by a large time bound (e.g. int8 cannot hold 5200).
+    if any(np.asarray(sol[key]).dtype.kind not in "biuf" for key in names):
+        return dict(passed=False,objective=0.)
+    v=[np.asarray(sol[name],dtype=np.float64) for name in names]
     if any(arr.shape!=sh or not np.isfinite(arr).all() for arr,sh in zip(v,shapes)):
         return dict(passed=False,objective=0.)
     x,t,l,b,r,sf,sel,pay=v;B=d["big_m"];err=0.

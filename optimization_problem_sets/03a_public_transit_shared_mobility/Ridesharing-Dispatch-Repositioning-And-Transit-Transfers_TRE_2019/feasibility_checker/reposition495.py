@@ -67,8 +67,9 @@ def travel(a):
     return time,fee
 
 def verify(d,a,sol):
+    a=dict(a)
     n=len(a['space']);target=sol['assignment'];src=sol['from_zone'];dst=sol['to_zone'];cars=sol['cars'];ys=sol['servers']
-    if (target.shape!=(n,) or src.ndim!=1 or cars.shape!=src.shape or dst.shape!=src.shape or ys.shape!=(int(a['space'].sum()),)
+    if (not np.isin(ys,[0,1]).all() or target.shape!=(n,) or src.ndim!=1 or cars.shape!=src.shape or dst.shape!=src.shape or ys.shape!=(int(a['space'].sum()),)
         or sol['dispatched'].shape!=(n,) or sol['received'].shape!=(n,) or any(i.dtype.kind not in 'iu' for i in (src,dst,cars,target))
         or any(np.any((i<0)|(i>=n)) for i in (src,dst,target)) or np.any(cars<=0) or np.any(src==dst)
         or len({(i,j) for i,j in zip(src,dst)})!=len(cars)):return dict(passed=False,objective=0.)

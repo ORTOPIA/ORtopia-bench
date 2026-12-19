@@ -23,9 +23,13 @@ def verify(d,data,s):
         worst=max(worst,float(np.max(res,initial=0.)))
 
     for v in (assign,ground,z,y):
+        v=v.astype(float)
         le(-v)
         le(v-1)
         le(abs(v-np.rint(v)))
+    if any(v.ndim!=1 for v in (assign,ground,z,y)):
+        return dict(passed=False)
+    assign,ground,z,y=(v.astype(float) for v in (assign,ground,z,y))
     workload=np.bincount(a['aircraft'],weights=assign,minlength=d['aircraft'])
     le(workload-1)
     checks=a['required'][a['aircraft']]
@@ -37,9 +41,10 @@ def verify(d,data,s):
     flights=np.zeros(len(y))
     slots=np.zeros(a['capacity'].size)
     for bank in range(d['banks']):
-        np.add.at(flights,a['rotations'][:,bank],used)
+        active=(a['duty_length']>bank) if 'duty_length' in a else np.ones(len(used),bool)
+        np.add.at(flights,a['rotations'][active,bank],used[active])
         for arrival in (False,True):
-            np.add.at(slots,slot(d,a,bank,arrival),used)
+            np.add.at(slots,slot(d,a,bank,arrival)[active],used[active])
     le(abs(flights+y-1))
     le(slots-a['capacity'].ravel())
     visits=a['bay']>=0

@@ -43,6 +43,29 @@ def sqrt(a):
 
 def enclosure(total,weight,err):return F(total,Q)-weight*err,F(total,Q)+weight*err
 
+def dense_enclosures(folder, vectors):
+    # Compute the low-rank contribution in blocks with at most 1024 terms
+    # per reduction. Coefficients are in [0,1], vectors in [0,4*Q].
+    # At most 1024+1024+16 rounded operations along every contribution
+    # give an absolute error < 0.01 tick (40*6*4*Q*2100*2**-52).
+    # Round to the nearest tick and reserve a full tick in each residual.
+    import numpy as np
+    with np.load(folder/'data.npz',allow_pickle=False) as archive:
+        if 'demand_factor' not in archive:return None
+        matrix=archive['demand_factor']
+    n=len(vectors[0])
+    check(matrix.shape==(n,6) and n<=1024**2 and matrix.dtype==np.float64)
+    check(np.all((matrix>=0)&(matrix<=1)))
+    diag=np.sum(matrix*matrix,axis=1)
+    out=[]
+    for raw in vectors:
+        v=np.asarray(raw,dtype=np.float64)
+        pieces=[np.sum(matrix[j:j+1024]*v[j:j+1024,None],axis=0) for j in range(0,n,1024)]
+        sums=np.sum(pieces,axis=0)
+        y=(40./n)*(np.sum(matrix*sums,axis=1)-diag*v)
+        out.append(np.rint(y).astype(np.int64))
+    return out
+
 def coefficients(folder,d):
     n=d['products'];D=d['service_denominator'];check(d['price_scale']==C)
     with ZipFile(folder/'data.npz') as z:a,b,c,s,lead,xi,ring,cross,to,cost=(vector(z,k,n) for k in KEYS)
@@ -55,18 +78,22 @@ def coefficients(folder,d):
     check(minq>0 and maxq<4*Q and all(0<k<4*Q for k in zz))
     m=10**9;maxw=0;pmin=10000*Q*Q;pmax=0;pminbar=pmin;sumlead=sumvar=sumzl=sumhr=sumq=sumsl=sumsr=sumslvar=sumslead=sumsh=ws=0
     xvals=(qh,qb,ql,qr);duals=(0,uc,ul,ur)
+    dense=dense_enclosures(folder,xvals+(zz,))
+    reserve=1 if dense is not None else 0
     for i in range(n):
-        j=(i+1)%n;k=i-1;f=to[i];h=back[i];w0,w1,w2,w3=ring[i],ring[k],cross[i],cross[h];row=w0+w1+w2+w3
+        j=(i+1)%n;k=i-1;f=to[i];h=back[i];w0,w1,w2,w3=ring[i],ring[k],cross[i],cross[h];row=w0+w1+w2+w3+240*reserve
         check(min(w0,w1,w2,w3,b[i],c[i],a[i],s[i],lead[i],xi[i],cost[i])>0 and (i==0 or cost[i]<=cost[k]))
         m=min(m,b[i]-row);maxw=max(maxw,row)
         for z,(vec,u) in enumerate(zip(xvals,duals)):
             x=vec[i];off=w0*vec[j]+w1*vec[k]+w2*vec[f]+w3*vec[h]
-            err=abs((a[i]*Q-2*b[i]*x-2*off-u*s[i])*Q-3*c[i]*x*x);resid[z]=max(resid[z],err)
+            if dense is not None:off+=int(dense[z][i])
+            err=2*reserve*Q+abs((a[i]*Q-2*b[i]*x-2*off-u*s[i])*Q-3*c[i]*x*x);resid[z]=max(resid[z],err)
             if z in (0,1):
-                price=(a[i]*Q-b[i]*x-off)*Q-c[i]*x*x;pmin=min(pmin,price)
-                if z==1:pmax=max(pmax,price);pminbar=min(pminbar,price)
+                price=(a[i]*Q-b[i]*x-off)*Q-c[i]*x*x;pmin=min(pmin,price-reserve*Q)
+                if z==1:pmax=max(pmax,price-reserve*Q);pminbar=min(pminbar,price+reserve*Q)
         v=zz[i];off=w0*zz[j]+w1*zz[k]+w2*zz[f]+w3*zz[h]
-        resid[4]=max(resid[4],abs((s[i]*Q-b[i]*v-off)*Q-3*c[i]*qh[i]*v))
+        if dense is not None:off+=int(dense[4][i])
+        resid[4]=max(resid[4],reserve*Q+abs((s[i]*Q-b[i]*v-off)*Q-3*c[i]*qh[i]*v))
         si=s[i];ws+=si;sumq+=qh[i];sumsh+=si*qh[i];sumsl+=si*ql[i];sumsr+=si*qr[i];sumzl+=si*v
         s2=(d['variability_scale']+xi[i])*si*si;s1=si*lead[i]
         sumslvar+=s2;sumvar+=s2*qb[i];sumslead+=s1;sumlead+=s1*qb[i]

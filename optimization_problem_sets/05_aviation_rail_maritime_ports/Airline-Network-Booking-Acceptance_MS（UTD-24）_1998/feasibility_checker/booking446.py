@@ -21,8 +21,9 @@ def graph(a):
     return indices,t,j,s,dest,parent
 
 def verify(d,a,sol):
+    a=dict(a)
     idx,t,j,s,child,parent=graph(a);frac=sol['acceptance_fraction'];S=idx.shape[1]
-    if len(frac)!=len(t) or not np.all((frac>=0)&(frac<=1)):return dict(passed=False,objective=0.)
+    if frac.shape!=t.shape or not np.all((frac>=0)&(frac<=1)):return dict(passed=False,objective=0.)
     state=np.zeros(S);state[-1]=1.;revenue=0.
     boundaries=np.searchsorted(t,np.arange(len(idx)+1))
     for step in range(len(idx)):
@@ -31,6 +32,12 @@ def verify(d,a,sol):
         sales=state[src]*a['prob'][step,prod]*f
         # Integrate the accepted top fraction of the original fare distribution.
         avg=a['hi'][step,prod]-.5*f*(a['hi'][step,prod]-a['lo'][step,prod])
-        revenue+=float(sales@avg)
+        if 'fare_exponent' in a:
+            b=a['fare_exponent'][step,prod]
+            lo,hi=a['lo'][step,prod],a['hi'][step,prod]
+            gross=lo*f+(hi-lo)*b/(b+1)*(1-(1-f)**(1+1/b))
+            revenue+=float((state[src]*a['prob'][step,prod])@gross)
+        else:
+            revenue+=float(sales@avg)
         state+=np.bincount(dst,weights=sales,minlength=S)-np.bincount(src,weights=sales,minlength=S)
     return dict(passed=bool(np.min(state)>=-1e-9 and abs(state.sum()-1)<1e-8),objective=revenue)

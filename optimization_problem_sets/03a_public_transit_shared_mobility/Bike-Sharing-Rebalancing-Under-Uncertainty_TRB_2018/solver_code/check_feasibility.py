@@ -1,126 +1,21 @@
-"""Check a submitted solution for P0068. The default input is the registered large case."""
-import argparse
-import contextlib
-import hashlib
-import io
-import json
-import os
+"""Validate a candidate against the selected input. Exit 0 accepted, 1 rejected, 2 incomplete."""
 import sys
-import tempfile
 from pathlib import Path
 
-PID = "P0068"
 ROOT = Path(__file__).resolve().parents[1]
-CASES = {'H001': ('data_instances/large/H001/instance.json', '02dad249d7f09d20b3a1d067497e576e9c95876746f39ace2f01a881dfcc28bf')}
-DEFAULT = "H001"
-ARRAY_SHA256 = 'c8a57eb863acd3d6da350e0976fa538e28df6ec35854374c2e5e107509c7b8b9'
-
-
-def digest(file):
-    h = hashlib.sha256()
-    with file.open("rb") as stream:
-        for block in iter(lambda: stream.read(4194304), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-
-def verify_array(instance, scratch):
-    archive = instance.with_name("data.npz")
-    if digest(archive) != ARRAY_SHA256:
-        raise ValueError("Expected the original registered data.npz next to the input")
-
-def unpack_public(solution, instance, scratch):
-    # The repository wraps submitted arrays in a JSON envelope with input hashes.
-    # Never trust cached status or objective fields for the verdict.
-    if solution.stat().st_size > 256 * 1024**2:
-        return solution
-    with solution.open("rb") as stream:
-        if b'"array_sha256"' not in stream.read(1024):
-            return solution
-    def unique(pairs):
-        values = dict(pairs)
-        if len(values) != len(pairs):
-            raise ValueError("Duplicate JSON property")
-        return values
-    packet = json.loads(solution.read_bytes(), object_pairs_hook=unique)
-    if not isinstance(packet, dict) or "array_sha256" not in packet:
-        return solution
-    if packet.get("instance_sha256") != CASES[DEFAULT][1] or packet["array_sha256"] != ARRAY_SHA256:
-        raise ValueError("Submitted input identity mismatch")
-    allowed = set(['instance_sha256', 'array_sha256', 'objective_sense', 'status', 'objective_value', 'npz_base64', 'objective_exact'])
-    if packet.keys() - allowed:
-        raise ValueError("Unexpected submission fields")
-    candidate = {"npz_base64": packet["npz_base64"]}
-    target = scratch / "candidate.json"
-    target.write_text(json.dumps(candidate, allow_nan=False), encoding="utf-8")
-    return target
-
-def evaluate(instance, solution, scratch):
-    if not instance.is_file() or not solution.is_file():
-        raise FileNotFoundError("Both instance and solution files are required.")
-    fingerprint = digest(instance)
-    if fingerprint not in {row[1] for row in CASES.values()}:
-        return dict(passed=None, category="input_mismatch",
-                    reason="Use --instance-file with the original registered input. "
-                           "A modified or redacted instance cannot be verified.",
-                    expected_sha256=CASES[DEFAULT][1], actual_sha256=fingerprint)
-    sys.path[:0] = [str(ROOT / "feasibility_checker"), str(ROOT / "solver_code")]
-    verify_array(instance, scratch)
-    solution = unpack_public(solution, instance, scratch)
-    from replay import check
-    return check(PID, instance, solution, scratch)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--problem", choices=[PID], default=PID)
-    parser.add_argument("--case", choices=sorted(CASES))
-    parser.add_argument("--instance-file", "--instance", type=Path,
-                        help="Registered instance JSON. Defaults to the bundled case.")
-    parser.add_argument("--solution", required=True, type=Path, help="Candidate solution JSON")
-    parser.add_argument("--output", type=Path, help="Optional new JSON report file")
-    args = parser.parse_args()
-    instance = (args.instance_file or ROOT / CASES[args.case or DEFAULT][0]).resolve()
-    solution = args.solution.resolve()
-    if args.case and args.instance_file and instance.is_file() and digest(instance) != CASES[args.case][1]:
-        parser.error("The selected case and input file do not match.")
-    try:
-        with tempfile.TemporaryDirectory(prefix="feasibility-") as directory:
-            previous = Path.cwd()
-            try:
-                with contextlib.redirect_stdout(io.StringIO()):
-                    os.chdir(directory)
-                    report = evaluate(instance, solution, Path(directory))
-            finally:
-                os.chdir(previous)
-        if not isinstance(report, dict) or type(report.get("passed")) not in (bool, type(None)):
-            raise RuntimeError("The checker returned no feasibility decision.")
-        report.setdefault("problem_id", PID)
-        if report.get("check_completed") is False and report.get("state") == "check_error":
-            report["passed"] = None
-        text = json.dumps(report, allow_nan=False, default=convert)
-    except (Exception, SystemExit) as exc:
-        category = getattr(exc, "category", "check_error")
-        report = dict(passed=False if category == "format_error" else None,
-                      category=category, problem_id=PID, reason=f"{type(exc).__name__}: {str(exc)[:700]}")
-        text = json.dumps(report)
-    if args.output:
-        with args.output.open("x", encoding="utf-8") as handle:
-            handle.write(text + "\n")
-    print(text)
-    return 2 if report["passed"] is None else int(not report["passed"])
-
-
-def convert(value):
-    if hasattr(value, "tolist"):
-        return value.tolist()
-    if isinstance(value, Path):
-        return str(value)
-    raise TypeError(type(value).__name__)
-
+PID = 'P0068'
+CASES = {
+    'small': ('I001', 'data_instances/small/I001/instance.json', 'd53aa9987489ca01c0b1063fe86046123b0b75167bf86349818a0c19fdc70ac1', None),
+    'medium': ('I001', 'data_instances/medium/I001/instance.json', '36fdb0aefc5ad7da3d673a91e0661b756a4034ccb218a9ca0495fc3fddcbdcdd', None),
+    'large': ('H001', 'data_instances/large/H001/instance.json', '02dad249d7f09d20b3a1d067497e576e9c95876746f39ace2f01a881dfcc28bf', 'c8a57eb863acd3d6da350e0976fa538e28df6ec35854374c2e5e107509c7b8b9'),
+    'real': ('P0068-REAL45-R3', 'data_instances/real/P0068-REAL45-R3/instance.json', '80834d129dee71ba42a50804b1aa822d0afc65becafbd59e07eaa916d57671c4', None),
+}
+REGISTERED = ('02dad249d7f09d20b3a1d067497e576e9c95876746f39ace2f01a881dfcc28bf', 'c8a57eb863acd3d6da350e0976fa538e28df6ec35854374c2e5e107509c7b8b9')
+ROUTE = 'replay'
 
 if __name__ == "__main__":
     sys.dont_write_bytecode = True
-    raise SystemExit(main())
+    sys.path[:0] = [str(ROOT / "feasibility_checker"), str(ROOT / "solver_code")]
+    from check_input import main
+    raise SystemExit(main(ROOT, PID, CASES, REGISTERED, ROUTE))
 

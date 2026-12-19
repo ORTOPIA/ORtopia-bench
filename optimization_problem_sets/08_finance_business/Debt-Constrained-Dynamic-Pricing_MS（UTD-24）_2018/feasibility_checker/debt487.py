@@ -34,7 +34,7 @@ def tree(d):
 def verify(d,a,s):
     prior,sell,keep,sold,term=tree(d)
     p=np.asarray(s['price']);cap=d['price_upper'];B=d['debt']
-    if len(p)!=len(prior) or not np.all(np.isfinite(p)) or np.any(p< -2e-6) or np.any(p>cap+2e-6):
+    if p.shape!=(len(prior),) or not np.all(np.isfinite(p)) or np.any(p< -2e-6) or np.any(p>cap+2e-6):
         return dict(passed=False,objective=0.)
     p=np.clip(p,0.,cap)
     rev=np.empty(len(p));weights=np.zeros(len(p));weights[0]=1.;profit=0.
@@ -42,7 +42,8 @@ def verify(d,a,s):
     # returned policy, rather than checking the same backward equations.
     for j in range(len(p)):
         rev[j]=p[j]+(rev[prior[j]] if prior[j]>=0 else 0.)
-        for child,prob in ((sell[j],1.-p[j]/cap),(keep[j],p[j]/cap)):
+        no_sale=(p[j]/cap)**d.get('shape',1.)
+        for child,prob in ((sell[j],1.-no_sale),(keep[j],no_sale)):
             mass=weights[j]*prob
             if child>=0:weights[child]+=mass
             elif child < -1:profit+=mass*max(0.,rev[-2-child]-B)

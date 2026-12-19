@@ -269,7 +269,8 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
         if pid != 'P0448':
             raise ValueError('Incorrect problem ID')
         d = json.loads(Path(instance).read_bytes())
-        if d.get('problem') != pid or d.get('case') != 'H002':
+        fresh = d.get('case') in ('small','medium','large') and d.get('scale', d.get('case')) == d.get('case')
+        if d.get('problem') != pid or not (fresh or d.get('case') == 'H002'):
             raise ValueError('Unexpected input')
         import policy448 as module
         special = None

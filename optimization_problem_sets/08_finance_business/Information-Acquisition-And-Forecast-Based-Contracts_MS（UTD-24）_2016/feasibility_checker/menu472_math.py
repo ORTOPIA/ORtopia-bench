@@ -36,10 +36,39 @@ class Technology:
 def sqrt0(q):
     return point(0) if q==0 else sqrt(point(q))
 
+def mismatch_interval(c,p,v,k):
+    """Enclose (p-v) phi(Phi^{-1}((p-c)/(p-v))) by rational bounds."""
+    if p-c==c-v:
+        return mul(point(p-c),k)
+    target=abs((p-c)/(p-v)-F(1,2))
+    # k/2 = phi(0). The alternating remainders on [0,2] have
+    # decreasing magnitudes from the second term onward.
+    def taylor(x,integral):
+        term=F(1)
+        total=F(1)
+        for j in range(1,37):
+            term*=-x*x/(2*j)
+            if integral:
+                total+=term/(2*j+1)
+            else:
+                total+=term
+        prev=total-term/(73 if integral else 1)
+        return mul((prev,total),mul(point((x if integral else 1)/2),k))
+    lo=F(0);hi=F(2)
+    check(taylor(hi,True)[0]>target)
+    for _ in range(48):
+        mid=(lo+hi)/2
+        a,b=taylor(mid,True)
+        if target>b:lo=mid
+        elif target<a:hi=mid
+        else:break
+    return mul(point(p-v),(taylor(hi,False)[0],taylor(lo,False)[1]))
+
+
 def coefficients(d):
     c,p,v=(F(d[k]) for k in ('unit_cost','emergency_cost','salvage'))
-    check(v<c<p<1+c and p-c==c-v);k=normal_constant()
-    return k,mul(point(p-c),k),F(d['prior_sigma']),F(d['noise_sigma'])
+    check(v<c<p);k=normal_constant()
+    return k,mismatch_interval(c,p,v,k),F(d['prior_sigma']),F(d['noise_sigma'])
 
 def root_interval(fun,steps):
     # Derivative of concave net utility decreases, or minus derivative of convex cost decreases.

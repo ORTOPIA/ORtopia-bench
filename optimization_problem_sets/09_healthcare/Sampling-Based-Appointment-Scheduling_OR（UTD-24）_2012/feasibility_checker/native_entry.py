@@ -44,9 +44,18 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
     rows = runtime.case_paths(manifest, SimpleNamespace(case=None, all=True))
     fingerprint = runtime.sha(instance)
     row = next((r for r in rows if r["files"]["instance.json"] == fingerprint), None)
-    if row is None:
-        return {"passed": None, "reason": "Unknown registered instance fingerprint"}
     problem = runtime.read(instance)
+    if row is None:
+        # A re-serialized archived input may retain exactly the same model.
+        for record in rows:
+            path = runtime.DATA / record["tier"] / record["id"] / "instance.json"
+            if path.is_file() and runtime.sha(path) == record["files"]["instance.json"]:
+                if runtime.json_hash(problem) == runtime.json_hash(runtime.read(path)):
+                    row = record
+                    break
+        if row is None:
+            return {"passed": None, "category": "unsupported_input",
+                    "reason": "Expected an archived native certificate or the array model with data.npz"}
     try:
         candidate = _candidate(runtime, row, solution)
         return runtime.check(problem, candidate)

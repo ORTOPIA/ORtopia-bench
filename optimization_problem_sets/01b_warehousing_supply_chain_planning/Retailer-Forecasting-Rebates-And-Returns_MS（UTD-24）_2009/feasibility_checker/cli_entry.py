@@ -56,10 +56,16 @@ def check(pid, instance, solution, scratch):
         raise RuntimeError("Enable Python assertions for mathematical verification")
     try:
         row, wrapped = _candidate(instance, solution)
+        if not strict_mode():
+            result = public(instance, solution, row, scratch)
+            if result is not None:
+                return {**result, "problem_id": pid}
         report = _verify(instance, solution, scratch, row, wrapped)
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
         return {**report, "problem_id": pid}
+    except Unsupported as exc:
+        return dict(passed=None, problem_id=pid, state="unsupported_policy", check_completed=False, reason=str(exc))
     except (OSError, ImportError) as exc:
         return {"passed": None, "problem_id": pid, "category": "check_error",
                 "reason": f"{type(exc).__name__}: {exc}"}
@@ -80,3 +86,56 @@ def _verify(instance, solution, scratch, row, wrapped):
         solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
     result = verify(instance, solution)
     return result if isinstance(result, dict) else {"passed": result}
+
+
+class Unsupported(Exception):
+    pass
+
+
+def strict_mode():
+    import os
+    return os.getenv("ORTOPIA_STRICT") == "1" or bool(os.getenv("ORTOPIA_OFFICIAL_DIR"))
+
+
+def require_public(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def support(ok, message):
+    if not ok:
+        raise Unsupported(message)
+
+
+def public(instance, solution, row, scratch):
+    from fractions import Fraction as Q
+    if "certificate" in row or "regimes" in row or "realized_sales" in row:
+        return None
+    data = _read(instance)
+    actions = row["actions"]
+    regime = row["selected_regime"]
+    require_public(regime in ("N","F") and set(actions) == ({"N"} if regime=="N" else {"H","L"}),
+                   "Wrong forecasting regime or contract labels")
+    require_public(row.get("instance_id", data["instance_id"]) == data["instance_id"], "Instance identity")
+    require_public(all(isinstance(v,dict) and set(v)=={"q","r","t"} for v in actions.values()), "Wrong contract fields")
+    def q(value):
+        require_public(type(value) in (int,float,str), "Invalid contract number")
+        return Q(str(value))
+    choices = {name:{key:q(x) for key,x in a.items()} for name,a in actions.items()}
+    if data.get("grid_sales_layout") == "original-finite-demand-sales-v1":
+        from publication_check import grid_contract_values
+        obj = grid_contract_values(data, choices)
+    else:
+        from publication_verifier import evaluate
+        laws = {}
+        for state in ("L","H"):
+            d = data["demand"][state]
+            laws[state] = [(q(x),q(w)) for x,w in zip(d["support"],d["probabilities"],strict=True)]
+            require_public(sum(w for x,w in laws[state]) == 1, "Demand mass is not normalized")
+        require_public(q(data["reservation_profit"])==0, "Unsupported participation threshold")
+        obj, _ = evaluate((*[q(data[k]) for k in ("p","c","k","lambda")], laws), choices)
+    for name in ("objective","objective_value","objective_exact"):
+        if name in row:
+            require_public(abs(q(row[name])-obj) <= Q(1,10**7), "Reported profit differs")
+    return dict(passed=True, feasible=True, objective_exact=str(obj),
+                verification_scope="Exact expected sales, participation, incentive and profit checks")

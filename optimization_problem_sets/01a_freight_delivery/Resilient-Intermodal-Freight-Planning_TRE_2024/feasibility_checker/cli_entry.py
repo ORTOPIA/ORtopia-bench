@@ -222,7 +222,13 @@ def check_special(context):
         load = context['load_module']
         solver = Path(context['solver_path'])
         sibling = lambda name: load(solver.with_name(name))
-        report = sibling('selected_model_check.py').check_solution(data, result)
+        selected = sibling('selected_model_check.py')
+        try:
+            report = selected.check_solution(data, result)
+        except ValueError as exc:
+            # This checker signals candidate domain, coverage and residual
+            # violations by raising ValueError instead of returning a report.
+            raise CandidateMismatch(str(exc)) from exc
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:
             raise ValueError('Checker did not return an explicit boolean verdict')
         return {'passed': report['passed'], 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'details': report, 'optimization_executed': False}

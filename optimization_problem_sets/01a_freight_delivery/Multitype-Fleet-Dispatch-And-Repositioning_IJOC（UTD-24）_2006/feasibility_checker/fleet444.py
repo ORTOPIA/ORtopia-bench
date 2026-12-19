@@ -21,6 +21,8 @@ def prices(a,t,options):
 def verify(d,a,s):
     n,K,T,B=d['locations'],d['types'],d['periods'],d['outcomes']
     flat=s['dispatch']
+    a=dict(a)
+    if flat.ndim!=1 or np.max(flat,initial=0)>a['initial'].sum():return dict(passed=False)
     if not np.isfinite(flat).all() or np.min(flat)<-1.e-5 or np.max(np.abs(flat-np.rint(flat)))>1.e-5:
         return dict(passed=False,objective=0.)
     normal,od=layout(d);final,_=layout(d,True);offset=0
@@ -41,10 +43,15 @@ def verify(d,a,s):
         cap=a['demand'][t][:,od[0],od[1],od[2]]
         if np.any(transport>cap[np.arange(H)%B]):return dict(passed=False,objective=0.)
         profit=x@prices(a,t,ops).astype('i8')
-        prob=(prob[:,None]*a['probability_numerator'][t]).ravel()
+        conditional=a['probability_numerator'][t] if not t or 'transition_numerator' not in a else a['transition_numerator'][t-1,np.arange(len(prob))%B]
+        prob=(prob[:,None]*conditional).ravel()
         reward+=int(prob@profit)*den**(T-1-t)
         history.append((stage,y,profit));stage=y
     if offset!=len(flat):return dict(passed=False,objective=0.)
+    if 'transition_numerator' in a:
+        # Each row is a complete observation history. Its predecessor fleet
+        # is fixed before the next shock, so no determinization is needed.
+        return dict(passed=True,objective=reward/den**T)
     # Determinize a history policy if different histories choose different
     # actions at an identical fleet state and identical observed demand.
     # Each retained action is taken from a feasible scenario policy. For

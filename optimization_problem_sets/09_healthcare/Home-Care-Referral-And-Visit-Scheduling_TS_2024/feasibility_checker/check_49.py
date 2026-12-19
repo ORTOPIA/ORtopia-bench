@@ -1,8 +1,8 @@
-"""Full R1-R4 master and greedy replay for the published one-location family.
+"""Full R1-R4 master and greedy replay for one or more locations.
 
 No LP is solved. Parent policy inequalities are minimized analytically over
-every continuous (q,u) fiber by enumerating its vertices when L=1. Inputs with
-more locations are explicitly unsupported, rather than partially checked.
+every continuous (q,u) fiber by enumerating its vertices when L=1. Multi-location
+policies are checked by the resource separation routine in master_multi.
 """
 import math
 from check_common import exact_keys, failure, need, number, numbers, source, start
@@ -16,7 +16,9 @@ def check(data, result, source_path=None):
         audit = start(data, result)
         s = source(source_path, SOURCE_SHA256, __file__)
         c = s.validate(numbers(data))
-        need(c.L == 1, 'This public checker supports the complete published L=1 family only')
+        if c.L > 1:
+            from master_multi import verify
+            return verify(c, s, result, audit)
         v = result['variables']
         need('d_alp' in v and 'policy' in v, 'Both master solution and returned policy are required')
         h = v['d_alp']['homogeneous_variables']

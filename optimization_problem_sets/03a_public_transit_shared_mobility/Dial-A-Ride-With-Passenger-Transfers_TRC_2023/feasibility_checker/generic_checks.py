@@ -24,6 +24,37 @@ def flatten(values):
 
 def candidate_values(ctx, model, candidate, case_index=0):
     names = [v.VarName for v in model.getVars()]
+    supplied = []
+    for key in ('decision_values', 'variables', 'primal_values', 'decisions', 'all_variable_values'):
+        if key in candidate and candidate[key]:
+            supplied.append((key, candidate[key]))
+    if 'variable_names' in candidate or 'values' in candidate:
+        raw_names, raw_values = (candidate['variable_names'], candidate['values'])
+        if len(raw_names) != len(raw_values) or len(set(raw_names)) != len(raw_names):
+            raise AlignmentError('Variable-name and value arrays must have equal length and unique names.')
+        supplied.append(('variable_names/values', dict(zip(raw_names, raw_values))))
+    if isinstance(candidate.get('full_native_audit'), dict) and 'variables' in candidate['full_native_audit']:
+        supplied.append(('full_native_audit.variables', candidate['full_native_audit']['variables']))
+    aligned = []
+    for key, raw in supplied:
+        values = align_variable_values(ctx, names, raw, key)
+        ordered = [values[name] for name in names] if isinstance(values, dict) else values
+        if aligned and any((abs(float(a) - float(b)) > 1e-08 for a, b in zip(aligned[0][2], ordered))):
+            raise AlignmentError('The candidate contains conflicting decision representations.', source=key)
+        aligned.append((values, key, ordered))
+    if aligned:
+        return (aligned[0][0], aligned[0][1])
+    if isinstance(candidate.get('validation'), dict) and 'decisions' in candidate['validation']:
+        return (align_variable_values(ctx, names, candidate['validation']['decisions'], 'validation.decisions'), 'validation.decisions')
+    for key in ('solver_return', 'solver_result', 'result'):
+        if isinstance(candidate.get(key), dict):
+            return candidate_values(ctx, model, candidate[key], case_index)
+    if isinstance(candidate.get('models'), list) and len(candidate['models']) > case_index:
+        values = candidate['models'][case_index].get('decision_values')
+        if values is not None:
+            return (align_variable_values(ctx, names, values, 'models.decision_values'), 'models.decision_values')
+    if candidate and all((type(v) in (int, float) for v in candidate.values())):
+        return (align_variable_values(ctx, names, candidate, 'root_variable_map'), 'root_variable_map')
     raise ValueError('Provide all model variables as decision_values: {variable_name: number}. Missing values cannot be taken from a reference solution.')
 
 def objective_value(model, values):

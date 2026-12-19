@@ -39,7 +39,10 @@ def _p0503(d, a, s):
     shape = (len(a['profile']), bins + 1)
     policy = np.empty((2, *shape), 'u1')
     for i, name in enumerate(('mask', 'continue_mask')):
-        policy[i] = _ints(s, name, shape, 1 - i, 15)
+        limit=31 if i==0 and 'outbound' in a else 15
+        policy[i] = _ints(s, name, shape, 1 - i, limit)
+    if 'outbound' in a:
+        _check(not np.any((policy[0]&16)[a['outbound'][:,4]<0]),'Return service unavailable at this station')
     return _result(F(replay_policy(d, dict(a), step, policy), S), 'lower_bound')
 
 def grade(pid, d, arrays, sol):
