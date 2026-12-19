@@ -1,0 +1,1 @@
+{"metadata":{"instance_id":"case_01","structural_tier":null},"characterization":"symmetric_pooling","alpha":0.0625,"initial_capacity":{"c":1,"u":"sufficient_for_both_periods"},"production_cost":0,"demand":[1,1],"willingness_to_pay":1,"tie_winning_probability":0.5}

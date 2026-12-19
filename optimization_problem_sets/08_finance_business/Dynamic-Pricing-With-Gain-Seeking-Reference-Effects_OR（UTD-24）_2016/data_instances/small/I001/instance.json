@@ -1,0 +1,39 @@
+{
+  "instance_id": "small_01",
+  "b": 525000000,
+  "a": 15000000,
+  "eta_plus": 15000000,
+  "eta_minus": 0,
+  "U": 17.5,
+  "alpha": 0,
+  "gamma": 0.5,
+  "r_0": 0.0,
+  "derived": {
+    "demand": {
+      "family": "gain_seeking_reference_price",
+      "b": 525000000,
+      "a": 15000000,
+      "eta_plus": 15000000,
+      "eta_minus": 0,
+      "U": 17.5
+    },
+    "profit": {
+      "family": "zero_marginal_cost_revenue",
+      "demand": {
+        "family": "gain_seeking_reference_price",
+        "b": 525000000,
+        "a": 15000000,
+        "eta_plus": 15000000,
+        "eta_minus": 0,
+        "U": 17.5
+      }
+    }
+  },
+  "metadata": {
+    "label_role": "Parameter ID only. No finite structural tiers exist for this formulation.",
+    "source_tier_statement": "Blocked under the mandatory sizing contract: no source-supported finite small-tier structural count exists. A counting prefix is not an admissible finite instance.",
+    "periods": "All nonnegative integers",
+    "price_domain": "Closed real interval [0,U]",
+    "structural_size": "Countably many controls and transitions. Scalar local state and action."
+  }
+}

@@ -1,0 +1,696 @@
+{
+  "completed_model": {
+    "routes": [
+      {
+        "route_no": "97",
+        "origin": "Kashmere Gate Terminal",
+        "intermediate": "Mundka Terminal",
+        "length_km": 36.2,
+        "headway_hr": 0.22,
+        "fleet_size": 3,
+        "trips_per_bus": 4
+      }
+    ],
+    "terminals": [
+      "Kashmere Gate Terminal",
+      "Rajiv Chowk Terminal",
+      "AIIMS Terminal",
+      "Nehru Place Terminal",
+      "Saket Terminal",
+      "Lajpat Nagar Terminal",
+      "India Gate Terminal",
+      "Connaught Place Terminal",
+      "Karol Bagh Terminal",
+      "Dwarka Sec 21 Terminal",
+      "Rohini West Terminal",
+      "Janakpuri Terminal",
+      "Dilshad Garden Terminal",
+      "Hauz Khas Terminal",
+      "Patel Nagar Terminal",
+      "Mundka Terminal",
+      "Mehrauli Terminal",
+      "Vasant Kunj Terminal",
+      "Mayur Vihar Terminal",
+      "Sarita Vihar Terminal",
+      "Okhla Phase 3 Terminal",
+      "Narela Terminal",
+      "Najafgarh Terminal",
+      "Faridabad Terminal",
+      "Noida Sec 62 Terminal"
+    ],
+    "batteries": [
+      {
+        "capacity_kwh": 200,
+        "unit_cost_usd": 40000,
+        "lifetime_years": 8,
+        "annualized_cost_usd": 6250
+      },
+      {
+        "capacity_kwh": 300,
+        "unit_cost_usd": 55000,
+        "lifetime_years": 8,
+        "annualized_cost_usd": 8594
+      },
+      {
+        "capacity_kwh": 400,
+        "unit_cost_usd": 70000,
+        "lifetime_years": 8,
+        "annualized_cost_usd": 10938
+      }
+    ],
+    "chargers": [
+      {
+        "type": "AC_Slow",
+        "power_kw": 50,
+        "unit_cost_usd": 15000,
+        "annual_maintenance_usd": 300,
+        "lifetime_years": 10,
+        "annualized_cost_usd": 2742
+      },
+      {
+        "type": "DC_Fast",
+        "power_kw": 150,
+        "unit_cost_usd": 50000,
+        "annual_maintenance_usd": 1000,
+        "lifetime_years": 10,
+        "annualized_cost_usd": 9140
+      }
+    ],
+    "discount": 0.08,
+    "socmin": 0.2747864765034391,
+    "socmax": 0.95,
+    "delta": 0.25,
+    "buses": [
+      {
+        "route": 0,
+        "bus": 0,
+        "legs": [
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 8.94,
+            "departure": 9.44,
+            "energy": 25.68714063727845,
+            "nominal_rate": 1.2340687310727094,
+            "slots": [
+              [
+                35,
+                0.0600000000000005
+              ],
+              [
+                36,
+                0.25
+              ],
+              [
+                37,
+                0.1899999999999995
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 10.14,
+            "departure": 11.24,
+            "energy": 24.607676058860413,
+            "nominal_rate": 1.1822087945645166,
+            "slots": [
+              [
+                40,
+                0.10999999999999943
+              ],
+              [
+                41,
+                0.25
+              ],
+              [
+                42,
+                0.25
+              ],
+              [
+                43,
+                0.25
+              ],
+              [
+                44,
+                0.2400000000000002
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 11.94,
+            "departure": 12.44,
+            "energy": 20.75770685233132,
+            "nominal_rate": 0.997247506717815,
+            "slots": [
+              [
+                47,
+                0.0600000000000005
+              ],
+              [
+                48,
+                0.25
+              ],
+              [
+                49,
+                0.1899999999999995
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 13.14,
+            "departure": 14.24,
+            "energy": 21.635799977746398,
+            "nominal_rate": 1.0394331000598798,
+            "slots": [
+              [
+                52,
+                0.10999999999999943
+              ],
+              [
+                53,
+                0.25
+              ],
+              [
+                54,
+                0.25
+              ],
+              [
+                55,
+                0.25
+              ],
+              [
+                56,
+                0.2400000000000002
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 14.94,
+            "departure": 15.44,
+            "energy": 21.827868485031797,
+            "nominal_rate": 1.048660508529032,
+            "slots": [
+              [
+                59,
+                0.0600000000000005
+              ],
+              [
+                60,
+                0.25
+              ],
+              [
+                61,
+                0.1899999999999995
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 16.14,
+            "departure": 17.24,
+            "energy": 21.304733607103948,
+            "nominal_rate": 1.0235279177085732,
+            "slots": [
+              [
+                64,
+                0.10999999999999943
+              ],
+              [
+                65,
+                0.25
+              ],
+              [
+                66,
+                0.25
+              ],
+              [
+                67,
+                0.25
+              ],
+              [
+                68,
+                0.23999999999999844
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 17.939999999999998,
+            "departure": 18.439999999999998,
+            "energy": 24.106968032569483,
+            "nominal_rate": 1.1581536407672104,
+            "slots": [
+              [
+                71,
+                0.060000000000002274
+              ],
+              [
+                72,
+                0.25
+              ],
+              [
+                73,
+                0.18999999999999773
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 19.139999999999997,
+            "departure": 19.139999999999997,
+            "energy": 22.805458759351858,
+            "nominal_rate": 1.0956261714797915,
+            "slots": []
+          }
+        ]
+      },
+      {
+        "route": 0,
+        "bus": 1,
+        "legs": [
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 8.28,
+            "departure": 8.78,
+            "energy": 22.800645216938165,
+            "nominal_rate": 1.0953949179408198,
+            "slots": [
+              [
+                33,
+                0.22000000000000064
+              ],
+              [
+                34,
+                0.25
+              ],
+              [
+                35,
+                0.02999999999999936
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 9.48,
+            "departure": 10.58,
+            "energy": 24.071354552008533,
+            "nominal_rate": 1.156442688061904,
+            "slots": [
+              [
+                37,
+                0.019999999999999574
+              ],
+              [
+                38,
+                0.25
+              ],
+              [
+                39,
+                0.25
+              ],
+              [
+                40,
+                0.25
+              ],
+              [
+                41,
+                0.25
+              ],
+              [
+                42,
+                0.08000000000000007
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 11.28,
+            "departure": 11.78,
+            "energy": 22.029064644997504,
+            "nominal_rate": 1.0583264302184725,
+            "slots": [
+              [
+                45,
+                0.22000000000000064
+              ],
+              [
+                46,
+                0.25
+              ],
+              [
+                47,
+                0.02999999999999936
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 12.48,
+            "departure": 13.58,
+            "energy": 21.594148104668903,
+            "nominal_rate": 1.0374320492274276,
+            "slots": [
+              [
+                49,
+                0.019999999999999574
+              ],
+              [
+                50,
+                0.25
+              ],
+              [
+                51,
+                0.25
+              ],
+              [
+                52,
+                0.25
+              ],
+              [
+                53,
+                0.25
+              ],
+              [
+                54,
+                0.08000000000000007
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 14.28,
+            "departure": 14.78,
+            "energy": 25.209616564321244,
+            "nominal_rate": 1.2111273871881452,
+            "slots": [
+              [
+                57,
+                0.22000000000000064
+              ],
+              [
+                58,
+                0.25
+              ],
+              [
+                59,
+                0.02999999999999936
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 15.48,
+            "departure": 16.58,
+            "energy": 23.190167662711236,
+            "nominal_rate": 1.1141084632578062,
+            "slots": [
+              [
+                61,
+                0.019999999999999574
+              ],
+              [
+                62,
+                0.25
+              ],
+              [
+                63,
+                0.25
+              ],
+              [
+                64,
+                0.25
+              ],
+              [
+                65,
+                0.25
+              ],
+              [
+                66,
+                0.0799999999999983
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 17.279999999999998,
+            "departure": 17.779999999999998,
+            "energy": 22.85230945747692,
+            "nominal_rate": 1.0978769857063138,
+            "slots": [
+              [
+                69,
+                0.22000000000000242
+              ],
+              [
+                70,
+                0.25
+              ],
+              [
+                71,
+                0.029999999999997584
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 18.479999999999997,
+            "departure": 18.479999999999997,
+            "energy": 23.368637678512314,
+            "nominal_rate": 1.122682569229513,
+            "slots": []
+          }
+        ]
+      },
+      {
+        "route": 0,
+        "bus": 2,
+        "legs": [
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 6.74,
+            "departure": 7.24,
+            "energy": 26.826699954265578,
+            "nominal_rate": 1.2888157556697373,
+            "slots": [
+              [
+                26,
+                0.009999999999999787
+              ],
+              [
+                27,
+                0.25
+              ],
+              [
+                28,
+                0.2400000000000002
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 7.9399999999999995,
+            "departure": 9.04,
+            "energy": 26.33178017944692,
+            "nominal_rate": 1.265038682654188,
+            "slots": [
+              [
+                31,
+                0.0600000000000005
+              ],
+              [
+                32,
+                0.25
+              ],
+              [
+                33,
+                0.25
+              ],
+              [
+                34,
+                0.25
+              ],
+              [
+                35,
+                0.25
+              ],
+              [
+                36,
+                0.03999999999999915
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 9.739999999999998,
+            "departure": 10.239999999999998,
+            "energy": 28.19657641640382,
+            "nominal_rate": 1.3546277403989344,
+            "slots": [
+              [
+                38,
+                0.010000000000001563
+              ],
+              [
+                39,
+                0.25
+              ],
+              [
+                40,
+                0.23999999999999844
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 10.94,
+            "departure": 12.04,
+            "energy": 24.841279599181185,
+            "nominal_rate": 1.1934316406044287,
+            "slots": [
+              [
+                43,
+                0.0600000000000005
+              ],
+              [
+                44,
+                0.25
+              ],
+              [
+                45,
+                0.25
+              ],
+              [
+                46,
+                0.25
+              ],
+              [
+                47,
+                0.25
+              ],
+              [
+                48,
+                0.03999999999999915
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 12.739999999999998,
+            "departure": 13.239999999999998,
+            "energy": 23.810365448849957,
+            "nominal_rate": 1.1439041772207523,
+            "slots": [
+              [
+                50,
+                0.010000000000001563
+              ],
+              [
+                51,
+                0.25
+              ],
+              [
+                52,
+                0.23999999999999844
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 13.94,
+            "departure": 15.04,
+            "energy": 23.16711352640003,
+            "nominal_rate": 1.113000890050446,
+            "slots": [
+              [
+                55,
+                0.0600000000000005
+              ],
+              [
+                56,
+                0.25
+              ],
+              [
+                57,
+                0.25
+              ],
+              [
+                58,
+                0.25
+              ],
+              [
+                59,
+                0.25
+              ],
+              [
+                60,
+                0.03999999999999915
+              ]
+            ]
+          },
+          {
+            "terminal": "Mundka Terminal",
+            "arrival": 15.739999999999998,
+            "departure": 16.24,
+            "energy": 26.17131177965816,
+            "nominal_rate": 1.257329415309064,
+            "slots": [
+              [
+                62,
+                0.010000000000001563
+              ],
+              [
+                63,
+                0.25
+              ],
+              [
+                64,
+                0.23999999999999844
+              ]
+            ]
+          },
+          {
+            "terminal": "Kashmere Gate Terminal",
+            "arrival": 16.939999999999998,
+            "departure": 16.939999999999998,
+            "energy": 23.218929844761984,
+            "nominal_rate": 1.1154902639808786,
+            "slots": []
+          }
+        ]
+      }
+    ],
+    "peak_price": 0.15,
+    "offpeak_price": 0.08,
+    "peak_demand": 12,
+    "offpeak_demand": 6,
+    "peak_hours": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "station_cost": 20000,
+    "station_life": 20,
+    "station_maintenance": 400
+  },
+  "technical_parameters": {
+    "bus_energy_consumption": {
+      "base_rate_kwh_per_km": 1.2,
+      "uncertainty_budget_gamma": 2.0,
+      "max_deviation_percent": 0.15
+    },
+    "battery": {
+      "min_soc": 0.2,
+      "max_soc": 0.95,
+      "charging_efficiency": 0.95,
+      "discharging_efficiency": 0.95
+    },
+    "operating_day": {
+      "start_hour": 5,
+      "end_hour": 24,
+      "time_resolution_minutes": 15
+    }
+  }
+}

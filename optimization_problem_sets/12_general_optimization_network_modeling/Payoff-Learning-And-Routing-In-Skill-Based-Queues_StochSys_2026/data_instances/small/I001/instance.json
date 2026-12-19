@@ -1,0 +1,30 @@
+{
+  "instance_id": "small_01",
+  "size": "small",
+  "I": 2,
+  "J": 2,
+  "lambda": [
+    640,
+    320
+  ],
+  "mu": [
+    779,
+    458
+  ],
+  "epsilon": 128,
+  "theta_numerator": [
+    25482,
+    32348,
+    57165,
+    47069
+  ],
+  "theta_denominator": 100000,
+  "payoff_family": "independent Bernoulli",
+  "alpha": 1,
+  "beta": 2,
+  "H0": 4,
+  "arrivals": "independent Poisson processes",
+  "service": "mutually independent exponential clocks, independent of arrivals and rewards",
+  "compatibility": "complete bipartite",
+  "seed": 54201
+}

@@ -1,0 +1,58 @@
+{
+  "constraints": 6602,
+  "id": "small_01",
+  "parameters": {
+    "brownian_drift": -0.0390625,
+    "brownian_variance_rate": 1.1640625,
+    "discount_rate": 1.0859375,
+    "downward_unit_cost": 0.59375,
+    "holding_cost": {
+      "negative_slope": 3.0,
+      "positive_slope": 1.7109375
+    },
+    "initial_profile": {
+      "initial_content": -5.040526231168769,
+      "receipts": [
+        {
+          "amount": 0.29296875,
+          "due_time": 0.21875
+        },
+        {
+          "amount": 0.26953125,
+          "due_time": 0.4375
+        },
+        {
+          "amount": 0.302734375,
+          "due_time": 0.65625
+        },
+        {
+          "amount": 0.30078125,
+          "due_time": 0.875
+        }
+      ]
+    },
+    "lead_time": 1.1015625,
+    "upward_unit_cost": 0.359375
+  },
+  "review": {
+    "discount": [
+      48597,
+      65536
+    ],
+    "down_limit": 8,
+    "lead_steps": 4,
+    "periods": 10,
+    "shock_weights": [
+      21009,
+      89054,
+      21009
+    ],
+    "stock_quantum": [
+      1,
+      1
+    ],
+    "up_limit": 2
+  },
+  "target": 100,
+  "variables": 126126
+}

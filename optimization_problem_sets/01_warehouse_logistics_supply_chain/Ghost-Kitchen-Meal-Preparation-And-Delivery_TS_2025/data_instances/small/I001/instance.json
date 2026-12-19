@@ -1,0 +1,229 @@
+{
+  "metadata": {
+    "instance_id": "small_01",
+    "size": "small",
+    "scale": 14,
+    "seed": 42,
+    "case_seed": 40501,
+    "generator": "ghost_kitchen_two_wave_40",
+    "reviewed_primitive_sha256": "54b18a784618457261135a4578f1bcdbbb70fa3857ad1a148eaf907d50d1d692"
+  },
+  "sets": {
+    "orders": [
+      "order_a",
+      "order_b",
+      "order_aa",
+      "order_ab",
+      "order_ba",
+      "order_bb"
+    ],
+    "food_types": [
+      "hot",
+      "cold"
+    ],
+    "cooks": [
+      "cook_H",
+      "cook_C"
+    ],
+    "vehicles": [
+      "van_1",
+      "van_2"
+    ]
+  },
+  "resources": {
+    "cooks_by_food_type": {
+      "hot": [
+        "cook_H"
+      ],
+      "cold": [
+        "cook_C"
+      ]
+    }
+  },
+  "depot_id": "0",
+  "capture_horizon": 1.875,
+  "operation_horizon": 12,
+  "freshness": {
+    "hot": 0.5,
+    "cold": 0.5
+  },
+  "delivery_promise": 0.25,
+  "vehicle_capacity": 2,
+  "travel_times": {
+    "0": {
+      "0": 0,
+      "order_a": 0.25,
+      "order_b": 0.25,
+      "order_aa": 0.25,
+      "order_ab": 0.25,
+      "order_ba": 0.25,
+      "order_bb": 0.25
+    },
+    "order_a": {
+      "0": 4.75,
+      "order_a": 0,
+      "order_b": 0.5,
+      "order_aa": 0.5,
+      "order_ab": 0.125,
+      "order_ba": 0.375,
+      "order_bb": 0.125
+    },
+    "order_b": {
+      "0": 4.75,
+      "order_a": 0.25,
+      "order_b": 0,
+      "order_aa": 0.125,
+      "order_ab": 0.375,
+      "order_ba": 0.375,
+      "order_bb": 0.125
+    },
+    "order_aa": {
+      "0": 0.25,
+      "order_a": 0.5,
+      "order_b": 0.25,
+      "order_aa": 0,
+      "order_ab": 0.375,
+      "order_ba": 0.125,
+      "order_bb": 0.25
+    },
+    "order_ab": {
+      "0": 0.5,
+      "order_a": 0.25,
+      "order_b": 0.25,
+      "order_aa": 0.375,
+      "order_ab": 0,
+      "order_ba": 0.25,
+      "order_bb": 0.5
+    },
+    "order_ba": {
+      "0": 0.25,
+      "order_a": 0.5,
+      "order_b": 0.375,
+      "order_aa": 0.125,
+      "order_ab": 0.5,
+      "order_ba": 0,
+      "order_bb": 0.25
+    },
+    "order_bb": {
+      "0": 0.75,
+      "order_a": 0.5,
+      "order_b": 0.125,
+      "order_aa": 0.125,
+      "order_ab": 0.375,
+      "order_ba": 0.25,
+      "order_bb": 0
+    }
+  },
+  "orders": {
+    "food_type": {
+      "order_a": "hot",
+      "order_b": "hot",
+      "order_aa": "cold",
+      "order_ab": "hot",
+      "order_ba": "hot",
+      "order_bb": "cold"
+    },
+    "placement_time": {
+      "order_a": 0.25,
+      "order_b": 0.375,
+      "order_aa": 1.25,
+      "order_ab": 1.375,
+      "order_ba": 1.25,
+      "order_bb": 1.375
+    },
+    "preparation_time": {
+      "order_a": 1,
+      "order_b": 1,
+      "order_aa": 1,
+      "order_ab": 1,
+      "order_ba": 1,
+      "order_bb": 1
+    },
+    "location": {
+      "order_a": "customer_a",
+      "order_b": "customer_b",
+      "order_aa": "customer_aa",
+      "order_ab": "customer_ab",
+      "order_ba": "customer_ba",
+      "order_bb": "customer_bb"
+    }
+  },
+  "stochastic_information": {
+    "histories": [
+      {
+        "orders": [],
+        "probability": {
+          "numerator": 4,
+          "denominator": 9
+        }
+      },
+      {
+        "orders": [
+          "order_a"
+        ],
+        "probability": {
+          "numerator": 2,
+          "denominator": 45
+        }
+      },
+      {
+        "orders": [
+          "order_b"
+        ],
+        "probability": {
+          "numerator": 2,
+          "denominator": 9
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_aa"
+        ],
+        "probability": {
+          "numerator": 4,
+          "denominator": 45
+        }
+      },
+      {
+        "orders": [
+          "order_a",
+          "order_ab"
+        ],
+        "probability": {
+          "numerator": 4,
+          "denominator": 45
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_ba"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 18
+        }
+      },
+      {
+        "orders": [
+          "order_b",
+          "order_bb"
+        ],
+        "probability": {
+          "numerator": 1,
+          "denominator": 18
+        }
+      }
+    ]
+  },
+  "initial_state": [
+    0,
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

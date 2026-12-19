@@ -1,0 +1,1 @@
+{"id":"small_03","threshold":100,"ticks_per_minute":4,"horizon_slots":35,"arrival_rate_eighths":8,"utility_linear_coefficient_eighths":35,"waiting_cost_quarter_units":1,"service_cap_minutes":3,"menu_duration_ticks":[0,4,5,8,9],"empty_initial_workload":true}

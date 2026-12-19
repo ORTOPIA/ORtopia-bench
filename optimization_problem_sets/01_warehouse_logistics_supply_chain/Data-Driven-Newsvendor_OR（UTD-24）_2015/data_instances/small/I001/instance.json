@@ -1,0 +1,26 @@
+{
+  "atom_centers": [
+    -2,
+    4,
+    12,
+    22,
+    29
+  ],
+  "constraints": 250,
+  "id": "small_01",
+  "law": "IID historical draws from the base atomic mixture with an independent uniform dyadic half-unit perturbation on each side.",
+  "mass_units": [
+    12,
+    14,
+    20,
+    11,
+    7
+  ],
+  "overage": 12,
+  "sample_count": 125,
+  "seed": 3426761011,
+  "target": 100,
+  "tick_denominator": 16777216,
+  "underage": 2,
+  "variables": 126
+}

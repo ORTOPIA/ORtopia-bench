@@ -1,0 +1,186 @@
+{
+  "id": "small_01",
+  "case_id": "small_01",
+  "seed": 878420142,
+  "tier": "small",
+  "parameters": {
+    "T": 120,
+    "activity_class": [
+      1,
+      2,
+      1
+    ],
+    "activity_pool": [
+      1,
+      2,
+      2
+    ],
+    "arrival_law": {
+      "atoms": [
+        {
+          "knots": [
+            0,
+            60,
+            120
+          ],
+          "rates": [
+            [
+              2.84032255,
+              3.7164465
+            ],
+            [
+              2.6600875,
+              3.85938675
+            ],
+            [
+              2.9640975,
+              3.688419
+            ]
+          ],
+          "weight": 1
+        },
+        {
+          "knots": [
+            0,
+            60,
+            120
+          ],
+          "rates": [
+            [
+              2.84032255,
+              3.7164465
+            ],
+            [
+              2.6600875,
+              3.85938675
+            ],
+            [
+              3.07811299,
+              3.82014825
+            ]
+          ],
+          "weight": 2
+        }
+      ]
+    },
+    "c": [
+      8,
+      9
+    ],
+    "derived": {
+      "A": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "Gamma": [
+        [
+          0.125,
+          0
+        ],
+        [
+          0,
+          0.125
+        ]
+      ],
+      "R": [
+        [
+          0.125,
+          0.0,
+          0.140625
+        ],
+        [
+          0.0,
+          0.125,
+          0.0
+        ]
+      ]
+    },
+    "ell": 3,
+    "gamma": [
+      0.125,
+      0.125
+    ],
+    "m": 2,
+    "mu": [
+      0.125,
+      0.125,
+      0.140625
+    ],
+    "p": [
+      1.0,
+      1.25
+    ],
+    "poisson_clock_law": {
+      "rate": 1
+    },
+    "r": 2
+  },
+  "model_scope": "original equations (1)-(8), known joint intensity law, continuous time, empty at time zero",
+  "event_law": "Conditional on one sampled joint continuous piecewise-affine intensity path, use independent unit Poisson clocks for arrivals, service completions and abandonments of each class, with the source time changes; atoms have probability weight/sum(weights).",
+  "construction": {
+    "input_parameters_sha256": "9e52272e0112eca718ed1686f72971176dccedc73d3dd86ac1e820d3482d76ca",
+    "network_pct": 101,
+    "class_pct": [
+      86,
+      111
+    ],
+    "knot_and_class_pct": [
+      [
+        109,
+        102
+      ],
+      [
+        98,
+        102
+      ],
+      [
+        105,
+        94
+      ]
+    ],
+    "description": "Synthetic variation of joint call intensity. The activity graph, clock laws, cost and hazard units, horizon, original joint atom weights and information structure are inherited."
+  },
+  "scale_certificate": {
+    "source_formulation": "continuous-time, unbounded population, history-adapted controls",
+    "finite_lp_variables": null,
+    "finite_lp_constraints": null,
+    "target_per_family": 100,
+    "probe_minute": 60.0,
+    "population_ranges_inclusive": [
+      [
+        16,
+        25
+      ],
+      [
+        26,
+        35
+      ]
+    ],
+    "distinct_reachable_populations": 100,
+    "independently_selectable_activity_coordinates": 300,
+    "distinct_pool_capacity_inequalities": 200,
+    "meaning": "Lower bounds on distinct entries in a state-indexed policy and source capacity rows at one time. The simulator does not assemble an LP of this size or discard states outside this box.",
+    "reachability": "Choose one server per pool and zero dispatch until the probe. Conditional on each intensity path, each class has a Poisson arrival stream and independent exponential patience, hence independent Poisson live counts with strictly positive means integral(lambda_i(s)*exp(-gamma_i*(probe-s)) ds). Every integer vector in this box has positive probability. The box is centered on the unconditional zero-dispatch means.",
+    "controls": "At the probe the observed population selects its own branch. For every activity j that branch may assign one server to j or remain idle until the next event. All selected populations have at least one customer of every class. Arbitrary allocations in the open cube (0,1/(2*ell))^ell on each branch are simultaneously feasible. Thus the activity coordinates can be independently varied under the permitted real control domain. Equation (2) gives one physically distinct capacity row per pool and population; a dedicated unit assignment can bind any one such row. After the next event the policy may idle. This construction supplies feasible source policies without anticipating an event or intensity atom."
+  }
+}

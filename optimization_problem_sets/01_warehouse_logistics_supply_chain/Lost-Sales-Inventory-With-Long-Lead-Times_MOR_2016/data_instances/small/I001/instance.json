@@ -1,0 +1,22 @@
+{
+  "instance_id": "small_01",
+  "T": 4,
+  "L": 1,
+  "h": 1,
+  "c": 2,
+  "demand_distribution": {
+    "kind": "finite_support",
+    "support": [
+      0,
+      1
+    ],
+    "probabilities": [
+      0.5,
+      0.5
+    ]
+  },
+  "I_0": 0,
+  "x_0": [
+    0
+  ]
+}

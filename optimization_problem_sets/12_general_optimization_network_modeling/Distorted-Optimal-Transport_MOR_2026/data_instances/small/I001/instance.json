@@ -1,0 +1,9 @@
+{
+  "constraints": 103,
+  "id": "small_01",
+  "kind": "uniform_midpoints",
+  "n": 52,
+  "seed": 4080529520,
+  "target": 100,
+  "variables": 2704
+}

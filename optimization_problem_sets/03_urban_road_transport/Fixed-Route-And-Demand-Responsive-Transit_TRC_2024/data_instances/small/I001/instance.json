@@ -1,0 +1,281 @@
+{
+  "trains": [
+    {
+      "id": 0,
+      "s_iu": 2,
+      "iota_i1": 0
+    },
+    {
+      "id": 1,
+      "s_iu": 2,
+      "iota_i1": 5
+    },
+    {
+      "id": 2,
+      "s_iu": 2,
+      "iota_i1": 10
+    }
+  ],
+  "stations": [
+    {
+      "id": 0
+    },
+    {
+      "id": 1
+    },
+    {
+      "id": 2
+    },
+    {
+      "id": 3
+    }
+  ],
+  "parameters": {
+    "M": 10000,
+    "zeta_op": 1.0,
+    "zeta_pa": 0.5,
+    "hat_r": 5,
+    "h": 3
+  },
+  "completed_model": {
+    "stations": 4,
+    "baseline_arrivals": [
+      1,
+      6,
+      11
+    ],
+    "train_order_ids": [
+      0,
+      1,
+      2
+    ],
+    "dwells": [
+      2,
+      2,
+      2
+    ],
+    "shift_bounds": [
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "running_time": 5,
+    "headway": 3,
+    "capacity": 20,
+    "max_formation": 1,
+    "initial_units": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "depot_capacity": [
+      25,
+      4,
+      4,
+      25
+    ],
+    "scenarios": [
+      {
+        "id": 0,
+        "probability": 0.25,
+        "passengers": [
+          {
+            "id": 0,
+            "origin": 0,
+            "destination": 3,
+            "arrival": 3,
+            "size": 3
+          },
+          {
+            "id": 1,
+            "origin": 0,
+            "destination": 3,
+            "arrival": 5,
+            "size": 1
+          },
+          {
+            "id": 2,
+            "origin": 0,
+            "destination": 3,
+            "arrival": 1,
+            "size": 3
+          },
+          {
+            "id": 3,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 1,
+            "size": 1
+          },
+          {
+            "id": 4,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 3,
+            "size": 2
+          },
+          {
+            "id": 5,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 3,
+            "size": 2
+          },
+          {
+            "id": 6,
+            "origin": 0,
+            "destination": 3,
+            "arrival": 5,
+            "size": 1
+          },
+          {
+            "id": 7,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 1,
+            "size": 2
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "probability": 0.5,
+        "passengers": [
+          {
+            "id": 0,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 5,
+            "size": 3
+          },
+          {
+            "id": 1,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 9,
+            "size": 1
+          },
+          {
+            "id": 2,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 0,
+            "size": 1
+          },
+          {
+            "id": 3,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 0,
+            "size": 2
+          },
+          {
+            "id": 4,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 4,
+            "size": 1
+          },
+          {
+            "id": 5,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 5,
+            "size": 2
+          },
+          {
+            "id": 6,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 4,
+            "size": 3
+          },
+          {
+            "id": 7,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 2,
+            "size": 1
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "probability": 0.25,
+        "passengers": [
+          {
+            "id": 0,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 8,
+            "size": 3
+          },
+          {
+            "id": 1,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 8,
+            "size": 3
+          },
+          {
+            "id": 2,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 7,
+            "size": 1
+          },
+          {
+            "id": 3,
+            "origin": 0,
+            "destination": 3,
+            "arrival": 2,
+            "size": 3
+          },
+          {
+            "id": 4,
+            "origin": 0,
+            "destination": 3,
+            "arrival": 4,
+            "size": 3
+          },
+          {
+            "id": 5,
+            "origin": 0,
+            "destination": 3,
+            "arrival": 3,
+            "size": 2
+          },
+          {
+            "id": 6,
+            "origin": 0,
+            "destination": 2,
+            "arrival": 9,
+            "size": 1
+          },
+          {
+            "id": 7,
+            "origin": 0,
+            "destination": 1,
+            "arrival": 0,
+            "size": 1
+          }
+        ]
+      }
+    ],
+    "value_time": 0.25,
+    "wait_weight": 2,
+    "ride_weight": 1,
+    "zeta_pa": 0.5,
+    "zeta_op": 1.0
+  }
+}

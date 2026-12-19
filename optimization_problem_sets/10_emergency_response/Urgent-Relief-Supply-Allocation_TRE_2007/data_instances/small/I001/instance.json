@@ -1,0 +1,767 @@
+{
+  "L": [
+    "water",
+    "kits"
+  ],
+  "M": [
+    "west",
+    "east"
+  ],
+  "V": [
+    "west",
+    "east"
+  ],
+  "groups": {
+    "priority": [
+      "area0",
+      "area2",
+      "area4",
+      "area6",
+      "area8",
+      "area10",
+      "area12",
+      "area14",
+      "area16",
+      "area18",
+      "area20",
+      "area22",
+      "area24",
+      "area26",
+      "area28",
+      "area30",
+      "area32",
+      "area34",
+      "area36",
+      "area38",
+      "area40",
+      "area42",
+      "area44",
+      "area46"
+    ],
+    "ordinary": [
+      "area1",
+      "area3",
+      "area5",
+      "area7",
+      "area9",
+      "area11",
+      "area13",
+      "area15",
+      "area17",
+      "area19",
+      "area21",
+      "area23",
+      "area25",
+      "area27",
+      "area29",
+      "area31",
+      "area33",
+      "area35",
+      "area37",
+      "area39",
+      "area41",
+      "area43",
+      "area45",
+      "area47"
+    ]
+  },
+  "D": {
+    "area0": {
+      "water": 4,
+      "kits": 8
+    },
+    "area1": {
+      "water": 5,
+      "kits": 6
+    },
+    "area2": {
+      "water": 8,
+      "kits": 9
+    },
+    "area3": {
+      "water": 9,
+      "kits": 4
+    },
+    "area4": {
+      "water": 8,
+      "kits": 5
+    },
+    "area5": {
+      "water": 5,
+      "kits": 8
+    },
+    "area6": {
+      "water": 6,
+      "kits": 8
+    },
+    "area7": {
+      "water": 6,
+      "kits": 6
+    },
+    "area8": {
+      "water": 7,
+      "kits": 8
+    },
+    "area9": {
+      "water": 9,
+      "kits": 7
+    },
+    "area10": {
+      "water": 3,
+      "kits": 7
+    },
+    "area11": {
+      "water": 6,
+      "kits": 3
+    },
+    "area12": {
+      "water": 3,
+      "kits": 4
+    },
+    "area13": {
+      "water": 5,
+      "kits": 6
+    },
+    "area14": {
+      "water": 9,
+      "kits": 5
+    },
+    "area15": {
+      "water": 6,
+      "kits": 8
+    },
+    "area16": {
+      "water": 7,
+      "kits": 4
+    },
+    "area17": {
+      "water": 4,
+      "kits": 4
+    },
+    "area18": {
+      "water": 5,
+      "kits": 8
+    },
+    "area19": {
+      "water": 3,
+      "kits": 7
+    },
+    "area20": {
+      "water": 4,
+      "kits": 6
+    },
+    "area21": {
+      "water": 8,
+      "kits": 6
+    },
+    "area22": {
+      "water": 5,
+      "kits": 9
+    },
+    "area23": {
+      "water": 5,
+      "kits": 5
+    },
+    "area24": {
+      "water": 4,
+      "kits": 4
+    },
+    "area25": {
+      "water": 7,
+      "kits": 7
+    },
+    "area26": {
+      "water": 7,
+      "kits": 4
+    },
+    "area27": {
+      "water": 5,
+      "kits": 8
+    },
+    "area28": {
+      "water": 9,
+      "kits": 9
+    },
+    "area29": {
+      "water": 4,
+      "kits": 4
+    },
+    "area30": {
+      "water": 9,
+      "kits": 6
+    },
+    "area31": {
+      "water": 6,
+      "kits": 3
+    },
+    "area32": {
+      "water": 6,
+      "kits": 8
+    },
+    "area33": {
+      "water": 5,
+      "kits": 5
+    },
+    "area34": {
+      "water": 6,
+      "kits": 7
+    },
+    "area35": {
+      "water": 9,
+      "kits": 3
+    },
+    "area36": {
+      "water": 6,
+      "kits": 9
+    },
+    "area37": {
+      "water": 6,
+      "kits": 7
+    },
+    "area38": {
+      "water": 5,
+      "kits": 7
+    },
+    "area39": {
+      "water": 7,
+      "kits": 9
+    },
+    "area40": {
+      "water": 9,
+      "kits": 5
+    },
+    "area41": {
+      "water": 8,
+      "kits": 9
+    },
+    "area42": {
+      "water": 5,
+      "kits": 8
+    },
+    "area43": {
+      "water": 9,
+      "kits": 3
+    },
+    "area44": {
+      "water": 8,
+      "kits": 8
+    },
+    "area45": {
+      "water": 6,
+      "kits": 4
+    },
+    "area46": {
+      "water": 9,
+      "kits": 4
+    },
+    "area47": {
+      "water": 3,
+      "kits": 8
+    }
+  },
+  "Q": {
+    "west": {
+      "water": 128,
+      "kits": 139
+    },
+    "east": {
+      "water": 125,
+      "kits": 119
+    }
+  },
+  "Omega": {
+    "priority": 3,
+    "ordinary": 1
+  },
+  "omega_r": 0.9,
+  "omega_c": 0.1,
+  "UNV": {
+    "water": 2,
+    "kits": 1
+  },
+  "UNL": {
+    "west": 395,
+    "east": 360
+  },
+  "NV": {
+    "west": {
+      "west": 1,
+      "east": 0
+    },
+    "east": {
+      "west": 0,
+      "east": 1
+    }
+  },
+  "CS": {
+    "west": {
+      "water": 1,
+      "kits": 1
+    },
+    "east": {
+      "water": 1,
+      "kits": 1
+    }
+  },
+  "CT": {
+    "west": {
+      "area0": {
+        "water": 5,
+        "kits": 2
+      },
+      "area1": {
+        "water": 1,
+        "kits": 5
+      },
+      "area2": {
+        "water": 2,
+        "kits": 1
+      },
+      "area3": {
+        "water": 4,
+        "kits": 1
+      },
+      "area4": {
+        "water": 5,
+        "kits": 1
+      },
+      "area5": {
+        "water": 4,
+        "kits": 4
+      },
+      "area6": {
+        "water": 5,
+        "kits": 4
+      },
+      "area7": {
+        "water": 1,
+        "kits": 3
+      },
+      "area8": {
+        "water": 1,
+        "kits": 1
+      },
+      "area9": {
+        "water": 1,
+        "kits": 2
+      },
+      "area10": {
+        "water": 3,
+        "kits": 2
+      },
+      "area11": {
+        "water": 5,
+        "kits": 4
+      },
+      "area12": {
+        "water": 4,
+        "kits": 3
+      },
+      "area13": {
+        "water": 3,
+        "kits": 3
+      },
+      "area14": {
+        "water": 4,
+        "kits": 1
+      },
+      "area15": {
+        "water": 2,
+        "kits": 3
+      },
+      "area16": {
+        "water": 4,
+        "kits": 4
+      },
+      "area17": {
+        "water": 5,
+        "kits": 3
+      },
+      "area18": {
+        "water": 1,
+        "kits": 5
+      },
+      "area19": {
+        "water": 2,
+        "kits": 4
+      },
+      "area20": {
+        "water": 1,
+        "kits": 2
+      },
+      "area21": {
+        "water": 1,
+        "kits": 2
+      },
+      "area22": {
+        "water": 5,
+        "kits": 1
+      },
+      "area23": {
+        "water": 5,
+        "kits": 4
+      },
+      "area24": {
+        "water": 3,
+        "kits": 3
+      },
+      "area25": {
+        "water": 1,
+        "kits": 5
+      },
+      "area26": {
+        "water": 2,
+        "kits": 5
+      },
+      "area27": {
+        "water": 2,
+        "kits": 4
+      },
+      "area28": {
+        "water": 1,
+        "kits": 1
+      },
+      "area29": {
+        "water": 1,
+        "kits": 3
+      },
+      "area30": {
+        "water": 1,
+        "kits": 3
+      },
+      "area31": {
+        "water": 5,
+        "kits": 4
+      },
+      "area32": {
+        "water": 2,
+        "kits": 5
+      },
+      "area33": {
+        "water": 5,
+        "kits": 4
+      },
+      "area34": {
+        "water": 4,
+        "kits": 2
+      },
+      "area35": {
+        "water": 1,
+        "kits": 5
+      },
+      "area36": {
+        "water": 5,
+        "kits": 2
+      },
+      "area37": {
+        "water": 2,
+        "kits": 3
+      },
+      "area38": {
+        "water": 2,
+        "kits": 4
+      },
+      "area39": {
+        "water": 3,
+        "kits": 1
+      },
+      "area40": {
+        "water": 2,
+        "kits": 2
+      },
+      "area41": {
+        "water": 1,
+        "kits": 2
+      },
+      "area42": {
+        "water": 1,
+        "kits": 2
+      },
+      "area43": {
+        "water": 4,
+        "kits": 1
+      },
+      "area44": {
+        "water": 5,
+        "kits": 4
+      },
+      "area45": {
+        "water": 5,
+        "kits": 5
+      },
+      "area46": {
+        "water": 4,
+        "kits": 5
+      },
+      "area47": {
+        "water": 2,
+        "kits": 3
+      }
+    },
+    "east": {
+      "area0": {
+        "water": 5,
+        "kits": 3
+      },
+      "area1": {
+        "water": 3,
+        "kits": 2
+      },
+      "area2": {
+        "water": 5,
+        "kits": 3
+      },
+      "area3": {
+        "water": 4,
+        "kits": 2
+      },
+      "area4": {
+        "water": 2,
+        "kits": 5
+      },
+      "area5": {
+        "water": 4,
+        "kits": 5
+      },
+      "area6": {
+        "water": 5,
+        "kits": 4
+      },
+      "area7": {
+        "water": 5,
+        "kits": 5
+      },
+      "area8": {
+        "water": 2,
+        "kits": 4
+      },
+      "area9": {
+        "water": 4,
+        "kits": 2
+      },
+      "area10": {
+        "water": 4,
+        "kits": 4
+      },
+      "area11": {
+        "water": 5,
+        "kits": 1
+      },
+      "area12": {
+        "water": 3,
+        "kits": 2
+      },
+      "area13": {
+        "water": 2,
+        "kits": 5
+      },
+      "area14": {
+        "water": 4,
+        "kits": 2
+      },
+      "area15": {
+        "water": 4,
+        "kits": 5
+      },
+      "area16": {
+        "water": 5,
+        "kits": 3
+      },
+      "area17": {
+        "water": 3,
+        "kits": 5
+      },
+      "area18": {
+        "water": 5,
+        "kits": 2
+      },
+      "area19": {
+        "water": 1,
+        "kits": 1
+      },
+      "area20": {
+        "water": 2,
+        "kits": 1
+      },
+      "area21": {
+        "water": 3,
+        "kits": 1
+      },
+      "area22": {
+        "water": 3,
+        "kits": 4
+      },
+      "area23": {
+        "water": 1,
+        "kits": 5
+      },
+      "area24": {
+        "water": 3,
+        "kits": 4
+      },
+      "area25": {
+        "water": 5,
+        "kits": 5
+      },
+      "area26": {
+        "water": 3,
+        "kits": 3
+      },
+      "area27": {
+        "water": 3,
+        "kits": 5
+      },
+      "area28": {
+        "water": 2,
+        "kits": 1
+      },
+      "area29": {
+        "water": 2,
+        "kits": 4
+      },
+      "area30": {
+        "water": 1,
+        "kits": 5
+      },
+      "area31": {
+        "water": 1,
+        "kits": 4
+      },
+      "area32": {
+        "water": 3,
+        "kits": 1
+      },
+      "area33": {
+        "water": 5,
+        "kits": 4
+      },
+      "area34": {
+        "water": 2,
+        "kits": 1
+      },
+      "area35": {
+        "water": 3,
+        "kits": 1
+      },
+      "area36": {
+        "water": 1,
+        "kits": 5
+      },
+      "area37": {
+        "water": 3,
+        "kits": 1
+      },
+      "area38": {
+        "water": 2,
+        "kits": 4
+      },
+      "area39": {
+        "water": 4,
+        "kits": 3
+      },
+      "area40": {
+        "water": 5,
+        "kits": 1
+      },
+      "area41": {
+        "water": 2,
+        "kits": 3
+      },
+      "area42": {
+        "water": 3,
+        "kits": 4
+      },
+      "area43": {
+        "water": 2,
+        "kits": 3
+      },
+      "area44": {
+        "water": 1,
+        "kits": 4
+      },
+      "area45": {
+        "water": 5,
+        "kits": 2
+      },
+      "area46": {
+        "water": 5,
+        "kits": 2
+      },
+      "area47": {
+        "water": 3,
+        "kits": 5
+      }
+    }
+  },
+  "u": {
+    "area0": 1,
+    "area1": 4,
+    "area2": 1,
+    "area3": 2,
+    "area4": 3,
+    "area5": 2,
+    "area6": 4,
+    "area7": 1,
+    "area8": 1,
+    "area9": 3,
+    "area10": 3,
+    "area11": 1,
+    "area12": 3,
+    "area13": 4,
+    "area14": 4,
+    "area15": 2,
+    "area16": 3,
+    "area17": 2,
+    "area18": 2,
+    "area19": 1,
+    "area20": 3,
+    "area21": 1,
+    "area22": 1,
+    "area23": 1,
+    "area24": 2,
+    "area25": 3,
+    "area26": 3,
+    "area27": 2,
+    "area28": 3,
+    "area29": 3,
+    "area30": 4,
+    "area31": 3,
+    "area32": 1,
+    "area33": 3,
+    "area34": 3,
+    "area35": 4,
+    "area36": 4,
+    "area37": 2,
+    "area38": 1,
+    "area39": 3,
+    "area40": 4,
+    "area41": 2,
+    "area42": 1,
+    "area43": 3,
+    "area44": 1,
+    "area45": 4,
+    "area46": 3,
+    "area47": 4
+  },
+  "normalization": {
+    "priority": {
+      "F1_min": 0,
+      "F1_max": 1,
+      "F2_min": 0,
+      "F2_max": 3120
+    },
+    "ordinary": {
+      "F1_min": 0,
+      "F1_max": 1,
+      "F2_min": 0,
+      "F2_max": 2860
+    }
+  },
+  "metadata": {
+    "instance_id": "small-20263291",
+    "size": "small",
+    "scale": 48,
+    "seed": 20263291,
+    "generator": "P0310"
+  }
+}

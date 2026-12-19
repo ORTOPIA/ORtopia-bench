@@ -1,0 +1,1 @@
+{"instance_id": "small_03", "size": "small", "N": 7, "K": 2, "T": 3, "revenue_thousandths": [577, 583, 948, 591, 945, 588, 579], "epsilon_hundredths": 36, "epsilon_upper_hundredths": 46, "seed": 570703, "policy_model": "full_history_sequence_form"}

@@ -1,0 +1,223 @@
+{
+  "model_data": {
+    "Y": [
+      "OD"
+    ],
+    "K": [
+      "Passenger",
+      "Reserved",
+      "Freight"
+    ],
+    "R": [
+      "Class0",
+      "Class1",
+      "Class2",
+      "Class3",
+      "Class4"
+    ],
+    "N": [
+      "Junction"
+    ],
+    "O": [
+      "Origin"
+    ],
+    "D": [
+      "Destination"
+    ],
+    "I": [
+      "Origin",
+      "Junction",
+      "Destination"
+    ],
+    "M": 18,
+    "K1": {
+      "OD": [
+        "Passenger"
+      ]
+    },
+    "K2": {
+      "OD": [
+        "Reserved"
+      ]
+    },
+    "K3": {
+      "OD": [
+        "Freight"
+      ]
+    },
+    "p": {
+      "Class0": 51,
+      "Class1": 54,
+      "Class2": 35,
+      "Class3": 42,
+      "Class4": 42
+    },
+    "q": {
+      "OD": {
+        "Class0": 3,
+        "Class1": 3,
+        "Class2": 4,
+        "Class3": 3,
+        "Class4": 3
+      }
+    },
+    "a": {
+      "OD": {
+        "Origin": 1,
+        "Destination": 1
+      }
+    },
+    "u1": {
+      "Origin": 10,
+      "Destination": 10
+    },
+    "u2": {
+      "Passenger": 10,
+      "Reserved": 10,
+      "Freight": 5
+    },
+    "u3": 3,
+    "u4": {
+      "Origin": {
+        "Origin": 5,
+        "Junction": 5,
+        "Destination": 5
+      },
+      "Junction": {
+        "Origin": 5,
+        "Junction": 5,
+        "Destination": 5
+      },
+      "Destination": {
+        "Origin": 5,
+        "Junction": 5,
+        "Destination": 5
+      }
+    },
+    "w": {
+      "Origin": 1,
+      "Destination": 1
+    },
+    "l": {
+      "Passenger": {
+        "Class0": 1,
+        "Class1": 1,
+        "Class2": 1,
+        "Class3": 1,
+        "Class4": 1
+      },
+      "Reserved": {
+        "Class0": 1,
+        "Class1": 1,
+        "Class2": 1,
+        "Class3": 1,
+        "Class4": 1
+      },
+      "Freight": {
+        "Class0": 1,
+        "Class1": 1,
+        "Class2": 1,
+        "Class3": 1,
+        "Class4": 1
+      }
+    },
+    "c1": 2,
+    "c2": {
+      "Passenger": 0.12,
+      "Reserved": 0.12,
+      "Freight": 0.12
+    },
+    "c3": 4,
+    "c4": {
+      "Passenger": 12,
+      "Reserved": 12,
+      "Freight": 12
+    },
+    "c5": {
+      "Class0": 8,
+      "Class1": 8,
+      "Class2": 8,
+      "Class3": 8,
+      "Class4": 8
+    },
+    "c6": 0.2,
+    "d1": {
+      "Passenger": 14,
+      "Reserved": 14,
+      "Freight": 14
+    },
+    "d2": {
+      "Origin": {
+        "Origin": 0,
+        "Junction": 6,
+        "Destination": 12
+      },
+      "Junction": {
+        "Origin": 5,
+        "Junction": 0,
+        "Destination": 5
+      },
+      "Destination": {
+        "Origin": 12,
+        "Junction": 5,
+        "Destination": 0
+      }
+    },
+    "t1": {
+      "Class0": 2,
+      "Class1": 2,
+      "Class2": 2,
+      "Class3": 2,
+      "Class4": 2
+    },
+    "t2": {
+      "Passenger": 4,
+      "Reserved": 5,
+      "Freight": 4
+    },
+    "t3": {
+      "Passenger": {
+        "Origin": 10,
+        "Destination": 10
+      },
+      "Reserved": {
+        "Origin": 10,
+        "Destination": 10
+      },
+      "Freight": {
+        "Origin": 10,
+        "Destination": 10
+      }
+    },
+    "t4": {
+      "Passenger": 5,
+      "Reserved": 5,
+      "Freight": 5
+    },
+    "t5": 0.25,
+    "t6": {
+      "Origin": {
+        "Origin": 0.0,
+        "Junction": 2.0,
+        "Destination": 4.0
+      },
+      "Junction": {
+        "Origin": 1.6666666666666667,
+        "Junction": 0.0,
+        "Destination": 1.6666666666666667
+      },
+      "Destination": {
+        "Origin": 4.0,
+        "Junction": 1.6666666666666667,
+        "Destination": 0.0
+      }
+    },
+    "t7": {
+      "Class0": 13.5,
+      "Class1": 13.5,
+      "Class2": 14.0,
+      "Class3": 13.5,
+      "Class4": 13.5
+    }
+  }
+}

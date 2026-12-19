@@ -1,0 +1,18 @@
+{
+  "arrival_rate": "1/10",
+  "arrivals": "Three successive Poisson arrivals; only at the third arrival do all three positions become visible together for dispatch. The horizon ends upon their service; later customers are outside the horizon.",
+  "constraints": 156,
+  "grid": 3,
+  "id": "small_01",
+  "m": 9,
+  "precision": 1048576,
+  "seed": 2644375234,
+  "service_mean": "3/2",
+  "service_support": [
+    1.0,
+    2.0
+  ],
+  "side": "1",
+  "target": 100,
+  "variables": 720
+}

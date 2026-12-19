@@ -1,0 +1,1 @@
+{"horizon":20,"inventory":42,"intercept":6.430000000000001,"continuous_price_interval":[2.730337078651686,6.1011235955056184],"slope":0.89,"shock_tail":0.24,"demand_menu":[1,2,3,4],"model":"16: known demand, closed continuous price interval, four-price inner approximation","case":"small_03","paper":16,"minimum_per_dimension":100}

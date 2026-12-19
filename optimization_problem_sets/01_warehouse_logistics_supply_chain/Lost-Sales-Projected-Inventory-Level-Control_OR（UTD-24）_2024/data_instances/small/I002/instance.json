@@ -1,0 +1,1 @@
+{"horizon":14,"order_cap":4,"lead_time":1,"demand":[0,1,2],"masses":[0.225,0.345,0.43],"holding":1.23,"lost":3.97,"model":"20: finite-horizon integer orders for the full-policy problem; source PIL and infinite average bounded separately","case":"small_02","paper":20,"minimum_per_dimension":100}

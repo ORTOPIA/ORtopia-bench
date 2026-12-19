@@ -1,0 +1,224 @@
+{
+  "phases": {
+    "1": {
+      "is_green": 1,
+      "elapsed_green": 0,
+      "lost_time": 1
+    },
+    "2": {
+      "is_green": 0,
+      "elapsed_green": 0,
+      "lost_time": 1
+    },
+    "3": {
+      "is_green": 0,
+      "elapsed_green": 0,
+      "lost_time": 1
+    },
+    "4": {
+      "is_green": 0,
+      "elapsed_green": 0,
+      "lost_time": 1
+    },
+    "5": {
+      "is_green": 1,
+      "elapsed_green": 0,
+      "lost_time": 1
+    },
+    "6": {
+      "is_green": 0,
+      "elapsed_green": 0,
+      "lost_time": 1
+    },
+    "7": {
+      "is_green": 0,
+      "elapsed_green": 0,
+      "lost_time": 1
+    },
+    "8": {
+      "is_green": 0,
+      "elapsed_green": 0,
+      "lost_time": 1
+    }
+  },
+  "parameters": {
+    "speed_limit": 8.669,
+    "passing_speed": 8.669,
+    "acceleration": 2,
+    "deceleration": 2,
+    "lane_change_speed": 2,
+    "average_CAV_speed": 7,
+    "average_OV_speed": 7,
+    "vehicle_length": 4,
+    "minimum_gap": 2,
+    "headway_time": 0.5,
+    "discharge_headway": 3,
+    "discharge_distance": 3,
+    "M": 130,
+    "min_green": 8,
+    "max_green": 13
+  },
+  "approaches": {
+    "A": {
+      "lanes": 2,
+      "phase_for_lane": {
+        "1": 1,
+        "2": 2
+      },
+      "no_change_intervals": []
+    }
+  },
+  "vehicles": [
+    {
+      "id": "v1_1",
+      "approach": "A",
+      "lane": 1,
+      "kind": "OV",
+      "position": -26.007,
+      "speed": 8.669,
+      "distance_to_stop": 26.007,
+      "lateral_speed": 0,
+      "lateral_offset": 0,
+      "acceleration_distance": 0,
+      "deceleration_distance": 0,
+      "target_lanes": [
+        1
+      ],
+      "allowed_lanes": [
+        1,
+        2
+      ],
+      "red_on_entry": 0,
+      "nonconflicting_gap": {
+        "0": 0,
+        "2": 0
+      }
+    },
+    {
+      "id": "v1_2",
+      "approach": "A",
+      "lane": 1,
+      "kind": "CAV",
+      "position": -52.014,
+      "speed": 8.669,
+      "distance_to_stop": 52.014,
+      "lateral_speed": 0,
+      "lateral_offset": 0,
+      "acceleration_distance": 0,
+      "deceleration_distance": 0,
+      "target_lanes": [
+        1
+      ],
+      "allowed_lanes": [
+        1,
+        2
+      ],
+      "red_on_entry": 0,
+      "nonconflicting_gap": {
+        "0": 0,
+        "2": 0
+      }
+    },
+    {
+      "id": "v1_3",
+      "approach": "A",
+      "lane": 1,
+      "kind": "CAV",
+      "position": -78.021,
+      "speed": 8.669,
+      "distance_to_stop": 78.021,
+      "lateral_speed": 0,
+      "lateral_offset": 0,
+      "acceleration_distance": 0,
+      "deceleration_distance": 0,
+      "target_lanes": [
+        1
+      ],
+      "allowed_lanes": [
+        1,
+        2
+      ],
+      "red_on_entry": 0,
+      "nonconflicting_gap": {
+        "0": 0,
+        "2": 0
+      }
+    },
+    {
+      "id": "v2_1",
+      "approach": "A",
+      "lane": 2,
+      "kind": "OV",
+      "position": -26.007,
+      "speed": 8.669,
+      "distance_to_stop": 26.007,
+      "lateral_speed": 0,
+      "lateral_offset": 0,
+      "acceleration_distance": 0,
+      "deceleration_distance": 0,
+      "target_lanes": [
+        2
+      ],
+      "allowed_lanes": [
+        1,
+        2
+      ],
+      "red_on_entry": 0,
+      "nonconflicting_gap": {
+        "0": 0,
+        "2": 0
+      }
+    },
+    {
+      "id": "v2_2",
+      "approach": "A",
+      "lane": 2,
+      "kind": "CAV",
+      "position": -52.014,
+      "speed": 8.669,
+      "distance_to_stop": 52.014,
+      "lateral_speed": 0,
+      "lateral_offset": 0,
+      "acceleration_distance": 0,
+      "deceleration_distance": 0,
+      "target_lanes": [
+        2
+      ],
+      "allowed_lanes": [
+        1,
+        2
+      ],
+      "red_on_entry": 0,
+      "nonconflicting_gap": {
+        "0": 0,
+        "2": 0
+      }
+    },
+    {
+      "id": "v2_3",
+      "approach": "A",
+      "lane": 2,
+      "kind": "CAV",
+      "position": -78.021,
+      "speed": 8.669,
+      "distance_to_stop": 78.021,
+      "lateral_speed": 0,
+      "lateral_offset": 0,
+      "acceleration_distance": 0,
+      "deceleration_distance": 0,
+      "target_lanes": [
+        2
+      ],
+      "allowed_lanes": [
+        1,
+        2
+      ],
+      "red_on_entry": 0,
+      "nonconflicting_gap": {
+        "0": 0,
+        "2": 0
+      }
+    }
+  ],
+  "gap_conflicts": []
+}

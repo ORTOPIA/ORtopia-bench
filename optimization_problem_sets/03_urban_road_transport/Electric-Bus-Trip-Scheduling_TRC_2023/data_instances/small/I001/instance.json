@@ -1,0 +1,261 @@
+{
+  "model_data": {
+    "K": [
+      "bus0",
+      "bus1",
+      "bus2",
+      "bus3",
+      "bus4",
+      "bus5",
+      "bus6",
+      "bus7",
+      "bus8"
+    ],
+    "V": [
+      "src",
+      "sink",
+      "job0",
+      "job1",
+      "job2",
+      "job3",
+      "job4",
+      "job5",
+      "job6",
+      "job7",
+      "job8"
+    ],
+    "A": [
+      {
+        "id": "in0",
+        "from": "src",
+        "to": "job0",
+        "c": 5,
+        "e": 12
+      },
+      {
+        "id": "out0",
+        "from": "job0",
+        "to": "sink",
+        "c": 3,
+        "e": 2
+      },
+      {
+        "id": "in1",
+        "from": "src",
+        "to": "job1",
+        "c": 6,
+        "e": 5
+      },
+      {
+        "id": "out1",
+        "from": "job1",
+        "to": "sink",
+        "c": 7,
+        "e": 2
+      },
+      {
+        "id": "in2",
+        "from": "src",
+        "to": "job2",
+        "c": 5,
+        "e": 12
+      },
+      {
+        "id": "out2",
+        "from": "job2",
+        "to": "sink",
+        "c": 2,
+        "e": 2
+      },
+      {
+        "id": "in3",
+        "from": "src",
+        "to": "job3",
+        "c": 6,
+        "e": 10
+      },
+      {
+        "id": "out3",
+        "from": "job3",
+        "to": "sink",
+        "c": 3,
+        "e": 2
+      },
+      {
+        "id": "in4",
+        "from": "src",
+        "to": "job4",
+        "c": 4,
+        "e": 11
+      },
+      {
+        "id": "out4",
+        "from": "job4",
+        "to": "sink",
+        "c": 1,
+        "e": 2
+      },
+      {
+        "id": "in5",
+        "from": "src",
+        "to": "job5",
+        "c": 1,
+        "e": 5
+      },
+      {
+        "id": "out5",
+        "from": "job5",
+        "to": "sink",
+        "c": 4,
+        "e": 2
+      },
+      {
+        "id": "in6",
+        "from": "src",
+        "to": "job6",
+        "c": 1,
+        "e": 4
+      },
+      {
+        "id": "out6",
+        "from": "job6",
+        "to": "sink",
+        "c": 3,
+        "e": 2
+      },
+      {
+        "id": "in7",
+        "from": "src",
+        "to": "job7",
+        "c": 2,
+        "e": 12
+      },
+      {
+        "id": "out7",
+        "from": "job7",
+        "to": "sink",
+        "c": 1,
+        "e": 2
+      },
+      {
+        "id": "in8",
+        "from": "src",
+        "to": "job8",
+        "c": 7,
+        "e": 3
+      },
+      {
+        "id": "out8",
+        "from": "job8",
+        "to": "sink",
+        "c": 3,
+        "e": 2
+      },
+      {
+        "id": "fast",
+        "from": "src",
+        "to": "job0",
+        "c": 0,
+        "e": 15
+      }
+    ],
+    "source": "src",
+    "sink": "sink",
+    "D": [
+      "depot"
+    ],
+    "A_plus": {
+      "depot": [
+        "in0",
+        "in1",
+        "in2",
+        "in3",
+        "in4",
+        "in5",
+        "in6",
+        "in7",
+        "in8",
+        "fast"
+      ]
+    },
+    "A_minus": {
+      "depot": [
+        "out0",
+        "out1",
+        "out2",
+        "out3",
+        "out4",
+        "out5",
+        "out6",
+        "out7",
+        "out8"
+      ]
+    },
+    "C1": [
+      [
+        "out0"
+      ],
+      [
+        "out1"
+      ],
+      [
+        "out2"
+      ],
+      [
+        "out3"
+      ],
+      [
+        "out4"
+      ],
+      [
+        "out5"
+      ],
+      [
+        "out6"
+      ],
+      [
+        "out7"
+      ],
+      [
+        "out8"
+      ]
+    ],
+    "C2": [
+      [
+        "out0"
+      ],
+      [
+        "out1"
+      ],
+      [
+        "out2"
+      ],
+      [
+        "out3"
+      ],
+      [
+        "out4"
+      ],
+      [
+        "out5"
+      ],
+      [
+        "out6"
+      ],
+      [
+        "out7"
+      ],
+      [
+        "out8"
+      ]
+    ],
+    "E_max": 14
+  },
+  "metadata": {
+    "instance_id": "small-20263039",
+    "size": "small",
+    "scale": 9,
+    "seed": 20263039,
+    "generator": "P0274"
+  }
+}

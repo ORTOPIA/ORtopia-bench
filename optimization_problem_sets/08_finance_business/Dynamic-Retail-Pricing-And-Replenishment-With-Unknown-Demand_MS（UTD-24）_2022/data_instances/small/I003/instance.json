@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "instance_id": "small_03",
+    "size": "small",
+    "scale": 120,
+    "seed": 42,
+    "generator": "retail_uniform_finite_v1"
+  },
+  "T": 120,
+  "x1": "-1/32",
+  "u": "3/2",
+  "b": "1/2",
+  "w": "1/16",
+  "k": "1/16",
+  "c": "3/4",
+  "h0": "1/8",
+  "ell": "3/2"
+}

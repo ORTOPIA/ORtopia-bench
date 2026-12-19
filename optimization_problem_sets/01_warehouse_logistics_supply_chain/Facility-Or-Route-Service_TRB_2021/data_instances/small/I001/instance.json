@@ -1,0 +1,55 @@
+{
+  "instance_parameters": {
+    "facility_candidates": [
+      {
+        "id": 0,
+        "x_coord": 0,
+        "y_coord": 1,
+        "fixed_cost": 5,
+        "capacity": 8,
+        "coverage_radius": 1.5
+      },
+      {
+        "id": 1,
+        "x_coord": 12,
+        "y_coord": 4,
+        "fixed_cost": 4,
+        "capacity": 6,
+        "coverage_radius": 1.5
+      }
+    ],
+    "customers": [
+      {
+        "id": 0,
+        "x_coord": 1,
+        "y_coord": 1,
+        "demand": 3
+      },
+      {
+        "id": 1,
+        "x_coord": 0,
+        "y_coord": 4,
+        "demand": 5
+      },
+      {
+        "id": 2,
+        "x_coord": 13,
+        "y_coord": 4,
+        "demand": 3
+      },
+      {
+        "id": 3,
+        "x_coord": 12,
+        "y_coord": 9,
+        "demand": 3
+      }
+    ],
+    "vehicle_capacity": 5,
+    "max_route_length": 10,
+    "cost_weights": {
+      "w_F": 1,
+      "w_R": 1,
+      "w_A": 0.4130003812746691
+    }
+  }
+}

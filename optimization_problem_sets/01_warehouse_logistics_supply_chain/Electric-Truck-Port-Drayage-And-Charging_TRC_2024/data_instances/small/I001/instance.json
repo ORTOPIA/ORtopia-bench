@@ -1,0 +1,247 @@
+{
+  "problem_description": {
+    "problem_type": "fixed depot-port truck routing and charging",
+    "objective": "source eq29: labor arrival-index difference + actual charging + product latest-unloading tardiness",
+    "model_file": "02_mathematical_model.tex",
+    "all_positive_demands_required": true,
+    "handling_duration": 0,
+    "inactive_generated_metadata": [
+      "release_time",
+      "loading_time",
+      "unloading_time"
+    ],
+    "repair_record": "data_repair_records.json"
+  },
+  "time_horizon": 30,
+  "time_interval_length": 1,
+  "nodes": [
+    {
+      "id": "N1",
+      "type": "port",
+      "has_charging_station": true,
+      "num_chargers": 1,
+      "coordinates": {
+        "x": 8,
+        "y": 0
+      }
+    },
+    {
+      "id": "N2",
+      "type": "port",
+      "has_charging_station": true,
+      "num_chargers": 2,
+      "coordinates": {
+        "x": 11,
+        "y": 7
+      }
+    },
+    {
+      "id": "N3",
+      "type": "warehouse",
+      "has_charging_station": true,
+      "num_chargers": 1,
+      "coordinates": {
+        "x": 2,
+        "y": 9
+      }
+    },
+    {
+      "id": "waypoint0",
+      "type": "waypoint",
+      "has_charging_station": true,
+      "num_chargers": 1,
+      "coordinates": {
+        "x": 7,
+        "y": 9
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "N1",
+      "to": "N2",
+      "travel_time_empty": 2,
+      "travel_time_loaded": 3,
+      "energy_consumption_empty": 11,
+      "energy_consumption_loaded": 19,
+      "distance": 7.62,
+      "travel_time": 3
+    },
+    {
+      "from": "N1",
+      "to": "N3",
+      "travel_time_empty": 2,
+      "travel_time_loaded": 4,
+      "energy_consumption_empty": 16,
+      "energy_consumption_loaded": 27,
+      "distance": 10.82,
+      "travel_time": 4
+    },
+    {
+      "from": "N2",
+      "to": "N1",
+      "travel_time_empty": 2,
+      "travel_time_loaded": 3,
+      "energy_consumption_empty": 11,
+      "energy_consumption_loaded": 19,
+      "distance": 7.62,
+      "travel_time": 3
+    },
+    {
+      "from": "N2",
+      "to": "N3",
+      "travel_time_empty": 2,
+      "travel_time_loaded": 3,
+      "energy_consumption_empty": 14,
+      "energy_consumption_loaded": 23,
+      "distance": 9.22,
+      "travel_time": 3
+    },
+    {
+      "from": "N3",
+      "to": "N1",
+      "travel_time_empty": 2,
+      "travel_time_loaded": 4,
+      "energy_consumption_empty": 16,
+      "energy_consumption_loaded": 27,
+      "distance": 10.82,
+      "travel_time": 4
+    },
+    {
+      "from": "N3",
+      "to": "N2",
+      "travel_time_empty": 2,
+      "travel_time_loaded": 3,
+      "energy_consumption_empty": 14,
+      "energy_consumption_loaded": 23,
+      "distance": 9.22,
+      "travel_time": 3
+    },
+    {
+      "from": "N3",
+      "to": "waypoint0",
+      "travel_time_empty": 3,
+      "travel_time_loaded": 3,
+      "energy_consumption_empty": 11,
+      "energy_consumption_loaded": 15,
+      "distance": 5.077019532280113,
+      "travel_time": 3
+    },
+    {
+      "from": "waypoint0",
+      "to": "N3",
+      "travel_time_empty": 1,
+      "travel_time_loaded": 1,
+      "energy_consumption_empty": 7,
+      "energy_consumption_loaded": 12,
+      "distance": 2.4450543646319574,
+      "travel_time": 1
+    },
+    {
+      "from": "N1",
+      "to": "waypoint0",
+      "travel_time_empty": 3,
+      "travel_time_loaded": 3,
+      "energy_consumption_empty": 10,
+      "energy_consumption_loaded": 11,
+      "distance": 3.52398639423416,
+      "travel_time": 3
+    },
+    {
+      "from": "waypoint0",
+      "to": "N1",
+      "travel_time_empty": 2,
+      "travel_time_loaded": 2,
+      "energy_consumption_empty": 5,
+      "energy_consumption_loaded": 15,
+      "distance": 4.987284623959637,
+      "travel_time": 2
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "V1",
+      "initial_location": "N3",
+      "initial_energy": 83.15483724296185,
+      "battery_capacity": 120,
+      "available_from": 0,
+      "driver_shift_end": 8,
+      "designated_depot": "N3",
+      "designated_port": "N1"
+    },
+    {
+      "id": "V2",
+      "initial_location": "N3",
+      "initial_energy": 81.03065288002963,
+      "battery_capacity": 120,
+      "available_from": 1,
+      "driver_shift_end": 7,
+      "designated_depot": "N3",
+      "designated_port": "N2"
+    }
+  ],
+  "transport_demands": [
+    {
+      "id": "D1",
+      "origin": "N3",
+      "destination": "N1",
+      "quantity": 1,
+      "release_time": 0,
+      "expected_delivery_time": 17,
+      "penalty_per_time_unit": 14,
+      "loading_time": 1,
+      "unloading_time": 1
+    },
+    {
+      "id": "D2",
+      "origin": "N2",
+      "destination": "N3",
+      "quantity": 1,
+      "release_time": 2,
+      "expected_delivery_time": 12,
+      "penalty_per_time_unit": 16,
+      "loading_time": 1,
+      "unloading_time": 1
+    }
+  ],
+  "cost_parameters": {
+    "driver_cost_per_time_unit": 5,
+    "charging_cost_per_energy_unit": 2
+  },
+  "charging_parameters": {
+    "charging_rate_per_time_unit": 20
+  },
+  "time_of_use_factors": {
+    "0": 0.84633,
+    "1": 0.83417,
+    "2": 0.8509,
+    "3": 0.83376,
+    "4": 0.85648,
+    "5": 0.84145,
+    "6": 0.99126,
+    "7": 1.00601,
+    "8": 1.37063,
+    "9": 1.33634,
+    "10": 1.35654,
+    "11": 1.37909,
+    "12": 1.38908,
+    "13": 1.35022,
+    "14": 1.00497,
+    "15": 1.02092,
+    "16": 1.01301,
+    "17": 1.02832,
+    "18": 0.98894,
+    "19": 1.00155,
+    "20": 0.97594,
+    "21": 1.31951,
+    "22": 1.3686,
+    "23": 1.3339,
+    "24": 1.34883,
+    "25": 1.3099,
+    "26": 1.01254,
+    "27": 0.84898,
+    "28": 0.84293,
+    "29": 0.85532,
+    "30": 0.83443
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "activity_fraction": 50,
+  "constraints": 235,
+  "id": "small_01",
+  "n": 118,
+  "offset": 0,
+  "seed": 2416185101,
+  "switching": "In y=Mx units the two modes shift by +1 or -2 modulo n and contract by 1/5 or 1/6; M is unit lower bidiagonal.",
+  "target": 100,
+  "variables": 118
+}

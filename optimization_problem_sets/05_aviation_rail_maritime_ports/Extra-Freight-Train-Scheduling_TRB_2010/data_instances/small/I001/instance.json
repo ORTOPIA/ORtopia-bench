@@ -1,0 +1,242 @@
+{
+  "安全间隔": {
+    "同向最小发车间隔": 7,
+    "同向最小到达间隔": 7,
+    "反向最小占用间隔": 3
+  },
+  "model_data": {
+    "edges": {
+      "AB": {
+        "time": 9
+      },
+      "BC": {
+        "time": 10
+      }
+    },
+    "trains": [
+      {
+        "id": "F0",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 69,
+        "maxshift": 4,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 89,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F1",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 76,
+        "maxshift": 4,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 65,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F2",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 80,
+        "maxshift": 3,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 65,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F3",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 86,
+        "maxshift": 4,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 67,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F4",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 97,
+        "maxshift": 4,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 50,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F5",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 103,
+        "maxshift": 3,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 70,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F6",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 110,
+        "maxshift": 3,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 68,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F7",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 115,
+        "maxshift": 3,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 65,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      },
+      {
+        "id": "F8",
+        "routes": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "ideal": 121,
+        "maxshift": 4,
+        "stops": {
+          "B": 1
+        },
+        "extra": {
+          "B": 2
+        },
+        "profit": 80,
+        "shiftcost": 2,
+        "stopcost": 1,
+        "detourcost": 1,
+        "idealtravel": 19
+      }
+    ],
+    "fixed_segments": [
+      {
+        "train": "P",
+        "a": "A",
+        "b": "B",
+        "departure": 60,
+        "arrival": 69
+      }
+    ]
+  },
+  "metadata": {
+    "instance_id": "small-20264033",
+    "size": "small",
+    "scale": 9,
+    "seed": 20264033,
+    "generator": "P0416"
+  }
+}

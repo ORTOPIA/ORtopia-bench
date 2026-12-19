@@ -1,0 +1,46 @@
+{
+  "original_input": {
+    "D": [
+      "d1",
+      "d2"
+    ],
+    "L": [
+      "L0"
+    ],
+    "K": [
+      "morning",
+      "evening"
+    ],
+    "c_d": {
+      "d1": 1,
+      "d2": 1
+    },
+    "line_travel_time": {
+      "L0": 3
+    },
+    "min_headway": {
+      "L0": 120
+    },
+    "expected_frequency": {
+      "L0": {
+        "morning": 3,
+        "evening": 2
+      }
+    },
+    "time_period_duration": {
+      "morning": 8,
+      "evening": 8
+    },
+    "vehicle_cost_per_unit": 8
+  },
+  "network_end_minute": 23,
+  "depot_access_minutes": {
+    "L0": 1
+  },
+  "turnaround_minutes": 2,
+  "time_step_minutes": 1,
+  "target_unit": "number of services per direction per period",
+  "case": "explicit network",
+  "omega_cost": 0.3477,
+  "omega_deviation": 3
+}

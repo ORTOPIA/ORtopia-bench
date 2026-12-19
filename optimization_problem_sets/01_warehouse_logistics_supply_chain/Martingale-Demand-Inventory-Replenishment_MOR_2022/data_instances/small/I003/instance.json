@@ -1,0 +1,29 @@
+{
+  "T": 7,
+  "U": {
+    "numerator": 9,
+    "denominator": 1
+  },
+  "b": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "x_0": {
+    "numerator": 27,
+    "denominator": 4
+  },
+  "mu": {
+    "numerator": 9,
+    "denominator": 10
+  },
+  "holding_cost": 1,
+  "metadata": {
+    "instance_id": "small_03",
+    "size": "small",
+    "scale": 154,
+    "seed": 20261118,
+    "generator": "paper31_exact_source_rational_candidate_v1",
+    "size_axis": "source_theorem_coefficient_rational_count",
+    "finite_model": "theorem7_extreme_law_lp"
+  }
+}

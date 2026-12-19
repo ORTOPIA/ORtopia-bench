@@ -1,0 +1,52 @@
+{
+  "instance_id": "small_01",
+  "x_0": 1,
+  "alpha": 0.25,
+  "K": 2,
+  "a_0": [
+    3,
+    3
+  ],
+  "b_0": [
+    2.0,
+    2.0
+  ],
+  "w_0": [
+    0.5,
+    0.5
+  ],
+  "F": {
+    "family": "exponential",
+    "r": 2
+  },
+  "derived": {
+    "reservation_functions": {
+      "family": "exponential",
+      "r": 2
+    },
+    "arrival_rate_law": {
+      "family": "gamma_mixture_rate",
+      "a_0": [
+        3,
+        3
+      ],
+      "b_0": [
+        2.0,
+        2.0
+      ],
+      "w_0": [
+        0.5,
+        0.5
+      ]
+    },
+    "mu_0": 1.5,
+    "lambda_variance": 0.75
+  },
+  "metadata": {
+    "mathematical_model_sha256": "fc5564a5548fa3c1990cdb7f5b1b50b2d3b9319afa6c9c29443075394ab89802",
+    "tier": "small",
+    "input_bookkeeping_metric": 14,
+    "scale_scope": "The label indexes input parameters. The metric counts displayed coordinates across inventory layers. Continuous sale times and the infinite horizon preclude a finite complete history tree.",
+    "prior_scope": "Every positive-weight component has the same shape and rate. Gamma parameters use the rate convention."
+  }
+}

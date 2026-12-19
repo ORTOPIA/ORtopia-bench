@@ -1,0 +1,142 @@
+{
+  "completed_model": {
+    "nodes": [
+      "N0",
+      "N1",
+      "N2",
+      "N3"
+    ],
+    "arcs": [
+      {
+        "origin": "N0",
+        "destination": "N1",
+        "mode": "Road",
+        "distance": 22,
+        "time": 1.375,
+        "capacity": 8,
+        "vehicle_capacity": 6,
+        "fixed_cost": 45,
+        "variable_cost": 4,
+        "emission": 0.08,
+        "social_per_unit": 0.02,
+        "consolidation_cost": 1,
+        "consolidation_emission": 0.1,
+        "road_vehicle_externality": 0.015
+      },
+      {
+        "origin": "N1",
+        "destination": "N2",
+        "mode": "Rail",
+        "distance": 17,
+        "time": 1.0625,
+        "capacity": 12,
+        "vehicle_capacity": 7,
+        "fixed_cost": 45,
+        "variable_cost": 3,
+        "emission": 0.08,
+        "social_per_unit": 0.02,
+        "consolidation_cost": 1,
+        "consolidation_emission": 0.1,
+        "road_vehicle_externality": 0
+      },
+      {
+        "origin": "N2",
+        "destination": "N3",
+        "mode": "Road",
+        "distance": 19,
+        "time": 1.1875,
+        "capacity": 20,
+        "vehicle_capacity": 5,
+        "fixed_cost": 45,
+        "variable_cost": 6,
+        "emission": 0.08,
+        "social_per_unit": 0.02,
+        "consolidation_cost": 1,
+        "consolidation_emission": 0.1,
+        "road_vehicle_externality": 0.015
+      },
+      {
+        "origin": "N0",
+        "destination": "N2",
+        "mode": "Road",
+        "distance": 30,
+        "time": 1.875,
+        "capacity": 2,
+        "vehicle_capacity": 4,
+        "fixed_cost": 45,
+        "variable_cost": 4,
+        "emission": 0.08,
+        "social_per_unit": 0.02,
+        "consolidation_cost": 1,
+        "consolidation_emission": 0.1,
+        "road_vehicle_externality": 0.015
+      },
+      {
+        "origin": "N1",
+        "destination": "N3",
+        "mode": "Road",
+        "distance": 25,
+        "time": 1.5625,
+        "capacity": 5,
+        "vehicle_capacity": 7,
+        "fixed_cost": 45,
+        "variable_cost": 6,
+        "emission": 0.08,
+        "social_per_unit": 0.02,
+        "consolidation_cost": 1,
+        "consolidation_emission": 0.1,
+        "road_vehicle_externality": 0.015
+      }
+    ],
+    "orders": [
+      {
+        "origin": "N0",
+        "destination": "N3",
+        "quantity": 8,
+        "due": 8
+      },
+      {
+        "origin": "N1",
+        "destination": "N3",
+        "quantity": 4,
+        "due": 6
+      },
+      {
+        "origin": "N2",
+        "destination": "N3",
+        "quantity": 8,
+        "due": 4
+      }
+    ],
+    "scenarios": [
+      {
+        "probability": 0.5,
+        "affected": [],
+        "reduction": {},
+        "delay": {}
+      },
+      {
+        "probability": 0.5,
+        "affected": [
+          2,
+          0
+        ],
+        "reduction": {
+          "2": 0.4,
+          "0": 0.4
+        },
+        "delay": {
+          "2": 0.35,
+          "0": 0.35
+        }
+      }
+    ],
+    "budget": 10000,
+    "lost_cost": 400,
+    "delay_cost": 9,
+    "transfer_cost": 2,
+    "transfer_time": 0.04,
+    "transfer_emission": 0.3,
+    "carbon_price": 0.08
+  }
+}

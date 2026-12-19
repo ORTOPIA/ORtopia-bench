@@ -1,0 +1,1920 @@
+{
+  "model_data": {
+    "parent_orders": [
+      {
+        "id": "p0",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 0,
+        "load_seconds": 15,
+        "unload_seconds": 11,
+        "deadline_seconds": 512
+      },
+      {
+        "id": "p1",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 0,
+        "load_seconds": 33,
+        "unload_seconds": 17,
+        "deadline_seconds": 505
+      },
+      {
+        "id": "p2",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 0,
+        "load_seconds": 30,
+        "unload_seconds": 29,
+        "deadline_seconds": 720
+      },
+      {
+        "id": "p3",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 0,
+        "load_seconds": 13,
+        "unload_seconds": 21,
+        "deadline_seconds": 775
+      },
+      {
+        "id": "p4",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 2400,
+        "load_seconds": 14,
+        "unload_seconds": 19,
+        "deadline_seconds": 3149
+      },
+      {
+        "id": "p5",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 2400,
+        "load_seconds": 28,
+        "unload_seconds": 28,
+        "deadline_seconds": 3183
+      },
+      {
+        "id": "p6",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 2400,
+        "load_seconds": 28,
+        "unload_seconds": 14,
+        "deadline_seconds": 3338
+      },
+      {
+        "id": "p7",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 2400,
+        "load_seconds": 12,
+        "unload_seconds": 13,
+        "deadline_seconds": 3392
+      },
+      {
+        "id": "p8",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 4800,
+        "load_seconds": 25,
+        "unload_seconds": 21,
+        "deadline_seconds": 5584
+      },
+      {
+        "id": "p9",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 4800,
+        "load_seconds": 27,
+        "unload_seconds": 17,
+        "deadline_seconds": 5579
+      },
+      {
+        "id": "p10",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 4800,
+        "load_seconds": 32,
+        "unload_seconds": 20,
+        "deadline_seconds": 5771
+      },
+      {
+        "id": "p11",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 4800,
+        "load_seconds": 16,
+        "unload_seconds": 18,
+        "deadline_seconds": 5804
+      },
+      {
+        "id": "p12",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 7200,
+        "load_seconds": 28,
+        "unload_seconds": 23,
+        "deadline_seconds": 7994
+      },
+      {
+        "id": "p13",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 7200,
+        "load_seconds": 24,
+        "unload_seconds": 20,
+        "deadline_seconds": 7959
+      },
+      {
+        "id": "p14",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 7200,
+        "load_seconds": 31,
+        "unload_seconds": 15,
+        "deadline_seconds": 8186
+      },
+      {
+        "id": "p15",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 7200,
+        "load_seconds": 33,
+        "unload_seconds": 22,
+        "deadline_seconds": 8228
+      },
+      {
+        "id": "p16",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 9600,
+        "load_seconds": 23,
+        "unload_seconds": 20,
+        "deadline_seconds": 10352
+      },
+      {
+        "id": "p17",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 9600,
+        "load_seconds": 33,
+        "unload_seconds": 11,
+        "deadline_seconds": 10367
+      },
+      {
+        "id": "p18",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 9600,
+        "load_seconds": 24,
+        "unload_seconds": 22,
+        "deadline_seconds": 10595
+      },
+      {
+        "id": "p19",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 9600,
+        "load_seconds": 20,
+        "unload_seconds": 29,
+        "deadline_seconds": 10632
+      },
+      {
+        "id": "p20",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 12000,
+        "load_seconds": 29,
+        "unload_seconds": 26,
+        "deadline_seconds": 12795
+      },
+      {
+        "id": "p21",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 12000,
+        "load_seconds": 26,
+        "unload_seconds": 22,
+        "deadline_seconds": 12779
+      },
+      {
+        "id": "p22",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 12000,
+        "load_seconds": 17,
+        "unload_seconds": 28,
+        "deadline_seconds": 12987
+      },
+      {
+        "id": "p23",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 12000,
+        "load_seconds": 23,
+        "unload_seconds": 28,
+        "deadline_seconds": 13020
+      },
+      {
+        "id": "p24",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 14400,
+        "load_seconds": 27,
+        "unload_seconds": 27,
+        "deadline_seconds": 15179
+      },
+      {
+        "id": "p25",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 14400,
+        "load_seconds": 34,
+        "unload_seconds": 28,
+        "deadline_seconds": 15201
+      },
+      {
+        "id": "p26",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 14400,
+        "load_seconds": 28,
+        "unload_seconds": 22,
+        "deadline_seconds": 15399
+      },
+      {
+        "id": "p27",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 14400,
+        "load_seconds": 25,
+        "unload_seconds": 24,
+        "deadline_seconds": 15433
+      },
+      {
+        "id": "p28",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 16800,
+        "load_seconds": 15,
+        "unload_seconds": 17,
+        "deadline_seconds": 17550
+      },
+      {
+        "id": "p29",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 16800,
+        "load_seconds": 31,
+        "unload_seconds": 20,
+        "deadline_seconds": 17552
+      },
+      {
+        "id": "p30",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 16800,
+        "load_seconds": 28,
+        "unload_seconds": 16,
+        "deadline_seconds": 17789
+      },
+      {
+        "id": "p31",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 16800,
+        "load_seconds": 29,
+        "unload_seconds": 24,
+        "deadline_seconds": 17825
+      },
+      {
+        "id": "p32",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 19200,
+        "load_seconds": 34,
+        "unload_seconds": 24,
+        "deadline_seconds": 19993
+      },
+      {
+        "id": "p33",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 19200,
+        "load_seconds": 27,
+        "unload_seconds": 11,
+        "deadline_seconds": 19974
+      },
+      {
+        "id": "p34",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 19200,
+        "load_seconds": 32,
+        "unload_seconds": 11,
+        "deadline_seconds": 20168
+      },
+      {
+        "id": "p35",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 19200,
+        "load_seconds": 21,
+        "unload_seconds": 22,
+        "deadline_seconds": 20253
+      },
+      {
+        "id": "p36",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 21600,
+        "load_seconds": 33,
+        "unload_seconds": 29,
+        "deadline_seconds": 22358
+      },
+      {
+        "id": "p37",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 21600,
+        "load_seconds": 19,
+        "unload_seconds": 23,
+        "deadline_seconds": 22369
+      },
+      {
+        "id": "p38",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 21600,
+        "load_seconds": 16,
+        "unload_seconds": 11,
+        "deadline_seconds": 22554
+      },
+      {
+        "id": "p39",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 21600,
+        "load_seconds": 15,
+        "unload_seconds": 14,
+        "deadline_seconds": 22577
+      },
+      {
+        "id": "p40",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 24000,
+        "load_seconds": 30,
+        "unload_seconds": 25,
+        "deadline_seconds": 24748
+      },
+      {
+        "id": "p41",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 24000,
+        "load_seconds": 14,
+        "unload_seconds": 17,
+        "deadline_seconds": 24756
+      },
+      {
+        "id": "p42",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 24000,
+        "load_seconds": 27,
+        "unload_seconds": 12,
+        "deadline_seconds": 24959
+      },
+      {
+        "id": "p43",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 24000,
+        "load_seconds": 13,
+        "unload_seconds": 25,
+        "deadline_seconds": 25007
+      },
+      {
+        "id": "p44",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 26400,
+        "load_seconds": 18,
+        "unload_seconds": 29,
+        "deadline_seconds": 27184
+      },
+      {
+        "id": "p45",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 26400,
+        "load_seconds": 31,
+        "unload_seconds": 24,
+        "deadline_seconds": 27177
+      },
+      {
+        "id": "p46",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 26400,
+        "load_seconds": 29,
+        "unload_seconds": 22,
+        "deadline_seconds": 27357
+      },
+      {
+        "id": "p47",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 26400,
+        "load_seconds": 13,
+        "unload_seconds": 19,
+        "deadline_seconds": 27403
+      },
+      {
+        "id": "p48",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 28800,
+        "load_seconds": 28,
+        "unload_seconds": 18,
+        "deadline_seconds": 29564
+      },
+      {
+        "id": "p49",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 28800,
+        "load_seconds": 25,
+        "unload_seconds": 17,
+        "deadline_seconds": 29549
+      },
+      {
+        "id": "p50",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 28800,
+        "load_seconds": 15,
+        "unload_seconds": 12,
+        "deadline_seconds": 29736
+      },
+      {
+        "id": "p51",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 28800,
+        "load_seconds": 22,
+        "unload_seconds": 12,
+        "deadline_seconds": 29797
+      },
+      {
+        "id": "p52",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 31200,
+        "load_seconds": 35,
+        "unload_seconds": 20,
+        "deadline_seconds": 31967
+      },
+      {
+        "id": "p53",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 31200,
+        "load_seconds": 28,
+        "unload_seconds": 24,
+        "deadline_seconds": 31999
+      },
+      {
+        "id": "p54",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 31200,
+        "load_seconds": 16,
+        "unload_seconds": 25,
+        "deadline_seconds": 32195
+      },
+      {
+        "id": "p55",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 31200,
+        "load_seconds": 28,
+        "unload_seconds": 22,
+        "deadline_seconds": 32240
+      },
+      {
+        "id": "p56",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 33600,
+        "load_seconds": 28,
+        "unload_seconds": 15,
+        "deadline_seconds": 34388
+      },
+      {
+        "id": "p57",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 33600,
+        "load_seconds": 26,
+        "unload_seconds": 25,
+        "deadline_seconds": 34362
+      },
+      {
+        "id": "p58",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 33600,
+        "load_seconds": 14,
+        "unload_seconds": 12,
+        "deadline_seconds": 34537
+      },
+      {
+        "id": "p59",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 33600,
+        "load_seconds": 14,
+        "unload_seconds": 18,
+        "deadline_seconds": 34596
+      },
+      {
+        "id": "p60",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 36000,
+        "load_seconds": 21,
+        "unload_seconds": 15,
+        "deadline_seconds": 36752
+      },
+      {
+        "id": "p61",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 36000,
+        "load_seconds": 21,
+        "unload_seconds": 16,
+        "deadline_seconds": 36752
+      },
+      {
+        "id": "p62",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 36000,
+        "load_seconds": 21,
+        "unload_seconds": 28,
+        "deadline_seconds": 36954
+      },
+      {
+        "id": "p63",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 36000,
+        "load_seconds": 17,
+        "unload_seconds": 12,
+        "deadline_seconds": 37027
+      },
+      {
+        "id": "p64",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 38400,
+        "load_seconds": 18,
+        "unload_seconds": 15,
+        "deadline_seconds": 39141
+      },
+      {
+        "id": "p65",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 38400,
+        "load_seconds": 14,
+        "unload_seconds": 19,
+        "deadline_seconds": 39143
+      },
+      {
+        "id": "p66",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 38400,
+        "load_seconds": 15,
+        "unload_seconds": 19,
+        "deadline_seconds": 39330
+      },
+      {
+        "id": "p67",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 38400,
+        "load_seconds": 26,
+        "unload_seconds": 15,
+        "deadline_seconds": 39402
+      },
+      {
+        "id": "p68",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 40800,
+        "load_seconds": 17,
+        "unload_seconds": 29,
+        "deadline_seconds": 41538
+      },
+      {
+        "id": "p69",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 40800,
+        "load_seconds": 14,
+        "unload_seconds": 24,
+        "deadline_seconds": 41575
+      },
+      {
+        "id": "p70",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 40800,
+        "load_seconds": 14,
+        "unload_seconds": 14,
+        "deadline_seconds": 41710
+      },
+      {
+        "id": "p71",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 40800,
+        "load_seconds": 16,
+        "unload_seconds": 12,
+        "deadline_seconds": 41781
+      },
+      {
+        "id": "p72",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 43200,
+        "load_seconds": 33,
+        "unload_seconds": 19,
+        "deadline_seconds": 43951
+      },
+      {
+        "id": "p73",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 43200,
+        "load_seconds": 21,
+        "unload_seconds": 12,
+        "deadline_seconds": 43974
+      },
+      {
+        "id": "p74",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 43200,
+        "load_seconds": 22,
+        "unload_seconds": 25,
+        "deadline_seconds": 44149
+      },
+      {
+        "id": "p75",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 43200,
+        "load_seconds": 17,
+        "unload_seconds": 13,
+        "deadline_seconds": 44232
+      },
+      {
+        "id": "p76",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 45600,
+        "load_seconds": 17,
+        "unload_seconds": 23,
+        "deadline_seconds": 46373
+      },
+      {
+        "id": "p77",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 45600,
+        "load_seconds": 18,
+        "unload_seconds": 17,
+        "deadline_seconds": 46364
+      },
+      {
+        "id": "p78",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 45600,
+        "load_seconds": 35,
+        "unload_seconds": 19,
+        "deadline_seconds": 46561
+      },
+      {
+        "id": "p79",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 45600,
+        "load_seconds": 21,
+        "unload_seconds": 15,
+        "deadline_seconds": 46595
+      },
+      {
+        "id": "p80",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 48000,
+        "load_seconds": 15,
+        "unload_seconds": 23,
+        "deadline_seconds": 48774
+      },
+      {
+        "id": "p81",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 48000,
+        "load_seconds": 21,
+        "unload_seconds": 20,
+        "deadline_seconds": 48737
+      },
+      {
+        "id": "p82",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 48000,
+        "load_seconds": 12,
+        "unload_seconds": 12,
+        "deadline_seconds": 48941
+      },
+      {
+        "id": "p83",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 48000,
+        "load_seconds": 31,
+        "unload_seconds": 15,
+        "deadline_seconds": 48988
+      },
+      {
+        "id": "p84",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 50400,
+        "load_seconds": 24,
+        "unload_seconds": 13,
+        "deadline_seconds": 51175
+      },
+      {
+        "id": "p85",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 50400,
+        "load_seconds": 33,
+        "unload_seconds": 11,
+        "deadline_seconds": 51170
+      },
+      {
+        "id": "p86",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 50400,
+        "load_seconds": 12,
+        "unload_seconds": 14,
+        "deadline_seconds": 51365
+      },
+      {
+        "id": "p87",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 50400,
+        "load_seconds": 29,
+        "unload_seconds": 23,
+        "deadline_seconds": 51436
+      }
+    ],
+    "orders": [
+      {
+        "id": "u0",
+        "parent_id": "p0",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 0,
+        "load_seconds": 15,
+        "unload_seconds": 11,
+        "deadline_seconds": 512
+      },
+      {
+        "id": "u1",
+        "parent_id": "p1",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 0,
+        "load_seconds": 33,
+        "unload_seconds": 17,
+        "deadline_seconds": 505
+      },
+      {
+        "id": "u2",
+        "parent_id": "p2",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 0,
+        "load_seconds": 30,
+        "unload_seconds": 29,
+        "deadline_seconds": 720
+      },
+      {
+        "id": "u3",
+        "parent_id": "p3",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 0,
+        "load_seconds": 13,
+        "unload_seconds": 21,
+        "deadline_seconds": 775
+      },
+      {
+        "id": "u4",
+        "parent_id": "p4",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 2400,
+        "load_seconds": 14,
+        "unload_seconds": 19,
+        "deadline_seconds": 3149
+      },
+      {
+        "id": "u5",
+        "parent_id": "p5",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 2400,
+        "load_seconds": 28,
+        "unload_seconds": 28,
+        "deadline_seconds": 3183
+      },
+      {
+        "id": "u6",
+        "parent_id": "p6",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 2400,
+        "load_seconds": 28,
+        "unload_seconds": 14,
+        "deadline_seconds": 3338
+      },
+      {
+        "id": "u7",
+        "parent_id": "p7",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 2400,
+        "load_seconds": 12,
+        "unload_seconds": 13,
+        "deadline_seconds": 3392
+      },
+      {
+        "id": "u8",
+        "parent_id": "p8",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 4800,
+        "load_seconds": 25,
+        "unload_seconds": 21,
+        "deadline_seconds": 5584
+      },
+      {
+        "id": "u9",
+        "parent_id": "p9",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 4800,
+        "load_seconds": 27,
+        "unload_seconds": 17,
+        "deadline_seconds": 5579
+      },
+      {
+        "id": "u10",
+        "parent_id": "p10",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 4800,
+        "load_seconds": 32,
+        "unload_seconds": 20,
+        "deadline_seconds": 5771
+      },
+      {
+        "id": "u11",
+        "parent_id": "p11",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 4800,
+        "load_seconds": 16,
+        "unload_seconds": 18,
+        "deadline_seconds": 5804
+      },
+      {
+        "id": "u12",
+        "parent_id": "p12",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 7200,
+        "load_seconds": 28,
+        "unload_seconds": 23,
+        "deadline_seconds": 7994
+      },
+      {
+        "id": "u13",
+        "parent_id": "p13",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 7200,
+        "load_seconds": 24,
+        "unload_seconds": 20,
+        "deadline_seconds": 7959
+      },
+      {
+        "id": "u14",
+        "parent_id": "p14",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 7200,
+        "load_seconds": 31,
+        "unload_seconds": 15,
+        "deadline_seconds": 8186
+      },
+      {
+        "id": "u15",
+        "parent_id": "p15",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 7200,
+        "load_seconds": 33,
+        "unload_seconds": 22,
+        "deadline_seconds": 8228
+      },
+      {
+        "id": "u16",
+        "parent_id": "p16",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 9600,
+        "load_seconds": 23,
+        "unload_seconds": 20,
+        "deadline_seconds": 10352
+      },
+      {
+        "id": "u17",
+        "parent_id": "p17",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 9600,
+        "load_seconds": 33,
+        "unload_seconds": 11,
+        "deadline_seconds": 10367
+      },
+      {
+        "id": "u18",
+        "parent_id": "p18",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 9600,
+        "load_seconds": 24,
+        "unload_seconds": 22,
+        "deadline_seconds": 10595
+      },
+      {
+        "id": "u19",
+        "parent_id": "p19",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 9600,
+        "load_seconds": 20,
+        "unload_seconds": 29,
+        "deadline_seconds": 10632
+      },
+      {
+        "id": "u20",
+        "parent_id": "p20",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 12000,
+        "load_seconds": 29,
+        "unload_seconds": 26,
+        "deadline_seconds": 12795
+      },
+      {
+        "id": "u21",
+        "parent_id": "p21",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 12000,
+        "load_seconds": 26,
+        "unload_seconds": 22,
+        "deadline_seconds": 12779
+      },
+      {
+        "id": "u22",
+        "parent_id": "p22",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 12000,
+        "load_seconds": 17,
+        "unload_seconds": 28,
+        "deadline_seconds": 12987
+      },
+      {
+        "id": "u23",
+        "parent_id": "p23",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 12000,
+        "load_seconds": 23,
+        "unload_seconds": 28,
+        "deadline_seconds": 13020
+      },
+      {
+        "id": "u24",
+        "parent_id": "p24",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 14400,
+        "load_seconds": 27,
+        "unload_seconds": 27,
+        "deadline_seconds": 15179
+      },
+      {
+        "id": "u25",
+        "parent_id": "p25",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 14400,
+        "load_seconds": 34,
+        "unload_seconds": 28,
+        "deadline_seconds": 15201
+      },
+      {
+        "id": "u26",
+        "parent_id": "p26",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 14400,
+        "load_seconds": 28,
+        "unload_seconds": 22,
+        "deadline_seconds": 15399
+      },
+      {
+        "id": "u27",
+        "parent_id": "p27",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 14400,
+        "load_seconds": 25,
+        "unload_seconds": 24,
+        "deadline_seconds": 15433
+      },
+      {
+        "id": "u28",
+        "parent_id": "p28",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 16800,
+        "load_seconds": 15,
+        "unload_seconds": 17,
+        "deadline_seconds": 17550
+      },
+      {
+        "id": "u29",
+        "parent_id": "p29",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 16800,
+        "load_seconds": 31,
+        "unload_seconds": 20,
+        "deadline_seconds": 17552
+      },
+      {
+        "id": "u30",
+        "parent_id": "p30",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 16800,
+        "load_seconds": 28,
+        "unload_seconds": 16,
+        "deadline_seconds": 17789
+      },
+      {
+        "id": "u31",
+        "parent_id": "p31",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 16800,
+        "load_seconds": 29,
+        "unload_seconds": 24,
+        "deadline_seconds": 17825
+      },
+      {
+        "id": "u32",
+        "parent_id": "p32",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 19200,
+        "load_seconds": 34,
+        "unload_seconds": 24,
+        "deadline_seconds": 19993
+      },
+      {
+        "id": "u33",
+        "parent_id": "p33",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 19200,
+        "load_seconds": 27,
+        "unload_seconds": 11,
+        "deadline_seconds": 19974
+      },
+      {
+        "id": "u34",
+        "parent_id": "p34",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 19200,
+        "load_seconds": 32,
+        "unload_seconds": 11,
+        "deadline_seconds": 20168
+      },
+      {
+        "id": "u35",
+        "parent_id": "p35",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 19200,
+        "load_seconds": 21,
+        "unload_seconds": 22,
+        "deadline_seconds": 20253
+      },
+      {
+        "id": "u36",
+        "parent_id": "p36",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 21600,
+        "load_seconds": 33,
+        "unload_seconds": 29,
+        "deadline_seconds": 22358
+      },
+      {
+        "id": "u37",
+        "parent_id": "p37",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 21600,
+        "load_seconds": 19,
+        "unload_seconds": 23,
+        "deadline_seconds": 22369
+      },
+      {
+        "id": "u38",
+        "parent_id": "p38",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 21600,
+        "load_seconds": 16,
+        "unload_seconds": 11,
+        "deadline_seconds": 22554
+      },
+      {
+        "id": "u39",
+        "parent_id": "p39",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 21600,
+        "load_seconds": 15,
+        "unload_seconds": 14,
+        "deadline_seconds": 22577
+      },
+      {
+        "id": "u40",
+        "parent_id": "p40",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 24000,
+        "load_seconds": 30,
+        "unload_seconds": 25,
+        "deadline_seconds": 24748
+      },
+      {
+        "id": "u41",
+        "parent_id": "p41",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 24000,
+        "load_seconds": 14,
+        "unload_seconds": 17,
+        "deadline_seconds": 24756
+      },
+      {
+        "id": "u42",
+        "parent_id": "p42",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 24000,
+        "load_seconds": 27,
+        "unload_seconds": 12,
+        "deadline_seconds": 24959
+      },
+      {
+        "id": "u43",
+        "parent_id": "p43",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 24000,
+        "load_seconds": 13,
+        "unload_seconds": 25,
+        "deadline_seconds": 25007
+      },
+      {
+        "id": "u44",
+        "parent_id": "p44",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 26400,
+        "load_seconds": 18,
+        "unload_seconds": 29,
+        "deadline_seconds": 27184
+      },
+      {
+        "id": "u45",
+        "parent_id": "p45",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 26400,
+        "load_seconds": 31,
+        "unload_seconds": 24,
+        "deadline_seconds": 27177
+      },
+      {
+        "id": "u46",
+        "parent_id": "p46",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 26400,
+        "load_seconds": 29,
+        "unload_seconds": 22,
+        "deadline_seconds": 27357
+      },
+      {
+        "id": "u47",
+        "parent_id": "p47",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 26400,
+        "load_seconds": 13,
+        "unload_seconds": 19,
+        "deadline_seconds": 27403
+      },
+      {
+        "id": "u48",
+        "parent_id": "p48",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 28800,
+        "load_seconds": 28,
+        "unload_seconds": 18,
+        "deadline_seconds": 29564
+      },
+      {
+        "id": "u49",
+        "parent_id": "p49",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 28800,
+        "load_seconds": 25,
+        "unload_seconds": 17,
+        "deadline_seconds": 29549
+      },
+      {
+        "id": "u50",
+        "parent_id": "p50",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 28800,
+        "load_seconds": 15,
+        "unload_seconds": 12,
+        "deadline_seconds": 29736
+      },
+      {
+        "id": "u51",
+        "parent_id": "p51",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 28800,
+        "load_seconds": 22,
+        "unload_seconds": 12,
+        "deadline_seconds": 29797
+      },
+      {
+        "id": "u52",
+        "parent_id": "p52",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 31200,
+        "load_seconds": 35,
+        "unload_seconds": 20,
+        "deadline_seconds": 31967
+      },
+      {
+        "id": "u53",
+        "parent_id": "p53",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 31200,
+        "load_seconds": 28,
+        "unload_seconds": 24,
+        "deadline_seconds": 31999
+      },
+      {
+        "id": "u54",
+        "parent_id": "p54",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 31200,
+        "load_seconds": 16,
+        "unload_seconds": 25,
+        "deadline_seconds": 32195
+      },
+      {
+        "id": "u55",
+        "parent_id": "p55",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 31200,
+        "load_seconds": 28,
+        "unload_seconds": 22,
+        "deadline_seconds": 32240
+      },
+      {
+        "id": "u56",
+        "parent_id": "p56",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 33600,
+        "load_seconds": 28,
+        "unload_seconds": 15,
+        "deadline_seconds": 34388
+      },
+      {
+        "id": "u57",
+        "parent_id": "p57",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 33600,
+        "load_seconds": 26,
+        "unload_seconds": 25,
+        "deadline_seconds": 34362
+      },
+      {
+        "id": "u58",
+        "parent_id": "p58",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 33600,
+        "load_seconds": 14,
+        "unload_seconds": 12,
+        "deadline_seconds": 34537
+      },
+      {
+        "id": "u59",
+        "parent_id": "p59",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 33600,
+        "load_seconds": 14,
+        "unload_seconds": 18,
+        "deadline_seconds": 34596
+      },
+      {
+        "id": "u60",
+        "parent_id": "p60",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 36000,
+        "load_seconds": 21,
+        "unload_seconds": 15,
+        "deadline_seconds": 36752
+      },
+      {
+        "id": "u61",
+        "parent_id": "p61",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 36000,
+        "load_seconds": 21,
+        "unload_seconds": 16,
+        "deadline_seconds": 36752
+      },
+      {
+        "id": "u62",
+        "parent_id": "p62",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 36000,
+        "load_seconds": 21,
+        "unload_seconds": 28,
+        "deadline_seconds": 36954
+      },
+      {
+        "id": "u63",
+        "parent_id": "p63",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 36000,
+        "load_seconds": 17,
+        "unload_seconds": 12,
+        "deadline_seconds": 37027
+      },
+      {
+        "id": "u64",
+        "parent_id": "p64",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 38400,
+        "load_seconds": 18,
+        "unload_seconds": 15,
+        "deadline_seconds": 39141
+      },
+      {
+        "id": "u65",
+        "parent_id": "p65",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 38400,
+        "load_seconds": 14,
+        "unload_seconds": 19,
+        "deadline_seconds": 39143
+      },
+      {
+        "id": "u66",
+        "parent_id": "p66",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 38400,
+        "load_seconds": 15,
+        "unload_seconds": 19,
+        "deadline_seconds": 39330
+      },
+      {
+        "id": "u67",
+        "parent_id": "p67",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 38400,
+        "load_seconds": 26,
+        "unload_seconds": 15,
+        "deadline_seconds": 39402
+      },
+      {
+        "id": "u68",
+        "parent_id": "p68",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 40800,
+        "load_seconds": 17,
+        "unload_seconds": 29,
+        "deadline_seconds": 41538
+      },
+      {
+        "id": "u69",
+        "parent_id": "p69",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 40800,
+        "load_seconds": 14,
+        "unload_seconds": 24,
+        "deadline_seconds": 41575
+      },
+      {
+        "id": "u70",
+        "parent_id": "p70",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 40800,
+        "load_seconds": 14,
+        "unload_seconds": 14,
+        "deadline_seconds": 41710
+      },
+      {
+        "id": "u71",
+        "parent_id": "p71",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 40800,
+        "load_seconds": 16,
+        "unload_seconds": 12,
+        "deadline_seconds": 41781
+      },
+      {
+        "id": "u72",
+        "parent_id": "p72",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 43200,
+        "load_seconds": 33,
+        "unload_seconds": 19,
+        "deadline_seconds": 43951
+      },
+      {
+        "id": "u73",
+        "parent_id": "p73",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 43200,
+        "load_seconds": 21,
+        "unload_seconds": 12,
+        "deadline_seconds": 43974
+      },
+      {
+        "id": "u74",
+        "parent_id": "p74",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 43200,
+        "load_seconds": 22,
+        "unload_seconds": 25,
+        "deadline_seconds": 44149
+      },
+      {
+        "id": "u75",
+        "parent_id": "p75",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 43200,
+        "load_seconds": 17,
+        "unload_seconds": 13,
+        "deadline_seconds": 44232
+      },
+      {
+        "id": "u76",
+        "parent_id": "p76",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 2,
+        "release_seconds": 45600,
+        "load_seconds": 17,
+        "unload_seconds": 23,
+        "deadline_seconds": 46373
+      },
+      {
+        "id": "u77",
+        "parent_id": "p77",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 45600,
+        "load_seconds": 18,
+        "unload_seconds": 17,
+        "deadline_seconds": 46364
+      },
+      {
+        "id": "u78",
+        "parent_id": "p78",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 45600,
+        "load_seconds": 35,
+        "unload_seconds": 19,
+        "deadline_seconds": 46561
+      },
+      {
+        "id": "u79",
+        "parent_id": "p79",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 3,
+        "release_seconds": 45600,
+        "load_seconds": 21,
+        "unload_seconds": 15,
+        "deadline_seconds": 46595
+      },
+      {
+        "id": "u80",
+        "parent_id": "p80",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 48000,
+        "load_seconds": 15,
+        "unload_seconds": 23,
+        "deadline_seconds": 48774
+      },
+      {
+        "id": "u81",
+        "parent_id": "p81",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 3,
+        "release_seconds": 48000,
+        "load_seconds": 21,
+        "unload_seconds": 20,
+        "deadline_seconds": 48737
+      },
+      {
+        "id": "u82",
+        "parent_id": "p82",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 48000,
+        "load_seconds": 12,
+        "unload_seconds": 12,
+        "deadline_seconds": 48941
+      },
+      {
+        "id": "u83",
+        "parent_id": "p83",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 48000,
+        "load_seconds": 31,
+        "unload_seconds": 15,
+        "deadline_seconds": 48988
+      },
+      {
+        "id": "u84",
+        "parent_id": "p84",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 50400,
+        "load_seconds": 24,
+        "unload_seconds": 13,
+        "deadline_seconds": 51175
+      },
+      {
+        "id": "u85",
+        "parent_id": "p85",
+        "pickup": "hub",
+        "delivery": "east",
+        "quantity": 1,
+        "release_seconds": 50400,
+        "load_seconds": 33,
+        "unload_seconds": 11,
+        "deadline_seconds": 51170
+      },
+      {
+        "id": "u86",
+        "parent_id": "p86",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 2,
+        "release_seconds": 50400,
+        "load_seconds": 12,
+        "unload_seconds": 14,
+        "deadline_seconds": 51365
+      },
+      {
+        "id": "u87",
+        "parent_id": "p87",
+        "pickup": "hub",
+        "delivery": "west",
+        "quantity": 1,
+        "release_seconds": 50400,
+        "load_seconds": 29,
+        "unload_seconds": 23,
+        "deadline_seconds": 51436
+      }
+    ],
+    "vehicles": [
+      {
+        "id": "truck_e",
+        "capacity": 6,
+        "location": "hub",
+        "available_seconds": 0
+      },
+      {
+        "id": "truck_w",
+        "capacity": 6,
+        "location": "hub",
+        "available_seconds": 0
+      }
+    ],
+    "vehicle_capacity": 6,
+    "dock_capacity": {
+      "hub": 1,
+      "east": 1,
+      "west": 1
+    },
+    "distance": {
+      "hub": {
+        "hub": 0,
+        "east": 2,
+        "west": 3
+      },
+      "east": {
+        "hub": 7,
+        "east": 0,
+        "west": 5
+      },
+      "west": {
+        "hub": 4,
+        "east": 3,
+        "west": 0
+      }
+    },
+    "travel_seconds": {
+      "hub": {
+        "hub": 0,
+        "east": 68,
+        "west": 102
+      },
+      "east": {
+        "hub": 238,
+        "east": 0,
+        "west": 170
+      },
+      "west": {
+        "hub": 136,
+        "east": 102,
+        "west": 0
+      }
+    },
+    "decision_seconds": 600,
+    "gate_seconds": 174,
+    "lambda": 100
+  },
+  "metadata": {
+    "instance_id": "small-1342283",
+    "size": "small",
+    "scale": 88,
+    "seed": 1342283,
+    "generator": "P0278"
+  }
+}

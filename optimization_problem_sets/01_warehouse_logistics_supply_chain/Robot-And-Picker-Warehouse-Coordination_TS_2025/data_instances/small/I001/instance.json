@@ -1,0 +1,103 @@
+{
+  "orders": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+  ],
+  "robots": [
+    "R1",
+    "R2"
+  ],
+  "pickers": [
+    "P1"
+  ],
+  "racks": [
+    "S0",
+    "S1"
+  ],
+  "skus": [
+    "U0",
+    "U1"
+  ],
+  "order_demand": {
+    "O0": {
+      "U0": 2,
+      "U1": 0
+    },
+    "O1": {
+      "U0": 2,
+      "U1": 0
+    },
+    "O2": {
+      "U0": 0,
+      "U1": 1
+    },
+    "O3": {
+      "U0": 0,
+      "U1": 2
+    }
+  },
+  "inventory": {
+    "S0": {
+      "U0": 4,
+      "U1": 0
+    },
+    "S1": {
+      "U0": 0,
+      "U1": 3
+    }
+  },
+  "sku_weight": {
+    "U0": 2,
+    "U1": 3
+  },
+  "sku_volume": {
+    "U0": 4,
+    "U1": 2
+  },
+  "handling_time": 2,
+  "max_orders": 2,
+  "weight_capacity": 10,
+  "volume_capacity": 12,
+  "robot_travel": {
+    "S0": {
+      "S1": 2,
+      "__end": 2
+    },
+    "S1": {
+      "S0": 2,
+      "__end": 1
+    }
+  },
+  "picker_travel": {
+    "S0": {
+      "S1": 2,
+      "__end": 2
+    },
+    "S1": {
+      "S0": 2,
+      "__end": 1
+    }
+  },
+  "robot_initial": {
+    "R1": {
+      "S0": 1,
+      "S1": 2,
+      "__end": 0
+    },
+    "R2": {
+      "S0": 1,
+      "S1": 2,
+      "__end": 0
+    }
+  },
+  "picker_initial": {
+    "P1": {
+      "S0": 1,
+      "S1": 2,
+      "__end": 0
+    }
+  },
+  "time_M": 40
+}

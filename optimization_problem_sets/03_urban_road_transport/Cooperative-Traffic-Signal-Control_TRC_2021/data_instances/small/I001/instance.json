@@ -1,0 +1,155 @@
+{
+  "completed_learning": {
+    "seed": 548845,
+    "alpha": 0.1,
+    "gamma": 0.95,
+    "beta": 2,
+    "training_episodes": 2,
+    "evaluation_episodes": 2
+  },
+  "experimental_scenarios": [
+    {
+      "name": "Synthetic 2-region traffic control",
+      "completed_network": {
+        "coordinates": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            20.0
+          ],
+          [
+            20.0,
+            0.0
+          ],
+          [
+            20.0,
+            20.0
+          ]
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 1,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 16,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 4,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 13,
+            "phase_at_destination": 3
+          },
+          {
+            "from": 1,
+            "to": 3,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 11,
+            "phase_at_destination": 0
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 10,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 8,
+            "phase_at_destination": 1
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 13,
+            "phase_at_destination": 2
+          },
+          {
+            "from": 3,
+            "to": 2,
+            "length_m": 20.0,
+            "lanes": 1,
+            "speed_limit_m_s": 10.0,
+            "free_flow_seconds": 2,
+            "storage_vehicles": 7,
+            "phase_at_destination": 3
+          }
+        ]
+      },
+      "agent_configuration": {
+        "agent_regions": [
+          {
+            "agent_id": 0,
+            "intersections": [
+              0,
+              1
+            ]
+          },
+          {
+            "agent_id": 1,
+            "intersections": [
+              2,
+              3
+            ]
+          }
+        ],
+        "k_nearest_neighbors": 1
+      },
+      "completed_periodic_green_seconds": 12,
+      "control_parameters": {
+        "num_preset_phases": 4,
+        "control_interval": 10,
+        "phase_min_duration": 5,
+        "phase_max_duration": 25,
+        "yellow_duration": 2,
+        "all_red_duration": 1
+      },
+      "traffic_flow": {
+        "simulation_duration": 80,
+        "origin_rate_multipliers": [
+          1.0208901488672832,
+          1.0601257706888179,
+          0.8189821856627078,
+          0.9045724184671599
+        ],
+        "entry_rate_per_lane_per_second": 0.36
+      }
+    }
+  ]
+}

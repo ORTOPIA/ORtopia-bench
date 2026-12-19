@@ -1,0 +1,36 @@
+{
+  "T": 6,
+  "beta256": 240,
+  "constraints": 126,
+  "covariance_max_error": 0.015625,
+  "d": 1,
+  "hi": [
+    80
+  ],
+  "holding": [
+    2087
+  ],
+  "id": "small_01",
+  "initial": [
+    0
+  ],
+  "intervention": [
+    1536
+  ],
+  "lo": [
+    0
+  ],
+  "pd": 1,
+  "route": [],
+  "seed": 2402028116,
+  "shocks": [
+    [
+      104
+    ],
+    [
+      -104
+    ]
+  ],
+  "target": 100,
+  "variables": 189
+}
