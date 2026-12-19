@@ -55,7 +55,7 @@ We install the required dependencies in an isolated environment and run this com
 python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution answer.json
 ```
 
-The evaluator runs the submitted code, saves the generated solution to `answer.json` and calls the problem’s checker to verify feasibility and recompute the objective. When a comparable optimum is available, it also calculates the relative gap.
+The evaluator runs the submitted code, saves the generated solution to `answer.json` and calls the problem’s checker to verify feasibility and recompute the objective. It then calculates the relative optimality gap (Gap).
 
 ## Try the example locally (optional)
 

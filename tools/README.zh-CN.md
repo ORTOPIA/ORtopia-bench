@@ -55,7 +55,7 @@ d = r.integers(-4, 6, (g, w), dtype=np.int64)
 python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution answer.json
 ```
 
-评测脚本运行提交的代码，将新生成的解保存到 `answer.json`，再调用题内检查器验证可行性并复算目标值。若有可比的已知最优值，脚本还会计算相对差距（Gap）。
+评测脚本运行提交的代码，将新生成的解保存到 `answer.json`，调用题内检查器验证可行性并复算目标值，最后计算相对差距（Gap）。
 
 ## 本地试跑示例（可选）
 

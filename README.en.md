@@ -58,7 +58,7 @@ Save the final solver as one Python file, `my_solver.py`, using the [replay inte
 
 **Step 4. We replay and evaluate your code**
 
-We run your solver on the original data for the designated instance. The problem’s checker verifies feasibility and recomputes the objective. When a comparable optimum is available for the same instance, we also calculate the relative gap. [See a worked example and the evaluation command](tools/README.md)
+We run your solver on the original instance data. The problem’s checker verifies feasibility and recomputes the objective. We then calculate the relative optimality gap (Gap). [See a worked example and the evaluation command](tools/README.md)
 
 ## Downloads
 
