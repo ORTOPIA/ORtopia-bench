@@ -1,0 +1,18 @@
+{
+  "filename": "observations.zip",
+  "size": 116060293,
+  "sha256": "c8f9441bed64bafaa4a8db42fff579ff734a2f0fded16d3782bd0bad589b3921",
+  "join": "binary_concatenation_in_listed_order",
+  "parts": [
+    {
+      "name": "observations.zip.part0001",
+      "size": 83886080,
+      "sha256": "e2dbd5a993caa4618e6166e18afb8006fa49f8a2ddefd045db4dc11d48ddd0c8"
+    },
+    {
+      "name": "observations.zip.part0002",
+      "size": 32174213,
+      "sha256": "49186a9408028743fa638ab86cc8b1ac39629a3953807075011d8ad89272f8cd"
+    }
+  ]
+}
