@@ -33,8 +33,9 @@ def _draw(rng, small, medium=False):
     return dict(
         model_scope="原模型内变参",
         tradeoff=1.55,
-        paper_difference="单时刻调度；每个交通区有两个不同的客户电量节点，车辆位于实测型连续道路位置。以矩形街网最短行驶时间和途中补足电量的时间报价，路口均有充电设施。正成本系数的匹配可以舍弃，保留全部可能改善目标的跨区边。",
+        paper_difference="单时刻调度；每个交通区有两个不同的客户电量节点，车辆位于实测型连续道路位置。以矩形街网最短行驶时间和途中补足电量的时间报价，仅交错路口有充电设施。正成本系数的匹配可以舍弃，保留全部可能改善目标的跨区边。",
     ), dict(
+        charger=((np.arange(nz)%nx+np.arange(nz)//nx)%2==0),
         gx=gx,
         gy=gy,
         home=home,
@@ -43,7 +44,7 @@ def _draw(rng, small, medium=False):
         battery=rng.uniform(6.2, 16.5, V),
         rate=rng.uniform(2.0, 4.0, V),
         required=required,
-        waiting=rng.integers(2, 5, (nz, 2)),
+        waiting=rng.integers(3, 7, (nz, 2)),
     )
 
 
@@ -51,7 +52,20 @@ def price(d, a, vehicle, z):
     nx = len(a["gx"])
     travel = np.abs(a["x"][vehicle] - a["gx"][z % nx]) + np.abs(a["y"][vehicle] - a["gy"][z // nx])
     shortage = np.maximum(0, travel[..., None] + a["required"][z] - a["battery"][vehicle, None])
-    return d["tradeoff"] * (travel[..., None] + shortage / a["rate"][vehicle, None]) - a["waiting"][z]
+    # When the destination lacks a charger, one of its neighbors
+    # minimizes the Manhattan detour. All neighbors are charging sites.
+    via=np.where(a["charger"][z],travel,np.inf)
+    for step in (-1,1,-nx,nx):
+        j=z+step
+        valid=(j>=0)&(j<len(a["charger"]))
+        j=np.clip(j,0,len(a["charger"])-1)
+        valid &= (np.abs(j%nx-z%nx)+np.abs(j//nx-z//nx)==1)&a["charger"][j]
+        first=np.abs(a["x"][vehicle]-a["gx"][j%nx])+np.abs(a["y"][vehicle]-a["gy"][j//nx])
+        last=np.abs(a['gx'][j%nx]-a['gx'][z%nx])+np.abs(a['gy'][j//nx]-a['gy'][z//nx])
+        via=np.minimum(via,np.where(valid,first+last,np.inf))
+    length=np.where(shortage>0,via[...,None],travel[...,None])
+    amount=np.maximum(0,length+a['required'][z]-a['battery'][vehicle,None])
+    return d["tradeoff"]*(length+amount/a["rate"][vehicle,None])-a["waiting"][z]
 
 
 def _assignment_scale(d, a):

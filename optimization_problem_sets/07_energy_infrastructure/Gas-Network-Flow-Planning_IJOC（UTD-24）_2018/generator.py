@@ -31,6 +31,10 @@ def _draw(rng, small, medium=False):
         ]
         kind = np.zeros(n, dtype="i1")
         kind[grid] = 1 - 2 * ((r + c) % 2)
+        for _ in range(n//16):
+            i,j = int(rng.integers(nr)),int(rng.integers(nc))
+            x,y=grid[i,j],grid[i,(j+1)%nc]
+            kind[x],kind[y]=kind[y],kind[x]
         kind[grid[(r % 6 == 2) & (c % 6 == 2)]] = 0
     e = len(f)
     reverse = rng.random(e) < 0.5
@@ -43,6 +47,7 @@ def _draw(rng, small, medium=False):
     ep = np.flatnonzero(kind).astype("i4")
     sup = kind[ep] > 0
     caps = rng.uniform(2.7, 4.3, e)
+    caps[is_res] = rng.uniform(.56,1.09,is_res.sum())
     qmax = np.where(sup, rng.uniform(11.5, 16.5, len(ep)), -rng.uniform(0.045, 0.17, len(ep)))
     qmin = np.where(sup, rng.uniform(0.045, 0.17, len(ep)), -rng.uniform(11.5, 16.5, len(ep)))
     if small:

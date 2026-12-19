@@ -35,7 +35,13 @@ def _draw(rng, small, medium=False):
     conduct = 1 / (rng.uniform(0.018, 0.071, e) + 1j * rng.uniform(0.105, 0.238, e))
     tap = rng.uniform(0.992, 1.009, e) * np.exp(1j * rng.uniform(-0.009, 0.009, e))
     b_ch = rng.uniform(0.002, 0.019, (2, e))
+    # The local TeX file fixes every coefficient of a different, eight-variable QP.
+    # Keep an explicit transcription separate from this AC extension.
     d = dict(
+        formulation_id="ac_multibus_extension",
+        fixed_tex_reference=dict(generators=3, demand=[1.,1.], pmax=[1.,1.,.25],
+            outage=1, fixed_response=2, adjusted_response=3,
+            linear=[0.,0.,2.],quadratic=[1.,1.,1.], shortage_linear=3.,shortage_quadratic=10.),
         buses=n,
         branches=e,
         generators=len(units),
@@ -115,7 +121,7 @@ def structure(d, a):
 
 
 PROBLEM = "P0210"
-EXTENSION = False
+EXTENSION = True
 SCOPE = "Petra-Aravena section 3.1, equations (1)-(7), a common AC base dispatch with automatic saturated frequency response, voltage regulation, line and generator outages, shunt control and overload/imbalance recourse."
 DIFFERENCE = ""
 RETIRED_OPTIONS = {"--size": "1000002"}
@@ -138,8 +144,38 @@ def _model():
     return SimpleNamespace(**globals())
 
 
+def generate_fixed(seed=None, scale="fixed"):
+    """Return the fixed TeX LP/QP data. Seed is accepted for API parity."""
+    if scale != "fixed":
+        raise ValueError("The mathematical model defines only the fixed scale")
+    d = dict(
+        problem="P0210",
+        formulation_id="tex_single_contingency_qp",
+        scale="fixed",
+        variable_order=["p_1_0","p_2_0","p_3_0","p_1_1","p_2_1","p_3_1","sigma_1","delta_1"],
+        domains=["continuous"]*8,
+        objective="minimize sum(q[i]*x[i]^2 + c[i]*x[i])",
+        q=[1,1,1,0,0,0,10,0],
+        c=[0,0,2,0,0,0,3,0],
+        lower=[0,0,0,None,None,0,0,None],
+        upper=[1,1,.25,None,None,.25,None,None],
+        equality_labels=["base_balance","unit_1_outage","unit_2_unchanged","unit_3_response","contingency_balance"],
+        Aeq=[
+            [1,1,1,0,0,0,0,0],
+            [0,0,0,1,0,0,0,0],
+            [0,-1,0,0,1,0,0,0],
+            [0,0,-1,0,0,1,0,-1],
+            [0,0,0,1,1,1,1,0],
+        ],
+        beq=[1,0,0,0,1],
+    )
+    return d,{}
+
+
 def generate(seed, scale="large", *, size=None):
     """Generate and validate a fresh input. Returns the description and its numeric arrays."""
+    if scale == "fixed":
+        return generate_fixed(seed, scale)
     return _shared().generate(_model(), seed, scale, size=size)
 
 

@@ -14,8 +14,13 @@ def _draw(rng, smoke, medium=False):
     n = 13 if smoke else 5003 if medium else 350_003
     # Independent permutations give every service several providers and ensure
     # every provider and event actually occurs. Duplicate incidences collapse.
-    service = np.column_stack([rng.permutation(n) for _ in range(5)]).astype("i4")
-    requirements = np.column_stack([rng.permutation(n) for _ in range(5)]).astype("i4")
+    def network():
+        z=np.column_stack([rng.permutation(n) for _ in range(4)]+[rng.integers(n,size=n) for _ in range(6)]).astype('i4')
+        hub=int(rng.integers(n))
+        z[:max(7,n//40),4]=hub
+        z[rng.random(n)<.35,6:]=hub
+        return z
+    service,requirements=network(),network()
     mass = rng.uniform(0.35, 1.65, n)
     return (
         dict(

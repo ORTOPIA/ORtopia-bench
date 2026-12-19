@@ -22,20 +22,24 @@ def _draw(rng, smoke, medium=False):
         variables=2 * n,
         constraints=n + 1,
         observations_prior_to_search=0,
-        public_coefficient_envelopes=[40, 40, 60],
-        surrogate_standard_deviation=[13, 13, 22],
+        public_coefficient_envelopes=[40, 40, 60, 45],
+        surrogate_standard_deviation=[13, 13, 22, 18],
         design_witness_scale=H,
         domain="Nonnegative continuous design allocations (u_i,v_i), pair capacities u_i+v_i<=1, shared budget sum(u_i+v_i)<=K.",
-        mean="Two heterogeneous linear costs per site plus public coupling times u_i*v_(i+1 mod n).",
-        prior="Centered GP with independent feature weights for u_i, v_i, and u_i*v_(i+1), of standard deviations 13,13,22. It is a search prior. The frozen realization uses bounded rounded normal residuals; an exact cancellation of a ring-edge coefficient is adjusted by one unit so every neighboring pair interacts.",
+        mean="Linear costs plus coupling[i]*u[i]*v[(i+1)%n] and cross[i]*u[i]*v[partner[i]].",
+        prior="Four independent centered residual fields perturb the two linear and two interaction coefficients in order.",
         scope=SCOPE,
         source_difference="Retains the continuous outer deterministic objective and noiseless scalar parallel-batch interface. Changes the synthetic low-rank affine realization to a connected, nonlinear full-rank interaction field. Public uniform coefficient envelopes are supplied for certified bounds, with the realized coefficients held by a separate value provider. The search restricts proposed designs to dyadic coordinates; the bound covers the entire original continuous feasible domain.",
         evaluation_budget_difference="The query budget is consumed in synchronous batches of four, allowing new decisions to use the results of earlier experiments.",
     )
     a = dict(
         linear=rng.integers(-208, -127, (n, 2), dtype="i2"),
+        partner=(np.arange(n)+rng.integers(2,n,n)).astype('i4')%n,
+        cross=rng.integers(-20,21,n,dtype='i2'),
         coupling=rng.integers(-24, 25, n, dtype="i2"),
     )
+    a['curvature']=rng.uniform(-1.25,1.25,n)
+    d['mean']+=' Plus sum(curvature[i] * (1-cos(3*u[i]-2*v[i]))) and an independent hidden perturbation of each such coefficient.'
     return d, a
 
 
@@ -66,7 +70,15 @@ def generate_oracle(secret_rng, d, a):
         np.abs(theta) > np.asarray(d["public_coefficient_envelopes"])[:, None]
     ):
         raise ValueError("Invalid private field or disconnected interaction graph")
-    return dict(residual=theta)
+    theta[3,theta[3]==-a['cross']]+=1
+    return dict(residual=theta,curve_residual=secret_rng.uniform(-.5,.5,n))
+
+def evaluate(d,a,oracle,u,v):
+    u,v=np.asarray(u,float),np.asarray(v,float)
+    if u.shape!=(d["pairs"],) or u.shape!=v.shape or not np.isfinite(u+v).all() or np.any(u<0) or np.any(v<0) or np.any(u+v>1+1e-12) or (u+v).sum()>d['resource']+1e-9:
+        raise ValueError('Infeasible query')
+    r=oracle['residual']
+    return float((a['curvature']+oracle['curve_residual'])@(1-np.cos(3*u-2*v))+(a['linear'][:,0]+r[0])@u+(a['linear'][:,1]+r[1])@v+u@((a['coupling']+r[2])*np.roll(v,-1)+(a['cross']+r[3])*v[a['partner']]))
 
 
 PROBLEM = "P0537"

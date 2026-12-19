@@ -13,23 +13,41 @@ import numpy as np
 
 def geometry(rng, small, medium=False):
     if small:
-        blocks = []
-        regions = []
-        colors = []
-        for k in range(2):
-            start = 6 * k
-            l, r = np.indices((3, 3))
-            u = (start + l).ravel()
-            v = (start + 3 + r).ravel()
-            keep = np.ones(9, bool)
-            if k == 0:
-                keep[int(rng.integers(9))] = False
-            blocks.append(np.column_stack((u[keep], v[keep])))
-            regions.extend([k] * 6)
-            colors.extend(rng.permutation(6))
-        blocks.append(np.array([[0, 9], [1, 10]]))
-        side = np.tile([0, 0, 0, 1, 1, 1], 2)
-        N = 12
+        blocks, regions, colors, side = [], [], [], []
+        left, right = [], []
+        N = 0
+        # Random backbone on several communities, with optional chords.
+        # Two randomly attached peripheral sets certify different viable
+        # cut values. Other communities can have larger cuts and repeated
+        # colors; the hidden partition is not needed for verification.
+        groups=int(rng.integers(4,7))
+        palette=int(rng.integers(17,29))
+        for i in range(groups):
+            p,q = rng.integers(5,9,2)
+            x,y = N+np.arange(p), N+p+np.arange(q)
+            left.append(x); right.append(y)
+            mask=rng.random((p,q))<rng.uniform(.62,.93)
+            for mat in (mask,mask.T):
+                for row in mat:
+                    if row.sum()<4:
+                        row[rng.choice(np.flatnonzero(~row),4-int(row.sum()),replace=False)]=True
+            j,k=np.where(mask)
+            blocks.append(np.column_stack((x[j],y[k])))
+            N += p+q
+            regions.extend([i]*(p+q))
+            colors.extend(rng.choice(palette,size=p+q,replace=i>=2 and rng.random()<.32))
+            side.extend([0]*p + [1]*q)
+        pairs={(i,int(rng.integers(2,i))):int(rng.integers(1,6)) for i in range(3,groups)}
+        for i in range(3,groups):
+            for j in range(2,i):
+                if rng.random()<.24:
+                    pairs[i,j]=int(rng.integers(1,6))
+        for leaf,b in enumerate(rng.choice([1,2,3],2,replace=False)):
+            pairs[leaf,int(rng.integers(2,groups))]=int(b)
+        for (i,j),width in pairs.items():
+            candidates=[(u,v) for u in left[i] for v in right[j]]
+            candidates.extend((u,v) for u in left[j] for v in right[i])
+            blocks.append(np.array(candidates)[rng.choice(len(candidates),width,replace=False)])
     else:
         # Generate a simple two-mode geographic association graph. Sampling regions,
         # fringe flags and coordinates are discarded after generating the graph.

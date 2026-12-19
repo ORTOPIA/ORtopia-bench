@@ -11,7 +11,8 @@ import numpy as np
 def _draw(rng, smoke, medium=False):
     import random
 
-    n = 4 if smoke else 8 if medium else 13
+    n = 6 if smoke else 10 if medium else 16
+    C = int(rng.integers(4,8))
     T = 10
     seed = int(rng.integers(0, 1 << 62))
     rng = random.Random(seed)
@@ -23,23 +24,23 @@ def _draw(rng, smoke, medium=False):
         windows.append([earliest, latest])
     windows[0] = [0, T]
     windows[1] = [0, T]
-    laws = [dict(units=[0] * n, weight=16), dict(units=[2] * n, weight=2)]
+    laws = [dict(units=[0] * n, weight=16), dict(units=[C] * n, weight=2)]
     for i in range(n):
         v = [0] * n
         v[i] = 1
         laws.append(dict(units=v, weight=rng.randrange(1, 6)))
     for i in range(4):
-        v = [rng.choices([0, 1, 2], weights=[5, 3, 1])[0] for _ in range(n)]
+        v = [rng.choices([0, 1, C//2, C], weights=[5, 3, 2, 1])[0] for _ in range(n)]
         if v not in [s["units"] for s in laws]:
             laws.append(dict(units=v, weight=rng.randrange(2, 7)))
     d = dict(
-        capacity_per_customer=2,
-        vehicle_capacity=1,
-        vehicles=2,
+        capacity_per_customer=C,
+        vehicle_capacity=int(rng.randint(2,3)),
+        vehicles=2 if smoke else 3 if medium else 5,
         work_time=T,
         trip=trips,
         window=windows,
-        initial=[rng.randrange(3) for _ in range(n)],
+        initial=[rng.randrange(C+1) for _ in range(n)],
         joint_demand=laws,
         sale=[rng.randrange(40, 110) for _ in range(n)],
         trip_cost=[rng.randrange(15, 32) for _ in range(n)],
@@ -49,9 +50,9 @@ def _draw(rng, smoke, medium=False):
         simulation_days=80 if smoke else 512 if medium else 4096,
         simulation_seed=int(seed),
         iterations=2,
-        prior="One pseudocount per local inventory and each visit count 0,1,2. Delivery beyond two pallets cannot improve the customer value.",
+        prior="One pseudocount for each local inventory and visit count from zero to capacity.",
         scope="Original full infinite-horizon discounted stochastic inventory routing from the supplied initial joint stock. In addition, the benchmark-selected nonparametric finite-state approximation (5) and (6) is run for two complete policy updates over every current state. The look-ahead and the original infinite-horizon value are recorded separately.",
-        paper_difference="Indivisible standard pallets give each customer three reachable stock levels. Two vehicles can perform multiple direct routes under heterogeneous trip times and shift windows. Daily demands are independent over days with correlated customers. Both printed holding-cost conventions are retained separately.",
+        paper_difference="Vary fleet size and integer capacity, allow carry-over. Shipment sizes range from 0 to vehicle capacity on the discrete inventory lattice, and can be less than a full vehicle.",
     )
     data = dict(
         customers=np.asarray(

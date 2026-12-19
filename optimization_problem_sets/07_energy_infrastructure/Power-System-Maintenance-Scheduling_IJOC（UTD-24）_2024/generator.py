@@ -10,21 +10,16 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    H, K = (6, 12) if smoke else (8, 10400) if medium else (10, 1_040_000)
-    T = 3
-    risk = np.column_stack(
-        [rng.integers(2, 7, H), rng.integers(10, 21, H), rng.integers(28, 43, H)]
-    ).astype(np.uint8)
-    # Independent operating scenarios each expose two monitored transmission corridors.
-    # A shared emergency reserve must cover either corridor's excess requirement.
-    asset = np.empty((K, 2, 2), dtype=np.uint8)
-    for begin in range(0, K, 24000):
-        part = asset[begin : begin + 24000]
-        draw = rng.random((len(part), H))
-        part[:] = np.argsort(draw, axis=1)[:, :4].reshape(-1, 2, 2)
-    period = rng.integers(0, T + 1, (K, 2, 2), dtype=np.uint8)
-    loss = rng.integers(12, 76, (K, 2, 2), dtype=np.uint8)
-    reserve = rng.integers(7, 22, (K, 2), dtype=np.uint8)
+    H, K, T, C, W = (8,18,4,3,2) if smoke else (16,10400,5,3,3) if medium else (26,1_040_000,6,4,3)
+    risk=np.linspace(1,33,T).astype('u1')[None,:]+rng.integers(0,3,(H,T),dtype='u1')
+    asset=np.empty((K,C,W),dtype="u1")
+    for begin in range(0,K,24000):
+        part=asset[begin:begin+24000]
+        draw=rng.random((len(part),H))
+        part[:]=np.argsort(draw,axis=1)[:,:C*W].reshape(-1,C,W)
+    period=rng.integers(0,T+1,asset.shape,dtype='u1')
+    loss=rng.integers(12,76,asset.shape,dtype='u1')
+    reserve=rng.integers(7,22,(K,C),dtype='u1')
     cost = rng.integers(4, 14, (H, T + 1)).astype(float) + np.linspace(4, -4, T + 1)
     return dict(
         components=H,
@@ -35,7 +30,7 @@ def _draw(rng, smoke, medium=False):
         line_failure_limit=1,
         required_reliability_percent=90 if smoke else 85 if medium else 80,
         probability_denominator=100,
-        formulation="Source cut-based maintenance master. Reliability requires the joint probability of at most one generator and one line failure. One reserve dispatch must cover either stressed corridor in each operating scenario. Asset identities, outage windows, capacity loss and reserve margins vary independently across scenarios.",
+        formulation="Source cut-based maintenance master. Reliability requires the joint probability of at most one generator and one line failure. One reserve dispatch must cover every stressed corridor in each operating scenario. Asset identities, outage windows, capacity loss and reserve margins vary independently across scenarios.",
     ), dict(risk=risk, scheduled_cost=cost, asset=asset, period=period, loss=loss, reserve=reserve)
 
 
@@ -49,27 +44,23 @@ def success(probs, allowed, denominator):
     return sum(coeffs)
 
 
-def risk_table(d, a):
-    T, H, G, D = (d[k] for k in ("periods", "components", "generators", "probability_denominator"))
-    p = a["risk"]
-    parts = []
-    for start, stop, limit in ((0, G, d["generator_failure_limit"]), (G, H, d["line_failure_limit"])):
-        parts.append(
-            [
-                success([p[h, t] for h, t in enumerate(epochs, start)], limit, D)
-                for epochs in product(range(T), repeat=stop - start)
-            ]
-        )
-    joint = np.multiply.outer(np.asarray(parts[0], dtype=object), np.asarray(parts[1], dtype=object))
-    return np.array(joint * 100 < d["required_reliability_percent"] * D**H, dtype=bool).reshape((T,) * H)
+def reliability_fails(d,a,epochs):
+    """Exact per-schedule indicator, without allocating a T**H table."""
+    g=d["generators"]
+    D=d["probability_denominator"]
+    prob=[a["risk"][i,min(int(t),d["periods"]-1)] for i,t in enumerate(epochs)]
+    good=success(prob[:g],d["generator_failure_limit"],D)*success(prob[g:],d["line_failure_limit"],D)
+    return good*100 < d["required_reliability_percent"]*D**d["components"]
 
 
-def structure(d, a):
-    r = risk_table(d, a)
+def structure(d,a):
+    # Reliability is monotone in independent component failure probabilities.
+    early=reliability_fails(d,a,[0]*d["components"])
+    late=reliability_fails(d,a,[d["periods"]-1]*d["components"])
     return dict(
         nonzero_tolerated_outages=0 < d["generator_failure_limit"] < d["generators"]
         and 0 < d["line_failure_limit"] < d["components"] - d["generators"],
-        binding_probability=bool(r.any() and not r.all()),
+        binding_probability=bool(late and not early),
         increasing_asset_failure_risk=bool(np.all(np.diff(a["risk"].astype(int), axis=1) > 0)),
         overlapping_recourse_actions=bool(
             np.all(a["loss"] > 0)

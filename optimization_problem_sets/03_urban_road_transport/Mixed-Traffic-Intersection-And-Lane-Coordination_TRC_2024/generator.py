@@ -24,6 +24,17 @@ def _draw(rng, smoke, medium=False):
     home = (np.argsort(rng.random((groups, n)), axis=1) < n // 2).astype("i1")
     cav = rng.random((groups, n)) < 0.79
     headway = rng.integers(14, 23, size=groups, dtype="i2")
+    limit, passing, accel, decel = 13.,8.,2.5,3.
+    v = rng.uniform(5.5,12.,distance.shape)
+    cav[:3,0] = [True,False,False]
+    v[:3,0] = [7.,6.,10.]
+    da=(limit**2-v**2)/(2*accel)
+    dd=(limit**2-passing**2)/(2*decel)
+    # Equations (42)-(45) use seconds, while the signal clock uses ticks.
+    long=distance>=da+dd
+    cruise=(distance-da-dd)/limit+(limit-v)/accel+(limit-passing)/decel
+    near=distance/np.where(cav,8.,np.maximum(7.5,v))
+    earliest=np.where(long,cruise,near)*TICK
     desc = dict(
         model="NEMA signal and approach-lane scheduling under traffic forecast uncertainty",
         scope="Substantive extension of the deterministic high-level problem (1)-(50). Every forecast uses the original four-approach signal and lane equations. The eight continuous phase durations must agree across forecasts; lane and stop-line arrival decisions use the observed traffic. The objective is the uniform expected sum of vehicular delays and lane changes.",
@@ -31,16 +42,23 @@ def _draw(rng, smoke, medium=False):
         approaches=len(PHASES),
         vehicles_per_approach=n,
         ticks_per_second=TICK,
-        speed_metres_per_second=8,
+        speed_metres_per_second=limit,
+        passing_speed=passing, acceleration=accel, deceleration=decel,
+        average_CAV_speed=8., average_OV_speed=7.5,
+        earliest_time_field="earliest_arrival_ticks",
         min_duration_ticks=MIN_THETA,
         max_duration_ticks=MAX_THETA,
         lost_time_ticks=8,
-        clearance_metres=8,
+        clearance_metres=5.,
+        safety_headway_seconds=.55,
+        lane_change_speed=6.,
         phase_for_lane=(PHASES + 1).tolist(),
         phase_equations="Eight-phase NEMA two-ring barriers. Green phases 1 and 5 at time zero; elapsed green is zero. One movement per receiving gap.",
-        movement="All recorded vehicles travel at the passing and limit speed. OVs keep lane. CAVs may keep lane or enter an adjacent lane satisfying nearest-front and nearest-rear safety. Both lanes continue along the route. No mandatory change or no-change zone is assumed in this instance.",
+        movement="Per-car speed and kinematic bounds use equations (42)-(45). OVs keep lane. CAVs may keep lane or enter an adjacent lane satisfying nearest-front and nearest-rear safety. Both lanes continue along the route. No mandatory change or no-change zone is assumed in this instance.",
     )
-    return desc, dict(distance=distance, home=home, cav=cav, headway=headway)
+    return desc, dict(distance=distance, home=home, cav=cav, headway=headway,
+                      speed=v,acceleration_distance=da,deceleration_distance=np.full_like(v,dd),
+                      earliest_arrival_ticks=earliest)
 
 
 def geometry(d, a):
@@ -55,9 +73,21 @@ def geometry(d, a):
         front = np.maximum.accumulate(np.where(target, dist, -30000), axis=1)
         rear = np.minimum.accumulate(np.where(target, dist, 30000)[:, ::-1], axis=1)[:, ::-1]
         select = ~target
-        safe = (dist.astype("i4") - front >= d["clearance_metres"]) & (
-            rear.astype("i4") - dist >= d["clearance_metres"]
-        )
+        # Only existing neighbors enter (17)-(21). The sentinel distances
+        # dominate any finite stopping requirement for a missing neighbor.
+        rank = np.arange(n,dtype="i2")
+        fi = np.maximum.accumulate(np.where(target,rank,-1),axis=1)
+        ri = np.minimum.accumulate(np.where(target,rank,n)[:,::-1],axis=1)[:,::-1]
+        speed = a["speed"]
+        vf = np.take_along_axis(speed,np.maximum(fi,0),axis=1)
+        vr = np.take_along_axis(speed,np.minimum(ri,n-1),axis=1)
+        dr = d["clearance_metres"]
+        desired = dr+d["safety_headway_seconds"]*speed
+        f_need = np.maximum(desired,dr+(speed**2-vf**2)/(2*d["deceleration"]))
+        r_need = np.maximum(desired,dr+(vr**2-speed**2)/(2*d["deceleration"]))
+        safe = ((speed>=d["lane_change_speed"])
+                & (dist.astype("i4")-front>=f_need)
+                & (rear.astype("i4")-dist>=r_need))
         movable[select] &= safe[select]
         gaps = origin * (n + 1) + np.cumsum(target, axis=1)
         labels[select] = gaps[select]
@@ -66,10 +96,12 @@ def geometry(d, a):
 
 def structure(d, a):
     movable, _ = geometry(d, a)
+    short = a["distance"] < a["acceleration_distance"]+a["deceleration_distance"]
     g = d["approaches"]
     patterns = a["distance"].reshape(d["scenarios"], g, -1)
     lane = a["home"]
     return dict(
+        short_and_long_arrivals=bool(short.any() and (~short).any()),
         heterogeneous_traffic=bool(d["scenarios"] > 1 and np.any(patterns[0] != patterns[1])),
         distinct_arrivals=bool(np.all(np.diff(a["distance"], axis=1) > 0)),
         lane_decisions_in_both_directions=bool(

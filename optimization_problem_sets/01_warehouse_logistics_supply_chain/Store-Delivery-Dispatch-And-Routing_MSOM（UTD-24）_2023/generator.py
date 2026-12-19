@@ -21,24 +21,26 @@ def _draw(rng, smoke, medium=False):
     np.fill_diagonal(travel, 0)
     demands = rng.integers(1, 5, n, dtype=np.int16)
     k = np.arange(K + 1)
-    rates = rng.uniform(0.55, 0.85, h)
-    retention = np.zeros((h, h, K + 1), dtype=np.int16)
+    retention=np.zeros((h,h,K+1),dtype=np.int16)
     for p in range(h):
-        retention[p, p] = k
-        for f in range(p + 1, min(h, p + 6)):
-            retention[p, f] = np.floor(k * np.power(rates[p], f - p)).astype(int)
-    if smoke:
-        for p in range(h - 2):
-            retention[p, p + 2] = np.floor(k * 0.5)
+        # Increasing the number dispatched adds one independent service history.
+        length=np.minimum(h-p,1+rng.geometric(rng.uniform(.26,.62),size=K))
+        if p==0:
+            length[rng.integers(K)]=h
+        for f in range(p,h):
+            retention[p,f,1:]=np.cumsum(length>f-p)
     clock = np.cumsum(rng.integers(10, 23, h))
     occupied = np.sort(rng.integers(1, 3 if smoke else 15, h + 1))[::-1]
     if smoke:
         occupied[:] = 0
-    minimum = np.zeros(h, dtype=np.int16) if smoke else rng.integers(4, 13, h, dtype=np.int16)
-    costs = np.rint(
-        (rng.uniform(125, 300, h) if smoke else rng.uniform(2e5, 7e5, h))[:, None]
-        / (1 + k[None, :]) ** 0.65
-    ).astype(np.int32)
+    minimum=np.zeros(h,dtype=np.int16) if smoke else rng.integers(2,6 if medium else 12,h,dtype=np.int16)
+    # Independently generated discrete marginal savings and dispatch overhead.
+    scale=rng.uniform(125,300,h) if smoke else rng.uniform(2e5,7e5,h)
+    savings=rng.lognormal(0.,1.35,(h,K))
+    savings.sort(axis=1)
+    savings*=scale[:,None]/savings.sum(axis=1,keepdims=True)
+    costs=np.rint(.05*scale[:,None]+np.c_[np.cumsum(savings,axis=1)[:,::-1],np.zeros(h)]
+                  +rng.uniform(.01,.1,(h,1))*scale[:,None]*k/K).astype("i4")
     return dict(
         customers=n,
         periods=h,
@@ -58,11 +60,42 @@ def _draw(rng, smoke, medium=False):
     )
 
 
+def _packing(d,a):
+    n=d["customers"]
+    dist=a["travel"]
+    used=np.zeros(n,dtype=bool)
+    trips=[]
+    for i in np.argsort(-dist[n,:n]):
+        if used[i]:
+            continue
+        load,t=int(a["demand"][i]),int(dist[n,i])
+        used[i]=True
+        while True:
+            available=(~used)&(load+a["demand"]<=d["capacity"])&(t+d["service"]+dist[i,:n]<=d["latest_delivery"])
+            if not available.any():
+                break
+            j=int(np.argmin(np.where(available,dist[i,:n],np.inf)))
+            load+=int(a["demand"][j])
+            t+=int(dist[i,j])+d["service"]
+            used[j]=True
+            i=j
+        trips.append(t+d["service"]+dist[i,n])
+    if len(trips)+a["occupied"][0]>d["fleet"]:
+        return False
+    for p in range(d["periods"]):
+        demand=a["occupied"][p+1]+np.count_nonzero(np.array(trips)>a["clock"][p])
+        demand+=sum(int(a["retention"][j,p,a["minimum"][j]]) for j in range(p+1))
+        if demand>d["fleet"]:
+            return False
+    return True
+
+
 def structure(d, a):
     n = d["customers"]
     q = a["demand"]
     H = d["periods"]
     return dict(
+        reference_dispatch=bool(_packing(d,a)),
         three_stop_capacity=bool(np.sort(q)[:3].sum() <= d["capacity"]),
         directed_routes=bool(np.any(a["travel"] != a["travel"].T)),
         multiple_future_waves=bool(H >= 4),

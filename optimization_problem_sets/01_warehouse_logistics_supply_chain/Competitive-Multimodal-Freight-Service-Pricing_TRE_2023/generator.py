@@ -13,9 +13,9 @@ def _draw(rng, smoke, medium=False):
         (4, 1, 2, 2, 1) if smoke else (480, 2, 4, 5, 2) if medium else (26000, 4, 8, 10, 3)
     )
     nfreq = 2 if smoke else 3
-    sizes = (no * na, na * nb, nb * nd)
+    sizes = (no * na, na * nb, nb * nd, no * nd, na * nd, 1)
     ne = sum(sizes)
-    # Every OD has exactly na*nb simple paths on the supplied four-layer DAG.
+    # Add bypasses and one lateral transfer between distinct first hubs.
     origin = rng.integers(no, size=n)
     destination = rng.integers(nd, size=n)
     q = rng.uniform(1.2, 6.5, n)
@@ -36,6 +36,7 @@ def _draw(rng, smoke, medium=False):
     risk = np.choose(mode, [0.0, 0.34, 0.6]) * travel * rng.uniform(0.72, 1.23, ne)
     # Quantities per departure come from available representative fleet sizes.
     baseline = np.concatenate([np.full(size, q.sum() / size) for size in sizes])
+    baseline[sum(sizes[:3]):] *= .25
     capacity = baseline * rng.uniform(0.66, 1.32, ne) / grids[:, -1]
     fixed = baseline * rng.uniform(0.8, 3.9, ne) / grids[:, -1]
     vot = rng.uniform(0.54, 1.77, n)
@@ -44,20 +45,33 @@ def _draw(rng, smoke, medium=False):
     competing = rng.random(n) < 0.68
     competitor = rng.uniform(75, 142, n)
     deadline = rng.uniform(44, 81, n)
-    paths = np.zeros((no, nd, na * nb, 3), dtype=np.int32)
+    first,second = rng.choice(na,2,replace=False)
+    count = na*nb + 1 + na + nb + 1
+    paths = np.full((no,nd,count,4),-1,dtype=np.int32)
+    direct = sum(sizes[:3])
+    skip = direct+sizes[3]
+    # Longer hauls make the express bypass more expensive per departure.
+    travel[direct:ne-1] *= 1.6
+    unit_cost[direct:ne-1] *= 2.2
+    risk[direct:ne-1] *= 1.6
     for src in range(no):
         for dst in range(nd):
-            paths[src, dst] = [
-                (src * na + i, sizes[0] + i * nb + j, sizes[0] + sizes[1] + j * nd + dst)
-                for i in range(na)
-                for j in range(nb)
-            ]
-    # Mode changes incur finite transfer times/cost at each terminal.
-    changes = np.sum(mode[paths[..., :-1]] != mode[paths[..., 1:]], axis=-1)
+            routes=[(direct+src*nd+dst,)]
+            for i in range(na):
+                routes.append((src*na+i,skip+i*nd+dst))
+                for j in range(nb):
+                    routes.append((src*na+i,sizes[0]+i*nb+j,sizes[0]+sizes[1]+j*nd+dst))
+            routes.append((src*na+first,ne-1,skip+second*nd+dst))
+            for j in range(nb):
+                routes.append((src*na+first,ne-1,sizes[0]+second*nb+j,sizes[0]+sizes[1]+j*nd+dst))
+            for k,route in enumerate(routes):
+                paths[src,dst,k,:len(route)]=route
+    changes = np.sum((mode[paths[..., :-1]] != mode[paths[..., 1:]]) & (paths[...,1:]>=0),axis=-1)
     a = dict(
         origin=origin,
         destination=destination,
         paths=paths,
+        path_length=(paths>=0).sum(axis=-1),
         travel=travel,
         mode=mode,
         tariff=unit_cost,
@@ -94,9 +108,11 @@ def _draw(rng, smoke, medium=False):
 def market(d, a):
     paths = a["paths"][a["origin"], a["destination"]]
     wait = np.where(a["mode"][:, None] == 0, 0.0, d["period"] / (2 * a["grids"]))
-    base = a["travel"][paths].sum(axis=2) + a["transfer_time"][a["origin"], a["destination"]]
-    unreliable = a["unreliable"][paths].sum(axis=2)
-    tariff = a["tariff"][paths].sum(axis=2) + a["transfer_tariff"][a["origin"], a["destination"]]
+    def total(x):
+        return np.where(paths>=0,x[paths],0.).sum(axis=2)
+    base = total(a["travel"]) + a["transfer_time"][a["origin"], a["destination"]]
+    unreliable = total(a["unreliable"])
+    tariff = total(a["tariff"]) + a["transfer_tariff"][a["origin"], a["destination"]]
     reservation = np.where(a["competing"], np.minimum(a["outside"], a["competitor"]), a["outside"])
     # Positive carrier flow requires both on-time delivery and a nonnegative
     # price at the cheapest competing/outside generalized cost.
@@ -104,8 +120,8 @@ def market(d, a):
         a["deadline"][:, None] - base,
         (reservation[:, None] - a["vor"][:, None] * unreliable) / a["vot"][:, None] - base,
     )
-    low = wait.min(axis=1)[paths].sum(axis=2)
-    high = wait.max(axis=1)[paths].sum(axis=2)
+    low = total(wait.min(axis=1))
+    high = total(wait.max(axis=1))
     k, l = (z.astype(np.int32) for z in np.nonzero(low <= maxwait))
     arcs = paths[k, l]
     ceilings = maxwait[k, l]
@@ -130,7 +146,7 @@ def structure(d, a):
         all_shipments_have_unique_customer_economics=bool(
             len(np.unique(profiles, axis=0)) == d["orders"]
         ),
-        jointly_competing_paths=bool(np.any(count >= 2) and np.max(np.bincount(arcs.ravel())) > 1),
+        jointly_competing_paths=bool(np.any(count >= 2) and np.max(np.bincount(arcs[arcs>=0])) > 1),
         frequency_changes_deliverability=bool(
             len(gate) > 0 and np.any(wait.max(axis=1) > wait.min(axis=1))
         ),

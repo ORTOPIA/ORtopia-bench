@@ -19,24 +19,25 @@ def _draw(rng, smoke, medium=False):
     merchants = rng.uniform(0, 16, (orders, 2))
     recipients = rng.uniform(0, 16, (orders, 2))
     hubs = rng.uniform(0, 16, (stations, 2))
-    pickup = np.argsort(dist(merchants[:, None], hubs[None, :]), axis=1)[:, :2]
+    k = 3 if smoke else 4 if medium else 5
+    pickup = np.argsort(dist(merchants[:, None], hubs[None, :]), axis=1)[:, :k]
     drop_dist = dist(recipients[:, None], hubs[None, :])
     np.put_along_axis(drop_dist, pickup, np.inf, axis=1)
-    drop = np.argsort(drop_dist, axis=1)[:, :2]
-    start = np.vstack((np.repeat(merchants, 2, axis=0), hubs[drop.ravel()]))
-    end = np.vstack((hubs[pickup.ravel()], np.repeat(recipients, 2, axis=0)))
+    drop = np.argsort(drop_dist, axis=1)[:, :k]
+    start = np.vstack((np.repeat(merchants, k, axis=0), hubs[drop.ravel()]))
+    end = np.vstack((hubs[pickup.ravel()], np.repeat(recipients, k, axis=0)))
     depot = rng.uniform(0, 16, (riders, 2))
     finish = rng.uniform(0, 16, (riders, 2))
     launch = rng.uniform(0, 16, (drones, 2))
-    service = 2 + rng.uniform(0.7, 1.4, 4 * orders) + 1.30 * dist(start, end)
-    # Each order's two station options share the customer's completion deadline.
+    service = 2 + rng.uniform(0.7, 1.4, 2 * k * orders) + 1.30 * dist(start, end)
+    # Each order's station options share the customer's completion deadline.
     deadline = rng.uniform(52, 96, orders)
     # The first stage permits different pickup cutoffs as merchants close.
     latest = np.r_[
-        np.repeat(rng.uniform(26, 51, orders), 2), np.repeat(deadline, 2) - service[2 * orders :]
+        np.repeat(rng.uniform(26, 51, orders), k), np.repeat(deadline, k) - service[k * orders :]
     ]
     labor_time = 1.30 * dist(end[:, None, :], start[None, :, :])
-    reposition = 0.63 * dist(launch[:, None, :], end[None, : 2 * orders, :])
+    reposition = 0.63 * dist(launch[:, None, :], end[None, : k * orders, :])
     flights = 0.9 + 0.63 * dist(hubs[pickup][:, :, None, :], hubs[drop][:, None, :, :])
     a = dict(
         order_value=rng.uniform(55, 119, orders),
@@ -64,7 +65,7 @@ def _draw(rng, smoke, medium=False):
             orders=orders,
             riders=riders,
             drones=drones,
-            alternatives=2,
+            alternatives=k,
             model="M1 with aggregated equal-clock edge activation; terminal clocks and travel accounts substituted exactly",
         ),
         a,
@@ -73,28 +74,30 @@ def _draw(rng, smoke, medium=False):
 
 def network(d, a):
     o = d["orders"]
-    p = 2 * o
+    k = d["alternatives"]
+    p = k * o
     t = 2 * p
-    owner = np.tile(np.repeat(np.arange(o), 2), 2)
+    owner = np.tile(np.repeat(np.arange(o), k), 2)
     task = np.arange(t)
-    # Two alternatives of the same type cannot both be chosen; within the
+    # Different alternatives of the same type cannot both be chosen; within the
     # same order the only permitted chronological dependency is pickup then delivery.
     possible = (owner[:, None] != owner[None, :]) | ((task[:, None] < p) & (task[None, :] >= p))
     # Earliest direct arrival in a metric is a valid lower bound for any route prefix.
     earliest = np.min(a["courier_release"][:, None] + a["first"], axis=0)
     possible &= earliest[:, None] + a["service"][:, None] + a["empty"] <= a["latest"][None, :] + 1e-9
     u, v = (x.astype("int32") for x in np.nonzero(possible))
-    pair_p = np.repeat(np.arange(p, dtype="int32"), 2)
-    pair_l = p + np.repeat(np.arange(o, dtype="int32") * 2, 4) + np.tile([0, 1], 2 * o)
+    pair_p = np.repeat(np.arange(p, dtype="int32"), k)
+    pair_l = p + np.repeat(np.arange(o, dtype="int32") * k, k*k) + np.tile(np.arange(k,dtype="int32"), k * o)
     return u, v, pair_p, pair_l
 
 
 def structure(d, a):
     o = d["orders"]
+    k=d["alternatives"]
     u, v, p, l = network(d, a)
     length = a["reposition"][:, p] + a["flight"]
     checks = dict(
-        two_pickup_and_two_drop_stations=bool(
+        multiple_pickup_and_drop_stations=bool(
             np.all(np.diff(a["pickup_station"], axis=1) != 0)
             and np.all(np.diff(a["drop_station"], axis=1) != 0)
         ),
@@ -108,7 +111,7 @@ def structure(d, a):
             np.any(length < a["drone_limit"][:, None]) and np.any(length > a["drone_limit"][:, None])
         ),
         cross_order_sequences=bool(
-            np.any((u < 2 * o) & (v < 2 * o)) and np.any((u >= 2 * o) & (v < 2 * o))
+            np.any((u < k * o) & (v < k * o)) and np.any((u >= k * o) & (v < k * o))
         ),
         different_costs_and_duty_budgets=bool(
             np.ptp(a["courier_cost"]) > 0 and np.ptp(a["courier_limit"]) > 0

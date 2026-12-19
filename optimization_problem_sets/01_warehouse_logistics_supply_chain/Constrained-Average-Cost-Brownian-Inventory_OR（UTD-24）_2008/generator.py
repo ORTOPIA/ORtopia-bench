@@ -1,49 +1,196 @@
-"""Rebuild the Brownian inputs and the finite grid of feasible stationary policies."""
-import argparse
-from decimal import Decimal
+"""Sample Brownian and cost parameters and calibrate continuous capacity and impulse limits."""
+
 from fractions import Fraction
-import importlib.util
-import json
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-LEVELS = {'small':6, 'medium':23, 'large':105}
-THRESHOLDS = {'small':100, 'medium':10_000, 'large':1_000_000}
+import math
+import random
 
 
-def generate(seed, directory, case=None):
-    spec=importlib.util.spec_from_file_location('brownian_original_generator',HERE/'solver_code/methods/design.py')
-    base=importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(base)
-    for offset,(tier,ordinal,active) in enumerate(base.PLAN):
-        if case is not None and case!=f'{tier}_{ordinal:02d}':
-            continue
-        row=base.build(tier,ordinal,active,seed+offset)
-        M,u,d=(Fraction(str(row[name])) for name in ('M','u','d'))
-        n=LEVELS[tier]
-        N=sum(n if u*i+d*j<M*n else 1 if u*i+d*j==M*n else 0
-              for i in range(1,n+1) for j in range(1,n+1))
-        if min(2*N,N+1)<=THRESHOLDS[tier]:
-            raise ValueError(f'The chosen grid does not meet the required size: {tier}')
-        row['metadata'].update(size_axis='inventory control-band grid resolution',original_continuous_decisions=3)
-        row['grid']={'levels':n, 'distinct_feasible_policies':N, 'occupation_variables':2*N,
-                     'structural_equalities':N+1, 'matrix_nonzeros':4*N,
-                     'strict_size_threshold':THRESHOLDS[tier],
-                     'coordinates':'q=u*i/n, s=d*j/n (1<=i,j<=n); discard q+s>M; '
-                                   'Delta=(M-q-s)*k/(n-1), 0<=k<n; use k=0 only if q+s=M; Q=q+Delta, S=Q+s'}
-        target=(directory if case else directory/tier/f'I{ordinal:03d}')/'instance.json'
-        target.parent.mkdir(parents=True,exist_ok=True)
-        text=json.dumps(row,ensure_ascii=False,indent=2)
-        # Fixed byte encoding reproduces the released raw SHA on every platform.
-        target.write_bytes((text+'\n').replace('\n','\r\n').encode('utf8'))
-    if case is not None and not any(f'{tier}_{index:02d}'==case for tier,index,_ in base.PLAN):
-        raise ValueError(f'Unknown case {case}')
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
 
 
-if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--seed',type=int,default=20260727)
-    parser.add_argument('--case',help='For example small_01. Without this flag regenerate the full tier tree.')
-    parser.add_argument('--output','--output-dir',type=Path,required=True)
-    opts=parser.parse_args()
-    generate(opts.seed,opts.output,opts.case)
+PLAN = (
+    ('small', 1, ('M', 'u')),
+    ('small', 2, ('d',)),
+    ('small', 3, ('u',)),
+    ('medium', 1, ('M',)),
+    ('medium', 2, ('u', 'd')),
+    ('medium', 3, ()),
+    ('medium', 4, ('M', 'u', 'd')),
+    ('large', 1, ('M', 'd')),
+    ('large', 2, ('u', 'd')),
+    ('large', 3, ('M', 'u')),
+)
+
+
+DRIFT_SIGN = {'small': -1, 'medium': 0, 'large': 1}
+
+
+RANGES = {
+    'sigma_squared': (1.4, 2.1), 'K': (0.75, 2.30), 'L': (0.55, 1.80),
+    'k': (0.15, 0.55), 'ell': (0.18, 0.60), 'h': (0.75, 1.60),
+}
+
+
+DRIFT_MAGNITUDE = (0.25, 0.44)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def derived(p):
+    result = {'beta': 2.0 * p['mu'] / p['sigma_squared']}
+    if p['mu'] == 0:
+        result['sigma_2'] = p['sigma_squared']
+    return result
+
+
+def band(q, Q, S):
+    return {'q': q, 'Q': Q, 'S': S, 's': S - Q, 'Delta': Q - q}
+
+
+def increasing_root(function, target):
+    """Bracket the positive root of an increasing function with f(0)=0."""
+    lo, hi = 0.0, 1.0
+    while function(hi) < target:
+        hi *= 2.0
+        require(hi <= 64.0, 'Root outside the generator planning range')
+    for _ in range(64):
+        mid = (lo + hi) / 2.0
+        if mid == lo or mid == hi:
+            break
+        if function(mid) < target:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2.0
+
+
+def section7_reference(p, prices):
+    """Forward evaluation from costs, diffusion data and chosen shadow prices.
+
+    Complementarity permits replacing tau*d by tau*s and eta*u by eta*q.
+    For fixed multipliers this makes the three equations triangular. No cost
+    or diffusion coefficient is recovered from band coordinates.
+    """
+    lam, eta, tau = (prices[k] for k in ('M', 'u', 'd'))
+    mu, v, h = p['mu'], p['sigma_squared'], p['h']
+    c = p['k'] + eta + p['ell'] + tau
+    if mu == 0:
+        rate = h / v
+        s = increasing_root(lambda x: rate * x**3 / 6 + (lam / 2 + tau) * x, p['L'])
+        gap = increasing_root(lambda x: x * (rate * (x + s) + lam / s), c)
+        q = increasing_root(lambda x: x*x * (rate * (x/3 + gap + s/2) + lam/(2*s))
+                            + eta*x, p['K'])
+    else:
+        beta = p['derived']['beta']
+        t = abs(beta)
+
+        def decrease_cost(x):
+            # The holding term is even in the sign of drift. The multiplier
+            # term uses the signed beta, as required by (78).
+            holding = h*x/abs(mu) * (x * (0.5 + 1/math.expm1(t*x)) - 1/t)
+            capacity = lam * (x / (-math.expm1(-beta*x)) - 1/beta)
+            return holding + capacity + tau*x
+
+        s = increasing_root(decrease_cost, p['L'])
+        W = (h*s + mu*lam) / (-math.expm1(-beta*s))
+        gap = increasing_root(lambda x: (W*math.expm1(beta*x) - h*x)/mu, c)
+        Wd = W * math.exp(beta*gap)
+        q = increasing_root(lambda x: (Wd * (math.expm1(beta*x)/beta - x)
+                                       - h*x*x/2)/mu + eta*x, p['K'])
+    result = band(q, q + gap, q + gap + s)
+    require(result['q'] > 0 and result['s'] > 0 and result['Delta'] >= 0,
+            'Reference violates the band domain')
+    return result
+
+
+def calibrate_limits(ref, prices, rng):
+    q, s, S = ref['q'], ref['s'], ref['S']
+    M = S if prices['M'] else S * (1 + rng.uniform(0.04, 0.16))
+    u = q if prices['u'] else q + rng.uniform(0.07, 0.24) * min(q, S-q)
+    d = s if prices['d'] else s + rng.uniform(0.06, 0.20) * min(s, S-s)
+    require(0 < u < M and 0 < d < M, 'A generated jump cap is redundant with capacity')
+    return {'M': M, 'u': u, 'd': d}
+
+
+def primal_trace(p, b, expected_violation=None):
+    q, Q, S, s = (b[k] for k in ('q', 'Q', 'S', 's'))
+    slack = {'q_positive': q, 'reset_order': Q-q, 's_positive': s,
+             'M': p['M']-S, 'u': p['u']-q, 'd': p['d']-s}
+    violations = {k for k, x in slack.items() if x < 0 or
+                  (k in ('q_positive', 's_positive') and x == 0)}
+    expected = set() if expected_violation is None else {expected_violation}
+    require(violations == expected, f'Unexpected violated primal rows: {violations}')
+    scales = {'q_positive': p['u'], 'reset_order': p['M'], 's_positive': p['d'],
+              'M': p['M'], 'u': p['u'], 'd': p['d']}
+    normal = {k: x/scales[k] for k, x in slack.items()}
+    return {'slack': slack, 'normalized_slack': normal,
+            'active_closed_rows': [k for k in ('reset_order', 'M', 'u', 'd') if slack[k] == 0]}
+
+
+def alternatives(p):
+    M, u, d = (p[k] for k in ('M', 'u', 'd'))
+    s = d/2
+    Q = M-s/2
+    over_M = band(u/3, Q, Q+s)
+    q = (u+M)/2
+    over_u = band(q, q, q + min(d, M-q)/2)
+    s = (d+M)/2
+    q = min(u, M-s)/2
+    over_d = band(q, q, q+s)
+    result = {}
+    for key, b in [('M', over_M), ('u', over_u), ('d', over_d)]:
+        trace = primal_trace(p, b, expected_violation=key)
+        result[key] = {'band': b, 'six_row_slacks': trace['slack'],
+                       'violation_in_inventory_units': -trace['slack'][key]}
+    return result
+
+
+def build(tier, index, active, seed):
+    rng = random.Random(str(seed))
+    data = {key: rng.uniform(*bounds) for key, bounds in RANGES.items()}
+    sign = DRIFT_SIGN[tier]
+    data['mu'] = sign*rng.uniform(*DRIFT_MAGNITUDE) if sign else 0.0
+    data['derived'] = derived(data)
+    unit = data['k'] + data['ell']
+    prices = {k: unit*rng.uniform(0.35, 0.85) if k in active else 0.0
+              for k in ('M', 'u', 'd')}
+    design = section7_reference(data, prices)
+    data.update(calibrate_limits(design, prices, rng))
+    # Test the decimal data exactly as a downstream JSON reader receives it.
+    limits = {k: Fraction(str(data[k])) for k in ('M','u','d')}
+    q0, Q0, S0 = (Fraction(str(design[k])) for k in ('q','Q','S'))
+    q, S = min(q0, limits['u']), min(S0, limits['M'])
+    Q = max(q, Q0, S - limits['d'])
+    require(0 < q <= Q < S <= limits['M'] and q <= limits['u']
+            and S-Q <= limits['d'], 'The calibrated decimal instance lacks its design witness')
+    alternatives(data)  # Each cap can be violated while satisfying the other five rows.
+    return dict(metadata={'instance_id': f'{tier}_{index:02d}', 'size': tier, 'seed': seed,
+                          'size_axis': 'drift sign', 'original_decisions': 3,
+                          'original_primal_inequalities': 6, 'origin': 'synthetic'}, **data)
+
+
+def generate(seed, scale="large"):
+    name,j,active=next(t for t in PLAN if t[:2]==(scale,slot(seed,scale)+1))
+    d=build(scale,j,active,seed)
+    d.update(domain='continuous',bands='0<q<=Q<S<=M, q<=u, S-Q<=d')
+    return d,{}
+
+
+PROBLEM = "P0523"
+RETIRED_OPTIONS = {}
+
+
+if __name__ == "__main__":
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

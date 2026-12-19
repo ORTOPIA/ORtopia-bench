@@ -9,16 +9,15 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    n, l, h = (5, 2, 3) if smoke else (100, 3, 21) if medium else (1010, 3, 143)
+    n, l, h = (8, 3, 5) if smoke else (100, 3, 21) if medium else (1010, 3, 143)
     sites = rng.uniform(0.12, 0.88, (l + 1, 2))
     sites[0] = [0.51, 0.48]
     homes = rng.uniform(0, 1, (n, 2))
     personal = rng.uniform(0, 1, (h, 2))
-    # No pickup customer selects the last locker a priori. The business can
-    # open that locker for local fleet distribution if its replenishment pays.
-    origin = np.argmin(np.linalg.norm(personal[:, None, :] - sites[None, :-1, :], axis=2), axis=1)
-    if smoke:
-        origin = np.array([0, 1, 0], dtype=int)
+    optional = int(rng.integers(1,l+1))
+    active = np.delete(np.arange(l+1),optional)
+    origin = active[np.argmin(np.linalg.norm(personal[:, None, :] - sites[None, active, :], axis=2), axis=1)]
+    origin[:len(active)]=rng.permutation(active)
     demand = rng.integers(1, 5, n)
     own = rng.integers(1, 3, h)
     from_pickup = np.linalg.norm(homes[None, :, :] - sites[origin, None, :], axis=2)
@@ -36,7 +35,8 @@ def _draw(rng, smoke, medium=False):
     compulsory = np.bincount(origin, weights=own, minlength=l + 1)[1:].astype(int)
     extra = np.maximum(4, np.ceil(demand.sum() * rng.uniform(0.17, 0.26, l))).astype(int)
     room = compulsory + extra
-    Qs = int(max(max(room), 5) if smoke else np.ceil(max(room) * 1.38))
+    Qs = int(max(compulsory.sum(),np.ceil(room.max()*.82),5))
+    room[optional-1]=max(room[optional-1],Qs+1)
     limits = rng.integers(5, 12, l + 1) if smoke else rng.integers(17, 39, l + 1)
     return dict(
         customers=n,

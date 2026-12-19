@@ -1,129 +1,112 @@
-#!/usr/bin/env python3
-"""P0019 · 乘客耐心尚未揭示时的实时网约车推荐
-
-Generate checked inputs with --scale large --seed 42 --out NEW_DIRECTORY.
-The --suite and one-case commands use the same mathematical construction.
-"""
+"""Full law and on-demand policy replay for the continuous-time matching process."""
 from __future__ import annotations
+import importlib.util
+from pathlib import Path
 import numpy as np
 
-PICKUP = ((2, 4), (1, 5), (5, 1), (3, 4))
+PROBLEM="P0019"
+EXTENSION=False
+SCOPE="All nonanticipating matching rules on [0,T]. No path tree, branching restriction, arrival cap or clock discretization."
+DIFFERENCE="Known piecewise-constant rate functions, independent marked Poisson primitives and heterogeneous continuous patience distributions."
+RETIRED_OPTIONS={}
 
-WEIGHTS = ((5, 5), (9, 1), (1, 8), (3, 6))
+def _draw(rng,small,medium=False):
+    n,j,h=(3,4,7) if small else (6,10,20) if medium else (12,24,64)
+    windows=rng.uniform(.7,1.65,h)
+    edges=np.r_[0.,np.cumsum(windows)]
+    # Rates apply to calendar intervals, independent of the passenger count.
+    trend=rng.uniform(.55,1.45,(h,1))
+    supply=rng.uniform(.55,2.8,(h,n))*trend
+    riders=rng.uniform(.4,2.25,(h,j))*trend*n/j
+    rates=rng.uniform(.06,.42,(h,n))
+    initial=rng.uniform(.9,2.2,n)
+    pickup=rng.uniform(.55,6.8,(h,j,n))
+    benefit=rng.uniform(1.,10.,(j,n))
+    patience=rng.uniform(1.4,5.3,(h,j))
+    return dict(horizon=float(edges[-1]),blocks=h,driver_classes=n,rider_classes=j,
+                initial_law="Independent Poisson counts with initial_mean.",
+                patience_law="Independent unit exponential mark for each passenger. At period m multiply by patience_mean[m,j].",
+                event_law="Piecewise constant on [edge[m],edge[m+1]); extend final values beyond T. Separate independent unit-rate Poisson drivers per primitive.",
+                action="At each passenger arrival return 0 to reject or 1..N for an available driver. Passenger indices in callback are zero-based."),dict(
+                edge=edges,arrival_rate=supply,passenger_rate=riders,theta=rates,initial_mean=initial,
+                pickup=pickup,weights=benefit,patience_mean=patience)
 
+def structure(d,a):
+    n,j,h=d['driver_classes'],d['rider_classes'],d['blocks']
+    return dict(positive=np.all([np.min(a[k])>0 for k in ('arrival_rate','passenger_rate','theta','patience_mean','initial_mean')]),
+        timing=a['edge'][0]==0 and np.all(np.diff(a['edge'])>0) and a['edge'][-1]==d['horizon'],
+        shape=a['pickup'].shape==(h,j,n) and a['weights'].shape==(j,n),
+        rival_preference=np.unique(a['weights'].argmax(axis=1)).size>1)
 
-def _draw(rng, small, medium=False):
-    depth, roots = (4, 2) if small else (10, 4) if medium else (17, 8)
-    n = roots * (2**depth - 1)
-    weights = np.asarray(WEIGHTS, "i2")
-    pickup = np.asarray(PICKUP, "f8")
-    days = np.arange(depth)[:, None]
-    lam = 0.9 + 0.75 * (1 + np.sin(0.57 * days + np.array([1.5, 4.3])))
-    mu = 0.2 + 0.37 * (1 + np.cos(0.33 * days + np.array([1.1, 3.4, 5.3, 0.1])))
-    theta = np.array([0.12, 0.19])
-    root_q = np.ones((roots, 2), dtype="i2")
-    root_rate = rng.exponential(1.0, (roots, 2, 512)).cumsum(axis=-1)
-    # Every finite clock is used only below this hard integrated exposure envelope.
-    assert root_rate[:, :, -1].min() > theta.max() * depth * (depth + 1)
-    at = np.empty((n, 2))
-    clock = np.empty(n)
-    rider = np.empty(n, "u1")
-    mode = np.empty(n, "u1")
-    for t in range(depth):
-        width = roots << t
-        start = width - roots
-        sl = slice(start, start + width)
-        # Stratify to exactly one passenger and at most one driver of each type
-        # in each sampling window. These are finite paths of the original
-        # Poisson processes, not a replacement probability law for objective (6).
-        exists = rng.random((width, 2)) < lam[t] / (1 + lam[t])
-        at[sl] = np.where(exists, t + rng.uniform(0.04, 0.41, (width, 2)), -1.0)
-        clock[sl] = t + rng.uniform(0.52, 0.89, width)
-        rider[sl] = rng.choice(4, width, p=mu[t] / mu[t].sum())
-        mode[sl] = rng.integers(0, 2, width)
-    at[:roots] = -1.0
-    rider[:roots] = 0
-    return dict(
-        depth=depth,
-        roots=roots,
-        decision_nodes=n,
-        leaf_paths=roots * 2**depth,
-        recommendation_variables=2 * n,
-        physical_constraints=3 * n,
-        scope="Finite branching diagnostic of the original continuous-time pathwise model. Per node two recommend-or-reject indicators, one at-most-one row and two real-type availability rows. Each leaf is a possible exogenous arrival history. These counts describe the finite path formulation. The underlying paper problem includes all nonanticipating policies on a continuous sample space.",
-        sampling="Positive-probability support stratification: each window contains one passenger and at most one arrival per driver type, branch after recommendation on hidden low/high patience. Each root has independent fixed unit-Poisson abandonment clocks, reused across all policies and continuations of that root. No distributional performance or expected-case optimality is inferred from these leaves.",
-        departure="Evaluate the original common unit-rate Poisson process at the integrated state-dependent hazard; a different policy may induce different actual departure times on the same primitive path.",
-    ), dict(
-        passenger_time=clock,
-        arrival_time=at,
-        rider=rider,
-        left_patience=mode,
-        patience=np.array([2.0, 7.0]),
-        patience_probability=np.array([0.4, 0.6]),
-        weights=weights,
-        pickup=pickup,
-        arrival_rate=lam,
-        passenger_rate=mu,
-        theta=theta,
-        initial_count=root_q,
-        poisson_threshold=root_rate,
-    )
+def generate_oracle(rng,d,a):
+    return dict(entropy=rng.integers(0,2**32,8,dtype=np.uint32))
 
-
-def structure(d, a):
-    roots, depth = d["roots"], d["depth"]
-    alive = a["poisson_threshold"][:, :, 0] > a["passenger_time"][:roots, None] * a["theta"]
-    choices = np.bincount(a["rider"], minlength=len(a["weights"])) > 0
-    benefit = a["weights"][choices]
-    tolerance = a["patience"]
-    pickup = a["pickup"][choices]
-    return dict(
-        shared_decisions_before_branching=bool(depth >= 2 and len(a["rider"]) == roots * (2**depth - 1)),
-        two_eligible_classes_at_a_common_root=bool(
-            np.any(np.all(alive & (a["initial_count"] > 0), axis=1))
-        ),
-        rival_driver_preferences=bool(
-            np.any(benefit[:, 0] > benefit[:, 1]) and np.any(benefit[:, 1] > benefit[:, 0])
-        ),
-        acceptance_varies_with_patience=bool(
-            np.all(a["patience_probability"] > 0)
-            and np.any((pickup > tolerance.min()) & (pickup <= tolerance.max()))
-        ),
-        heterogeneous_departures=bool(np.ptp(a["theta"]) > 0 and np.all(a["theta"] > 0)),
-        complete_abandonment_clocks=bool(
-            a["poisson_threshold"][:, :, -1].min() > a["theta"].max() * depth * (depth + 1)
-        ),
-    )
-
-
-PROBLEM = "P0019"
-EXTENSION = False
-SCOPE = "Finite branching diagnostic of the original continuous-time pathwise model. Per node two recommend-or-reject indicators, one at-most-one row and two real-type availability rows. Each leaf is a possible exogenous arrival history. These counts describe the finite path formulation. The underlying paper problem includes all nonanticipating policies on a continuous sample space."
-DIFFERENCE = ""
-RETIRED_OPTIONS = {"--zones": "1", "--passengers-per-zone": "1000003", "--periods": "1"}
-
+def replay(d,a,entropy,replicate,policy):
+    """Generate one fresh path for any replicate >=0. Same key recouples all
+    primitives under competing policies, including the time-changed departures.
+    The policy sees a read-only prefix of past events and current pre-match queue.
+    A past passenger record contains its mark after the decision, never before.
+    """
+    n,j=d['driver_classes'],d['rider_classes']
+    key=np.random.SeedSequence(list(map(int,entropy)),spawn_key=(int(replicate),))
+    rs=[np.random.default_rng(k) for k in key.spawn(2*n+2*j+1)]
+    initial=rs[-1].poisson(a['initial_mean'])
+    q=initial.copy()
+    count=np.zeros(2*n+j,dtype=np.int64)
+    matches=np.zeros((j,n),dtype=np.int64)
+    gap=np.array([g.exponential() for g in rs[:2*n+j]])
+    history=[]
+    for m,start in enumerate(a['edge'][:-1]):
+        t=start
+        stop=a['edge'][m+1]
+        r=np.r_[a['arrival_rate'][m],a['passenger_rate'][m],np.zeros(n)]
+        while t<stop:
+            r[n+j:]=a['theta'][m]*q
+            dt=np.divide(gap,r,out=np.full_like(gap,np.inf),where=r>0)
+            k=int(dt.argmin())
+            if dt[k]>=stop-t:
+                gap=np.maximum(0.,gap-r*(stop-t))
+                break
+            t+=dt[k]
+            gap=np.maximum(0.,gap-r*dt[k])
+            gap[k]=rs[k].exponential()
+            count[k]+=1
+            if k<n:
+                q[k]+=1
+                history.append((float(t),"arrival",k))
+            elif k>=n+j:
+                i=k-n-j
+                q[i]-=1
+                history.append((float(t),"departure",i))
+            else:
+                b=k-n
+                action=policy(float(t),m,b,tuple(map(int,q)),tuple(history))
+                if not isinstance(action,(int,np.integer)) or not 0<=action<=n or (action and q[action-1]==0):
+                    raise ValueError("Infeasible recommendation")
+                mark=rs[2*n+j+b].exponential()
+                accepted=bool(action and mark*a['patience_mean'][m,b]>=a['pickup'][m,b,action-1])
+                if accepted:
+                    matches[b,action-1]+=1
+                    q[action-1]-=1
+                history.append((float(t),"passenger",b,int(action),float(mark),accepted))
+            if np.any(q<0):raise ArithmeticError("negative queue")
+    if not np.array_equal(q,initial+count[:n]-count[n+j:]-matches.sum(axis=0)):
+        raise ArithmeticError("queue balance")
+    return dict(history=history,initial=initial,final=q,drivers=count[:n],passengers=count[n:n+j],
+                departures=count[n+j:],matches=matches,reward=float(np.sum(a['weights']*matches)))
 
 def _shared():
-    import importlib.util
-    from pathlib import Path
-
-    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
-    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
-    shared = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(shared)
-    return shared
-
+    path=Path(__file__).resolve().parents[3]/"tools/generators/structured.py"
+    spec=importlib.util.spec_from_file_location("structured",path)
+    m=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 def _model():
     from types import SimpleNamespace
-
     return SimpleNamespace(**globals())
 
+def generate(seed,scale="large",*,size=None):
+    return _shared().generate(_model(),seed,scale,size=size)
 
-def generate(seed, scale="large", *, size=None):
-    """Generate and validate a fresh input. Returns the description and its numeric arrays."""
-    return _shared().generate(_model(), seed, scale, size=size)
-
-
-if __name__ == "__main__":
-    _shared().main(_model())
+if __name__=="__main__":_shared().main(_model())

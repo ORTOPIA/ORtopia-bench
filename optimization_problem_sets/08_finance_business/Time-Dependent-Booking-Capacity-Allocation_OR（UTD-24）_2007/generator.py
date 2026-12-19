@@ -10,7 +10,7 @@ import numpy as np
 
 
 def catalog(rng, small, medium=False):
-    capacity = np.array([2, 2] if small else [2, 3, 3] if medium else [2, 3, 3, 3, 4])
+    capacity = np.array([2, 2, 3] if small else [2, 3, 3] if medium else [2, 3, 3, 3, 4])
     legs = len(capacity)
     periods = 9 if small else 102
     routes = []
@@ -24,6 +24,13 @@ def catalog(rng, small, medium=False):
             route = np.zeros(legs, dtype=int)
             route[(start + np.arange(length)) % legs] = 1
             routes.append(route)
+    # Multi-seat and nonlocal resource bundles.
+    cvec=capacity
+    routes.extend([np.full(len(cvec),2,dtype=int)])
+    for _ in range(len(cvec)*2):
+        use=rng.integers(0,cvec+1)
+        if np.count_nonzero(use)>=2 and not any(np.array_equal(use,x) for x in routes):
+            routes.append(use)
     incidence = np.array(routes)
     n = len(routes)
     fare = np.sqrt(incidence.sum(axis=1)) * rng.uniform(68, 181, n)
@@ -44,11 +51,7 @@ def catalog(rng, small, medium=False):
 
 def _draw(rng, small, medium=False):
     d, a = catalog(rng, small, medium)
-    d.update(
-        model_scope="Exact finite-horizon booking control under full physical inventory-state probability flow",
-        arrival_model="exogenous",
-        paper_difference="Use exact reachable-state booking control. The paper affine approximation supplies an upper bound.",
-    )
+    d["arrival_model"]="exogenous"
     return d, a
 
 

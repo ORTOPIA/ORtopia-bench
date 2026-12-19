@@ -10,7 +10,7 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    S, R, P, U, I = (3, 2, 1, 4, 3) if smoke else (21, 5, 3, 48, 70) if medium else (305, 9, 4, 270, 400)
+    S, R, P, U, I = (4, 2, 2, 5, 4) if smoke else (21, 5, 3, 48, 70) if medium else (305, 9, 4, 270, 400)
     demand = np.zeros((I, U), dtype=np.int16)
     for i in range(I):
         ids = rng.choice(U, size=2 if smoke else int(rng.integers(3, 7)), replace=False)
@@ -42,7 +42,9 @@ def _draw(rng, smoke, medium=False):
 
     def limit(k):
         loads = demand @ k
-        return int(np.ceil(max(loads.max(), loads.sum() / R) * (1.22 if not smoke else 2)))
+        if smoke:
+            return int(max(loads[::2].sum(), loads[1::2].sum()))
+        return int(np.ceil(max(loads.max(), loads.sum() / R) * 1.22))
 
     return dict(
         racks=S,
@@ -66,9 +68,9 @@ def structure(d, a):
         enough_stock=bool(np.all(a["stock"].sum(axis=0) >= a["demand"].sum(axis=0))),
         competing_order_capacity=bool(d["orders"] > d["order_capacity"]),
         production_weight_volume_competition=bool(
-            d["orders"] <= 3
+            d["pickers"] > 1 and d["orders"] <= 4 and all(np.sort(a["demand"] @ a[k])[-2:].sum() > d[k+"_capacity"] for k in ("weight","volume"))
             or (
-                a["demand"].sum(axis=0) @ a["weight"] > d["weight_capacity"]
+                d["orders"] > 4 and a["demand"].sum(axis=0) @ a["weight"] > d["weight_capacity"]
                 and a["demand"].sum(axis=0) @ a["volume"] > d["volume_capacity"]
             )
         ),

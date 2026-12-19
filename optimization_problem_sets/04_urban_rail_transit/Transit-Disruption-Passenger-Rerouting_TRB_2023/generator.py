@@ -14,17 +14,25 @@ def _draw(rng, smoke, medium=False):
     k = len(origin)
     n = periods * k
     xy = rng.uniform(0, 1, (locations, 2))
-    hubs = np.array(rng.choice(locations, size=min(9, locations), replace=False), dtype=np.int32)
-    # Each origin-destination market has a direct option and two distinct
-    # transfer paths. Intermediate stops create exposure to other OD markets.
-    stops = np.empty((k, 2), dtype=np.int32)
+    # Direct travel, several one-stop paths and distinct two-stop paths.
+    alternatives=3 if smoke else 5 if medium else 7
+    routes=alternatives+1
+    hubs=np.arange(locations,dtype="i4")
+    stops=np.empty((k,alternatives),dtype="i4")
+    second_stop=np.full_like(stops,-1)
     for g, (a, b) in enumerate(zip(origin, dest)):
         candidates = hubs[(hubs != a) & (hubs != b)]
         demand = rng.uniform(0.7, 1.4, len(candidates))
         detour = np.linalg.norm(xy[candidates] - xy[a], axis=1) + np.linalg.norm(
             xy[candidates] - xy[b], axis=1
         )
-        stops[g] = candidates[np.argsort(demand * detour)[:2]]
+        order=candidates[np.argsort(demand*detour)]
+        stops[g]=order[:alternatives]
+        # Each path has a different first intermediate. Negative second
+        # entries denote alighting without another transfer.
+        start=rng.integers(1,alternatives)
+        for j in range(start,alternatives):
+            second_stop[g,j]=order[(j+rng.integers(1,len(order)))%len(order)]
     district = (xy[:, 0] >= 0.5).astype(np.int32) + 2 * (xy[:, 1] >= 0.5)
     q = 18
     phase = np.arange(periods)[:, None]
@@ -41,25 +49,26 @@ def _draw(rng, smoke, medium=False):
     values[:, 1] *= np.tile(np.where(origin < dest, 1.0, -1.0), periods)
     values[:, 2] *= rng.choice([-1.0, 1.0], n)
     route_base = 2.3 + np.linalg.norm(xy[origin] - xy[dest], axis=1)
-    beta = route_base[None, :, None] + rng.normal(0, 0.075, (periods, k, 3))
-    risk = rng.uniform(0.35, 1.55, (k, 3))
+    beta = route_base[None, :, None] + rng.normal(0, 0.075, (periods, k, routes))
+    risk = rng.uniform(0.35, 1.55, (k, routes))
     peak = np.r_[rng.uniform(0.5, 1.0, k // 2), rng.uniform(0.55, 1.2, k - k // 2)]
     return dict(
         stations=locations,
         periods=periods,
         factors=q,
-        routes=3,
+        routes=routes,
         rho=2.15,
         local_bound=0.155,
         period_bound=0.057,
         total_upper=0.023,
-        reference_flow="One third of nominal OD demand on each itinerary. Reference base cost equals its beta-weighted sum, so the two fixed reference terms in (31a) cancel.",
-        scope="Frozen (31a),(28g)-(28h),(31c)-(31d) SOCP; sparse route exposure matrix A uses demand on a direct or a two-leg passenger itinerary, with shared origin/destination/period demand innovations in D.",
+        reference_flow="An equal share of nominal OD demand on each itinerary. Reference base cost equals its beta-weighted sum, so the two fixed reference terms in (31a) cancel.",
+        scope="Frozen (31a),(28g)-(28h),(31c)-(31d) SOCP; sparse route exposure matrix A uses demand on a direct, two-leg or three-leg passenger itinerary, with shared origin/destination/period demand innovations in D.",
     ), dict(
         xy=xy,
         origin=origin,
         dest=dest,
         via=stops,
+        second_via=second_stop,
         mean=flow,
         beta=beta,
         factor=loading,
@@ -89,13 +98,13 @@ def structure(d, a):
         nonredundant_period_and_total_bounds=bool(
             0 < d["total_upper"] < d["period_bound"] < d["local_bound"] and h > 1
         ),
-        mixed_nominal_path_preferences=bool(np.unique(np.argmin(a["beta"], axis=2)).size == 3),
+        mixed_nominal_path_preferences=bool(np.unique(np.argmin(a["beta"], axis=2)).size == d["routes"]),
     )
 
 
 PROBLEM = "P0077"
 EXTENSION = False
-SCOPE = "Frozen (31a),(28g)-(28h),(31c)-(31d) SOCP; sparse route exposure matrix A uses demand on a direct or a two-leg passenger itinerary, with shared origin/destination/period demand innovations in D."
+SCOPE = "Frozen (31a),(28g)-(28h),(31c)-(31d) SOCP; sparse route exposure matrix A uses demand on a direct, two-leg or three-leg passenger itinerary, with shared origin/destination/period demand innovations in D."
 DIFFERENCE = ""
 RETIRED_OPTIONS = {"--size": "111114"}
 

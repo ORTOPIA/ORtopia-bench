@@ -1,70 +1,50 @@
-#!/usr/bin/env python3
-"""P0473 · 考虑供应商自主定价的消费者补贴期望支出最小化问题
-
-Generate checked inputs with --scale large --seed 42 --out NEW_DIRECTORY.
-The --suite and one-case commands use the same mathematical construction.
-"""
-from __future__ import annotations
+"""Positive nonlinear additive demand, with a separate one-market target and geographic extension."""
 import numpy as np
 
-COUNT = 1000003
+PROBLEM="P0473"
+EXTENSION=True
+SCOPE="Overlapping expected adoption quotas"
+DIFFERENCE=("The single-market problem is instantiated independently at every index using target. "
+            "The geographic extension uses the same suppliers and the separate quota rows. "
+            "Theorem 1 condition (9) is certified on an endogenous interval containing all best replies. "
+            "No exogenous price or subsidy cap is imposed.")
+RETIRED_OPTIONS={}
 
-METHOD = "green_subsidy_supplier_equilibrium_and_strong_convex_dual"
+def _draw(rng,smoke,medium=False):
+    n=17 if smoke else 4099 if medium else 1_000_003
+    link=(np.arange(n)+rng.integers(2,n//2,n))%n
+    A=rng.uniform(85,115,n)
+    b=rng.uniform(.060,.095,n)
+    a=dict(quota_neighbor=link.astype("i4"),nominal_at_cost=A,
+           decay_1=b,decay_2=b*rng.uniform(1.05,1.19,n),weight=rng.uniform(.18,.82,n),
+           unit_cost=rng.integers(6,12,n,dtype="u1"),
+           shock_linear=rng.integers(8,25,n,dtype="u1"),
+           shock_quadratic=rng.integers(4,13,n,dtype="u1"),
+           shock_cubic=rng.integers(3,12,n,dtype="u1"),
+           target=A*rng.uniform(1.07,1.4,n),
+           quota=(A+A[link])*rng.uniform(1.08,1.34,n))
+    return dict(markets=n,subsidy_decisions=n,coverage_rows=n,noise_scale=32,
+        single_market="At any index, equations (1) and (2) use this supplier's target independently. The quota arrays are unused in this version.",
+        demand="A=nominal_at_cost, c=unit_cost. y(z)=A*(weight*exp(-decay_1*(z-c))+(1-weight)*exp(-decay_2*(z-c))).",
+        noise="For U uniform on [0,1], epsilon=sum_{j=1}^3 s_j*(U^j-1/(j+1))/noise_scale, s=(shock_linear,shock_quadratic,shock_cubic). No truncation.",
+        objective="For nonnegative subsidies anticipate each supplier's profit-maximizing price and stock. Minimize total expected subsidy expenditure.",
+        coverage="In the geographic extension row i requires expected sales at i and quota_neighbor[i] to sum to at least quota[i].",
+        curvature_scope="For every r>=0, (9) on c<=p<=c+1/decay_1. Beyond this interval the reduced profit derivative is strictly negative for all r>=0."),a
 
-Q = 1 << 20
+def structure(d,a):
+    n=d["markets"]
+    A=a["nominal_at_cost"]
+    j=a["quota_neighbor"]
+    return dict(indexed=n==len(j)==len(A)==d["subsidy_decisions"]==d["coverage_rows"],
+                market_targets=np.all(A<a["target"]),
+                nonlinear=np.all((a["decay_2"]>a["decay_1"])&(a["decay_1"]>0)),
+                independent_quota_map=np.ptp((j-np.arange(n))%n)>0,
+                geographic_pressure=np.all(a["quota"]>A+A[j]))
 
-SCOPE = "geographic_market_subsidies_with_overlapping_expected_adoption_targets"
-
-
-def _draw(rng, smoke, medium=False):
-    n = 17 if smoke else 4099 if medium else COUNT
-    arrays = dict(
-        intercept_ticks=(90 * Q + 16 * rng.permutation(n)).astype("<i4"),
-        unit_cost=rng.integers(6, 9, n, dtype="u1"),
-        shock_linear=rng.integers(8, 25, n, dtype="u1"),
-        shock_quadratic=rng.integers(4, 13, n, dtype="u1"),
-        quota_ticks=rng.integers(220 * Q, 274 * Q + 1, n, dtype="<i4"),
-    )
-    data = dict(
-        markets=n,
-        subsidy_decisions=n,
-        coverage_rows=n,
-        price_quantity_scale=Q,
-        noise_scale=32,
-        scope=SCOPE,
-        method=METHOD,
-        demand="For uniform U, shock=a*(U-1/2)+b*(U^2-1/3). Sales are min(stock,max(0,A-price+rebate+shock)). All prices and quantities are nonnegative.",
-        objective="Minimize total per-unit consumer rebate times market expected sales, anticipating each supplier choosing price and stock to maximize its own expected revenue minus production cost.",
-        coverage="Row i requires the expected sales at market i plus those at (i+1) mod n to meet quota_ticks[i] / 2^20.",
-        paper_differences="The single consumer subsidy, supplier and adoption target become distinct geographic prices, quantities and subsidies with overlapping two-market adoption targets. The nominal demand is specialized to affine and nonnegative physical realized demand is enforced at extreme prices. The positive interior supplier optimum of the original additive model is preserved for every subsidy in each market.",
-    )
-    return data, arrays
-
-
-def structure(d, a):
-    n = d["markets"]
-    q = d["price_quantity_scale"]
-    tick = a["intercept_ticks"]
-    return dict(
-        overlapping_quota_cycle=n > 2 and d["coverage_rows"] == d["subsidy_decisions"] == n,
-        heterogeneous_intercepts=bool(np.unique(tick).size == n),
-        asymmetric_demand=bool(
-            np.all(a["shock_linear"] > 0)
-            and np.all(a["shock_quadratic"] > 0)
-            and np.ptp(a["shock_quadratic"]) > 0
-        ),
-        coverage_pressure=bool(
-            np.all(a["quota_ticks"] > tick + np.roll(tick, -1)) and np.ptp(a["quota_ticks"]) > 0
-        ),
-    )
-
-
-PROBLEM = "P0473"
-EXTENSION = True
-SCOPE = "实质扩展"
-DIFFERENCE = "The single consumer subsidy, supplier and adoption target become distinct geographic prices, quantities and subsidies with overlapping two-market adoption targets. The nominal demand is specialized to affine and nonnegative physical realized demand is enforced at extreme prices. The positive interior supplier optimum of the original additive model is preserved for every subsidy in each market."
-RETIRED_OPTIONS = {}
-
+def one_market(d,a,index):
+    """Return only the paper's one-supplier data, excluding geographic coverage data."""
+    return {**{k:v[index].item() for k,v in a.items() if k not in ("quota_neighbor","quota")},
+            **{k:d[k] for k in ("demand","noise","noise_scale","curvature_scope")}}
 
 def _shared():
     import importlib.util
@@ -90,3 +70,5 @@ def generate(seed, scale="large", *, size=None):
 
 if __name__ == "__main__":
     _shared().main(_model())
+
+

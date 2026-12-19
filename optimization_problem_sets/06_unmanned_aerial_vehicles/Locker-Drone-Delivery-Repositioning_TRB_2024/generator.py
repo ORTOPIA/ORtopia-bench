@@ -18,12 +18,23 @@ def _draw(rng, smoke, medium=False):
     centers = rng.integers(0, 1000, (k, 2))
     xy = np.empty((n, 2), dtype="i4")
     tasks = []
-    for center, group in zip(centers, groups):
+    area = np.empty(n,dtype='i4')
+    for j,(center, group) in enumerate(zip(centers, groups)):
+        area[group]=j
         xy[group] = center + rng.integers(-180, 181, (len(group), 2))
-        tasks.extend(zip(group, np.roll(group, -1)))
+        for i in range(1,len(group)):
+            u,v = group[i],group[rng.integers(i)]
+            tasks.append((u,v) if rng.random()<.5 else (v,u))
         for _ in range(1 if smoke else int(rng.integers(1, 5))):
             source, dest = rng.choice(group, 2, replace=False)
             tasks.append((source, dest))
+    # Service areas exchange paid freight through overlapping routes.
+    order = rng.permutation(k)
+    for i,j in zip(order,order[1:]):
+        tasks.append((rng.choice(groups[i]),rng.choice(groups[j])))
+    for _ in range(k):
+        i,j=rng.choice(k,2,replace=False)
+        tasks.append((rng.choice(groups[i]),rng.choice(groups[j])))
     # Unique locker coordinates keep every intersite flight cost positive.
     xy = xy.astype("i8") * n
     xy += np.arange(n)[:, None]
@@ -40,7 +51,7 @@ def _draw(rng, smoke, medium=False):
         speed_mps=13,
         distance_unit="published route length in whole metres, rounded up from coordinates",
         objective_unit="metres of empty flight",
-    ), dict(xy=xy, tasks=tasks, release=rng.integers(0, 3600, size=len(tasks)), capacity=cap)
+    ), dict(xy=xy, area=area, tasks=tasks, release=rng.integers(0, 3600, size=len(tasks)), capacity=cap)
 
 
 def components(n, edges):
@@ -60,7 +71,7 @@ def structure(d, a):
     return dict(
         noncollinear=bool(np.linalg.matrix_rank(xy - xy[0]) == 2),
         all_components_span_x_and_y=bool(np.all(np.array(ranges) > 0)),
-        disconnected_task_components=k > 1,
+        connected_task_components=k == 1,
         unbalanced_delivery_sites=bool(np.any(degree > 0) and np.any(degree < 0)),
         distinct_sites=len(np.unique(xy, axis=0)) == n,
         labelled_deliveries=bool(np.all(tasks[:, 0] != tasks[:, 1])),

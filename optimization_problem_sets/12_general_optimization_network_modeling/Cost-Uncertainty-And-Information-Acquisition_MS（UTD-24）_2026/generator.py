@@ -9,24 +9,26 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    n, K, pool_size = (4, 2, 2) if small else (512, 3, 4) if medium else (32768, 3, 4)
-    m = n // 2
-    order = rng.permutation(n)
-    ring = np.column_stack((order, np.roll(order, 1)))
-    match = (
-        np.column_stack((order[: n // 2], order[n // 2 :]))
-        if small
-        else rng.permutation(n).reshape(-1, 2)
-    )
-    edges = np.unique(np.sort(np.vstack((ring, match)), axis=1), axis=0)
+    n, K, pool_size = (8, 2, 2) if small else (512, 3, 4) if medium else (32768, 3, 4)
+    m = n // 4
+    sizes = 3+np.bincount(rng.integers(0,m,m),minlength=m)
+    group = rng.permutation(np.repeat(np.arange(m),sizes))
+    # Every uncertainty dimension has a neighbour, plus irregular cross-links.
+    match = rng.permutation(n).reshape(-1,2)
+    edges = rng.integers(0,n,(3*n,2))
+    edges = np.vstack((match,edges[edges[:,0]!=edges[:,1]]))
+    edges = np.unique(np.sort(edges,axis=1),axis=0)
     upper = rng.uniform(0.78, 1.22, n)
     pair_cap = upper[edges].max(axis=1) + rng.uniform(0.22, 0.57, len(edges)) * upper[edges].min(axis=1)
-    cost_row = np.empty((3, 2, n), dtype="i4")
-    cost_value = np.empty((3, 2, n))
+    cost_row = np.empty((3, 3, n), dtype="i4")
+    cost_value = np.empty((3, 3, n))
     for t, (lo, hi) in enumerate(((0.2, 1.3), (0.012, 0.10), (0.78, 2.9))):
         cost_row[t, 0] = rng.permutation(n)
         cost_row[t, 1] = (cost_row[t, 0] + rng.integers(1, n, n)) % n
-        cost_value[t] = rng.uniform(lo, hi, (2, n))
+        shift=(cost_row[t,1]-cost_row[t,0])%n
+        extra=rng.integers(1,n-1,n)
+        cost_row[t,2]=(cost_row[t,0]+extra+(extra>=shift))%n
+        cost_value[t] = rng.uniform(lo, hi, (3, n))
     pools = m // pool_size
     membership = np.array([[rng.permutation(m) // pool_size for _ in range(2)] for family in range(3)])
     high = rng.integers(0, 2, (3, m))
@@ -43,9 +45,16 @@ def _draw(rng, small, medium=False):
         model_scope="原模型 EC.12 目标不确定、二元两阶段、内生信息的有限维精确重构",
         K=K,
         pool_size=pool_size,
-        paper_difference="合成共享成本暴露、可购观测和后续项目选择。非对角不确定集包含相交的两两上限，两组交叉资源池限制三个决策族。二选一采购组合属于原式给定的二元可行集。",
+        paper_difference="合成共享成本暴露、可购观测和后续项目选择。非对角不确定集包含相交的两两上限，两组交叉资源池限制三个决策族。每组恰选一项，choice_group 为组号。每个决策族内，选项的 pool_tier 等于 high 时资源消耗为 3+offset，否则为 1+offset。",
     )
+    tier=rng.integers(0,2,n)
+    order=np.argsort(group)
+    left=np.r_[0,np.cumsum(sizes)[:-1]]
+    tier[order[left]]=0
+    tier[order[left+1]]=1
     return d, dict(
+        choice_group=group,
+        pool_tier=tier,
         edges=edges,
         upper=upper,
         pair_cap=pair_cap,
@@ -74,10 +83,10 @@ def structure(d, a):
             np.all(a["capacity"] < 3.0 * 3 * d["pool_size"])
             and np.all(a["capacity"] > 2.0 * 3 * d["pool_size"])
         ),
-        independent_two_stage_options=bool(n >= 4 and np.unique(a["cost_value"][2]).size == 2 * n),
+        independent_two_stage_options=bool(n >= 4 and np.unique(a["cost_value"][2]).size == 3 * n),
     )
     if n == 32768:
-        # A matching can reuse ring edges. Count unique uncertainty rows
+        # Count unique uncertainty rows
         # before allocating the global and policy-specific dual variables.
         K = d["K"]
         dual = 2 * n + len(e)

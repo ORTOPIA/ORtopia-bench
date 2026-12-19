@@ -1,38 +1,31 @@
-"""Recreate one registered benchmark instance and its required input columns."""
-import argparse
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-METHODS = HERE / "solver_code" / "methods"
-sys.path.insert(0, str(METHODS))
+import numpy as np
 
 
-def generate(case, output):
-    import inputs
-    from registered_cases import CASES as registry
-    if case not in registry:
-        raise ValueError(f"Unknown registered case: {case}")
-    tier, suffix = case.split("_")
-    number = int(suffix)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    data = inputs.generate(tier, number-1)
-    data.update(case=case, paper=15, minimum_per_dimension={"small":100,"medium":10000,"large":1000000}[tier])
-    text = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    raw = text.encode("utf8")
-    if hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
-        raise ValueError("Generated data differ from the registered inputs; check the NumPy version and data seeds.")
-    target = output / "instance.json"
-    target.write_bytes(raw)
-    return target
+def generate(seed, scale="large"):
+    rng=np.random.default_rng(seed)
+    n,T={'small':(4,6),'medium':(10,20),'large':(28,64)}[scale]
+    return dict(stores=n,periods=T,warehouse_units=float(n*T*rng.uniform(2.8,4.6)),opening_stock=rng.uniform(.5,2,n).tolist(),holding=rng.uniform(.65,1.25,n).tolist(),shortage=rng.uniform(3,6,n).tolist(),shipping=rng.uniform(.2,.6,n).tolist(),disposal=.12,support=[.75,8.5],density_bounds=[.25/7.75,1.75/7.75],actions='Any nonnegative continuous shipments in every period subject to remaining shared stock. Observe censored sales and remaining inventories.'),{}
+
+
+def generate_oracle(secret_rng,d,a):
+    n,T=d['stores'],d['periods']
+    g=secret_rng.uniform(-.74,.74,n)
+    u=secret_rng.random((T,n))
+    y=2*u/(1-g+np.sqrt((1-g)**2+4*g*u))
+    return dict(demand=.75+7.75*y,tilt=g)
+
+
+PROBLEM = "P0514"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01, medium_04 or large_03.")
-    cli.add_argument("--output", type=Path, required=True, help="Directory for the generated files.")
-    args = cli.parse_args()
-    print(generate(args.case, args.output))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

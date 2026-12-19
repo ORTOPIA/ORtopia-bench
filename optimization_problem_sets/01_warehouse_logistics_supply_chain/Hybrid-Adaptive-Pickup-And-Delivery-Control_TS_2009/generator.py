@@ -18,8 +18,21 @@ def _draw(rng, smoke, medium=False):
     k = len(origins)
     total = 1 << int(np.ceil(np.log2(k)) + 1)
     event = 1 + np.bincount(rng.integers(0, k, total - k), minlength=k)
+    v=int(rng.integers(3,6) if smoke else rng.integers(7,11) if medium else rng.integers(14,23))
+    capacity=rng.integers(1,4,v,dtype='i2')
+    load=np.minimum(capacity,rng.integers(0,3,v,dtype='i2'))
+    load[0]=capacity[0]
+    anchors=rng.integers(0,side,(v,2),dtype='i2')
+    routes=[]
+    for c,x in zip(capacity,load):
+        # Complete the onboard trips, then serve the pending requests.
+        routes.append([-1]*int(x)+[1,-1]*int(rng.integers(1,4)))
+    delta=np.array(sum(routes,[]),dtype='i2')
+    pointer=np.r_[0,np.cumsum(list(map(len,routes)))]
+    points=rng.integers(0,side,(len(delta),2),dtype='i2')
     return dict(
-        vehicles=3,
+        issued_route="Vehicle i starts with initial_load[i]. Read first_grid[first_ptr[i]:first_ptr[i+1]] with corresponding first_change. Each pending pickup is followed by its delivery.",
+        vehicles=v,
         clusters=n,
         forecast_pairs=k,
         forecast_clock=14,
@@ -35,11 +48,12 @@ def _draw(rng, smoke, medium=False):
         origins=origins.astype(np.int16),
         destinations=dest.astype(np.int16),
         frequencies=event.astype(np.int16),
-        capacity=np.array([1, 2, 1], dtype=np.int16),
-        anchor_grid=np.array([[3, 4], [16, 19], [26, 24]], dtype=np.int16),
-        first_grid=np.array(
-            [[5, 5], [17, 15], [15, 18], [22, 18], [11, 7], [23, 24], [15, 21]], dtype=np.int16
-        ),
+        capacity=capacity,
+        initial_load=load,
+        anchor_grid=anchors,
+        first_grid=points,
+        first_ptr=pointer,
+        first_change=delta,
         root_grid=rng.integers(6, 26, (2, 2), dtype=np.int16),
     )
 
@@ -54,7 +68,7 @@ def structure(d, a):
         all_pairs_have_observed_positive_counts=bool(
             a["frequencies"].min() > 0 and np.ptp(a["frequencies"]) > 0
         ),
-        three_competing_vehicles=d["vehicles"] == 3,
+        multiple_competing_vehicles=d["vehicles"] >= 3,
     )
 
 

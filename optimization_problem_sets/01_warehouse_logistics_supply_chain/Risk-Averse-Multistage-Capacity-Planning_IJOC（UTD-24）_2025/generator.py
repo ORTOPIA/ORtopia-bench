@@ -1,10 +1,10 @@
-"""Generate multistage capacity-planning instances in the original equation (8) data layout."""
-import argparse
-import json
-from pathlib import Path
-from tempfile import NamedTemporaryFile
+"""Generate multistage capacity-planning inputs in the equation (8) data layout."""
 
 import numpy as np
+
+
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
 
 
 TIERS = {"small": (3, 16, 3, 100), "medium": (4, 675, 4, 10000),
@@ -19,7 +19,7 @@ def build(tier, index, seed):
     leaves = 2**(periods-1)
     zones = min(sites, 18)
     # Tariffs are set by service zone, with a site-specific handling fee paid
-    # regardless of which facility serves the site. Demand is sampled per site.
+    # plus independent site-by-facility transport charges.
     zone = np.arange(sites) % zones
     rng.shuffle(zone)
     base_fee = rng.integers(1, 25, sites)
@@ -35,7 +35,7 @@ def build(tier, index, seed):
         tariff = rng.integers(1, 6, (facilities,zones))
         for i in range(facilities):
             tariff[i] += (np.arange(zones) % facilities != i)*rng.integers(3,9,zones)
-        c = tariff[:,zone] + base_fee + rng.integers(0,4,sites)
+        c = tariff[:,zone] + base_fee + rng.integers(1,2**20,(facilities,sites))/131072
         service.append(c.ravel().tolist())
         h = rng.integers(7,13,facilities)*max(1,sites//15)
         capacities.append(h.tolist())
@@ -54,33 +54,21 @@ def build(tier, index, seed):
                     "confidence":rng.choice([0.5,0.75,0.875],periods-1).tolist()}}
 
 
-def generate(case, output, seed=None):
-    cases = [(tier, i) for tier, (_, _, count, _) in TIERS.items() for i in range(1, count+1)]
-    ordinals = {f"I{i:03d}":i for i in range(1,len(cases)+1)}
-    names = {f"{tier}_{i:02d}":pos for pos,(tier,i) in enumerate(cases,1)}
-    if case in ordinals:
-        pos, target = ordinals[case], Path(output)
-    elif case in names:
-        pos, target = names[case], Path(output)/"instance.json"
-    else:
-        raise ValueError(f"Unknown instance {case}")
-    tier, index = cases[pos-1]
-    seed = 20260726 + pos if seed is None else seed
-    data = build(tier,index,seed)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("w", encoding="utf-8", newline="\r\n") as stream:
-        json.dump(data, stream, separators=(",",":"), allow_nan=False)
-        stream.write("\n")
-    return target
+def generate(seed, scale="large"):
+    return build(scale,slot(seed,scale)+1,seed),{}
+
+
+PROBLEM = "P0521"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01 (directory output) or I001 (file output)")
-    cli.add_argument("--output", type=Path, required=True)
-    cli.add_argument("--seed", type=int, help="Override this case's seed")
-    args = cli.parse_args()
-    try:
-        print(generate(args.case,args.output,args.seed))
-    except ValueError as exc:
-        cli.error(str(exc))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

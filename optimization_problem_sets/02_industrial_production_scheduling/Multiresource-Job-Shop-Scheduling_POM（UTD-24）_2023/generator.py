@@ -9,7 +9,7 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    n, per_kind, flexible = (7, 3, 2) if small else (157, 6, 2) if medium else (1830, 8, 3)
+    n, per_kind, flexible = (12, 3, 2) if small else (157, 6, 2) if medium else (1830, 8, 3)
     # Two machine alternatives, two staff alternatives and a cross-trained
     # resource able to fill either role, but not both roles of one operation.
     machine = np.argsort(rng.random((n, per_kind)), axis=1)[:, :2]
@@ -18,21 +18,42 @@ def _draw(rng, small, medium=False):
     options = np.column_stack((machine, staff, shared))
     duration = rng.integers(2, 17, (n, 5))
     duration[:, 4] = rng.integers(1, 9, n)
-    lengths = rng.integers(2, 5, size=n)
-    job = np.repeat(np.arange(n), lengths)[:n]
+    lengths=rng.integers(4,9,n)
+    job=np.repeat(np.arange(n),lengths)[:n]
+    dag=[]
+    for j in np.unique(job):
+        ops=np.flatnonzero(job==j)
+        if len(ops)<4:
+            dag.extend(zip(ops,ops[1:]))
+            continue
+        dag.extend([(ops[0],ops[1]),(ops[0],ops[2]),(ops[1],ops[3]),(ops[2],ops[3])])
+        for i in range(4,len(ops)):
+            dag.extend((p,ops[i]) for p in rng.choice(ops[:i],rng.integers(1,3),replace=False))
+    # role_options[i,j,k] allows option column k for role j of operation i.
+    roles=np.zeros((n,3,5),bool)
+    roles[:,0,[0,4]]=True
+    roles[:,1,[2,4]]=True
+    roles[:,0,1]=rng.random(n)<.74
+    roles[:,1,3]=rng.random(n)<.7
+    teach=rng.random(n)<.48
+    teach[:2]=[True,False]
+    roles[teach,2,1]=True
+    roles[teach,2,3]=True
+    roles[teach,2,4]=rng.random(teach.sum())<.35
     return dict(
         model_scope="原模型内变参",
         resource_count=2 * per_kind + flexible,
-        paper_difference="每道工序同时要求两种岗位。通用资源只能填补其中一种，候选资源工时随工序变化。跨作业工序仅在候选资源有交集时建立先后选择，同一对工序共用先后方向。",
-    ), dict(options=options, processing=duration, job=job)
+        paper_difference="每道工序同时要求两到三种岗位，有效岗位由 role_options 中非空行给出，precedence 为直接前序边。通用资源只能填补其中一种，候选资源工时随工序变化。跨作业工序仅在候选资源有交集时建立先后选择，同一对工序共用先后方向。",
+    ), dict(options=options, processing=duration, job=job,role_options=roles,precedence=np.array(dag,dtype="i4"))
 
 
 def pairs(a):
     opts = a["options"]
-    mask = np.bitwise_or.reduce(np.left_shift(1, opts), axis=1)
+    mask = np.bitwise_or.reduce(np.where(a["role_options"].any(axis=1),np.left_shift(1, opts),0), axis=1)
     i, j = np.triu_indices(len(opts), 1)
     shared = (mask[i] & mask[j]) != 0
-    keep = shared & (a["job"][i] != a["job"][j])
+    # Pairs inside a job can also be unordered in a branching DAG.
+    keep = shared
     return i[keep].astype("i4"), j[keep].astype("i4"), mask
 
 

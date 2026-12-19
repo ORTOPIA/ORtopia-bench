@@ -18,7 +18,16 @@ def _draw(rng, smoke, medium=False):
     capacity = int(np.ceil(1.13 * demand.sum() / k) + np.max(demand) * (1 if smoke else 0))
     tau = float(1.1 * (0.68 * np.sqrt(n) / k + 0.021 * n / k + 0.68))
     # Each scenario changes directional travel independently across four districts.
-    severity = np.exp(rng.normal(0.07, 0.54, (t, 16)))
+    # Assign every directed edge an independent residual in addition to
+    # the regional directional shock. Columns follow roads() edge order.
+    common=rng.normal(.07,.42,(t,16))
+    i,j=np.nonzero(~np.eye(n+1,dtype=bool))
+    delta=xy[j]-xy[i]
+    direction=np.where(abs(delta[:,0])>=abs(delta[:,1]),delta[:,0]<0,2+(delta[:,1]<0))
+    district=(xy[i,0]>=.5).astype(int)+2*(xy[i,1]>=.5)
+    severity=np.empty((t,len(i)),dtype="f4")
+    for scenario in range(t):
+        severity[scenario]=np.exp(common[scenario,4*district+direction]+rng.normal(0,.28,len(i)))
     intercept = rng.uniform(-0.34, 0.34, t) * tau
     return dict(
         customers=n,
@@ -27,7 +36,7 @@ def _draw(rng, smoke, medium=False):
         capacity=capacity,
         tau=tau,
         rho=1.3,
-        model="Archived scaled deterministic positive-part risk surrogate. Positive cumulative loads enforce all rounded capacity cuts on integer routes; direction/district travel aggregates evaluate the exact finite affine risks.",
+        model="Archived scaled deterministic positive-part risk surrogate. Positive cumulative loads enforce all rounded capacity cuts on integer routes; directed arc travel multipliers evaluate the exact finite affine risks.",
     ), dict(xy=xy, handling=handling, demand=demand, severity=severity, intercept=intercept)
 
 
@@ -35,9 +44,7 @@ def roads(a):
     xy = a["xy"]
     tail, head = (v.astype(np.int32) for v in np.nonzero(~np.eye(len(xy), dtype=bool)))
     delta = xy[head] - xy[tail]
-    direction = np.where(abs(delta[:, 0]) >= abs(delta[:, 1]), delta[:, 0] < 0, 2 + (delta[:, 1] < 0))
-    district = (xy[tail, 0] >= 0.5).astype(np.int32) + 2 * (xy[tail, 1] >= 0.5)
-    bucket = 4 * district + direction
+    bucket=np.arange(len(tail),dtype=np.int32)
     base = np.hypot(delta[:, 0], delta[:, 1]) + a["handling"][head]
     return tail, head, bucket, base
 
@@ -54,7 +61,7 @@ def structure(d, a):
         complete_noncollinear_roads=bool(len(base) == n * (n + 1) and np.unique(base).size > n),
         multiple_capacity_limited_routes=bool(cap < a["demand"].sum() and cap >= a["demand"].mean()),
         capacity_feasible=bool(cap >= a["demand"].sum() / k + (k - 1) / k * np.max(a["demand"])),
-        nonproportional_weather=bool(np.linalg.matrix_rank(a["severity"][:, np.unique(cells)]) >= 3),
+        nonproportional_weather=bool(np.linalg.matrix_rank(a["severity"][:, :128]) >= 3),
         heterogeneous_hinges=bool(np.ptp(a["intercept"]) > 0.1 * d["tau"] and np.all(a["demand"] > 0)),
     )
 

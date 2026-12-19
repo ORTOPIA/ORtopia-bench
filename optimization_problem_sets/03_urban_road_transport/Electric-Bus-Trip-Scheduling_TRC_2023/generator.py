@@ -9,23 +9,27 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    n, T, K = (2, 6, 2) if small else (8, 99, 44) if medium else (24, 185, 242)
+    n, T, K = (4, 26, 12) if small else (8, 99, 44) if medium else (24, 185, 242)
     stops = np.arange(n)
     src = np.repeat(stops, 1 if small else 2)
     jump = np.ones(n, int) if small else np.tile([1, -1], n)
     dst = (src + jump) % n
+    # Add nonneighbor links in both directions around a connected backbone.
+    use = rng.choice(n,max(2,n//3),replace=False)
+    src = np.r_[src,use]
+    dst = np.r_[dst,(use+rng.integers(2,n-1,len(use)))%n]
     g = len(src)
-    garages = np.arange(1 if small else 2 if medium else 4) * (1 if small else 4 if medium else 6)
+    garages = rng.choice(n,2 if small or medium else 4,replace=False)
     ring = np.abs(garages[:, None] - stops)
     approach = 1 + np.minimum(ring, n - ring)
     trip = rng.integers(1, 3, g) if small else rng.integers(4, 10, g)
-    empty = np.maximum(1, trip - 1)
+    empty = rng.integers(1,4 if small else 10,g)
     low = np.full(g, 2) if small else rng.integers(4, 8, g)
-    high = np.full(g, 4) if small else low + rng.integers(3, 6, g)
+    high = np.full(g, 6) if small else low + rng.integers(3, 6, g)
     service_rate = rng.integers(82, 125, K)
     deadhead_rate = rng.integers(64, 101, K)
     battery = (
-        rng.integers(9, 13, K)
+        rng.integers(13, 17, K)
         if small
         else rng.integers(33, 57, K) if medium else rng.integers(59, 92, K)
     ) * service_rate

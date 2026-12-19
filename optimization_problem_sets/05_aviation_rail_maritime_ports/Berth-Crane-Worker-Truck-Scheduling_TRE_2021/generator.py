@@ -10,11 +10,11 @@ import numpy as np
 
 def _draw(rng, smoke, medium=False):
     K, P, T, G, I = (
-        (2, 6, 8, 2, 3) if smoke else (18, 19, 114, 3, 8) if medium else (124, 50, 265, 7, 18)
+        (3, 7, 12, 2, 4) if smoke else (18, 19, 114, 3, 8) if medium else (124, 50, 265, 7, 18)
     )
     size = rng.integers(1, 3 if smoke else 5, K)
     if smoke:
-        size[:] = [2, 1]
+        size[:] = [2, 1, 2]
     work = rng.integers(2 if smoke else 6, 6 if smoke else 17, (K, int(size.max())))
     work[np.arange(work.shape[1])[None, :] >= size[:, None]] = 0
     release = rng.integers(1, 3 if smoke else max(2, int(0.35 * T)), K)
@@ -23,12 +23,11 @@ def _draw(rng, smoke, medium=False):
     crane = rng.choice([0, 1, 2, 3], (G, T), p=[0.045, 0.22, 0.54, 0.195])
     if smoke:
         availability[:] = True
-        crane[:] = 2
-        # Even the small fixture must require staff allocation across more than one slot.
-        release[:] = rng.integers(1, 3)
-        work[0, 0] = rng.integers(13, 16)
-        availability[rng.integers(I), -1] = False
-        crane[rng.integers(G), -1] = 1
+        for t in rng.choice(T,size=T//2,replace=False):
+            availability[rng.integers(I),t]=False
+        crane[:]=rng.integers(1,4,(G,T))
+        release[:]=rng.permutation([1,1,3])
+        work[0,0]=rng.integers(13,16)
     return dict(
         ships=K,
         sections=P,

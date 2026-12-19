@@ -9,7 +9,7 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    H, R, degree = (4, 8, 2) if smoke else (9, 490, 4) if medium else (24, 38000, 8)
+    H, R, degree = (6, 18, 2) if smoke else (9, 490, 4) if medium else (24, 38000, 5)
     loc = rng.uniform(0, 1, (H, 2))
     dist = np.linalg.norm(loc[:, None] - loc[None, :], axis=2)
     # Reciprocal corridors admit many balanced directed designs. Include a
@@ -24,27 +24,37 @@ def _draw(rng, smoke, medium=False):
     edges = sorted((h, k) for pair in undirected for h, k in (pair, pair[::-1]))
     src, dst = np.array(edges, dtype=np.int32).T
     E = len(edges)
-    # Positive costs bound every relevant simple bus path to four arcs.
+    # Express links have short stops. Compute a cost bound for each draw.
     base = 8.6 + 0.9 * dist[src, dst] + rng.uniform(0, 0.9, E)
     stops = rng.uniform(0.15, 2.0, E)
     crowd = rng.uniform(0.05, 1.9, E)
+    fast = dst==(src+1)%H
+    base[fast]=rng.uniform(8.4,8.8,fast.sum())
+    stops[fast]=rng.uniform(.07,.28,fast.sum())
+    crowd[fast]=rng.uniform(.04,.27,fast.sum())
+    direct_margin=rng.uniform(41.0,50.35,R)
+    maxlegs=min(H-1,int(direct_margin.max()/base.min()))
     outs = [np.flatnonzero(src == h) for h in range(H)]
     paths = []
+    cutoff=direct_margin.max()
 
-    def walk(h, visited, acc):
+    def walk(h, visited, acc, cost=0.):
         for e in outs[h]:
             nxt = int(dst[e])
             if nxt in visited:
                 continue
+            bound = cost+base[e]+.24*stops[e]+.15*crowd[e]
+            if bound >= cutoff:
+                continue
             part = acc + [int(e)]
             paths.append((visited[0], nxt, part))
-            if len(part) < 4:
-                walk(nxt, visited + [nxt], part)
+            if len(part) < maxlegs and bound+8.4 < cutoff:
+                walk(nxt, visited + [nxt], part, bound)
 
     for h in range(H):
         walk(h, [h], [])
     paths.sort(key=lambda x: (x[0], x[1]))
-    pe = np.full((len(paths), 4), E, dtype=np.int32)
+    pe = np.full((len(paths), maxlegs), E, dtype=np.int32)
     path_src = np.empty(len(paths), dtype=np.int16)
     path_dst = np.empty(len(paths), dtype=np.int16)
     for i, (s, t, es) in enumerate(paths):
@@ -72,7 +82,7 @@ def _draw(rng, smoke, medium=False):
     last = rng.uniform(0.7, 4, (R, 2))
     aweight = rng.uniform(0.24, 1.85, R)
     bweight = rng.uniform(0.15, 1.6, R)
-    fallback = np.min(first, axis=1) + np.min(last, axis=1) + rng.uniform(32, 41.5, R)
+    fallback = np.min(first, axis=1) + np.min(last, axis=1) + direct_margin
     willingness = rng.uniform(22, 45, R)
     weight = rng.integers(1, 9, R)
     latent = rng.random(R) < 0.67
@@ -142,7 +152,7 @@ def _draw(rng, smoke, medium=False):
             trips=R,
             edges=E,
             fare=18.0,
-            maximum_relevant_bus_legs=4,
+            maximum_relevant_bus_legs=maxlegs,
             model="P-Path with two access and two egress shuttles, a direct shuttle, all nondominated bus paths, balanced shared links and heterogeneous adoption",
         ),
         data,
@@ -159,13 +169,14 @@ def structure(d, a):
             E > d["hubs"] and np.unique(a["edge_from"]).size == d["hubs"]
         ),
         complete_enumeration_by_positive_cost=bool(
-            5 * a["edge_base"].min()
+            (1+d["maximum_relevant_bus_legs"]) * a["edge_base"].min()
             > np.max(a["direct"] - a["access"].min(axis=1) - a["egress"].min(axis=1))
         ),
         feasible_distinct_feeder_pairs=bool(np.unique(a["feeders"]).size == 4),
         no_optional_reward_for_unselected_superpaths=bool(
             2 * a["edge_base"].min() + a["access"].min() + a["egress"].min() > d["fare"]
         ),
+        longer_routes=bool(np.max(np.sum(a["path_edges"]<E,axis=1))>=5),
         competing_adoption_paths=bool(n.max() > 1),
         heterogeneous_preferences=bool(np.unique(a["stop_weight"]).size == d["trips"]),
         actual_core_and_latent_customers=bool(np.any(a["latent"]) and np.any(~a["latent"])),

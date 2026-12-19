@@ -8,36 +8,39 @@ from __future__ import annotations
 import itertools
 import numpy as np
 
-TYPES = list(itertools.product((72, 76, 80, 84), (10, 11), (3, 4, 5), (-2, 0, 2)))
+TYPES = list(itertools.product(range(68,97),range(8,15),range(2,8),range(-4,5)))
 
 
 def _draw(rng, small, medium=False):
     n, step = (13, 4) if small else (2503, 217) if medium else (1_000_003, 4999)
-    ids = rng.integers(0, len(TYPES), n, dtype="u1")
+    ids = rng.integers(0, len(TYPES), n, dtype="i4")
+    # Distinct short/long directed offsets, always less than n/2,
+    # ensure each physical pair is represented once.
+    endpoints=(np.arange(n)[None,:]+np.vstack((np.ones(n,dtype='i4'),rng.integers(2,n//2+1,n))))%n
     margins = rng.integers(78, 84, (2, n), dtype="u1")
     d = dict(
         markets=n,
-        warehouse_offsets=[1, step],
+        warehouse_offsets="Use warehouse_end[row,i] for the second endpoint paired with market i",
         price_mean=24,
         price_second_moment=676,
-        moment_type_axes=[[72, 76, 80, 84], [10, 11], [3, 4, 5], [-2, 0, 2]],
+        moment_type_axes=[list(range(68,97)),list(range(8,15)),list(range(2,8)),list(range(-4,5))],
         demand_price_covariance="sigma * last type coordinate",
         original="Common-information profit-sharing contract, equations (3),(4),(16)-(22), positive capacity and strong Stackelberg response. All moment laws are unrestricted nonnegative joint measures with the stated five moments.",
         paper_difference="Substantive extension. A retailer negotiates with independent local suppliers. An edge is a regional facility used to fulfill orders from both incident markets. The retailer selects continuous implementable contracts under joint reservation limits; each price-to-capacity supplier/retailer response remains the original uncapacitated response. Feasibility constrains which contracts may be signed.",
         capacity="100 K_ij = 100(mu_i+mu_j)-margin_ij*(sigma_i+sigma_j). All edges have distinct physical endpoint pairs.",
         objective="Maximize summed retailer profit in (21) over the entire continuous implementable domain. The certificate uses rational feasible contracts and outward bounds over the continuum.",
     )
-    return d, dict(market_type=ids, margin=margins)
+    return d, dict(market_type=ids, margin=margins, warehouse_end=endpoints.astype("i4"))
 
 
 def structure(d, a):
     ids = a["market_type"]
-    offsets = d["warehouse_offsets"]
+    offsets = a["warehouse_end"]
     # Var(price)=100. Cov(D,P) = sd*k, |k| <= 2, hence the determinant is positive.
     return dict(
         heterogeneous_contracts=np.unique(ids).size >= 3,
         full_rank_moments=all(sd > 0 and 100 > k * k for mu, sd, f, k in TYPES),
-        coupled_reservations=len(set(offsets)) >= 2 and max(offsets) * 2 < len(ids),
+        coupled_reservations=np.all((offsets-np.arange(len(ids)))%len(ids)>0),
         distinct_caps=np.ptp(a["margin"]) > 0 and a["margin"].shape == (len(offsets), len(ids)),
     )
 

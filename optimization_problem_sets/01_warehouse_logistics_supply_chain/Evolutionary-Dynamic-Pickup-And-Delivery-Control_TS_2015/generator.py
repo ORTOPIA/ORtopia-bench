@@ -12,10 +12,10 @@ def _draw(rng, smoke, medium=False):
     J, K = (2, 4) if smoke else (8, 48) if medium else (32, 512)
     # Rectilinear, directed-path convention gives integer travel times and
     # physical locations even when a request arrives midway through a leg.
-    anchors = np.array([[-15, -6], [13, 9]], dtype=np.int16)
-    first = np.array([[-13, -6], [-5, 6], [14, 8], [3, -4]], dtype=np.int16) + rng.integers(
-        -1, 2, (4, 2)
-    )
+    v=3 if smoke else 4 if medium else 6
+    anchors=rng.integers(-18,19,(v,2),dtype='i2')
+    first=rng.integers(-19,20,(2*v,2),dtype='i2')
+    depth=1 if smoke else 2 if medium else 4
     root = rng.integers(-10, 12, (2, 2), dtype=np.int16)
     mid = rng.integers(-22, 23, (J, 2, 2), dtype=np.int16)
     last = rng.integers(-24, 25, (J, K, 2, 2), dtype=np.int16)
@@ -37,16 +37,20 @@ def _draw(rng, smoke, medium=False):
     return dict(
         early_branches=J,
         terminal_branches=K,
-        vehicles=2,
-        decision_epochs=3,
-        paper_scope="Three request epochs on a two-dimensional rectilinear street network, moving along the horizontal leg before the vertical leg, with unit speed and zero service dwell. The archived example used Euclidean constant-speed travel. Retains physical anchors, capacity at every stop, load-times-travel and pickup waiting, and the full stochastic nonanticipative insertion objective.",
+        vehicles=v,
+        decision_epochs=3+depth,
+        additional_epochs="Following last[j,k], at each extra_interval, observe one independent binary extra_request[j,k,t,b]. Normalize extra_weight over b. Decisions depend on the realized history.",
+        paper_scope="Multiple request epochs on a two-dimensional rectilinear street network, moving along the horizontal leg before the vertical leg, with unit speed and zero service dwell. The archived example used Euclidean constant-speed travel. Retains physical anchors, capacity at every stop, load-times-travel and pickup waiting, and the full stochastic nonanticipative insertion objective.",
     ), dict(
         anchors=anchors,
         first=first,
         root=root,
         mid=mid,
         last=last,
-        capacity=np.array([1, 2], dtype=np.int8),
+        capacity=np.r_[1,2,rng.integers(1,4,v-2)].astype("i1"),
+        extra_request=rng.integers(-24,25,(J,K,depth,2,2,2),dtype='i2'),
+        extra_weight=rng.integers(1,10,(J,K,depth,2),dtype='i2'),
+        extra_interval=rng.integers(2,8,(J,K,depth),dtype='i2'),
         first_interval=rng.integers(2, 6, J, dtype=np.int8),
         second_interval=rng.integers(3, 8, J, dtype=np.int8),
         wmid=weights((J,)),
@@ -104,7 +108,7 @@ def model_dimensions(d, a):
 def structure(d, a):
     return dict(
         large_model_size=(min(model_dimensions(d, a)) > 1_000_000 if d["early_branches"] >= 32 else True),
-        full_three_epochs=d["decision_epochs"] == 3,
+        extended_epochs=d["decision_epochs"] > 3,
         both_spatial_dimensions=bool(np.all(np.ptp(a["last"].reshape(-1, 2), axis=0) > 5)),
         competing_vehicle_capacity=bool(np.all(a["capacity"] >= 1) and a["capacity"].max() > 1),
         distinct_conditional_future=bool(np.array_equal(a["last"][0], a["last"][1]) is False),
@@ -117,7 +121,7 @@ def structure(d, a):
 
 PROBLEM = "P0484"
 EXTENSION = False
-SCOPE = "行驶中车辆的三阶段随机接送插单"
+SCOPE = "行驶中车辆的多阶段随机接送插单"
 DIFFERENCE = (
     "在有物理位置的直角街网中沿横向再纵向行驶，保留每一站的载重和三次请求观测下的非预知插单决策。"
 )

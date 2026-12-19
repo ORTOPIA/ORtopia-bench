@@ -1,143 +1,104 @@
-#!/usr/bin/env python3
-"""P0506 · 并行服务网络的布朗工作量反射控制
-
-Generate checked inputs with --scale large --seed 42 --out NEW_DIRECTORY.
-The --suite and one-case commands use the same mathematical construction.
+"""Heavy-traffic parallel-server networks, both reduced-column cases, with local trees.
+The padded arrays are an exact sparse encoding, not per-class clusters.
+For each pool the first row/column index is 0. Edges are indexed locally
+and can be sorted by consumption tree, class and processing tree on export.
 """
-from __future__ import annotations
 import numpy as np
 
+def generate(seed, scale="large"):
+    L={'small':9,'medium':4099,'large':1000003}[scale]
+    rng=np.random.default_rng(seed)
+    # Each non-cycle arc points to a higher-numbered parent. In Case II
+    # only the last pool is idle. In Case I attach the last few to a cycle.
+    loop=int(rng.integers(3,min(30,L-2))) if seed%2 else 0
+    j=np.arange(L-1,dtype='i4')
+    dest=np.empty(L,'i4')
+    dest[:-1]=rng.integers(j+1,L,dtype='i4')
+    dest[-1]=-1
+    if loop:
+        dest[-loop:-1]=np.arange(L-loop+1,L,dtype='i4')
+        dest[-1]=L-loop
+    # Two branches must merge. This excludes the previous single simple cycle.
+    dest[0]=dest[1]=int(rng.integers(2,L))
+    def draw(lo,hi,*shape):return rng.integers(lo,hi,(L,)+shape,dtype='i1')
+    I=draw(2,6);K=draw(2,6)
+    I[:3]=[2,4,3];K[:3]=[3,2,5]
+    # A server j>0 attaches to an earlier class; class i>0 attaches
+    # after server i (or the last server). Each new vertex is a leaf.
+    parent_i=np.empty((L,4),'i1');parent_k=np.empty_like(parent_i)
+    for j in range(1,5):
+        parent_i[:,j-1]=rng.integers(0,np.minimum(I,j),dtype='i1')
+        parent_k[:,j-1]=rng.integers(0,np.minimum(K,j+1),dtype='i1')
+    parent_k[:,0]=1
+    off=draw(-4,5,5);off[0,0]=-4
+    arr=dict(classes=I,servers=K,server_parent=parent_i,class_parent=parent_k,
+        destination=dest,external_server=rng.integers(0,K,dtype='i1'),
+        external_class=rng.integers(0,I[np.maximum(dest,0)],dtype='i1'),
+        class_workload8=draw(3,17,5),server_weight=draw(2,16,5),
+        row_scale4=draw(2,12),holding_scale4=draw(2,13),premium16=draw(1,17,5),
+        cheapest=rng.integers(0,I,dtype='i1'),allocation_weight=draw(1,21,9),
+        internal_eff16=draw(4,16),external_eff16=draw(5,16),
+        arrival_scv8=draw(2,14,5),service_scv8=draw(2,14,11),arrival_offset32=off)
+    b=int(I.sum()+K.sum()-L)
+    d=dict(problem='P0506',scale=scale,seed=seed,pools=L,classes=int(I.sum()),servers=int(K.sum()),
+        basic=b,internal=L,external=L-int(loop==0),service_activities=b+2*L-int(loop==0),cycle_length=loop,
+        case_section='I' if loop else 'II',discount=float(rng.uniform(.62,1.42)),
+        control='Infinite-horizon reflected Brownian workload. Each pool has at most one external processing activity per Assumption 7.1.',
+        renewal='r0=9/8. Arrival rates lambda*(1+arrival_offset32/(32*r)), service rates fixed. Independent standardized times 1/2 and 1+2v with probabilities 4v/(1+4v) and 1/(1+4v) for SCV v.',
+        edges='For pool i use active slots of block(). Slot 0 root, 1..4 servers, 5..8 classes. Internal slot 9 serves class 1 at server 0. External slot 10 serves destination class from external_server, absent at the Case II root where server 0 is the idle column.')
+    return d,arr
 
-def _draw(r, smoke, medium=False):
-    n = 5 if smoke else 4099 if medium else 1000033
-
-    def sample(low, high, shape):
-        return r.integers(low, high, shape, dtype=np.int16)
-
-    d = dict(
-        pools=n,
-        discount=1,
-        case_section="7.2 Case I cycle",
-        service_activities=5 * n,
-        classes=2 * n,
-        servers=2 * n,
-        paper_difference="选取论文第7节允许的 Case I。所有服务树连成一个有向环，每树两类、两服务器、三个基本服务、一个低效内部非基本服务和一个跨树服务。原连续布朗控制目标保持无限期。另给相同原语四个有限更新网络标度的解析界，明确区分两种目标。",
-    )
-    a = dict(
-        server_weight4=sample(1, 4, n),
-        class_workload2=2 ** sample(0, 3, (n, 2)),
-        local_cost_scale=2 ** sample(0, 3, n),
-        row_scale=2 ** sample(0, 3, n),
-        second_class_fraction4=sample(1, 4, n),
-        internal_efficiency8=sample(3, 8, n),
-        external_processing_server=sample(0, 2, n),
-        external_consumption_class=sample(0, 2, n),
-        least_cost_class=sample(0, 2, n),
-        other_holding_premium4=sample(1, 4, n),
-        external_loss4096=sample(2, 18, n),
-        arrival_variation4=sample(1, 5, (n, 2)),
-        service_variation4=sample(1, 5, (n, 5)),
-        rate_offset32=sample(-3, 4, (n, 2)),
-    )
-    return d, a
-
-
-A = 4096
-
-Q = 65536
-
-
-def physical(a):
-    z = a["server_weight4"] / 4
-    z1 = 1 - z
-    ya, yb = (a["class_workload2"] / 2).T
-    share = a["second_class_fraction4"] / 4
-    t = a["local_cost_scale"].astype("f8")
-    c = a["row_scale"]
-    alpha = 1 - a["external_loss4096"] / A
-    yk = np.stack((ya, yb), axis=1)
-    zext = np.where(a["external_processing_server"] == 0, z, z1)
-    idx = np.arange(len(z))
-    next_y = np.roll(yk, -1, axis=0)[idx, a["external_consumption_class"]]
-    ext = zext / next_y * alpha * t / np.roll(t, -1)
-    rates = np.stack((z / ya, z1 / ya, z1 / yb, z / yb * a["internal_efficiency8"] / 8, ext), axis=1)
-    flow = np.stack((rates[:, 0], rates[:, 1] * (1 - share), rates[:, 2] * share), axis=1)
-    lam = np.stack((flow[:, 0] + flow[:, 1], flow[:, 2]), axis=1)
-    return yk, z, z1, t, c, zext, alpha, rates, flow, lam
-
-
-def moments(a):
-    y, z, z1, t, c, zext, alpha, rates, flow, lam = physical(a)
-    bm = flow * a["service_variation4"][:, :3] / 4
-    variance = lam * a["arrival_variation4"] / 4 + np.stack((bm[:, 0] + bm[:, 1], bm[:, 2]), axis=1)
-    drift = t * np.sum(y * (lam * a["rate_offset32"] / 32), axis=1)
-    var = t * t * np.sum(y * y * variance, axis=1)
-    # All primitives, rates, and the following scaled Brownian moments are dyadic.
-    scale = lambda v: np.rint(v * Q).astype(np.int64)
-    dm, vv = scale(drift), scale(var)
-    if not np.array_equal(dm / Q, drift) or not np.array_equal(vv / Q, var):
-        raise ValueError("Nonintegral moment representation")
-    return dm, vv, A - a["external_loss4096"].astype("i8")
-
-
-def structure(d, a):
-    y, z, z1, t, c, zext, alpha, rates, flow, lam = physical(a)
-    m, var, _ = moments(a)
-    zz = np.stack((z, z1), axis=1)
-    weights = np.where(
-        a["least_cost_class"][:, None] == np.arange(2), 1, 1 + a["other_holding_premium4"][:, None] / 4
-    )
-    holding = t[:, None] * y * weights
-    diagonal = c * zext
-    nxt = (np.arange(len(t)) + 1) % len(t)
-    other = np.roll(c, -1) * rates[:, 4] * y[nxt, a["external_consumption_class"]]
-    return dict(
-        connected_strongly_cyclic=(len(t) > 1 and len(np.unique(nxt)) == len(t)),
-        positive_unique_interior_basic_workload=bool(
-            np.all(flow > 0) and np.array_equal(np.sum(y * lam, axis=1), np.ones(len(t)))
-        ),
-        positive_strict_nonbasic_dual_slacks=bool(
-            np.all(z - y[:, 1] * rates[:, 3] > 0) and np.all(t * zext * (1 - alpha) > 0)
-        ),
-        original_holding_lift=bool(np.array_equal(np.min(holding / (c[:, None] * y), axis=1), t / c)),
-        weighted_cost_increasing_controls=bool(
-            np.array_equal(diagonal * t / c - other * np.roll(t / c, -1), t * zext * (1 - alpha))
-        ),
-        strictly_positive_brownian_variances=bool(np.all(var > 0)),
-        all_external_columns_active=bool(np.all(other > 0)),
-        heterogeneous_primitive_rates=bool(np.ptp(rates) > 0),
-        genuine_finite_network=(d["classes"] == 2 * len(t) and d["service_activities"] == 5 * len(t)),
-    )
+def block(a,start,stop):
+    """Expand all physical, dual, and reduced coefficients for [start, stop)."""
+    sl=slice(start,stop);i=a['classes'][sl];k=a['servers'][sl];n=len(i)
+    row=np.arange(n)
+    ci=np.zeros((n,9),'i1');si=np.zeros_like(ci)
+    ci[:,1:5]=a['server_parent'][sl];si[:,1:5]=np.arange(1,5)
+    ci[:,5:]=np.arange(1,5);si[:,5:]=a['class_parent'][sl]
+    active=(ci<i[:,None])&(si<k[:,None])
+    cls=np.arange(5)<i[:,None];srv=np.arange(5)<k[:,None]
+    y=a['class_workload8'][sl]/8.
+    z=a['server_weight'][sl]*srv
+    z=z/z.sum(1,keepdims=True)
+    c=a['row_scale4'][sl]/4.
+    t=a['holding_scale4'][sl]/4.
+    premium=a['premium16'][sl]/16.
+    premium[row,a['cheapest'][sl]]=0
+    h=t[:,None]*y*(1+premium)
+    raw=active*a['allocation_weight'][sl]
+    den=np.column_stack([(raw*(si==q)).sum(1) for q in range(5)])
+    x=raw/np.maximum(1,den[row[:,None],si])
+    rate=z[row[:,None],si]/y[row[:,None],ci]*active
+    flow=x*rate
+    service=flow*a['service_scv8'][sl,:9]/8
+    lam=np.column_stack([(flow*(ci==q)).sum(1) for q in range(5)])
+    variance=lam*a['arrival_scv8'][sl]/8+np.column_stack([(service*(ci==q)).sum(1) for q in range(5)])
+    theta=lam*a['arrival_offset32'][sl]/32
+    internal=z[:,0]/y[:,1]*a['internal_eff16'][sl]/16
+    to=a['destination'][sl];u=np.maximum(0,to)
+    ys=a['class_workload8'][u,a['external_class'][sl]]/8
+    zs=z[row,a['external_server'][sl]]
+    cross=np.where(to>=0,t*zs/(a['holding_scale4'][u]/4*ys)*a['external_eff16'][sl]/16,0.)
+    diag=c*np.where(to>=0,zs,z[:,0])
+    neg=-(a['row_scale4'][u]/4)*ys*cross
+    M=c[:,None]*y*cls
+    return dict(ci=ci,si=si,active=active,cls=cls,srv=srv,x=x,rate=rate,
+        y=y*cls,z=z,lam=lam,theta=theta,h=h*cls,variance=variance,internal=internal,
+        cross=cross,kappa=t/c,diagonal=diag,offdiag=neg,drift=(M*theta).sum(1),
+        brownian_var=(M*M*variance).sum(1))
 
 
 PROBLEM = "P0506"
-EXTENSION = False
-SCOPE = "原文第 7 节 Case I 的无限期布朗控制"
-DIFFERENCE = ""
 RETIRED_OPTIONS = {}
 
 
-def _shared():
+if __name__ == "__main__":
     import importlib.util
+    import sys
     from pathlib import Path
 
     path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
     spec = importlib.util.spec_from_file_location("ortopia_structured", path)
     shared = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(shared)
-    return shared
-
-
-def _model():
-    from types import SimpleNamespace
-
-    return SimpleNamespace(**globals())
-
-
-def generate(seed, scale="large", *, size=None):
-    """Generate and validate a fresh input. Returns the description and its numeric arrays."""
-    return _shared().generate(_model(), seed, scale, size=size)
-
-
-if __name__ == "__main__":
-    _shared().main(_model())
+    shared.main(sys.modules[__name__])

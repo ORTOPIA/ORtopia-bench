@@ -20,13 +20,23 @@ def _draw(rng, small=False, medium=False):
         edges.extend(((parent, a), (a, b), (parent, b)))
         new.extend((False, False, True))
         parents.extend((a, b))
+    for j in range(groups):
+        a = 5 + 2*j
+        targets = [b for b in range(5,n) if abs(b-a)>1 and (b,a) not in edges and (a,b) not in edges]
+        if targets:
+            edges.append((a,int(rng.choice(targets))))
+            new.append(True)
     endpoints = np.array(edges, "i2")
     e = len(edges)
     new = np.array(new, "u1")
     harden = np.ones(e, "u1")
-    harden[[1, 2]] = 0
+    harden[[1, 2]] = 1
     c = max(5, (n + 2) // 3)
     comm = [(0, i) for i in range(1, c)] + [(i, 1 + i % (c - 1)) for i in range(1, c)]
+    # Random spanning tree with distinct communication alternatives.
+    comm = [(int(rng.integers(i)),i) for i in range(1,c)]
+    rest = [(i,j) for i in range(c) for j in range(i+1,c) if (i,j) not in comm]
+    comm.extend(rest[j] for j in rng.permutation(len(rest))[:c-1])
     comm_new = np.arange(len(comm)) >= c - 1
     q = np.array([rng.integers(3, 8, n) for _ in range(3)], dtype="i2").T
     q[:, 1] = np.maximum(2, q[:, 0] + rng.integers(-1, 2, n))
@@ -52,6 +62,7 @@ def _draw(rng, small=False, medium=False):
     gcost[0] = 0
     p_switch = rng.integers(0, 2, e, dtype="u1")
     p_switch[:7] = 0
+    p_switch[2] = 1
     p_switch[new != 0] = 0
     # Source x^s=1 for existing undamaged links. Candidate switch investments
     # enable opening an otherwise-mandatory live line. All new power lines
@@ -68,8 +79,7 @@ def _draw(rng, small=False, medium=False):
     for s in range(2, states):
         while True:
             power = (rng.random(e) < rng.uniform(0.06, 0.22)).astype("u1")
-            power[[1, 2]] = 0
-            power[int(rng.choice([1, 2]))] = 1
+            power[[1, 2]] = rng.integers(0,2,2)
             cd = (rng.random(len(comm)) < rng.uniform(0.025, 0.14)).astype("u1")
             key = power.tobytes(), cd.tobytes()
             if key not in seen:
@@ -163,6 +173,8 @@ def structure(d, a):
         for right in outages[:i]
     )
     return dict(
+        diverse_outage_counts=bool(np.ptp(a["weather_power"][:, 1:3].sum(axis=1)) > 0),
+        alternative_links=len(a["edge"]) > 7 + 3 * ((d["nodes"] - 5) // 2),
         distinct_weather=bool(len(np.unique(damage, axis=0)) == d["scenarios"] > 1),
         common_portfolio_multiple_disasters=bool(differentiated),
         nonlocal_critical_load=bool(len(dependent) and np.all(a["demand"][dependent] > 0)),

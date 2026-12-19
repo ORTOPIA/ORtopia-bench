@@ -32,12 +32,21 @@ def _draw(r, smoke, medium=False):
     )
     # Three previously communicated physical assumed trajectories. Predictions
     # in the optimization have an independently free input in every time slot.
-    refs = r.integers(-98, 99, size=(blocks, 3), dtype=np.int16)
+    # Perturb positions and take second differences. Both endpoints
+    # have zero velocity, but intermediate 32-step boundaries are free.
+    raw=r.integers(-75,76,size=(size+2,3),dtype=np.int16)
+    raw[:2]=0
+    raw[-2:]=0
+    # Triangular smoothing keeps physical accelerations bounded.
+    raw=raw.astype('i4')
+    smooth=raw.copy()
+    smooth[2:-2]=(raw[1:-3]+2*raw[2:-2]+raw[3:-1])//4
+    refs=np.diff(smooth,2,axis=0).astype('i2')
     history = r.integers(-17, 18, size=2, dtype=np.int16)
     if 3 * int(history[1]) == 4 * int(history[0]):
         history[0] += 1
     a = dict(
-        assumed_block_accel128=refs,
+        assumed_accel128=refs,
         history256=history,
         actual_error_generators256=np.array([64, -48], np.int16),
         disturbance256=np.array(r.integers(-4, 5)),
@@ -51,25 +60,10 @@ def _draw(r, smoke, medium=False):
 E = 65536
 
 
-def pattern():
-    pulse = np.repeat([1, -1, -1, 1], 8).astype(np.int64)
-    v = np.r_[0, np.cumsum(pulse)]
-    p = np.r_[0, np.cumsum(v[:-1])]
-    if v[-1] or p[-1]:
-        raise ValueError("Reference segments fail to join")
-    return pulse, p[:-1], v[:-1]
-
-
-def forecasts(d, a):
-    pulse, pp, vv = pattern()
-    amp = a["assumed_block_accel128"].astype("i8")
-    # Published assumed states expressed in a frame travelling at the base speed.
-    # One position tick is 1/32768 m and one speed tick is 1/2048 m/s.
-    t = lambda factor: np.vstack(
-        [(amp[:, None, :] * factor[None, :, None]).reshape(-1, 3), np.zeros((1, 3), np.int64)]
-    )
-    p = t(pp)
-    v = t(vv)
+def forecasts(d,a):
+    accel=a["assumed_accel128"].astype("i8")
+    v=np.vstack((np.zeros((1,3),dtype="i8"),np.cumsum(accel,axis=0)))
+    p=np.vstack((np.zeros((1,3),dtype="i8"),np.cumsum(v[:-1],axis=0)))
     e = 2 * (p[:, 1] - p[:, 0]) + 32 * v[:, 1]
     sf = 32 * e + int(a["history256"][1]) * (32 * E // 256) + np.cumsum(e)
     sf[-1] = 0  # communicated terminal extension of the upstream sliding trajectory

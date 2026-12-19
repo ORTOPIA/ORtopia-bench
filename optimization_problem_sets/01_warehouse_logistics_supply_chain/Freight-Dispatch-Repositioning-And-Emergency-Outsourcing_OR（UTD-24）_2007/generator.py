@@ -135,7 +135,16 @@ def _draw(rng, small, medium=False):
     for idx in (0, 1):
         z = a["loaded"][idx] == 0
         a["loaded"][idx, z] = np.where(a["loaded"][1 - idx, z] == 1, -1, 1)
-    return d, a
+    d['periods']=3 if small else 5 if medium else 8
+    d['trajectory']="Observe demand_path[t] at t. Next supply by type and location equals all loaded and empty arrivals from t. Initial demand is demand_path[0]."
+    return d,a
+
+
+def generate_oracle(rng,d,a):
+    path=[a['demand']]
+    for _ in range(1,d['periods']):
+        path.append(rng.poisson(.55*path[-1]+.45*a['demand']).astype('i4'))
+    return dict(demand_path=np.stack(path))
 
 
 def structure(d, a):

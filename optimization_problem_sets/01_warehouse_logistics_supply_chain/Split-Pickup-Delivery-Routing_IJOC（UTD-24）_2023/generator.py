@@ -9,7 +9,7 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    m, k, Q, T = (4, 2, 10, 65.0) if smoke else (76, 3, 24, 157.0) if medium else (508, 4, 24, 215.0)
+    m, k, Q, T = (8, 2, 10, 85.0) if smoke else (76, 3, 24, 157.0) if medium else (508, 4, 24, 215.0)
     n = m + 2
     half = m // 2
     xy = rng.uniform(0.0, 1.0, (n, 2))

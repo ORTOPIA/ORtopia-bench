@@ -96,11 +96,17 @@ def generate(model, seed, scale="large", *, size=None):
 
 
 def _publish_one(folder, model, seed, scale, size, private, secret, filename="instance.json"):
-    d, a = generate(model, seed, scale, size=size)
+    # Both native generators and the structured sampler expose generate(seed, scale).
+    kwargs = {} if size is None else {"size": size}
+    d, a = model.generate(seed, scale, **kwargs)
+    if not isinstance(d, dict) or not d or not isinstance(a, dict):
+        raise ValueError("Expected an instance description and a dictionary of arrays")
     folder.mkdir(parents=True, exist_ok=True)
-    archive = folder / "data.npz"
-    np.savez(archive, **dict(sorted(a.items())))
-    d.update(data_file=archive.name, array_sha256=_digest(archive))
+    if a or (hasattr(model, "structure") and scale != "fixed"):
+        _validate_arrays(a)
+        archive = folder / "data.npz"
+        np.savez(archive, **dict(sorted(a.items())))
+        d.update(data_file=archive.name, array_sha256=_digest(archive))
     if private is not None:
         private.mkdir(parents=True, exist_ok=True, mode=0o700)
         key = np.random.SeedSequence([secret, seed])
@@ -166,11 +172,14 @@ def main(model):
 
         raise SystemExit(subprocess.call([sys.executable, "-B", str(archive), *args]))
     parser = argparse.ArgumentParser(
-        description=f"{model.PROBLEM} • regenerate checked synthetic instances without solving",
+        description=f"{model.PROBLEM} • generate synthetic instances without solving",
         allow_abbrev=False,
     )
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--scale", "--tier", "--level", choices=[*COUNTS, "all"])
+    scales = [*COUNTS, "all"]
+    if hasattr(model, "generate_fixed"):
+        scales.append("fixed")
+    selection.add_argument("--scale", "--tier", "--level", choices=scales)
     selection.add_argument("--case", help="E.g. large_01. Uses the selected position in a suite.")
     selection.add_argument("--suite", action="store_true", help="3 small, 4 medium and 3 large inputs")
     parser.add_argument("--seed", type=int, default=0)
@@ -185,7 +194,7 @@ def main(model):
     parser.add_argument("--time-limit", type=float, help=argparse.SUPPRESS)
     if model.PROBLEM == "P0095":
         parser.add_argument("--size", type=int, help="Custom number of SKUs in a single draw (>=12)")
-    if model.PROBLEM == "P0537":
+    if hasattr(model, "generate_oracle"):
         parser.add_argument(
             "--oracle-dir", type=Path, help="Private evaluation directory outside the public tree"
         )
@@ -248,7 +257,7 @@ def main(model):
                 parser.error("published data_instances paths are read-only")
     _available(dest)
     secret = private = None
-    if model.PROBLEM == "P0537":
+    if hasattr(model, "generate_oracle"):
         private = (cfg.oracle_dir or dest.with_name(dest.name + "-private")).resolve()
         if private == dest or private in dest.parents or dest in private.parents:
             parser.error("oracle directory must be separate from the public output")

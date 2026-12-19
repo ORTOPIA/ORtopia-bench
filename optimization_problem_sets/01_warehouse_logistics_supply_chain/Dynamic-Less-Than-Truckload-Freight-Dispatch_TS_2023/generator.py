@@ -14,6 +14,10 @@ def _draw(rng, smoke, medium=False):
     arcs = np.array([(0, 2), (1, 2), (0, 1), (1, 0)], dtype=np.int16)
     schedules = [rng.permutation(4) for _ in range(T // 4)]
     moves = arcs[np.concatenate(schedules)]
+    # Three services per day. A third terminal can be a destination
+    # independently of which shipper originates the parcel.
+    extra=arcs[(np.concatenate(schedules)+2)%4]
+    daily=np.stack((moves,extra,np.column_stack((rng.integers(2,size=T),np.full(T,3)))),axis=1)
     mass = np.stack([rng.multinomial(10, [0.32, 0.41, 0.27]) + 2 for _ in range(T)]).astype(np.int16)
     leg = np.array(
         [
@@ -23,7 +27,11 @@ def _draw(rng, smoke, medium=False):
         ],
         dtype=np.int16,
     )
+    leg=np.pad(leg,((0,1),(0,1)))
+    leg[:3,3]=rng.integers(5,13,3)
+    leg[3,:3]=rng.integers(5,13,3)
     return dict(
+        destination_law="Given a release, destination 2 or 3 is drawn with destination_mass[day,origin,:]/16. Use all daily_service arcs with service_capacity.",
         days=T,
         due_after=0 if smoke else 2,
         late_tolerance=3 if smoke else 9,
@@ -34,70 +42,21 @@ def _draw(rng, smoke, medium=False):
         late_fee=int(rng.integers(3, 7)),
         outsourcing_cost=int(rng.integers(3, 6)),
         initial_origin=0,
-        formulation="Discounted state-action occupation flow for the observed day-zero origin shipment. Each release day has finite joint demand at the two origin terminals, with day-specific positive probabilities. Both terminals offer the direct delivery and interterminal relay option; one capacity-limited service is scheduled each day.",
-    ), dict(service=moves, arrival_mass=mass, leg_length=leg)
+        initial_destination=2,
+        arrival_order="arrival_mass[t] indexes no arrival, one at origin 0, one at origin 1. Given origin i, allowed next movements are to 1-i or the shipment destination, plus holding.",
+        timing="Shipment released at day t, due at end of day t+due_after. Outsource if earliest remaining arrival would be late by late_tolerance or more.",
+        formulation="Discounted state-action occupation flow for the observed day-zero origin shipment. Each release day has finite joint demand at the two origin terminals, with day-specific positive probabilities. Both terminals offer the direct delivery and interterminal relay option; three capacity-limited services are scheduled each day.",
+    ), dict(service=moves,arrival_mass=mass,leg_length=leg,
+            daily_service=daily,service_capacity=rng.integers(1,3,daily.shape[:2]),
+            destination_mass=np.stack([rng.multinomial(14,[.5,.5],size=2)+1 for _ in range(T)]))
 
 
-def distances(d, a):
-    T = d["days"]
-    travel = np.full((T, 3), 2 * T + 1, dtype=np.int32)
-    travel[:, 2] = 0
-    for _ in range(2 * T + 1):
-        for q in reversed(range(T)):
-            i, j = a["service"][q]
-            tomorrow = travel[(q + 1) % T]
-            travel[q, :2] = tomorrow[:2] + 1
-            travel[q, i] = min(travel[q, i], 1 + tomorrow[j])
-    length = np.asarray(a["leg_length"], dtype=np.int32).copy()
-    for middle in range(3):
-        length = np.minimum(length, length[:, middle, None] + length[None, middle, :])
-    return travel, length[:, 2]
-
-
-def layout(d, a):
-    T = d["days"]
-    travel, dist = distances(d, a)
-    layers = []
-    first = 0
-    for day in range(T):
-        levels = []
-        stride = 1
-        for age in range(T):
-            locations = [
-                loc
-                for loc in (0, 1)
-                if age == 0 or age - 1 + travel[day, loc] - d["due_after"] < d["late_tolerance"]
-            ]
-            if not locations:
-                break
-            levels.append((locations, stride))
-            stride *= 1 + len(locations)
-        layers.append(dict(levels=levels, size=stride, start=first))
-        first += stride
-    return layers, travel, dist
-
-
-def structure(d, a):
-    layers, _, _ = layout(d, a)
-    return dict(
-        # Each surviving state has its own balance equation and at least
-        # one action (holding). Calendar changes alter the reachable ages.
-        state_action_scale=d["days"] < 20 or sum(v["size"] for v in layers) > 1_000_000,
-        all_days_have_actual_dispatches=len(a["service"]) == d["days"],
-        both_delivery_and_transfer_choices=set(map(tuple, a["service"]))
-        == {(0, 1), (1, 0), (0, 2), (1, 2)},
-        stochastic_competing_shippers=bool(
-            np.all(a["arrival_mass"] > 0)
-            and np.all(a["arrival_mass"].sum(axis=1) == d["arrival_denominator"])
-        ),
-        no_carry_into_new_release=all(
-            len(v["levels"]) < d["days"]
-            or len(v["levels"]) == d["days"]
-            and d["due_after"] + d["late_tolerance"] <= d["days"]
-            for v in layers
-        ),
-        capacities_compete=any(len(l["levels"]) > 1 for l in layers),
-    )
+def structure(d,a):
+    net=a["daily_service"]
+    return dict(positive_capacity=bool(np.all(a['service_capacity']>0)),
+                origin_choices=bool(len(set(net[:,:,0].ravel()))==2),
+                multiple_destinations=bool(set(net[:,:,1].ravel())=={0,1,2,3}),
+                valid_law=bool(np.all(a["arrival_mass"].sum(1)==16) and np.all(a["destination_mass"].sum(2)==16)))
 
 
 PROBLEM = "P0460"

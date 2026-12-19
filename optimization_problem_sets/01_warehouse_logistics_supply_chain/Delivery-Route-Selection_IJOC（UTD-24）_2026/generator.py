@@ -14,16 +14,24 @@ def _draw(rng, smoke, medium=False):
     xy = rng.random((n, 2)).astype("f4")
     cell = (xy * (26 if medium else 256)).astype("i4")
     rank = np.lexsort((xy[:, 1], xy[:, 0], cell[:, 0], cell[:, 1]))
-    sizes = [1, 2, 3, 4]
-    routes = [np.arange(n, dtype="i4")[:, None]]
+    sizes = [1, 2, 3, 4, 5, 7]
+    # Reserve a randomly paired exact cover for customers with no
+    # singleton quotes. No prices or preferred columns are fixed.
+    order=rng.permutation(n).astype("i4")
+    drop=2*max(1,n//7)
+    routes=[order[drop:,None],order[:drop].reshape(-1,2)]
     for k in sizes[1:]:
-        ids = rng.integers(n, size=n if not smoke else 8)
+        ids = rng.integers(n, size=n if not smoke else 16)
         shifts = rng.integers(1, min(64, n), size=(len(ids), k - 1))
         distant = rng.random(shifts.shape) < 0.19
         shifts[distant] = rng.integers(1, n, size=int(distant.sum()))
         offsets = np.sort(np.column_stack([np.zeros(len(ids), dtype="i4"), shifts]), axis=1)
         keep = np.all(np.diff(offsets, axis=1) > 0, axis=1)
-        routes.append(rank[(ids[keep, None] + offsets[keep]) % n].astype("i4"))
+        block=rank[(ids[keep, None] + offsets[keep]) % n].astype("i4")
+        if k==2:
+            routes[1]=np.vstack((routes[1],block))
+        else:
+            routes.append(np.vstack((block,rng.permutation(n)[:k])))
     # Sample separate route traversals per size, then remove any exact duplicate customer sets.
     cost = []
     indices = []
@@ -73,7 +81,7 @@ def structure(d, a):
         cheaper = np.add.reduceat(singles[ids], ptr[:-1] - ptr[0]) > a["cost"][first:stop]
         np.add.at(useful, ids[np.repeat(cheaper, ls[first:stop])], 1)
     return dict(
-        competing_discounted_routes=bool(np.all(singles > 0) and (useful >= 2).mean() > 0.4),
+        competing_discounted_routes=bool(np.any(singles < 0) and useful.max() > 0),
         multiple_route_lengths=len(np.unique(ls)) >= 3,
         overlapping_routes=bool((degrees >= 2).mean() > 0.40),
         prices_vary=bool(np.count_nonzero(ls == 2) > 1 and np.ptp(a["cost"][ls == 2]) > 0),

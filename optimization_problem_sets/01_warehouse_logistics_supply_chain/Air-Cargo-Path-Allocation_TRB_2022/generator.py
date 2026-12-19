@@ -28,13 +28,23 @@ def _draw(rng, smoke, medium=False):
         .clip(2)
         .astype("i4")
     )
+    # A subset of requests can also use a direct OD service. Other
+    # requests have one unavailable connecting bank; -1 means no such leg.
+    direct=rng.random(n)<.55
+    offered=np.ones((n,h+1),dtype=bool)
+    missing=np.flatnonzero(rng.random(n)<.35)
+    offered[missing,rng.integers(h,size=len(missing))]=False
+    offered[:,h]=direct
+    capacities=np.r_[capacities,np.maximum(3,rng.uniform(.45,.92,o*d)*5.5*n/(o*d)).astype("i4")]
+    cost=np.column_stack((cost,rng.integers(12,60,n,dtype='i2')))
     return dict(
         model="cargo routing on connecting flights",
         origins=o,
         destinations=d,
         banks=h,
-        leg_encoding="origin to bank entrance, connecting flight, bank exit to destination",
+        leg_encoding="h connecting banks followed by a direct OD column. Omit unavailable columns per offered. Negative leg IDs are padding.",
     ), dict(
+        offered=offered,
         origin=origin,
         destination=destination,
         demand=demand,
@@ -51,27 +61,27 @@ def legs(desc, a):
     destination = a["destination"]
     bank = np.arange(h)
     return (
-        origin[:, None] * h + bank,
-        o * h + np.broadcast_to(bank, (len(origin), h)),
-        o * h + h + bank * d + destination[:, None],
+        np.column_stack((origin[:, None] * h + bank, o*h+h+h*d+origin*d+destination)),
+        np.column_stack((o*h+np.broadcast_to(bank,(len(origin),h)),np.full(len(origin),-1)) ),
+        np.column_stack((o*h+h+bank*d+destination[:,None],np.full(len(origin),-1))),
     )
 
 
 def structure(d, a):
     h = d["banks"]
     n = len(a["demand"])
-    ids = a["cost"].argmin(axis=1)
+    ids = np.where(a["offered"],a["cost"],np.inf).argmin(axis=1)
     l = legs(d, a)
     loads = sum(
-        np.bincount(x[np.arange(n), ids], weights=a["demand"], minlength=len(a["capacity"])) for x in l
+        np.bincount(np.maximum(0,t),weights=a["demand"]*(t>=0),minlength=len(a["capacity"])) for t in (x[np.arange(n), ids] for x in l)
     )
     # Routes with a smaller net return than rejecting an order do not
     # constitute genuine alternatives to using the cheapest bank.
     attractive = a["cost"] < (a["yield_per_unit"] + a["unserved_penalty"])[:, None]
-    viable = np.count_nonzero(attractive, axis=1)
+    viable = np.count_nonzero(attractive & a["offered"], axis=1)
     return dict(
         profitable_competing_routes=bool(np.mean(viable >= 3) > 0.5 and np.unique(ids).size >= 3),
-        three_connected_legs_per_path=bool(np.all(l[0] < l[1]) and np.all(l[1] < l[2])),
+        connecting_and_direct=bool(a["offered"][:,-1].any() and np.all(l[0][:,:h]<l[1][:,:h])),
         multiple_routes=h >= 3,
         cheapest_choices_exceed_flight_capacity=bool(np.any(loads > a["capacity"])),
         varied_shipping_costs=bool(np.ptp(a["cost"]) > 0),

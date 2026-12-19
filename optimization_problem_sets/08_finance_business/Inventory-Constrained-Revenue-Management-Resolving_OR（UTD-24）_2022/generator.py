@@ -1,38 +1,42 @@
-"""Recreate one registered benchmark instance and its required input columns."""
-import argparse
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-METHODS = HERE / "solver_code" / "methods"
-sys.path.insert(0, str(METHODS))
+import numpy as np
 
 
-def generate(case, output):
-    import inputs
-    from registered_cases import CASES as registry
-    if case not in registry:
-        raise ValueError(f"Unknown registered case: {case}")
-    tier, suffix = case.split("_")
-    number = int(suffix)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    data = inputs.price_spec(tier, number-1)
-    data.update(case=case, paper=16, minimum_per_dimension={"small":100,"medium":10000,"large":1000000}[tier])
-    text = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    raw = text.encode("utf8")
-    if hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
-        raise ValueError("Generated data differ from the registered inputs; check the NumPy version and data seeds.")
-    target = output / "instance.json"
-    target.write_bytes(raw)
-    return target
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
+
+
+def price_spec(tier, i):
+    horizon = {"small":14, "medium":105, "large":945}[tier]+i*3
+    intercept=6.15+i*.14
+    slope=0.77+i*.06
+    return dict(horizon=horizon, inventory=2*horizon+i, intercept=intercept,
+                continuous_price_interval=[(intercept-4)/slope,(intercept-1)/slope],
+                slope=0.77+i*.06, shock_tail=0.19+i*.025, demand_menu=[1,2,3,4],
+                model="16: known demand, closed continuous price interval, four-price inner approximation")
+
+
+def generate(seed, scale="large"):
+    j=slot(seed,scale)
+    rng=np.random.default_rng(seed)
+    d=price_spec(scale,j)
+    d.pop('demand_menu')
+    d['model']='Closed continuous price interval, inventory dynamics over the full horizon'
+    d['inventory']=int(rng.uniform(1.35,2.8)*d['horizon'])
+    d['shock_tail']=rng.uniform(.13,.31)
+    return d,{}
+
+
+PROBLEM = "P0515"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01, medium_04 or large_03.")
-    cli.add_argument("--output", type=Path, required=True, help="Directory for the generated files.")
-    args = cli.parse_args()
-    print(generate(args.case, args.output))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

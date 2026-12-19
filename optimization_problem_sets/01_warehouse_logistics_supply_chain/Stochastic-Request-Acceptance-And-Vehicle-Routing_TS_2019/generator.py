@@ -49,6 +49,11 @@ def _draw(rng, smoke, medium=False):
         ids = rng.permutation(np.r_[district, other])
     xy = np.vstack(([(0, 0), *early], pts[first], pts[ids]))
     distance = sum(map(abs, early[0]))
+    extra=1 if smoke else 3 if medium else 6
+    candidates=np.setdiff1d(available,ids)
+    candidates=candidates[r[candidates]<=(3 if smoke else 90)]
+    alternatives=2 if smoke else 6 if medium else 12
+    late=pts[rng.choice(candidates,size=(extra,alternatives),replace=False)]
     doc = dict(
         first=first_count,
         second=second_count,
@@ -57,10 +62,13 @@ def _draw(rng, smoke, medium=False):
         early_distance=distance,
         first_release=1,
         second_release=distance + 1,
-        scope="Two independent stochastic release epochs with nonuniform finite distributions; two mandatory early stops, one first call and two simultaneous later calls on an integer city grid. Uses the archive's interpretation of waiting and service on departure and tests full route existence. All zero-future-arrival continuations are optimized over every remaining service order.",
+        scope="First two independent stochastic release epochs with nonuniform finite distributions; two mandatory early stops, one first call and two simultaneous later calls on an integer city grid. Each additional_release row adds one stochastic request drawn independently from additional_xy with normalized additional_weight. Uses the archive's interpretation of waiting and service on departure and tests full route existence. All zero-future-arrival continuations are optimized over every remaining service order.",
     )
     return doc, dict(
         xy=xy,
+        additional_xy=late,
+        additional_weight=rng.integers(1,10,late.shape[:2]),
+        additional_release=distance+1+np.arange(1,extra+1)*(2 if smoke else 10),
         first_weight=rng.integers(1, 10, first_count),
         second_weight=rng.integers(1, 10, second_count),
     )
@@ -86,7 +94,7 @@ def structure(d, a):
 
 PROBLEM = "P0459"
 EXTENSION = False
-SCOPE = "Two independent stochastic release epochs with nonuniform finite distributions; two mandatory early stops, one first call and two simultaneous later calls on an integer city grid. Uses the archive's interpretation of waiting and service on departure and tests full route existence. All zero-future-arrival continuations are optimized over every remaining service order."
+SCOPE = "First two independent stochastic release epochs with nonuniform finite distributions; two mandatory early stops, one first call and two simultaneous later calls on an integer city grid. Each additional_release row adds one stochastic request drawn independently from additional_xy with normalized additional_weight. Uses the archive's interpretation of waiting and service on departure and tests full route existence. All zero-future-arrival continuations are optimized over every remaining service order."
 DIFFERENCE = "取两个随机释放时点；到单后判断实际后续服务顺序及路线能否完成。"
 RETIRED_OPTIONS = {}
 

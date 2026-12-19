@@ -39,12 +39,39 @@ def _draw(rng, smoke, medium=False):
                 pt.append(date)
                 pd.append(direction)
                 date += int(travel[edge]) + 2
+    # Alternative through service via a detour with two trunk segments.
+    detour = np.empty((count,4),dtype=track.dtype)
+    for i in range(count):
+        e=path(left[i],right[i],0,1)
+        seq=[e[0],len(travel),len(travel)+1,e[-1]]
+        detour[i]=seq if east[i] else seq[::-1]
+    travel=np.r_[travel,rng.integers(6,13,2)]
+    run=travel[track]+rng.integers(0,5,track.shape)
+    # Traverse the direct trunk, return through the detour, then traverse
+    # that trunk again. Repeated visits have separate times and directions.
+    loop=np.column_stack((track[:,0,0],track[:,0,1],detour[:,2],detour[:,1],track[:,0,1],track[:,0,2]))
+    direction=np.broadcast_to(east[:,None],loop.shape).copy()
+    direction[:,2:4]=1-direction[:,2:4]
+    bypass=travel[detour]+rng.integers(0,5,detour.shape)
+    loop_run=travel[loop]+rng.integers(0,5,loop.shape)
     return dict(
+        freight_duration="Use freight_run instead of baseline passenger travel. Third route detour uses detour_run, detour_dwell and detour_extra.",
         horizon=horizon,
         model_scope="原模型内变参",
-        paper_difference="以整数分钟表示有限路线时刻。增加货列请求及固定客列，允许两条可选通道、双向会车、偏移发车及额外停站。由相同区间运行时间消去到达时刻，仅为潜在冲突设置次序变量。",
+        paper_difference="以整数分钟表示有限路线时刻。增加货列请求及固定客列，允许直行、绕行与回环，逐次指定运行时间及方向，分别约束发车与到达间隔。",
     ), dict(
         track=track,
+        freight_run=run,
+        detour=detour,
+        detour_run=bypass,
+        loop=loop,
+        loop_east=direction,
+        loop_run=loop_run,
+        loop_dwell=rng.integers(1,4,(count,5)),
+        loop_extra=rng.integers(2,9,(count,5)),
+        ideal_run=np.minimum(run.sum(axis=2).min(axis=1),bypass.sum(axis=1)),
+        detour_dwell=rng.integers(1,4,(count,3)),
+        detour_extra=rng.integers(2,9,(count,3)),
         east=east,
         target=target,
         flex=flex,
@@ -88,7 +115,7 @@ def _trunk_conflicts(a):
     # Count overlapping departure windows on the two trunk tracks alone.
     # One route per request visits each trunk. Ignore all headway buffers,
     # passenger conflicts and feeder encounters for a conservative count.
-    run = a["travel"][a["track"][:, :, 0]] + a["dwell"][:, :, 0]
+    run = a["freight_run"][:,:,0] + a["dwell"][:, :, 0]
     start = (a["target"] - a["flex"])[:, None] + run
     end = (a["target"] + a["flex"])[:, None] + run + a["extra"][:, :, 0]
     n = len(start)
@@ -102,7 +129,7 @@ def structure(d, a):
     track = a["track"]
     same_start = np.stack((track[:, 0, 0], track[:, 1, 0], a["east"], a["target"]), axis=1)
     _, mult = np.unique(same_start, axis=0, return_counts=True)
-    running = a["travel"][track].sum(axis=2)
+    running = a["freight_run"].sum(axis=2)
     passengers = schedule_clear(
         a, list(zip(a["passenger_edge"], a["passenger_time"], a["passenger_east"]))
     )

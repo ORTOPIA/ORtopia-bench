@@ -19,16 +19,17 @@ def slot_codes(a, flight, delay):
 
 
 def _draw(rng, small, medium=False):
-    bases, aircraft, waves = (2, 3, 2) if small else (5, 7, 3) if medium else (8, 10, 3)
+    bases, aircraft, waves = (2, 3, 4) if small else (5, 7, 5) if medium else (8, 10, 6)
     flights = aircraft * waves
     homes = rng.permutation(np.arange(aircraft) % bases)
     current = homes.copy()
     origins, destinations, departures = [], [], []
+    wave_start=np.r_[6,6+np.cumsum(rng.integers(23,34,waves-1))]
     for w in range(waves):
         origins.extend(current)
         current = (current + rng.integers(1, bases, aircraft)) % bases
         destinations.extend(current)
-        departures.extend(6 + 28 * w + rng.integers(0, 4, aircraft))
+        departures.extend(wave_start[w] + rng.integers(0, 8, aircraft))
     nominal = np.tile(np.arange(aircraft), waves)
     compat = rng.random((aircraft, flights)) < 0.72
     compat[nominal, np.arange(flights)] = True
@@ -38,10 +39,9 @@ def _draw(rng, small, medium=False):
     nprofiles = 3 if small else 6 if medium else 10
     ready = np.zeros((nprofiles, aircraft), dtype="i4")
     for p in range(1, nprofiles):
-        affected = (p - 1) % aircraft
-        ready[p, affected] = rng.integers(12, 18)
-        if aircraft > 3:
-            ready[p, (affected + 3) % aircraft] = rng.integers(8, 13)
+        count=aircraft if p==nprofiles-1 else rng.integers(1,aircraft)
+        affected=rng.choice(aircraft,count,replace=False)
+        ready[p,affected]=rng.integers(15,47,count)
     a = dict(
         home=homes,
         needed=np.bincount(homes, minlength=bases),
@@ -75,7 +75,7 @@ def _draw(rng, small, medium=False):
     weather_base = rng.integers(0, bases, samples)
     weather_wave = rng.integers(0, waves, samples)
     affected = (np.asarray(keys)[None, :] // 100 == weather_base[:, None]) | (
-        np.abs(np.asarray(keys)[None, :] % 100 - (6 + 28 * weather_wave[:, None]) // 10) <= 1
+        np.abs(np.asarray(keys)[None, :] % 100 - wave_start[weather_wave[:, None]] // 10) <= 1
     )
     # Whole airports and periods experience correlated disruption; individual
     # slot restrictions and flight-specific real-time costs also vary.

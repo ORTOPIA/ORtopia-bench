@@ -20,17 +20,18 @@ def _draw(rng, smoke, medium=False):
     nb, ng = len(battery_bus), len(generators)
     daily = rng.uniform(0.65, 1.4, (horizon, n)) * rng.uniform(0.55, 1.5, n)
     energy = rng.uniform(0.6, 2.4, nb)
+    fidx=[0,n-2,int(rng.integers(1,n-2)),0,0,ng-1]
     desc = dict(
         model="Nested stochastic disruption-aware OPF, equations (1) and (2)",
-        paper_difference="Synthetic radial feeder, non-proportional storage, and three positive-probability disruption types. Shared investment and entering states are identified directly. Failed lines have zero flow and redundant big-M voltage rows are eliminated.",
+        paper_difference="Synthetic radial feeder, non-proportional storage, and six positive-probability fault and delay combinations. Shared investment and entering states are identified directly. Failed lines have zero flow and redundant big-M voltage rows are eliminated.",
         horizon=horizon,
         buses=n,
         imbalance_penalty=12.0,
         period_hours=1.0,
         big_m=50.0,
-        delays=[0, 1, 2],
-        fault_kind=["line", "generator", "line"],
-        fault_index=[0, 0, 2],
+        delays=[0,1,2,2,1,0],
+        fault_kind=["line"]*4+["generator"]*2,
+        fault_index=fidx,
     )
 
     def probabilities(count):
@@ -45,7 +46,7 @@ def _draw(rng, smoke, medium=False):
         generator_bus=generators,
         battery_bus=battery_bus,
         wait=probabilities(horizon),
-        event=probabilities(3),
+        event=probabilities(len(fidx)),
         dp=daily,
         dq=daily * rng.uniform(0.19, 0.63, (horizon, n)),
         res=rng.uniform(0.002, 0.012, n - 1),

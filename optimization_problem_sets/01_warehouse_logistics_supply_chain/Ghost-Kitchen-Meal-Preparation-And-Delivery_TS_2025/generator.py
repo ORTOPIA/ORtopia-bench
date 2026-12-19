@@ -22,6 +22,7 @@ def _draw(rng, smoke, medium=False):
     outbound = 10 + np.abs(x) + np.abs(y) + rng.integers(0, 7, total)
     inbound = 8 + np.abs(x) + np.abs(y) + rng.integers(0, 8, total)
     food = rng.integers(0, 3, total)
+    food[1] = food[0]  # concurrent same-skill orders in every history
     data = dict(
         epoch=epoch,
         release=release,
@@ -32,7 +33,7 @@ def _draw(rng, smoke, medium=False):
         inward=inbound,
         street=rng.integers(1, 8, total),
         freshness=np.array([58, 67, 79]),
-        cooks=np.array([1, 1, 1]),
+        cooks=rng.integers(2, 4, 3),
         leaf_mass=rng.integers(1, 26, 2**depth),
     )
     d = dict(
@@ -118,7 +119,16 @@ def structure(d, a):
         )
         for o in orders[first:]
     ]
+    food = a["food"][:d["base_orders"]]
+    ready = a["release"] // 8 + 1 + a["prep"]
+    travel = (a["outward"][0] + np.abs(a["xy"][0] - a["xy"][1]).sum()
+              + a["street"][0] + 2)
     checks = dict(
+        same_skill_parallel=any(a["cooks"][k] >= 2 and np.sum(food == k) >= 2 for k in set(food)),
+        viable_bundle=bool(
+            d["capacity"] >= 2 and travel <= a["freshness"][food[1]]
+            and 8 * max(ready[:2]) + travel + a["inward"][1] <= 8 * d["horizon"]
+        ),
         distinct_recourse_histories=len(set(sig)) == len(sig),
         distinct_observation_epochs=len(a["epoch"]) == d["depth"] + 1
         and bool(np.all(np.diff(a["epoch"]) > 0)),

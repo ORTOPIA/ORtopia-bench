@@ -22,9 +22,20 @@ def _draw(rng, small, medium=False):
     )
 
     def targets(degree, per):
-        return np.column_stack([k * per + rng.permutation(viewers) % per for k in range(degree)]).astype(
-            "i4"
-        )
+        # First cover every contract, then place randomized additional
+        # edges. Each row has distinct contracts and may revisit a layer.
+        count=degree*per
+        z=rng.integers(count,size=(viewers,degree))
+        z[:,0]=rng.permutation(viewers)%count
+        for j in range(1,degree):
+            bad=(z[:,j,None]==z[:,:j]).any(axis=1)
+            while bad.any():
+                z[bad,j]=rng.integers(count,size=bad.sum())
+                bad=(z[:,j,None]==z[:,:j]).any(axis=1)
+        z[0,1]=(z[0,0]//per)*per+(z[0,0]+1)%per
+        if degree>2:
+            z[0,2:]=rng.choice(np.setdiff1d(np.arange(count),z[0,:2]),degree-2,replace=False)
+        return z.astype('i4')
 
     g = targets(per_g, ng)
     w = targets(per_w, nw)
@@ -42,6 +53,7 @@ def _draw(rng, small, medium=False):
     return dict(
         model_scope="原论文 ADP-2 线性近似内变参",
         phi=3,
+        contracts_per_layer=[ng,nw],
         global_budget=glob,
         global_epsilon=float(calibration(viewers, glob)),
         paper_difference="保留按观众细分市场的交付、稳健覆盖与现货预算约束。逐合同独立确定受众、保量、覆盖要求和不确定预算，逐市场生成受众规模、供应半宽和单价。目标沿用论文 ADP-2 收入近似。",
@@ -93,7 +105,17 @@ def structure(d, a):
     low_reach = (ml * p + bl).min(axis=1)
     guaranteed = np.bincount(j, weights=(d["phi"] * (a["mu"] - a["unc"]) * p)[ids])
     reach = np.bincount(j, weights=low_reach[ids])
+
+    def overlaps(assignments, per_layer):
+        return bool(
+            np.any(assignments[:, 0] // per_layer == assignments[:, 1] // per_layer)
+            and np.all(np.diff(np.sort(assignments, axis=1), axis=1) > 0)
+            and np.ptp(np.bincount(assignments.ravel())) > 0
+        )
+
     return dict(
+        overlapping_guaranteed=overlaps(g, d["contracts_per_layer"][0]),
+        overlapping_spot=overlaps(w, d["contracts_per_layer"][1]),
         distinct_contract_demands=bool(len(np.unique(a["demand"])) == len(a["demand"])),
         distinct_reach_and_risk=bool(
             len(np.unique(a["reach"])) == len(a["reach"]) and np.ptp(a["gr"]) > 0

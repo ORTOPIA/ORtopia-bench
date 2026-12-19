@@ -27,7 +27,6 @@ def _draw(rng, small, medium=False):
         )
     rewards = np.asarray(rewards, dtype="int32")
     public_trace = rng.choice(n, size=T, p=public / D)
-    sub_trace = np.array([rng.choice(k, p=sub[j] / Q) for j in public_trace])
     return dict(
         horizon=T,
         hires=H,
@@ -44,8 +43,16 @@ def _draw(rng, small, medium=False):
         sub=sub.astype("int32"),
         rewards=rewards,
         public_trace=public_trace.astype("int32"),
-        sub_trace=sub_trace.astype("int32"),
     )
+
+
+def generate_oracle(rng,d,a):
+    # Public trace is stipulated by the conditional benchmark. For the
+    # separate online experiment both type and subtype unfold causally.
+    def subtype(tape):
+        return np.array([rng.choice(d['subtypes'],p=a['sub'][j]/d['subtype_denominator']) for j in tape],dtype='i4')
+    online=rng.choice(d['types'],size=d['horizon'],p=a['public']/d['public_denominator'])
+    return dict(sub_trace=subtype(a['public_trace']),online_public=online,online_sub=subtype(online))
 
 
 def structure(d, a):
@@ -61,11 +68,7 @@ def structure(d, a):
         ),
         heterogeneous_laws=len(np.unique(np.c_[q, r], axis=0)) == d["types"],
         mixed_rewards_every_type=bool(np.all(r[:, 0] < 0) and np.all(r[:, -1] > 0)),
-        tapes_are_valid=len(a["public_trace"]) == len(a["sub_trace"]) == d["horizon"]
-        and bool(
-            np.all((a["public_trace"] >= 0) & (a["public_trace"] < d["types"]))
-            and np.all((a["sub_trace"] >= 0) & (a["sub_trace"] < d["subtypes"]))
-        ),
+        valid_public_tape=len(a['public_trace'])==d['horizon'] and bool(np.all((a['public_trace']>=0)&(a['public_trace']<d['types']))),
         no_initial_values_or_policy=not any(
             k in a for k in ("state_values", "policy", "basis", "start", "solution")
         ),

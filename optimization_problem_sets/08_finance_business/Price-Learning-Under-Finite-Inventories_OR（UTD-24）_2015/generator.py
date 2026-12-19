@@ -1,37 +1,60 @@
-"""Recreate one registered benchmark instance and its required input columns."""
-import argparse
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-METHODS = HERE / "solver_code" / "methods"
-sys.path.insert(0, str(METHODS))
+import numpy as np
 
 
-def generate(case, output):
-    import inputs
-    from registered_cases import CASES as registry
-    if case not in registry:
-        raise ValueError(f"Unknown registered case: {case}")
-    tier, suffix = case.split("_")
-    number = int(suffix)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    data = inputs.generate(case)
-    text = json.dumps(data, indent=2, ensure_ascii=True, allow_nan=False) + "\n"
-    raw = text.replace("\n", "\r\n").encode("utf8")
-    if hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
-        raise ValueError("Generated data differ from the registered inputs; check the NumPy version and data seeds.")
-    target = output / "instance.json"
-    target.write_bytes(raw)
-    return target
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
+
+
+SHAPES = [(4,2,2), (4,1,3), (5,2,2), (6,2,3), (4,2,4), (5,3,3), (7,2,3),
+          (10,8,2), (5,2,5), (7,5,3)]
+
+
+IDS = [f"{group}_{j:02d}" for group, count in (("small",3),("medium",4),("large",3))
+       for j in range(1,count+1)]
+
+
+def base(case):
+    k = IDS.index(case)
+    s,c,t = SHAPES[k]
+    return {"id":case,"S":s,"C":c,"T":t,"link":"logit","price_bounds":[0.25,16],
+            "beta_box":[[0.75,1.75],[-1.5,-0.875]],
+            "evaluation_only_beta":[1.0+(k%6)/8,-1.375+(k%5)/16],
+            "model":"adaptive prices with unknown beta; realized sales only",
+            "index":"decision per positive-stock reachable sales prefix, including past seasons",
+            "root_mass":1,"zero_stock":"skip to next reset; no sale and no feedback",
+            "design":{"prices":[1,2],"prior_weights":[1,1],
+                      "parameter_support_exp":[[[5,2],[1,4]],[[21,4],[2,5]]],
+                      "scope":"equal-prior exact Bayesian optimization within two public selling prices; support encodes exp(beta0),exp(beta1) as rational pairs"}}
+
+
+def generate(seed, scale="large"):
+    j=slot(seed,scale)
+    rng=np.random.default_rng(seed)
+    d=base(f'{scale}_{j+1:02}')
+    d.pop('evaluation_only_beta')
+    d['design']=dict(domain=d['price_bounds'],prior='Independent uniform on beta_box',index='Any positive-stock observable sales prefix',sample_seed=seed)
+    d['C']+=int(rng.integers(0,3))
+    d['S']+=int(rng.integers(1,4))
+    d['T']+=int(rng.integers(1,4))
+    return d,{}
+
+
+def generate_oracle(secret_rng,d,a):
+    box=np.array(d['beta_box'])
+    return dict(beta=secret_rng.uniform(box[:,0],box[:,1]),uniform=secret_rng.random((d['T'],d['S'])))
+
+
+PROBLEM = "P0517"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01, medium_04 or large_03.")
-    cli.add_argument("--output", type=Path, required=True, help="Directory for the generated files.")
-    args = cli.parse_args()
-    print(generate(args.case, args.output))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

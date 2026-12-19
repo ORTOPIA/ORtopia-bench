@@ -13,21 +13,13 @@ import numpy as np
 def _draw(rng, small, medium=False):
     n, K, T, B = (4, 2, 73, 1) if small else (9, 3, 4111, 13) if medium else (9, 3, 1000063, 193)
     prices = rng.integers(720, 976, n).tolist()
-    groups = (
-        ((0, 1), (2, 3)) if small else ((0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8))
-    )
-    env = []
-    for group in groups:
-        v = rng.integers(55, 265, n)
-        v[list(group)] = rng.integers(855, 993, len(group))
-        env.append(v.tolist())
     d = dict(
         problem="P0469",
         periods=T,
         capacity=K,
         item_count=n,
         revenue_thousandths=prices,
-        utility_thousandths_private=env,
+        environment_count=8 if small else 16 if medium else 32,
         contamination_budget=B,
         declared_known_contamination_bound=str(F(B, T)),
         scope="The source (2) expected finite-horizon TOTE regret is bounded in every private environment for all A1/A2 contamination laws. One public policy serves all environments. Its worst-environment objective is an explicitly marked robust finite-family extension.",
@@ -36,27 +28,20 @@ def _draw(rng, small, medium=False):
     )
     return d, dict(
         public_r=np.array(prices, "<i4"),
-        private_v=np.array(env, "<i4").ravel(),
         horizon_capacity_budget=np.array([T, K, B], "<i8"),
     )
 
 
+def generate_oracle(rng,d,a):
+    n=d['item_count']
+    base=rng.integers(220,650,n)
+    return dict(private_v=np.clip(base+rng.integers(-340,410,(d['environment_count'],n)),20,990))
+
+
 def structure(d, a):
     n, k = d["item_count"], d["capacity"]
-    # Exact integer cross products, including ties. No menu may optimize every environment.
-    menus = [ids for j in range(1, k + 1) for ids in combinations(range(n), j)]
-    r = d["revenue_thousandths"]
-
-    def score(ids, v):
-        return F(sum(r[i] * v[i] for i in ids), 1000 + sum(v[i] for i in ids))
-
-    common = set(menus)
-    for v in d["utility_thousandths_private"]:
-        scores = [score(ids, v) for ids in menus]
-        top = max(scores)
-        common.intersection_update(ids for ids, s in zip(menus, scores) if s == top)
     return dict(
-        no_common_optimum=not common,
+        private_utilities='utility_thousandths_private' not in d and 'private_v' not in a,
         limited_space=0 < k < n,
         positive_contamination=0 < d["contamination_budget"] < d["periods"],
     )

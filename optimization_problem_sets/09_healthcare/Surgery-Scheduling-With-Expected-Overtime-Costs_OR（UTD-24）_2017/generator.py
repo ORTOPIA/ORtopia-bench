@@ -10,13 +10,19 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    count, resources, samples = (4, 3, 6) if small else (20, 10, 321) if medium else (20, 10, 28001)
+    count, resources, samples = (6, 4, 9) if small else (20, 10, 321) if medium else (48, 18, 12001)
     cohort = rng.permutation(np.arange(count) % resources)
     staff = np.column_stack((cohort, (cohort + 1) % resources))
     neighbor = np.where(np.arange(count) % 2, 1, -1)
     room = np.column_stack((cohort, (cohort + neighbor) % resources))
-    staff = rng.permutation(resources)[staff]
-    room = rng.permutation(resources)[room]
+    def eligibility():
+        x=np.empty((count,3),dtype=int)
+        for j in range(count):
+            x[j,0]=cohort[j]
+            other=np.delete(np.arange(resources),cohort[j])
+            x[j,1:]=rng.choice(other,2,replace=False)
+        return x
+    staff,room=eligibility(),eligibility()
     call = np.zeros(resources, dtype=bool)
     call[[2] if small else [2, 6, 9]] = True
     # Common operating-day workload and independent surgery-specific variation.

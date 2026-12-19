@@ -12,6 +12,8 @@ def _draw(rng, smoke, medium=False):
     n, f, k, width = (52, 11, 3, 4) if smoke else (1850, 23, 4, 5) if medium else (150_013, 67, 7, 9)
     # Every observation has a random set of missing features. Index order has
     # no implication for the prediction rule or the solve.
+    count=rng.integers(width-2,width+3,n)
+    width+=2
     missing = np.empty((n, width), dtype="i2")
     for offset in range(0, n, 5000):
         h = min(5000, n - offset)
@@ -19,33 +21,29 @@ def _draw(rng, smoke, medium=False):
         missing[offset : offset + h] = np.sort(
             np.argpartition(sample, width - 1, axis=1)[:, :width], axis=1
         )
+    # Sample a uniformly random subset of the requested cardinality.
+    missing=rng.permuted(missing,axis=1)
+    missing[np.arange(width)>=count[:,None]]=-1
+    missing=np.sort(missing[:,::-1],axis=1)[:,::-1].copy()
     influence = rng.normal(size=f)
-    scores = influence[missing].sum(axis=1) / np.sqrt(width) + rng.normal(0, 0.8, n)
+    scores = np.where(missing>=0,influence[missing],0.).sum(axis=1) / np.sqrt(count) + rng.normal(0, 0.8, n)
     label = (scores > np.median(scores)).astype("i1")
-    pairs = max(1, n // 95)
-    missing[-pairs:] = missing[:pairs]
-    label[-pairs:] = 1 - label[:pairs]
     weight = rng.uniform(0.18, 2.8, n)
     return dict(
         model_scope="原模型内变参",
         features=f,
         clauses=k,
         max_width=3 if smoke else 6,
-        conflicting_pairs=pairs,
-        paper_difference="保留带权 DNF 分类和每条合取规则的长度限制。重叠类别中存在少量同特征异标签的正权记录，不能再用零误分类证书。",
-    ), dict(missing=missing, label=label, weight=weight)
+        paper_difference="保留带权 DNF 分类和每条合取规则的长度限制。缺失数量逐行变化，前 missing_count 列为有效索引，负值为补齐。带噪评分生成标签，未预设冲突。",
+    ), dict(missing=missing, missing_count=count, label=label, weight=weight)
 
 
 def structure(d, a):
     m = a["missing"]
-    p = d["conflicting_pairs"]
     return dict(
-        unavoidable_weighted_classification_errors=bool(
-            np.array_equal(m[:p], m[-p:])
-            and np.all(a["label"][:p] != a["label"][-p:])
-            and np.min(a["weight"]) > 0
-        ),
-        diverse_nonpaired_observations=bool(np.unique(m[:-p], axis=0).shape[0] > 0.82 * (len(m) - p)),
+        variable_missing_count=bool(np.ptp(a["missing_count"])>1),
+        two_classes=bool(np.ptp(a["label"])>0 and np.min(a["weight"])>0),
+        diverse_observations=bool(np.unique(m,axis=0).shape[0]>.82*len(m)),
         multiple_clauses_and_feature_choices=bool(
             d["clauses"] >= 3 and d["features"] > 2 * d["max_width"]
         ),

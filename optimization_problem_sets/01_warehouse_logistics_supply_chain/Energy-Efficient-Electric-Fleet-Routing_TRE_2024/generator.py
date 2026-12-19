@@ -24,6 +24,15 @@ def _draw(rng, small, medium=False):
         size = rng.uniform(33, 39, k)
     radius = np.linalg.norm(customers, axis=1)
     site = np.array([[14.8, -5.0]])
+    # Close charging customer, reachable before the tariff change.
+    customers[0] = rng.uniform([5.0,1.1],[5.6,1.7])
+    radius[0] = np.linalg.norm(customers[0])
+    site_power = np.where(radius>=13,rng.uniform(1.45,3.2,n),0.)
+    site_power[0] = rng.uniform(1.0,1.15)
+    service = rng.integers(1,4,n)
+    service[0] = 2
+    start = rng.integers(0, 4, k)
+    start[0] = 0
     return dict(
         customers=n,
         vehicles=k,
@@ -35,15 +44,15 @@ def _draw(rng, small, medium=False):
         paper_difference="Synthetic planar all-to-all network, heterogeneous vehicles, customer charging and one revisitable public detour charger. Two travel periods have different road times and expected energy. Full initial and terminal target batteries. On each route the distance and load recursions are reconstructed from its ordered arcs.",
     ), dict(
         xy=np.vstack([np.zeros((1, 2)), customers, site, np.zeros((1, 2))]),
-        charge_power=np.r_[3.3, np.where(radius >= 13, rng.uniform(1.45, 3.2, n), 0), 3.1, 0],
+        charge_power=np.r_[3.3, site_power, 3.1, 0],
         demand=np.r_[0, rng.integers(1, 3, n), 0, 0],
-        service_time=np.r_[0, rng.integers(1, 4, n), 0, 0],
+        service_time=np.r_[0, service, 0, 0],
         battery=size,
         reserve=rng.uniform(1.1, 2.3, k),
         efficiency=rng.uniform(0.92, 1.06, k),
         payload=rng.integers(13, 17, k) if not small else np.array([4, 4]),
         power=rng.uniform(1.9, 3.15, k),
-        start=rng.integers(0, 4, k),
+        start=start,
         deadline=rng.integers(145, 166, k),
         post_deadline=np.full(k, 193),
     )
@@ -138,8 +147,8 @@ def structure(d, a):
         battery_capacity_and_payload_heterogeneity=bool(
             np.ptp(a["battery"]) > 0.1 and np.ptp(eff) > 0.001
         ),
-        nonintegral_charge_cannot_straddle_time_cut=bool(
-            np.all(rad[a["charge_power"][1 : n + 1] > 0] >= 13) and np.linalg.norm(a["xy"][-2]) >= 13
+        early_charging_possible=bool(
+            np.any(rad[a["charge_power"][1 : n + 1] > 0] < 7) and np.linalg.norm(a["xy"][-2]) >= 13
         ),
         charging_is_necessary=bool(2 * rad.max() * eff.min() > (a["battery"] - r).max()),
         real_charge_choices=bool(a["charge_power"][-2] > 0 and np.any(a["charge_power"][1 : n + 1] > 0)),

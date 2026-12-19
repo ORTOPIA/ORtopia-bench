@@ -9,14 +9,13 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    edges = np.array(
-        [(0, 1), (1, 2), (1, 3)] if smoke else [(0, 2), (1, 2), (2, 3), (2, 4), (3, 5), (4, 5), (5, 6)],
-        dtype="i2",
-    )
-    capacity = np.array([1, 2, 1] if smoke else [2, 3, 2, 2, 3, 2, 2], dtype="i2")
+    nodes=5 if smoke else 6 if medium else 7
+    edges=np.array([(i,i+1) for i in range(nodes-1)]+
+                   [(i,j) for i in range(nodes-2) for j in range(i+2,nodes) if rng.random()<.35],dtype="i2")
+    capacity=rng.integers(1,4,len(edges),dtype="i2")
     T = 5 if smoke else 16 if medium else 36
     paths = [(i,) for i in range(len(edges))]
-    for length in (2, 3):
+    for length in range(2,nodes):
         paths.extend(
             path + (i,)
             for path in list(paths)
@@ -35,10 +34,10 @@ def _draw(rng, smoke, medium=False):
     hi = lo + base[None, :] * rng.uniform(0.45, 1.65, (T, len(paths)))
     return dict(
         model_scope="原模型内变参",
-        paper_difference="在真实连接的航段上生成跨段行程和多期独立请求。每期每种行程的正报价为连续均匀分布，观察报价后决定接受；保留每条航段的库存约束。",
-        fare_law="Uniform[lo,hi] conditional on the itinerary arriving; at most one request per period.",
-        formulation="For any state and itinerary, accepting the highest fare fraction maximizes revenue at fixed transition probability. Integration over the continuous uniform fare is exact.",
-    ), dict(legs=edges, capacity=capacity, itinerary=use, prob=prob, lo=lo, hi=hi)
+        paper_difference="在真实连接的航段上生成跨段行程和多期独立请求。每期每种行程的正报价为连续幂分布，观察报价后决定接受；保留每条航段的库存约束。",
+        fare_law="CDF ((x-lo)/(hi-lo))^fare_exponent on [lo,hi] conditional on the itinerary arriving; at most one request per period.",
+        formulation="For any state and itinerary, accepting the highest fare fraction maximizes revenue at fixed transition probability. For acceptance probability u and shape b=fare_exponent, expected revenue conditional on arrival is lo*u+(hi-lo)*b/(b+1)*(1-(1-u)^(1+1/b)).",
+    ), dict(fare_exponent=rng.uniform(.7,2.4,lo.shape),legs=edges, capacity=capacity, itinerary=use, prob=prob, lo=lo, hi=hi)
 
 
 def structure(d, a):

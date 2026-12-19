@@ -9,60 +9,43 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    N, G, H, K = (3, 2, 4, 2) if small else (96, 347, 24, 4) if medium else (96, 8650, 24, 4)
-    if small:
-        edges = np.array([[0, 1], [1, 2], [0, 2]], dtype="int32")
-        sus = np.array([2.3, 1.9, 2.8])
-        bus = np.array([0, 1], dtype="int32")
-        pmin = np.array([3.0, 4.0])
-        pmax = np.array([30.0, 26.0])
-        ru = np.array([16.0, 13.0])
-        rd = np.array([18.0, 16.0])
-        ut = np.array([1, 2])
-        dt = np.array([2, 1])
-        demand = np.array([[3, 2, 1], [10, 9, 8], [11, 14, 7], [9, 8, 5]], dtype=float)
-        reserve = np.array([2.0, 3.0, 3.0, 2.0])
-        normal = np.array([13.0, 15.0, 13.0])
-        emerg = np.array([17.0, 19.0, 17.0])
-        marginal = np.array([[9.0, 17.0], [22.0, 29.0]]) + rng.random((2, K))
-        oncost = np.array([31.0, 88.0]) + rng.random(G)
-        startup = np.array([15.0, 23.0]) + rng.random(G)
-    else:
-        index = rng.permutation(N).reshape(8, 12)
-        r, c = np.indices(index.shape)
-        diag = (r + 2 * c) % 4 == 0
-        u = np.r_[index.ravel(), index.ravel(), index[diag]]
-        v = np.r_[
-            index[r, (c + 1) % 12].ravel(),
-            index[(r + 1) % 8, c].ravel(),
-            index[(r[diag] + 1) % 8, (c[diag] + 1) % 12],
-        ]
-        edges = np.sort(np.c_[u, v], axis=1).astype("int32")
-        sus = rng.uniform(2.4, 14, len(u))
-        bus = np.concatenate([np.arange(N), rng.integers(0, N, G - N)]).astype("int32")
-        rng.shuffle(bus)
-        pmax = rng.uniform(3.5, 65.0, G)
-        pmin = rng.uniform(0.055, 0.21, G) * pmax
-        ru = rng.uniform(0.30, 0.83, G) * pmax
-        rd = rng.uniform(0.28, 0.82, G) * pmax
-        ut = rng.integers(1, 7, G)
-        dt = rng.integers(1, 6, G)
-        cap = np.bincount(bus, weights=pmax, minlength=N)
-        h = np.arange(H)[:, None]
-        phase = rng.uniform(-2, 2, N)
-        daily = (
-            0.48
-            + 0.092 * np.sin(2 * np.pi * (h - 8 + phase) / 24)
-            + 0.048 * np.sin(4 * np.pi * (h - 2 + phase) / 24)
-        )
-        demand = cap * (daily + rng.uniform(-0.025, 0.025, N) + rng.uniform(-0.012, 0.012, (H, N)))
-        reserve = demand.sum(axis=1) * rng.uniform(0.052, 0.095, H)
-        normal = rng.uniform(0.055, 0.17, len(edges)) * np.mean(cap)
-        emerg = normal * rng.uniform(1.07, 1.27, len(edges))
-        fuelbase = rng.uniform(11, 59, N)[bus] + rng.uniform(0, 15, G)
-        marginal = fuelbase[:, None] + np.cumsum(rng.uniform(1.3, 7.9, (G, K)), axis=1)
-        oncost = pmin * fuelbase + rng.uniform(4, 83, G)
-        startup = pmax * rng.uniform(7, 35, G)
+    rows,cols=(3,4) if small else (8,12)
+    N,G,H,K=rows*cols,(18 if small else 347 if medium else 8650),24,(2 if small else 4)
+    index = rng.permutation(N).reshape(rows, cols)
+    r, c = np.indices(index.shape)
+    diag = (r + 2 * c) % 4 == 0
+    u = np.r_[index.ravel(), index.ravel(), index[diag]]
+    v = np.r_[
+        index[r, (c + 1) % cols].ravel(),
+        index[(r + 1) % rows, c].ravel(),
+        index[(r[diag] + 1) % rows, (c[diag] + 1) % cols],
+    ]
+    edges = np.sort(np.c_[u, v], axis=1).astype("int32")
+    sus = rng.uniform(2.4, 14, len(u))
+    bus = np.concatenate([np.arange(N), rng.integers(0, N, G - N)]).astype("int32")
+    rng.shuffle(bus)
+    pmax = rng.uniform(3.5, 65.0, G)
+    pmin = rng.uniform(0.055, 0.21, G) * pmax
+    ru = rng.uniform(0.30, 0.83, G) * pmax
+    rd = rng.uniform(0.28, 0.82, G) * pmax
+    ut = rng.integers(1, 7, G)
+    dt = rng.integers(1, 6, G)
+    cap = np.bincount(bus, weights=pmax, minlength=N)
+    h = np.arange(H)[:, None]
+    phase = rng.uniform(-2, 2, N)
+    daily = (
+        0.48
+        + 0.092 * np.sin(2 * np.pi * (h - 8 + phase) / 24)
+        + 0.048 * np.sin(4 * np.pi * (h - 2 + phase) / 24)
+    )
+    demand = cap * (daily + rng.uniform(-0.025, 0.025, N) + rng.uniform(-0.012, 0.012, (H, N)))
+    reserve = demand.sum(axis=1) * rng.uniform(0.052, 0.095, H)
+    normal = rng.uniform(0.055, 0.17, len(edges)) * np.mean(cap)
+    emerg = normal * rng.uniform(1.07, 1.27, len(edges))
+    fuelbase = rng.uniform(11, 59, N)[bus] + rng.uniform(0, 15, G)
+    marginal = fuelbase[:, None] + np.cumsum(rng.uniform(1.3, 7.9, (G, K)), axis=1)
+    oncost = pmin * fuelbase + rng.uniform(4, 83, G)
+    startup = pmax * rng.uniform(7, 35, G)
     w = rng.uniform(0.6, 1.6, (G, K))
     width = w / w.sum(axis=1)[:, None] * (pmax - pmin)[:, None]
     return dict(

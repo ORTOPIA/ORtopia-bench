@@ -20,7 +20,11 @@ def _draw(rng, small, medium=False):
     dead = transfer * rng.uniform(0.055 if small else 0.16, 0.12 if small else 0.32, (n, n))
     t = (np.arange(H) + 0.5) / H
     sun = 0.22 + 0.76 * np.maximum(0.0, np.sin(np.pi * (t + 0.12)))
-    weather = np.stack([sun, 0.70 * sun + 0.03, 0.52 * sun + 0.085])
+    clouds = []
+    for j in range(3):
+        sky = np.interp(t, np.linspace(0,1,8), rng.uniform(.54,1.,8))
+        clouds.append(np.roll(sun, int((j-1)*H*.11)) * sky)
+    weather = np.stack(clouds)
     price = 0.78 + 0.30 * (t > 0.5) + 0.45 * (t > 0.72)
     loc = rng.integers(0, B - 1, n)
     cap = np.full(B, 345.0 if not small else 66.0)

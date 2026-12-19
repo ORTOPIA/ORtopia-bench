@@ -10,7 +10,7 @@ import numpy as np
 
 
 def catalog(rng, small, medium=False):
-    c = np.array([2, 2] if small else [3, 2, 3] if medium else [3, 2, 3, 3, 4])
+    c = np.array([2, 2, 3] if small else [3, 2, 3] if medium else [3, 2, 3, 3, 4])
     m = len(c)
     routes = [np.eye(m, dtype=int)[i] * k for i in range(m) for k in range(1, c[i] + 1)]
     for i in range(m):
@@ -18,6 +18,13 @@ def catalog(rng, small, medium=False):
             edge = np.zeros(m, dtype=int)
             edge[[i, j]] = 1
             routes.append(edge)
+    # Multi-seat and nonlocal resource bundles.
+    cvec=c
+    routes.extend([np.full(len(cvec),2,dtype=int)])
+    for _ in range(len(cvec)*2):
+        use=rng.integers(0,cvec+1)
+        if np.count_nonzero(use)>=2 and not any(np.array_equal(use,x) for x in routes):
+            routes.append(use)
     A = np.array(routes)
     fare = rng.uniform(54, 185, len(A)) * np.sqrt(A.sum(axis=1))
     weight = rng.uniform(0.25, 2.2, len(A))
@@ -35,11 +42,11 @@ def catalog(rng, small, medium=False):
 
 def _draw(rng, small, medium=False):
     d, a = catalog(rng, small, medium)
-    d.update(
-        model_scope="Exact finite-horizon booking control under full physical inventory-state probability flow",
-        arrival_model="choice",
-        paper_difference="Use exact reachable-state booking control. The paper affine approximation supplies an upper bound.",
-    )
+    d["arrival_model"]="choice"
+    # Finite mixture of MNL customer classes, same outside option.
+    a["class_attraction"]=np.vstack((a["attraction"],rng.uniform(.25,2.2,(2,len(a["fare"])))))
+    a["class_weight"]=rng.dirichlet(np.ones(3))
+    d["paper_difference"]="Affine D1 using the class-weighted sum of three MNL class choice probabilities."
     return d, a
 
 

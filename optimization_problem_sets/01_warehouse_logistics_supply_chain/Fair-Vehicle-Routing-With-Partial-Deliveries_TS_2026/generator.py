@@ -27,12 +27,15 @@ def _draw(rng, smoke, medium=False):
     surcharge = rng.integers(0, 450, size=base.shape, dtype="i4")
     cost = base.astype("i4") + surcharge
     np.fill_diagonal(cost, 0)
+    k=5 if smoke else 6 if medium else 7
+    start=int(rng.integers(2*k+1,2*k+5))
+    quota=int(rng.integers(6,9))
     d = dict(
         customers=n,
-        capacity=18,
-        demand_support=[6, 9, 13],
-        probability_weights=[2, 4, 3],
-        target_fill="21/50",
+        capacity=k*quota,
+        demand_support=[start,start+1,start+2],
+        probability_weights=rng.integers(1,9,3).tolist(),
+        target_fill=str(Fraction(quota,start+2)),
         paper_model="CFR (1)-(6), complete directed graph and IID demand",
         reformulation="Exact arc and route-position formulation of the full ordered route set. "
         "The same length threshold is certified for integer or divisible delivery. "

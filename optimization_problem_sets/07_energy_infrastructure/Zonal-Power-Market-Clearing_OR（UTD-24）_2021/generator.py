@@ -10,11 +10,15 @@ import numpy as np
 
 def _draw(rng, smoke, medium=False):
     G, C, K = (15, 23, 2) if smoke else (1100, 5450, 4) if medium else (84_000, 417_000, 5)
-    market = np.array([0, 0, 1, 2, 3], dtype=np.int8)
-    tail = np.array([0, 1, 2, 3, 4, 0, 1, 2], dtype=np.int8)
-    head = np.array([1, 2, 3, 4, 0, 2, 4, 4], dtype=np.int8)
-    gn = rng.permutation(np.arange(G) % 5).astype(np.int8)
-    cn = rng.permutation(np.arange(C) % 5).astype(np.int8)
+    n = dict(small=8,medium=16,large=32)['small' if smoke else 'medium' if medium else 'large']
+    market=np.repeat(np.arange(4,dtype=np.int8),n//4)
+    cycle=np.arange(n,dtype=np.int8)
+    options=[(i,j) for i in range(n) for j in range(i+2,n) if (i,j)!=(0,n-1)]
+    chords=np.array([options[i] for i in rng.choice(len(options),n,replace=False)],dtype=np.int8)
+    tail=np.r_[cycle,chords[:,0]]
+    head=np.r_[np.roll(cycle,-1),chords[:,1]]
+    gn=rng.permutation(np.arange(G)%n).astype(np.int8)
+    cn=rng.permutation(np.arange(C)%n).astype(np.int8)
     H = G // 3
     minrun = rng.integers(2, 8, H)
     qr = rng.integers(3, 10, G)
@@ -33,12 +37,12 @@ def _draw(rng, smoke, medium=False):
     tariff = rng.uniform(54, 97, 2)
     start = minrun * rng.uniform(34.0, 68.0, H) + rng.uniform(5.0, 40.0, H)
     bound = (minrun + e[:H].sum(axis=1)) * max(value.max(), price.max()) + qr[:H] * tariff.max()
-    demand = np.bincount(cn, weights=q, minlength=5).astype(int)
+    demand = np.bincount(cn, weights=q, minlength=n).astype(int)
     # The projection uses physical RT capacities and fixed nominal demand from (8),
     # distinct from accepted day-ahead bids. All units at a node can redispatch.
     cap = qu.copy()
-    nodecap = np.bincount(gn, weights=cap, minlength=5)
-    for node in range(5):
+    nodecap = np.bincount(gn, weights=cap, minlength=n)
+    for node in range(n):
         ids = gn == node
         headroom = max(1, int(np.ceil(1.35 * demand[node] / max(1, nodecap[node]))))
         cap[ids] *= headroom
@@ -49,10 +53,10 @@ def _draw(rng, smoke, medium=False):
         orders_per_generator=K,
         consumers=C,
         zones=4,
-        nodes=5,
+        nodes=n,
         reserve_areas=2,
         paper_distinction="Restores the paper's day-ahead FBMC-EP only. New synthetic bids, generators and network replace the paired test data. EC.29 is retained literally: its negative fast-generator surplus permits an arbitrarily large dual lift, so passing it does not establish strict European economic price support. The separate real-time settlement model is outside the archived problem.",
-        scope="Day-ahead FBMC-EP EC.22--29. Four zones across five physical buses; one intrazonal redispatch coordinate. Both generator classes, heterogeneous block bids and demand response, reserve and every single-line outage are present. The negative fast surplus in printed EC.29 is retained.",
+        scope="Day-ahead FBMC-EP EC.22--29. Four multi-bus zones with multiple intrazonal redispatch coordinates. Both generator classes, heterogeneous block bids and demand response, reserve and every single-line outage are present. The negative fast surplus in printed EC.29 is retained.",
     ), dict(
         market=market,
         tail=tail,
@@ -96,7 +100,7 @@ def structure(d, a):
 
 PROBLEM = "P0209"
 EXTENSION = False
-SCOPE = "Day-ahead FBMC-EP EC.22--29. Four zones across five physical buses; one intrazonal redispatch coordinate. Both generator classes, heterogeneous block bids and demand response, reserve and every single-line outage are present. The negative fast surplus in printed EC.29 is retained."
+SCOPE = "Day-ahead FBMC-EP EC.22--29. Four multi-bus zones with multiple intrazonal redispatch coordinates. Both generator classes, heterogeneous block bids and demand response, reserve and every single-line outage are present. The negative fast surplus in printed EC.29 is retained."
 DIFFERENCE = ""
 RETIRED_OPTIONS = {"--size": "250002"}
 

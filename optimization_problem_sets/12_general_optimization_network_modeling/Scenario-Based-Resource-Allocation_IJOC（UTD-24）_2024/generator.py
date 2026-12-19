@@ -9,7 +9,7 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    n, m, k = (31, 56, 5) if smoke else (4733, 8419, 5) if medium else (360_011, 640_003, 5)
+    n, m, k = (31, 56, 8) if smoke else (4733, 8419, 13) if medium else (360_011, 640_003, 20)
     ids = np.column_stack([rng.permutation(np.arange(m) % n) for j in range(k)]).astype("i4")
     for j in range(1, k):
         bad = (ids[:, :j] == ids[:, j, None]).any(axis=1)
@@ -30,10 +30,15 @@ def _draw(rng, smoke, medium=False):
     # A signed diagonal difference in the last two cuts, independent of
     # the allocation choices and of the budget. Other entries are zero.
     a["delta"][0] += rng.uniform(0.16, 0.56, (m, 1))
+    count=rng.integers(max(4,k//2),k+1,m)
+    inactive=np.arange(k)>=count[:,None]
+    a["axis"][inactive]=0.
+    a["extra"][:,inactive]=0.
+    a["delta"][:,inactive]=0.
     return (
         dict(
             model_scope="原模型内变参",
-            paper_difference="沿用已归档模型式 (25) 的外生系数输入。各情景影响不同的五个项目，公共预算与风险价格跨情景耦合，预算和截距独立于最优分配。",
+            paper_difference="沿用已归档模型式 (25) 的外生系数输入。各情景影响数目可变的项目，axis 为零处为填充，公共预算与风险价格跨情景耦合，预算和截距独立于最优分配。",
             budget=float(1.55 * n),
             theta=float(0.12 * m),
         ),
@@ -71,7 +76,7 @@ def structure(d, a):
     # references. This is a lower bound for every beta, since two cuts have
     # zero beta slope and the price of beta is positive.
     response = np.bincount(ids.ravel(), weights=axis.ravel(), minlength=n)
-    rebates = np.bincount(ids.ravel(), weights=np.repeat(reference, ids.shape[1]), minlength=n)
+    rebates = np.bincount(ids.ravel(), weights=((axis>0)*reference[:,None]).ravel(), minlength=n)
     lower = reference.sum() + d["budget"] * (response - a["benefit"]) / a["cost"] - 2 * rebates
     spread = np.full(n, d["budget"] / a["cost"].sum())
     feasible = float(epigraph(a, spread, 0).sum() - a["benefit"] @ spread)

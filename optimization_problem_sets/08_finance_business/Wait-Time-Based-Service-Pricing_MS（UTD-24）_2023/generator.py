@@ -1,36 +1,33 @@
-"""Recreate one registered benchmark instance and its required input columns."""
-import argparse
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-METHODS = HERE / "solver_code" / "methods"
-sys.path.insert(0, str(METHODS))
+import random
 
 
-def generate(case, output):
-    import inputs
-    from registered_cases import CASES as registry
-    if case not in registry:
-        raise ValueError(f"Unknown registered case: {case}")
-    tier, suffix = case.split("_")
-    number = int(suffix)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    data = inputs.generate(tier, number-1)
-    raw = json.dumps(data, separators=(",", ":"), allow_nan=False).encode("utf8")
-    if hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
-        raise ValueError("Generated data differ from the registered inputs; check the NumPy version and data seeds.")
-    target = output / "instance.json"
-    target.write_bytes(raw)
-    return target
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
+
+
+def generate(seed, scale="large"):
+    r=random.Random(seed)
+    a=r.uniform(3.3,5.8)
+    C=r.uniform(1.8,3.1)
+    return dict(id=f'{scale}_{slot(seed,scale)+1:02}',service_cap_minutes=C,utility_linear=a,utility_quadratic=.5,waiting_cost=r.uniform(.1,.5),price_domain=[0,a],initial_workload=0,arrival_rate=r.uniform(.55,1.4),diagnostic_arrivals={'small':512,'medium':16384,'large':1000001}[scale],model='Poisson arrivals. U(t)=utility_linear*t-utility_quadratic*t^2. Waiting cost linear. Continuous time and service durations. Infinite-run revenue.'),{}
+
+
+def service(d,wait,price):
+    t=min(d['service_cap_minutes'],max(0.,(d['utility_linear']-price)/(2*d['utility_quadratic'])))
+    return t if (d['utility_linear']-price)*t-d['utility_quadratic']*t*t>=wait*d['waiting_cost'] else 0.
+
+
+PROBLEM = "P0509"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01, medium_04 or large_03.")
-    cli.add_argument("--output", type=Path, required=True, help="Directory for the generated files.")
-    args = cli.parse_args()
-    print(generate(args.case, args.output))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

@@ -19,9 +19,9 @@ def _draw(rng, smoke, medium=False):
     return dict(
         model_scope="原模型内变参",
         order=n,
-        paper_difference="在原秩一整数半正定模型中设单位对角，保留所有顶点对的独立目标系数，并对两组交叠划分施加零和测量。取代原实例预定的树边符号和单环代价。",
-        measurement="X_ii=1 and sum(X_ij, i,j in each group)=0. C_ij=C_ji=bond_ij/2; C_ii=0.",
-        equivalence="A real PSD rank-one matrix with unit diagonal is ss^T with s_i in {-1,1}. Each group measurement equals the square of its signed group sum.",
+        paper_difference="去掉单位对角，固定总迹和两组重叠平衡测量。可行解允许非单位对角，保留所有交叉成本。",
+        measurement="trace(X)=trace_target; sum(X_ij over i,j in each group)=0 for both partitions. C_ij=C_ji=bond_ij/2; C_ii=0.",
+        trace_target=n,
     ), dict(group=partitions, bond=coefficient)
 
 

@@ -9,12 +9,14 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    n, k, ns, nperiod = (2, 1, 2, 4) if smoke else (28, 6, 12, 9) if medium else (120, 20, 12, 16)
+    n, k, ns, nperiod = (6, 2, 2, 4) if smoke else (28, 6, 12, 9) if medium else (120, 20, 12, 16)
     sign = rng.choice([-1, 1], n)
-    if smoke:
-        sign[:] = 1
+    sign[:2]=[1,-1]
     p = np.column_stack((32 + sign * rng.uniform(12, 25, n), rng.uniform(8, 48, n)))
     q = np.column_stack((32 - sign * rng.uniform(12, 25, n), rng.uniform(8, 48, n)))
+    same=rng.random(n)<.4
+    same[:2]=[True,False]
+    q[same,0]=32+sign[same]*rng.uniform(12,25,same.sum())
     depot = np.array([32.0, 28.0])
     stations = (
         np.array([[32.0, 29.0], [51.0, 26.0]])
@@ -24,7 +26,9 @@ def _draw(rng, smoke, medium=False):
     stations = stations + rng.uniform(-1.5, 1.5, stations.shape)
     # Distinct time-event copies allow a vehicle to revisit the same physical
     # charger after other trips, as in the paper's C' set.
-    sites = np.repeat(np.arange(ns), 1 if smoke else 2)
+    stations[:2]=np.array([[31.,30.],[33.,26.]])+rng.uniform(-1,1,(2,2))
+    sites = np.repeat(np.arange(ns), 2)
+    sites = np.r_[sites,np.arange(n//2)%2]
     coords = np.vstack((depot, p, q, stations[sites], depot))
     N = len(coords)
     H = 520 if smoke else 1100
@@ -43,7 +47,7 @@ def _draw(rng, smoke, medium=False):
         vehicles=k,
         time_bands=nperiod,
         capacity=4,
-        battery=180.0,
+        battery=270.0,
         initial=18.0,
         reserve=5.0,
         time_per_km=1.0,
@@ -61,7 +65,7 @@ def _draw(rng, smoke, medium=False):
         service=service,
         lo=lo,
         hi=hi,
-        rho=direct + rng.uniform(90, 126, n),
+        rho=direct + rng.uniform(119, 147, n),
         rates=rates,
         knots=knots,
     )
@@ -89,10 +93,48 @@ def network(d, a):
     return P, D, C, i, j, dist
 
 
+def _paired_dispatch(d,a,dist):
+    # Route disjoint pairs through distinct copies at a depot-area station.
+    # Each pair is picked up together, then dropped off in pickup order.
+    n=d["requests"]
+    positions=np.arange(len(a["coords"])-1-n//2,len(a["coords"])-1)
+    k=d["vehicles"]
+    for truck in range(k):
+        node,t,battery=0,0.,d["initial"]
+        for pair in range(truck,n//2,k):
+            i=1+2*pair
+            station=positions[pair]
+            battery-=dist[node,station]
+            if battery<0:
+                return False
+            t+=dist[node,station]+a["service"][station]+(d["battery"]-battery)/d["charge_rate"]
+            node,battery=station,d["battery"]
+            onboard=0
+            pickup={}
+            for j in (i,i+1,i+n,i+n+1):
+                t=max(t+dist[node,j],a["lo"][j])
+                if t>a["hi"][j]:
+                    return False
+                battery-=dist[node,j]
+                onboard+=a["load"][j]
+                t+=a["service"][j]
+                if j<=n:
+                    pickup[j]=t
+                elif t-pickup[j-n]>a["rho"][j-n-1]:
+                    return False
+                if battery<0 or not 0<=onboard<=d["capacity"]:
+                    return False
+                node=j
+        if battery-dist[node,-1]<d["reserve"] or t+dist[node,-1]>a["hi"][-1]:
+            return False
+    return True
+
+
 def structure(d, a):
     P, D, C, i, j, dist = network(d, a)
     energy_floor = (dist[P, D] @ a["load"][P]) / d["capacity"] * d["kwh_per_km"]
     return dict(
+        feasible_dispatch=_paired_dispatch(d,a,dist),
         two_dimensional_city=int(np.linalg.matrix_rank(a["coords"] - a["coords"][0])) == 2,
         obligatory_charging=d["requests"] < 3
         or bool(energy_floor > d["vehicles"] * (d["initial"] - d["reserve"])),

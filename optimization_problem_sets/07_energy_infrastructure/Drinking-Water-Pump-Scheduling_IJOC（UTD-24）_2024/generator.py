@@ -14,24 +14,16 @@ def _draw(rng, smoke, medium=False):
     grid = np.arange(j).reshape(nr, nc)
     hor = np.column_stack((grid[:, :-1].ravel(), grid[:, 1:].ravel()))
     vert = np.column_stack((grid[:-1].ravel(), grid[1:].ravel()))
-    if smoke:
-        stations = [(0, 0)]
-        tank_sites = np.array([3])
-        gates = np.array([[0, 3]])
-    elif medium:
-        stations = [(i, k) for i in (1, 4) for k in (1, 5)]
-        tank_sites = grid[[0, 5], [4, 2]]
-        gates = np.array([[int(grid[i, k]), int(grid[i + 1, k + 1])] for i in (0, 4) for k in (1, 5)])
-    else:
-        stations = [(i, k) for i in (1, 5, 9, 12) for k in (1, 6, 11, 15)]
-        tank_sites = grid[np.array([0, 3, 6, 8, 10, 13]), np.array([9, 2, 14, 6, 1, 12])]
-        gates = np.array(
-            [
-                [int(grid[i, k]), int(grid[i + 1, k + 1])]
-                for i in range(0, nr - 1, 4)
-                for k in range(1, nc - 1, 4)
-            ]
-        )
+    count,k,ng = (1,1,1) if smoke else (4,2,4) if medium else (16,6,16)
+    choices=[(i,b) for i in range(nr) for b in range(nc-1)]
+    stations=[choices[i] for i in rng.choice(len(choices),size=count,replace=False)]
+    tank_sites=rng.choice(j,k,replace=False)
+    corners=[(grid[i,b],grid[i+1,b+1]) if rng.random()<.5 else (grid[i+1,b],grid[i,b+1])
+             for i in range(nr-1) for b in range(nc-1)]
+    gates=np.array([corners[i] for i in rng.choice(len(corners),ng,replace=False)])
+    if not smoke:
+        extra = [(grid[i,0],grid[b,-1]) for i,b in enumerate(rng.permutation(nr))]
+        hor=np.vstack((hor,extra))
     R = len(stations)
     K = len(tank_sites)
     source = np.arange(j, j + R)
@@ -58,6 +50,7 @@ def _draw(rng, smoke, medium=False):
     )
     high = np.where((time % 24 >= 7) & (time % 24 <= 20), 1.7, 0.69)
     tariff = np.maximum(0.12, high + 0.16 * np.sin(time * 0.4))[None, :] * rng.uniform(0.7, 1.28, (P, 1))
+    tariff *= rng.uniform(.83,1.19,(P,T))
     length = rng.uniform(0.32, 1.35, E)
     resistance = rng.uniform(0.026, 0.093, E) / length
     Rhead = (

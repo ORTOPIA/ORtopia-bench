@@ -14,7 +14,10 @@ def _draw(rng, small, medium=False):
     np.fill_diagonal(tau, 1)
     tau[0, 1] = 2
     tau[1, 0] = 1
-    num = np.array([rng.permutation([1, 1] if small else [1, 1, 2]) for _ in range(T)])
+    B=4
+    num=np.array([rng.permutation([1,2,3,4]) for _ in range(T)])
+    transition=np.stack([np.stack([rng.permutation([1,2,3,4]) for _ in range(B)]) for _ in range(T-1)])
+    transition[:,1]=np.roll(transition[:,0],1,axis=1)
     supply = np.eye(2, dtype="i4") if small else rng.integers(6, 20, (K, n), dtype="i4")
     cost = rng.integers(5, 37, (T, n, n, K), dtype="i4") + 6 * tau[None, :, :, None]
     cost[:, np.arange(n), np.arange(n), :] = 0
@@ -37,11 +40,12 @@ def _draw(rng, small, medium=False):
         outcomes=B,
         probability_denominator=int(num[0].sum()),
         model_scope="Exact finite-horizon stochastic policy for customer-indexed multitype freight dispatch with multiperiod travel.",
-        paper_difference="Empty self moves mean waiting. No outside-horizon earnings or salvage are added to the stated finite reward sum. Demand is observed before dispatch each day and independent between days; within-day lane and customer demands follow a joint outcome. The nonanticipative scenario tree permits historical policies. For independent demands the best such policy has an equivalent deterministic Markov optimum; the validator reconstructs a feasible deterministic Markov policy.",
+        paper_difference="Empty self moves mean waiting. No outside-horizon earnings or salvage are added to the stated finite reward sum. Demand is observed before dispatch each day and Markov between days (initial probability_numerator[0], then transition_numerator[t,previous,next] over probability_denominator); within-day lane and customer demands follow a joint outcome. The nonanticipative scenario tree permits historical policies. For independent demands the best such policy has an equivalent deterministic Markov optimum; the validator reconstructs a feasible deterministic Markov policy.",
     )
     return desc, dict(
         travel=tau,
         probability_numerator=num,
+        transition_numerator=transition,
         initial=supply,
         empty_cost=cost,
         loaded_profit=reward,
@@ -62,7 +66,7 @@ def structure(d, a):
             len(np.unique(level.reshape(d["outcomes"], -1), axis=0)) == d["outcomes"]
             for level in a["demand"]
         ),
-        positive_independent_day_masses=bool(
+        positive_day_masses=bool(
             np.all(a["probability_numerator"] > 0)
             and np.all(a["probability_numerator"].sum(axis=1) == d["probability_denominator"])
         ),

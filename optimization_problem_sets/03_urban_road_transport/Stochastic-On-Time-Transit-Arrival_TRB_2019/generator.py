@@ -53,19 +53,34 @@ def _draw(rng, smoke, medium=False):
             for k, w in enumerate(widths[:-1])
         ]
     )
+    offsets=np.r_[0,np.cumsum(widths[:-1])]
+    # A separate return service on each of the four first branches.
+    src=offsets[1]+np.arange(widths[1])
+    absolute=np.vstack([offsets[k+1]+rows for k,rows in enumerate(successors)]).astype("i4")
+    # The fifth slot is absent on ordinary stations. At return origins it
+    # is a genuine candidate with its own clock and positive ride duration.
+    outbound=np.full((len(code),5),-1,dtype="i4")
+    outbound[:,:4]=absolute
+    outbound[src,4]=0
     return dict(
+        line_index="Global station IDs, with origin 0 and destination sum(widths)-1. outbound[s,i] gives the destination of line slot i, -1 means absent. A continuing ride preserves its slot. Fresh visit clocks restart after alighting.",
+        return_rule="At each return_from global station an extra terminating line goes back to the origin. Fresh independent wait Uniform[0,return_wait] and ride Uniform[1,return_end].",
         legs=legs,
         profiles=profiles,
-        lines_per_station=4,
+        forward_lines=4,
+        max_lines_per_station=5,
         deadline_numerator=37 if smoke else 71 if medium else 121,
         deadline_denominator=2,
         scope="Original continuous-time adaptive probability of arriving at the exact destination by deadline. Full continuous elapsed and remaining time, first distinct arrivals, arbitrary board/decline policies.",
-        paper_difference="Synthetic layered network with terminating services and through services that can be ridden onward or left for a fresh station visit. Explicit continuous wait and ride densities preserve elapsed-time conditioning and the true continuous deadline.",
+        paper_difference="Forward subnetwork plus return lines with terminating services and through services that can be ridden onward or left for a fresh station visit. Explicit continuous wait and ride densities preserve elapsed-time conditioning and the true continuous deadline.",
     ), dict(
+        outbound=outbound,
         widths=np.array(widths, "i4"),
         profile=np.array(code, "i2"),
         successor=np.vstack(successors),
         through=through,
+        return_from=src,return_to=np.zeros(len(src),dtype="i4"),
+        return_wait=rng.integers(2,6,len(src)),return_end=rng.integers(2,5,len(src)),
         wait=wait,
         short=short,
         short_end=short_end,
@@ -76,38 +91,37 @@ def _draw(rng, smoke, medium=False):
 
 
 def scope(d, a):
-    widths = a["widths"]
-    start = np.r_[0, np.cumsum(widths[:-1])]
-    reachable = np.array([True])
-    states = 0
-    for k, w in enumerate(widths[:-1]):
-        if not np.all(reachable):
-            raise ValueError("Unreachable transit stations")
-        nxt = a["successor"][start[k] : start[k + 1]]
-        reachable = np.zeros(widths[k + 1], bool)
-        reachable[nxt.ravel()] = True
-        states += int(w)
-    # Downstream-equivalent stations can be combined for the certificate.
-    # Count only distinct recursive descriptions, excluding terminal-adjacent stations.
-    child = np.zeros(1, "i4")
-    unique = 0
-    for k in reversed(range(d["legs"])):
-        ids = slice(start[k], start[k + 1])
-        features = np.column_stack((a["profile"][ids], child[a["successor"][ids]], a["through"][ids]))
-        codes, child = np.unique(features, axis=0, return_inverse=True)
-        if k + 1 < d["legs"]:
-            unique += len(codes)
-    rows = 28 * unique
-    return dict(
-        reachable_stations=states,
-        distinct_nonterminal_station_subtrees_excluding_last_layer=unique,
-        supported_board_or_continue_functions=rows,
-        independent_board_inequalities=rows,
-        full_time_domain="continuous elapsed and remaining time",
-        arrivals_per_station_with_wait_or_board=28,
-        through_service_connections=int(a["through"].sum()),
-    )
-
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import dijkstra,connected_components
+    dest=len(a['outbound'])
+    o=a['outbound']
+    src,slot=np.where(o>=0)
+    lengths=np.column_stack((a['short'][a['profile']],np.ones(dest)))[src,slot]
+    if (np.any(o[src,slot]>dest) or np.any(lengths<=0) or
+            not np.all(o[a['return_from'],4]==a['return_to'])):
+        raise ValueError('Invalid line')
+    # Parallel arcs into the terminal share a destination but have independent
+    # travel laws. Reduce parallel arcs by min only for the reachability proof.
+    arc_id=src.astype('i8')*(dest+1)+o[src,slot]
+    arcs,j=np.unique(arc_id,return_inverse=True)
+    times=np.full(len(arcs),np.inf)
+    np.minimum.at(times,j.ravel(),lengths)
+    graph=csr_matrix((times,(arcs//(dest+1),arcs%(dest+1))),shape=(dest+1,)*2)
+    fwd=dijkstra(graph,indices=0)
+    rev=dijkstra(graph.T,indices=dest)
+    _,component=connected_components(graph,connection="strong")
+    deadline=d["deadline_numerator"]/d["deadline_denominator"]
+    deg=(o>=0).sum(axis=1)
+    # Each service i has a decision for every NONEMPTY subset of
+    # alternatives still waiting, with all such orders having positive
+    # probability in an arbitrarily short fresh wait window.
+    rows=deg*((1<<(deg-1))-1)
+    if not np.all(fwd+rev<deadline):raise ValueError("Inaccessible station under deadline")
+    return dict(reachable_stations=dest+1,return_lines=len(a["return_from"]),
+                directed_service_count=len(src),within_deadline_slack=float(np.min(deadline-fwd-rev)),
+                origin_scc=int((component==component[0]).sum()),
+                board_or_continue_functions=int(rows.sum()),
+                through_service_connections=int(a["through"].sum()))
 
 def structure(d, a):
     # Every line can arrive first, and board-or-wait decisions depend on timing.
@@ -139,13 +153,14 @@ def structure(d, a):
             wait_width > max_gap and min_path < deadline < max_path + wait_width
         ),
         continuing_services=bool(diagnostic["through_service_connections"] > 0),
-        distinct_decisions=bool(
-            diagnostic["independent_board_inequalities"] > 1_000_000
+        reachable_returns=diagnostic["origin_scc"]>1 and diagnostic["return_lines"]>0,
+        supported_arrival_decisions=bool(
+            diagnostic["board_or_continue_functions"] > 1_000_000
             if d["legs"] > 8
             else (
-                diagnostic["independent_board_inequalities"] > 10_000
+                diagnostic["board_or_continue_functions"] > 10_000
                 if d["legs"] > 4
-                else diagnostic["independent_board_inequalities"] > 28
+                else diagnostic["board_or_continue_functions"] > 28
             )
         ),
     )

@@ -21,6 +21,7 @@ def _draw(rng, smoke, medium=False):
     U = rng.uniform(1, 6, n)
     a = dict(
         U=U,
+        shape=rng.uniform(1.15,3.6,n),
         c=rng.uniform(0.11, 0.56, n),
         K=U * rng.uniform(0.012, 0.29, n),
         alpha_b=rng.uniform(0.04, 0.8, n),
@@ -34,9 +35,9 @@ def _draw(rng, smoke, medium=False):
         dict(
             model_scope="实质扩展",
             markets=n,
-            paper_difference="单一供应商—零售商合同扩展为多市场合同组合。各市场有独立的成本、现金、违约损耗及均匀需求上界。供应商的多个仓库限供，授信组合约束市场间贸易信贷本金之和。",
+            paper_difference="单一供应商—零售商合同扩展为多市场合同组合。各市场有独立的成本、现金、违约损耗及幂生存函数需求上界。供应商的多个仓库限供，授信组合约束市场间贸易信贷本金之和。",
             unit="q,qc,qt,b,t are expressed as fractions of the actual market demand support U. The trade-credit face value equals U*(t-b).",
-            source_model="Equation (7) and all three uniform-law retailer response branches.",
+            source_model="Equation (7). Survival S(x)=(1-x/U)^shape on [0,U]. Integral of S from 0 to x is U*(1-(1-x/U)^(1+shape))/(1+shape).",
         ),
         a,
     )
@@ -57,7 +58,7 @@ def structure(d, a):
 PROBLEM = "P0440"
 EXTENSION = True
 SCOPE = "实质扩展"
-DIFFERENCE = "单一供应商—零售商合同扩展为多市场合同组合。各市场有独立的成本、现金、违约损耗及均匀需求上界。供应商的多个仓库限供，授信组合约束市场间贸易信贷本金之和。\n原单一供应商与零售商合同扩展为多市场组合，仓库供给和贸易授信由多个市场共享。"
+DIFFERENCE = "单一供应商—零售商合同扩展为多市场合同组合。各市场有独立的成本、现金、违约损耗及幂生存函数需求上界。供应商的多个仓库限供，授信组合约束市场间贸易信贷本金之和。\n原单一供应商与零售商合同扩展为多市场组合，仓库供给和贸易授信由多个市场共享。"
 RETIRED_OPTIONS = {}
 
 

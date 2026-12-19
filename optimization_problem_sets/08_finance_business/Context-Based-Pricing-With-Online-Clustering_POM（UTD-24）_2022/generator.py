@@ -1,38 +1,43 @@
-"""Recreate one registered benchmark instance and its required input columns."""
-import argparse
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-METHODS = HERE / "solver_code" / "methods"
-sys.path.insert(0, str(METHODS))
+import numpy as np
 
 
-def generate(case, output):
-    import inputs
-    from registered_cases import CASES as registry
-    if case not in registry:
-        raise ValueError(f"Unknown registered case: {case}")
-    tier, suffix = case.split("_")
-    number = int(suffix)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    data = inputs.generate(tier, number-1)
-    data.update(case=case, paper=19, minimum_per_dimension={"small":100,"medium":10000,"large":1000000}[tier])
-    text = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    raw = text.encode("utf8")
-    if hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
-        raise ValueError("Generated data differ from the registered inputs; check the NumPy version and data seeds.")
-    target = output / "instance.json"
-    target.write_bytes(raw)
-    return target
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
+
+
+def generate(seed, scale="large"):
+    rng=np.random.default_rng(seed)
+    n={'small':8,'medium':42,'large':410}[scale]+2*slot(seed,scale)
+    return dict(products=n,periods=20*n,price_interval=[1.,7.],context_dimension=1,views=rng.dirichlet(np.full(n,5.)).tolist(),gamma=.18,L=3.5,link='logistic',feedback='One view per period. Product-specific price uses observed context. Only purchases of the viewed product are observed.'),{}
+
+
+def generate_oracle(secret_rng,d,a):
+    rng=secret_rng
+    n=d['products']
+    t=d['periods']
+    m=int(rng.integers(3,min(n,15)))
+    z=[]
+    for _ in range(500):
+        v=rng.uniform([.5,-.75,-.9],[2.2,.75,-.48])
+        if all(np.linalg.norm(v-u)>d['gamma'] for u in z):z.append(v)
+        if len(z)==m:break
+    assert len(z)==m
+    classes=np.r_[np.arange(m),rng.integers(m,size=n-m)]
+    rng.shuffle(classes)
+    return dict(labels=classes,theta=np.array(z),context=rng.uniform(-1,1,t),view=rng.choice(n,t,p=d['views']),uniform=rng.random(t))
+
+
+PROBLEM = "P0518"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01, medium_04 or large_03.")
-    cli.add_argument("--output", type=Path, required=True, help="Directory for the generated files.")
-    args = cli.parse_args()
-    print(generate(args.case, args.output))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

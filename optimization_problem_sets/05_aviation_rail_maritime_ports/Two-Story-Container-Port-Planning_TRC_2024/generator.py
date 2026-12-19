@@ -31,10 +31,14 @@ def _draw(rng, smoke, medium=False):
     z = 10
     loading = rng.integers(10, 37, (W, n))
     unloading = rng.integers(3, 33, (W, n))
-    minimum = rng.integers(0, 2, n)
+    # Integer dedicated blocks may exceed a scenario requirement by <1.
+    loading[0,0] = rng.integers(11,19)
+    loading[1,0] = rng.integers(23,36)
+    minimum = np.ceil(loading.min(axis=0)/z).astype(int)
+    minimum[1::3] -= 1
     prob = rng.uniform(0.3, 1.6, W)
     prob /= sum(prob)
-    yard = int(np.ceil(max(loading.sum(axis=1)) / z + 0.065 * n))
+    yard = int(np.ceil(np.maximum(loading/z,minimum).sum(axis=1).max()))
     power = (
         rng.integers(5, 9, H) if smoke else rng.integers(7, 11, H) if medium else rng.integers(16, 24, H)
     )
@@ -76,6 +80,8 @@ def structure(d, a):
     n = d["ships"]
     L = a["load"] / d["block_size"]
     return dict(
+        excess_dedication=bool(np.any(a["yard_min"] > L)),
+        shared_required=bool(np.any(a["yard_min"] < L)),
         many_independent_recoveries=bool(
             np.unique(a["release"], axis=0).shape[0] == d["scenarios"]
             and np.all(np.ptp(a["load"], axis=0) > 0)

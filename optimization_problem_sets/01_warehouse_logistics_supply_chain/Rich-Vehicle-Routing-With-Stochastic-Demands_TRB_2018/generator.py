@@ -32,7 +32,9 @@ def _draw(rng, smoke, medium=False):
         mean=means,
         capacity=w,
         initial=ini,
-        levels=np.stack((w - rng.integers(3, 7, n), w), axis=1),
+        levels=np.stack([w-j for j in range(9, -1, -1)],axis=1),
+        error_ticks=np.array([-2,-1,0,1,2]),
+        error_weight=(lambda v: np.column_stack((v[:,0],v[:,1],v[:,2],v[:,1],v[:,0])))(rng.integers(1,8,(n,3))),
         vehicle_capacity=capacity,
         distance=dist,
         dump_physical=q,
@@ -61,7 +63,7 @@ def _draw(rng, smoke, medium=False):
         replicas_per_disposal=copies,
         route_failure_multiplier=0.75,
         model_scope="多期废物收运库存路径 WCIRP，式(54)的运输、溢出紧急收运及分段行程超载风险联合优化",
-        paper_difference="按原式取独立等概率误差 ±2，按有限分布精确求概率。设固定车辆跨日返回本车基地，终期无常规收运，仓库取货量为零；维护容量离散目标、按期自由访问、车辆异质性、多个异质处置点及同日重复卸载。每条路线依正时间/流守恒从单一起点至终点。各点往返最近处置点的平均行驶费用按车辆和日期计入 C_S。",
+        paper_difference="各桶取独立五点中心误差，逐行归一化 error_weight。设固定车辆跨日返回本车基地，终期无常规收运，仓库取货量为零；维护容量离散目标、按期自由访问、车辆异质性、多个异质处置点及同日重复卸载。每条路线依正时间/流守恒从单一起点至终点。各点往返最近处置点的平均行驶费用按车辆和日期计入 C_S。",
     )
     return m, a
 

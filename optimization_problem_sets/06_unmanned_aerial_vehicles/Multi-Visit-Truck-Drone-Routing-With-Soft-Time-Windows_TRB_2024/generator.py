@@ -10,7 +10,10 @@ import numpy as np
 
 def _draw(rng, small=False, medium=False):
     n, m, scenarios = (4, 2, 4) if small else (10, 3, 112) if medium else (12, 3, 8192)
-    points = rng.choice(np.setdiff1d(np.arange(225), [112]), size=n, replace=False)
+    grid=np.delete(np.arange(225),112)
+    neighborhood=grid[(np.abs(grid//15-7)+np.abs(grid%15-7))<=2]
+    near=rng.choice(neighborhood,3,replace=False)
+    points=np.r_[near,rng.choice(np.setdiff1d(grid,near),n-3,replace=False)]
     coords = np.vstack(([7, 7], np.column_stack(np.divmod(points, 15)), [7, 7])).astype("i2")
     delta = coords[:, None].astype("i4") - coords[None, :]
     road = np.abs(delta).sum(axis=2).astype("i2")
@@ -18,8 +21,9 @@ def _draw(rng, small=False, medium=False):
     # constant drone speed; all generated coefficients have exact tick values.
     air = np.rint(16 * np.sqrt(np.square(delta).sum(axis=2))).astype("i2")
     demand = np.r_[0, rng.integers(1, 7, n), 0].astype("i2")
-    demand[1:3] = (2, 4)
+    demand[1:3] = rng.integers(1,3,2)
     demand[n] = max(6, demand[n])
+    demand[3]=max(3,demand[3])
     eligible = np.where((demand > 0) & (demand <= 4))[0].astype("i2")
     opening = np.r_[0, rng.integers(28, 340, n), 0].astype("i2")
     window = np.r_[0, rng.integers(20, 92, n), 0].astype("i2")
@@ -38,6 +42,8 @@ def _draw(rng, small=False, medium=False):
         tick=16,
         truck_capacity=int(np.ceil(demand.sum() / m)) + 3,
         drone_capacity=4,
+        truck_ticks_per_unit=[5,7,9],
+        drone_ticks_per_air_tick=1,
         endurance=210,
         launch=4,
         retrieval=5,

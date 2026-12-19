@@ -26,24 +26,20 @@ def _draw(rng, smoke, medium=False):
         source_difference="One finite mixed-observability instantiation of the general Borel POMDP. Backlog and maintenance congestion become observed components of the state, while machine condition remains hidden. Actions move between public modes and change the full-rank health transition and informative signal kernel. Costs are synthetic, nonnegative. Independent absorption gives a finite undiscounted total cost.",
         declared_prior="Uniform public coordinates and independent uniform hidden condition",
     )
-    # Positive off-diagonal probabilities and strict diagonal dominance keep both filters full rank.
-    leave = rng.integers(1, 5, (2, 2), dtype="i8")
-    totals = np.array([25, 20], "i8")
-    hidden = np.stack(
-        [
-            np.stack([totals - leave[:, 0], leave[:, 0]], axis=1),
-            np.stack([leave[:, 1], totals - leave[:, 1]], axis=1),
-        ],
-        axis=1,
-    )
-    den = np.array([5, 12], "i8")
-    sensor = np.array(
-        [[rng.integers(1, 3), rng.integers(3, 5)], [rng.integers(2, 6), rng.integers(7, 11)]], "i8"
-    )
-    # Action/condition-specific costs in the same integer units as the benchmark.
-    slope = rng.integers(1, 4, 2, dtype="i4")
-    cost = np.array([[[B, 0, 0], [4 * B, 0, slope[0]]], [[4 * B, slope[1], 0], [B, 0, 0]]], "i4")
-    cost[:, :, 0] += rng.integers(0, B // 4, cost.shape[:2], dtype="i4")
+    n=3 if smoke else 5 if medium else 8
+    d.update(hidden_states=n,initial_hidden_prior=[f'1/{n}']*n,
+      initial_observation='Uniform public mode and noisy binary signal via the first sensor.',
+      survival=str(int(rng.integers(13,16)))+'/16',
+      closing='Pay closing_cost by latent state, then absorb at zero.',
+      source_difference='Mixed-observability total cost. Condition has multiple levels, measurements binary. Normalize each action-specific transition by row sum.')
+    hidden=np.stack([np.stack([rng.multinomial(40,rng.dirichlet(np.ones(n)*2)) for j in range(n)]) for _ in range(2)])
+    hidden=hidden+1+64*np.eye(n,dtype=np.int64)[None,:,:]
+    den=np.array([4*n,4*n+1])
+    sensor=np.stack([rng.choice(np.arange(1,q),size=n,replace=False) for q in den])
+    cost=rng.integers(1,5,(2,n,3),dtype='i4')
+    cost[:,:,0]*=B
+    cost[:,0,0]=[B,4*B]
+    cost[:,1,0]=[4*B,B]
     step = np.arange(s, dtype="i4")
     return d, dict(
         backlog=step,
@@ -54,7 +50,7 @@ def _draw(rng, smoke, medium=False):
         # Action-specific public shocks respectively increase backlog/release congestion, or complete backlog/add maintenance congestion.
         public_moves=np.array([[[1, 0], [0, -1]], [[-1, 0], [0, 1]]], "i1"),
         cost_coefficients=cost,
-        closing_cost=np.array([B, 2 * B], "i4"),
+        closing_cost=B*np.arange(1,n+1,dtype="i4"),
     )
 
 

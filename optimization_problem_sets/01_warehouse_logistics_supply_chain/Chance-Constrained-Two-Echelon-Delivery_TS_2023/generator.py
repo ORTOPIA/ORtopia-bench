@@ -14,22 +14,18 @@ def _draw(rng, smoke, medium=False):
     n, ns = (6, 2) if smoke else (96, 3) if medium else (860, 3)
     xy = rng.uniform(0, 100, (n + ns + 1, 2))
     dist = np.ceil(100 * cdist(xy, xy)).astype(np.int32)
-    offsets = rng.integers(1, 6, (n, 3))
-    # Each customer has its own spatial response and residual scenario ordering.
-    # All means are integer and equal, resolving the printed unbound customer index.
-    regional = rng.normal(size=(9, 6))
-    region = np.minimum(2, (xy[:n, 0] / 34).astype(int)) * 3 + np.minimum(
-        2, (xy[:n, 1] / 34).astype(int)
-    )
-    order = np.argsort(regional[region] + rng.normal(0, 1, (n, 6)), axis=1)
-    demand = 8 + np.take_along_axis(np.sort(np.c_[offsets, -offsets], axis=1), order, axis=1)
+    centers=rng.integers(6,11,(n,1))
+    regional=rng.integers(-2,3,(3,6))
+    region=np.minimum(2,(xy[:n,0]/34).astype(int))
+    demand=centers+regional[region]+rng.integers(-2,3,(n,6))
+    cap=int(rng.integers(48,56))
     return dict(
         customers=n,
         satellites=ns,
         atoms=6,
         success_atoms=5,
-        second_capacity=41,
-        first_capacity=125,
+        second_capacity=cap,
+        first_capacity=3*cap,
         operating_scope="Paper elementary FE/SE tours with full-load direct transfers. Undirected edge-set cost follows the printed convention, including once for a one-customer tour or one-satellite trunk. The joint distribution is exact and discrete.",
         chance_probability="5/6",
     ), dict(distance=dist, demand=demand.astype(np.int16))
@@ -41,11 +37,11 @@ def largest_route(d, a):
     required = d["success_atoms"]
     cap = d["second_capacity"]
     D = a["demand"]
-    mean = int(D[0].sum() // w)
-    assert np.all(D.sum(axis=1) == w * mean)
+    mean = int(D.sum(axis=1).min())/w
+    # Per-customer minimum total load is a valid universal lower bound.
     # Among w equiprobable atoms, each good load is <= capacity and every bad
     # load is <= k*max_demand. Summing all atom loads gives a rigorous k bound.
-    top = min(n, required * cap // (w * mean - (w - required) * int(D.max())))
+    top = min(n,int(required*cap//np.sort(D,axis=1)[:,:required].sum(1).min()))
     for k in range(top, 0, -1):
         for group in combinations(range(n), k):
             if np.count_nonzero(D[list(group)].sum(axis=0) <= cap) >= required:
@@ -59,7 +55,7 @@ def structure(d, a):
     return dict(
         multiple_satellites=bool(ns >= 2),
         multiple_se_routes_per_trunk=bool(d["first_capacity"] // d["second_capacity"] >= 2),
-        at_least_three_customer_routes=bool(largest_route(d, a) >= 3),
+        at_least_three_customer_routes=bool(3*D.max()<=d["second_capacity"]),
         nonidentical_joint_profiles=bool(len(np.unique(D, axis=0)) > 1),
         heterogeneous_road_distances=bool(np.ptp(a["distance"][:n, :n]) > 0),
     )

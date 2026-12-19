@@ -19,10 +19,21 @@ def regions(labels):
 def response(a, rate):
     A, B, c = a["A"], a["B"], a["cost"]
     k = c - rate
-    p = (A + np.sqrt(A * A + 8 * A * B * k)) / (4 * B)
-    z = k / p
-    q = (A - B * p) * (1 - z)
-    sales = q * (1 + z) / 2
+    # Maximize the optimized newsvendor margin by bisection on its
+    # envelope derivative. CDF 1-(1-x/U)^alpha, U=(A-B*p)*exp(-rho*p).
+    alpha,rho=a['alpha'],a['rho']
+    low,high=c.copy(),A/B
+    for _ in range(50):
+        p=(low+high)/2
+        z=(k/p)**(1/alpha)
+        sales_ratio=(1-z**(alpha+1))/(alpha+1)
+        margin=p*sales_ratio-k*(1-z)
+        deriv=sales_ratio-(B/(A-B*p)+rho)*margin
+        low=np.where(deriv>0,p,low)
+        high=np.where(deriv>0,high,p)
+    U=(A-B*p)*np.exp(-rho*p)
+    q=U*(1-z)
+    sales=U*sales_ratio
     return p, q, sales, q * rate
 
 
@@ -32,6 +43,8 @@ def _draw(rng, smoke, medium=False):
     A = rng.uniform(2, 8, n)
     a = dict(
         A=A,
+        alpha=rng.uniform(1.2,2.9,n),
+        rho=rng.uniform(.1,.5,n)/price_scale,
         B=A / price_scale,
         cost=price_scale * rng.uniform(0.09, 0.42, n),
         territory=rng.permutation(np.arange(n) % g).astype("i4"),
@@ -47,9 +60,9 @@ def _draw(rng, smoke, medium=False):
         markets=n,
         national_budget=0.27 * float(bills.sum()),
         paper_difference="单个资助者和企业扩展为多个异质市场。各企业保留原文的内生定价与订货响应。资助者同时受中央总预算、地区预算和跨地区配送中心吞吐容量限制。",
-        demand="D_i(p) uniform on [0, A_i-B_i p]; p in [c_i, A_i/B_i].",
+        demand="D_i(p) survival (1-x/U_i)^alpha_i on [0,U_i] where U_i=(A_i-B_i p)*exp(-rho_i*p); p in [c_i, A_i/B_i].",
         subsidy_domain="0 <= r_i <= c_i, sponsor reimbursement policy.",
-        pricing="The unique interior maximum on the chosen domain satisfies 2B p^2=A(p+c-r).",
+        pricing="Calibrate budgets using the optimized margin envelope derivative.",
     )
     return desc, a
 

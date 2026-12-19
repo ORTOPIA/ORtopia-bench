@@ -30,7 +30,7 @@ def _draw(rng, smoke, medium=False):
         np.full(ns + 2, T * delta),
     ]
     if smoke:
-        demand[:n] = [1, 2, 2]
+        demand[:n] = rng.permutation([2, 2, 3] if rng.random()<.5 else [2, 3, 3])
     buy = rng.integers(1, 8, T, dtype=int) * delta
     sell = np.maximum(delta, buy - rng.integers(0, 3, T) * delta)
     if np.max(sell) <= 3 * delta:
@@ -73,7 +73,7 @@ def structure(d, a):
     return dict(
         noncollinear_travel=bool(np.any(distinct & (perimeter - 2 * longest >= 3))),
         sufficient_capacity=bool(
-            np.max(a["quantity"]) <= d["capacity"] and a["quantity"].sum() <= d["fleet"] * d["capacity"]
+            np.max(a["quantity"]) <= d["capacity"] < a["quantity"].sum() and a["quantity"].sum() <= d["fleet"] * d["capacity"]
         ),
         daytime_price_tradeoffs=bool(min(a["buy"]) < night * delta < max(a["sell"])),
         competing_customers=bool(n > 1),

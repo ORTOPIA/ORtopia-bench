@@ -10,7 +10,7 @@ import numpy as np
 
 def _draw(rng, smoke, medium=False):
     airports, types, legs, tails, banks, variants = (
-        (2, 1, 6, 2, 4, 3) if smoke else (16, 3, 12, 8, 9, 4) if medium else (256, 8, 16, 12, 32, 4)
+        (2, 1, 6, 2, 4, 5) if smoke else (16, 3, 12, 8, 9, 7) if medium else (256, 8, 16, 12, 32, 9)
     )
     nd = airports * types * legs
     nr = nd * variants
@@ -35,19 +35,29 @@ def _draw(rng, smoke, medium=False):
         station = dst[j - 1, prev]
         next_local = changes[np.arange(variants)[:, None], kind[prev], station, local[prev]]
         rotations[:, j] = ((kind[prev] * airports + station) * legs + next_local + j * nd).ravel()
-    # Distinct allowed delay copies keep the paths connected: the interval
-    # between timetable banks exceeds a full flight, turn and both delay phases.
+    # Tight turns can force delay into a following bank. A route may
+    # finish early, represented by a trailing -1 in rotations and actual.
+    end = rng.integers(3,banks+1,nr)
+    end[:2*nd]=banks
+    active=np.arange(banks)<end[:,None]
     nominal = rng.integers(0, phase, size=(banks, nd), dtype=np.int8)
     actual = np.minimum(
         phase - 1, nominal.ravel()[rotations] + rng.binomial(1, 0.28, (nr, banks))
     ).astype(np.int8)
     scheduled = nominal.ravel()[rotations]
-    delay = (actual - scheduled).sum(axis=1)
+    forced = np.zeros_like(active)
+    spacing = rng.integers(0,2,(nr,banks-1),dtype=np.int8)
+    for j in range(1,banks):
+        # The scheduled phase difference plus one slot is the bank slack.
+        floor=actual[:,j-1]-spacing[:,j-1]
+        forced[:,j]=(actual[:,j]<floor)&active[:,j]
+        actual[:,j]=np.maximum(actual[:,j],floor)
+    delay = ((actual - scheduled)*active).sum(axis=1)
     # Inspection options use real shared hangar bays during a layover.
     classes = np.resize(np.array([-1, -1, -1, 0, 0, 1], dtype=np.int8), legs * variants)
     shuffled = classes[np.argsort(rng.random((group_count, legs * variants)), axis=1)]
     maint_class = shuffled.reshape(group_count, variants, legs).transpose(1, 0, 2).ravel()
-    midpoint = rng.integers(1, banks - 1, nr)
+    midpoint = rng.integers(1,end-1)
     estation = dst.ravel()[rotations[np.arange(nr), midpoint]]
     bay_count = 2 if smoke else 4
     bay = ((midpoint * airports + estation) * bay_count + rng.integers(bay_count, size=nr)).astype(
@@ -70,7 +80,9 @@ def _draw(rng, smoke, medium=False):
     # matrix they may equivalently be given cost above the all-ground recovery.
     fuel = rng.uniform(0.7, 1.5, nc)
     block_time = rng.uniform(1.2, 3.0, (banks, nd))
-    hours = block_time.ravel()[rotations].sum(axis=1)
+    hours = (block_time.ravel()[rotations]*active).sum(axis=1)
+    rotations[~active]=-1
+    actual[~active]=-1
     cost = (
         hours[rid] * fuel[aircraft]
         + delay[rid] * rng.uniform(1, 5, len(rid))
@@ -97,6 +109,9 @@ def _draw(rng, smoke, medium=False):
         model="Aircraft recovery (1)-(8); distinct real flight legs, individually costed aircraft, transferable rotations, bay visits, retiming and congested airport departure/arrival slots",
     ), dict(
         rotations=rotations,
+        duty_length=end,
+        turn_slack=spacing,
+        forced_delay=forced,
         destination=dst,
         nominal=nominal,
         actual=actual,
@@ -122,10 +137,9 @@ def structure(d, a):
     first_group = a["route_group"]
     legs = a["destination"].shape[1]
     match = all(
-        np.array_equal(
-            a["destination"][j, (routes[:, j] % legs)],
-            (routes[:, j + 1] % legs) // d["departures_per_type"] % d["airports"],
-        )
+        np.all((routes[:,j+1]<0) | (
+            a["destination"][j,routes[:,j]%legs] ==
+            (routes[:,j+1]%legs)//d["departures_per_type"]%d["airports"]))
         for j in range(banks - 1)
     )
     involved = a["required"][a["aircraft"]] >= 0
@@ -137,10 +151,10 @@ def structure(d, a):
             np.max(per) >= 2 and np.all(a["tail_group"][a["aircraft"]] == first_group[a["route"]])
         ),
         competing_multileg_rotations=bool(
-            banks >= 3 and np.min(np.bincount(routes.ravel(), minlength=f)) >= 2
+            banks >= 3 and np.min(np.bincount(routes[routes>=0], minlength=f)) >= 2
         ),
         continuous_airport_connections=bool(match),
-        delays_change_slot_consumption=bool(np.any(nominal != a["actual"])),
+        delays_change_slot_consumption=bool(np.any((routes>=0)&(nominal!=a["actual"]))),
         some_tails_have_multiple_flying_maintenance_choices=bool(offered.max() > 1),
         shared_maintenance_windows=bool(len(bays) > len(np.unique(bays))),
         variable_airport_capacity=bool(

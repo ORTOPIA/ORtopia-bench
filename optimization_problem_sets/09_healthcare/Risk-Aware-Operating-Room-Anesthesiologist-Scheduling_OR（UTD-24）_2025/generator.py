@@ -10,15 +10,14 @@ import numpy as np
 
 
 def _surgery181_generate(rng, small, medium=False):
-    count, resources, samples = (4, 3, 6) if small else (20, 10, 214) if medium else (20, 10, 28001)
-    cohort = rng.permutation(np.arange(count) % resources)
-    staff = np.column_stack((cohort, (cohort + 1) % resources))
-    neighbor = np.where(np.arange(count) % 2, 1, -1)
-    room = np.column_stack((cohort, (cohort + neighbor) % resources))
-    staff = rng.permutation(resources)[staff]
-    room = rng.permutation(resources)[room]
-    call = np.zeros(resources, dtype=bool)
-    call[[2] if small else [2, 6, 9]] = True
+    count,resources,samples=(7,4,12) if small else (28,11,214) if medium else (56,19,28001)
+    choices=3 if small else 4 if medium else 6
+    def menu():
+        return np.argsort(rng.random((count,resources)),axis=1)[:,:choices]
+    staff=menu()
+    room=menu()
+    call=np.zeros(resources,dtype=bool)
+    call[rng.choice(resources,max(1,resources//3),replace=False)]=True
     shock = rng.uniform(0.88, 1.08, samples)
     peak = rng.choice(samples, max(1, samples // 7), replace=False)
     shock[peak] = rng.uniform(1.55, 1.72, len(peak))
@@ -49,13 +48,6 @@ def _surgery181_generate(rng, small, medium=False):
 
 def _draw(rng, small, medium=False):
     d, a = _surgery181_generate(rng, small, medium)
-    if small:
-        a["duration"] = a["duration"][:, :3].copy()
-        for name in ("shift_start", "shift_end", "staff_open", "room_open", "staff_ot", "room_ot"):
-            a[name] = a[name][:2].copy()
-        a["on_call"] = np.array([False, True])
-        a["staff"] = np.array([[0, 1], [1, 0], [0, 1]])
-        a["room"] = np.array([[1, 0], [1, 0], [0, 1]])
     a["staff_idle"] = rng.uniform(0.25, 1.35, len(a["on_call"]))
     a["room_idle"] = rng.uniform(0.35, 1.85, len(a["room_open"]))
     a["wait_cost"] = rng.uniform(0.7, 3.8, len(a["staff"]))
@@ -90,8 +82,8 @@ def _surgery181_structure(d, a):
         ),
         shared_assignment_and_sequence_graph=bool(
             len(connected) == len(staff)
-            and np.all(np.bincount(staff.ravel()) >= 2)
-            and np.all(np.bincount(room.ravel()) >= 1)
+            and np.all(np.bincount(staff.ravel(),minlength=len(a["on_call"])) >= 2)
+            and np.all(np.bincount(room.ravel(),minlength=len(a["room_open"])) >= 1)
         ),
         regular_and_on_call_choices=bool(np.any(a["on_call"][staff] != a["on_call"][staff][:, :1])),
         every_surgery_has_sample_risk=bool(

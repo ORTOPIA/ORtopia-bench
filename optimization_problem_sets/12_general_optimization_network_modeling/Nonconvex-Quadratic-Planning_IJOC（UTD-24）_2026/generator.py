@@ -19,6 +19,8 @@ def _draw(rng, small, medium=False):
         shifts = ((1, 0), (0, 1), (1, 1), (1, -1), (2, 1))
         layers = [np.column_stack((site.ravel(), np.roll(site, s, axis=(0, 1)).ravel())) for s in shifts]
         layers.append(rng.permutation(n).reshape(-1, 2))
+        random_links=rng.integers(n,size=(n,2))
+        layers.append(random_links[random_links[:,0]!=random_links[:,1]])
         edges = np.unique(np.sort(np.vstack(layers), axis=1), axis=0).astype("i4")
     i, j = edges.T
     e = len(i)
@@ -35,16 +37,18 @@ def _draw(rng, small, medium=False):
     epool = pool[np.where(rng.integers(2, size=e), i, j)]
     resource = rng.uniform(0.5, 1.7, n)
     pair_resource = rng.uniform(0.28, 1.25, e)
+    diag_resource = rng.uniform(.13,.41,n)
+    points = np.column_stack([np.zeros(n),rng.uniform(.21,.43,n),rng.uniform(.57,.80,n),np.ones(n)])
     xs = np.bincount(pool, weights=resource, minlength=groups)
-    ws = np.bincount(epool, weights=pair_resource, minlength=groups)
+    ws = np.bincount(epool, weights=pair_resource, minlength=groups)+np.bincount(pool,weights=diag_resource,minlength=groups)
     lo = rng.uniform(0.30, 0.42, groups) * xs
     hi = rng.uniform(0.49, 0.57, groups) * xs + rng.uniform(0.24, 0.32, groups) * ws
     return dict(
         model_scope="归档共享分段 McCormick 有界 QCQP 松弛",
-        paper_difference="合成二维相互作用图、远程边、异质断点、带正负号的二次费用和跨变量的线性/二次资源行。每个变量使用两个区间，所有相邻项共享区间选择。对正目标系数且不进入资源约束的对角项，直接以 x² 代替原式下界可取等号的 W_ii。",
+        paper_difference="合成二维相互作用图、远程边、异质断点、带正负号的二次费用和跨变量的线性/二次资源行。每变量三个区间，partition_points 为全部断点。每组资源行的上下界同时约束线性、双线性项与 diag_resource 加权的 W_ii，对角项保留原上下界。",
     ), dict(
         edges=edges,
-        breakpoint=rng.uniform(0.33, 0.69, n),
+        breakpoint=points[:,1], partition_points=points, diag_resource=diag_resource,
         linear=linear,
         edge_cost=2 * signed,
         curvature=rng.uniform(0.20, 1.10, n),
@@ -62,7 +66,7 @@ def structure(d, a):
     i, j = a["edges"].T
     g = len(a["low"])
     res = np.bincount(a["pool"], weights=a["resource"], minlength=g)
-    pair = np.bincount(a["edge_pool"], weights=a["pair_resource"], minlength=g)
+    pair = np.bincount(a["edge_pool"], weights=a["pair_resource"], minlength=g)+np.bincount(a["pool"],weights=a["diag_resource"],minlength=g)
     # The same deterministic interior test point is available to the reviewer
     # but is neither a generation witness for the bounds nor a solver start.
     return dict(

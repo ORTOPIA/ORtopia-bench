@@ -9,10 +9,15 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    B, T = (2, 3) if small else (4, 24) if medium else (8, 104)
+    B, T = (4, 6) if small else (6, 24) if medium else (8, 104)
     m = 3 * B
     bus = np.repeat(np.arange(B), 3)
     kind = np.tile(np.arange(3), B)
+    # Initially offline units are sited separately from the two online
+    # technologies. The initial output covers local load on the online pair.
+    peakers = np.flatnonzero(kind == 2)
+    bus[peakers] = rng.integers(0,B,len(peakers))
+    bus[peakers[0]]=bus[peakers[1]]
     t = np.arange(T)[:, None]
     phase = rng.uniform(-0.7, 0.7, B)
     load = (
@@ -34,13 +39,13 @@ def _draw(rng, small, medium=False):
     participation /= participation.sum(axis=1)[:, None]
     p0 = (participation * load[0, :, None]).ravel()
     # An invertible, causal shock basis: an innovation affects its own bus,
-    # a neighboring bus, and subsequent demand at both. Every vertex and
+    # other buses and demand over up to six periods. Every vertex and
     # its opposite are included, not just a single adverse weather trace.
     impact = np.zeros((T * B, T, B))
     for s in range(T):
         for b in range(B):
             r = s * B + b
-            other = (b + 1) % B
+            other = (b + int(rng.integers(1,B))) % B
             mag = rng.uniform(6, 10)
             impact[r, s, b] = mag
             impact[r, s, other] += rng.uniform(-0.28, 0.28) * mag
@@ -49,14 +54,25 @@ def _draw(rng, small, medium=False):
                 impact[r, s + 1, other] = rng.uniform(-0.20, 0.23) * mag
             if s + 2 < T:
                 impact[r, s + 2, b] = rng.uniform(-0.32, 0.26) * mag
-    parent = np.array([-1] + [(i - 1) // 2 for i in range(1, B)], dtype="i4")
-    line = rng.uniform(5.5, 13.0, B - 1)
+            for lag in range(1,min(6,T-s)):
+                impact[r,s+lag,(other+1)%B] += rng.uniform(.10,.29)*mag*(.82**lag)
+    parent = np.array([-1]+[int(rng.integers(i)) for i in range(1,B)],dtype="i4")
+    tree = [(int(parent[j]),j) for j in range(1,B)]
+    chords = [(i,j) for i in range(B) for j in range(i+1,B) if i!=parent[j]]
+    edges = np.asarray(tree+[chords[q] for q in rng.permutation(len(chords))[:max(2,B//2)]])
+    susceptance = rng.uniform(1.5,6.,len(edges))
+    incidence = np.eye(B)[edges[:,0]]-np.eye(B)[edges[:,1]]
+    weighted = susceptance[:,None]*incidence
+    # Symmetric slack convention. For any balanced nodal injection y,
+    # incidence.T @ line_shift_factors @ y == y.
+    alpha = weighted @ np.linalg.pinv(incidence.T @ weighted, hermitian=True)
+    line = rng.uniform(5.5,13.,len(edges))
     desc = dict(
         periods=T,
         buses=B,
         units=m,
         model_scope="Minimize common commitment and startup plus worst-vertex generation cost, over every causal affine dispatch policy and every vertex of the supplied full-dimensional demand polytope.",
-        paper_difference="The demand coordinates are centered and expressed in an invertible causal innovation basis. The two signed endpoints for every direction define all extreme points. On the radial lossless DC network line flows are identical to subtree net injection. Absolute-response margins exactly combine inequalities at symmetric vertices; all recourse coefficients, intertemporal ramps and network limits remain. Input costs and demands are synthetic.",
+        paper_difference="The demand coordinates are centered and expressed in an invertible causal innovation basis. The two signed endpoints for every direction define all extreme points. Compute meshed lossless DC flows using line_shift_factors. The parent array describes only a spanning tree. Absolute-response margins exactly combine inequalities at symmetric vertices; all recourse coefficients, intertemporal ramps and network limits remain. Input costs and demands are synthetic.",
     )
     return desc, dict(
         bus=bus,
@@ -64,6 +80,11 @@ def _draw(rng, small, medium=False):
         load=load,
         impact=impact,
         parent=parent,
+        edges=edges,
+        susceptance=susceptance,
+        line_shift_factors=alpha,
+        generator_incidence=(np.arange(B)[:,None]==bus).astype("i1"),
+        demand_incidence=np.eye(B,dtype="i1"),
         line=line,
         pmax=peak,
         pmin=floor,
@@ -85,14 +106,14 @@ def structure(d, a):
     B, T = d["buses"], d["periods"]
     blocks = np.array([a["impact"][t * B : (t + 1) * B, t] for t in range(T)])
     rank = all(np.linalg.matrix_rank(x) == B for x in blocks)
-    local = a["pmax"].reshape(B, 3)[:, :2].sum(axis=1)
+    local = np.bincount(a["bus"],weights=a["pmax"]*a["initial"],minlength=B)
     worst = a["load"] + np.max(np.abs(a["impact"]), axis=0)
     return dict(
         uncertainty_full_dimensional=bool(rank),
         shock_affects_multiple_buses=bool(np.any(np.count_nonzero(a["impact"], axis=2) > 1)),
         shock_persists_across_periods=bool(np.any(np.count_nonzero(a["impact"], axis=1) > 1)),
         meaningful_off_choices=bool(
-            np.all(worst < local) and np.all(a["initial"].reshape(B, 3)[:, -1] == 0)
+            np.all(worst < local) and np.all(a["initial"][a["kind"]==2]==0)
         ),
         finite_transfer_limits=bool(np.all((a["line"] > 0) & (a["line"] < a["load"].min()))),
         heterogeneous_commitment_costs=bool(np.ptp(a["fixed"]) > 10 and np.ptp(a["energy"]) > 10),

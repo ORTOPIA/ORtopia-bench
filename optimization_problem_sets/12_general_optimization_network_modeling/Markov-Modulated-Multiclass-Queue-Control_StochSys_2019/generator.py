@@ -28,6 +28,15 @@ def _draw(rng, small, medium=False):
         environment_service_percent=draw(2, 12),
         environment_patience_percent=draw(4, 23),
     )
+    # Reversible generator Q_ij=c_ij/pi_i with irregular conductances.
+    pi=rng.dirichlet([3.,5.,4.,6.])
+    c=rng.uniform(.02,.21,(4,4))
+    Q=(c+c.T)/pi[:,None]
+    Q-=np.diag(Q.sum(axis=1))
+    z=rng.uniform(-1,1,4)
+    z-=pi@z
+    z/=np.max(abs(z))
+    h.update(environment_Q=Q,environment_value=z,stationary=pi)
     d = dict(
         problem="P0467",
         classes=n,
@@ -35,11 +44,11 @@ def _draw(rng, small, medium=False):
         ratio_scale=R,
         source_cost_power=2,
         cost_scale=n,
-        markov_environment="Two-state CTMC, symmetric off-diagonal jump rates 1; stationary probabilities 1/2. Source alpha=1 retains independent and shared Brownian noise.",
-        source_primitives="For environment sign z, mu_i(z)=(service_ticks_i/H)*(1+z*service_pct_i/100), gamma_i(z)=(service_ticks_i/H)*(ratio_ticks_i/R)*(1+z*patience_pct_i/100). Set rho_i=traffic_mass_i/sum(traffic_mass), h_i=environment_sign_i*rho_i*(service_ticks_i/H)/4, lambda_i(z)=rho_i*mu_i(z)+z*h_i. hat_mu_i(z)=0, hat_lambda_i(z)=(service_ticks_i/H)*raw_drift_mass_i/sum(traffic_mass).",
+        markov_environment="Four-state CTMC with row generator environment_Q, stationary distribution stationary and centered environment_value. Source alpha=1 retains independent and shared Brownian noise.",
+        source_primitives="For environment value z, mu_i(z)=(service_ticks_i/H)*(1+z*service_pct_i/100), gamma_i(z)=(service_ticks_i/H)*(ratio_ticks_i/R)*(1+z*patience_pct_i/100). Set rho_i=traffic_mass_i/sum(traffic_mass), h_i=environment_sign_i*rho_i*(service_ticks_i/H)/4, lambda_i(z)=rho_i*mu_i(z)+z*h_i. hat_mu_i(z)=0, hat_lambda_i(z)=(service_ticks_i/H)*raw_drift_mass_i/sum(traffic_mass).",
         approximation_scope="The source diffusion limit (2.12) for every adapted admissible control. Queueing systems before the diffusion limit are outside the selected paper model.",
         scope="Full average quadratic queue cost (2.12) with shared Markov environmental noise, individual independent Brownian innovations, state feedback and nonanticipative allocations.",
-        paper_difference="The synthetic two-state environment, all-distinct service speeds, two separated bands of abandonment-to-service ratios and the heterogeneous critical traffic shares instantiate source assumptions. Initial state is zero. All allocations on the entire simplex are admissible.",
+        paper_difference="The synthetic four-state environment, all-distinct service speeds, two separated bands of abandonment-to-service ratios and the heterogeneous critical traffic shares instantiate source assumptions. Initial state is zero. All allocations on the entire simplex are admissible.",
         data_file="data.npz",
     )
     return d, h

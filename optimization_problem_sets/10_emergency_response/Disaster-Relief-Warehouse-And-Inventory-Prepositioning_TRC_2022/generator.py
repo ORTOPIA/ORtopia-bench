@@ -9,12 +9,12 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    N, T = (2, 1) if small else (2, 2) if medium else (3, 2)
-    roads = np.array([(i, i + 1) for i in range(N - 1)], dtype="int32")
+    N, T = (3, 2) if small else (4, 2) if medium else (5, 3)
+    roads = np.array([(i,(i+1)%N) for i in range(N)]+[(0,2),(2,1)], dtype="int32")
     E = len(roads)
     k = 2 * N + 2 * N * T + E
     mean = rng.permutation(np.linspace(0.13, 0.84, k))
-    mean[:N] = np.array([0.21, 0.43, 0.67])[:N]
+    mean[:N] = np.linspace(.18,.54,N)
     # Demand, purchasing, usable stock and highway service all have genuine intervals.
     dlo = rng.integers(8, 20, (N, T))
     dhi = dlo + rng.integers(18, 35, (N, T))
@@ -24,26 +24,29 @@ def _draw(rng, small, medium=False):
     rhi = rng.integers(67, 86, N) / 100
     vlo = rng.integers(4, 9, E)
     vhi = vlo + rng.integers(8, 14, E)
+    second=rng.uniform(.12,.66,k)
+    second[:N]=rng.uniform(.08,.25,N)
     return dict(
+        level_order="Leading level axis on all interval tables. Mean is [level, normalized hits, demands, procurement, survival, road capacity] with each level flattened. At most one hit level per site.",
         sites=N,
         items=T,
         roads=E,
-        disaster_levels=1,
+        disaster_levels=2,
         support="Full Cartesian product of local disaster indicators and continuous demand, procurement, stock-survival and road-capacity intervals. Dependence is unrestricted subject to all marginal means.",
         transformation="For each fixed hit pattern the recourse LP is convex in its affine uncertain right-hand side. Interpolate to box vertices preserving all moments. An inactive endpoint column is minimized analytically over its full range in the moment-dual epigraph.",
         paper_difference="Synthetic directed relief corridor with one disaster level. All nodes may open warehouses; distinct commodities compete for each warehouse and road. Post-event procurement, shortage and holding are represented by their exact three-piece cost.",
     ), dict(
         road=roads,
-        demand_lo=dlo,
-        demand_hi=dhi,
-        procure_lo=plo,
-        procure_hi=phi,
-        rho_lo=rlo,
-        rho_hi=rhi,
-        road_lo=vlo,
-        road_hi=vhi,
+        demand_lo=np.stack((dlo,dlo+5)),
+        demand_hi=np.stack((dhi,dhi+11)),
+        procure_lo=np.stack((plo,plo*0.7)),
+        procure_hi=np.stack((phi,phi*0.8)),
+        rho_lo=np.stack((rlo,rlo*0.7)),
+        rho_hi=np.stack((rhi,rhi*0.85)),
+        road_lo=np.stack((vlo,vlo*0.65)),
+        road_hi=np.stack((vhi,vhi*0.8)),
         nominal=vhi + rng.integers(2, 8, E),
-        mean=mean,
+        mean=np.stack((mean,second)),
         opening=rng.integers(12, 27, N),
         space=rng.integers(24, 45, N),
         volume=np.arange(1, T + 1),
@@ -72,9 +75,7 @@ def structure(d, a):
             and np.all(a["rho_hi"] < 1)
         ),
         interior_moments=bool(np.all((a["mean"] > 0) & (a["mean"] < 1))),
-        connected_relief_corridor=bool(
-            np.array_equal(a["road"], np.array([(i, i + 1) for i in range(n - 1)]))
-        ),
+        connected_relief_corridor=all((i,(i+1)%n) in set(map(tuple,a['road'])) for i in range(n)),
         feasible_cost_order=bool(
             np.all(a["unmet"] > a["buy"]) and np.all(a["buy"] > a["acquire"]) and np.all(a["hold"] > 0)
         ),
@@ -84,7 +85,7 @@ def structure(d, a):
     )
     if n >= 3:
         out.update(
-            no_two_atom_law_can_match_hit_means=len(set(a["mean"][:n])) >= 3,
+            no_two_atom_law_can_match_hit_means=len(set(a["mean"][0,:n])) >= 3,
             multiple_items_share_storage_and_roads=bool(
                 t > 1 and np.all(a["volume"] > 0) and np.all(a["handling"] > 0)
             ),

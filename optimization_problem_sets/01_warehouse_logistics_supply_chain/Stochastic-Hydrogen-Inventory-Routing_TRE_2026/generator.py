@@ -1,37 +1,40 @@
-"""Recreate one registered benchmark instance and its required input columns."""
-import argparse
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-METHODS = HERE / "solver_code" / "methods"
-sys.path.insert(0, str(METHODS))
+import numpy as np
 
 
-def generate(case, output):
-    import inputs
-    from registered_cases import CASES as registry
-    if case not in registry:
-        raise ValueError(f"Unknown registered case: {case}")
-    tier, suffix = case.split("_")
-    number = int(suffix)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    data = inputs.generate(case, output)
-    text = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    raw = text.replace("\n", "\r\n").encode("utf8")
-    if hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
-        raise ValueError("Generated data differ from the registered inputs; check the NumPy version and data seeds.")
-    target = output / "instance.json"
-    target.write_bytes(raw)
-    return target
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
+
+
+ROSTER = dict(zip(
+    [f"{tier}_{index:02d}" for tier, k in [('small',3),('medium',4),('large',3)] for index in range(1,k+1)],
+    [51,63,79,5001,5401,6007,7001,500001,520003,560011]))
+
+
+def generate(seed, scale="large"):
+    case=f'{scale}_{slot(seed,scale)+1:02}'
+    n=ROSTER[case]
+    rng=np.random.default_rng(seed)
+    cap=6
+    initial=rng.integers(1,6,n,dtype=np.int16)
+    room=rng.integers(2,14,n,dtype=np.int16)
+    fleet=int(n*rng.uniform(.24,.4))
+    total=cap*fleet
+    weights=rng.integers(1,9,(n,3),dtype=np.int16)
+    cols=dict(distance_numerator=np.cumsum(rng.integers(2,17,n))+3*n,inventory_capacity=initial+room,initial_stock=initial,demand=np.column_stack([rng.integers(x,x+3,n,dtype=np.int16) for x in (0,3,6)]),demand_weight=weights)
+    return dict(id=case,n=n,seed=seed,columns='data.npz',fleet=fleet,truck_capacity=cap,fixed_cost=4,twice_cost_per_distance=1,external_price=1,holding_supplier=1,holding_customer=1,loss_penalty=12+seed%4,initial_supplier=total+3,supplier_capacity=total+cap,supply=[total//2,total+3,total+cap+3],supply_quarters=[1,2,1],station_law='Independent across stations and days. Normalize each row of demand_weight.',distances='distance_numerator/n'),cols
+
+
+PROBLEM = "P0501"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01, medium_04 or large_03.")
-    cli.add_argument("--output", type=Path, required=True, help="Directory for the generated files.")
-    args = cli.parse_args()
-    print(generate(args.case, args.output))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

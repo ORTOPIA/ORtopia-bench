@@ -10,7 +10,7 @@ import numpy as np
 
 
 def _draw(rng, small, medium=False):
-    side = 2 if small else 32 if medium else 288
+    side = 4 if small else 32 if medium else 288
     bus = rng.permutation(side * side).reshape(side, side).astype("i4")
     top, left, below, right = bus[:-1, :-1], bus[1:, :-1], bus[1:, 1:], bus[:-1, 1:]
     draw = rng.random(top.shape)
@@ -21,9 +21,11 @@ def _draw(rng, small, medium=False):
     u = np.r_[bus[:, :-1].ravel(), bus[:-1, :].ravel(), np.where(northeast, top, left)[use]]
     v = np.r_[bus[:, 1:].ravel(), bus[1:, :].ravel(), np.where(northeast, below, right)[use]]
     count = side * side
+    src = bus[:,0]
+    dst = rng.permutation(bus[:,-1])
+    u,v = np.r_[u,src],np.r_[v,dst]
     e = len(u)
-    # One random power station in each two-by-two district ensures supply is
-    # geographically dispersed. Additional stations and all outputs are free.
+    # Leave a sample of districts without local generators.
     districts = bus.reshape(side // 2, 2, side // 2, 2).transpose(0, 2, 1, 3).reshape(-1, 4)
     plants = np.zeros(count, dtype=bool)
     plants[districts[np.arange(len(districts)), rng.integers(0, 4, len(districts))]] = True
@@ -31,6 +33,10 @@ def _draw(rng, small, medium=False):
     if small:
         plants[:] = False
         plants[bus.diagonal()] = True
+    empty = rng.choice(len(districts),max(1,len(districts)//14),replace=False)
+    if small:
+        empty = np.array([1])
+    plants[districts[empty]] = False
     gens = np.flatnonzero(plants).astype("i4")
     resist = rng.uniform(0.025, 0.085, e)
     react = rng.uniform(0.095, 0.22, e)
@@ -38,6 +44,7 @@ def _draw(rng, small, medium=False):
     # G in the published notation is minus the positive series conductance.
     arrays = dict(
         origin=u,
+        district_buses=districts,
         destination=v,
         generator_bus=gens,
         G=-y.real,

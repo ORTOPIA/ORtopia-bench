@@ -1,38 +1,48 @@
-"""Recreate one registered benchmark instance and its required input columns."""
-import argparse
-import hashlib
-import json
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-METHODS = HERE / "solver_code" / "methods"
-sys.path.insert(0, str(METHODS))
+import numpy as np
 
 
-def generate(case, output):
-    import inputs
-    from registered_cases import CASES as registry
-    if case not in registry:
-        raise ValueError(f"Unknown registered case: {case}")
-    tier, suffix = case.split("_")
-    number = int(suffix)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=True)
-    data = inputs.generate(tier, number-1)
-    data.update(case=case, paper=17, minimum_per_dimension={"small":100,"medium":10000,"large":1000000}[tier])
-    text = json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-    raw = text.encode("utf8")
-    if hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
-        raise ValueError("Generated data differ from the registered inputs; check the NumPy version and data seeds.")
-    target = output / "instance.json"
-    target.write_bytes(raw)
-    return target
+def slot(seed,scale):
+    return seed%(4 if scale=='medium' else 3)
+
+
+def base(tier,i):
+    return {"periods":{"small":9,"medium":30,"large":115}[tier]+i*2,"stock_cap":6,
+            "prices":[2,4,6],"continuous_price_interval":[1,7],"prior_type1":.35+.05*i,
+            "high_probabilities":[0.4,0.5],"holding":.58+.05*i,"lost":1.7+.09*i,
+            "belief_identifiability":"Likelihood ratios for high and low are 5/4 and 5/6. Unique prime factorization (3 and 5) makes the pair of informative counts uniquely recoverable from the odds.",
+            "demand":"For price p, demand is 4-p/2 plus a nonnegative shock. The two discrete endpoints are 0 and 3. Its probability of being high depends on a fixed unobserved law.",
+            "continuous_law":"In each fixed world, z has density (1+g*(2z/3-1))/3 on [0,3], g=6*(Pr(high)-0.5). In the original notation the mean curve is d(p)=4-p/2+3*Pr(high), and the centered noise is epsilon=z-3*Pr(high). The two-point quadrature preserves the mean."}
+
+
+def generate(seed, scale="large"):
+    j=slot(seed,scale)
+    rng=np.random.default_rng(seed)
+    d=base(scale,j)
+    for k in ('prices','prior_type1','belief_identifiability'):d.pop(k)
+    d.pop('high_probabilities')
+    d.update(law_parameter_interval=[.34,.66],continuous_prior='uniform',demand='4-p/2+z, censored at available stock',continuous_law='Given q, density of z on [0,3] is (1+6*(q-.5)*(2*z/3-1))/3',holding=rng.uniform(.5,.9),lost=rng.uniform(1.7,2.5))
+    return d,{}
+
+
+def generate_oracle(secret_rng,d,a):
+    q=secret_rng.uniform(*d['law_parameter_interval'])
+    g=6*(q-.5)
+    u=secret_rng.random(d['periods'])
+    z=6*u/(1-g+np.sqrt((1-g)**2+4*g*u))
+    return dict(q=np.array([q]),shock=z)
+
+
+PROBLEM = "P0516"
+RETIRED_OPTIONS = {}
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--case", required=True, help="For example small_01, medium_04 or large_03.")
-    cli.add_argument("--output", type=Path, required=True, help="Directory for the generated files.")
-    args = cli.parse_args()
-    print(generate(args.case, args.output))
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
+    spec = importlib.util.spec_from_file_location("ortopia_structured", path)
+    shared = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shared)
+    shared.main(sys.modules[__name__])

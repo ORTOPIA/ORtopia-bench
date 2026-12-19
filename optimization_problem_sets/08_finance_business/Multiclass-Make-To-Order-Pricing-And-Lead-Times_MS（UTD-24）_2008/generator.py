@@ -26,6 +26,7 @@ def _draw(rng, smoke, medium=False):
         lead=draw(650, 1550),
         variability=draw(5, 28),
         ring=draw(9, 21),
+        demand_factor=rng.uniform(.2,1.0,(n,6)),
         cross=draw(9, 21),
         next=to,
         expedite_ratio=np.sort(draw(650, 1250))[::-1].copy(),
@@ -42,8 +43,8 @@ def _draw(rng, smoke, medium=False):
         drift_limit=5,
         workload_variance_convention="Standard Brownian motion with the printed sigma_w coefficient.",
         scope="Original stationary reflected workload average cost (26). All price, full-utilization and Hessian coefficients of (4),(11),(12) are recomputed from the nonlinear coupled product economy.",
-        paper_difference="Each product is a distinct good with a smooth inverse demand curve, own cubic revenue and two undirected interacting cycles; all products share the same machine. The supplied per-good intercept is for its specified lead time; at other lead times it may be extended smoothly with a bounded strictly decreasing intercept. The admissible stationary drift is bounded by the original K-prime.",
-        price_rate_relation="p_i=(a_i-b_i q_i-c_i q_i^2-sum_j k_ij q_j)/1024; q>=0 and p>=0. Two independently weighted graph cycles define symmetric off-diagonal k_ij. Revenue is sum_i p_i q_i.",
+        paper_difference="Each product is a distinct good with a smooth inverse demand curve, own cubic revenue and two weighted cycles and a dense substitution network; all products share the same machine. The supplied per-good intercept is for its specified lead time; at other lead times it may be extended smoothly with a bounded strictly decreasing intercept. The admissible stationary drift is bounded by the original K-prime.",
+        price_rate_relation="p_i=(a_i-b_i q_i-c_i q_i^2-sum_j k_ij q_j)/1024; q>=0 and p>=0. Two weighted cycles plus 40/n times the dot product demand_factor[i] @ demand_factor[j] define symmetric off-diagonal k_ij. Diagonal k_ii=0. Revenue is sum_i p_i q_i.",
     )
     return d, h
 

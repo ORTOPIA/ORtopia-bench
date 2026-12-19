@@ -10,7 +10,7 @@ import numpy as np
 
 def _draw(rng, small, medium=False):
     n = 8 if small else 107 if medium else 1003
-    count = rng.integers(2, 4, n)
+    count = rng.integers(2, 6 if small else 7 if medium else 8, n)
     group = np.repeat(np.arange(n), count)
     centers = rng.uniform(0, 40, (n, 2))
     points = centers[group] + rng.normal(0, 1.0, (len(group), 2))
@@ -22,7 +22,7 @@ def _draw(rng, small, medium=False):
         model_scope="原模型内变参",
         vehicles=fleet,
         capacity=Q,
-        paper_difference="完整欧氏路网，客户按二人或三人簇分组。预计算所有不同端点的簇内遍历成本。采用等价有向路线和累计载重约束，所有车辆都从同一仓库出发并返回。",
+        paper_difference="完整欧氏路网，客户按二到七人簇分组。预计算所有不同端点的簇内遍历成本。采用等价有向路线和累计载重约束，所有车辆都从同一仓库出发并返回。",
     ), dict(group=group.astype("i4"), xy=points, depot=rng.uniform(10, 30, 2), demand=demand)
 
 
@@ -40,7 +40,7 @@ def structure(d, a):
         four_clusters_fit=bool(np.sort(dem)[:4].sum() <= Q),
         some_subsets_exceed_capacity=bool(np.sort(dem)[-min(6, len(dem)) :].sum() > Q),
         endpoint_costs_heterogeneous=bool(np.unique(a["xy"], axis=0).shape[0] == len(g)),
-        varying_cluster_sizes=bool(np.ptp(np.bincount(g)) > 0),
+        varying_cluster_sizes=bool(np.ptp(np.bincount(g)) > 0 and np.bincount(g).max()>=4),
     )
 
 

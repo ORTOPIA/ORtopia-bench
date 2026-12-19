@@ -10,42 +10,31 @@ import numpy as np
 
 def calibrate(r, K):
     """Collect distinct nonlinear training and held-out measured trajectories."""
-    records = []
-    for s in range(K):
-        # State deviations are spacing and speed. The fixed offline ReLU encoder
-        # adds a nonlinear third observable; all three auxiliary inputs vary.
-        sig = r.integers(-16, 17, (64, 3))
-        record = sig * 1024
-        x = np.empty((65, 2), np.int32)
-        x[0] = r.integers(-120, 121, 2)
-        local = int(r.integers(-3, 4))
-        for h in range(64):
-            g = max(0, x[h, 0] + x[h, 1] // 2)
-            nx = np.array(
-                [
-                    0.48 * x[h, 0] + 0.19 * x[h, 1] + 0.015 * g + 3.8 * sig[h, 0] + 2.1 * sig[h, 1],
-                    -0.13 * x[h, 0]
-                    + (0.39 + local / 64) * x[h, 1]
-                    + 0.011 * g
-                    + 4.8 * sig[h, 0]
-                    - 0.8 * sig[h, 1],
-                ]
-            )
-            x[h + 1] = np.rint(nx).astype(int)
-            # The measured ancillary excitation is the innovation of the
-            # nonlinear range sensor plus bounded independent quantization;
-            # online propagation treats its disturbance as a bounded input.
-            old = max(0.0, x[h, 0] + x[h, 1] / 2)
-            new = max(0.0, x[h + 1, 0] + x[h + 1, 1] / 2)
-            record[h, 2] = round(32 * (new - 0.375 * old)) + sig[h, 2]
-        records.append((x, record))
-    return np.stack([a for a, _ in records]), np.stack([b for _, b in records])
+    # Simultaneous independent offline sessions. The larger integer
+    # profile index now addresses one session per platoon.
+    steps=72
+    sig=r.integers(-16,17,(K,steps,3),dtype='i4')
+    record=sig*1024
+    x=np.empty((K,steps+1,2),dtype='i4')
+    x[:,0]=r.integers(-120,121,(K,2))
+    local=r.uniform(-3,3,K)
+    for h in range(steps):
+        a,b=x[:,h].T
+        g=np.maximum(0,a+b//2)
+        f,u=sig[:,h,:2].T
+        x[:,h+1,0]=np.rint(.48*a+.19*b+.015*g+3.8*f+2.1*u)
+        x[:,h+1,1]=np.rint(-.13*a+(.39+local/64)*b+.011*g+4.8*f-.8*u)
+        old=np.maximum(0,a+b/2)
+        new=np.maximum(0,x[:,h+1,0]+x[:,h+1,1]/2)
+        record[:,h,2]=np.rint(32*(new-.375*old))+sig[:,h,2]
+    return x,record
 
 
 def _draw(r, smoke, medium=False):
     v, t, K = (2, 2, 2) if smoke else (96, 12, 4) if medium else (32768, 32, 8)
+    K=v
     obs, inputs = calibrate(r, K)
-    profile = r.integers(K, size=v, dtype=np.uint8)
+    profile = r.permutation(v).astype("i4")
     initial = r.integers(-36, 37, (v, 2), dtype=np.int16)
     desire = r.integers(-108, 109, (t, v, 2), dtype=np.int16)
     # Smooth targets retain heterogeneous stop-and-go pressure across cohorts.
@@ -156,12 +145,15 @@ def kernels(d, a):
 
 
 def structure(d, a):
-    ks = kernels(d, a)
+    # Check every fit without holding millions of lag matrices.
+    ks=[]
+    for M,D,C,E,sig in identify(d,a):
+        ks.append(dict(D=D,sig=sig,d=np.abs((D[:,:3] @ M[:,:3])*sig).sum()))
     return dict(
         offline_six_dimensional_excitation=all(np.linalg.matrix_rank(k["D"]) == 6 for k in ks),
         nonzero_calibration_radii=all(np.all(k["sig"] > 0) for k in ks),
         uncertainty_depends_on_control=all(np.max(abs(k["D"][:, 3])) > 0 for k in ks),
-        matrix_times_prior_generators=all(np.min(k["d"]) > 0 for k in ks),
+        nonzero_propagation_after_one_step=all(np.min(k["d"]) > 0 for k in ks),
         positive_disturbances_and_projection=min(
             d["disturbance_radius"], d["perturbation_radius"], d["projection_error"]
         )

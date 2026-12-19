@@ -38,6 +38,14 @@ def _draw(rng, smoke, medium=False):
     )
     turn = rng.uniform(8, 18, L)
     turn[-T:] = 0
+    # Independent turnaround buffers, with a tight connection on each rotation.
+    for stage in range(stages):
+        idx = stage*T + np.arange(T)
+        slack = rng.uniform(0.4, 14., T)
+        slack[stage%T] = rng.uniform(.15,.65)
+        new = arr[idx] + turn[idx] + slack
+        arr[idx+T] += new-dep[stage+1]
+        dep[stage+1] = new
     seats = np.array([148, 172, 180])[:nf]
     # Respect the direction of the archived passenger inequality exactly. Some
     # flights allow every type, others exclude one or two larger types.

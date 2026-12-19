@@ -23,7 +23,9 @@ def _draw(rng, smoke, medium=False):
     red = rng.integers(17, 29, (states, 3), dtype="i2")
     phase = rng.integers(0, 100, (states, 3), dtype="i2") % period
     base = rng.integers(3, 8, (states, 3), dtype="i2")
-    counts = np.stack([base, base + 2, base + 5, base + 8], axis=-1)
+    counts=base[:,:,None]+np.array([0,1,2,4,6,8],dtype='i2')
+    mass=rng.permutation([1,2,2,3,4,4])
+    tolerance=int(rng.integers(2,6))
     # Enough green time for the wave to clear before the next red, even for the highest count.
     # Increase period, keeping every arrival below saturation.
     period = np.maximum(period, red * 2 + 14).astype("i2")
@@ -40,8 +42,8 @@ def _draw(rng, smoke, medium=False):
         scenarios=states,
         periods=N,
         common_periods=prefix,
-        probability="uniform observation states and four equiprobable count atoms conditional on each observed traffic message",
-        chance_level="3/4",
+        probability="uniform observation states and six count atoms weighted by count_mass/16 conditional on each observed traffic message",
+        chance_level=f"{16-tolerance}/16",
         delta_t=2,
         driver_tau=2,
         legal_speed=14,
@@ -55,7 +57,7 @@ def _draw(rng, smoke, medium=False):
         source_difference="Table 1/Fig. 3 undersaturated signal polygons resolve the printed (29)-(30) inconsistent cycle references and jam/discharge labels. Three signal approaches and one new forecast observation after the common approach extend the single-horizon source. Each subsequent control depends only on that observation. All position/velocity trajectories are continuous in the mathematical problem. Controls throughout the horizon obey the legal and bottleneck cap. Strict region and terminal inequalities are used.",
     )
     return d, dict(
-        light=lights, period=period, red=red, phase=phase, count=counts, reference=target, Q=q, R=r
+        count_mass=mass,light=lights, period=period, red=red, phase=phase, count=counts, reference=target, Q=q, R=r
     )
 
 
@@ -88,16 +90,16 @@ def structure(d, a):
         s = ((2 * (k + 1) + a["phase"]) % period)[:, :, None]
         y = dist[None, :, None]
         f = 5 * (s - red[:, :, None])
-        jam = ((y > 1e-7) & (y * B + 1e-7 < A * s) & (y > f + 1e-7)).sum(axis=2)
+        jam = ((y > 1e-7) & (y * B + 1e-7 < A * s) & (y > f + 1e-7)) @ a["count_mass"]
         discharge = (
             (y > 1e-7)
             & (y + 1e-7 < f)
             & ((y + 10 * s) * (5 * B - A) + 1e-7 < 5 * red[:, :, None] * (A + 10 * B))
-        ).sum(axis=2)
+        ) @ a["count_mass"]
         violated |= np.any(
-            ((jam >= 3) & (abs(v) > 1e-7)) | ((discharge >= 3) & (abs(v - 10) > 1e-7)), axis=1
+            ((jam > 16-int(d["chance_level"].split("/")[0])) & (abs(v) > 1e-7)) | ((discharge > 16-int(d["chance_level"].split("/")[0])) & (abs(v - 10) > 1e-7)), axis=1
         )
-        partial |= bool(np.any(((jam > 0) & (jam < 4)) | ((discharge > 0) & (discharge < 4))))
+        partial |= bool(np.any(((jam > 0) & (jam < 16)) | ((discharge > 0) & (discharge < 16))))
         if violated.sum() >= 2 and partial:
             break
     return dict(

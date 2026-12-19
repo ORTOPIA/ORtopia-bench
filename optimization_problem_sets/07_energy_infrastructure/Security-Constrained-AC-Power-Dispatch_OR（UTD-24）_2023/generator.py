@@ -10,14 +10,16 @@ import numpy as np
 
 def _draw(rng, small, medium=False):
     if small:
-        n = 2
-        f = np.array([0, 0])
-        t = np.array([1, 1])
-        trafo = np.array([False, True])
-        gen = np.array([0])
-        bg = np.array([-1, -1])
-        br = np.array([-1, 1])
-        K = 1
+        n=5
+        order=rng.permutation(n)
+        f=np.r_[order,order[:3]]
+        t=np.r_[np.roll(order,1),np.roll(order,2)[:3]]
+        trafo=np.zeros(len(f),dtype=bool)
+        trafo[[2,6]]=True
+        gen=rng.choice(n,size=4,replace=False)
+        bg=np.array([-1,-1,-1,rng.integers(4)])
+        br=np.array([-1,2,0,-1])
+        K=3
     else:
         nr, nc = (6, 8) if medium else (16, 20)
         n = nr * nc
@@ -48,7 +50,7 @@ def _draw(rng, small, medium=False):
     qload = rng.uniform(0.03, 0.11, n)
     pcap = rng.uniform(0.78, 1.55, ng)
     if small:
-        pcap[:] = 1.5
+        pcap=rng.uniform(1.02,1.5,ng)
     return dict(
         nodes=n,
         states=K + 1,

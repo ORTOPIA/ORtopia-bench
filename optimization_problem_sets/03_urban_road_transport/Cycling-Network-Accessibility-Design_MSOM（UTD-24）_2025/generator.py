@@ -21,6 +21,14 @@ def _draw(rng, smoke, medium=False):
     flip = rng.random(len(diagonal)) < 0.5
     diagonal[flip] = np.column_stack((grid[1:, :-1].ravel(), grid[:-1, 1:].ravel()))[flip]
     candidate = np.vstack((diagonal, diagonal[:, ::-1]))
+    # Preserve a bidirectional spanning tree and vary the remaining
+    # directed streets. Candidate additions may span several blocks.
+    backbone=np.vstack((h,v[::side]))
+    tree={tuple(x) for x in backbone}
+    base=np.array([x for x in base if tuple(x) in tree or tuple(x[::-1]) in tree or rng.random()<.48])
+    long=np.array([(i,j) for i in range(n) for j in range(n)
+                   if max(abs(i//side-j//side),abs(i%side-j%side))>1])
+    candidate=np.vstack((candidate,long[rng.choice(len(long),side,replace=False)]))
     q = 8 if smoke else 120 if medium else 923
     packed = rng.choice(n * (n - 1), q, replace=False)
     o = packed // (n - 1)
@@ -34,7 +42,7 @@ def _draw(rng, smoke, medium=False):
         nodes=n,
         base_edges=len(base),
         side=side,
-        paper_difference="原双预算骑行网络设计使用双向街网和跨街区候选边，保留候选路口的逐边通行限制。不同起讫点共用同一份边与节点投资决策。",
+        paper_difference="原双预算骑行网络设计使用双向骨干与单向街段混合的街网和跨街区候选边，保留候选路口的逐边通行限制。不同起讫点共用同一份边与节点投资决策。",
         edge_budget=0.34 * float(link_cost.sum()),
         node_budget=0.38 * float(node_cost.sum()),
         beta=[0.007, 0.016],

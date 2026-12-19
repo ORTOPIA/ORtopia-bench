@@ -9,14 +9,19 @@ import numpy as np
 
 
 def _draw(rng, smoke, medium=False):
-    n, h = (16, 3) if smoke else (1708, 5) if medium else (62507, 6)
-    # A cyclic relabeling gives each site three distinct consignees, all of
-    # which are ordinary decision sites with their own endogenous allocation.
-    sequence = rng.permutation(n)
-    dest = np.empty((n, 3), dtype="i4")
-    for col, shift in enumerate(rng.choice(np.arange(1, n), 3, replace=False)):
-        dest[sequence, col] = np.roll(sequence, shift)
-    volume = rng.integers(1, 13, (n, 3))
+    n, h = (16, 3) if smoke else (1708, 9) if medium else (62507, 24)
+    degree=6 if smoke else 10 if medium else 16
+    # A random Hamiltonian backbone ensures that every site receives goods.
+    sequence=rng.permutation(n)
+    dest=np.empty((n,degree),dtype="i4")
+    dest[sequence,0]=np.roll(sequence,1)
+    for col in range(1,degree):
+        bad=np.ones(n,dtype=bool)
+        while bad.any():
+            dest[bad,col]=rng.integers(n,size=bad.sum())
+            bad=(dest[:,col]==np.arange(n)) | (dest[:,:col]==dest[:,col,None]).any(1)
+    counts=rng.integers(2,degree+1,n)
+    volume=rng.integers(1,13,(n,degree))*(np.arange(degree)<counts[:,None])
     total = int(volume.sum())
     coordinates = rng.uniform(size=(n, 2))
     hubs = coordinates[:h].copy()
@@ -33,13 +38,13 @@ def _draw(rng, smoke, medium=False):
     unit = dist[:, :, None] * rng.uniform([0.55, 1.6], [1.20, 2.9], (h, h, 2))
     fixed = dist[:, :, None] * rng.uniform([0.011, 0.001], [0.02, 0.004], (h, h, 2)) * total / h
     transport_cap = rng.uniform([0.33, 1.0], [0.7, 1.35], (h, h, 2)) * total / h**2
-    if smoke:
+    if smoke or medium or h>10:
         natural = (np.arange(n) % h)[:, None] * h + (dest % h)
         loads = np.bincount(natural.ravel(), weights=volume.ravel(), minlength=h * h).reshape(h, h)
         transport_cap[:, :, 1] = np.maximum(transport_cap[:, :, 1], loads + 1)
     return dict(
         model_scope="原模型内变参",
-        paper_difference="各货站有三条正货量 OD，两端归属均参与优化。候选枢纽、开站费、进站容量、跨枢纽双服务的固定费用与运力均生效。同枢纽零距离的等价服务合并。",
+        paper_difference="各货站正货量 OD 数量可变，零值为填充，两端归属均参与优化。候选枢纽、开站费、进站容量、跨枢纽双服务的固定费用与运力均生效。同枢纽零距离的等价服务合并。",
     ), dict(
         dest=dest,
         volume=volume,
