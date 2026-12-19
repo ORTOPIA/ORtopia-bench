@@ -1,0 +1,1 @@
+{"problem_id":"P0463","instance_id":"lockernyc_two_echelon","instance_sha256":"a994e2c7ff379eb73159a2aeec20b2ca193e91ad02bac29a8bfb733518522a62","decisions":{"trees":[[[11],[6],[4],[3],[1],[7,10,8,2,0,5,9]]],"customer_index":"zero based within nodes[2:]"}}

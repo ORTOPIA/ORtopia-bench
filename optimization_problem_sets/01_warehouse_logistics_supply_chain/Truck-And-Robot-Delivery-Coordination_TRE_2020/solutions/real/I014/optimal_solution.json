@@ -1,0 +1,1 @@
+{"problem_id":"P0177","instance_id":"I014","instance_sha256":"4aa1a3bc5b8d4dd63ac970c4eb7fd344608ed644e0e679a176e40aca2b0f37b2","decisions":{"operations":[{"start":0,"end":1,"truck_internal":[],"robot":[]},{"start":1,"end":6,"truck_internal":[5,9,8,2,10,13,4,3,12,11],"robot":[7]},{"start":6,"end":0,"truck_internal":[],"robot":[]}]}}

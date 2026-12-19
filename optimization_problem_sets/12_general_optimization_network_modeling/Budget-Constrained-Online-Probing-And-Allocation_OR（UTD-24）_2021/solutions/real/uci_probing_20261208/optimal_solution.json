@@ -1,0 +1,1 @@
+{"problem_id":"P0458","instance_id":"uci_probing_20261208","instance_sha256":"5dcd46bd551ec4d626002480aa4bb753190dc4f60877481cca02c7159ce8ca41","decisions":{"optimal_online_rule":{"first":"inspect, accept iff gross reward >= continuation_pence","continuation_pence":"18809068/16475","last":"accept if capacity remains"}}}

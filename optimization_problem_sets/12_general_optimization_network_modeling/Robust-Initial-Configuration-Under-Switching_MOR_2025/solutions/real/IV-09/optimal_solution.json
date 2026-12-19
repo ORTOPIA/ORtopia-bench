@@ -1,0 +1,1 @@
+{"problem_id":"P0542","instance_id":"IV-09","instance_sha256":"c656e806118e27a1068a670c465b129fa6390c7772b37fdc6c382fad296cd493","decisions":{"decision":["25539/34360","8821/34360"],"endpoints_at_floor_and_ceiling":[["16321/88210","1/20"],["16473/86665","7647807/148890470"]],"invariant_interval":["1/20","25539/34360"]}}
