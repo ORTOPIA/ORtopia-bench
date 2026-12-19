@@ -8,6 +8,24 @@ Each problem includes English and Chinese statements, a reference formulation, s
 
 ORtopia-bench also includes two classes of problems that conventional mathematical programming solvers typically cannot solve directly in full. Problems in the first class generally cannot be reformulated for Gurobi without altering their underlying mathematical structure. For the second class, even in theory, no general algorithm can guarantee an exact answer in finite time for every instance.
 
+## How to evaluate a model
+
+Use the [problem index](tools/generators/problem_index.json) to locate a problem directory. Run the two experiments separately. Give the large language model (LLM) only the inputs specified for each experiment.
+
+### 1. Valid reformulation of the mathematical model
+
+1. Give the LLM the **plain-language statement without mathematical notation** from `problem_description/without_symbols/` and ask it to formulate the optimization problem.
+2. Ask the LLM to represent the objective and constraints as **abstract syntax trees (ASTs)** and specify the optimization direction, decision variables and meanings of symbols and indices. Submit the problem ID and model ASTs to the ORtopia team.
+3. We use [Lean](lean/) to verify that the submitted formulation is a valid reformulation of the reference model. Both must optimize in the same direction and admit the same pairs of feasible business decisions and objective values for every valid input.
+
+### 2. End-to-end problem solving
+
+1. Give the LLM the **statement with mathematical notation** from `problem_description/with_symbols/` and all files for one instance under `data_instances/`. Ask it to write and run solver code.
+2. Submit the problem ID, instance category and ID, **solver code, solution and objective value**. We replay the submitted code on the same instance. An independent checker verifies the resulting solution’s feasibility and recomputes its objective value.
+3. For a feasible solution, we compare the recomputed objective value `z` with the proven optimum `z_ref` for the same instance to calculate the relative **Gap**.
+
+   `Gap = |z − z_ref| / (|z_ref| + ε)`, where `ε` is a small positive constant that prevents division by zero. If optimality is unproven, we use the best known feasible objective value and label it as a reference. If only bounds are available, we do not report a gap to the optimum.
+
 ## Downloads
 
 Start with **[Starter (4.95 MB)](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/ORtopia-Starter.zip)** to explore the dataset. Each ZIP covers all 250 problems. Choose one package to get started without cloning the repository.
@@ -32,16 +50,6 @@ python fetch_data.py P0001
 ```
 
 [Usage and release notes](https://github.com/ORTOPIA/ORtopia-bench/releases/tag/downloads-cc939677) · [SHA-256 checksums](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-cc939677/SHA256SUMS.txt)
-
-## Evaluation tasks
-
-### 1. End-to-end problem solving
-
-Given a problem statement with mathematical notation and the instance data, the language model writes and runs solver code, then submits a solution and its objective value. An independent checker tests feasibility, recomputes the objective value and compares it with the reference value to assess solution quality.
-
-### 2. Correctness of the mathematical formulation
-
-Given a plain-language problem statement, the language model formulates a mathematical optimization model. The evaluation uses [Lean](lean/) to verify equivalence with the reference formulation. Both formulations must optimize in the same direction and allow exactly the same pairs of feasible business decisions and objective values for every valid input.
 
 ## Browse by domain
 
