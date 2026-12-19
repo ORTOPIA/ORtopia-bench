@@ -3,7 +3,7 @@
 <details name="ortopia-language">
 <summary><strong>简体中文</strong></summary>
 
-<a name="ortopia-bench-中文版"></a>[ORtopia 数据集官网](https://ortopia.ai/dataset/?lang=zh) · [English](#english)
+<a name="ortopia-bench-中文版"></a>[ORtopia 数据集官网](https://ortopia.ai/dataset/?lang=zh) · [English](#user-content-english)
 
 ORtopia-bench 是面向大语言模型的运筹优化评测数据集，收录了来自 14 本学术期刊的 **250 道题**，覆盖 **14 个应用领域**。每题配有小、中、大三种规模的实例各 1 个，以及 1 个基于真实运营数据构建的实例，共 **1,000 个实例**。
 
@@ -115,7 +115,7 @@ python fetch_data.py P0001
 <details name="ortopia-language" open>
 <summary><strong>English</strong></summary>
 
-<a name="english"></a>[ORtopia dataset](https://ortopia.ai/en/dataset/)
+<a name="english"></a>[ORtopia dataset](https://ortopia.ai/en/dataset/) · [简体中文](#user-content-ortopia-bench-中文版)
 
 ORtopia-bench is an operations research benchmark for large language models. It contains **250 problems** from 14 academic journals across **14 application domains**. Each problem has a small, a medium and a large instance, plus one built from real operational data, for **1,000 instances** in total.
 
