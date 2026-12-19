@@ -34,17 +34,29 @@ python3 lean/evaluate.py P0543 model.json --out verdict.json
 
 ### 2. 端到端求解实验
 
-**提交一个可运行的 Python 求解文件。** 我们会在指定实例上重新运行代码，检查生成的解并复算目标值。无需提交答案或运行记录。
+你负责前 3 步，提交求解代码后，由我们完成第 4 步。
 
-1. **选题。** 用[题号索引](tools/generators/problem_index.json)找到题目，将 `problem_description/with_symbols/` 下的题面和 `data_instances/<档位>/<实例号>/` 下的全部输入文件交给 LLM。
-2. **编写求解器。** 让 LLM 生成 `my_solver.py`。程序从 `sys.argv[1]` 指定的 JSON 文件读取实例，计算后按题目要求将解写入 `sys.argv[2]` 指定的 JSON 文件。
-3. **本地试跑。** 将 `my_solver.py` 放在仓库根目录，使用 Python 3.10 或更高版本安装程序所需依赖。将下面的 `P0543 small I001` 换成你的题号、档位和实例号，运行一次即可自动求解并验解。
+**第 1 步　把题目和数据发给 LLM**
 
-```bash
-python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution answer.json
-```
+从[题号索引](tools/generators/problem_index.json)找到题目目录，选定一个实例。把以下材料发给 LLM。
 
-每次运行请换用新的输出文件名。提交代码时注明题号、档位、实例号及依赖。[用示例程序试跑](tools/README.zh-CN.md)
+- **题面**　从 `problem_description/with_symbols/` 中选择中文版或英文版。
+- **实例数据**　提供所选实例目录下的全部文件。例如，选择小规模实例 `I001` 时，提供 `data_instances/small/I001/` 中的所有文件。
+- **输入输出要求**　如果实例使用随机种子，请附上数据还原规则。说明该实例的解应包含哪些字段。不要提供参考解或参考求解代码。
+
+**第 2 步　让 LLM 生成求解代码**
+
+发送材料后，可以直接使用下面的提示词。
+
+> 请根据题面和实例数据编写一个可独立运行的 Python 求解程序。程序从第一个命令行参数指定的 JSON 文件读取实例，计算出解，再按要求将解写入第二个参数指定的 JSON 文件。请只返回完整的单文件 Python 源码。
+
+**第 3 步　提交求解代码**
+
+将 LLM 返回的源码保存为 `my_solver.py` 并提交。随附题号、档位、实例号和所需依赖。无需提交解文件、目标值或运行日志。
+
+**第 4 步　我们回放并评测**
+
+我们用指定实例的原始数据运行你提交的程序，再由题目对应的检查器验证解的可行性并复算目标值。如果该实例有可比的已知最优值，我们还会计算相对差距（Gap）。[查看完整示例和评测命令](tools/README.zh-CN.md)
 
 ## 分级下载
 

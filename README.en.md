@@ -34,17 +34,29 @@ Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence to the re
 
 ### 2. End-to-end problem solving
 
-**Submit one runnable Python solver file.** We rerun your code on the designated instance, check the solution and recompute the objective. You do not need to submit an answer or a run log.
+You complete steps 1–3. Once you submit the solver, we handle step 4.
 
-1. **Select an instance.** Find the problem in the [index](tools/generators/problem_index.json). Give the LLM the statement from `problem_description/with_symbols/` and all input files in `data_instances/<tier>/<case>/`.
-2. **Write the solver.** Ask the LLM to generate `my_solver.py`. The program must read the instance JSON from the path in `sys.argv[1]`, solve the problem and write the required solution JSON to the path in `sys.argv[2]`.
-3. **Run locally.** Put `my_solver.py` in the repository root and install its dependencies using Python 3.10 or newer. Replace `P0543 small I001` with your problem ID, tier and case. This command runs the solver and checks its output.
+**Step 1. Give the LLM the problem and input data**
 
-```bash
-python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution answer.json
-```
+Find the problem in the [index](tools/generators/problem_index.json) and choose one instance. Give the LLM the following materials.
 
-Use a new output filename for each run. Include the problem ID, tier, case and dependencies with your code. [Try the example solver](tools/README.md)
+- **Problem statement** — Choose the English or Chinese statement in `problem_description/with_symbols/`.
+- **Instance data** — Include every file in the selected instance directory. For example, for small instance `I001`, use all files in `data_instances/small/I001/`.
+- **Input and output requirements** — If the instance uses a seed, include the data reconstruction rules. Specify the required fields in the solution. Keep reference solutions and reference solver code out of the prompt.
+
+**Step 2. Ask the LLM to generate the solver**
+
+After providing the materials, you can use this prompt.
+
+> Write a standalone Python solver for the supplied problem and instance. Read the instance JSON from the file path given as the first command-line argument. Solve the problem and write the solution in the required JSON format to the path given as the second argument. Return only the complete Python source code in a single file.
+
+**Step 3. Submit the solver code**
+
+Save the generated source as `my_solver.py` and submit that file. List the problem ID, tier, case ID and required dependencies alongside it. You do not need to submit a solution file, objective value or run log.
+
+**Step 4. We replay and evaluate your code**
+
+We run your solver on the original data for the designated instance. The problem’s checker verifies feasibility and recomputes the objective. When a comparable optimum is available for the same instance, we also calculate the relative gap. [See a worked example and the evaluation command](tools/README.md)
 
 ## Downloads
 
