@@ -6,6 +6,8 @@ ORtopia-bench is an operations research benchmark for large language models. It 
 
 Each problem includes English and Chinese statements, a reference formulation, solver code and a feasibility checker. Results include optimal solutions, reference solutions or objective bounds, depending on the instance.
 
+ORtopia-bench also includes two classes of problems that conventional mathematical programming solvers typically cannot solve directly in full. Problems in the first class generally cannot be reformulated for Gurobi without altering their underlying mathematical structure. For the second class, even in theory, no general algorithm can guarantee an exact answer in finite time for every instance.
+
 ## Evaluation tasks
 
 ### 1. End-to-end problem solving
