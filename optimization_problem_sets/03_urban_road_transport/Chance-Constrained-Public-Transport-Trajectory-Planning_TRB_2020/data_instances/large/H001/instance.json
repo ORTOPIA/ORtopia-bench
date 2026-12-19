@@ -1,0 +1,22 @@
+{
+  "array_sha256": "75283e83855c8852bdeba009f845d270007efd7a3c6f836f672f2be4deb70996",
+  "case": "H001",
+  "chance_level": "3/4",
+  "common_periods": 12,
+  "critical_speed": 10,
+  "delta_t": 2,
+  "destination": 1152,
+  "driver_tau": 2,
+  "frozen_parent_sha256": "3aeb3d9eab3b128200c69d0e5db5f59928204b4213e333df0089eb666452e195",
+  "initial_position": 0,
+  "initial_speed": 0,
+  "legal_speed": 14,
+  "model_scope": "table_one_shockwaves_two_stage_multisignal_extension",
+  "objective": "Expected equation (33), retaining the omitted position-error constant exactly as in equation (28).",
+  "periods": 144,
+  "probability": "uniform observation states and four equiprobable count atoms conditional on each observed traffic message",
+  "problem": "P0476",
+  "scenarios": 8192,
+  "source_difference": "Table 1/Fig. 3 undersaturated signal polygons resolve the printed (29)-(30) inconsistent cycle references and jam/discharge labels. Three signal approaches and one new forecast observation after the common approach extend the single-horizon source. Each subsequent control depends only on that observation. All position/velocity trajectories are continuous in the mathematical problem. Controls throughout the horizon obey the legal and bottleneck cap. Strict region and terminal inequalities are used.",
+  "terminal_epsilon": 2
+}

@@ -1,0 +1,4195 @@
+{
+  "case_study": {
+    "description": "Synthetic riders on the reference bus corridor"
+  },
+  "route_parameters": {
+    "route_length_km": 15,
+    "number_of_stops": 10,
+    "stops": [
+      {
+        "index": 1,
+        "name": "Symonds St.",
+        "dwell_time_min": 1.0,
+        "section": "1-2",
+        "running_time_to_next_min": 3.0
+      },
+      {
+        "index": 2,
+        "name": "Grafton Bridge",
+        "dwell_time_min": 0.5,
+        "section": "2-3",
+        "running_time_to_next_min": 2.0
+      },
+      {
+        "index": 3,
+        "name": "Scotia Pl.",
+        "dwell_time_min": 0.5,
+        "section": "3-4",
+        "running_time_to_next_min": 2.0
+      },
+      {
+        "index": 4,
+        "name": "Queen St.",
+        "dwell_time_min": 1.0,
+        "section": "4-5",
+        "running_time_to_next_min": 2.0
+      },
+      {
+        "index": 5,
+        "name": "Marmion St.",
+        "dwell_time_min": 0.5,
+        "section": "5-6",
+        "running_time_to_next_min": 3.0
+      },
+      {
+        "index": 6,
+        "name": "Town Hall",
+        "dwell_time_min": 0.5,
+        "section": "6-7",
+        "running_time_to_next_min": 3.0
+      },
+      {
+        "index": 7,
+        "name": "Aotea Square",
+        "dwell_time_min": 1.0,
+        "section": "7-8",
+        "running_time_to_next_min": 2.0
+      },
+      {
+        "index": 8,
+        "name": "Civic Theatre",
+        "dwell_time_min": 0.5,
+        "section": "8-9",
+        "running_time_to_next_min": 2.0
+      },
+      {
+        "index": 9,
+        "name": "Aotea Centre",
+        "dwell_time_min": 1.0,
+        "section": "9-10",
+        "running_time_to_next_min": 3.0
+      },
+      {
+        "index": 10,
+        "name": "Mayoral Dr.",
+        "dwell_time_min": 0.5
+      }
+    ]
+  },
+  "operational_parameters": {
+    "total_number_of_trips_n": 2502,
+    "scenario_headways": {
+      "scenario_a_peak_hours": "6 min",
+      "scenario_b_peak_hours": "6 min",
+      "scenario_b_off_peak_hours": "10 min"
+    },
+    "minimum_layover_time_min": 3,
+    "maximum_layover_time_min": 4320,
+    "boarding_time_per_passenger_s": 0.5,
+    "alighting_time_per_passenger_s": 0.6,
+    "vehicle_load_capacity_threshold_pax": 2,
+    "vehicle_capacity_test_range_pax": [
+      15,
+      60
+    ]
+  },
+  "optimization_model_parameters": {
+    "objectives": [
+      "fobj1: Minimize total passenger waiting time (min)",
+      "fobj2: Minimize schedule deviation (headway deviation) (min)",
+      "fobj3: Minimize fleet size (number of vehicles)"
+    ],
+    "combined_objective_formula": "fobj = w1*fobj1 + w2*fobj2 + w3*fobj3",
+    "objective_weights": {
+      "w1": 0.5,
+      "w2": 0.3,
+      "w3": 0.2
+    },
+    "decision_variables": {
+      "x_i_t": "Binary, departure of trip i at time t",
+      "y_i_i_prime": "Binary, connection between trip i and i'",
+      "alpha_t": "Binary, auxiliary variable for time window",
+      "D_i_j, A_i_j, R_i_j, DW_i_j": "Non-negative, departure/arrival/running/dwell times",
+      "U_suc_i_j, Q_suc_i_j, P_onb_i_j, P_boa_i_j, P_ali_i_k": "Non-negative, passenger flow and counts"
+    },
+    "key_constraints": [
+      "Demand allocation (capacity, priority)",
+      "Timetable (headway, travel times, dwell times)",
+      "Vehicle scheduling (layover time limits)",
+      "Vehicle capacity",
+      "Rolling horizon update"
+    ],
+    "time_parameters": {
+      "discrete_time_interval_options": [
+        "30 s",
+        "1 min",
+        "2 min"
+      ],
+      "selected_time_interval_min": 1,
+      "rolling_horizon_peak_hours_window_min": 10,
+      "rolling_horizon_time_points": 120,
+      "time_interval_between_points": "1-minute",
+      "time_granularity_for_booking_response_s": 10,
+      "planning_horizon_start_min": 360,
+      "planning_horizon_end_min": 1200
+    },
+    "big_M_parameters": {
+      "M1": 1000,
+      "M2": 1000,
+      "M3": 1000
+    },
+    "initial_timetable": {
+      "trip_1_departure_time_from_stop_1_min": 360,
+      "planned_headway_peak_min": 6,
+      "planned_headway_off_peak_min": 10
+    },
+    "passenger_demand": {
+      "demand_type": [
+        "walk-in",
+        "pre-booked"
+      ],
+      "peak_hour_demand_rate_per_stop_per_hour": [
+        30,
+        25,
+        20,
+        40,
+        15,
+        35,
+        25,
+        20,
+        15,
+        10
+      ],
+      "off_peak_demand_rate_per_stop_per_hour": [
+        15,
+        12,
+        10,
+        20,
+        8,
+        18,
+        12,
+        10,
+        8,
+        5
+      ],
+      "pre_booking_ratio": 0.2,
+      "pre_booking_lead_time_min": [
+        5,
+        30
+      ],
+      "od_matrix_peak_hour": [
+        [
+          0,
+          5,
+          3,
+          8,
+          2,
+          7,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          4,
+          6,
+          1,
+          5,
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          1,
+          4,
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          10,
+          7,
+          5,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          4,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "od_matrix_off_peak": [
+        [
+          0,
+          2,
+          1,
+          4,
+          1,
+          3,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          5,
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "vehicle_parameters": {
+      "vehicle_capacity_pax": 40,
+      "initial_fleet_size": 16,
+      "vehicle_cost_per_hour": 50
+    },
+    "penalty_parameters": {
+      "waiting_time_penalty_per_min_per_pax": 1.0,
+      "headway_deviation_penalty_per_min": 2.0,
+      "denied_boarding_penalty_per_pax": 10.0
+    }
+  },
+  "completed_operating_data": {
+    "seed": 11020261019,
+    "planning_start_absolute_min": 360,
+    "operation_duration_min": 30124,
+    "demand_window_min": 17493,
+    "terminal_turnaround_min": 3,
+    "passengers": [
+      {
+        "id": 0,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 1459,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 1,
+        "origin": 2,
+        "destination": 7,
+        "arrival_min": 16043,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 2,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 8070,
+        "booked": true,
+        "booking_submission_min": 8069
+      },
+      {
+        "id": 3,
+        "origin": 9,
+        "destination": 8,
+        "arrival_min": 1893,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 4,
+        "origin": 7,
+        "destination": 4,
+        "arrival_min": 888,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 5,
+        "origin": 8,
+        "destination": 5,
+        "arrival_min": 8213,
+        "booked": true,
+        "booking_submission_min": 8204
+      },
+      {
+        "id": 6,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 14744,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 7,
+        "origin": 5,
+        "destination": 3,
+        "arrival_min": 8496,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 8,
+        "origin": 4,
+        "destination": 9,
+        "arrival_min": 11921,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 9,
+        "origin": 2,
+        "destination": 8,
+        "arrival_min": 10984,
+        "booked": true,
+        "booking_submission_min": 10983
+      },
+      {
+        "id": 10,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 9309,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 11,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 15696,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 12,
+        "origin": 9,
+        "destination": 8,
+        "arrival_min": 14013,
+        "booked": true,
+        "booking_submission_min": 14009
+      },
+      {
+        "id": 13,
+        "origin": 2,
+        "destination": 1,
+        "arrival_min": 6537,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 14,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 6333,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 15,
+        "origin": 1,
+        "destination": 6,
+        "arrival_min": 5459,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 16,
+        "origin": 6,
+        "destination": 9,
+        "arrival_min": 15991,
+        "booked": true,
+        "booking_submission_min": 15990
+      },
+      {
+        "id": 17,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 3170,
+        "booked": true,
+        "booking_submission_min": 3162
+      },
+      {
+        "id": 18,
+        "origin": 3,
+        "destination": 8,
+        "arrival_min": 11923,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 19,
+        "origin": 2,
+        "destination": 7,
+        "arrival_min": 10609,
+        "booked": true,
+        "booking_submission_min": 10602
+      },
+      {
+        "id": 20,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 16399,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 21,
+        "origin": 9,
+        "destination": 1,
+        "arrival_min": 273,
+        "booked": true,
+        "booking_submission_min": 264
+      },
+      {
+        "id": 22,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 14263,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 23,
+        "origin": 1,
+        "destination": 3,
+        "arrival_min": 1121,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 24,
+        "origin": 0,
+        "destination": 9,
+        "arrival_min": 11046,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 25,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 6390,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 26,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 14857,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 27,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 11834,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 28,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 11721,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 29,
+        "origin": 7,
+        "destination": 5,
+        "arrival_min": 12728,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 30,
+        "origin": 0,
+        "destination": 2,
+        "arrival_min": 6475,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 31,
+        "origin": 3,
+        "destination": 8,
+        "arrival_min": 13294,
+        "booked": true,
+        "booking_submission_min": 13290
+      },
+      {
+        "id": 32,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 1409,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 33,
+        "origin": 6,
+        "destination": 7,
+        "arrival_min": 12110,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 34,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 2889,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 35,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 6614,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 36,
+        "origin": 9,
+        "destination": 2,
+        "arrival_min": 10536,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 37,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 12514,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 38,
+        "origin": 6,
+        "destination": 0,
+        "arrival_min": 14752,
+        "booked": true,
+        "booking_submission_min": 14747
+      },
+      {
+        "id": 39,
+        "origin": 8,
+        "destination": 2,
+        "arrival_min": 16557,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 40,
+        "origin": 6,
+        "destination": 9,
+        "arrival_min": 17008,
+        "booked": true,
+        "booking_submission_min": 16999
+      },
+      {
+        "id": 41,
+        "origin": 0,
+        "destination": 2,
+        "arrival_min": 5665,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 42,
+        "origin": 2,
+        "destination": 5,
+        "arrival_min": 11572,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 43,
+        "origin": 9,
+        "destination": 3,
+        "arrival_min": 9323,
+        "booked": true,
+        "booking_submission_min": 9322
+      },
+      {
+        "id": 44,
+        "origin": 7,
+        "destination": 9,
+        "arrival_min": 10568,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 45,
+        "origin": 2,
+        "destination": 5,
+        "arrival_min": 16027,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 46,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 2499,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 47,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 11091,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 48,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 15954,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 49,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 7652,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 50,
+        "origin": 5,
+        "destination": 0,
+        "arrival_min": 13992,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 51,
+        "origin": 2,
+        "destination": 6,
+        "arrival_min": 2661,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 52,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 8824,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 53,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 10130,
+        "booked": true,
+        "booking_submission_min": 10125
+      },
+      {
+        "id": 54,
+        "origin": 8,
+        "destination": 2,
+        "arrival_min": 13370,
+        "booked": true,
+        "booking_submission_min": 13362
+      },
+      {
+        "id": 55,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 14552,
+        "booked": true,
+        "booking_submission_min": 14550
+      },
+      {
+        "id": 56,
+        "origin": 3,
+        "destination": 7,
+        "arrival_min": 4984,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 57,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 10050,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 58,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 6916,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 59,
+        "origin": 2,
+        "destination": 6,
+        "arrival_min": 3206,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 60,
+        "origin": 6,
+        "destination": 2,
+        "arrival_min": 1775,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 61,
+        "origin": 8,
+        "destination": 0,
+        "arrival_min": 12355,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 62,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 8290,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 63,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 11511,
+        "booked": true,
+        "booking_submission_min": 11505
+      },
+      {
+        "id": 64,
+        "origin": 2,
+        "destination": 6,
+        "arrival_min": 3738,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 65,
+        "origin": 4,
+        "destination": 5,
+        "arrival_min": 15858,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 66,
+        "origin": 4,
+        "destination": 5,
+        "arrival_min": 6413,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 67,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 7928,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 68,
+        "origin": 7,
+        "destination": 9,
+        "arrival_min": 6896,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 69,
+        "origin": 4,
+        "destination": 5,
+        "arrival_min": 12475,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 70,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 8900,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 71,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 7390,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 72,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 9808,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 73,
+        "origin": 5,
+        "destination": 2,
+        "arrival_min": 8162,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 74,
+        "origin": 9,
+        "destination": 6,
+        "arrival_min": 3125,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 75,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 634,
+        "booked": true,
+        "booking_submission_min": 625
+      },
+      {
+        "id": 76,
+        "origin": 5,
+        "destination": 2,
+        "arrival_min": 13112,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 77,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 10633,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 78,
+        "origin": 6,
+        "destination": 4,
+        "arrival_min": 1140,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 79,
+        "origin": 5,
+        "destination": 3,
+        "arrival_min": 2131,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 80,
+        "origin": 8,
+        "destination": 9,
+        "arrival_min": 14881,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 81,
+        "origin": 6,
+        "destination": 2,
+        "arrival_min": 6023,
+        "booked": true,
+        "booking_submission_min": 6017
+      },
+      {
+        "id": 82,
+        "origin": 0,
+        "destination": 6,
+        "arrival_min": 16801,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 83,
+        "origin": 0,
+        "destination": 8,
+        "arrival_min": 11480,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 84,
+        "origin": 8,
+        "destination": 7,
+        "arrival_min": 3138,
+        "booked": true,
+        "booking_submission_min": 3137
+      },
+      {
+        "id": 85,
+        "origin": 3,
+        "destination": 0,
+        "arrival_min": 9339,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 86,
+        "origin": 7,
+        "destination": 1,
+        "arrival_min": 7673,
+        "booked": true,
+        "booking_submission_min": 7667
+      },
+      {
+        "id": 87,
+        "origin": 3,
+        "destination": 0,
+        "arrival_min": 283,
+        "booked": true,
+        "booking_submission_min": 275
+      },
+      {
+        "id": 88,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 5375,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 89,
+        "origin": 3,
+        "destination": 4,
+        "arrival_min": 15271,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 90,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 2299,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 91,
+        "origin": 8,
+        "destination": 1,
+        "arrival_min": 14784,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 92,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 10421,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 93,
+        "origin": 7,
+        "destination": 0,
+        "arrival_min": 6313,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 94,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 1978,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 95,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 10487,
+        "booked": true,
+        "booking_submission_min": 10481
+      },
+      {
+        "id": 96,
+        "origin": 5,
+        "destination": 6,
+        "arrival_min": 13804,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 97,
+        "origin": 2,
+        "destination": 1,
+        "arrival_min": 12424,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 98,
+        "origin": 6,
+        "destination": 7,
+        "arrival_min": 1078,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 99,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 5498,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 100,
+        "origin": 7,
+        "destination": 8,
+        "arrival_min": 15212,
+        "booked": true,
+        "booking_submission_min": 15203
+      },
+      {
+        "id": 101,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 17023,
+        "booked": true,
+        "booking_submission_min": 17018
+      },
+      {
+        "id": 102,
+        "origin": 9,
+        "destination": 0,
+        "arrival_min": 2768,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 103,
+        "origin": 2,
+        "destination": 3,
+        "arrival_min": 941,
+        "booked": true,
+        "booking_submission_min": 936
+      },
+      {
+        "id": 104,
+        "origin": 2,
+        "destination": 1,
+        "arrival_min": 8837,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 105,
+        "origin": 6,
+        "destination": 2,
+        "arrival_min": 6388,
+        "booked": true,
+        "booking_submission_min": 6386
+      },
+      {
+        "id": 106,
+        "origin": 7,
+        "destination": 5,
+        "arrival_min": 8081,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 107,
+        "origin": 6,
+        "destination": 0,
+        "arrival_min": 666,
+        "booked": true,
+        "booking_submission_min": 662
+      },
+      {
+        "id": 108,
+        "origin": 4,
+        "destination": 7,
+        "arrival_min": 2563,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 109,
+        "origin": 5,
+        "destination": 2,
+        "arrival_min": 6831,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 110,
+        "origin": 6,
+        "destination": 2,
+        "arrival_min": 8584,
+        "booked": true,
+        "booking_submission_min": 8579
+      },
+      {
+        "id": 111,
+        "origin": 7,
+        "destination": 4,
+        "arrival_min": 4197,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 112,
+        "origin": 8,
+        "destination": 9,
+        "arrival_min": 6315,
+        "booked": true,
+        "booking_submission_min": 6314
+      },
+      {
+        "id": 113,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 14000,
+        "booked": true,
+        "booking_submission_min": 13996
+      },
+      {
+        "id": 114,
+        "origin": 6,
+        "destination": 7,
+        "arrival_min": 329,
+        "booked": true,
+        "booking_submission_min": 320
+      },
+      {
+        "id": 115,
+        "origin": 5,
+        "destination": 0,
+        "arrival_min": 14863,
+        "booked": true,
+        "booking_submission_min": 14858
+      },
+      {
+        "id": 116,
+        "origin": 2,
+        "destination": 1,
+        "arrival_min": 16189,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 117,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 9517,
+        "booked": true,
+        "booking_submission_min": 9510
+      },
+      {
+        "id": 118,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 13190,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 119,
+        "origin": 6,
+        "destination": 1,
+        "arrival_min": 16316,
+        "booked": true,
+        "booking_submission_min": 16308
+      },
+      {
+        "id": 120,
+        "origin": 7,
+        "destination": 1,
+        "arrival_min": 8644,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 121,
+        "origin": 1,
+        "destination": 8,
+        "arrival_min": 12018,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 122,
+        "origin": 9,
+        "destination": 6,
+        "arrival_min": 14572,
+        "booked": true,
+        "booking_submission_min": 14565
+      },
+      {
+        "id": 123,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 3795,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 124,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 8322,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 125,
+        "origin": 2,
+        "destination": 5,
+        "arrival_min": 10784,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 126,
+        "origin": 2,
+        "destination": 7,
+        "arrival_min": 794,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 127,
+        "origin": 5,
+        "destination": 6,
+        "arrival_min": 13679,
+        "booked": true,
+        "booking_submission_min": 13672
+      },
+      {
+        "id": 128,
+        "origin": 6,
+        "destination": 1,
+        "arrival_min": 1745,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 129,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 3922,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 130,
+        "origin": 0,
+        "destination": 6,
+        "arrival_min": 9453,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 131,
+        "origin": 9,
+        "destination": 6,
+        "arrival_min": 6502,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 132,
+        "origin": 2,
+        "destination": 1,
+        "arrival_min": 11707,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 133,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 12037,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 134,
+        "origin": 6,
+        "destination": 4,
+        "arrival_min": 12331,
+        "booked": true,
+        "booking_submission_min": 12323
+      },
+      {
+        "id": 135,
+        "origin": 7,
+        "destination": 0,
+        "arrival_min": 9656,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 136,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 13125,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 137,
+        "origin": 3,
+        "destination": 8,
+        "arrival_min": 2332,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 138,
+        "origin": 7,
+        "destination": 4,
+        "arrival_min": 3960,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 139,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 2232,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 140,
+        "origin": 2,
+        "destination": 4,
+        "arrival_min": 13682,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 141,
+        "origin": 5,
+        "destination": 7,
+        "arrival_min": 9231,
+        "booked": true,
+        "booking_submission_min": 9227
+      },
+      {
+        "id": 142,
+        "origin": 0,
+        "destination": 1,
+        "arrival_min": 11325,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 143,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 9693,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 144,
+        "origin": 9,
+        "destination": 0,
+        "arrival_min": 2557,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 145,
+        "origin": 4,
+        "destination": 7,
+        "arrival_min": 8243,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 146,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 12253,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 147,
+        "origin": 6,
+        "destination": 9,
+        "arrival_min": 5794,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 148,
+        "origin": 7,
+        "destination": 2,
+        "arrival_min": 15854,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 149,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 6121,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 150,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 17230,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 151,
+        "origin": 6,
+        "destination": 3,
+        "arrival_min": 3147,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 152,
+        "origin": 9,
+        "destination": 6,
+        "arrival_min": 16361,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 153,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 1164,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 154,
+        "origin": 2,
+        "destination": 6,
+        "arrival_min": 15457,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 155,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 5224,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 156,
+        "origin": 3,
+        "destination": 4,
+        "arrival_min": 15518,
+        "booked": true,
+        "booking_submission_min": 15515
+      },
+      {
+        "id": 157,
+        "origin": 9,
+        "destination": 2,
+        "arrival_min": 2046,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 158,
+        "origin": 4,
+        "destination": 5,
+        "arrival_min": 16287,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 159,
+        "origin": 7,
+        "destination": 2,
+        "arrival_min": 10669,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 160,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 3152,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 161,
+        "origin": 4,
+        "destination": 9,
+        "arrival_min": 17433,
+        "booked": true,
+        "booking_submission_min": 17431
+      },
+      {
+        "id": 162,
+        "origin": 8,
+        "destination": 1,
+        "arrival_min": 4190,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 163,
+        "origin": 5,
+        "destination": 7,
+        "arrival_min": 9771,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 164,
+        "origin": 4,
+        "destination": 8,
+        "arrival_min": 6124,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 165,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 12433,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 166,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 1191,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 167,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 15790,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 168,
+        "origin": 1,
+        "destination": 2,
+        "arrival_min": 525,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 169,
+        "origin": 7,
+        "destination": 2,
+        "arrival_min": 8393,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 170,
+        "origin": 3,
+        "destination": 7,
+        "arrival_min": 15637,
+        "booked": true,
+        "booking_submission_min": 15636
+      },
+      {
+        "id": 171,
+        "origin": 3,
+        "destination": 1,
+        "arrival_min": 11283,
+        "booked": true,
+        "booking_submission_min": 11274
+      },
+      {
+        "id": 172,
+        "origin": 8,
+        "destination": 7,
+        "arrival_min": 3197,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 173,
+        "origin": 3,
+        "destination": 8,
+        "arrival_min": 1364,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 174,
+        "origin": 8,
+        "destination": 7,
+        "arrival_min": 2518,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 175,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 13410,
+        "booked": true,
+        "booking_submission_min": 13405
+      },
+      {
+        "id": 176,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 4069,
+        "booked": true,
+        "booking_submission_min": 4064
+      },
+      {
+        "id": 177,
+        "origin": 1,
+        "destination": 3,
+        "arrival_min": 4745,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 178,
+        "origin": 6,
+        "destination": 8,
+        "arrival_min": 14607,
+        "booked": true,
+        "booking_submission_min": 14598
+      },
+      {
+        "id": 179,
+        "origin": 7,
+        "destination": 1,
+        "arrival_min": 6933,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 180,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 7686,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 181,
+        "origin": 3,
+        "destination": 1,
+        "arrival_min": 12032,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 182,
+        "origin": 3,
+        "destination": 4,
+        "arrival_min": 4047,
+        "booked": true,
+        "booking_submission_min": 4046
+      },
+      {
+        "id": 183,
+        "origin": 6,
+        "destination": 3,
+        "arrival_min": 11094,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 184,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 16538,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 185,
+        "origin": 1,
+        "destination": 0,
+        "arrival_min": 10711,
+        "booked": true,
+        "booking_submission_min": 10708
+      },
+      {
+        "id": 186,
+        "origin": 6,
+        "destination": 9,
+        "arrival_min": 15642,
+        "booked": true,
+        "booking_submission_min": 15635
+      },
+      {
+        "id": 187,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 2734,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 188,
+        "origin": 0,
+        "destination": 6,
+        "arrival_min": 3336,
+        "booked": true,
+        "booking_submission_min": 3333
+      },
+      {
+        "id": 189,
+        "origin": 8,
+        "destination": 1,
+        "arrival_min": 14030,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 190,
+        "origin": 8,
+        "destination": 9,
+        "arrival_min": 15118,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 191,
+        "origin": 8,
+        "destination": 9,
+        "arrival_min": 6808,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 192,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 12137,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 193,
+        "origin": 4,
+        "destination": 1,
+        "arrival_min": 15013,
+        "booked": true,
+        "booking_submission_min": 15004
+      },
+      {
+        "id": 194,
+        "origin": 5,
+        "destination": 2,
+        "arrival_min": 11047,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 195,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 5806,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 196,
+        "origin": 3,
+        "destination": 1,
+        "arrival_min": 13739,
+        "booked": true,
+        "booking_submission_min": 13737
+      },
+      {
+        "id": 197,
+        "origin": 8,
+        "destination": 5,
+        "arrival_min": 11036,
+        "booked": true,
+        "booking_submission_min": 11033
+      },
+      {
+        "id": 198,
+        "origin": 5,
+        "destination": 6,
+        "arrival_min": 9427,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 199,
+        "origin": 6,
+        "destination": 4,
+        "arrival_min": 9092,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 200,
+        "origin": 2,
+        "destination": 8,
+        "arrival_min": 9069,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 201,
+        "origin": 2,
+        "destination": 4,
+        "arrival_min": 1464,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 202,
+        "origin": 9,
+        "destination": 2,
+        "arrival_min": 3420,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 203,
+        "origin": 1,
+        "destination": 3,
+        "arrival_min": 3139,
+        "booked": true,
+        "booking_submission_min": 3135
+      },
+      {
+        "id": 204,
+        "origin": 8,
+        "destination": 9,
+        "arrival_min": 9990,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 205,
+        "origin": 6,
+        "destination": 8,
+        "arrival_min": 9989,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 206,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 16529,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 207,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 4506,
+        "booked": true,
+        "booking_submission_min": 4502
+      },
+      {
+        "id": 208,
+        "origin": 2,
+        "destination": 7,
+        "arrival_min": 8061,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 209,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 2760,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 210,
+        "origin": 9,
+        "destination": 8,
+        "arrival_min": 16745,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 211,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 2141,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 212,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 15090,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 213,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 5860,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 214,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 14540,
+        "booked": true,
+        "booking_submission_min": 14535
+      },
+      {
+        "id": 215,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 10831,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 216,
+        "origin": 4,
+        "destination": 8,
+        "arrival_min": 14986,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 217,
+        "origin": 0,
+        "destination": 8,
+        "arrival_min": 14897,
+        "booked": true,
+        "booking_submission_min": 14890
+      },
+      {
+        "id": 218,
+        "origin": 2,
+        "destination": 8,
+        "arrival_min": 9783,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 219,
+        "origin": 7,
+        "destination": 3,
+        "arrival_min": 16026,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 220,
+        "origin": 8,
+        "destination": 5,
+        "arrival_min": 4038,
+        "booked": true,
+        "booking_submission_min": 4029
+      },
+      {
+        "id": 221,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 2224,
+        "booked": true,
+        "booking_submission_min": 2223
+      },
+      {
+        "id": 222,
+        "origin": 5,
+        "destination": 3,
+        "arrival_min": 16783,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 223,
+        "origin": 4,
+        "destination": 9,
+        "arrival_min": 12785,
+        "booked": true,
+        "booking_submission_min": 12784
+      },
+      {
+        "id": 224,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 9665,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 225,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 14361,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 226,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 6935,
+        "booked": true,
+        "booking_submission_min": 6932
+      },
+      {
+        "id": 227,
+        "origin": 9,
+        "destination": 5,
+        "arrival_min": 14157,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 228,
+        "origin": 9,
+        "destination": 3,
+        "arrival_min": 12819,
+        "booked": true,
+        "booking_submission_min": 12817
+      },
+      {
+        "id": 229,
+        "origin": 7,
+        "destination": 2,
+        "arrival_min": 15385,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 230,
+        "origin": 5,
+        "destination": 0,
+        "arrival_min": 14821,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 231,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 11856,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 232,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 12277,
+        "booked": true,
+        "booking_submission_min": 12272
+      },
+      {
+        "id": 233,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 8951,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 234,
+        "origin": 9,
+        "destination": 3,
+        "arrival_min": 12114,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 235,
+        "origin": 1,
+        "destination": 7,
+        "arrival_min": 2298,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 236,
+        "origin": 3,
+        "destination": 7,
+        "arrival_min": 16429,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 237,
+        "origin": 9,
+        "destination": 3,
+        "arrival_min": 11790,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 238,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 9705,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 239,
+        "origin": 8,
+        "destination": 0,
+        "arrival_min": 2529,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 240,
+        "origin": 8,
+        "destination": 5,
+        "arrival_min": 2235,
+        "booked": true,
+        "booking_submission_min": 2234
+      },
+      {
+        "id": 241,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 8926,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 242,
+        "origin": 5,
+        "destination": 8,
+        "arrival_min": 15618,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 243,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 17163,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 244,
+        "origin": 0,
+        "destination": 8,
+        "arrival_min": 16938,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 245,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 791,
+        "booked": true,
+        "booking_submission_min": 789
+      },
+      {
+        "id": 246,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 6301,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 247,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 17239,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 248,
+        "origin": 5,
+        "destination": 6,
+        "arrival_min": 15646,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 249,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 7346,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 250,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 13367,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 251,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 8881,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 252,
+        "origin": 6,
+        "destination": 1,
+        "arrival_min": 5227,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 253,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 6923,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 254,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 12710,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 255,
+        "origin": 2,
+        "destination": 4,
+        "arrival_min": 14470,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 256,
+        "origin": 4,
+        "destination": 9,
+        "arrival_min": 14884,
+        "booked": true,
+        "booking_submission_min": 14876
+      },
+      {
+        "id": 257,
+        "origin": 5,
+        "destination": 3,
+        "arrival_min": 1401,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 258,
+        "origin": 8,
+        "destination": 9,
+        "arrival_min": 743,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 259,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 2179,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 260,
+        "origin": 6,
+        "destination": 2,
+        "arrival_min": 12537,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 261,
+        "origin": 7,
+        "destination": 8,
+        "arrival_min": 12629,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 262,
+        "origin": 7,
+        "destination": 9,
+        "arrival_min": 15616,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 263,
+        "origin": 8,
+        "destination": 1,
+        "arrival_min": 2766,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 264,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 12731,
+        "booked": true,
+        "booking_submission_min": 12728
+      },
+      {
+        "id": 265,
+        "origin": 7,
+        "destination": 1,
+        "arrival_min": 10256,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 266,
+        "origin": 5,
+        "destination": 0,
+        "arrival_min": 3390,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 267,
+        "origin": 7,
+        "destination": 2,
+        "arrival_min": 240,
+        "booked": true,
+        "booking_submission_min": 237
+      },
+      {
+        "id": 268,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 6819,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 269,
+        "origin": 3,
+        "destination": 6,
+        "arrival_min": 12676,
+        "booked": true,
+        "booking_submission_min": 12670
+      },
+      {
+        "id": 270,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 6153,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 271,
+        "origin": 6,
+        "destination": 9,
+        "arrival_min": 12819,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 272,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 6824,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 273,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 4695,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 274,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 566,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 275,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 1172,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 276,
+        "origin": 8,
+        "destination": 7,
+        "arrival_min": 9363,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 277,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 9241,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 278,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 5506,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 279,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 4465,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 280,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 2902,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 281,
+        "origin": 5,
+        "destination": 2,
+        "arrival_min": 3598,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 282,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 15300,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 283,
+        "origin": 9,
+        "destination": 1,
+        "arrival_min": 16228,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 284,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 2007,
+        "booked": true,
+        "booking_submission_min": 2006
+      },
+      {
+        "id": 285,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 3789,
+        "booked": true,
+        "booking_submission_min": 3788
+      },
+      {
+        "id": 286,
+        "origin": 7,
+        "destination": 1,
+        "arrival_min": 7111,
+        "booked": true,
+        "booking_submission_min": 7106
+      },
+      {
+        "id": 287,
+        "origin": 3,
+        "destination": 4,
+        "arrival_min": 11065,
+        "booked": true,
+        "booking_submission_min": 11057
+      },
+      {
+        "id": 288,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 5024,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 289,
+        "origin": 3,
+        "destination": 7,
+        "arrival_min": 806,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 290,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 15052,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 291,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 9075,
+        "booked": true,
+        "booking_submission_min": 9068
+      },
+      {
+        "id": 292,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 4457,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 293,
+        "origin": 4,
+        "destination": 3,
+        "arrival_min": 3153,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 294,
+        "origin": 2,
+        "destination": 4,
+        "arrival_min": 2522,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 295,
+        "origin": 0,
+        "destination": 8,
+        "arrival_min": 12743,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 296,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 14852,
+        "booked": true,
+        "booking_submission_min": 14848
+      },
+      {
+        "id": 297,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 14485,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 298,
+        "origin": 8,
+        "destination": 7,
+        "arrival_min": 4605,
+        "booked": true,
+        "booking_submission_min": 4604
+      },
+      {
+        "id": 299,
+        "origin": 1,
+        "destination": 3,
+        "arrival_min": 4814,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 300,
+        "origin": 9,
+        "destination": 7,
+        "arrival_min": 10479,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 301,
+        "origin": 1,
+        "destination": 6,
+        "arrival_min": 7716,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 302,
+        "origin": 9,
+        "destination": 8,
+        "arrival_min": 15003,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 303,
+        "origin": 9,
+        "destination": 7,
+        "arrival_min": 9901,
+        "booked": true,
+        "booking_submission_min": 9900
+      },
+      {
+        "id": 304,
+        "origin": 5,
+        "destination": 3,
+        "arrival_min": 15093,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 305,
+        "origin": 5,
+        "destination": 7,
+        "arrival_min": 16640,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 306,
+        "origin": 1,
+        "destination": 9,
+        "arrival_min": 869,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 307,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 6091,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 308,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 16459,
+        "booked": true,
+        "booking_submission_min": 16450
+      },
+      {
+        "id": 309,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 15259,
+        "booked": true,
+        "booking_submission_min": 15251
+      },
+      {
+        "id": 310,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 7578,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 311,
+        "origin": 1,
+        "destination": 8,
+        "arrival_min": 8540,
+        "booked": true,
+        "booking_submission_min": 8537
+      },
+      {
+        "id": 312,
+        "origin": 2,
+        "destination": 1,
+        "arrival_min": 14505,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 313,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 10476,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 314,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 2150,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 315,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 14746,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 316,
+        "origin": 6,
+        "destination": 1,
+        "arrival_min": 10909,
+        "booked": true,
+        "booking_submission_min": 10902
+      },
+      {
+        "id": 317,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 14195,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 318,
+        "origin": 4,
+        "destination": 8,
+        "arrival_min": 15980,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 319,
+        "origin": 4,
+        "destination": 6,
+        "arrival_min": 9485,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 320,
+        "origin": 5,
+        "destination": 9,
+        "arrival_min": 8904,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 321,
+        "origin": 1,
+        "destination": 8,
+        "arrival_min": 7769,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 322,
+        "origin": 6,
+        "destination": 3,
+        "arrival_min": 490,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 323,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 11989,
+        "booked": true,
+        "booking_submission_min": 11988
+      },
+      {
+        "id": 324,
+        "origin": 9,
+        "destination": 8,
+        "arrival_min": 1058,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 325,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 11862,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 326,
+        "origin": 4,
+        "destination": 6,
+        "arrival_min": 11106,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 327,
+        "origin": 1,
+        "destination": 9,
+        "arrival_min": 11231,
+        "booked": true,
+        "booking_submission_min": 11222
+      },
+      {
+        "id": 328,
+        "origin": 7,
+        "destination": 3,
+        "arrival_min": 576,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 329,
+        "origin": 8,
+        "destination": 0,
+        "arrival_min": 954,
+        "booked": true,
+        "booking_submission_min": 951
+      },
+      {
+        "id": 330,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 807,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 331,
+        "origin": 9,
+        "destination": 1,
+        "arrival_min": 9994,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 332,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 12673,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 333,
+        "origin": 3,
+        "destination": 6,
+        "arrival_min": 1814,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 334,
+        "origin": 1,
+        "destination": 8,
+        "arrival_min": 17329,
+        "booked": true,
+        "booking_submission_min": 17326
+      },
+      {
+        "id": 335,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 8323,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 336,
+        "origin": 5,
+        "destination": 3,
+        "arrival_min": 11893,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 337,
+        "origin": 9,
+        "destination": 3,
+        "arrival_min": 4871,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 338,
+        "origin": 3,
+        "destination": 7,
+        "arrival_min": 12809,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 339,
+        "origin": 7,
+        "destination": 4,
+        "arrival_min": 10708,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 340,
+        "origin": 5,
+        "destination": 2,
+        "arrival_min": 11870,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 341,
+        "origin": 3,
+        "destination": 7,
+        "arrival_min": 14055,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 342,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 2820,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 343,
+        "origin": 5,
+        "destination": 9,
+        "arrival_min": 10873,
+        "booked": true,
+        "booking_submission_min": 10869
+      },
+      {
+        "id": 344,
+        "origin": 0,
+        "destination": 8,
+        "arrival_min": 11273,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 345,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 14994,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 346,
+        "origin": 0,
+        "destination": 9,
+        "arrival_min": 5314,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 347,
+        "origin": 0,
+        "destination": 9,
+        "arrival_min": 16855,
+        "booked": true,
+        "booking_submission_min": 16846
+      },
+      {
+        "id": 348,
+        "origin": 3,
+        "destination": 0,
+        "arrival_min": 5864,
+        "booked": true,
+        "booking_submission_min": 5862
+      },
+      {
+        "id": 349,
+        "origin": 1,
+        "destination": 8,
+        "arrival_min": 3626,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 350,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 12598,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 351,
+        "origin": 1,
+        "destination": 3,
+        "arrival_min": 2546,
+        "booked": true,
+        "booking_submission_min": 2545
+      },
+      {
+        "id": 352,
+        "origin": 5,
+        "destination": 2,
+        "arrival_min": 1026,
+        "booked": true,
+        "booking_submission_min": 1025
+      },
+      {
+        "id": 353,
+        "origin": 2,
+        "destination": 9,
+        "arrival_min": 1049,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 354,
+        "origin": 1,
+        "destination": 7,
+        "arrival_min": 8478,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 355,
+        "origin": 2,
+        "destination": 5,
+        "arrival_min": 3173,
+        "booked": true,
+        "booking_submission_min": 3166
+      },
+      {
+        "id": 356,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 10105,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 357,
+        "origin": 6,
+        "destination": 3,
+        "arrival_min": 6880,
+        "booked": true,
+        "booking_submission_min": 6879
+      },
+      {
+        "id": 358,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 17278,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 359,
+        "origin": 0,
+        "destination": 2,
+        "arrival_min": 7870,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 360,
+        "origin": 0,
+        "destination": 7,
+        "arrival_min": 11364,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 361,
+        "origin": 8,
+        "destination": 0,
+        "arrival_min": 6318,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 362,
+        "origin": 0,
+        "destination": 2,
+        "arrival_min": 11207,
+        "booked": true,
+        "booking_submission_min": 11203
+      },
+      {
+        "id": 363,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 15418,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 364,
+        "origin": 4,
+        "destination": 1,
+        "arrival_min": 15542,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 365,
+        "origin": 3,
+        "destination": 4,
+        "arrival_min": 10233,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 366,
+        "origin": 3,
+        "destination": 9,
+        "arrival_min": 5523,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 367,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 8360,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 368,
+        "origin": 6,
+        "destination": 7,
+        "arrival_min": 2519,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 369,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 2470,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 370,
+        "origin": 9,
+        "destination": 0,
+        "arrival_min": 9869,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 371,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 7274,
+        "booked": true,
+        "booking_submission_min": 7265
+      },
+      {
+        "id": 372,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 16626,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 373,
+        "origin": 1,
+        "destination": 7,
+        "arrival_min": 7864,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 374,
+        "origin": 3,
+        "destination": 0,
+        "arrival_min": 5191,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 375,
+        "origin": 0,
+        "destination": 6,
+        "arrival_min": 7938,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 376,
+        "origin": 3,
+        "destination": 6,
+        "arrival_min": 12414,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 377,
+        "origin": 5,
+        "destination": 8,
+        "arrival_min": 17458,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 378,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 2860,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 379,
+        "origin": 2,
+        "destination": 3,
+        "arrival_min": 13870,
+        "booked": true,
+        "booking_submission_min": 13869
+      },
+      {
+        "id": 380,
+        "origin": 6,
+        "destination": 7,
+        "arrival_min": 3446,
+        "booked": true,
+        "booking_submission_min": 3444
+      },
+      {
+        "id": 381,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 9695,
+        "booked": true,
+        "booking_submission_min": 9691
+      },
+      {
+        "id": 382,
+        "origin": 8,
+        "destination": 7,
+        "arrival_min": 9313,
+        "booked": true,
+        "booking_submission_min": 9305
+      },
+      {
+        "id": 383,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 12099,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 384,
+        "origin": 7,
+        "destination": 5,
+        "arrival_min": 14177,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 385,
+        "origin": 3,
+        "destination": 1,
+        "arrival_min": 13933,
+        "booked": true,
+        "booking_submission_min": 13930
+      },
+      {
+        "id": 386,
+        "origin": 9,
+        "destination": 0,
+        "arrival_min": 2995,
+        "booked": true,
+        "booking_submission_min": 2993
+      },
+      {
+        "id": 387,
+        "origin": 1,
+        "destination": 7,
+        "arrival_min": 2762,
+        "booked": true,
+        "booking_submission_min": 2755
+      },
+      {
+        "id": 388,
+        "origin": 3,
+        "destination": 6,
+        "arrival_min": 13807,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 389,
+        "origin": 9,
+        "destination": 8,
+        "arrival_min": 4695,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 390,
+        "origin": 8,
+        "destination": 7,
+        "arrival_min": 14779,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 391,
+        "origin": 6,
+        "destination": 3,
+        "arrival_min": 8710,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 392,
+        "origin": 8,
+        "destination": 0,
+        "arrival_min": 2431,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 393,
+        "origin": 2,
+        "destination": 6,
+        "arrival_min": 11359,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 394,
+        "origin": 3,
+        "destination": 4,
+        "arrival_min": 7181,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 395,
+        "origin": 7,
+        "destination": 5,
+        "arrival_min": 15971,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 396,
+        "origin": 0,
+        "destination": 2,
+        "arrival_min": 12959,
+        "booked": true,
+        "booking_submission_min": 12953
+      },
+      {
+        "id": 397,
+        "origin": 8,
+        "destination": 9,
+        "arrival_min": 2192,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 398,
+        "origin": 1,
+        "destination": 6,
+        "arrival_min": 11784,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 399,
+        "origin": 5,
+        "destination": 0,
+        "arrival_min": 16920,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 400,
+        "origin": 4,
+        "destination": 8,
+        "arrival_min": 6065,
+        "booked": true,
+        "booking_submission_min": 6058
+      },
+      {
+        "id": 401,
+        "origin": 7,
+        "destination": 8,
+        "arrival_min": 4046,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 402,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 2013,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 403,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 4276,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 404,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 7728,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 405,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 13681,
+        "booked": true,
+        "booking_submission_min": 13674
+      },
+      {
+        "id": 406,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 3494,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 407,
+        "origin": 0,
+        "destination": 1,
+        "arrival_min": 5265,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 408,
+        "origin": 6,
+        "destination": 7,
+        "arrival_min": 1953,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 409,
+        "origin": 9,
+        "destination": 2,
+        "arrival_min": 10626,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 410,
+        "origin": 3,
+        "destination": 0,
+        "arrival_min": 828,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 411,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 1782,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 412,
+        "origin": 6,
+        "destination": 3,
+        "arrival_min": 15982,
+        "booked": true,
+        "booking_submission_min": 15979
+      },
+      {
+        "id": 413,
+        "origin": 7,
+        "destination": 2,
+        "arrival_min": 3962,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 414,
+        "origin": 2,
+        "destination": 5,
+        "arrival_min": 6724,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 415,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 14404,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 416,
+        "origin": 7,
+        "destination": 8,
+        "arrival_min": 6652,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 417,
+        "origin": 2,
+        "destination": 4,
+        "arrival_min": 1460,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 418,
+        "origin": 9,
+        "destination": 2,
+        "arrival_min": 5435,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 419,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 9222,
+        "booked": true,
+        "booking_submission_min": 9216
+      },
+      {
+        "id": 420,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 11582,
+        "booked": true,
+        "booking_submission_min": 11580
+      },
+      {
+        "id": 421,
+        "origin": 1,
+        "destination": 4,
+        "arrival_min": 12010,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 422,
+        "origin": 0,
+        "destination": 4,
+        "arrival_min": 1572,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 423,
+        "origin": 3,
+        "destination": 7,
+        "arrival_min": 14091,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 424,
+        "origin": 7,
+        "destination": 4,
+        "arrival_min": 17304,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 425,
+        "origin": 6,
+        "destination": 4,
+        "arrival_min": 5711,
+        "booked": true,
+        "booking_submission_min": 5706
+      },
+      {
+        "id": 426,
+        "origin": 1,
+        "destination": 5,
+        "arrival_min": 5407,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 427,
+        "origin": 5,
+        "destination": 1,
+        "arrival_min": 14896,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 428,
+        "origin": 4,
+        "destination": 7,
+        "arrival_min": 2585,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 429,
+        "origin": 4,
+        "destination": 8,
+        "arrival_min": 9719,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 430,
+        "origin": 2,
+        "destination": 7,
+        "arrival_min": 752,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 431,
+        "origin": 8,
+        "destination": 5,
+        "arrival_min": 1155,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 432,
+        "origin": 3,
+        "destination": 2,
+        "arrival_min": 11881,
+        "booked": true,
+        "booking_submission_min": 11873
+      },
+      {
+        "id": 433,
+        "origin": 6,
+        "destination": 3,
+        "arrival_min": 5905,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 434,
+        "origin": 9,
+        "destination": 4,
+        "arrival_min": 16998,
+        "booked": true,
+        "booking_submission_min": 16994
+      },
+      {
+        "id": 435,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 10213,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 436,
+        "origin": 7,
+        "destination": 5,
+        "arrival_min": 11205,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 437,
+        "origin": 0,
+        "destination": 3,
+        "arrival_min": 8990,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 438,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 8875,
+        "booked": true,
+        "booking_submission_min": 8867
+      },
+      {
+        "id": 439,
+        "origin": 0,
+        "destination": 9,
+        "arrival_min": 12420,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 440,
+        "origin": 8,
+        "destination": 6,
+        "arrival_min": 5180,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 441,
+        "origin": 5,
+        "destination": 8,
+        "arrival_min": 3047,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 442,
+        "origin": 8,
+        "destination": 5,
+        "arrival_min": 11794,
+        "booked": true,
+        "booking_submission_min": 11788
+      },
+      {
+        "id": 443,
+        "origin": 3,
+        "destination": 1,
+        "arrival_min": 8775,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 444,
+        "origin": 8,
+        "destination": 4,
+        "arrival_min": 11336,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 445,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 12802,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 446,
+        "origin": 6,
+        "destination": 5,
+        "arrival_min": 4533,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 447,
+        "origin": 6,
+        "destination": 7,
+        "arrival_min": 4471,
+        "booked": true,
+        "booking_submission_min": 4465
+      },
+      {
+        "id": 448,
+        "origin": 5,
+        "destination": 4,
+        "arrival_min": 12072,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 449,
+        "origin": 0,
+        "destination": 1,
+        "arrival_min": 1320,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 450,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 4504,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 451,
+        "origin": 5,
+        "destination": 7,
+        "arrival_min": 7738,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 452,
+        "origin": 2,
+        "destination": 8,
+        "arrival_min": 3694,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 453,
+        "origin": 4,
+        "destination": 0,
+        "arrival_min": 5735,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 454,
+        "origin": 4,
+        "destination": 9,
+        "arrival_min": 2596,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 455,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 7071,
+        "booked": true,
+        "booking_submission_min": 7070
+      },
+      {
+        "id": 456,
+        "origin": 0,
+        "destination": 5,
+        "arrival_min": 13730,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 457,
+        "origin": 9,
+        "destination": 0,
+        "arrival_min": 4301,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 458,
+        "origin": 7,
+        "destination": 6,
+        "arrival_min": 9404,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 459,
+        "origin": 3,
+        "destination": 5,
+        "arrival_min": 10312,
+        "booked": true,
+        "booking_submission_min": 10308
+      },
+      {
+        "id": 460,
+        "origin": 8,
+        "destination": 0,
+        "arrival_min": 7516,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 461,
+        "origin": 9,
+        "destination": 6,
+        "arrival_min": 16342,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 462,
+        "origin": 7,
+        "destination": 9,
+        "arrival_min": 16331,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 463,
+        "origin": 9,
+        "destination": 6,
+        "arrival_min": 11523,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 464,
+        "origin": 6,
+        "destination": 4,
+        "arrival_min": 530,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 465,
+        "origin": 4,
+        "destination": 2,
+        "arrival_min": 7447,
+        "booked": true,
+        "booking_submission_min": 7438
+      },
+      {
+        "id": 466,
+        "origin": 2,
+        "destination": 0,
+        "arrival_min": 3155,
+        "booked": false,
+        "booking_submission_min": null
+      },
+      {
+        "id": 467,
+        "origin": 9,
+        "destination": 8,
+        "arrival_min": 3958,
+        "booked": false,
+        "booking_submission_min": null
+      }
+    ],
+    "objective_normalization": [
+      1404,
+      15006,
+      2501
+    ]
+  },
+  "reserve_depot": "shared_weekend_fleet"
+}

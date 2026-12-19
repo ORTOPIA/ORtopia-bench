@@ -1,0 +1,18 @@
+{
+  "routes": 8200,
+  "candidate_stops": 8,
+  "stops": 5700,
+  "depots": 165,
+  "capital_budget": 1779400,
+  "operating_headroom": 27470.0,
+  "chargers": 2,
+  "bus_types": 2,
+  "model_scope": "Opt-Fast-Char integer model, original fleet, budgets, scenarios and power investments (2)–(66).",
+  "paper_difference": "Synthetic interstop energies, route dwell budgets, heterogeneous station costs and supply capacities. Every eligible charging-stop subset is enumerated. Existing diesel vehicles and old plugs are supplied; the new electric fleet has two types with two eligible plug types. Each candidate substation has a dedicated connection to its stop. The constant bus operating-cost baseline from (3) is added to both sides of its budget.",
+  "problem": "P0159",
+  "case": "H001",
+  "seed": 1275435616,
+  "data_file": "data.npz",
+  "array_sha256": "41bb0e0f1b70770386351b8c82155a72df2dd59c34ce0cf4927c6508e7ce3841",
+  "frozen_parent_sha256": "792b6706591868bb789225d62c03580e69a8b7b69c847d590d43f16410e82c80"
+}

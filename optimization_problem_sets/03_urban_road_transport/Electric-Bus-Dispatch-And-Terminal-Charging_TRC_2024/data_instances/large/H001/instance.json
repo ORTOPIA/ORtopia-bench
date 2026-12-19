@@ -1,0 +1,21 @@
+{
+  "buses": 960,
+  "routes": 55,
+  "max_departures": 24,
+  "charge_slots": 12,
+  "duration": 120,
+  "chargers": 36,
+  "soc_per_slot": 9.0,
+  "cost_service": 18.0,
+  "cost_deadhead": 8.0,
+  "reward_charge": 0.25,
+  "cost_deficit": 0.12,
+  "model_scope": "Single-terminal RHMILP (33)–(55), frozen P0114 paper pp. 10–12.",
+  "paper_difference": "Synthetic mixed service and deadhead targets, heterogeneous SOC, arrivals and route energy demands. The DRL deadhead targets are fixed inputs as in the one-period RHMILP. A one-hot departure count gives the exact count-dependent grid of departure times, including the idle count.",
+  "problem": "P0114",
+  "case": "H001",
+  "seed": 3961358947,
+  "data_file": "data.npz",
+  "array_sha256": "61ec9e7c860661fa0a82f66e8ed0fe341cbbd878ee4de3b9b8d69db41644c354",
+  "frozen_parent_sha256": "3870e457a8b841d424aaed4db8e984b602e3ce187b9b3b6173fc4533068ceab3"
+}

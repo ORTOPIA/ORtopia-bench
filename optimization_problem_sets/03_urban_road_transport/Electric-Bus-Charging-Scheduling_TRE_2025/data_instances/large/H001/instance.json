@@ -1,0 +1,16 @@
+{
+  "capacity": 116,
+  "charge_rate": 3,
+  "max_buses": 175,
+  "fixed_cost": 315,
+  "depot": 38,
+  "station": 39,
+  "model_scope": "Original scheduled trips, time-of-use prices and immediate full recharge",
+  "paper_difference": "Synthetic urban terminals and timetabled trips. Each trip may recharge at the unique station before its successor. Identical station visit copies are eliminated by indexing a recharge by its predecessor. Full battery levels and the integral over each electricity price block are exact.",
+  "problem": "P0348",
+  "case": "H001",
+  "seed": 1380532668,
+  "data_file": "data.npz",
+  "array_sha256": "97030c06a56538efb3243d86b6c2ac3dec37e13f9a19fc6e180163311e8f893f",
+  "frozen_parent_sha256": "487c48947f752c4a32092c66600af8e2dcaf599c03f5c612517260f8da6fdde8"
+}

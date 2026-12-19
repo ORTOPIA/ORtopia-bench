@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "last_start": 42,
+  "paper_difference": "保留跨情景机器指派、非抢占作业、释放时刻、异质资源用量与机器容量，最小化各情景完工时间的加权和。按实际加工区间记录占用；最后允许的开始时刻以后仅有作业离开。",
+  "problem": "P0079",
+  "case": "H001",
+  "seed": 214230242,
+  "data_file": "data.npz",
+  "array_sha256": "e371aa7f6d2d9b6a48f021d41215a1ecaefa31fe11ca27678b97fbede582b8a4",
+  "frozen_parent_sha256": "825d493d2e7498e7dd96a9e57e187c5b0c276b4fdce65cad802028aa8f94cbd1"
+}

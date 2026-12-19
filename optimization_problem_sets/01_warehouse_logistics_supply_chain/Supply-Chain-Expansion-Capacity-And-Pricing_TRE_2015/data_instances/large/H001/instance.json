@@ -1,0 +1,19 @@
+{
+  "plants": 10,
+  "warehouses": 12,
+  "customers": 2200,
+  "products": 3,
+  "processes": 2,
+  "options": 3,
+  "prices": 4,
+  "years": 7,
+  "subperiods": 6,
+  "scope": "Full paper equations (1)-(22), products share manufacturing and warehouses, common price per product and subperiod, cash rolls across years.",
+  "paper_difference": "Synthetic independently located customers with heterogeneous elasticities, seasonal demand and destination-specific unit freight. Each arc in the three published arc families is present.",
+  "problem": "P0184",
+  "case": "H001",
+  "seed": 3286103598,
+  "data_file": "data.npz",
+  "array_sha256": "d7f934832bf29c606357f847aac8d98c9e3b378558f384bab6799ab61bec4e3a",
+  "frozen_parent_sha256": "8e7538838c5ad4968db2173b9c4e9ee8d8069b356f7f948612e4d7f42beb4014"
+}

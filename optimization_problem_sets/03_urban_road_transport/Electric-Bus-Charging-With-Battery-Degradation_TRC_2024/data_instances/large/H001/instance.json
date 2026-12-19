@@ -1,0 +1,18 @@
+{
+  "trips": 224,
+  "depots": 2,
+  "types": 2,
+  "low": 0.12,
+  "high": 0.9,
+  "minimum_turn": 2.0,
+  "electricity": 0.26397745584621374,
+  "charging_rate": 1.13662811071149,
+  "model_scope": "Conditional energy activation of the archived multi-depot electric bus model with partial charging and piecewise SOC degradation.",
+  "paper_difference": "Same repair and cost scope as the audited model. Calendar, vehicle and wear inputs are independently drawn. The non-costed initial deadhead degradation block is implied by source SOC and trip-start activation. On a selected connection billed charge equals delivered charge and time equals charge divided by rate; these exact identities have been substituted.",
+  "problem": "P0148",
+  "case": "H001",
+  "seed": 2933961388,
+  "data_file": "data.npz",
+  "array_sha256": "824e637ccc87b8136742d052f455c3deade0a75ef9fc441b00f79a01c49e8140",
+  "frozen_parent_sha256": "da5249abd3eb3b3bc432905625db12893d97f96c68f1aa1a0d0c3485eaa91bc5"
+}

@@ -1,0 +1,14 @@
+{
+  "routes": 480,
+  "itineraries": 1920,
+  "scenarios": 368,
+  "fleet": 360,
+  "dispatch_cost": 15,
+  "formulation": "SIPPAR (3)-(11), scenario-dependent route cancellations, insertion and subcontractor links; indistinguishable no-show outsourcing columns aggregated by route",
+  "problem": "P0015",
+  "case": "H001",
+  "seed": 3942590666,
+  "data_file": "data.npz",
+  "array_sha256": "4363b888dea444bf61549a4c41eda829114e014c3a9184c839f9a16cb35ad544",
+  "frozen_parent_sha256": "86860e142d9587775c00e909988ff7c070913614925bd238b9371867e9f32a9c"
+}

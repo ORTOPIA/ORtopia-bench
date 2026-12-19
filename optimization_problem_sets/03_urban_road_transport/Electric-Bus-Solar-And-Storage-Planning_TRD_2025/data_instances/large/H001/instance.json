@@ -1,0 +1,23 @@
+{
+  "trips": 122,
+  "minutes": 480,
+  "sites": 4,
+  "battery": 95.0,
+  "bus_cost": 14.0,
+  "bus_power": 85.0,
+  "pv_unit_cost": 0.045,
+  "bes_unit_cost": 0.045,
+  "pv_max": 370.0,
+  "bes_max": 220.0,
+  "charge_eff": 0.94,
+  "discharge_eff": 0.93,
+  "pvf": 1.0,
+  "model_scope": "Integrated bus chaining, shared charger counts and charging schedules, PV/storage sizing, and weather-specific radial-grid operation.",
+  "paper_difference": "The repaired source uses a one-minute grid, three equally likely irradiance conditions and day-end battery closure. Site indicators have no fixed price and can always be set to one; their bounds are projected exactly. Solar input represents a daylight operating window; all vehicles must restore depot SOC by its end.",
+  "problem": "P0173",
+  "case": "H001",
+  "seed": 2318840285,
+  "data_file": "data.npz",
+  "array_sha256": "1e6368a631d87eeac1644614fbf2f262f626248b475e27b522c23ffdc3472966",
+  "frozen_parent_sha256": "8d32a527533a2eb3752b867de74695b6bc1eb2b6610ef7cb347552e5f0b7da7b"
+}

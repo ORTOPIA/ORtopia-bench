@@ -1,0 +1,22 @@
+{
+  "cars": 720,
+  "bodies": 5,
+  "colors": 7,
+  "lanes": 2,
+  "options": 15,
+  "lane_capacity": 5,
+  "paint_limit": 4,
+  "weights": [
+    5,
+    3,
+    4
+  ],
+  "model_scope": "Guo et al. Supplement 1, complete painted-body-storage model (CF).",
+  "paper_difference": "Synthetic unit demands with distinct order configurations, a body-specific option and independently sampled other options and paint colours. Both sequences, the lane assignments and the timed releases are optimized. Ranked output positions encode FIFO, and matching unique car IDs encodes the upstream/downstream product exactly.",
+  "problem": "P0020",
+  "case": "H001",
+  "seed": 3672733673,
+  "data_file": "data.npz",
+  "array_sha256": "6ed27fc2381bed33fc48442d045062fffc3c58ca7d3de9c5cbe98621badf202e",
+  "frozen_parent_sha256": "7ee408c8f21c118e335e26b8baf958369d381f53e30c41900056feab47253abe"
+}

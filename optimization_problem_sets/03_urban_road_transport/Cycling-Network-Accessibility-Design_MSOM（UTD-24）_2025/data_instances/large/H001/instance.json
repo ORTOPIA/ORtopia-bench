@@ -1,0 +1,20 @@
+{
+  "model_scope": "原模型内变参",
+  "nodes": 256,
+  "base_edges": 960,
+  "side": 16,
+  "paper_difference": "原双预算骑行网络设计使用双向街网和跨街区候选边，保留候选路口的逐边通行限制。不同起讫点共用同一份边与节点投资决策。",
+  "edge_budget": 1234.5419014263941,
+  "node_budget": 334.97709558624626,
+  "beta": [
+    0.007,
+    0.016
+  ],
+  "breakpoint": 14.0,
+  "problem": "P0429",
+  "case": "H001",
+  "seed": 1034092605,
+  "data_file": "data.npz",
+  "array_sha256": "b3fb536337096a42268d3c93b7c9ff5ce2fb7f148069b573bf55b9d7abe5edec",
+  "frozen_parent_sha256": "cdb7cc0803d643f19b968e2b927854e3d8a5ec9d64734e33a6c21dc500bc22cd"
+}

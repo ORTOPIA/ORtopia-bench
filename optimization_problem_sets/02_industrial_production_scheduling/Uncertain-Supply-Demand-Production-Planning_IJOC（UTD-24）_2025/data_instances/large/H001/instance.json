@@ -1,0 +1,10 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "保留附录 A 全部生产档位、分布选择与不确定产销条件；三家工厂的可用产能独立于各产品的定价和产量决策。",
+  "problem": "P0006",
+  "case": "H001",
+  "seed": 1981686613,
+  "data_file": "data.npz",
+  "array_sha256": "db4e6f30099e8e0f9c9ffc562cbd31a120c88703aa85039384aac43204d2f1b1",
+  "frozen_parent_sha256": "7eb5cc213acb744548f52833edb68c4306a1bd3c12cdc5ad289c00d471bb0eb9"
+}

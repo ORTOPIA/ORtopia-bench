@@ -1,0 +1,22 @@
+{
+  "model_scope": "归档原目标式1、多仓多行程电动需求响应公交",
+  "paper_difference": "合成二维街区的双向旅行时间、请求时刻与载客量，所有仓库可充电。保留车辆启用、每次发车收费一次、每位乘客的时刻偏差、载重能耗、仓库周转和充电等待逻辑。每个请求只能被服务一次，用该请求的唯一到站时刻等价代替未访问时为零的逐车时刻。",
+  "trips": 3,
+  "capacity": 14,
+  "horizon": 260,
+  "battery": 52.0,
+  "charge_rate": 1.8,
+  "empty_energy": 0.7,
+  "load_energy": 0.11,
+  "vehicle_cost": 12.0,
+  "trip_cost": 4.5,
+  "deviation_cost": 0.74,
+  "travel_cost": 1.0,
+  "charge_cost": 0.33,
+  "problem": "P0152",
+  "case": "H001",
+  "seed": 2334319105,
+  "data_file": "data.npz",
+  "array_sha256": "e2283926a021f66236331215b8c2efd63e5fa61d36ab931324d65751b9491390",
+  "frozen_parent_sha256": "3fe8d54233fefcfc870936469dddcb292ed8a61e09912bf1a01c36feb95660ff"
+}

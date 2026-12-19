@@ -1,0 +1,14 @@
+{
+  "hubs": 24,
+  "trips": 38000,
+  "edges": 208,
+  "fare": 18.0,
+  "maximum_relevant_bus_legs": 4,
+  "model": "P-Path with two access and two egress shuttles, a direct shuttle, all nondominated bus paths, balanced shared links and heterogeneous adoption",
+  "problem": "P0027",
+  "case": "H001",
+  "seed": 3742851570,
+  "data_file": "data.npz",
+  "array_sha256": "f84e85b98225efe1d8e5bfb3948c249c4f4eabe8e4084a56ab005eed514f06dc",
+  "frozen_parent_sha256": "59d3ecaa63739c0d210835a7e6b69182750c3cf61d3ef073eb740b591a74f182"
+}

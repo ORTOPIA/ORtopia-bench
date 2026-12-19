@@ -1,0 +1,15 @@
+{
+  "stops": 24,
+  "horizon": 185,
+  "buses": 242,
+  "dwell_ticks": 1,
+  "deadhead_cost": 3,
+  "model_scope": "原模型内变参，含异质电池容量与分工况能耗扩展",
+  "paper_difference": "Each bus chooses one depot and returns there. Synthetic asymmetric service times, trip receipts and headways. Depot pulls bracket timetable hours. Empty travel may use successive road links at additive time and cost. The original per-bus running-energy rate is extended to separate service/empty rates and individual battery capacities.",
+  "problem": "P0274",
+  "case": "H001",
+  "seed": 1698908807,
+  "data_file": "data.npz",
+  "array_sha256": "71e1c5d0ef27f00bc9ac4c0824938cc915ac71ef920271d332153cb24843f3eb",
+  "frozen_parent_sha256": "ec49d635e671379c633f60252f0e5df4e4f2e423866b913533e8dcb608cea1b9"
+}

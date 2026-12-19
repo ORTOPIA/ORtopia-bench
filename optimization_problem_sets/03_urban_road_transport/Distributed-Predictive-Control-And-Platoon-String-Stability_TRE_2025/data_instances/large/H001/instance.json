@@ -1,0 +1,29 @@
+{
+  "stages": 1000032,
+  "dt": 0.0625,
+  "follower": 2,
+  "predecessors": [
+    0,
+    1
+  ],
+  "nearest": 1,
+  "beta": 0.75,
+  "l": 6,
+  "headway": 1,
+  "integral_gain": 0.5,
+  "base_speed": 12,
+  "disturbance_radius": 0.015625,
+  "feedback": [
+    -256,
+    -32
+  ],
+  "kd": 0.5,
+  "driver_steps": 1,
+  "paper_difference": "求解非匀速运行中一个实际控制时刻的完整局部问题(14)，输出一个实际反馈动作及式(16)–(17)的末端传播。原归档另将相同长度的巡航窗口重复多次。本例只执行一次反馈，未对窗口之后的闭环结果声称全局最优。给原式未指定的扰动紧缩系数取1/2，并构造可独立核验的不变管。",
+  "problem": "P0482",
+  "case": "H001",
+  "seed": 2575625330,
+  "data_file": "data.npz",
+  "array_sha256": "c60ea66bdef380f6dbe76ce2ffa596a870465223ff7c562ff16b553d0864e520",
+  "frozen_parent_sha256": "fd5fe3ce21447697a1b550755aa2e35d5489066f610b5fa90b32c658367e5cc1"
+}

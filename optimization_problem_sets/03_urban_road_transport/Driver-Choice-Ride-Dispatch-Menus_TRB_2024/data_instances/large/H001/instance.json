@@ -1,0 +1,11 @@
+{
+  "model": "driver menu with joint distinct-match objective",
+  "a": 5,
+  "b": 2,
+  "problem": "P0111",
+  "case": "H001",
+  "seed": 3012257057,
+  "data_file": "data.npz",
+  "array_sha256": "22b3d0068a0a84db886633c71eca8f1838441c2b9f1d42e9516297fbb6e83322",
+  "frozen_parent_sha256": "eb061ad5e5830496fd6da0e4030b91162e0dc85425ec3dc59b437639bfa6d821"
+}

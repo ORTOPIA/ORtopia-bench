@@ -1,0 +1,16 @@
+{
+  "first": 470,
+  "second": 1120,
+  "horizon": 306,
+  "wait": 1,
+  "early_distance": 11,
+  "first_release": 1,
+  "second_release": 12,
+  "scope": "Two independent stochastic release epochs with nonuniform finite distributions; two mandatory early stops, one first call and two simultaneous later calls on an integer city grid. Uses the archive's interpretation of waiting and service on departure and tests full route existence. All zero-future-arrival continuations are optimized over every remaining service order.",
+  "problem": "P0459",
+  "case": "H001",
+  "seed": 4010411974,
+  "data_file": "data.npz",
+  "array_sha256": "90ae7b0dd9de8d866776d8e1f1384277f661d9edf049d71c3c1b5902c7334e91",
+  "frozen_parent_sha256": "9eaa5b4cbd382098406ac64ce502efaa729ad199c2964183d395b0a11fde0f65"
+}

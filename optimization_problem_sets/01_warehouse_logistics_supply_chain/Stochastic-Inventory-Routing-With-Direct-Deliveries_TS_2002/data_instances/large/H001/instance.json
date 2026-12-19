@@ -1,0 +1,507 @@
+{
+  "array_sha256": "d388c561fa90319605ac82cbb3bd56777477f260b4f5fd36d42047d4d99c19c7",
+  "capacity_per_customer": 2,
+  "case": "H001",
+  "data_file": "data.npz",
+  "discount": "13/16",
+  "frozen_parent_sha256": "635cef88ce53a0a0a9772dae6d952e1d96c2a0f087389c3c043759efdd6068cd",
+  "holding": [
+    5,
+    8,
+    12,
+    6,
+    11,
+    9,
+    5,
+    4,
+    2,
+    12,
+    5,
+    12,
+    2
+  ],
+  "initial": [
+    1,
+    0,
+    1,
+    0,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2
+  ],
+  "iterations": 2,
+  "joint_demand": [
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 16
+    },
+    {
+      "units": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "weight": 2
+    },
+    {
+      "units": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 4
+    },
+    {
+      "units": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 2
+    },
+    {
+      "units": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 2
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 2
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 2
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 1
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 4
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 3
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 3
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "weight": 5
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "weight": 5
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "weight": 5
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "weight": 1
+    },
+    {
+      "units": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "weight": 2
+    },
+    {
+      "units": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 5
+    },
+    {
+      "units": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "weight": 3
+    },
+    {
+      "units": [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "weight": 6
+    }
+  ],
+  "paper_difference": "Indivisible standard pallets give each customer three reachable stock levels. Two vehicles can perform multiple direct routes under heterogeneous trip times and shift windows. Daily demands are independent over days with correlated customers. Both printed holding-cost conventions are retained separately.",
+  "penalty": [
+    37,
+    20,
+    42,
+    34,
+    33,
+    20,
+    40,
+    36,
+    20,
+    39,
+    42,
+    46,
+    41
+  ],
+  "prior": "One pseudocount per local inventory and each visit count 0,1,2. Delivery beyond two pallets cannot improve the customer value.",
+  "problem": "P0492",
+  "sale": [
+    77,
+    45,
+    78,
+    91,
+    97,
+    69,
+    98,
+    81,
+    45,
+    51,
+    73,
+    107,
+    71
+  ],
+  "scope": "Original full infinite-horizon discounted stochastic inventory routing from the supplied initial joint stock. In addition, the benchmark-selected nonparametric finite-state approximation (5) and (6) is run for two complete policy updates over every current state. The look-ahead and the original infinite-horizon value are recorded separately.",
+  "seed": 1392590143,
+  "simulation_days": 4096,
+  "simulation_seed": 1392590143,
+  "trip": [
+    4,
+    5,
+    6,
+    7,
+    6,
+    4,
+    5,
+    7,
+    7,
+    4,
+    4,
+    6,
+    6
+  ],
+  "trip_cost": [
+    19,
+    23,
+    24,
+    31,
+    16,
+    25,
+    25,
+    27,
+    22,
+    20,
+    17,
+    20,
+    22
+  ],
+  "vehicle_capacity": 1,
+  "vehicles": 2,
+  "window": [
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      0,
+      10
+    ]
+  ],
+  "work_time": 10
+}

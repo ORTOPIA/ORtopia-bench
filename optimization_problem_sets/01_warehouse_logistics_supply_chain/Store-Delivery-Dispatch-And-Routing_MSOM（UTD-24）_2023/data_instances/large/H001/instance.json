@@ -1,0 +1,15 @@
+{
+  "customers": 1040,
+  "periods": 14,
+  "fleet": 247,
+  "capacity": 18,
+  "latest_delivery": 185,
+  "service": 3,
+  "scope": "Paper Section 5 AJRP F1 with fixed offline future cost and retention estimates, elementary current routes and strict future occupation only after the return threshold.",
+  "problem": "P0067",
+  "case": "H001",
+  "seed": 3001110934,
+  "data_file": "data.npz",
+  "array_sha256": "f7c38cc6728270afb663a1232f1d1ceb1a7a54dac167dee38f2ed6bfc494e383",
+  "frozen_parent_sha256": "f7a867c1d42d0c189d68af3fa22cd011de8e901adc14f2b83c073d6fb726a4bf"
+}

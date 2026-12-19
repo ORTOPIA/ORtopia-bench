@@ -1,0 +1,22 @@
+{
+  "requests": 120,
+  "vehicles": 20,
+  "time_bands": 16,
+  "capacity": 4,
+  "battery": 180.0,
+  "initial": 18.0,
+  "reserve": 5.0,
+  "time_per_km": 1.0,
+  "kwh_per_km": 1.0,
+  "charge_rate": 3.0,
+  "km_cost": 2.0,
+  "excess_cost": 2.7,
+  "big_m": 11000,
+  "paper_scope": "Fixed-model Eq.15 excludes the direct pickup-to-its-own-dropoff edge even for one customer; exact grouping and all-vehicle precedence/ride-time rows are retained. The full two-dimensional city, multi-vehicle fleet, positive nonuniform tariffs, finite battery and station event copies replace the archived single radial corridor.",
+  "problem": "P0055",
+  "case": "H001",
+  "seed": 3911683165,
+  "data_file": "data.npz",
+  "array_sha256": "069b6d195df888bf937e77c79177f553258109b1c3768ae4e3027b2f28ffdb2a",
+  "frozen_parent_sha256": "878fc0d9d5cba12b4f989c281c3df7a1212af7285ce5aec807761006a5ca80a0"
+}

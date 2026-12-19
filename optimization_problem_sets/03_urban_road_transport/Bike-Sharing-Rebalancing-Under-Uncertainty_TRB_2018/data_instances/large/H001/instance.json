@@ -1,0 +1,13 @@
+{
+  "model_scope": "原模型内变参",
+  "truck": 9,
+  "delta": 0.5,
+  "epsilon": 0.75,
+  "paper_difference": "保留可多次从车场发车的共享有向路线和逐情景装载补救。系统过剩、短缺及各站异号波动共同决定线路，车载容量与允许库存偏差均独立给定。",
+  "problem": "P0068",
+  "case": "H001",
+  "seed": 1850085305,
+  "data_file": "data.npz",
+  "array_sha256": "c8a57eb863acd3d6da350e0976fa538e28df6ec35854374c2e5e107509c7b8b9",
+  "frozen_parent_sha256": "6912f1f1431f560ea010553d1acbe7cbc71f62768977604678df199743f3a3f1"
+}

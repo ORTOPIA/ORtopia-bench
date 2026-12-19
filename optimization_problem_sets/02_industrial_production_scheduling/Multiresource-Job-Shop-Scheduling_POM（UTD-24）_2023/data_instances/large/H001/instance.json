@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "resource_count": 19,
+  "paper_difference": "每道工序同时要求两种岗位。通用资源只能填补其中一种，候选资源工时随工序变化。跨作业工序仅在候选资源有交集时建立先后选择，同一对工序共用先后方向。",
+  "problem": "P0075",
+  "case": "H001",
+  "seed": 3901711396,
+  "data_file": "data.npz",
+  "array_sha256": "ffe748b285d7ba5ade2551dd58160fde33b34a1c857d4013bcedeb0ca4b6b7a1",
+  "frozen_parent_sha256": "8abfafe357af995642623ac30979a3c956531922f8cee1b4903dd7f792262e6f"
+}

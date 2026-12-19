@@ -1,0 +1,15 @@
+{
+  "requests": 660,
+  "vehicles": 36,
+  "capacity": 7,
+  "horizon": 100.0,
+  "time_cost": 0.36,
+  "vehicle_cost": 2.3,
+  "scope": "One independent seven-zone speed scenario of the archived Fix,Prof formulation with free waiting, paired requests, optional admission, and paid depot returns.",
+  "problem": "P0415",
+  "case": "H001",
+  "seed": 2246203248,
+  "data_file": "data.npz",
+  "array_sha256": "d7d34f6f71cfcc85817b8f669ae82460be26568fdbd79856feb6908cbbf07c35",
+  "frozen_parent_sha256": "0b6e37bc7e788180df7d7e11ed92bd81caef394c9f30173a502aab024e803aa9"
+}

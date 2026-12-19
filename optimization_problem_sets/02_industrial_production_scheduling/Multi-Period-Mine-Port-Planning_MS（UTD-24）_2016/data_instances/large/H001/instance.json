@@ -1,0 +1,12 @@
+{
+  "model_scope": "原模型内变参",
+  "window": 1,
+  "weight_value": 0.37,
+  "paper_difference": "每矿须选一个全期生产方案。每批分粒度产品可在当期或下一期发往两港，第一港有两个可选产品，第二港有一个。两个独立化验指标、吨位和各港逐期吞吐能力共同约束分配。目标保留逐期计入方案价值的原式。",
+  "problem": "P0215",
+  "case": "H001",
+  "seed": 2705054356,
+  "data_file": "data.npz",
+  "array_sha256": "e5944e0550fe170eed9856c6f6f88cc7525abf810fc326bf6c073349651e502e",
+  "frozen_parent_sha256": "b789236db4dcd4791be8a17c777cad2d7bd240f571961dc2bd89ec13d52b8809"
+}
