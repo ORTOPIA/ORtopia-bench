@@ -44,15 +44,13 @@ Find the problem in the [index](tools/generators/problem_index.json) and choose 
 - **Instance data** — Include every file in the selected instance directory. For example, for small instance `I001`, use all files in `data_instances/small/I001/`.
 - **Input and output requirements** — If the instance uses a seed, include the data reconstruction rules. Specify the required fields in the solution. Keep reference solutions and reference solver code out of the prompt.
 
-**Step 2. Ask the LLM to generate the solver**
+**Step 2. Design your own prompts and workflow**
 
-After providing the materials, you can use this prompt.
-
-> Write a standalone Python solver for the supplied problem and instance. Read the instance JSON from the file path given as the first command-line argument. Solve the problem and write the solution in the required JSON format to the path given as the second argument. Return only the complete Python source code in a single file.
+You decide how to use the LLM to develop the solver. You can generate the entire program in one pass or use several rounds to analyze the problem, design an algorithm, write code and debug it.
 
 **Step 3. Submit the solver code**
 
-Save the generated source as `my_solver.py` and submit that file. List the problem ID, tier, case ID and required dependencies alongside it. You do not need to submit a solution file, objective value or run log.
+Save the final solver as one Python file, `my_solver.py`, using the [replay interface](tools/README.md#3-submit-the-solver-code) for input and output. Submit this file with the problem ID, tier, case ID and required dependencies. You do not need to submit prompts, chat transcripts, solution files or run logs.
 
 **Step 4. We replay and evaluate your code**
 

@@ -9,7 +9,7 @@ This example uses problem `P0543`, tier `small`, case `I001`. You complete steps
 Give the LLM the [problem statement](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/problem_description/with_symbols/problem_statement_symbolic.md) and [instance data](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/data_instances/small/I001/instance.json). This instance uses a seed. Include the reconstruction rules and output format below. For other instances, use their own rules and include all data attachments.
 
 <details>
-<summary>Input and output instructions to copy into the prompt for P0543 small I001 only</summary>
+<summary>Data reconstruction and solution format for P0543 small I001</summary>
 
 Read the instance and reconstruct the data in this order.
 
@@ -34,13 +34,18 @@ In the output JSON, set `sense` to `"min"`, `claim` to `"original_optimal"` and 
 
 </details>
 
-## 2. Ask the LLM to generate the solver
+## 2. Design your own prompts and workflow
 
-> Write a single-file Python solver. Read the instance JSON from the path in `sys.argv[1]`, reconstruct the data using the supplied rules and solve the problem. Write the solution in the required JSON format to the path in `sys.argv[2]`. Return only the complete source code.
+You decide how to use the LLM to develop the solver. You can generate the entire program in one pass or use several rounds to analyze the problem, design an algorithm, write code and debug it.
 
-## 3. Submit the source code
+## 3. Submit the solver code
 
-Save the generated code as `my_solver.py` and submit that file. Include `P0543`, `small`, `I001` and the dependencies your solver needs. You do not need to generate or submit `answer.json`.
+Submit the final solver as one Python file, `my_solver.py`. Include `P0543`, `small`, `I001` and the required dependencies. You do not need to submit prompts, chat transcripts or a solution file.
+
+**Solver interface for replay**
+
+- `sys.argv[1]` gives the path to the instance JSON file. The solver reads its input from this file.
+- `sys.argv[2]` gives the output path. The solver writes its solution there in the JSON format required for the instance.
 
 ## 4. We replay and evaluate your code
 

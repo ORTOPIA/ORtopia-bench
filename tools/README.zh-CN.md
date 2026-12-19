@@ -9,7 +9,7 @@
 把[题面](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/problem_description/with_symbols/problem_statement_symbolic_CN.md)和[实例数据](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/data_instances/small/I001/instance.json)发给 LLM。这个实例用种子表示数据，请把下方的还原规则和解格式一起发给 LLM。换用其他实例时，提供对应的规则和全部数据附件。
 
 <details>
-<summary>复制给 LLM 的输入输出要求（仅适用于 P0543 small I001）</summary>
+<summary>P0543 small I001 的数据还原规则和解格式</summary>
 
 按下列顺序读取实例并还原数据。
 
@@ -34,13 +34,18 @@ d = r.integers(-4, 6, (g, w), dtype=np.int64)
 
 </details>
 
-## 2. 让 LLM 生成求解程序
+## 2. 自行设计提示词和求解流程
 
-> 请写一个单文件 Python 求解程序。从 `sys.argv[1]` 指定的路径读取实例 JSON，按给定规则还原数据并求解。把解按约定格式写入 `sys.argv[2]` 指定的 JSON 文件。请只返回完整源码。
+由你决定如何使用 LLM 编写求解代码。你可以让 LLM 一次生成完整程序，也可以分多轮完成问题分析、算法设计、代码生成和调试。
 
-## 3. 提交源码
+## 3. 提交求解代码
 
-将生成的代码保存为 `my_solver.py`，提交这个文件并注明 `P0543`、`small`、`I001` 和程序所需的依赖。无需自行生成或提交 `answer.json`。
+将最终的求解程序保存为单个 Python 文件 `my_solver.py`，提交时注明 `P0543`、`small`、`I001` 和所需依赖。无需提交提示词、对话记录或解文件。
+
+**程序的回放接口**
+
+- `sys.argv[1]` 是实例 JSON 的路径，程序从这里读取输入。
+- `sys.argv[2]` 是输出文件的路径，程序将求得的解按该实例要求的 JSON 格式写入这里。
 
 ## 4. 我们回放并评测
 
