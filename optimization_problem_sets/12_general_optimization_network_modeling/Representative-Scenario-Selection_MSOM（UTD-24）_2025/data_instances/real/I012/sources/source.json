@@ -1,0 +1,8 @@
+{
+  "bytes": 931299089,
+  "md5": "6bf24580437c9a900c3228db67ab776b",
+  "sha256": "712ac2d487fe0b69324c2dfa5f544a21c37293f5134a50cda6bb43a9dd5e5aea",
+  "doi": "10.5281/zenodo.1216763",
+  "url": "https://zenodo.org/api/records/1216763/files/data.tar.gz/content",
+  "chunk_receipts": "segments.jsonl"
+}
