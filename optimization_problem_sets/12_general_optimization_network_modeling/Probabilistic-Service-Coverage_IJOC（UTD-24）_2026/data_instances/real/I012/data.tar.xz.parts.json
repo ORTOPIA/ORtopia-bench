@@ -1,0 +1,24 @@
+{
+  "filename": "data.tar.xz",
+  "size": 182857420,
+  "sha256": "812f5b279bf4d9dc6450392d23d018d52f50903cefeda5cbba5360673a92c91e",
+  "files": 108,
+  "join": "binary_concatenation_in_listed_order",
+  "parts": [
+    {
+      "name": "data.tar.xz.part0001",
+      "size": 83886080,
+      "sha256": "efbbc0c604119f1ccbd0d7fd2081e2daedea344e18dc5577ab320ec4f8a86508"
+    },
+    {
+      "name": "data.tar.xz.part0002",
+      "size": 83886080,
+      "sha256": "ba2e276d7dde33527ecddda9409bf5e62b6a868b837c8b5f3db350f314e38336"
+    },
+    {
+      "name": "data.tar.xz.part0003",
+      "size": 15085260,
+      "sha256": "21d8db903fd388819ec8b273f9b91790882d10825c4b3531358763dfe6a4ebd2"
+    }
+  ]
+}
