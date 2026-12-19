@@ -12,6 +12,14 @@ Source paper · *A Stochastic and Dynamic Vehicle Routing Problem in the Euclide
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![One repair vehicle serves requests arriving at different locations and chooses where to wait between jobs.](assets/scene_en.webp)
+
+One repair vehicle serves requests arriving at different locations and chooses where to wait between jobs.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The generated finite formulation releases requests in groups of three and evaluates the admissible routes over the specified location grid. Its optimal waiting-time cost is distinguished from the steady-state bounds for the original arrival process.

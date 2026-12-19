@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![用秩至多为一的整值半正定矩阵拟合线性测量，比较加权残差。](assets/scene_zh.webp)
+
+用秩至多为一的整值半正定矩阵拟合线性测量，比较加权残差。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 本批输入的测量确定因子绝对值及树内相对符号。求解器处理剩余环的符号，独立核验还原原矩阵、检查全部测量并复算最小残差。

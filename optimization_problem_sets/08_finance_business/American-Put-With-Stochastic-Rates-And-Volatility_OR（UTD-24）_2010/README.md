@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![美式看跌期权持有人依据当前价格、波动率和利率选择行权或等待。](assets/scene_zh.webp)
+
+美式看跌期权持有人依据当前价格、波动率和利率选择行权或等待。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 对每个实例的有限价格、波动率和利率状态向后递推，得到行权策略。验证程序逐状态比较立即行权和继续持有的收益。

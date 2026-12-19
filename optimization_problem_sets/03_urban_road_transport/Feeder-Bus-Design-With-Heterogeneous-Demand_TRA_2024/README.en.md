@@ -12,6 +12,14 @@ Source paper · *Feeder bus service design under spatially heterogeneous demand*
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Demand around a rail station guides feeder routes, stop spacing and headways.](assets/scene_en.webp)
+
+Demand around a rail station guides feeder routes, stop spacing and headways.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The solver enumerates a finite strip-layout catalog and evaluates each admissible design using its analytical stop spacing and capacity bounds. The certificates apply to that catalog and its cell-level spacing model.

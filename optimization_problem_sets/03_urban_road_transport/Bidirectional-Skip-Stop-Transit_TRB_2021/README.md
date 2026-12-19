@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![环形走廊的两个方向共享车站，运营者为各方向选择线路和越站方式。](assets/scene_zh.webp)
+
+环形走廊的两个方向共享车站，运营者为各方向选择线路和越站方式。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 有限实例离散化空间需求与各位置的可选设计。整数比较逐项确定方向层面的设置和分段布局，证明生成模型达到最优。

@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![库存随需求波动，减库存立即生效，补货则在提前期结束后到达。](assets/scene_zh.webp)
+
+库存随需求波动，减库存立即生效，补货则在提前期结束后到达。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 生成模型采用定期复核、批量限制、离散冲击和有限时域。沿在途补货状态倒推求解，再前推核对选中策略的成本，得到有限模型最优值。

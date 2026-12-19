@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![博弈双方根据公共行动历史作出决策，底层状态不可直接观测。](assets/scene_zh.webp)
+
+博弈双方根据公共行动历史作出决策，底层状态不可直接观测。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 逐期倒推核验有限期混合策略的鞍点条件，得到有限博弈的最优值。另用偏差函数给出无限期均匀值的界。

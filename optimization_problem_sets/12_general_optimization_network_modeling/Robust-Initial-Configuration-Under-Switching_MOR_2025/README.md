@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![初始配置必须在所有允许的动力学切换序列下持续满足安全约束。](assets/scene_zh.webp)
+
+初始配置必须在所有允许的动力学切换序列下持续满足安全约束。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 共同不变集证明两种模式任意切换时的安全性，再用资源分配的对偶证书匹配还原后原解的目标值。

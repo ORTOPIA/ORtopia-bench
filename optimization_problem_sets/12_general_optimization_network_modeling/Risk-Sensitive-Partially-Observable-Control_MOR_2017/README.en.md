@@ -12,6 +12,14 @@ Source paper · *Partially Observable Risk-Sensitive Markov Decision Processes*.
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![The controller observes signals but cannot directly track the hidden state or accumulated cost.](assets/scene_en.webp)
+
+The controller observes signals but cannot directly track the hidden state or accumulated cost.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The generated finite-horizon instances use quadratic utility. Integer backward induction selects an optimal policy, and a second calculation checks its moments. Extending the policy gives a bound for the infinite horizon.

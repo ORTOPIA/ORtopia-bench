@@ -12,6 +12,14 @@ Source paper · *Parallel Bayesian Global Optimization of Expensive Functions*. 
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Parallel experiments evaluate several designs at once, and the results guide the next choices.](assets/scene_en.webp)
+
+Parallel experiments evaluate several designs at once, and the results guide the next choices.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The generated functions are affine in three features. Queries identify the coefficients, and an independent dual bound certifies the returned design over the full continuous domain of each generated test function.

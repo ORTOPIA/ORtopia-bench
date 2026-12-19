@@ -12,6 +12,14 @@ Source paper · *Mixed-Projection Conic Optimization: A New Paradigm for Modelin
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![An integer positive semidefinite matrix of rank at most one is fitted to linear measurements using weighted residuals.](assets/scene_en.webp)
+
+An integer positive semidefinite matrix of rank at most one is fitted to linear measurements using weighted residuals.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 On these inputs, the measurements fix factor magnitudes and relative signs on a tree. The optimizer resolves the remaining cycle signs, and an independent check reconstructs the original matrix and verifies its measurements and minimum residual.

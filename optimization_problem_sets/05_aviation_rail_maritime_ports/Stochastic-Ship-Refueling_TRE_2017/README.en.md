@@ -12,6 +12,14 @@ Source paper · *Dynamic programming for optimal ship refueling decision*. Trans
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![At each port, the operator chooses how much fuel to buy given the price and fuel remaining.](assets/scene_en.webp)
+
+At each port, the operator chooses how much fuel to buy given the price and fuel remaining.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The travel-consumption increments place the breakpoints of the continuous fuel value function on a known grid. Exact dynamic programming and an independent minimum-over-feasible-purchases calculation agree on the original optimum for all ten inputs.

@@ -12,6 +12,14 @@ Source paper · *The Data-Driven Newsvendor Problem: New Bounds and Insights*. O
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![The seller uses demand samples to balance shortage and leftover costs in a single order.](assets/scene_en.webp)
+
+The seller uses demand samples to balance shortage and leftover costs in a single order.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 Sample ranks and a convex subgradient condition certify optimality for the sample-average objective. The population cost of the order is reported separately.

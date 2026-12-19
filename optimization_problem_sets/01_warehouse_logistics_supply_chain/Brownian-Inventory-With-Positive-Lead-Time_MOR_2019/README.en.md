@@ -12,6 +12,14 @@ Source paper · *Instantaneous Control of Brownian Motion with a Positive Lead T
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Inventory fluctuates over time. Reductions are immediate, while replenishments arrive after a lead time.](assets/scene_en.webp)
+
+Inventory fluctuates over time. Reductions are immediate, while replenishments arrive after a lead time.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The generated model uses periodic review, finite order lots, discrete shocks and a finite horizon. Backward optimization over the replenishment pipeline and forward evaluation of the selected decisions certify the finite optimum.

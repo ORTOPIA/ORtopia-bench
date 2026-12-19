@@ -12,6 +12,14 @@ Source paper · *Approximate Dynamic Programming for Ambulance Redeployment*. IN
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![After a hospital handoff, the dispatcher selects a new ambulance base using fleet locations and call status.](assets/scene_en.webp)
+
+After a hospital handoff, the dispatcher selects a new ambulance base using fleet locations and call status.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The ten finite-state instances aggregate locations and service phases, retain one waiting request, and use a discrete clock. Backward induction and state-by-state action bounds certify optimal redeployment within that representation.

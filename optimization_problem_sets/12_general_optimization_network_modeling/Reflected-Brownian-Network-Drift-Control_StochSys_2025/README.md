@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![前馈排队网络中的准入决策改变缓冲区积压和拥堵成本。](assets/scene_zh.webp)
+
+前馈排队网络中的准入决策改变缓冲区积压和拥堵成本。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 数值模型取有限时域、有限控制集合与离散冲击。独立的贝尔曼递推核验反馈动作及折现成本，证书适用于该有限模型。

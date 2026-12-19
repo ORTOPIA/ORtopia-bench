@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![两个均匀边际可组成不同的联合分布，进而改变两变量之和的扭曲期望。](assets/scene_zh.webp)
+
+两个均匀边际可组成不同的联合分布，进而改变两变量之和的扭曲期望。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 十个生成的运输实例均有各自离散边缘下的最优性证书。第一个小型实例还报告了原文连续例 2 的解析全局最优值，其余九例采用双行离散边缘。

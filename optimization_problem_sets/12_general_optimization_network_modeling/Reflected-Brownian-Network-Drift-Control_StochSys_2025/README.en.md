@@ -12,6 +12,14 @@ Source paper · *Drift Control of High-Dimensional Reflected Brownian Motion: A 
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Admission decisions affect buffer congestion and costs in a feed-forward queueing network.](assets/scene_en.webp)
+
+Admission decisions affect buffer congestion and costs in a feed-forward queueing network.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The numerical model has a finite horizon and a finite set of controls and shock outcomes. Its feedback decisions and discounted costs are checked by an independent Bellman recursion.

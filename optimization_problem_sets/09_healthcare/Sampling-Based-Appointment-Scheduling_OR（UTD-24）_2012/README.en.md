@@ -12,6 +12,14 @@ Source paper · *Technical Note—A Sampling-Based Approach to Appointment Sched
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Uncertain service times can lead to waiting, idle time or overtime in an appointment schedule.](assets/scene_en.webp)
+
+Uncertain service times can lead to waiting, idle time or overtime in an appointment schedule.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The sample-average convex piecewise-linear cost is minimized over integer schedules. The selected schedule is also evaluated under the complete specified mixture law. That second cost evaluation concerns the chosen schedule.

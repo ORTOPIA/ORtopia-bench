@@ -12,6 +12,14 @@ Source paper · *Distributionally Robust Stochastic Optimization with Wasserstei
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Portfolio value-at-risk is assessed over a Wasserstein neighborhood of the nominal Gaussian return distribution.](assets/scene_en.webp)
+
+Portfolio value-at-risk is assessed over a Wasserstein neighborhood of the nominal Gaussian return distribution.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The ten numerical certificates concern discrete transport models. An exact transportation-budget argument excludes all thresholds higher than the reported optimum. A separate root calculation concerns the Gaussian formulation.

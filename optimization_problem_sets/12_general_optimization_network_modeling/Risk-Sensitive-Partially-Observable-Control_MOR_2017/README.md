@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![控制者依据可见信号决策，隐藏状态和累计成本均不可直接观测。](assets/scene_zh.webp)
+
+控制者依据可见信号决策，隐藏状态和累计成本均不可直接观测。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 有限时域实例使用二次效用。整数向后递推选出最优策略，另一套计算复核策略的矩；延续该策略可给出无限时域的界。

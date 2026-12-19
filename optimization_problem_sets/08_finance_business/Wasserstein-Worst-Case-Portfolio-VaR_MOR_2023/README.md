@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![在名义高斯收益分布的 Wasserstein 邻域内评估投资组合的最坏风险价值。](assets/scene_zh.webp)
+
+在名义高斯收益分布的 Wasserstein 邻域内评估投资组合的最坏风险价值。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 十份数值证书覆盖离散运输模型。精确核算运输预算后可排除更高的风险阈值；另行计算高斯原式对应的数值根。

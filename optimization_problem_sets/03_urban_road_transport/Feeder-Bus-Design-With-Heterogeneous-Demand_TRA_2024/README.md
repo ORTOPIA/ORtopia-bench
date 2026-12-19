@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![轨道站点周边的客流分布影响接驳公交的线路、站距和发车间隔。](assets/scene_zh.webp)
+
+轨道站点周边的客流分布影响接驳公交的线路、站距和发车间隔。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 求解器枚举有限条带布局目录，并结合容量界和解析站距评价各可行方案。最优性证书适用于该目录及其单元站距模型。

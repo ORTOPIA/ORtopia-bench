@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![一辆维修车依次处理不同地点的新请求，并在空闲时选择待命地点。](assets/scene_zh.webp)
+
+一辆维修车依次处理不同地点的新请求，并在空闲时选择待命地点。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 生成的有限模型每积累三个请求再安排路线，并在指定位置网格上比较可行路线。有限模型的最优成本与原到达过程的稳态界分别记录。

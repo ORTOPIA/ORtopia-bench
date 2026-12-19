@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![并行实验同时评估多个设计点，观测值用于选择后续实验。](assets/scene_zh.webp)
+
+并行实验同时评估多个设计点，观测值用于选择后续实验。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 本批测试函数由三个特征仿射组合而成。求解器通过查询识别系数，独立对偶界证明返回设计在该测试函数的整个连续定义域内最优。

@@ -12,6 +12,14 @@ Source paper · *Partially Observable Total-Cost Markov Decision Processes with 
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![The decision maker selects actions from observed signals to reduce long-run total cost.](assets/scene_en.webp)
+
+The decision maker selects actions from observed signals to reduce long-run total cost.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The finite observation-tree model is solved by rational backward induction. For these same inputs, the solution also records an infinite-horizon policy and its exact value, with a Bellman optimality check under the specified survival contraction.

@@ -12,6 +12,14 @@ Source paper · *Robust-to-Dynamics Optimization*. Mathematics of Operations Res
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![The initial configuration must remain safe under every allowed sequence of switching dynamics.](assets/scene_en.webp)
+
+The initial configuration must remain safe under every allowed sequence of switching dynamics.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 A common invariant set establishes safety for both switching modes. A dual certificate for the allocation decision then matches the objective of the reconstructed original solution.

@@ -12,6 +12,14 @@ Source paper · *The Complexity of Decentralized Control of Markov Decision Proc
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Two agents act on their own observation histories and share a team reward.](assets/scene_en.webp)
+
+Two agents act on their own observation histories and share a team reward.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The exact forward value of each generated decentralized policy meets a certified upper bound obtained by pooling information. This equality proves optimality for the original finite-horizon information structure on those inputs.

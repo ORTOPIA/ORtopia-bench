@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![决策者依据观测信号选择行动，以降低长期总成本。](assets/scene_zh.webp)
+
+决策者依据观测信号选择行动，以降低长期总成本。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 有限观测树用有理数向后归纳求解。对同一组输入，解文件还给出无限时域策略与精确值，并在给定的生存概率收缩条件下核验贝尔曼最优性。

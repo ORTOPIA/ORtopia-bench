@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![救护车完成医院交接后，调度员根据车队位置和呼叫状态选择驻点。](assets/scene_zh.webp)
+
+救护车完成医院交接后，调度员根据车队位置和呼叫状态选择驻点。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 十个实例将位置和服务阶段聚合，最多保留一条等待呼叫，并对时间离散化。向后递推与逐状态行动界证明了该有限模型中的驻点策略最优。

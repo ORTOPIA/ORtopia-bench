@@ -12,6 +12,14 @@ Source paper · *Uniform Value and Decidability in Ergodic Blind Stochastic Game
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![The players choose actions using the public action history while the underlying state remains hidden.](assets/scene_en.webp)
+
+The players choose actions using the public action history while the underlying state remains hidden.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The finite-horizon instances contain exact mixed strategies whose saddle-point conditions are checked by backward recursion. A separate bias-function argument supplies bounds on the infinite-horizon uniform value.

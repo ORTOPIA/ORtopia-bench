@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![销售者依据历史需求确定单周期订货量，权衡缺货和剩余库存成本。](assets/scene_zh.webp)
+
+销售者依据历史需求确定单周期订货量，权衡缺货和剩余库存成本。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 样本秩与凸次梯度条件证明订货量对样本平均目标最优；该订货量在总体需求分布下的成本另行给出。

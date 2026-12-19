@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![两名决策者分别依据各自的观测历史行动，共同获得团队收益。](assets/scene_zh.webp)
+
+两名决策者分别依据各自的观测历史行动，共同获得团队收益。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 对每个生成实例精确前推计算分散策略收益，并与汇集双方信息所得的上界核对。两者相等，证明该输入在原有限时域分散信息结构下达到最优。

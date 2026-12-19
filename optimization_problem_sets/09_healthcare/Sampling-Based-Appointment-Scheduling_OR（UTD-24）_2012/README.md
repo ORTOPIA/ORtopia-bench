@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![随机服务时长会使预约客户等待，也可能导致服务机构空闲或加班。](assets/scene_zh.webp)
+
+随机服务时长会使预约客户等待，也可能导致服务机构空闲或加班。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 十例对整数预约表的样本平均凸分段线性成本取得最优，并用给定的完整混合分布复算所选预约表的期望成本。

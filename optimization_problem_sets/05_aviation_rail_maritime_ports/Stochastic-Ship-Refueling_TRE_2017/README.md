@@ -12,6 +12,14 @@
 
 [场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
 
+<!-- scenario-figure:start -->
+## 场景图
+
+![船舶按固定港序航行，运营者根据当前油价与余油决定各港加油量。](assets/scene_zh.webp)
+
+船舶按固定港序航行，运营者根据当前油价与余油决定各港加油量。
+<!-- scenario-figure:end -->
+
 ## 实例与参考解
 
 实例的航耗增量使连续油量价值函数的折点落在已知网格上。精确动态规划和独立的可行购油量最小值计算给出该批原模型的最优成本。

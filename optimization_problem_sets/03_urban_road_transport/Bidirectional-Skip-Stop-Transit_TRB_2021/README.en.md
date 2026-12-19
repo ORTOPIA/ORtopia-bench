@@ -12,6 +12,14 @@ Source paper · *Planning skip-stop transit service under heterogeneous demands*
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Services in both directions share stops on a loop, with routes and skip-stop patterns chosen for each direction.](assets/scene_en.webp)
+
+Services in both directions share stops on a loop, with routes and skip-stop patterns chosen for each direction.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 The finite instances discretize the spatial demand and the local design menus. Exact integer comparisons select the best direction-wide settings and local strip designs for the generated model.

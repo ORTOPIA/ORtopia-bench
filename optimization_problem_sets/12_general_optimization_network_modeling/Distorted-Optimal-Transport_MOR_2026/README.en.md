@@ -12,6 +12,14 @@ Source paper · *Distorted Optimal Transport*. Mathematics of Operations Researc
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![Different couplings of two uniform marginals change the distorted expectation of their sum.](assets/scene_en.webp)
+
+Different couplings of two uniform marginals change the distorted expectation of their sum.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 All ten generated transport problems carry optimality certificates for their discrete marginals. The first small instance also reports the analytical global optimum of the original continuous Example 2. The remaining nine instances use two-row discrete marginals.

@@ -12,6 +12,14 @@ Source paper · *Information Relaxations and Duality in Stochastic Dynamic Progr
 
 [Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
+<!-- scenario-figure:start -->
+## Scenario
+
+![An American put holder chooses whether to exercise or wait using observed prices, volatility and interest rates.](assets/scene_en.webp)
+
+An American put holder chooses whether to exercise or wait using observed prices, volatility and interest rates.
+<!-- scenario-figure:end -->
+
 ## Instances and reference solutions
 
 Backward induction produces an exercise policy for the finite price, volatility and rate states in each instance. A verifier compares exercise and continuation at each state.
