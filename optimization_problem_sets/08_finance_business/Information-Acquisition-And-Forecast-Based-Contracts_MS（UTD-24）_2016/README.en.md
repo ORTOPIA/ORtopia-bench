@@ -1,6 +1,6 @@
 # Provision of Incentives for Information Acquisition: Forecast-Based Contracts vs. Menus of Linear Contracts
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0472** · Finance and Business
 

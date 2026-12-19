@@ -1,6 +1,6 @@
 # Undiscounted infinite-horizon partially observable total-cost Markov decision process
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0540** · IV-07
 

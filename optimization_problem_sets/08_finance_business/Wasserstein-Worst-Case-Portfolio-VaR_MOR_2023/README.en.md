@@ -1,6 +1,6 @@
 # Gaussian worst-case value-at-risk
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0533** · III-09
 

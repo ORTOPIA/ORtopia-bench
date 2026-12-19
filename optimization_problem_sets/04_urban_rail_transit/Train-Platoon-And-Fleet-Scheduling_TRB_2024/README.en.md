@@ -1,6 +1,6 @@
 # Train Platoon Scheduling with Fleet Reuse and Passenger Queues
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0151** · Urban Rail Transit
 

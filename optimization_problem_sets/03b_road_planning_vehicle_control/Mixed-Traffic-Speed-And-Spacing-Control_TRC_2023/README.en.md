@@ -1,6 +1,6 @@
 # Connected Automated Vehicle Acceleration and Spacing Planning in Mixed Traffic
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0442** · Road Planning and Vehicle Control
 

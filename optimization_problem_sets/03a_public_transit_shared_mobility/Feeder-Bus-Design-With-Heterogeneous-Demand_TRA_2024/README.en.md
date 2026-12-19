@@ -1,6 +1,6 @@
 # Fixed-route feeder bus design without schedule coordination
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0528** · III-04 · Public Transit and Shared Mobility
 

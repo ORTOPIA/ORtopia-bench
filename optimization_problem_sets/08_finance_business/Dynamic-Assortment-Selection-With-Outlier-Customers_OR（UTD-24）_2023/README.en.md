@@ -1,6 +1,6 @@
 # Retailer Product Assortment Selection and Customer Offer Planning Problem
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0469** · Finance and Business
 

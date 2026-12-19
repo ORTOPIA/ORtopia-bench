@@ -1,6 +1,6 @@
 # String stability under general topologies for CAVs: A coupled sliding surface-based distributed TMPC approach
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0482** · Road Planning and Vehicle Control
 

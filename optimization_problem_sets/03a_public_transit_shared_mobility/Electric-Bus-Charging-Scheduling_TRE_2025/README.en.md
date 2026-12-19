@@ -1,6 +1,6 @@
 # Scheduling Electric Bus Trips and Full Recharges at Time-Varying Prices
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0348** · Public Transit and Shared Mobility
 

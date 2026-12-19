@@ -1,6 +1,6 @@
 # Treatment Facility Placement and Periodic Budgets for Opioid Care
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0053** · Healthcare
 

@@ -1,6 +1,6 @@
 # Production and Delivery Before and After Demand Is Revealed
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0030** · Warehousing and Supply Chain Planning
 

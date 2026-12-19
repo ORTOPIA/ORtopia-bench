@@ -1,6 +1,6 @@
 # Day-ahead zonal power-market clearing
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0209** · Energy and Infrastructure
 

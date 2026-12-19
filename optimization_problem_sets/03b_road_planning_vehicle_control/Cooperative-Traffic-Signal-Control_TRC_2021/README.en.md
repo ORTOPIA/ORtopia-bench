@@ -1,6 +1,6 @@
 # Coordinating Regional Traffic Signals Under Finite Road Storage
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0364** · Road Planning and Vehicle Control
 

@@ -1,6 +1,6 @@
 # Learning to Order for Inventory Systems with Lost Sales and Uncertain Supplies
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0488** · Warehousing and Supply Chain Planning
 

@@ -1,6 +1,6 @@
 # Customer Routing, Server Assignment, and Payoff Learning Problem
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0468** · General Optimization and Network Modeling
 

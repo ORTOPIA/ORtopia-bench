@@ -1,6 +1,6 @@
 # Parallel Bayesian Global Optimization of Expensive Functions
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0537** · IV-03
 

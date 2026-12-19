@@ -1,6 +1,6 @@
 # Coordinating Trucks and Drones for Pickup and Delivery
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0041** · Unmanned Aerial Vehicles
 

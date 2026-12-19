@@ -1,6 +1,6 @@
 # Single-period data-driven newsvendor under true expected cost
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0535** · IV-01 · Warehousing and Supply Chain Planning
 

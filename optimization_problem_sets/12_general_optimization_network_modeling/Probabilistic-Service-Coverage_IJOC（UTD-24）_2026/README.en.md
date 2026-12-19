@@ -1,6 +1,6 @@
 # Selecting Coverage Actions for Finite Demand Scenarios
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0432** · General Optimization and Network Modeling
 

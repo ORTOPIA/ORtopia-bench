@@ -1,6 +1,6 @@
 # Placing Quantum Bits While Accounting for Noise
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0049** · Information and Quantum Technology
 

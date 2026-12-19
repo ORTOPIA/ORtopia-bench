@@ -1,6 +1,6 @@
 # Joint bidirectional AB-type loop-corridor design
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0529** · III-05 · Public Transit and Shared Mobility
 

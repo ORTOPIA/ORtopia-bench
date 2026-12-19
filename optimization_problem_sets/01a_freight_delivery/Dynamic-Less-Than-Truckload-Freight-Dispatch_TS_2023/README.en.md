@@ -1,6 +1,6 @@
 # Choosing daily routes for less-than-truckload freight
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0460** · Freight and Delivery
 

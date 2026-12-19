@@ -1,6 +1,6 @@
 # Multiclass Queue Share Allocation and Congestion Control Problem
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0467** · General Optimization and Network Modeling
 

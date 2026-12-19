@@ -1,6 +1,6 @@
 # The Impact of Demand Uncertainty on Consumer Subsidies for Green Technology Adoption
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0473** · Finance and Business
 

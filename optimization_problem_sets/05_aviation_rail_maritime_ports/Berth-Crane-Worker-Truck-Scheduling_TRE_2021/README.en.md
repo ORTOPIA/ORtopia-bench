@@ -1,6 +1,6 @@
 # Berthing Ships with Cranes, Workers, and Yard Trucks
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0206** · Aviation, Railways and Maritime Ports
 

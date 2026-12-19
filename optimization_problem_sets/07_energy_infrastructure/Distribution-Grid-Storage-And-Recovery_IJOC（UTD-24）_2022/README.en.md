@@ -1,6 +1,6 @@
 # Multistage Distribution Operation and Storage Planning under Component Failures
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0436** · Energy and Infrastructure
 

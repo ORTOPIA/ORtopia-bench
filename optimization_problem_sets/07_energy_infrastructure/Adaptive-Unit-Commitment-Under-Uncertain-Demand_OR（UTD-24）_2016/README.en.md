@@ -1,6 +1,6 @@
 # Generator commitment with demand-responsive dispatch rules
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0168** · Energy and Infrastructure
 

@@ -1,6 +1,6 @@
 # Berths, quay cranes, vessel speeds and shore power
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0204** · Aviation, Railways and Maritime Ports
 

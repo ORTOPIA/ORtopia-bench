@@ -1,6 +1,6 @@
 # Integer semidefinite optimization with rank at most one
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0543** · IV-10
 

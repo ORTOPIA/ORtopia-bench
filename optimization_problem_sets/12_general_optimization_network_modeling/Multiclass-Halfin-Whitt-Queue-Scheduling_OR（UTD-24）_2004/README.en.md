@@ -1,6 +1,6 @@
 # Dynamic Scheduling of a Multiclass Queue in the Halfin–Whitt Heavy Traffic Regime
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 <a id="english"></a>
 

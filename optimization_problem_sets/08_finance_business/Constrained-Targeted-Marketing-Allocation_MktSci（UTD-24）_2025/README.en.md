@@ -1,6 +1,6 @@
 # Individual Marketing Allocation under Group Policies
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0045** · Finance and Business
 

@@ -1,6 +1,6 @@
 # Automotive inbound deliveries and reusable containers
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0183** · Warehousing and Supply Chain Planning
 

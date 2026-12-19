@@ -1,53 +1,53 @@
 # Dynamic Scheduling of a Multiclass Queue in the Halfin–Whitt Heavy Traffic Regime
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-<a id="chinese"></a>
+<a id="english"></a>
 
-**P0507** · 通用优化与网络建模
+**P0507** · General Optimization and Network Modeling
 
-多类队列在多服务器重负荷条件下的调度
+Multiclass queue scheduling in the many-server heavy-traffic regime
 
-## 业务场景
+## Business setting
 
-一家呼叫中心将服务能力相同的坐席集中调度，每位坐席都能服务所有类别的顾客。同一类别的顾客按到达顺序接受服务。服务可以中断，随后从中断处继续，既无额外代价，也无效率损失。当坐席全部繁忙时，调度者决定让哪类顾客等待。这项选择同时影响等待成本和顾客放弃等待的风险。
+A call center has one pool of identical servers, each able to serve every customer class. Customers within a class enter service in arrival order. Service can be interrupted and resumed without penalty or loss of efficiency. When all servers are busy, choosing which class waits affects both the cost of waiting and the risk of abandonment.
 
 <!-- scenario-figure:start -->
-![多类队列在多服务器重负荷条件下的调度](assets/scene_zh.png)
+![Multiclass queue scheduling in the many-server heavy-traffic regime](assets/scene_en.png)
 
-多类队列在多服务器重负荷条件下的调度
+Multiclass queue scheduling in the many-server heavy-traffic regime
 <!-- scenario-figure:end -->
 
 <!-- benchmark:compiled-math:start -->
-## 数学模型
+## Mathematical model
 
-[查看 LaTeX 源文件](mathematical_model.tex)
+[LaTeX source](mathematical_model.tex)
 
-![数学模型 1/4](assets/mathematical_model/page-01.svg)
+![Mathematical model 1/4](assets/mathematical_model/page-01.svg)
 
-![数学模型 2/4](assets/mathematical_model/page-02.svg)
+![Mathematical model 2/4](assets/mathematical_model/page-02.svg)
 
-![数学模型 3/4](assets/mathematical_model/page-03.svg)
+![Mathematical model 3/4](assets/mathematical_model/page-03.svg)
 
-![数学模型 4/4](assets/mathematical_model/page-04.svg)
+![Mathematical model 4/4](assets/mathematical_model/page-04.svg)
 
 <!-- benchmark:compiled-math:end -->
 
-## 题面与参考解
+## Statements and reference solutions
 
-[有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [完整场景说明](problem_description/model_details_CN.md)
+[Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Full model description](problem_description/model_details.md)
 
-扩散调度策略成本。
+Cost of the diffusion scheduling policy.
 
-原文式 (16)–(20) 的扩散调度模型中，三个小实例、medium_01 和 large_01 的策略有最优性证明；其余五例给出可行策略及其成本区间。
+For the diffusion scheduling model in Eqs. (16)–(20), the three small cases, medium_01 and large_01 have optimality proofs. The other five cases report feasible policies and certified cost intervals.
 
-[查看十个实例的规模、策略及评价依据](data_instances/README.md)
+[Browse the ten inputs, policies and evaluations](data_instances/README.en.md)
 
-## 复现与校验
+## Reproduction and checking
 
-[实例生成器](generator.py) · [求解代码](solver_code/solver.py) · [校验代码](solver_code/check_feasibility.py) · [提交模板](solution_template.json)
+[Instance generator](generator.py) · [Solver](solver_code/solver.py) · [Checker](solver_code/check_feasibility.py) · [Submission template](solution_template.json)
 
-以下命令从本题目录运行。核验器重算登记策略及其评价。
+Run from this problem directory. The checker recomputes the registered policy and its evaluation.
 
 ```shell
 python generator.py --case small_01 --output regenerated
@@ -55,30 +55,30 @@ python solver_code/solver.py --instance-file data_instances/small/I001/instance.
 python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution reproduced/solution.json
 ```
 
-## Lean 数学验证
+## Lean verification
 
-式 (17) 中两类扩散调度的整数取值截面。
-[原式](mathematical_model.tex#L20-L23) · [公式与正反例](lean/Standard.lean)
+Two-class integer specialization of the diffusion scheduling action constraints (17).
+[Source formula](mathematical_model.tex#L20-L23) · [Row and witnesses](lean/Standard.lean)
 
-把各状态、各类的等待量作为独立反馈变量，加等式 qᵢ(x)=xᵢ−uᵢ(x)。对任意服务反馈及其成本，构造与消去等待变量，保持动作约束、受控漂移及持有成本。
+Introduce a waiting feedback for each class and state with qᵢ(x) = xᵢ − uᵢ(x). Introducing or eliminating this feedback preserves action bounds, controlled drift, running cost and attainable discounted cost for each service policy.
 
-固定初态、协方差和贴现率下的扩散路径律与期望成本作为公共算子；未证明随机微分方程解的存在性，亦未将有限服务器队列与扩散极限判为等价。
+The initial state, covariance, discount and diffusion-law evaluation are shared. SDE existence and identification of a finite-server queue with its diffusion limit are outside the theorem.
 
-[L11–23](mathematical_model.tex#L11-L23), [L27–37](mathematical_model.tex#L27-L37), [L39–47](mathematical_model.tex#L39-L47) · [重构及双向证明](lean/ReformulationCheck.lean) · [等价判据](lean/Judgement.lean)
+[L11–23](mathematical_model.tex#L11-L23), [L27–37](mathematical_model.tex#L27-L37), [L39–47](mathematical_model.tex#L39-L47) · [Reformulation](lean/ReformulationCheck.lean) · [Equivalence judgement](lean/Judgement.lean)
 
-从仓库根目录运行以下命令。
+From the repository root:
 ~~~sh
 python lean/check.py --problem P0507
 ~~~
 
 <!-- benchmark:paper-citation:start -->
-## 论文来源
+## Paper reference
 
 J. Michael Harrison, Assaf Zeevi (2004). Dynamic Scheduling of a Multiclass Queue in the Halfin–Whitt Heavy Traffic Regime. *Operations Research*. [DOI](https://doi.org/10.1287/opre.1030.0084) · [PDF](paper.pdf)
 <!-- benchmark:paper-citation:end -->
 
 
 <!-- empirical-data-new20-v1 -->
-## 真实数据实例
+## Empirical case
 
-[查看实测字段、建模假设、解与独立核验](empirical_data/empirical_01/README.md)
+[Inspect observed inputs, assumptions, solution and independent verification](empirical_data/empirical_01/README.md)

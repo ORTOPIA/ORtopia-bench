@@ -1,6 +1,6 @@
 # Multi-Depot Electric Bus Connections and Charging Infrastructure
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0124** · Public Transit and Shared Mobility
 

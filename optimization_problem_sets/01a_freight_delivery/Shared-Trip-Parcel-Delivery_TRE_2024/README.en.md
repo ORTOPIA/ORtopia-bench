@@ -1,6 +1,6 @@
 # Parcel Delivery with Shared Trips and Dedicated Vehicles
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0193** · Freight and Delivery
 

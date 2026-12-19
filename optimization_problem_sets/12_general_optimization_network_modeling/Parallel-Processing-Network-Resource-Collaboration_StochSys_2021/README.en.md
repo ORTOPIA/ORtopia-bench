@@ -1,6 +1,6 @@
 # On the Optimal Control of Parallel Processing Networks with Resource Collaboration and Multitasking
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 <a id="english"></a>
 

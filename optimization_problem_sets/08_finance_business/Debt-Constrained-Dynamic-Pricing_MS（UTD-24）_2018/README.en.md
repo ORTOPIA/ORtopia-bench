@@ -1,6 +1,6 @@
 # Dynamic Pricing Under Debt: Spiraling Distortions and Efficiency Losses
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0487** · Finance and Business
 

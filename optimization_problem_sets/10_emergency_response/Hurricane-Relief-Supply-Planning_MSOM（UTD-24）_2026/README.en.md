@@ -1,6 +1,6 @@
 # Hurricane Relief Production, Distribution, and Contingency Planning
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0009** · Emergency Response
 

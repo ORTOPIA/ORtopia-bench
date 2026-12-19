@@ -1,6 +1,6 @@
 # Scheduling Pumps and Water Flows with Reference-Point Checks
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0208** · Energy and Infrastructure
 

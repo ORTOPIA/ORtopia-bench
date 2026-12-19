@@ -1,6 +1,6 @@
 # Cloud Capacity Expansion and Cluster Placement under Uncertain Demand
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0058** · Information and Quantum Technology
 

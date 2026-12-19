@@ -1,6 +1,6 @@
 # Choosing Transport Links and Junction Improvements for Accessibility
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0429** · Road Planning and Vehicle Control
 

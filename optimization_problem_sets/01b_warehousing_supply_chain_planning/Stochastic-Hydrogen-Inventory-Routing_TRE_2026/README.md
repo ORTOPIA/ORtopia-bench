@@ -1,49 +1,49 @@
 # Constrained reinforcement learning for the dynamic inventory routing problem under stochastic supply and demand
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-<a id="chinese"></a>
+<a id="english"></a>
 
-**P0501** · 仓储与供应链规划
+**P0501** · Warehousing and Supply Chain Planning
 
-随机供需下的氢气库存、外售和配送决策
+Hydrogen inventory, external sales and vehicle dispatch under uncertain supply and demand
 
-## 业务场景
+## Business setting
 
-一家绿氢供应商用车辆向分布在不同地点的客户供货。风能和太阳能发电的波动使每日氢气供应量具有不确定性，各客户的需求量也具有不确定性。供应商需要决定手中有多少库存留待以后使用、多少对外出售、多少直接送给各客户。向一家客户补货可以减少其缺货损失，但也会减少可供其他客户或以后各日使用的库存。
+A green hydrogen supplier serves geographically dispersed customers by vehicle. Wind and solar generation make daily hydrogen supply uncertain, and customer demand is also uncertain. The supplier must decide how much stock to retain, sell externally, or deliver to each customer. A delivery can prevent lost sales at one customer while leaving less stock for other customers or future days.
 
 <!-- scenario-figure:start -->
-![随机供需下的氢气库存、外售和配送决策](assets/scene_zh.png)
+![Hydrogen inventory, external sales and vehicle dispatch under uncertain supply and demand](assets/scene_en.png)
 
-随机供需下的氢气库存、外售和配送决策
+Hydrogen inventory, external sales and vehicle dispatch under uncertain supply and demand
 <!-- scenario-figure:end -->
 
 <!-- benchmark:compiled-math:start -->
-## 数学模型
+## Mathematical model
 
-[查看 LaTeX 源文件](mathematical_model.tex)
+[LaTeX source](mathematical_model.tex)
 
-![数学模型 1/2](assets/mathematical_model/page-01.svg)
+![Mathematical model 1/2](assets/mathematical_model/page-01.svg)
 
-![数学模型 2/2](assets/mathematical_model/page-02.svg)
+![Mathematical model 2/2](assets/mathematical_model/page-02.svg)
 
 <!-- benchmark:compiled-math:end -->
 
-## 题面与参考解
+## Statements and reference solutions
 
-[有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [完整场景说明](problem_description/model_details_CN.md)
+[Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Full model description](problem_description/model_details.md)
 
-长期轮访配送成本。
+Long-run cost of the cyclic distribution policy.
 
-每例的 `instance.json` 以 `columns` 指定同目录的 NPZ 输入文件，包含站点参数。下载或复制实例时请一并保留，并用 `column_sha256` 校验。
+Each instance’s `columns` field names a companion NPZ containing station data. Keep it beside `instance.json` when copying the input and verify it against `column_sha256`.
 
-[查看十个实例的规模、策略及评价依据](data_instances/README.md)
+[Browse the ten inputs, policies and evaluations](data_instances/README.en.md)
 
-## 复现与校验
+## Reproduction and checking
 
-[实例生成器](generator.py) · [求解代码](solver_code/solver.py) · [校验代码](solver_code/check_feasibility.py) · [提交模板](solution_template.json)
+[Instance generator](generator.py) · [Solver](solver_code/solver.py) · [Checker](solver_code/check_feasibility.py) · [Submission template](solution_template.json)
 
-以下命令从本题目录运行。核验器重算登记策略及其评价。
+Run from this problem directory. The checker recomputes the registered policy and its evaluation.
 
 ```shell
 python -m pip install -r solver_code/requirements.txt
@@ -52,29 +52,29 @@ python solver_code/solver.py --instance-file data_instances/small/I001/instance.
 python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution reproduced/solution.json
 ```
 
-## Lean 数学验证
+## Lean verification
 
-单站库存、配送量和容量使用同一整数单位，检查每日补给后的容量限制。
-[原式](mathematical_model.tex#L19) · [公式与正反例](lean/Standard.lean)
+One customer in the daily post-delivery tank-capacity constraint, with inventories and delivered quantity in integer units.
+[Source formula](mathematical_model.tex#L19) · [Row and witnesses](lean/Standard.lean)
 
-消去仓端与各站的决策后库存，逐动作同时保留配送约束、溢出外售、缺货损失、下一状态和带任意续值的 Bellman 评分。
+Eliminate depot and customer post-decision inventories. Every admissible action retains its overflow sales, shortage costs, clipped successor state and Bellman score for every continuation function.
 
-已给合法状态、车队容量和同一供需分布，证明决策步的代换。长期均值极限的存在以及求解策略的最优性不在该定理中。
+The result is a one-step substitution for a fixed legal state, fleet and shock law. Existence of a long-run limit and optimality of a computed policy are separate questions.
 
-[L17–32](mathematical_model.tex#L17-L32), [L36–60](mathematical_model.tex#L36-L60) · [重构及双向证明](lean/ReformulationCheck.lean) · [等价判据](lean/Judgement.lean)
+[L17–32](mathematical_model.tex#L17-L32), [L36–60](mathematical_model.tex#L36-L60) · [Reformulation](lean/ReformulationCheck.lean) · [Equivalence judgement](lean/Judgement.lean)
 
-从仓库根目录运行以下命令。
+From the repository root:
 ~~~sh
 python lean/check.py --problem P0501
 ~~~
 
 <!-- benchmark:paper-citation:start -->
-## 论文来源
+## Paper reference
 
 Umur Hasturk, Kees Jan Roodbergen, Evrim Ursavas, Albert H. Schrotenboer (2026). Constrained reinforcement learning for the dynamic inventory routing problem under stochastic supply and demand. *Transportation Research Part E: Logistics and Transportation Review*. [DOI](https://doi.org/10.1016/j.tre.2026.105207) · [PDF](paper.pdf)
 <!-- benchmark:paper-citation:end -->
 
 
-## 实证校准实例
+## Empirical instance
 
-[真实数据来源、模型输入、解与独立验证](empirical_data/empirical_01/README.md)
+[Data provenance, calibrated inputs, solution and independent verification](empirical_data/empirical_01/README.md)

@@ -1,6 +1,6 @@
 # Fixed-Speed Delivery Routing with Capacity and Time Windows
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0182** · Freight and Delivery
 

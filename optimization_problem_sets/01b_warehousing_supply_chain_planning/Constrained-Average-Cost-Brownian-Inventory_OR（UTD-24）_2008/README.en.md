@@ -1,6 +1,6 @@
 # Impulse Control of Brownian Motion: The Constrained Average Cost Case
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0523** · Warehousing and Supply Chain Planning
 

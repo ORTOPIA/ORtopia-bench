@@ -1,6 +1,6 @@
 # Full-length and short-turn train service planning
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0158** · Urban Rail Transit
 

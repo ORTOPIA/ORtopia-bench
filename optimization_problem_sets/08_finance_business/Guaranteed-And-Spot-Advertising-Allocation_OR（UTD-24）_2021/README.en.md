@@ -1,6 +1,6 @@
 # Viewer Segment Advertising Allocation and Campaign Delivery Planning
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0454** · Finance and Business
 

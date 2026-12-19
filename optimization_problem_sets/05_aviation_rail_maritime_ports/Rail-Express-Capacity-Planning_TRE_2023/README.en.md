@@ -1,6 +1,6 @@
 # High-speed rail parcel capacity and assignment
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0195** · Aviation, Railways and Maritime Ports
 

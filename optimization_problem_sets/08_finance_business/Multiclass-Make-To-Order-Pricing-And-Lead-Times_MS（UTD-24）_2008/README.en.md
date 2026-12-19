@@ -1,6 +1,6 @@
 # Dynamic Pricing and Lead-Time Quotation for a Multiclass Make-to-Order Queue
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0485** · Finance and Business
 

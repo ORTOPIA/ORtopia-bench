@@ -1,6 +1,6 @@
 # Discounted feed-forward reflected Brownian motion input control with linear costs
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0530** · III-06
 

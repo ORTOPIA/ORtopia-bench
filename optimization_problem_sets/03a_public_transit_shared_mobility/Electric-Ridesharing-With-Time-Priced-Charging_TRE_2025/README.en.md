@@ -1,6 +1,6 @@
 # Electric ride sharing with timed charging
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0055** · Public Transit and Shared Mobility
 

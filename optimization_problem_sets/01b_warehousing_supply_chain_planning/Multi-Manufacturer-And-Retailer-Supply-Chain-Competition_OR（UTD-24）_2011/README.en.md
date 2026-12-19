@@ -1,6 +1,6 @@
 # Supply Chain Competition with Multiple Manufacturers and Retailers
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0475** · Warehousing and Supply Chain Planning
 

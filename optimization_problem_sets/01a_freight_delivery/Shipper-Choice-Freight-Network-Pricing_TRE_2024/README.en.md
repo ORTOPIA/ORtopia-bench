@@ -1,6 +1,6 @@
 # Intermodal Freight Vehicle Assignment, Service Frequency, Pricing, and Cargo Allocation
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0443** · Freight and Delivery
 

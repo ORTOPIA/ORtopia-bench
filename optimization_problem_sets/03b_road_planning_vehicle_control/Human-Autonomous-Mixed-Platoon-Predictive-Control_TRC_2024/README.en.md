@@ -1,6 +1,6 @@
 # Learning-based modeling of human-autonomous vehicle interaction for improved safety in mixed-vehicle platooning control
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0479** · Road Planning and Vehicle Control
 

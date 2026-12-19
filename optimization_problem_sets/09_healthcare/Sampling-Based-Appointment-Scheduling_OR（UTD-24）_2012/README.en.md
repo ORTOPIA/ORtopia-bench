@@ -1,6 +1,6 @@
 # Sampling-based appointment scheduling
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0536** · IV-02
 

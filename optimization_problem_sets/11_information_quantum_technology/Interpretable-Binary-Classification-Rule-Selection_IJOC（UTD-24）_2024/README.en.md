@@ -1,6 +1,6 @@
 # Learning Short Classification Rules from Observed Features
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0099** · Information and Quantum Technology
 

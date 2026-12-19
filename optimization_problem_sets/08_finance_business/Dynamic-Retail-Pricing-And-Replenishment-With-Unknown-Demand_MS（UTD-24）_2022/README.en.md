@@ -1,6 +1,6 @@
 # What should the retailer charge and how much stock should it receive?
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0465** · Finance and Business
 

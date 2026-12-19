@@ -1,6 +1,6 @@
 # Truck and Drone Deployment, Delivery Routing, and Waiting-Time Planning Problem
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0470** · Unmanned Aerial Vehicles
 

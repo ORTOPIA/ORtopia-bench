@@ -1,6 +1,6 @@
 # Aircraft types, cruise speeds and swaps after flight disruption
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0179** · Aviation, Railways and Maritime Ports
 

@@ -1,6 +1,6 @@
 # Collection Routes with Time Windows and Queued Depot Unloading
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0094** · Freight and Delivery
 

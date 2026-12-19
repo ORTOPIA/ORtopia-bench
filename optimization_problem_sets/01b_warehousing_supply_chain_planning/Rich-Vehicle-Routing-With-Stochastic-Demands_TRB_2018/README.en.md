@@ -1,6 +1,6 @@
 # A Unified Framework for Rich Routing Problems with Stochastic Demands
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0497** · Warehousing and Supply Chain Planning
 

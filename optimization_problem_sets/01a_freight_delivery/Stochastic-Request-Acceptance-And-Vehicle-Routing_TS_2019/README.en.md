@@ -1,6 +1,6 @@
 # Single-Vehicle Service Request Acceptance, Routing, and Waiting Problem
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0459** · Freight and Delivery
 

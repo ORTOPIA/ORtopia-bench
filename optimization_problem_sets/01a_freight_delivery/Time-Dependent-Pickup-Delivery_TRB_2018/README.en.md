@@ -1,6 +1,6 @@
 # Choosing Pickup-and-Delivery Routes with Time-Varying Travel Speeds
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0415** · Freight and Delivery
 

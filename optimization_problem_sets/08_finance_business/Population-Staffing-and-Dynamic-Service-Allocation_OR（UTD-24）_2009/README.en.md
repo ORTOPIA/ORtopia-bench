@@ -1,6 +1,6 @@
 # Call center staffing and dynamic service allocation
 
-[English](README.en.md) · [简体中文](README.md)
+**English** · [简体中文](README.zh-CN.md)
 
 P0524 · Finance and Business
 

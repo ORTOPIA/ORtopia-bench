@@ -1,6 +1,6 @@
 # Generation, Storage and Sales in a Two-Settlement Electricity Market
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0013** · Energy and Infrastructure
 

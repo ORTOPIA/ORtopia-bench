@@ -1,6 +1,6 @@
 # Hybrid Adaptive Predictive Control for a Dynamic Pickup and Delivery Problem
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0483** · Public Transit and Shared Mobility
 

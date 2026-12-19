@@ -1,6 +1,6 @@
 # Drone charging-relay network design
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0164** · Unmanned Aerial Vehicles
 

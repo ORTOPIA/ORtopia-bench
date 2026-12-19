@@ -1,49 +1,49 @@
 # Constant Regret Resolving Heuristics for Price-Based Revenue Management
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-<a id="chinese"></a>
+<a id="english"></a>
 
-**P0515** · 金融与商业
+**P0515** · Finance and Business
 
-库存约束下的动态定价与滚动重求解
+Dynamic pricing and re-solving under inventory constraints
 
-## 业务场景
+## Business setting
 
-零售商以给定的库存开始一个销售季。每个销售期开始时，零售商观察各产品的库存，在当期需求揭晓前公布价格。整组价格决定当期需求的分布。每种产品的销量以其期初库存为上限，期末结存则决定下一期定价时可供销售的库存。零售商要选择一套定价策略，使整个销售季的期望收入最大。
+A retailer starts a selling season with fixed inventory. At the beginning of each period, the retailer observes the stock of each product and posts prices before demand is known. The price vector determines the distribution of current demand. Opening stock caps sales product by product, and closing stock determines the inventory available for the next pricing decision. The retailer chooses a pricing policy to maximize expected revenue over the season.
 
 <!-- scenario-figure:start -->
-![库存约束下的动态定价与滚动重求解](assets/scene_zh.png)
+![Dynamic pricing and re-solving under inventory constraints](assets/scene_en.png)
 
-库存约束下的动态定价与滚动重求解
+Dynamic pricing and re-solving under inventory constraints
 <!-- scenario-figure:end -->
 
 <!-- benchmark:compiled-math:start -->
-## 数学模型
+## Mathematical model
 
-[查看 LaTeX 源文件](mathematical_model.tex)
+[LaTeX source](mathematical_model.tex)
 
-![数学模型 1/3](assets/mathematical_model/page-01.svg)
+![Mathematical model 1/3](assets/mathematical_model/page-01.svg)
 
-![数学模型 2/3](assets/mathematical_model/page-02.svg)
+![Mathematical model 2/3](assets/mathematical_model/page-02.svg)
 
-![数学模型 3/3](assets/mathematical_model/page-03.svg)
+![Mathematical model 3/3](assets/mathematical_model/page-03.svg)
 
 <!-- benchmark:compiled-math:end -->
 
-## 题面与参考解
+## Statements and reference solutions
 
-[有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [完整场景说明](problem_description/model_details_CN.md)
+[Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Full model description](problem_description/model_details.md)
 
-原模型可执行定价策略收入。
+Revenue of the executable pricing policy in the original model.
 
-[查看十个实例的规模、策略及评价依据](data_instances/README.md)
+[Browse the ten inputs, policies and evaluations](data_instances/README.en.md)
 
-## 复现与校验
+## Reproduction and checking
 
-[实例生成器](generator.py) · [求解代码](solver_code/solver.py) · [校验代码](solver_code/check_feasibility.py) · [提交模板](solution_template.json)
+[Instance generator](generator.py) · [Solver](solver_code/solver.py) · [Checker](solver_code/check_feasibility.py) · [Submission template](solution_template.json)
 
-以下命令从本题目录运行。核验器重算登记策略及其评价。
+Run from this problem directory. The checker recomputes the registered policy and its evaluation.
 
 ```shell
 python -m pip install -r solver_code/requirements.txt
@@ -52,30 +52,30 @@ python solver_code/solver.py --instance-file data_instances/small/I001/instance.
 python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution reproduced/solution.json
 ```
 
-## Lean 数学验证
+## Lean verification
 
-在非负整数网格上，单品销量等于需求和库存的较小者，与同时不超过两者且达到其中一个的约束等价。
-[原式](mathematical_model.tex#L17-L21) · [公式与正反例](lean/Standard.lean)
+On the nonnegative integer grid a product’s sales equal the minimum of demand and inventory iff sales are bounded by both and attain one of them.
+[Source formula](mathematical_model.tex#L17-L21) · [Row and witnesses](lean/Standard.lean)
 
-在论文假设的双射上，用平均需求向量替代报价向量；对同一历史报价规则，双向保留库存转移、售罄上限、与价格相关的冲击和期望收入。
+Reparameterize a price vector by its mean-demand vector using the stated bijection. Both directions retain the same posted-price rule, stock balance, capped sales, price-dependent shock and expected revenue.
 
-价格域、可达需求域、双射、随机历史和条件于策略的积分算子由模型给定。采用式 (1) 的受限销量。未核验概率正则性、滚动算法的表现或最优性。
+Admissible prices and rates, their inverse maps, histories and policy-dependent integration are supplied. Revenue uses capped sales from equation (1). Noise regularity, heuristic performance and optimality are outside the proof.
 
-[L6–27](mathematical_model.tex#L6-L27), [L29–34](mathematical_model.tex#L29-L34), [L63–70](mathematical_model.tex#L63-L70), [L93](mathematical_model.tex#L93) · [重构及双向证明](lean/ReformulationCheck.lean) · [等价判据](lean/Judgement.lean)
+[L6–27](mathematical_model.tex#L6-L27), [L29–34](mathematical_model.tex#L29-L34), [L63–70](mathematical_model.tex#L63-L70), [L93](mathematical_model.tex#L93) · [Reformulation](lean/ReformulationCheck.lean) · [Equivalence judgement](lean/Judgement.lean)
 
-从仓库根目录运行以下命令。
+From the repository root:
 ~~~sh
 python lean/check.py --problem P0515
 ~~~
 
 <!-- benchmark:paper-citation:start -->
-## 论文来源
+## Paper reference
 
 Yining Wang, He Wang (2022). Constant Regret Resolving Heuristics for Price-Based Revenue Management. *Operations Research*. [DOI](https://doi.org/10.1287/opre.2021.2219) · [PDF](paper.pdf)
 <!-- benchmark:paper-citation:end -->
 
 
 <!-- empirical-data-new20-v1 -->
-## 真实数据实例
+## Empirical case
 
-[查看实测字段、建模假设、解与独立核验](empirical_data/empirical_01/README.md)
+[Inspect observed inputs, assumptions, solution and independent verification](empirical_data/empirical_01/README.md)

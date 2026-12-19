@@ -1,6 +1,6 @@
 # Hub Opening and Service-Specific Freight Allocation
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0063** · Warehousing and Supply Chain Planning
 

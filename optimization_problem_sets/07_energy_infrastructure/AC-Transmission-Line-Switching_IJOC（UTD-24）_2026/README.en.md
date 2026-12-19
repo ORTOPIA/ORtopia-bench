@@ -1,6 +1,6 @@
 # Transmission Line Switching and Generation Planning
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0026** · Energy and Infrastructure
 

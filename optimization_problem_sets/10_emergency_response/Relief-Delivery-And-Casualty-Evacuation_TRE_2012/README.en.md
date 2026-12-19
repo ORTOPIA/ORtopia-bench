@@ -1,6 +1,6 @@
 # Disaster-relief deliveries and casualty transportation
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0322** · Emergency Response
 

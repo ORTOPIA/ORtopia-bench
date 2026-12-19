@@ -1,6 +1,6 @@
 # Joint charging scheduling of electric buses and active power flexibility integration
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0481** · Public Transit and Shared Mobility
 

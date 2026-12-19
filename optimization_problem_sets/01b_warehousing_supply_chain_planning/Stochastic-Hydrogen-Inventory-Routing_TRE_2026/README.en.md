@@ -1,6 +1,6 @@
 # Constrained reinforcement learning for the dynamic inventory routing problem under stochastic supply and demand
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 <a id="english"></a>
 

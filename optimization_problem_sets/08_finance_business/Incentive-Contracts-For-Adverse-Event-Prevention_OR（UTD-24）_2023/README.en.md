@@ -1,6 +1,6 @@
 # Efficient Resource Allocation Contracts to Reduce Adverse Events
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 <a id="english"></a>
 

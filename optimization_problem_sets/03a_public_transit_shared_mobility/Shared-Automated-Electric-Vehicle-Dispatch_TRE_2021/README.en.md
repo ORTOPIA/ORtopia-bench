@@ -1,6 +1,6 @@
 # Shared Automated Electric Vehicle Dispatch and Customer Assignment
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0451** · Public Transit and Shared Mobility
 

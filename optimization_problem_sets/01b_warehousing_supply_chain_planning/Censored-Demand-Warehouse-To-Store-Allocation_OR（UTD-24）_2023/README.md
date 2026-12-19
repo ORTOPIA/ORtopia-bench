@@ -1,51 +1,51 @@
 # Inventory Control and Learning for One-Warehouse Multistore System with Censored Demand
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-<a id="chinese"></a>
+<a id="english"></a>
 
-**P0514** · 仓储与供应链规划
+**P0514** · Warehousing and Supply Chain Planning
 
-销量观测受限时从一个仓库向多店分货
+Warehouse-to-store inventory allocation and learning from censored sales
 
-## 业务场景
+## Business setting
 
-销售季开始时，一家快时尚零售商在中央仓库备有固定数量的某种商品。每一期，零售商要决定向各门店发多少货，以及在仓库中保留多少货供以后分配。销售季内仓库不再接受外部补货。商品可以跨期保存，运输只从仓库发往门店，发出的商品即时到店。门店一旦售罄，零售商只能看到卖出了多少件，无法观测超出销量的需求。模型 (P) 将这一分配问题表述为有界连续需求下的有限期随机控制问题。
+A fast-fashion retailer begins a selling season with a fixed quantity of a product in one central warehouse. Each period, it decides how much to send to each store and how much to retain for later periods. The warehouse receives no further replenishment. Stock is nonperishable, and shipments go directly from the warehouse to stores and arrive immediately. When a store sells out, the retailer observes how many units it sold, while any demand beyond those sales remains unobserved. Formulation (P) describes this allocation problem as a finite-horizon stochastic control problem under bounded continuous demand.
 
 <!-- scenario-figure:start -->
-![销量观测受限时从一个仓库向多店分货](assets/scene_zh.png)
+![Warehouse-to-store inventory allocation and learning from censored sales](assets/scene_en.png)
 
-销量观测受限时从一个仓库向多店分货
+Warehouse-to-store inventory allocation and learning from censored sales
 <!-- scenario-figure:end -->
 
 <!-- benchmark:compiled-math:start -->
-## 数学模型
+## Mathematical model
 
-[查看 LaTeX 源文件](mathematical_model.tex)
+[LaTeX source](mathematical_model.tex)
 
-模型附录中的库存探测、DBS 调参与定理核验属于早期算例。本批十例使用两期等量配送策略，分别给出它在两种连续需求环境下的精确期望成本。
+The inventory-probing experiments, DBS tuning and theorem checks in the model appendix apply to earlier cases. The ten published cases evaluate equal shipments over two periods and report exact expected costs in two continuous-demand environments.
 
-![数学模型 1/3](assets/mathematical_model/page-01.svg)
+![Mathematical model 1/3](assets/mathematical_model/page-01.svg)
 
-![数学模型 2/3](assets/mathematical_model/page-02.svg)
+![Mathematical model 2/3](assets/mathematical_model/page-02.svg)
 
-![数学模型 3/3](assets/mathematical_model/page-03.svg)
+![Mathematical model 3/3](assets/mathematical_model/page-03.svg)
 
 <!-- benchmark:compiled-math:end -->
 
-## 题面与参考解
+## Statements and reference solutions
 
-[有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [完整场景说明](problem_description/model_details_CN.md)
+[Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Full model description](problem_description/model_details.md)
 
-同一调拨策略在两种需求环境的成本。
+Costs of one allocation policy in two demand environments.
 
-[查看十个实例的规模、策略及评价依据](data_instances/README.md)
+[Browse the ten inputs, policies and evaluations](data_instances/README.en.md)
 
-## 复现与校验
+## Reproduction and checking
 
-[实例生成器](generator.py) · [求解代码](solver_code/solver.py) · [校验代码](solver_code/check_feasibility.py) · [提交模板](solution_template.json)
+[Instance generator](generator.py) · [Solver](solver_code/solver.py) · [Checker](solver_code/check_feasibility.py) · [Submission template](solution_template.json)
 
-以下命令从本题目录运行。核验器重算登记策略及其评价。
+Run from this problem directory. The checker recomputes the registered policy and its evaluation.
 
 ```shell
 python -m pip install -r solver_code/requirements.txt
@@ -54,30 +54,30 @@ python solver_code/solver.py --instance-file data_instances/small/I001/instance.
 python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution reproduced/solution.json
 ```
 
-## Lean 数学验证
+## Lean verification
 
-单店单期订货后库存至少为期初库存，与发货量非负等价，逐式检查取非负整数单位。
-[原式](mathematical_model.tex#L15-L16) · [公式与正反例](lean/Standard.lean)
+At one store and period, order-up-to stock covers opening inventory exactly when the shipment is nonnegative, checked on the nonnegative integer grid.
+[Source formula](mathematical_model.tex#L15-L16) · [Row and witnesses](lean/Standard.lean)
 
-对同一历史到发货量的映射及同一成本，双向转换订货后库存与发货量；保留各店存货转移、整仓累计发货上限、处置成本和政策期望成本。
+For the same history-dependent shipment rule and cost, convert order-up-to levels to shipments and back while preserving store transitions, the warehouse-wide limit, disposal charge and expected policy cost.
 
-观测历史、需求、期望及几乎必然算子为输入，标量需满足实数的加减抵消和次序平移律。未形式化需求密度、DBS 或其遗憾界。
+The observation tree, demand, expectation and almost-sure operators are inputs. Scalar cancellation and order translation are required. Demand density assumptions, DBS and its regret bounds are outside the proof.
 
-[L7–31](mathematical_model.tex#L7-L31), [L47–61](mathematical_model.tex#L47-L61) · [重构及双向证明](lean/ReformulationCheck.lean) · [等价判据](lean/Judgement.lean)
+[L7–31](mathematical_model.tex#L7-L31), [L47–61](mathematical_model.tex#L47-L61) · [Reformulation](lean/ReformulationCheck.lean) · [Equivalence judgement](lean/Judgement.lean)
 
-从仓库根目录运行以下命令。
+From the repository root:
 ~~~sh
 python lean/check.py --problem P0514
 ~~~
 
 <!-- benchmark:paper-citation:start -->
-## 论文来源
+## Paper reference
 
 Recep Yusuf Bekci, Mehmet Gümüş, Sentao Miao (2023). Inventory Control and Learning for One-Warehouse Multistore System with Censored Demand. *Operations Research*. [DOI](https://doi.org/10.1287/opre.2021.0694) · [PDF](paper.pdf)
 <!-- benchmark:paper-citation:end -->
 
 
 <!-- empirical-data-new20-v1 -->
-## 真实数据实例
+## Empirical case
 
-[查看实测字段、建模假设、解与独立核验](empirical_data/empirical_01/README.md)
+[Inspect observed inputs, assumptions, solution and independent verification](empirical_data/empirical_01/README.md)

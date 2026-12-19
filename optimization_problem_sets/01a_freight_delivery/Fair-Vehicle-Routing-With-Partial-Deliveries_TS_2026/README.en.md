@@ -1,6 +1,6 @@
 # Vehicle Route Selection and Partial Delivery Planning Problem
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0462** · Freight and Delivery
 

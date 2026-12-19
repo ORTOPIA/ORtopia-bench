@@ -1,6 +1,6 @@
 # Coordinated deliveries by multiple trucks and drones
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0189** · Unmanned Aerial Vehicles
 

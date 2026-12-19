@@ -1,6 +1,6 @@
 # Planning Depot Routes with a Limited Vehicle Fleet
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0122** · Freight and Delivery
 

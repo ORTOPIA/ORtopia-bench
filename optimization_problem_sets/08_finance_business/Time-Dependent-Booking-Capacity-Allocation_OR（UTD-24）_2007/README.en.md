@@ -1,6 +1,6 @@
 # Dynamic Valuation of Limited Resources and Revenue Allocation to Customer Requests
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0448** · Finance and Business
 

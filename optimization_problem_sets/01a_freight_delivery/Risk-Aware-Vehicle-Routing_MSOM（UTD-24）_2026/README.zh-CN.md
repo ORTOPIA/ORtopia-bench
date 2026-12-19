@@ -1,0 +1,73 @@
+# 以正超额风险评分安排配送路线
+
+[English](README.md) · **简体中文**
+
+**P0084** · 货运与配送调度
+
+**论文原名：** Data-Driven Stochastic Vehicle Routing Problems with Deadlines Under Decision-Dependent Travel Time
+
+<!-- scenario-figure:start -->
+## 场景图
+
+![问题场景示意图](assets/scene_zh.png)
+<!-- scenario-figure:end -->
+
+<!-- benchmark:compiled-math:start -->
+## 数学模型
+
+以下为中文 LaTeX 编译后的完整模型。点击页面可放大查看。
+
+[查看中文 LaTeX 源文件](mathematical_model_CN.tex)
+
+![数学模型，第 1 页，共 3 页](assets/mathematical_model_zh/page-01.svg)
+
+![数学模型，第 2 页，共 3 页](assets/mathematical_model_zh/page-02.svg)
+
+![数学模型，第 3 页，共 3 页](assets/mathematical_model_zh/page-03.svg)
+
+<!-- benchmark:compiled-math:end -->
+
+<!-- benchmark:scenario-summary:start -->
+## 场景概述
+
+配送运营商需要为有限数量的同型车辆选择服务全部客户的路线，并根据给定历史评分记录评估路线风险。路线必须满足客户进出、车辆起终点衔接及按客户组合需求规定的容量要求。每条评分记录都会衡量路线超过共同阈值的程度，只把正超额计入风险评价。运营商希望降低所有车辆对应的总风险；未启用路线也按给定评分规则处理。
+<!-- benchmark:scenario-summary:end -->
+
+<!-- benchmark:paper-citation:start -->
+## 论文引用
+
+引用根据 DOI 元数据及下列出版来源整理，作者和论文题名保留原文。 本文已由期刊正式在线发表（Articles in Advance），尚未分配卷期页码。
+
+Wang, Shanshan; Delage, Erick; Coelho, Leandro C. (2026). Data-Driven Stochastic Vehicle Routing Problems with Deadlines Under Decision-Dependent Travel Time. Manufacturing & Service Operations Management. Advance online publication (Articles in Advance). [DOI: 10.1287/msom.2024.0899](https://doi.org/10.1287/msom.2024.0899)
+
+```bibtex
+@article{P0084,
+  author = {Wang, Shanshan and Delage, Erick and Coelho, Leandro C.},
+  title = {{Data-Driven Stochastic Vehicle Routing Problems with Deadlines Under Decision-Dependent Travel Time}},
+  journal = {Manufacturing \& Service Operations Management},
+  year = {2026},
+  note = {Advance online publication (Articles in Advance)},
+  doi = {10.1287/msom.2024.0899},
+  url = {https://doi.org/10.1287/msom.2024.0899}
+}
+```
+
+来源：[DOI / 出版页](https://doi.org/10.1287/msom.2024.0899) · [Crossref DOI 元数据](https://api.crossref.org/works/10.1287/msom.2024.0899) · [INFORMS 期刊官网](https://pubsonline.informs.org/doi/10.1287/msom.2024.0899)
+<!-- benchmark:paper-citation:end -->
+
+| 文件或目录 | 内容 |
+| --- | --- |
+| [paper.pdf](paper.pdf) | 来源论文 |
+| [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
+| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
+| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
+| [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
+| [solver_code](solver_code) | 求解器及可行性检查 |
+
+`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+
+
+<!-- benchmark:standard-submission:start -->
+标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+<!-- benchmark:standard-submission:end -->

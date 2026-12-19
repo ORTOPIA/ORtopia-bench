@@ -1,6 +1,6 @@
 # Electric Bus Departures and Charging at One Terminal
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0114** · Public Transit and Shared Mobility
 

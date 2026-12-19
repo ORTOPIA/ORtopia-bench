@@ -1,6 +1,6 @@
 # Multi-level condition-based maintenance planning for railway infrastructures – A scenario-based chance-constrained approach
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0478** · Aviation, Railways and Maritime Ports
 

@@ -1,6 +1,6 @@
 # Two-Echelon Customer Deliveries by Trucks Carrying Drones
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0072** · Unmanned Aerial Vehicles
 

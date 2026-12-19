@@ -1,6 +1,6 @@
 # Aircraft Route Recovery with Cancellations and Airport Capacity
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0046** · Aviation, Railways and Maritime Ports
 

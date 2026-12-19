@@ -1,6 +1,6 @@
 # Order Menus for Drivers Who May Decline
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0111** · Public Transit and Shared Mobility
 

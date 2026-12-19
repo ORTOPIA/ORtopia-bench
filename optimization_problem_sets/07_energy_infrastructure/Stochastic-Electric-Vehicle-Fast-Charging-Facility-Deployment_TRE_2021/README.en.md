@@ -1,6 +1,6 @@
 # Stochasticity and Environmental Cost Inclusion for Electric Vehicles Fast-Charging Facility Deployment
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0493** · Energy and Infrastructure
 

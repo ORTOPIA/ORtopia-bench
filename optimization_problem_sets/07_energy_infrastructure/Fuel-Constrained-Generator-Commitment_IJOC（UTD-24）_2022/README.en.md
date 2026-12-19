@@ -1,6 +1,6 @@
 # Fuel-limited electricity generation commitment
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0057** · Energy and Infrastructure
 

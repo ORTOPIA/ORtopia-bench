@@ -1,6 +1,6 @@
 # Dispatching Released Pickup-and-Delivery Lots with Stack Loading
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0278** · Freight and Delivery
 

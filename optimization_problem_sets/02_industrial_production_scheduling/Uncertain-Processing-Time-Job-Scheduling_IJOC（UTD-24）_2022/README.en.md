@@ -1,6 +1,6 @@
 # Machine Assignment and Scheduling with Uncertain Processing Times
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0079** · Industrial Production and Scheduling
 

@@ -1,6 +1,6 @@
 # Regular and On-Call Anesthesiologist Staffing Across Hospitals
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0025** · Healthcare
 

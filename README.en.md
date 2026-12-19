@@ -1,6 +1,6 @@
 # ORtopia-bench
 
-[简体中文](README.md) · [ORtopia dataset](https://ortopia.ai/en/dataset/)
+**English** · [简体中文](README.zh-CN.md) · [ORtopia dataset](https://ortopia.ai/en/dataset/)
 
 ORtopia-bench is an operations research benchmark for large language models. It contains **250 problems** from 14 academic journals across **14 application domains**. Each problem has a small, a medium and a large instance, plus one built from real operational data, for **1,000 instances** in total.
 

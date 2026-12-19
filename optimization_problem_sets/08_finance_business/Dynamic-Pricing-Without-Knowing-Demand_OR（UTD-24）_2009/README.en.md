@@ -1,6 +1,6 @@
 # Dynamic Pricing Without Knowing the Demand Function
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0522** · Finance and Business · Dynamic pricing under nonparametric demand
 

@@ -1,6 +1,6 @@
 # Multi-trip electric demand-responsive transit with opportunity charging
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0152** · Public Transit and Shared Mobility
 

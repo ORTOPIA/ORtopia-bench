@@ -1,49 +1,49 @@
 # Optimal Contract for Machine Repair and Maintenance
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-<a id="chinese"></a>
+<a id="english"></a>
 
-**P0511** · 金融与商业
+**P0511** · Finance and Business
 
-设备运行与故障状态下的维护和维修激励合同
+Incentives for maintenance and repair across machine operating states
 
-## 业务场景
+## Business setting
 
-一台机器在运行时为委托人带来收入，停机时收入为零。委托人聘请代理人，在机器运行时进行维护，在机器停机时进行维修。维护可以降低故障率，维修可以提高恢复运行的速率。委托人能观察到机器何时发生故障、何时恢复运行，但努力程度只有代理人自己知道。因此，合同必须使代理人在合作期间的每个时刻都有动力执行当时所需的工作。代理人随时可以退出，退出后的保留效用为零。
+A principal earns revenue while a machine is up. The principal hires an agent to maintain the machine while it is up and repair it while it is down. Maintenance reduces the breakdown rate, and repair increases the recovery rate. The principal observes when the machine changes state. Only the agent observes its effort. The contract must therefore give the agent a reason to exert effort in both states at every time during collaboration. The agent can leave with an outside option of zero.
 
 <!-- scenario-figure:start -->
-![设备运行与故障状态下的维护和维修激励合同](assets/scene_zh.png)
+![Incentives for maintenance and repair across machine operating states](assets/scene_en.png)
 
-设备运行与故障状态下的维护和维修激励合同
+Incentives for maintenance and repair across machine operating states
 <!-- scenario-figure:end -->
 
 <!-- benchmark:compiled-math:start -->
-## 数学模型
+## Mathematical model
 
-[查看 LaTeX 源文件](mathematical_model.tex)
+[LaTeX source](mathematical_model.tex)
 
-![数学模型 1/3](assets/mathematical_model/page-01.svg)
+![Mathematical model 1/3](assets/mathematical_model/page-01.svg)
 
-![数学模型 2/3](assets/mathematical_model/page-02.svg)
+![Mathematical model 2/3](assets/mathematical_model/page-02.svg)
 
-![数学模型 3/3](assets/mathematical_model/page-03.svg)
+![Mathematical model 3/3](assets/mathematical_model/page-03.svg)
 
 <!-- benchmark:compiled-math:end -->
 
-## 题面与参考解
+## Statements and reference solutions
 
-[有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [完整场景说明](problem_description/model_details_CN.md)
+[Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Full model description](problem_description/model_details.md)
 
-同一合同按两种初态分别评价的收益。
+Contract payoffs conditional on the machine starting up or down.
 
-[查看十个实例的规模、策略及评价依据](data_instances/README.md)
+[Browse the ten inputs, policies and evaluations](data_instances/README.en.md)
 
-## 复现与校验
+## Reproduction and checking
 
-[实例生成器](generator.py) · [求解代码](solver_code/solver.py) · [校验代码](solver_code/check_feasibility.py) · [提交模板](solution_template.json)
+[Instance generator](generator.py) · [Solver](solver_code/solver.py) · [Checker](solver_code/check_feasibility.py) · [Submission template](solution_template.json)
 
-以下命令从本题目录运行。核验器重算登记策略及其评价。
+Run from this problem directory. The checker recomputes the registered policy and its evaluation.
 
 ```shell
 python -m pip install -r solver_code/requirements.txt
@@ -52,29 +52,29 @@ python solver_code/solver.py --instance-file data_instances/small/I001/instance.
 python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution reproduced/solution.json
 ```
 
-## Lean 数学验证
+## Lean verification
 
-式 (7) 运行状态取零终止概率的整数激励约束，定义域含跳跃后的参与约束。
-[原式](mathematical_model.tex#L93-L99) · [公式与正反例](lean/Standard.lean)
+Up-state incentive constraint (7) with zero termination probability, on an integer promise and jump slice; the domain includes the post-jump participation bound.
+[Source formula](mathematical_model.tex#L93-L99) · [Row and witnesses](lean/Standard.lean)
 
-将对两种初始机器状态同时要求的参与和全体可预测努力偏离约束，拆成运行与故障两组条件。两组共用同一合同。显式添加两个初态利润坐标，恢复指定初态的精确收益。
+Split the universal participation and effort-deviation requirements into up- and down-state tests for the same contract. Two explicit payoff coordinates preserve the payoff for either specified initial state.
 
-努力的可预测性、承诺效用、支付与终止过程的合法性及条件期望利润按原模型解释。该判据不求解最优合同，也不对两种初态求平均。
+Predictability, promises, payment and termination process validity, and conditional expected profit retain their model interpretations. Optimal contract design is not derived, and the two starting states are not averaged.
 
-[L7–31](mathematical_model.tex#L7-L31), [L66–76](mathematical_model.tex#L66-L76) · [重构及双向证明](lean/ReformulationCheck.lean) · [等价判据](lean/Judgement.lean)
+[L7–31](mathematical_model.tex#L7-L31), [L66–76](mathematical_model.tex#L66-L76) · [Reformulation](lean/ReformulationCheck.lean) · [Equivalence judgement](lean/Judgement.lean)
 
-从仓库根目录运行以下命令。
+From the repository root:
 ~~~sh
 python lean/check.py --problem P0511
 ~~~
 
 <!-- benchmark:paper-citation:start -->
-## 论文来源
+## Paper reference
 
 Feng Tian, Peng Sun, Izak Duenyas (2021). Optimal Contract for Machine Repair and Maintenance. *Operations Research*. [DOI](https://doi.org/10.1287/opre.2020.2018) · [PDF](paper.pdf)
 <!-- benchmark:paper-citation:end -->
 
 
-## 实证校准实例
+## Empirical instance
 
-[真实数据来源、模型输入、解与独立验证](empirical_data/empirical_01/README.md)
+[Data provenance, calibrated inputs, solution and independent verification](empirical_data/empirical_01/README.md)

@@ -1,6 +1,6 @@
 # Continuous-review Brownian inventory control with a positive replenishment lead time
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0531** · III-07 · Warehousing and Supply Chain Planning
 

@@ -1,6 +1,6 @@
 # Order Acceptance and Relay Delivery by Couriers and Drones
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0010** · Unmanned Aerial Vehicles
 

@@ -1,6 +1,6 @@
 # Passenger Queues and Vehicle-Chaining Times for Booked Bus Service
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0110** · Public Transit and Shared Mobility
 

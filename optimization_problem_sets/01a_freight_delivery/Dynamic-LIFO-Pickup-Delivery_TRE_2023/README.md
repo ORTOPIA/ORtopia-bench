@@ -1,8 +1,6 @@
-<a name="english"></a>
-
 # Dispatching Released Pickup-and-Delivery Lots with Stack Loading
 
-[English](#english) · [简体中文](#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0278** · Freight and Delivery
 
@@ -59,7 +57,7 @@ Sources: [DOI / publication](https://doi.org/10.1016/j.tre.2023.103131) · [Cros
 | [paper.pdf](paper.pdf) | Source paper |
 | [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
 | [generator.py](generator.py) | Single-file instance generation, solving and feasibility validation |
-| [data_instances](data_instances/README.md) | Three small, four medium and three large instances with corresponding results |
+| [data_instances](data_instances/README.en.md) | Three small, four medium and three large instances with corresponding results |
 | [problem_description/with_symbols](problem_description/with_symbols) | Symbolic descriptions in Chinese and English |
 | [problem_description/without_symbols](problem_description/without_symbols) | Plain-language descriptions in Chinese and English |
 | [solver_code](solver_code) | Solvers and feasibility checking |
@@ -70,84 +68,3 @@ Sources: [DOI / publication](https://doi.org/10.1016/j.tre.2023.103131) · [Cros
 <!-- benchmark:standard-submission:start -->
 Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
 <!-- benchmark:standard-submission:end -->
-
----
-
-<a name="chinese"></a>
-
-# 按后进先出装载安排已释放货物的动态取送
-
-[English](#english) · [简体中文](#chinese)
-
-**P0278** · 货运与配送调度
-
-**论文原名：** A hierarchical optimization approach for dynamic pickup and delivery problem with LIFO constraints
-
-<!-- scenario-figure:start -->
-## 场景图
-
-![问题场景示意图](assets/scene_zh.png)
-<!-- scenario-figure:end -->
-
-<!-- benchmark:compiled-math:start -->
-## 数学模型
-
-以下为中文 LaTeX 编译后的完整模型。点击页面可放大查看。
-
-[查看中文 LaTeX 源文件](mathematical_model_CN.tex)
-
-![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
-
-![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
-
-<!-- benchmark:compiled-math:end -->
-
-<!-- benchmark:scenario-summary:start -->
-## 场景概述
-
-运输调度人员随着订单释放，为车辆安排工厂访问、货物批次取送和装卸口使用。每批货物必须由同一辆车先取后送，装载后遵循后进先出原则，且不超过车辆容量。安排只能利用当前已知订单及已承诺状态，还须满足车辆可用时间、行驶和装卸耗时、有限装卸口互斥。大订单按给定批次完成，订单完工取最后一批交付时刻。目标是减少母订单迟到费用和全车队平均行驶里程。
-<!-- benchmark:scenario-summary:end -->
-
-<!-- benchmark:paper-citation:start -->
-## 论文引用
-
-引用根据 DOI 元数据及下列出版来源整理，作者和论文题名保留原文。
-
-Du, Jianhui; Zhang, Zhiqin; Wang, Xu; Lau, Hoong Chuin. (2023). A hierarchical optimization approach for dynamic pickup and delivery problem with LIFO constraints. Transportation Research Part E: Logistics and Transportation Review, 175, Article 103131. [DOI: 10.1016/j.tre.2023.103131](https://doi.org/10.1016/j.tre.2023.103131)
-
-```bibtex
-@article{P0278,
-  author = {Du, Jianhui and Zhang, Zhiqin and Wang, Xu and Lau, Hoong Chuin},
-  title = {{A hierarchical optimization approach for dynamic pickup and delivery problem with LIFO constraints}},
-  journal = {Transportation Research Part E: Logistics and Transportation Review},
-  year = {2023},
-  volume = {175},
-  pages = {103131},
-  doi = {10.1016/j.tre.2023.103131},
-  url = {https://doi.org/10.1016/j.tre.2023.103131}
-}
-```
-
-来源：[DOI / 出版页](https://doi.org/10.1016/j.tre.2023.103131) · [Crossref DOI 元数据](https://api.crossref.org/works/10.1016/j.tre.2023.103131)
-<!-- benchmark:paper-citation:end -->
-
-| 文件或目录 | 内容 |
-| --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
-| [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
-| [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
-| [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
-| [solver_code](solver_code) | 求解器及可行性检查 |
-
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
-
-
-<!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
-<!-- benchmark:standard-submission:end -->
-
-## 实测订单实例
-
-[华为 ICAPS 厂际物流基准的 50 单实例与最新独立验算](empirical_data/P0278_I011/revision-01/README.md)使用脱敏业务来源的取送工厂、货量和时窗，以及模拟器定义的车队起点。五车行驶 938.9 公里，全部 50 单准时，原目标为 187.78。完整模型的全局下界为 70.24。[首次归档与原始输入](empirical_data/P0278_I011/README.md)

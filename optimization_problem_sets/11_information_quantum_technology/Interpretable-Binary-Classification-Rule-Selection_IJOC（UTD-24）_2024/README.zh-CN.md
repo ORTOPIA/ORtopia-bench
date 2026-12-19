@@ -1,0 +1,75 @@
+# 从有无特征中选择简短分类规则
+
+[English](README.md) · **简体中文**
+
+**P0099** · 信息与量子技术
+
+**论文原名：** Iterative Rule Extension for Logic Analysis of Data: An MILP-Based Heuristic to Derive Interpretable Binary Classifiers from Large Data Sets
+
+<!-- scenario-figure:start -->
+## 场景图
+
+![问题场景示意图](assets/scene_zh.png)
+<!-- scenario-figure:end -->
+
+<!-- benchmark:compiled-math:start -->
+## 数学模型
+
+以下为中文 LaTeX 编译后的完整模型。点击页面可放大查看。
+
+[查看中文 LaTeX 源文件](mathematical_model_CN.tex)
+
+![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
+
+![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
+
+<!-- benchmark:compiled-math:end -->
+
+<!-- benchmark:scenario-summary:start -->
+## 场景概述
+
+数据分析人员希望从带有正负标签的观测中选出简短、易理解的特征规则。每条规则挑选若干表示特征是否出现的条件，规则总数和单条规则可用特征数事先限定。正负样本的接纳与分类记录分别遵守给定要求，观测的重要性由权重体现，空规则也在允许范围内。目标是提高正确分类记录的总权重，同时保持所选择规则的简洁性。
+<!-- benchmark:scenario-summary:end -->
+
+<!-- benchmark:paper-citation:start -->
+## 论文引用
+
+引用根据 DOI 元数据及下列出版来源整理，作者和论文题名保留原文。
+
+Balvert, Marleen. (2024). Iterative Rule Extension for Logic Analysis of Data: An MILP-Based Heuristic to Derive Interpretable Binary Classifiers from Large Data Sets. INFORMS Journal on Computing, 36(3), 723–741. [DOI: 10.1287/ijoc.2021.0284](https://doi.org/10.1287/ijoc.2021.0284)
+
+```bibtex
+@article{P0099,
+  author = {Balvert, Marleen},
+  title = {{Iterative Rule Extension for Logic Analysis of Data: An MILP-Based Heuristic to Derive Interpretable Binary Classifiers from Large Data Sets}},
+  journal = {INFORMS Journal on Computing},
+  year = {2024},
+  volume = {36},
+  number = {3},
+  pages = {723--741},
+  doi = {10.1287/ijoc.2021.0284},
+  url = {https://doi.org/10.1287/ijoc.2021.0284}
+}
+```
+
+来源：[DOI / 出版页](https://doi.org/10.1287/ijoc.2021.0284) · [Crossref DOI 元数据](https://api.crossref.org/works/10.1287/ijoc.2021.0284)
+<!-- benchmark:paper-citation:end -->
+
+| 文件或目录 | 内容 |
+| --- | --- |
+| [paper.pdf](paper.pdf) | 来源论文 |
+| [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
+| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
+| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
+| [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
+| [solver_code](solver_code) | 求解器及可行性检查 |
+
+`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+
+三个大实例均使用 96 条不同的训练观测，分别记录 1,000,003、1,000,004 和 1,000,005 个二元特征。每个特征在训练集上的取值向量都不同。分类器由两个合取规则组成，每个规则最多选择两个特征，目标是最大化加权分类正确数。运行生成器时，`--size` 指定训练观测数，`--features` 指定二元特征数。
+
+
+<!-- benchmark:standard-submission:start -->
+标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+<!-- benchmark:standard-submission:end -->

@@ -1,6 +1,6 @@
 # Signal timings and arrival lanes at a mixed-traffic intersection
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0190** · Road Planning and Vehicle Control
 

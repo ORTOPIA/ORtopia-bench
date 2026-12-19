@@ -1,6 +1,6 @@
 # Delivery routing with a positive-excess risk score
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0084** · Freight and Delivery
 

@@ -1,6 +1,6 @@
 # Nonanticipative American put with observed variance and stochastic rates
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0534** · III-10
 

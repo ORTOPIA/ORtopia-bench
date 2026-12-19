@@ -1,38 +1,38 @@
 # Impulse Control of Brownian Motion: The Constrained Average Cost Case
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-**P0523** · 仓储与供应链规划
+**P0523** · Warehousing and Supply Chain Planning
 
-连续库存的双向调整
+Two-sided adjustment of continuous inventory
 
-## 业务场景
+## Business setting
 
-制造商以连续波动的库存满足生产需要。库存触及零时可以加急补货，触及上方触发水平时可以削减来货。每次常规调整都收取固定费用和按数量计费的费用。制造商需要在仓储容量与双向调整限额内，选择两个重置水平和一个上方触发水平，使无限期的长期平均成本最低。
+Inventory fluctuates continuously while a manufacturer supplies production. When inventory reaches zero it can expedite a replenishment. At an upper trigger it can curtail deliveries. Each recurring adjustment has a fixed and a proportional charge. The manufacturer selects two reset levels and one upper trigger to minimize long-run average cost under capacity and adjustment limits.
 
 <!-- benchmark:compiled-math:start -->
-## 数学模型
+## Mathematical model
 
-[查看 LaTeX 源文件](mathematical_model.tex)
+[LaTeX source](mathematical_model.tex)
 
-![数学模型 1/4](assets/mathematical_model/page-01.svg)
+![Model 1/4](assets/mathematical_model/page-01.svg)
 
-![数学模型 2/4](assets/mathematical_model/page-02.svg)
+![Model 2/4](assets/mathematical_model/page-02.svg)
 
-![数学模型 3/4](assets/mathematical_model/page-03.svg)
+![Model 3/4](assets/mathematical_model/page-03.svg)
 
-![数学模型 4/4](assets/mathematical_model/page-04.svg)
+![Model 4/4](assets/mathematical_model/page-04.svg)
 <!-- benchmark:compiled-math:end -->
 
-## 题面与参考解
+## Problem statements and reference solutions
 
-[有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [完整场景](problem_description/model_details_CN.md)
+[Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Full setting](problem_description/model_details.md)
 
-十个合成实例均提供连续原模型参考策略及全局最优值区间，也提供有限网格上的最优可行控制带。标准提交对应网格任务，求解时可用 `--target continuous` 选择连续原模型。逐块计算与 Gurobi 的完整网格线性规划得到一致结果，三个大例各含 2,315,250 个变量和 1,157,626 条结构等式。十例里，网格相对连续最优成本的最大差距上界约为 0.05226%。[十例输入、结果与范围](data_instances/README.md)
+All ten synthetic instances include a feasible policy and a global value enclosure for the continuous original model, as well as a minimum-cost policy on the finite grid. The default submission uses the grid task. Select `--target continuous` for the original problem. Gurobi and independent block elimination agree for every grid. Each large instance has 2,315,250 variables and 1,157,626 structural equalities. Across all ten, the largest upper bound on grid cost above the continuous optimum is about 0.05226%. [Inputs, results and scopes](data_instances/README.en.md)
 
-## 复现与校验
+## Reproduction and verification
 
-环境需要 Python 3.10 或更新版本、NumPy、mpmath、SciPy 与 SymPy。默认网格路径使用 gurobipy 13 及有效许可证。加 `--no-gurobi` 可用占用率方程消元求取同一网格解。连续证书使用独立的区间根核验和原文边值方程。
+Use Python 3.10 or later with NumPy, mpmath, SciPy and SymPy. The default grid backend also requires gurobipy 13 and a valid license. With `--no-gurobi`, elimination of the occupation-rate balance equations solves the same LP. An interval root test and an independent boundary-value calculation verify the continuous certificates.
 
 ```shell
 python generator.py --case small_01 --output regenerated
@@ -40,21 +40,21 @@ python solver_code/solver.py --instance-file regenerated/instance.json --output 
 python solver_code/native_check.py --instance-file regenerated/instance.json --solution reproduced/solution.json --output reproduced/check.json
 ```
 
-[生成器](generator.py) · [求解器](solver_code/solver.py) · [核验器](solver_code/native_check.py) · [提交模板](solution_template.json)
+[Generator](generator.py) · [Solver](solver_code/solver.py) · [Checker](solver_code/native_check.py) · [Submission template](solution_template.json)
 
 <!-- benchmark:paper-citation:start -->
-## 论文来源
+## Publication
 
 Melda Ormeci, J. G. Dai, John Vande Vate (2008). Impulse Control of Brownian Motion: The Constrained Average Cost Case. *Operations Research*, 56(3), 618–629. [DOI](https://doi.org/10.1287/opre.1060.0380)
 <!-- benchmark:paper-citation:end -->
 
-[论文期刊版](paper.pdf)
+[Journal article](paper.pdf)
 
 <!-- scenario-figure:start -->
-## 场景图
+## Scenario
 
-![库存触及零时补至 q，触及上界 S 时调低至 Q。控制带的选择受库容和单次调整幅度限制，目标是最小化长期平均成本。](assets/scene_zh.png)
+![At zero, inventory is raised to q. At the upper trigger S, it is reduced to Q. The control band minimizes long-run average cost subject to capacity and impulse limits.](assets/scene_en.png)
 
-库存触及零时补至 q，触及上界 S 时调低至 Q。控制带的选择受库容和单次调整幅度限制，目标是最小化长期平均成本。
+At zero, inventory is raised to q. At the upper trigger S, it is reduced to Q. The control band minimizes long-run average cost subject to capacity and impulse limits.
 <!-- scenario-figure:end -->
 

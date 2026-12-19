@@ -1,6 +1,6 @@
 # Real-Time Ride-Hailing Recommendations with Unrevealed Passenger Patience
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0019** · Public Transit and Shared Mobility
 

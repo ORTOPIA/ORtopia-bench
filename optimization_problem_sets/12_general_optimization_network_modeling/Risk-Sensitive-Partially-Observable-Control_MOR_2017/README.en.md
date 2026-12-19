@@ -1,6 +1,6 @@
 # Infinite-horizon discounted partially observable Markov decision problem with square utility
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0541** · IV-08
 

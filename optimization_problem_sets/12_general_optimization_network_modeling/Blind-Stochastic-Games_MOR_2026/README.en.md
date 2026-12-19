@@ -1,6 +1,6 @@
 # Exact uniform value of an ergodic blind stochastic game
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0538** · IV-05
 

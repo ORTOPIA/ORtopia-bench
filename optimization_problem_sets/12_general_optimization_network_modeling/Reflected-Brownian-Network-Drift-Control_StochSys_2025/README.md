@@ -1,49 +1,49 @@
-# 前馈排队网络的反射布朗运动准入控制（线性成本与无限期折现）
+# Discounted feed-forward reflected Brownian motion input control with linear costs
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0530** · III-06
 
-面对前馈网络的缓冲区积压，管理者选择接纳多少可控到达量。在反射布朗扩散模型中，这项决策改变漂移率，影响拥堵与控制成本。
+An operator decides how much discretionary input to admit at each buffer of a feed-forward network. Adjusting the drift of the reflected Brownian model balances congestion costs against the cost of controlling arrivals.
 
-来源论文 · *Drift Control of High-Dimensional Reflected Brownian Motion: A Computational Method Based on Neural Networks*. Stochastic Systems, 2025. [DOI](https://doi.org/10.1287/stsy.2023.0044)
+Source paper · *Drift Control of High-Dimensional Reflected Brownian Motion: A Computational Method Based on Neural Networks*. Stochastic Systems, 2025. [DOI](https://doi.org/10.1287/stsy.2023.0044)
 
-## 问题描述
+## Problem statement
 
-[场景与假设](problem_description/model_details_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md)
+[Setting and assumptions](problem_description/model_details.md) · [Statement with notation](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md)
 
 <!-- scenario-figure:start -->
-## 场景图
+## Scenario
 
-![前馈排队网络中的准入决策改变缓冲区积压和拥堵成本。](assets/scene_zh.webp)
+![Admission decisions affect buffer congestion and costs in a feed-forward queueing network.](assets/scene_en.webp)
 
-前馈排队网络中的准入决策改变缓冲区积压和拥堵成本。
+Admission decisions affect buffer congestion and costs in a feed-forward queueing network.
 <!-- scenario-figure:end -->
 
-## 实例与参考解
+## Instances and reference solutions
 
-数值模型取有限时域、有限控制集合与离散冲击。独立的贝尔曼递推核验反馈动作及折现成本，证书适用于该有限模型。
+The numerical model has a finite horizon and a finite set of controls and shock outcomes. Its feedback decisions and discounted costs are checked by an independent Bellman recursion.
 
-| 规模 | 实例数 | 变量数 | 约束数 |
+| Scale | Instances | Variables | Constraints |
 |---|---:|---:|---:|
-| 小型 | 3 | 189 | 126–168 |
-| 中型 | 4 | 11,461 | 11,304 |
-| 大型 | 3 | 1,595,581 | 1,593,774 |
+| Small | 3 | 189 | 126–168 |
+| Medium | 4 | 11,461 | 11,304 |
+| Large | 3 | 1,595,581 | 1,593,774 |
 
-表中统计每个实例的标量模型规模，计数取自计算消元前的数学表述。求解程序可以由压缩表示还原决策。
+The table gives scalar counts in the published instance formulation before computational elimination. Algorithms may reconstruct decisions from a compressed representation.
 
-[实例索引](data_instances/instances_manifest.json) · [生成器](generator.py) · [求解器](solver_code/solver.py) · [参考解核验](solver_code/check_feasibility.py)
+[Instance index](data_instances/instances_manifest.json) · [Generator](generator.py) · [Solver](solver_code/solver.py) · [Reference verifier](solver_code/check_feasibility.py)
 
-[相关实测数据案例与核验记录](../../../docs/real-data/iii-iv-2026-12-01/III-06/README.md)
+[Associated empirical case and its evidence](../../../docs/real-data/iii-iv-2026-12-01/III-06/README.md)
 
-## 数学模型
+## Mathematical model
 
-[完整 LaTeX 源文件](mathematical_model.tex)
+[Complete LaTeX source](mathematical_model.tex)
 
-![数学模型第 1 页](assets/mathematical_model/page-01.svg)
+![Mathematical model, page 1](assets/mathematical_model/page-01.svg)
 
-![数学模型第 2 页](assets/mathematical_model/page-02.svg)
+![Mathematical model, page 2](assets/mathematical_model/page-02.svg)
 
-![数学模型第 3 页](assets/mathematical_model/page-03.svg)
+![Mathematical model, page 3](assets/mathematical_model/page-03.svg)
 
-![数学模型第 4 页](assets/mathematical_model/page-04.svg)
+![Mathematical model, page 4](assets/mathematical_model/page-04.svg)

@@ -1,6 +1,6 @@
 # Collaborative Deliveries with One Drone per Truck under Fixed Demand
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0145** · Unmanned Aerial Vehicles
 

@@ -1,6 +1,6 @@
 # Context-Based Dynamic Pricing with Online Clustering
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 <a id="english"></a>
 

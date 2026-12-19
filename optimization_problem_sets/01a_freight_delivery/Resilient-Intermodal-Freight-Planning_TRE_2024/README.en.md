@@ -1,6 +1,6 @@
 # Preparing and Recovering an Intermodal Freight Network
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0199** · Freight and Delivery
 

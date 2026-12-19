@@ -1,6 +1,6 @@
 # Airline Itinerary Booking Acceptance
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0446** · Aviation, Railways and Maritime Ports
 

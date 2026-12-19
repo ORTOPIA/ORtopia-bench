@@ -1,6 +1,6 @@
 # Dial-a-Ride Service with Interchange and Crowding Perception
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0047** · Public Transit and Shared Mobility
 

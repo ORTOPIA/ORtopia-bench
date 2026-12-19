@@ -1,6 +1,6 @@
 # Joint Base and Contingency AC Dispatch with Lines and Transformers
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0439** · Energy and Infrastructure
 

@@ -1,6 +1,6 @@
 # Production Sequencing, Storage-Lane Assignment and Assembly Coordination
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0020** · Industrial Production and Scheduling
 

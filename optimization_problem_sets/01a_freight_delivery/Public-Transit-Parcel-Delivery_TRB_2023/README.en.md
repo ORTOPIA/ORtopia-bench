@@ -1,6 +1,6 @@
 # Selecting Transit Fleets, Lines and Stops for Parcel Delivery
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0279** · Freight and Delivery
 

@@ -1,6 +1,6 @@
 # Selecting Delivery Routes to Serve Every Customer Once
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0433** · Freight and Delivery
 

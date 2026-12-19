@@ -1,6 +1,6 @@
 # Robust-to-Dynamics Optimization
 
-[简体中文](README.md) · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0542** · IV-09
 

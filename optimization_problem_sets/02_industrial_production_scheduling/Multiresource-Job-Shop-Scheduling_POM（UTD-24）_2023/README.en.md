@@ -1,6 +1,6 @@
 # Flexible Shop Scheduling with Simultaneous Use of Multiple Resources
 
-**English** · [简体中文](README.md#chinese)
+**English** · [简体中文](README.zh-CN.md)
 
 **P0075** · Industrial Production and Scheduling
 
