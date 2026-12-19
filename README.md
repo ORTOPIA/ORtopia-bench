@@ -46,119 +46,17 @@ All 250 problems accept new whole-model submissions within their published `refe
 
 ### 2. End-to-end problem solving
 
-[Download the evaluation kit](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Evaluation.zip) · [Example solver](tools/examples/solve_p0543.py) · [Evaluator](tools/evaluate_solution.py) · [Solver guide](tools/README.md)
+**Submit one runnable Python solver file.** We rerun your code on the designated instance, check the solution and recompute the objective. You do not need to submit an answer or a run log.
 
-**Submit runnable solver source code.** We run your code on the designated instance and independently check the solution it produces. There is no need to submit a separate answer or objective. An answer, screenshot or run log alone cannot be evaluated by replay.
-
-1. **The submitter writes the solver.** Use the statement with mathematical notation in `problem_description/with_symbols/` and the complete instance data. Write a single Python file yourself or have an LLM generate it. Compute the solution from the input without hard-coding answers or reading reference solutions.
-2. **We replay the code.** We copy the submitted file and original instance data to a fresh temporary directory and run the solver with `--solver`. The solver writes the solution file. A timeout, execution error or missing output leaves the replay incomplete.
-3. **We check and score the result.** The problem’s independent checker validates the generated solution and recomputes the objective within its stated scope. A successful replay requires exit code 0, `replayed=true` and `passed=true`. The evaluator computes the relative **Gap** when the verified objective and a matching published optimum are comparable. A missing gap (`null`) does not mean zero.
-
-#### Run the automated example
-
-**1. Prepare the files.** Unzip the evaluation kit and open a terminal in `ORtopia-Evaluation/`, or use the current repository root. The kit includes just this one solving instance. Use the repository for other problems. You should see `tools/evaluate_solution.py` and `optimization_problem_sets/`. Use Python 3.10 or newer. Preserve the original line endings to avoid fingerprint errors. For a fresh Git clone, add `-c core.autocrlf=false` to `git clone`. The separate Lean and Starter downloads omit this evaluator.
-
-**2. Run one block below.** It creates a Python environment, installs NumPy 2.x and replays the example solver as a submission on **P0543 / small / I001**. The solver reconstructs the instance from its seed and enumerates sign choices. The evaluator checks the answer, then checks the saved file again with the solver disabled. Each run prints a fresh directory under `runs/`. The 120-second timeout applies separately to each solver or checker process. The example runs locally without an LLM or a Lean installation.
-
-<details>
-<summary><strong>Linux / macOS (Bash, using python3)</strong></summary>
+1. **Select an instance.** Find the problem in the [index](tools/generators/problem_index.json). Give the LLM the statement from `problem_description/with_symbols/` and all input files in `data_instances/<tier>/<case>/`.
+2. **Write the solver.** Ask the LLM to generate `my_solver.py`. The program must read the instance JSON from the path in `sys.argv[1]`, solve the problem and write the required solution JSON to the path in `sys.argv[2]`.
+3. **Run locally.** Put `my_solver.py` in the repository root and install its dependencies using Python 3.10 or newer. Replace `P0543 small I001` with your problem ID, tier and case. This command runs the solver and checks its output.
 
 ```bash
-(
-  set -eu
-  py=.venv-ortopia/bin/python
-  if [ ! -x "$py" ]; then python3 -m venv .venv-ortopia; fi
-  "$py" -m pip install "numpy>=2,<3"
-
-  mkdir -p runs
-  out=$(mktemp -d runs/P0543-small-I001.XXXXXXXX)
-  echo "Results in $out"
-  cmd=("$py" tools/evaluate_solution.py P0543 small I001
-       --solution "$out/answer.json" --timeout 120)
-
-  "${cmd[@]}" --solver tools/examples/solve_p0543.py > "$out/solve.json"
-  "${cmd[@]}" > "$out/check.json"
-
-  "$py" - "$out" <<'PY'
-import json, sys
-from pathlib import Path
-
-for name, replay in [("solve", True), ("check", False)]:
-    report = Path(sys.argv[1]) / (name + ".json")
-    r = json.loads(report.read_bytes())
-    if not (r["replayed"] is replay and r["passed"] is True
-            and r["objective"] == r["optimum"] == -2290 and r["gap"] == 0):
-        raise SystemExit(f"Unexpected result in {report}")
-    print(name, "OK", r["objective"], r["gap"])
-PY
-)
+python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution answer.json
 ```
 
-</details>
-
-<details>
-<summary><strong>Windows (PowerShell, using python)</strong></summary>
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    $py = '.\.venv-ortopia\Scripts\python.exe'
-    if (-not (Test-Path $py)) { python -m venv .venv-ortopia }
-    & $py -m pip install "numpy>=2,<3"
-    if ($LASTEXITCODE -ne 0) { throw 'NumPy installation failed' }
-
-    $out = "runs/P0543-small-I001.$([guid]::NewGuid())"
-    New-Item -ItemType Directory -Path $out -Force | Out-Null
-    Write-Host "Results in $out"
-    $cmd = @('tools/evaluate_solution.py', 'P0543', 'small', 'I001',
-             '--solution', "$out/answer.json", '--timeout', '120')
-
-    foreach ($stage in 'solve', 'check') {
-        $extra = @()
-        if ($stage -eq 'solve') { $extra = @('--solver', 'tools/examples/solve_p0543.py') }
-        $json = & $py @cmd @extra
-        $code = $LASTEXITCODE
-        $json | Set-Content -Encoding utf8 -LiteralPath "$out/$stage.json"
-        if ($code -ne 0) { throw "Exit $code. Check $out/$stage.json" }
-        $r = $json | ConvertFrom-Json
-        if ($r.replayed -ne ($stage -eq 'solve') -or $r.passed -ne $true -or
-            $r.objective -ne -2290 -or $r.optimum -ne -2290 -or $r.gap -ne 0) {
-            throw "Unexpected result in $out/$stage.json"
-        }
-        Write-Host "$stage OK $($r.objective) $($r.gap)"
-    }
-}
-```
-
-</details>
-
-**3. Check the result.** Both `solve OK` and `check OK` should appear. For this instance both reports must show `passed=true`, `objective=-2290`, `optimum=-2290` and `gap=0`. The block stops if any check fails.
-
-| File in the printed directory | What it contains |
-| --- | --- |
-| `answer.json` | The answer written during replay, including the example’s decision witness and claimed value. |
-| `solve.json` | The first check immediately after running the solver, with `replayed=true`. |
-| `check.json` | The check of that same saved answer without `--solver`, with `replayed=false`. |
-
-The evaluator exits with 0 for a pass, 1 for a rejection and 2 for an inconclusive check or execution error. If it stops, inspect the terminal output and `reason` or `checker.reason` in the last report.
-
-#### Submit your solver
-
-1. Find the problem in the [index](tools/generators/problem_index.json) and select an actual `data_instances/<tier>/<case>/` directory. Preserve adjacent files such as `data.npz`. If using an LLM, give it the statement, complete inputs, reconstruction rules and tier-specific answer format. Withhold reference answers, proofs, reference solvers and checker source.
-2. Submit one Python source file such as `my_solver.py`. Identify the problem, tier, case and dependencies. Read the instance JSON from the path in `sys.argv[1]` and write the required solution JSON to the path in `sys.argv[2]`. Locate any attachments relative to the input file. Printing an objective alone leaves no solution to check.
-3. You can test the same command locally. For evaluation we run the submitted program again on our own copy of the original instance.
-
-#### Replay a submission as the evaluator
-
-Review the code first. Install dependencies in an isolated environment without credentials, restrict network and file access, and keep original inputs, reference files and checkers read-only. A temporary directory and Python virtual environment alone cannot contain untrusted code.
-
-Run this command from the repository or evaluation kit root. Substitute the program path, problem ID, tier and case. Use a fresh output path outside `optimization_problem_sets/` for every replay. For the example environment, replace `python` with `.venv-ortopia/bin/python` on Linux or macOS, or `.\.venv-ortopia\Scripts\python.exe` on Windows.
-
-```text
-python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution my_answer.json --timeout 120
-```
-
-Inspect the JSON report printed by the command. `replayed=true` means the solver exited successfully and its output file was saved. Check `passed` for validity. Scoring uses the objective verified by the checker. Omitting `--solver` only checks a saved file and yields `replayed=false`, which cannot count as a submission replay. The example’s expected score applies only to P0543 small/I001.
+Use a new output filename for each run. Include the problem ID, tier, case and dependencies with your code. [Try the example solver](tools/README.md)
 
 ## Downloads
 

@@ -46,119 +46,17 @@ python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out result
 
 ### 2. 端到端求解实验
 
-[下载评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/downloads-e04cd250/ORtopia-Evaluation.zip) · [示例求解器](tools/examples/solve_p0543.py) · [评测入口](tools/evaluate_solution.py) · [求解指南](tools/README.zh-CN.md)
+**提交一个可运行的 Python 求解文件。** 我们会在指定实例上重新运行代码，检查生成的解并复算目标值。无需提交答案或运行记录。
 
-**提交者必须提供可运行的求解源代码。** 我们在指定实例上回放代码，用独立检查器验证回放生成的解。无需另交解文件或目标值。只交答案、截图或运行日志无法参加回放评测。
-
-1. **提交者编写求解器。** 使用 `problem_description/with_symbols/` 下的有符号题面和指定实例的完整数据，自行编写或让 LLM 生成单文件 Python 程序。程序必须从输入计算解，不能硬编码答案或读取参考解。
-2. **评测方回放。** 我们将提交的程序和指定实例的原始数据复制到新的临时目录，使用 `--solver` 运行程序，由程序写出解文件。超时、运行出错或未生成解时，回放未完成。
-3. **评测方验解与计分。** 题内检查器按该题的核验范围检查回放生成的解，并复算目标值。回放通过须同时满足退出码为 0、`replayed=true`、`passed=true`。当复算目标值与同一实例的公开最优值可比时，评测器计算相对差距 **Gap**。`gap=null` 表示无法计算，不能当作 0。
-
-#### 自动化求解与复核
-
-**第 1 步　准备文件。** 下载并解压上方评测包，在 `ORtopia-Evaluation/` 目录打开终端。评测包只含下方这一个求解实例，换题请使用当前仓库。在根目录确认能看到 `tools/evaluate_solution.py` 和 `optimization_problem_sets/`，使用 Python 3.10 或更高版本，保留文件原始换行符。使用 Git 新克隆时，可给 `git clone` 加上 `-c core.autocrlf=false`，避免自动换行转换导致指纹校验失败。单独下载的 Lean 包和 Starter 包不含这个评测入口。
-
-**第 2 步　按系统选择一段命令，整段运行。** 命令会创建 Python 虚拟环境、安装 NumPy 2.x，并在 **P0543 / small / I001** 上把示例求解器当作提交代码回放。求解器根据种子还原数据，枚举分组符号组合。评测器先检查新生成的解，再单独读取保存的解复核一次。每次运行都会在 `runs/` 下新建目录并打印路径。求解和每次检查各限时 120 秒。示例在本地运行，无需调用 LLM 或安装 Lean。
-
-<details>
-<summary><strong>Linux / macOS（Bash，使用 python3）</strong></summary>
+1. **选题。** 用[题号索引](tools/generators/problem_index.json)找到题目，将 `problem_description/with_symbols/` 下的题面和 `data_instances/<档位>/<实例号>/` 下的全部输入文件交给 LLM。
+2. **编写求解器。** 让 LLM 生成 `my_solver.py`。程序从 `sys.argv[1]` 指定的 JSON 文件读取实例，计算后按题目要求将解写入 `sys.argv[2]` 指定的 JSON 文件。
+3. **本地试跑。** 将 `my_solver.py` 放在仓库根目录，使用 Python 3.10 或更高版本安装程序所需依赖。将下面的 `P0543 small I001` 换成你的题号、档位和实例号，运行一次即可自动求解并验解。
 
 ```bash
-(
-  set -eu
-  py=.venv-ortopia/bin/python
-  if [ ! -x "$py" ]; then python3 -m venv .venv-ortopia; fi
-  "$py" -m pip install "numpy>=2,<3"
-
-  mkdir -p runs
-  out=$(mktemp -d runs/P0543-small-I001.XXXXXXXX)
-  echo "Results in $out"
-  cmd=("$py" tools/evaluate_solution.py P0543 small I001
-       --solution "$out/answer.json" --timeout 120)
-
-  "${cmd[@]}" --solver tools/examples/solve_p0543.py > "$out/solve.json"
-  "${cmd[@]}" > "$out/check.json"
-
-  "$py" - "$out" <<'PY'
-import json, sys
-from pathlib import Path
-
-for name, replay in [("solve", True), ("check", False)]:
-    report = Path(sys.argv[1]) / (name + ".json")
-    r = json.loads(report.read_bytes())
-    if not (r["replayed"] is replay and r["passed"] is True
-            and r["objective"] == r["optimum"] == -2290 and r["gap"] == 0):
-        raise SystemExit(f"Unexpected result in {report}")
-    print(name, "OK", r["objective"], r["gap"])
-PY
-)
+python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution answer.json
 ```
 
-</details>
-
-<details>
-<summary><strong>Windows（PowerShell，使用 python）</strong></summary>
-
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    $py = '.\.venv-ortopia\Scripts\python.exe'
-    if (-not (Test-Path $py)) { python -m venv .venv-ortopia }
-    & $py -m pip install "numpy>=2,<3"
-    if ($LASTEXITCODE -ne 0) { throw 'NumPy installation failed' }
-
-    $out = "runs/P0543-small-I001.$([guid]::NewGuid())"
-    New-Item -ItemType Directory -Path $out -Force | Out-Null
-    Write-Host "Results in $out"
-    $cmd = @('tools/evaluate_solution.py', 'P0543', 'small', 'I001',
-             '--solution', "$out/answer.json", '--timeout', '120')
-
-    foreach ($stage in 'solve', 'check') {
-        $extra = @()
-        if ($stage -eq 'solve') { $extra = @('--solver', 'tools/examples/solve_p0543.py') }
-        $json = & $py @cmd @extra
-        $code = $LASTEXITCODE
-        $json | Set-Content -Encoding utf8 -LiteralPath "$out/$stage.json"
-        if ($code -ne 0) { throw "Exit $code. Check $out/$stage.json" }
-        $r = $json | ConvertFrom-Json
-        if ($r.replayed -ne ($stage -eq 'solve') -or $r.passed -ne $true -or
-            $r.objective -ne -2290 -or $r.optimum -ne -2290 -or $r.gap -ne 0) {
-            throw "Unexpected result in $out/$stage.json"
-        }
-        Write-Host "$stage OK $($r.objective) $($r.gap)"
-    }
-}
-```
-
-</details>
-
-**第 3 步　核对结果。** 终端应先后显示 `solve OK` 和 `check OK`。本例两份回执都必须满足 `passed=true`、`objective=-2290`、`optimum=-2290`、`gap=0`。任何一项不符，流程都会停止。
-
-| 输出目录中的文件 | 用途 |
-| --- | --- |
-| `answer.json` | 回放时由程序写出的解，包含本例的决策证书和目标值。 |
-| `solve.json` | 运行求解器后立即验解的回执，`replayed=true`。 |
-| `check.json` | 省略 `--solver`，只复核同一份已保存的解，`replayed=false`。 |
-
-评测器退出码 0 表示验解通过，1 表示拒绝，2 表示未判定或运行出错。若流程中止，请查看终端信息和最后一份回执中的 `reason` 或 `checker.reason`。
-
-#### 提交自己的求解代码
-
-1. 从[题号索引](tools/generators/problem_index.json)找到题目，按实际目录名选择 `data_instances/<档位>/<实例号>/`。保留同目录的 `data.npz` 等附件。使用 LLM 时，提供题面、完整输入、数据还原规则和该档的解格式，不要向模型提供参考解、证明文件、参考程序或检查器源码。
-2. 提交一个 Python 源文件（如 `my_solver.py`），注明适用的题号、档位、实例号和所需依赖。程序从 `sys.argv[1]` 指定的路径读取实例 JSON，按题目约定把解写入 `sys.argv[2]` 指定的 JSON 文件。附件相对于输入文件定位。只在终端打印目标值无法验解。
-3. 可先用下面的回放命令自测。正式评测时，我们使用自己的原始实例重新运行提交的程序。
-
-#### 评测方回放命令
-
-先审阅代码，在无凭据、限制网络和文件访问的隔离环境中安装所需依赖，将原始数据、参考文件和检查器设为只读。临时目录和 Python 虚拟环境本身不能隔离不受信任的代码。
-
-从仓库或评测包根目录运行以下命令，替换程序路径、题号、档位和实例号。每次都在 `optimization_problem_sets/` 之外指定尚不存在的解文件。若沿用上方示例环境，将 `python` 换成 `.venv-ortopia/bin/python`（Linux 或 macOS）或 `.\.venv-ortopia\Scripts\python.exe`（Windows）。
-
-```text
-python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution my_answer.json --timeout 120
-```
-
-核对命令输出的 JSON 回执。`replayed=true` 只表示程序正常退出且输出文件已保存。是否验解通过看 `passed`，计分采用检查器核验的目标值。省略 `--solver` 只会复核已有文件，回执为 `replayed=false`，不能替代正式回放。上方示例的预期分数只适用于 P0543 的 small/I001。
+每次运行请换用新的输出文件名。提交代码时注明题号、档位、实例号及依赖。[用示例程序试跑](tools/README.zh-CN.md)
 
 ## 分级下载
 
