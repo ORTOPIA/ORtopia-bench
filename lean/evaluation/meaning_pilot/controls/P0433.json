@@ -1,0 +1,64 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "顾客",
+    "集合2": "候选路径"
+  },
+  "symbols": [
+    {
+      "id": "X_1",
+      "axes": [
+        "集合2",
+        "集合1"
+      ],
+      "meaning": "客户是否由该路径服务",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_3",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "是否选择该路径",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "固定路径费用",
+      "kind": "input",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "最小化所选路线总费用",
+      "kind": "objective",
+      "expr": ["sum", "j", "集合2", ["mul", ["at", "X_2", "j"], ["at", "X_3", "j"]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "对每位客户，将该客户在各路径上的覆盖记录乘对应选用状态，再对全部路径累计，合计必须恰好为一",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合1", ["eq", ["sum", "j", "集合2", ["mul", ["at", "X_1", "j", "i"], ["at", "X_3", "j"]]], 1]]
+    },
+    {
+      "id": "R3",
+      "meaning": "给定的路径覆盖记录为二元",
+      "kind": "input",
+      "expr": ["all", "i", "集合1", ["all", "j", "集合2", ["binary", ["at", "X_1", "j", "i"]]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "每条路径的选择只能取零或一",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合2", ["binary", ["at", "X_3", "j"]]]
+    }
+  ]
+}

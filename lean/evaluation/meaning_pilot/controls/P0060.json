@@ -1,0 +1,181 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "类别",
+    "集合2": "记录",
+    "集合3": "场景"
+  },
+  "symbols": [
+    {
+      "id": "X_6",
+      "axes": [
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "情景的有效评估记录",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_5",
+      "axes": [],
+      "meaning": "风险额度价格",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_9",
+      "axes": [
+        "集合1",
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "第一组偏移",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_4",
+      "axes": [],
+      "meaning": "加权资源总量",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_8",
+      "axes": [
+        "集合1",
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "各类别配置系数",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_12",
+      "axes": [],
+      "meaning": "共用风险额度",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "配置类别的收益系数",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_7",
+      "axes": [
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "共用风险额度系数",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_10",
+      "axes": [
+        "集合1",
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "第二组偏移",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_3",
+      "axes": [
+        "集合1",
+        "集合3"
+      ],
+      "meaning": "情景中各类别的观测值",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_11",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "配置数量",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "资源使用系数",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_13",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "情景评估值",
+      "kind": "decision",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "分配数量非负",
+      "kind": "constraint",
+      "expr": ["all", "c", "集合1", ["le", 0, ["at", "X_11", "c"]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "配置类别非空",
+      "kind": "input",
+      "expr": ["some", "c", "集合1", ["true"]]
+    },
+    {
+      "id": "R3",
+      "meaning": "每个情景、每条有效记录的评估下界",
+      "kind": "constraint",
+      "expr": ["all", "s", "集合3", ["all", "r", "集合2", ["implies", ["eq", ["at", "X_6", "r", "s"], ["bool", true]], ["ge", ["at", "X_13", "s"], ["add", ["sub", ["sub", ["add", ["sub", 0, ["mul", ["at", "X_7", "r", "s"], ["at", "X_12"]]], ["sum", "c", "集合1", ["mul", ["at", "X_8", "c", "r", "s"], ["at", "X_11", "c"]]]], ["sum", "c", "集合1", ["mul", ["at", "X_8", "c", "r", "s"], ["at", "X_3", "c", "s"]]]], ["sum", "c", "集合1", ["at", "X_9", "c", "r", "s"]]], ["sum", "c", "集合1", ["at", "X_10", "c", "r", "s"]]]]]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "加权资源平衡",
+      "kind": "constraint",
+      "expr": ["eq", ["sum", "c", "集合1", ["mul", ["at", "X_2", "c"], ["at", "X_11", "c"]]], ["at", "X_4"]]
+    },
+    {
+      "id": "R5",
+      "meaning": "最小化总目标",
+      "kind": "objective",
+      "expr": ["add", ["add", ["sub", 0, ["sum", "c", "集合1", ["mul", ["at", "X_1", "c"], ["at", "X_11", "c"]]]], ["mul", ["at", "X_5"], ["at", "X_12"]]], ["sum", "s", "集合3", ["at", "X_13", "s"]]]
+    },
+    {
+      "id": "R6",
+      "meaning": "情景集合非空",
+      "kind": "input",
+      "expr": ["some", "s", "集合3", ["true"]]
+    },
+    {
+      "id": "R7",
+      "meaning": "风险额度非负",
+      "kind": "constraint",
+      "expr": ["le", 0, ["at", "X_12"]]
+    },
+    {
+      "id": "R8",
+      "meaning": "每个情景有有效记录",
+      "kind": "input",
+      "expr": ["all", "s", "集合3", ["some", "r", "集合2", ["eq", ["at", "X_6", "r", "s"], ["bool", true]]]]
+    }
+  ]
+}

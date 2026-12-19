@@ -1,0 +1,408 @@
+{
+  "P0046": {
+    "axes": {
+      "计划维修活动集合": "计划维修",
+      "受限机场时隙或资源集合": "受限时隙",
+      "可用飞机集合": "可用飞机",
+      "停场相关要求索引，按飞机 c 限定在其给定要求集合 R_c": "停场相关要求",
+      "受影响航班集合": "受影响航班",
+      "给定候选路径集合": "候选路径"
+    },
+    "fields": {
+      "取消该航班的费用": {
+        "meaning": "航班取消费用",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "受影响航班"
+        ]
+      },
+      "向该飞机分配该路径的费用": {
+        "meaning": "飞机路径分配费用",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "可用飞机",
+          "候选路径"
+        ]
+      },
+      "路径对航班的零一覆盖标记": {
+        "meaning": "路径的航班覆盖标记",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "受影响航班",
+          "候选路径"
+        ]
+      },
+      "路径对维修活动的零一覆盖标记": {
+        "meaning": "路径的维修覆盖标记",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "计划维修",
+          "候选路径"
+        ]
+      },
+      "路径对停场要求的零一覆盖标记": {
+        "meaning": "路径的停场要求覆盖标记",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "停场相关要求",
+          "候选路径"
+        ]
+      },
+      "路径对资源的用量": {
+        "meaning": "路径机场资源用量",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "受限时隙",
+          "候选路径"
+        ]
+      },
+      "资源的可用容量": {
+        "meaning": "机场资源容量",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "受限时隙"
+        ]
+      },
+      "飞机与路径组合的分配状态": {
+        "meaning": "飞机路径分配状态",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "可用飞机",
+          "候选路径"
+        ]
+      },
+      "航班的取消状态": {
+        "meaning": "航班取消状态",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "受影响航班"
+        ]
+      }
+    },
+    "subsets": [
+      {
+        "axis": "停场相关要求",
+        "parent": "可用飞机",
+        "meaning": "飞机具有该停场要求",
+        "axes": [
+          "可用飞机",
+          "停场相关要求"
+        ]
+      }
+    ]
+  },
+  "P0060": {
+    "axes": {
+      "有限配置类别集合": "类别",
+      "以情景 S 为父轴的有限评估记录集合；对每个情景 s，取其全部给定记录 k": "记录",
+      "有限情景集合": "场景"
+    },
+    "fields": {
+      "各类别的收益系数": {
+        "meaning": "配置类别的收益系数",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "类别"
+        ]
+      },
+      "各类别的资源使用系数": {
+        "meaning": "资源使用系数",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "类别"
+        ]
+      },
+      "各情景下各类别的给定观测值": {
+        "meaning": "情景中各类别的观测值",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "类别",
+          "场景"
+        ]
+      },
+      "给定加权资源总量": {
+        "meaning": "加权资源总量",
+        "kind": "input",
+        "sort": "number",
+        "axes": []
+      },
+      "共用风险额度的给定价格": {
+        "meaning": "风险额度价格",
+        "kind": "input",
+        "sort": "number",
+        "axes": []
+      },
+      "每个情景的每条评估记录的共用风险额度系数": {
+        "meaning": "共用风险额度系数",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "记录",
+          "场景"
+        ]
+      },
+      "每个情景的每条评估记录中各类别的配置系数": {
+        "meaning": "各类别配置系数",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "类别",
+          "记录",
+          "场景"
+        ]
+      },
+      "每个情景的每条评估记录中各类别的第一组偏移项（类别重复下标的对角项）": {
+        "meaning": "第一组偏移",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "类别",
+          "记录",
+          "场景"
+        ]
+      },
+      "每个情景的每条评估记录中各类别的第二组偏移项（类别重复下标的对角项）": {
+        "meaning": "第二组偏移",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "类别",
+          "记录",
+          "场景"
+        ]
+      },
+      "各类别的连续配置数量": {
+        "meaning": "配置数量",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "类别"
+        ]
+      },
+      "各情景共用的连续风险额度": {
+        "meaning": "共用风险额度",
+        "kind": "decision",
+        "sort": "number",
+        "axes": []
+      },
+      "各情景的评估值，取值不限制正负": {
+        "meaning": "情景评估值",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "场景"
+        ]
+      }
+    },
+    "subsets": [
+      {
+        "axis": "记录",
+        "parent": "场景",
+        "meaning": "情景的有效评估记录",
+        "axes": [
+          "记录",
+          "场景"
+        ]
+      }
+    ]
+  },
+  "P0411": {
+    "axes": {
+      "所有订单共用的给定路径集合；按航段索引的子集 P_i 为使用航段 i 的给定路径组": "公共路径",
+      "给定航段集合": "飞行航段",
+      "给定订单集合": "货运订单"
+    },
+    "fields": {
+      "订单需求数量": {
+        "meaning": "订单需求量",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "货运订单"
+        ]
+      },
+      "与路径无关的订单单位收入": {
+        "meaning": "订单单位收入",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "货运订单"
+        ]
+      },
+      "订单在给定路径上的单位运输费用": {
+        "meaning": "单位路径运输费",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "货运订单",
+          "公共路径"
+        ]
+      },
+      "订单单位未满足惩罚": {
+        "meaning": "单位未满足惩罚",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "货运订单"
+        ]
+      },
+      "航段固定货物容量": {
+        "meaning": "航段货物容量",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "飞行航段"
+        ]
+      },
+      "订单分配到公共路径集合中各路径的运输数量": {
+        "meaning": "订单路径运输数量",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "货运订单",
+          "公共路径"
+        ]
+      },
+      "订单未满足数量": {
+        "meaning": "订单未满足数量",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "货运订单"
+        ]
+      }
+    },
+    "subsets": [
+      {
+        "axis": "公共路径",
+        "parent": "飞行航段",
+        "meaning": "航段与路径的隶属关系",
+        "axes": [
+          "飞行航段",
+          "公共路径"
+        ]
+      }
+    ]
+  },
+  "P0433": {
+    "axes": {
+      "给定的有限客户集合": "顾客",
+      "给定的有限可行路径集合": "候选路径"
+    },
+    "fields": {
+      "客户在该路径上的覆盖记录，1 表示服务，0 表示不服务": {
+        "meaning": "客户是否由该路径服务",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "候选路径",
+          "顾客"
+        ]
+      },
+      "路径的固定实数费用": {
+        "meaning": "固定路径费用",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "候选路径"
+        ]
+      },
+      "路径选用状态，1 表示选用，0 表示不选用": {
+        "meaning": "是否选择该路径",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "候选路径"
+        ]
+      }
+    },
+    "subsets": []
+  },
+  "P0210": {
+    "fields": {
+      "机组从一开始的序号": {
+        "id": "generator_order",
+        "axes": [
+          "G"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "工况序号，正常为一、指定故障为二": {
+        "id": "condition_order",
+        "axes": [
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "两种工况的共同需求": {
+        "id": "demand",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "正常出力上限，也是第三台的故障出力上限": {
+        "id": "capacity",
+        "axes": [
+          "G"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "机组正常出力的一次费用系数": {
+        "id": "generation_linear",
+        "axes": [
+          "G"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "故障缺供的平方费用系数": {
+        "id": "shortage_quadratic",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "故障缺供的一次费用系数": {
+        "id": "shortage_linear",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各机组在各工况下的连续发电出力": {
+        "id": "p",
+        "axes": [
+          "G",
+          "K"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "第三台故障出力相对正常出力的连续调整量，可正可负且无独立上下限": {
+        "id": "delta_1",
+        "axes": [],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "指定故障的连续缺供量": {
+        "id": "sigma_1",
+        "axes": [],
+        "kind": "decision",
+        "sort": "number"
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "axes": {
+    "item": "物品|货物",
+    "bin": "箱子|候选箱子",
+    "scenario": "情景|场景",
+    "measure": "措施|可选措施",
+    "component": "组件|需求组件",
+    "customer": "客户|顾客",
+    "route": "路线|路径|候选路径",
+    "category": "配置类别|类别",
+    "record": "评估记录|记录",
+    "observation": "观测|样本",
+    "feature": "特征",
+    "rule": "规则"
+  },
+  "symbols": {
+    "P0029": {
+      "item-size": "货物在情景中的尺寸|各件物品在该场景的实际尺寸",
+      "bin-capacity": "箱子容量|各箱容量",
+      "opening-fee": "开箱固定费用|开箱费",
+      "assignment-fee": "物品分配到箱子的费用|分配费用",
+      "scenario-probability": "情景概率|场景发生概率",
+      "load-bound": "有效装载宽限值|装载宽限值",
+      "risk-limit": "允许的容量违约概率|允许违约概率",
+      "valid-bound": "装载宽限值有效|宽限值有效性声明",
+      "open-bin": "箱子开启状态|是否开箱",
+      "assign-item": "货物分给箱子的状态|物品分配状态",
+      "capacity-marker": "容量证明标记|逐箱逐场景容量标记"
+    },
+    "P0432": {
+      "measure-contribution": "措施对组件的覆盖贡献|覆盖贡献系数",
+      "measure-cost": "措施选择费用|措施成本",
+      "required-component": "场景对组件的需求标记|组件需求标记",
+      "scenario-probability": "场景发生概率|情景概率",
+      "risk-limit": "允许未覆盖概率",
+      "select-measure": "措施选用状态|是否选择措施",
+      "cover-component": "组件认可状态",
+      "accept-scenario": "场景认可状态"
+    },
+    "P0433": {
+      "route-incidence": "路线服务客户的覆盖记录|客户覆盖标记|客户是否由该路径服务",
+      "route-cost": "每条路线的费用|路径费用|固定路径费用",
+      "select-route": "每条路线是否选用|路径选用状态|是否选择该路径"
+    },
+    "P0060": {
+      "benefit": "配置类别的收益系数",
+      "resource-rate": "资源使用系数",
+      "observation": "情景中各类别的观测值",
+      "resource-total": "加权资源总量",
+      "risk-price": "风险额度价格",
+      "active-record": "情景的有效评估记录",
+      "risk-factor": "共用风险额度系数",
+      "allocation-factor": "各类别配置系数",
+      "offset-first": "第一组类别偏移项|第一组偏移",
+      "offset-second": "第二组类别偏移项|第二组偏移",
+      "allocate": "配置数量",
+      "risk-allowance": "共用风险额度",
+      "scenario-appraisal": "情景评估值"
+    },
+    "P0099": {
+      "importance": "观测重要性权重|样本权重",
+      "sample-class": "观测的原有类别",
+      "feature-presence": "观测的特征出现记录",
+      "max-features": "每条规则的特征数量上限",
+      "choose-feature": "规则特征选取记录",
+      "predicted-label": "观测正类标签记录",
+      "clause-acceptance": "观测的规则接纳记录"
+    }
+  },
+  "row_aliases": {
+    "P0433": {
+      "service": [
+        "每位客户恰好被服务一次",
+        "每个客户恰好被一条选定路线覆盖",
+        "对每位客户，将该客户在各路径上的覆盖记录乘对应选用状态，再对全部路径累计，合计必须恰好为一"
+      ],
+      "route-domain": [
+        "候选路径只能整体选用或不选用",
+        "每条路径的选择只能取零或一"
+      ]
+    },
+    "P0198": {
+      "cover": [
+        "每个顶点恰好被一个选中的群组覆盖"
+      ]
+    },
+    "P0007": {
+      "choose": [
+        "每种商品必须走且仅走一条路径"
+      ]
+    },
+    "P0411": {
+      "balance": [
+        "每一单的承运量加缺口等于需求"
+      ]
+    },
+    "P0046": {
+      "onePath": [
+        "一架飞机不能同时分配给两条路径"
+      ]
+    },
+    "P0427": {
+      "normalize": [
+        "对组内每条观测分配给各代表的份额合计为一"
+      ]
+    },
+    "P0029": {
+      "1c": [
+        "每件物品必须且只能分给一个箱子"
+      ]
+    }
+  }
+}

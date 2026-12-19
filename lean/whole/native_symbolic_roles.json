@@ -1,0 +1,310 @@
+{
+  "P0079": {
+    "axes": {
+      "机器集合": "I",
+      "作业集合": "J",
+      "加工时间情景集合": "Omega",
+      "给定有限整数开始时刻范围": "T"
+    },
+    "fields": {
+      "情景权重": {
+        "id": "pi",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "Omega"
+        ]
+      },
+      "各情景中机器加工各作业的时长": {
+        "id": "p",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "I",
+          "J",
+          "Omega"
+        ]
+      },
+      "作业释放时刻": {
+        "id": "r",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "J"
+        ]
+      },
+      "各机器与作业组合的资源用量": {
+        "id": "c",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "I",
+          "J"
+        ]
+      },
+      "机器资源容量": {
+        "id": "K",
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "I"
+        ]
+      },
+      "情景确定前对所有情景共同作出的机器指派记录": {
+        "id": "x",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "I",
+          "J"
+        ]
+      },
+      "情景确定后选择的机器与开始时刻记录": {
+        "id": "z",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "I",
+          "J",
+          "T",
+          "Omega"
+        ]
+      },
+      "情景完工评价时刻": {
+        "id": "beta",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "Omega"
+        ]
+      },
+      "情景中的机器层面评价时刻": {
+        "id": "beta_machine",
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "I",
+          "Omega"
+        ]
+      }
+    },
+    "tex": "5a18f28f8d230c45376bdab7bac18086e09f78bc3fc12e3effe340977fdf3cce",
+    "lean": "c2ac16acf17a564f7fb459a9fcccb3fae67e974d7901d0f3a9111b2508b9ba4b"
+  },
+  "P0007": {
+    "axes": {
+      "网络节点集合 N": "N",
+      "有向运输弧集合 A；以路径 p 为父下标的子集为该路径经过的弧 A(p)": "A",
+      "货物种类集合 K": "K",
+      "全部货物的可行简单路径集合；以货物 k 为父下标的 P(k) 包含从其起点到其终点的所有可行简单路径，不是受限路径子集": "P"
+    },
+    "fields": {
+      "货物 k 起点 s(k) 的节点索引值": {
+        "id": "s",
+        "axes": [
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "货物 k 终点 t(k) 的节点索引值": {
+        "id": "t",
+        "axes": [
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "货物 k 必须整体运输的需求量": {
+        "id": "d",
+        "axes": [
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "弧的单位运输费用": {
+        "id": "c",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "弧启用时一次性支付的固定费用": {
+        "id": "f",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "弧启用时的可用容量": {
+        "id": "u",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "货物 k 是否采用路径 p 的零一状态": {
+        "id": "x",
+        "axes": [
+          "K",
+          "P"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "有向弧是否启用的零一状态": {
+        "id": "y",
+        "axes": [
+          "A"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      }
+    },
+    "tex": "9444bda3cc01af2c922d24a3c56f212db5c5699fb7a28bcf337e919b3c787b84",
+    "lean": "7c6c956cb0b08a2556bc464662b866070bacc687e38d289cd551c91c80a120e8",
+    "contract": "8894d8d7dd4762faa14bf77f8f1f166715b313a555969ec69059270d53369daf"
+  },
+  "P0029": {
+    "axes": {
+      "全部物品集合": "I",
+      "候选箱子集合": "J",
+      "有限联合尺寸场景集合": "Omega"
+    },
+    "fields": {
+      "联合尺寸场景的概率": {
+        "id": "p",
+        "axes": [
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各物品在各联合场景下的实际尺寸": {
+        "id": "xi",
+        "axes": [
+          "I",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各候选箱子的容量": {
+        "id": "t",
+        "axes": [
+          "J"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各候选箱子的开箱固定费用": {
+        "id": "ca",
+        "axes": [
+          "J"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各物品分配到各候选箱子的费用": {
+        "id": "cb",
+        "axes": [
+          "I",
+          "J"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "给定的逐箱逐场景有效装载宽限值": {
+        "id": "M",
+        "axes": [
+          "J",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "允许的逐箱容量违约概率": {
+        "id": "epsilon",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "场景揭晓前选定的开箱状态": {
+        "id": "x",
+        "axes": [
+          "J"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "场景揭晓前选定的物品分配状态": {
+        "id": "y",
+        "axes": [
+          "I",
+          "J"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "逐箱逐场景的容量满足证明标记": {
+        "id": "z",
+        "axes": [
+          "J",
+          "Omega"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      }
+    },
+    "tex": "55644ec4e3bc9804828877a00dac0ace39ffff3630e856e03f37a94138d6c652",
+    "lean": "c41927129e022fd4022a345dcc549bb2acea1aac4d9ad8dcf2c33dca7ec431ea",
+    "contract": "39a80a4aaa2c95c5ed7501e83f261e41cdf4fa171e106c8ac9dfc98122cdc681"
+  },
+  "P0198": {
+    "axes": {
+      "有限无向网络的全部顶点": "V",
+      "完整给定的有限候选群组集合，包含所有内部诱导网络直径不超过允许上限的顶点子集": "S"
+    },
+    "fields": {
+      "给定连接关系 E：两个顶点是否相连": {
+        "id": "adjacent",
+        "axes": [
+          "V",
+          "V"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "给定的内部诱导网络直径上限 s": {
+        "id": "diameter_limit",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "给定的顶点与候选群组关联：顶点属于该组时为一，否则为零": {
+        "id": "membership",
+        "axes": [
+          "V",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "候选群组的选用状态：选用为一，不选用为零": {
+        "id": "lambda",
+        "axes": [
+          "S"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      }
+    },
+    "tex": "a22f353f793de0228cb124deb3454456901497c2f57fa52ec130bad8560b8404",
+    "lean": "a15f1a3a972e299f9dd18bf2e02360ff9c783f3ca03c93b9fa4faeaac65a82eb",
+    "contract": "bc733caab921d61013e7d88765faff9a6c1fc3804f59b126ba585fa0334341c2"
+  }
+}

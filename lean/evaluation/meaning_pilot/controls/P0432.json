@@ -1,0 +1,157 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "场景",
+    "集合2": "可选措施",
+    "集合3": "需求组件"
+  },
+  "symbols": [
+    {
+      "id": "X_7",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "组件认可状态",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_5",
+      "axes": [],
+      "meaning": "允许未覆盖概率",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "覆盖贡献系数",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_8",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "场景认可状态",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_6",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "是否选择措施",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_3",
+      "axes": [
+        "集合1",
+        "集合3"
+      ],
+      "meaning": "组件需求标记",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "措施成本",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_4",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "情景概率",
+      "kind": "input",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "最小化措施成本",
+      "kind": "objective",
+      "expr": ["sum", "i", "集合2", ["mul", ["at", "X_2", "i"], ["at", "X_6", "i"]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "场景概率非负",
+      "kind": "input",
+      "expr": ["all", "s", "集合1", ["le", 0, ["at", "X_4", "s"]]]
+    },
+    {
+      "id": "R3",
+      "meaning": "场景认可的概率下限",
+      "kind": "constraint",
+      "expr": ["ge", ["sum", "s", "集合1", ["mul", ["at", "X_4", "s"], ["at", "X_8", "s"]]], ["sub", 1, ["at", "X_5"]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "措施选择为二元",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["binary", ["at", "X_6", "i"]]]
+    },
+    {
+      "id": "R5",
+      "meaning": "场景认可为二元",
+      "kind": "constraint",
+      "expr": ["all", "s", "集合1", ["binary", ["at", "X_8", "s"]]]
+    },
+    {
+      "id": "R6",
+      "meaning": "每个保留场景有非零需求",
+      "kind": "input",
+      "expr": ["all", "s", "集合1", ["some", "j", "集合3", ["eq", ["at", "X_3", "s", "j"], ["bool", true]]]]
+    },
+    {
+      "id": "R7",
+      "meaning": "组件认可为二元",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合3", ["binary", ["at", "X_7", "j"]]]
+    },
+    {
+      "id": "R8",
+      "meaning": "风险参数严格上界",
+      "kind": "input",
+      "expr": ["lt", ["at", "X_5"], 1]
+    },
+    {
+      "id": "R9",
+      "meaning": "风险参数下界",
+      "kind": "input",
+      "expr": ["le", 0, ["at", "X_5"]]
+    },
+    {
+      "id": "R10",
+      "meaning": "场景认可要求组件认可",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合3", ["all", "s", "集合1", ["implies", ["eq", ["at", "X_3", "s", "j"], ["bool", true]], ["le", ["at", "X_8", "s"], ["at", "X_7", "j"]]]]]
+    },
+    {
+      "id": "R11",
+      "meaning": "每个组件的贡献覆盖",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合3", ["le", ["at", "X_7", "j"], ["sum", "i", "集合2", ["mul", ["at", "X_1", "i", "j"], ["at", "X_6", "i"]]]]]
+    },
+    {
+      "id": "R12",
+      "meaning": "场景概率和为一",
+      "kind": "input",
+      "expr": ["eq", ["sum", "s", "集合1", ["at", "X_4", "s"]], 1]
+    }
+  ]
+}

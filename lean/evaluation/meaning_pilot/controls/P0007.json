@@ -1,0 +1,148 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "商品",
+    "集合2": "可行路径",
+    "集合3": "弧"
+  },
+  "symbols": [
+    {
+      "id": "X_2",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "弧单位运输费用",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_3",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "弧启用固定费用",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_6",
+      "axes": [
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "路径经过运输弧",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_5",
+      "axes": [
+        "集合1",
+        "集合2"
+      ],
+      "meaning": "货物允许使用这条路径",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_8",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "运输弧启用状态",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_7",
+      "axes": [
+        "集合1",
+        "集合2"
+      ],
+      "meaning": "货物选择路径的状态",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "货物需求量",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_4",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "运输弧容量",
+      "kind": "input",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "弧单位运输费用非负",
+      "kind": "input",
+      "expr": ["all", "a", "集合3", ["le", 0, ["at", "X_2", "a"]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "可行路径采用状态为二元",
+      "kind": "constraint",
+      "expr": ["all", "k", "集合1", ["all", "r", "集合2", ["implies", ["eq", ["at", "X_5", "k", "r"], ["bool", true]], ["binary", ["at", "X_7", "k", "r"]]]]]
+    },
+    {
+      "id": "R3",
+      "meaning": "弧启用状态为二元",
+      "kind": "constraint",
+      "expr": ["all", "a", "集合3", ["binary", ["at", "X_8", "a"]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "运输弧负荷不能超过启用容量",
+      "kind": "constraint",
+      "expr": ["all", "a", "集合3", ["le", ["sum", "k", "集合1", ["sum", "r", "集合2", ["if", ["eq", ["at", "X_5", "k", "r"], ["bool", true]], ["if", ["eq", ["at", "X_6", "r", "a"], ["bool", true]], ["mul", ["at", "X_1", "k"], ["at", "X_7", "k", "r"]], 0], 0]]], ["mul", ["at", "X_4", "a"], ["at", "X_8", "a"]]]]
+    },
+    {
+      "id": "R5",
+      "meaning": "弧固定费用非负",
+      "kind": "input",
+      "expr": ["all", "a", "集合3", ["le", 0, ["at", "X_3", "a"]]]
+    },
+    {
+      "id": "R6",
+      "meaning": "货物使用的路径与弧启用联动",
+      "kind": "constraint",
+      "expr": ["all", "k", "集合1", ["all", "a", "集合3", ["le", ["sum", "r", "集合2", ["if", ["eq", ["at", "X_5", "k", "r"], ["bool", true]], ["if", ["eq", ["at", "X_6", "r", "a"], ["bool", true]], ["at", "X_7", "k", "r"], 0], 0]], ["at", "X_8", "a"]]]]
+    },
+    {
+      "id": "R7",
+      "meaning": "弧容量非负",
+      "kind": "input",
+      "expr": ["all", "a", "集合3", ["le", 0, ["at", "X_4", "a"]]]
+    },
+    {
+      "id": "R8",
+      "meaning": "每种商品必须走且仅走一条路径",
+      "kind": "constraint",
+      "expr": ["all", "k", "集合1", ["eq", ["sum", "r", "集合2", ["if", ["eq", ["at", "X_5", "k", "r"], ["bool", true]], ["at", "X_7", "k", "r"], 0]], 1]]
+    },
+    {
+      "id": "R9",
+      "meaning": "总运输费用加总固定启用费用",
+      "kind": "objective",
+      "expr": ["add", ["sum", "k", "集合1", ["sum", "r", "集合2", ["if", ["eq", ["at", "X_5", "k", "r"], ["bool", true]], ["mul", ["mul", ["at", "X_1", "k"], ["sum", "a", "集合3", ["if", ["eq", ["at", "X_6", "r", "a"], ["bool", true]], ["at", "X_2", "a"], 0]]], ["at", "X_7", "k", "r"]], 0]]], ["sum", "a", "集合3", ["mul", ["at", "X_3", "a"], ["at", "X_8", "a"]]]]
+    },
+    {
+      "id": "R10",
+      "meaning": "商品需求严格为正",
+      "kind": "input",
+      "expr": ["all", "k", "集合1", ["gt", ["at", "X_1", "k"], 0]]
+    }
+  ]
+}

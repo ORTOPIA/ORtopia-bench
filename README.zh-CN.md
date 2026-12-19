@@ -18,6 +18,17 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 2. 让 LLM 用**抽象语法树**（AST）表示模型的目标函数和约束，注明优化方向、决策变量及各符号和索引的含义。
 3. 评测程序根据题号匹配参考模型，并用 [Lean](lean/) 自动验证 LLM 生成的模型是否为参考模型的有效重构。两个模型的优化方向必须一致，且对任意合法输入，两者能实现的业务决策及其对应的目标值都必须相同。
 
+**本地自动评测** · [下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-206-v1/ORtopia-Lean.zip) · [环境配置和批量评测](lean/README.zh-CN.md)
+
+通用 JSON 整模检查目前覆盖 **206 题**。解压后，在根目录运行以下命令，导出无符号题面和公开字段。将 LLM 生成的 AST 保存为 `model.json`，再用同一题号检查。
+
+```bash
+python3 lean/evaluate.py P0450 --input --lang zh --out input.json
+python3 lean/evaluate.py P0450 model.json --out verdict.json
+```
+
+读取 `verdict.json` 的 `whole` 字段。只有 `equivalent` 表示已证等价，`unknown` 表示未判定。其余 44 题目前使用[重构证书或证明回放](lean/README.zh-CN.md)。
+
 ### 2. 端到端求解实验
 
 1. 将 `problem_description/with_symbols/` 中的**有符号题面**和 `data_instances/` 下选定实例的完整数据交给 LLM，让它编写并运行求解代码，输出**求解代码、解和目标值**。

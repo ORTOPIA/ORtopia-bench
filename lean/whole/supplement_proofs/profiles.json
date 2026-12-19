@@ -1,0 +1,193 @@
+{
+  "P0029": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "装箱，原稿",
+    "reason": "提交的输入公式接受物品尺寸 2、容量 1、M=0。参考接口要求有效 M，这个数无法放宽装入该物品时的容量约束。原稿的字段说明称 M 有效；在确实有效的 M 上，原有条件等价结论继续成立。",
+    "tex": "55644ec4e3bc9804828877a00dac0ace39ffff3630e856e03f37a94138d6c652",
+    "reference": {
+      "Reference.lean": "c41927129e022fd4022a345dcc549bb2acea1aac4d9ad8dcf2c33dca7ec431ea",
+      "Contract.lean": "39a80a4aaa2c95c5ed7501e83f261e41cdf4fa171e106c8ac9dfc98122cdc681"
+    },
+    "proof": "a16a3b3499d743d766dc5f19cda4ac09788674fe36d0c3a33af1c929e864b7b0",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "9692304615bb303b7836d3bf42037f38321259c0496a70faa20ef0be63a16065"
+  },
+  "P0036": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "风险采购",
+    "reason": "参考接口允许采购维数和不确定性维数为零；在零向量空间上给出了满足其全部输入谓词的数据。提交显式要求这两个维数均为正。反例涉及空维边界。",
+    "tex": "230f7a693ef904e3e80e22fdda0259b2669bd3ea19cb8049b9353ed2b101dee2",
+    "reference": {
+      "WholeReference.lean": "cc0b410679a8b9140f63b1a5333b1e4aeab775a6630c39d650e1cc04ac2b6059"
+    },
+    "proof": "7e0fe90c57c53bce368ec2cfe5ded07e3395afce9f412c2757e9f174ee8df1cf",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "aefffebbba809c09dca97baece1e479221dbe4cbea93f7d6f8181bffe8831541"
+  },
+  "P0158": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "长短交路列车时刻表",
+    "reason": "一个区段运行时间取 0 时，输入满足参考接口的全部要求，提交的运行时间域要求严格为正。反例指向参考接口的取值范围。",
+    "tex": "5316e73dc63f79ca90e89e155f9e0cbc6d21f35f458340dfc4725859dda5c104",
+    "reference": {
+      "WholeReference.lean": "c33ba3953e0fb47abd617df9e843ede0ed083972d76ea18b3ed8931ddb22af3b"
+    },
+    "proof": "a64c2767e87b33f2c50e5db27afbd4bf92d782d9d11db9caed31a6fbefcd7739",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "e6df1c7a396bda720f18348b68c3841d1428faa3aad2d75ab5250b3fdc0a09ed"
+  },
+  "P0213": {
+    "verdict": "equivalent",
+    "scope": "whole",
+    "title": "天然气管网",
+    "reason": "在任意物理方案上按流量和压差补出绝对值及带符号乘积，再删除这些辅助量，可以双向恢复压力、提名量、流量与五项成本之和。",
+    "tex": "cdd18df4affe62a2567e19854a2d85b763b8b81d39cc77b5bff6bf2a058a2a12",
+    "reference": {
+      "WholeReference.lean": "70d8a7fa2350ba7a8b1fe70699aaf699744904dec3be7ef8069d91934f62aa8d"
+    },
+    "proof": "5c7ee3236779a0041eedd70c99a22a19ea34758a8c4797203006bf0d84e9385c",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "478779ad0d50bfc9d7970612aec1a880f51b4f03b81e438a33f1a1514e6d9dc1"
+  },
+  "P0364": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "路口信号控制",
+    "reason": "在有向双节点路网上，参考接口允许最短绿灯为 0、最长为 1。提交要求最短绿灯严格为正。该输入已通过参考模型的路网、最短路径和需求记录条件。",
+    "tex": "0b7bd2554620ffa8d6c92f234f9b5993ebf4ecd5bf903d173900ac56a785ce8c",
+    "reference": {
+      "WholeReference.lean": "0dc5810cbb771702db4f63fb184b856fbba65dd57212b6959e8e4073dcee4bb8"
+    },
+    "proof": "0b5f38ca57ec4a5ce3d64f911260340e7ef1cdc8e3e65325e2773553a2e8d8f6",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "96744c1326bd1a987bf86d70b4c7d4f359d6c5beb97755134ba5c9790568331d"
+  },
+  "P0431": {
+    "verdict": "equivalent",
+    "scope": "whole",
+    "title": "诊所预约",
+    "reason": "每一行二元分配恰选一种患者类型。双向转换保留时隙、服务样本、延误和加班风险；相邻时隙有序等价于全序列单调。",
+    "tex": "4aab5bda7d36eeaf236fb6c7d3aca8b50c6ef2fc8b36bac5022d01dbfe698f0f",
+    "reference": {
+      "WholeReference.lean": "d9e07162e9f3d50542feb9d131f6a3bb40e3cb22f44f29295effe8a206184c0c"
+    },
+    "proof": "3d6687f5dc2dc4ea60368b8832ed5fd20c7abd644158bd62fe0d2c971f11db13",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "95a5c4d3e55ee42f8bae318e5e6d09ee19d3be63db25bd26b5757e93e1f6bd7d"
+  },
+  "P0448": {
+    "verdict": "equivalent",
+    "scope": "whole",
+    "title": "订座容量分配",
+    "reason": "把合法状态和动作上的概率表扩为全表，在禁用列填零，反向限制到合法列。分配的收益、资源跨期平衡和独立估值问题的最小化目标均保留。",
+    "tex": "601785461281435f54bef89c93515e4c0c030dd9225887613874fbed7eaee2f2",
+    "reference": {
+      "WholeReference.lean": "abaec186f976cdd76885cf0bf7bdfb69852294a26e2ca9d391c6674e35b4406f"
+    },
+    "proof": "5751a5b38ee8cdd16f91a4cedc6576f23105293520089aa0fb22639d67c97c25",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "6ce874c4e0c97073b3c7decadc26273da207bffa9944c80b0d2a959d872ed8db"
+  },
+  "P0454": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "合约与现货广告",
+    "reason": "参考接口允许收入风险参数取 2，提交要求该参数在 [0,1] 内。这是风险参数的形式范围差异。",
+    "tex": "1aad2975ea71f8c15d35d7b5e7ff4f0d7795b9b517e341a5e49ba6b5c0e5cfda",
+    "reference": {
+      "WholeReference.lean": "c92a6e5c8719363191c9d74665d7f22a1dac9cde9f6a9c8790bfb561d4125a88"
+    },
+    "proof": "559e0e31c839a76b083e70a49c09e11aa70b97d8cb89b6ea0ca2355ba98f1a3d",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "c8fbf1f7bebd8e4ab30094f35ada7fa086b42d2330411cb3ae993dbff231e5a4"
+  },
+  "P0455": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "采购合同与金融套保",
+    "reason": "在三状态、两点有正概率的市场上，参考模型接受预算 −1，提交显式要求预算非负。此反例检验输入合法性，未证明非负预算上的收益有差异。",
+    "tex": "09c462d8720cd851b29382c69152d5a481acc564fd266147bab1773d1cf80b86",
+    "reference": {
+      "WholeReference.lean": "916bc1f52b43a478a16793ae0885c5c4d4edb9fa64374582e8f2e316fb7e21e9"
+    },
+    "proof": "30fbfcdcf5007f6f19203deb698b616b6419f24574f8dd1481ca21e96c835b0f",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "a36d44292cfca8f50bddbb0daef174d78f39e8f18576529bf6f0bf28c928f3e3"
+  },
+  "P0467": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "多类排队控制",
+    "reason": "在三状态不可逆循环环境中，临界负荷等于 1，但计算出的协方差两个交叉项分别为 0 和 −2/3。参考模型拒收，提交对不满足对称性的数据显式指定空控制集。差异在拒收输入与接受后不可行的处理。",
+    "tex": "30b3983eb7d4a79f5af1d20f8ec6d74589f52fe3dfbf9986ddb96cda68ced39c",
+    "reference": {
+      "WholeReference.lean": "0d98399944d5c74c3ccef1c06cfeae0a6998289d0ae8f815d682b6978958ee43",
+      "SelectedModel.lean": "3af2a3181d36fa274d3e766b675508adef27460b05b111135a7df1a4288bd1f1"
+    },
+    "proof": "d0e66742669a484493e58d4fa9729dc349d0eef787fb742c150cb461379fd0ab",
+    "theorems": [
+      "rejected",
+      "cycle",
+      "asymmetric",
+      "coefficientsOK",
+      "certificate"
+    ],
+    "formulation": "c472c524c82cef14e4f9113792adae5143a993200b0481ea31f700a69640b322"
+  },
+  "P0469": {
+    "verdict": "different",
+    "scope": "input-domain",
+    "title": "异常顾客下的商品组合",
+    "reason": "对一个概率为零的首次购买历史，参考接口不检查下一期的异常顾客分布，因此甚至允许“不购买”的概率取 −1。提交要求对每个历史返回合法分布。反例位于不可达历史。",
+    "tex": "c1059b2b980ab1ef86c45e7e15f321b470032ab485c6501999de708aeaae21c5",
+    "reference": {
+      "WholeReference.lean": "72d304f3ebdde2c4b355745fb5a8ac6ba5a8554ee3b66355cf6d5e9b1eab86cd"
+    },
+    "proof": "f694b5ba46603f695fa745dc06414802ad671a1f28b53de1fc8d365e058891c3",
+    "theorems": [
+      "certificate"
+    ],
+    "formulation": "4227dc0f03c17e7f4340cc575eacefbf6abf48ccc782d2c5a87c437844b26409"
+  },
+  "P0472": {
+    "verdict": "different",
+    "scope": "component-theorems",
+    "title": "信息获取与预测合同",
+    "reason": "同一菜单下，精度 3/5 和 1 都使卖方最优，却给生产商不同收益。参考模型允许两种收益，提交固定外部平局选择后只保留一种。本地数学复核连接正态矩、合同与收益，Lean 核验全区间最优点及收益差。",
+    "tex": "47fd9af48a0eea73ae5f3ecc4cfae3f59d6cb2f2b90ed136ef970ed3b50380a3",
+    "reference": {
+      "WholeReference.lean": "d1cdd6d86c63bcb170a3bfa9cf4d40732ad5598d591c6aa10d117e4d418c0602"
+    },
+    "proof": "6313bf96b15602516d8917d1ced0e2a78128adc0e477b022f74fc6aa0d7edb60",
+    "theorems": [
+      "truthful",
+      "originalResponse",
+      "fixedSelectorGap",
+      "distinctProducerValues",
+      "certificate"
+    ],
+    "formulation": "c3cad3f35d33f92b7824de80c9dd203adc7e0563ff0922f6cafca2539fd06061",
+    "analysis": "07b08e4f285b63510d7d6c14af6c5a056cfe4cbc04ef27be8ce4d675be01c77a"
+  }
+}

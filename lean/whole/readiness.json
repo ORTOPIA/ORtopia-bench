@@ -1,0 +1,3038 @@
+[
+  {
+    "problem": "P0001",
+    "title": "Tandem-Clinic-Patient-Appointments_MSOM（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0001/contract",
+    "statement_url": "/v1/problems/P0001/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0004",
+    "title": "Crowdsourced-Last-Mile-Delivery_MSOM（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0004/contract",
+    "statement_url": "/v1/problems/P0004/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0006",
+    "title": "Uncertain-Supply-Demand-Production-Planning_IJOC（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0006/contract",
+    "statement_url": "/v1/problems/P0006/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0007",
+    "title": "Capacitated-Fixed-Charge-Freight-Routing_IJOC（UTD-24）_2010",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0007/contract",
+    "statement_url": "/v1/problems/P0007/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0008",
+    "title": "Diagnostic-Sample-And-Result-Transport_MSOM（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0008/contract",
+    "statement_url": "/v1/problems/P0008/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0009",
+    "title": "Hurricane-Relief-Supply-Planning_MSOM（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0009/contract",
+    "statement_url": "/v1/problems/P0009/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0010",
+    "title": "Courier-Drone-Relay-Delivery_TRB_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0010/contract",
+    "statement_url": "/v1/problems/P0010/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0011",
+    "title": "Electric-Pickup-Delivery-With-Queues_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0011/contract",
+    "statement_url": "/v1/problems/P0011/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0012",
+    "title": "Surgery-And-Recovery-Room-Scheduling_MSOM（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0012/contract",
+    "statement_url": "/v1/problems/P0012/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0013",
+    "title": "Electricity-Market-Generation-And-Storage_IJOC（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0013/contract",
+    "statement_url": "/v1/problems/P0013/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0015",
+    "title": "Day-Ahead-Paratransit-Itinerary-Planning_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0015/contract",
+    "statement_url": "/v1/problems/P0015/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0018",
+    "title": "Opioid-Emergency-Drone-Base-Planning_OR（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0018/contract",
+    "statement_url": "/v1/problems/P0018/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0019",
+    "title": "Real-Time-Ride-Sharing-Matching_StochSys_2020",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0019/contract",
+    "statement_url": "/v1/problems/P0019/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0020",
+    "title": "Car-Resequencing-With-Body-Storage_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0020/contract",
+    "statement_url": "/v1/problems/P0020/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0023",
+    "title": "Patient-Appointments-With-Waiting-Guarantees_MSOM（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0023/contract",
+    "statement_url": "/v1/problems/P0023/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0024",
+    "title": "Food-Aid-Basket-And-Distribution_OR（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0024/contract",
+    "statement_url": "/v1/problems/P0024/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0025",
+    "title": "Multi-Hospital-Anesthesiologist-Staffing_OR（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0025/contract",
+    "statement_url": "/v1/problems/P0025/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0026",
+    "title": "AC-Transmission-Line-Switching_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0026/contract",
+    "statement_url": "/v1/problems/P0026/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0027",
+    "title": "Adoption-Aware-Multimodal-Transit-Design_IJOC（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0027/contract",
+    "statement_url": "/v1/problems/P0027/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0028",
+    "title": "Competitive-Multimodal-Freight-Service-Pricing_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0028/contract",
+    "statement_url": "/v1/problems/P0028/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0029",
+    "title": "Bin-Packing-With-Uncertain-Sizes_IJOC（UTD-24）_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0029/contract",
+    "statement_url": "/v1/problems/P0029/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0030",
+    "title": "Production-Distribution-With-Uncertain-Demand_OR（UTD-24）_2015",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0030/contract",
+    "statement_url": "/v1/problems/P0030/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0034",
+    "title": "Green-Hydrogen-Refueling-Infrastructure_MSOM（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0034/contract",
+    "statement_url": "/v1/problems/P0034/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0035",
+    "title": "Vehicle-To-Grid-Frequency-Regulation_MSOM（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0035/contract",
+    "statement_url": "/v1/problems/P0035/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0036",
+    "title": "Inventory-Procurement-With-Demand-Risk_IJOC（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0036/contract",
+    "statement_url": "/v1/problems/P0036/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0039",
+    "title": "Retail-Drone-Delivery-Network_POM（UTD-24）_2020",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0039/contract",
+    "statement_url": "/v1/problems/P0039/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0041",
+    "title": "Truck-Drone-Multivisit-Pickup-Delivery_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0041/contract",
+    "statement_url": "/v1/problems/P0041/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0044",
+    "title": "Cost-Uncertainty-And-Information-Acquisition_MS（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0044/contract",
+    "statement_url": "/v1/problems/P0044/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0045",
+    "title": "Constrained-Targeted-Marketing-Allocation_MktSci（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0045/contract",
+    "statement_url": "/v1/problems/P0045/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0046",
+    "title": "Disrupted-Flight-And-Aircraft-Recovery_TRB_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0046/contract",
+    "statement_url": "/v1/problems/P0046/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0047",
+    "title": "Dial-A-Ride-With-Passenger-Transfers_TRC_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0047/contract",
+    "statement_url": "/v1/problems/P0047/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0048",
+    "title": "Clustered-Customer-Vehicle-Routing_OR（UTD-24）_2014",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0048/contract",
+    "statement_url": "/v1/problems/P0048/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0049",
+    "title": "Noise-Aware-Quantum-Circuit-Mapping_IJOC（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0049/contract",
+    "statement_url": "/v1/problems/P0049/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0051",
+    "title": "Split-Pickup-Delivery-Routing_IJOC（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0051/contract",
+    "statement_url": "/v1/problems/P0051/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0052",
+    "title": "Electric-Bus-Batteries-And-Charging_TRD_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0052/contract",
+    "statement_url": "/v1/problems/P0052/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0053",
+    "title": "Equitable-Opioid-Treatment-Facility-Funding_MSOM（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0053/contract",
+    "statement_url": "/v1/problems/P0053/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0055",
+    "title": "Electric-Ridesharing-With-Time-Priced-Charging_TRE_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0055/contract",
+    "statement_url": "/v1/problems/P0055/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0056",
+    "title": "Quantum-Control-Under-System-Uncertainty_IJOC（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0056/contract",
+    "statement_url": "/v1/problems/P0056/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0057",
+    "title": "Fuel-Constrained-Generator-Commitment_IJOC（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0057/contract",
+    "statement_url": "/v1/problems/P0057/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0058",
+    "title": "Cloud-Server-Deployment-Under-Uncertainty_MSOM（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0058/contract",
+    "statement_url": "/v1/problems/P0058/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0059",
+    "title": "Stochastic-Matching-With-Impatient-Participants_OR（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0059/contract",
+    "statement_url": "/v1/problems/P0059/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0060",
+    "title": "Scenario-Based-Resource-Allocation_IJOC（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0060/contract",
+    "statement_url": "/v1/problems/P0060/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0062",
+    "title": "Storage-Charging-And-Generation-Scheduling_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0062/contract",
+    "statement_url": "/v1/problems/P0062/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0063",
+    "title": "Capacitated-Freight-Hub-Network-Design_OR（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0063/contract",
+    "statement_url": "/v1/problems/P0063/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0067",
+    "title": "Store-Delivery-Dispatch-And-Routing_MSOM（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0067/contract",
+    "statement_url": "/v1/problems/P0067/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0068",
+    "title": "Bike-Sharing-Rebalancing-Under-Uncertainty_TRB_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0068/contract",
+    "statement_url": "/v1/problems/P0068/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0069",
+    "title": "Multi-Generator-Commitment-And-Reserves_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0069/contract",
+    "statement_url": "/v1/problems/P0069/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0071",
+    "title": "Airport-And-Airspace-Traffic-Scheduling_OR（UTD-24）_1998",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0071/contract",
+    "statement_url": "/v1/problems/P0071/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0072",
+    "title": "Two-Echelon-Truck-Drone-Delivery_TRB_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0072/contract",
+    "statement_url": "/v1/problems/P0072/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0074",
+    "title": "Market-Informed-Robust-Portfolio-Selection_OR（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0074/contract",
+    "statement_url": "/v1/problems/P0074/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0075",
+    "title": "Multiresource-Job-Shop-Scheduling_POM（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0075/contract",
+    "statement_url": "/v1/problems/P0075/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0077",
+    "title": "Transit-Disruption-Passenger-Rerouting_TRB_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0077/contract",
+    "statement_url": "/v1/problems/P0077/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0078",
+    "title": "Security-Constrained-Unit-Commitment_IJOC（UTD-24）_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0078/contract",
+    "statement_url": "/v1/problems/P0078/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0079",
+    "title": "Uncertain-Processing-Time-Job-Scheduling_IJOC（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0079/contract",
+    "statement_url": "/v1/problems/P0079/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0080",
+    "title": "Flight-Precancellation-And-Aircraft-Recovery_TRB_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0080/contract",
+    "statement_url": "/v1/problems/P0080/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0081",
+    "title": "Station-Feeder-Ridesharing-With-Service-Preferences_TRE_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0081/contract",
+    "statement_url": "/v1/problems/P0081/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0082",
+    "title": "Multistage-Resource-Allocation-Under-Uncertainty_OR（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0082/contract",
+    "statement_url": "/v1/problems/P0082/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0084",
+    "title": "Risk-Aware-Vehicle-Routing_MSOM（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0084/contract",
+    "statement_url": "/v1/problems/P0084/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0085",
+    "title": "Truck-Drone-Delivery-With-Stop-Clustering_TRC_2020",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0085/contract",
+    "statement_url": "/v1/problems/P0085/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0087",
+    "title": "Risk-Aware-Operating-Room-Anesthesiologist-Scheduling_OR（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0087/contract",
+    "statement_url": "/v1/problems/P0087/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0092",
+    "title": "Disrupted-Rail-Service-With-Short-Turns_TRB_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0092/contract",
+    "statement_url": "/v1/problems/P0092/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0094",
+    "title": "Multitrip-Collection-With-Depot-Unloading-Queues_TRE_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0094/contract",
+    "statement_url": "/v1/problems/P0094/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0095",
+    "title": "Retail-Assortment-With-Overlapping-Product-Groups_POM（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0095/contract",
+    "statement_url": "/v1/problems/P0095/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0099",
+    "title": "Interpretable-Binary-Classification-Rule-Selection_IJOC（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0099/contract",
+    "statement_url": "/v1/problems/P0099/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0104",
+    "title": "Security-Constrained-AC-Power-Dispatch_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0104/contract",
+    "statement_url": "/v1/problems/P0104/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0110",
+    "title": "Booking-Based-Autonomous-Bus-Scheduling_TRE_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0110/contract",
+    "statement_url": "/v1/problems/P0110/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0111",
+    "title": "Driver-Choice-Ride-Dispatch-Menus_TRB_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0111/contract",
+    "statement_url": "/v1/problems/P0111/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0112",
+    "title": "Microtransit-Routing-With-Synchronized-Transfers_TRE_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0112/contract",
+    "statement_url": "/v1/problems/P0112/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0114",
+    "title": "Electric-Bus-Dispatch-And-Terminal-Charging_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0114/contract",
+    "statement_url": "/v1/problems/P0114/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0115",
+    "title": "Ridesharing-Pricing-And-Driver-Compensation_TRC_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0115/contract",
+    "statement_url": "/v1/problems/P0115/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0122",
+    "title": "Capacitated-Single-Depot-Vehicle-Routing_IJOC（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0122/contract",
+    "statement_url": "/v1/problems/P0122/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0123",
+    "title": "Fixed-Route-And-Demand-Responsive-Transit_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0123/contract",
+    "statement_url": "/v1/problems/P0123/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0124",
+    "title": "Electric-Bus-Scheduling-And-Charger-Planning_TRC_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0124/contract",
+    "statement_url": "/v1/problems/P0124/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0145",
+    "title": "Truck-Drone-Delivery-With-Service-Rejection_TRE_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0145/contract",
+    "statement_url": "/v1/problems/P0145/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0148",
+    "title": "Electric-Bus-Charging-With-Battery-Degradation_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0148/contract",
+    "statement_url": "/v1/problems/P0148/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0151",
+    "title": "Train-Platoon-And-Fleet-Scheduling_TRB_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0151/contract",
+    "statement_url": "/v1/problems/P0151/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0152",
+    "title": "Electric-Demand-Responsive-Transit-Routing_TRD_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0152/contract",
+    "statement_url": "/v1/problems/P0152/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0154",
+    "title": "Commuter-Metro-Train-Scheduling_TRC_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0154/contract",
+    "statement_url": "/v1/problems/P0154/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0158",
+    "title": "Full-And-Short-Route-Rail-Timetabling_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0158/contract",
+    "statement_url": "/v1/problems/P0158/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0159",
+    "title": "Fast-Charging-Bus-Fleet-Electrification_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0159/contract",
+    "statement_url": "/v1/problems/P0159/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0160",
+    "title": "Energy-Efficient-Electric-Fleet-Routing_TRE_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0160/contract",
+    "statement_url": "/v1/problems/P0160/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0161",
+    "title": "Shared-Urban-Air-Mobility-Scheduling_TRE_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0161/contract",
+    "statement_url": "/v1/problems/P0161/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0163",
+    "title": "Electric-Truck-Port-Drayage-And-Charging_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0163/contract",
+    "statement_url": "/v1/problems/P0163/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0164",
+    "title": "Drone-Relay-Charging-Network-Design_TRC_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0164/contract",
+    "statement_url": "/v1/problems/P0164/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0165",
+    "title": "Resilient-Power-And-Communication-Expansion_IJOC（UTD-24）_2020",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0165/contract",
+    "statement_url": "/v1/problems/P0165/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0167",
+    "title": "Wind-Storage-And-Thermal-Generation-Scheduling_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0167/contract",
+    "statement_url": "/v1/problems/P0167/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0168",
+    "title": "Adaptive-Unit-Commitment-Under-Uncertain-Demand_OR（UTD-24）_2016",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0168/contract",
+    "statement_url": "/v1/problems/P0168/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0169",
+    "title": "Electricity-Trading-And-Generation-Portfolio_OR（UTD-24）_2006",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0169/contract",
+    "statement_url": "/v1/problems/P0169/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0172",
+    "title": "Veterans-HIV-Screening-And-Care-Planning_OR（UTD-24）_2015",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0172/contract",
+    "statement_url": "/v1/problems/P0172/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0173",
+    "title": "Electric-Bus-Solar-And-Storage-Planning_TRD_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0173/contract",
+    "statement_url": "/v1/problems/P0173/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0174",
+    "title": "Robot-And-Picker-Warehouse-Coordination_TS_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0174/contract",
+    "statement_url": "/v1/problems/P0174/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0176",
+    "title": "AC-Power-Flow-And-Generation-Dispatch_IJOC（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0176/contract",
+    "statement_url": "/v1/problems/P0176/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0177",
+    "title": "Truck-And-Robot-Delivery-Coordination_TRE_2020",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0177/contract",
+    "statement_url": "/v1/problems/P0177/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0179",
+    "title": "Aircraft-Recovery-With-Cruise-Speed-Control_OR（UTD-24）_2014",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0179/contract",
+    "statement_url": "/v1/problems/P0179/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0181",
+    "title": "Surgery-Scheduling-With-Expected-Overtime-Costs_OR（UTD-24）_2017",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0181/contract",
+    "statement_url": "/v1/problems/P0181/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0182",
+    "title": "Plug-In-Hybrid-Delivery-Routing_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0182/contract",
+    "statement_url": "/v1/problems/P0182/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0183",
+    "title": "Automotive-Inbound-Deliveries-And-Container-Returns_TRE_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0183/contract",
+    "statement_url": "/v1/problems/P0183/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0184",
+    "title": "Supply-Chain-Expansion-Capacity-And-Pricing_TRE_2015",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0184/contract",
+    "statement_url": "/v1/problems/P0184/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0189",
+    "title": "Truck-Supported-Drone-Delivery-Scheduling_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0189/contract",
+    "statement_url": "/v1/problems/P0189/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0190",
+    "title": "Mixed-Traffic-Intersection-And-Lane-Coordination_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0190/contract",
+    "statement_url": "/v1/problems/P0190/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0191",
+    "title": "Truck-Multi-Drone-Delivery_TRE_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0191/contract",
+    "statement_url": "/v1/problems/P0191/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0193",
+    "title": "Shared-Trip-Parcel-Delivery_TRE_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0193/contract",
+    "statement_url": "/v1/problems/P0193/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0195",
+    "title": "Rail-Express-Capacity-Planning_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0195/contract",
+    "statement_url": "/v1/problems/P0195/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0197",
+    "title": "Nonconvex-Quadratic-Planning_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0197/contract",
+    "statement_url": "/v1/problems/P0197/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0198",
+    "title": "Low-Diameter-Network-Clustering_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0198/contract",
+    "statement_url": "/v1/problems/P0198/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0199",
+    "title": "Resilient-Intermodal-Freight-Planning_TRE_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0199/contract",
+    "statement_url": "/v1/problems/P0199/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0201",
+    "title": "Wildfire-Aware-Transmission-Switching_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0201/contract",
+    "statement_url": "/v1/problems/P0201/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0202",
+    "title": "Two-Story-Container-Port-Planning_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0202/contract",
+    "statement_url": "/v1/problems/P0202/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0204",
+    "title": "Green-Berth-And-Crane-Scheduling_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0204/contract",
+    "statement_url": "/v1/problems/P0204/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0206",
+    "title": "Berth-Crane-Worker-Truck-Scheduling_TRE_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0206/contract",
+    "statement_url": "/v1/problems/P0206/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0208",
+    "title": "Drinking-Water-Pump-Scheduling_IJOC（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0208/contract",
+    "statement_url": "/v1/problems/P0208/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0209",
+    "title": "Zonal-Power-Market-Clearing_OR（UTD-24）_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0209/contract",
+    "statement_url": "/v1/problems/P0209/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0210",
+    "title": "Power-Dispatch-With-Outage-Recourse_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0210/contract",
+    "statement_url": "/v1/problems/P0210/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0213",
+    "title": "Gas-Network-Flow-Planning_IJOC（UTD-24）_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0213/contract",
+    "statement_url": "/v1/problems/P0213/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0214",
+    "title": "Power-System-Maintenance-Scheduling_IJOC（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0214/contract",
+    "statement_url": "/v1/problems/P0214/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0215",
+    "title": "Multi-Period-Mine-Port-Planning_MS（UTD-24）_2016",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0215/contract",
+    "statement_url": "/v1/problems/P0215/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0270",
+    "title": "Flexible-Shuttle-Bus-Scheduling_TRC_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0270/contract",
+    "statement_url": "/v1/problems/P0270/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0274",
+    "title": "Electric-Bus-Trip-Scheduling_TRC_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0274/contract",
+    "statement_url": "/v1/problems/P0274/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0278",
+    "title": "Dynamic-LIFO-Pickup-Delivery_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0278/contract",
+    "statement_url": "/v1/problems/P0278/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0279",
+    "title": "Public-Transit-Parcel-Delivery_TRB_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0279/contract",
+    "statement_url": "/v1/problems/P0279/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0310",
+    "title": "Urgent-Relief-Supply-Allocation_TRE_2007",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0310/contract",
+    "statement_url": "/v1/problems/P0310/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0322",
+    "title": "Relief-Delivery-And-Casualty-Evacuation_TRE_2012",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0322/contract",
+    "statement_url": "/v1/problems/P0322/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0331",
+    "title": "Locker-Delivery-With-Occasional-Couriers_TRE_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0331/contract",
+    "statement_url": "/v1/problems/P0331/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0347",
+    "title": "Robot-Van-Parcel-Allocation_TRE_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0347/contract",
+    "statement_url": "/v1/problems/P0347/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0348",
+    "title": "Electric-Bus-Charging-Scheduling_TRE_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0348/contract",
+    "statement_url": "/v1/problems/P0348/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0353",
+    "title": "Multi-Mode-Rail-Express-Planning_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0353/contract",
+    "statement_url": "/v1/problems/P0353/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0360",
+    "title": "Metro-Scheduling-With-Energy-Storage_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0360/contract",
+    "statement_url": "/v1/problems/P0360/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0363",
+    "title": "Electric-Delivery-Charging-Discharging_TRC_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0363/contract",
+    "statement_url": "/v1/problems/P0363/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0364",
+    "title": "Cooperative-Traffic-Signal-Control_TRC_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0364/contract",
+    "statement_url": "/v1/problems/P0364/statement",
+    "missing": [],
+    "reference_scope": "对已记录的需求与策略随机数轨迹评分。需求的泊松率、目的地均匀标记与最短路径均显式定义；实测轨迹的随机独立性属于采样协议。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0408",
+    "title": "Locker-Drone-Delivery-Repositioning_TRB_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0408/contract",
+    "statement_url": "/v1/problems/P0408/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0409",
+    "title": "Metro-Fleet-Timetable-Planning_TRB_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0409/contract",
+    "statement_url": "/v1/problems/P0409/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0411",
+    "title": "Air-Cargo-Path-Allocation_TRB_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0411/contract",
+    "statement_url": "/v1/problems/P0411/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0412",
+    "title": "Passenger-Demand-Rail-Timetabling_TRB_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0412/contract",
+    "statement_url": "/v1/problems/P0412/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0414",
+    "title": "Facility-Or-Route-Service_TRB_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0414/contract",
+    "statement_url": "/v1/problems/P0414/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0415",
+    "title": "Time-Dependent-Pickup-Delivery_TRB_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0415/contract",
+    "statement_url": "/v1/problems/P0415/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0416",
+    "title": "Extra-Freight-Train-Scheduling_TRB_2010",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0416/contract",
+    "statement_url": "/v1/problems/P0416/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0427",
+    "title": "Representative-Scenario-Selection_MSOM（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0427/contract",
+    "statement_url": "/v1/problems/P0427/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0429",
+    "title": "Cycling-Network-Accessibility-Design_MSOM（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0429/contract",
+    "statement_url": "/v1/problems/P0429/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0431",
+    "title": "Risk-Sensitive-Clinic-Appointments_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0431/contract",
+    "statement_url": "/v1/problems/P0431/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0432",
+    "title": "Probabilistic-Service-Coverage_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0432/contract",
+    "statement_url": "/v1/problems/P0432/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0433",
+    "title": "Delivery-Route-Selection_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0433/contract",
+    "statement_url": "/v1/problems/P0433/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0435",
+    "title": "Color-Constrained-Network-Grouping_IJOC（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0435/contract",
+    "statement_url": "/v1/problems/P0435/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0436",
+    "title": "Distribution-Grid-Storage-And-Recovery_IJOC（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0436/contract",
+    "statement_url": "/v1/problems/P0436/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0437",
+    "title": "Combination-Chemotherapy-Dose-Scheduling_IJOC（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0437/contract",
+    "statement_url": "/v1/problems/P0437/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0438",
+    "title": "AC-Grid-Contingency-Dispatch_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0438/contract",
+    "statement_url": "/v1/problems/P0438/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0439",
+    "title": "AC-Grid-Regional-Contingency-Response_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0439/contract",
+    "statement_url": "/v1/problems/P0439/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0440",
+    "title": "Trade-Credit-And-Inventory-Financing_MS（UTD-24）_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0440/contract",
+    "statement_url": "/v1/problems/P0440/statement",
+    "missing": [],
+    "reference_scope": "采用无符号题面指定的正成本和均匀需求分布，比较供应商合同与零售商响应。",
+    "source_domain_restricted": true,
+    "reference_note": "参考公式允许一般 IFR 需求，无符号题面限定均匀需求；此外零本金处的贷款定价未定义。"
+  },
+  {
+    "problem": "P0441",
+    "title": "Purchase-Subsidies-And-Retail-Pricing_POM（UTD-24）_2017",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0441/contract",
+    "statement_url": "/v1/problems/P0441/statement",
+    "missing": [],
+    "reference_scope": "需求分布为给定仿射端点的均匀分布，企业的分销数量没有额外上界。",
+    "source_domain_restricted": true,
+    "reference_note": "当生产补贴高于成本、产量没有上限时，利润随产量增加；文中另一处写最优反应与补贴无关。"
+  },
+  {
+    "problem": "P0442",
+    "title": "Mixed-Traffic-Speed-And-Spacing-Control_TRC_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0442/contract",
+    "statement_url": "/v1/problems/P0442/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0443",
+    "title": "Shipper-Choice-Freight-Network-Pricing_TRE_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0443/contract",
+    "statement_url": "/v1/problems/P0443/statement",
+    "missing": [],
+    "reference_scope": "采用题面给出的最终混合整数模型，逐服务和车辆类型配对频次数位，并使用该模型的整数货量及竞争方案下标。",
+    "source_domain_restricted": true,
+    "reference_note": "式 (19) 的载货频次按同一服务计；可用运力、港口索引与零运费边界仍有未定义的量。"
+  },
+  {
+    "problem": "P0444",
+    "title": "Multitype-Fleet-Dispatch-And-Repositioning_IJOC（UTD-24）_2006",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0444/contract",
+    "statement_url": "/v1/problems/P0444/statement",
+    "missing": [],
+    "reference_scope": "采用滚动在途车辆状态、可解释的初始到达，以及有限个正有理概率情景。",
+    "source_domain_restricted": true,
+    "reference_note": "车辆到达时点有三种下标范围，跨过时域端点时缺少补零规则。"
+  },
+  {
+    "problem": "P0445",
+    "title": "Deadline-Constrained-Dynamic-Inventory-Pricing_MS（UTD-24）_1994",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0445/contract",
+    "statement_url": "/v1/problems/P0445/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0446",
+    "title": "Airline-Network-Booking-Acceptance_MS（UTD-24）_1998",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0446/contract",
+    "statement_url": "/v1/problems/P0446/statement",
+    "missing": [],
+    "reference_scope": "采用题面规定的信息时域和均匀票价概率律，舱位为整数，航段和旅程数均为正。",
+    "source_domain_restricted": true,
+    "reference_note": "历史信息集的求和上界 T 未定义，策略能够观察的起始时期不唯一。"
+  },
+  {
+    "problem": "P0447",
+    "title": "Single-Leg-Airfare-Offer-Selection_MS（UTD-24）_2004",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0447/contract",
+    "statement_url": "/v1/problems/P0447/statement",
+    "missing": [],
+    "reference_scope": "采用无符号题面给出的零收入边界。产品数严格为正，任意有限期数、库存、票价和合法购买概率均可比较。保留另一套允许改变角点的条件证明。",
+    "source_domain_restricted": true,
+    "reference_note": "参考 LaTeX 刻意保留 V₀(0) 的边界空缺，无符号中文题面明确其为零。最后一期、最后一个座位的递推会读取该值。"
+  },
+  {
+    "problem": "P0448",
+    "title": "Time-Dependent-Booking-Capacity-Allocation_OR（UTD-24）_2007",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0448/contract",
+    "statement_url": "/v1/problems/P0448/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0449",
+    "title": "Freight-Dispatch-Repositioning-And-Emergency-Outsourcing_OR（UTD-24）_2007",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0449/contract",
+    "statement_url": "/v1/problems/P0449/statement",
+    "missing": [],
+    "reference_scope": "终端延续斜率由输入给出，比较有限费用方案，保留每个阶段的可达方案、费用与整期策略评价。",
+    "source_domain_restricted": true,
+    "reference_note": "最后一期的决策目标读取下一期近似价值，原模型未给终端斜率。"
+  },
+  {
+    "problem": "P0450",
+    "title": "Choice-Aware-Airline-Network-Revenue-Management_TS_2009",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0450/contract",
+    "statement_url": "/v1/problems/P0450/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0451",
+    "title": "Shared-Automated-Electric-Vehicle-Dispatch_TRE_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1",
+      "formula-meaning-1"
+    ],
+    "contract_url": "/v1/problems/P0451/contract",
+    "statement_url": "/v1/problems/P0451/statement",
+    "missing": [],
+    "reference_scope": "每个时段给出完整的车辆—客户费用表。仅给出部分弧的费用时，还需规定其余弧能否选择。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0452",
+    "title": "Home-Care-Referral-And-Visit-Scheduling_TS_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0452/contract",
+    "statement_url": "/v1/problems/P0452/statement",
+    "missing": [],
+    "reference_scope": "每日列采用无符号题面的完整日安排，包含实际选择的巡回时间，并以该时间核算费用。",
+    "source_domain_restricted": true,
+    "reference_note": "同一状态与显式行动可以取不同的工时变量 q，线性规划把这列的成本写成单值，需确定列是否包含 q。"
+  },
+  {
+    "problem": "P0453",
+    "title": "Finite-Horizon-Resource-Budget-Allocation_MS（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0453/contract",
+    "statement_url": "/v1/problems/P0453/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0454",
+    "title": "Guaranteed-And-Spot-Advertising-Allocation_OR（UTD-24）_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0454/contract",
+    "statement_url": "/v1/problems/P0454/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0455",
+    "title": "Supply-Contract-Pricing-And-Financial-Hedging_OR（UTD-24）_2009",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0455/contract",
+    "statement_url": "/v1/problems/P0455/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0456",
+    "title": "Distributionally-Robust-Supply-Chain-Profit-Sharing_OR（UTD-24）_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0456/contract",
+    "statement_url": "/v1/problems/P0456/statement",
+    "missing": [],
+    "reference_scope": "采用发布实例中需求方差为正、相关分母有定义且批发价格响应唯一的范围。",
+    "source_domain_restricted": true,
+    "reference_note": "目标在闭区间端点可出现零分母，参考文档没有给出端点延拓。"
+  },
+  {
+    "problem": "P0457",
+    "title": "Martingale-Demand-Inventory-Replenishment_MOR_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0457/contract",
+    "statement_url": "/v1/problems/P0457/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0458",
+    "title": "Budget-Constrained-Online-Probing-And-Allocation_OR（UTD-24）_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0458/contract",
+    "statement_url": "/v1/problems/P0458/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0459",
+    "title": "Stochastic-Request-Acceptance-And-Vehicle-Routing_TS_2019",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0459/contract",
+    "statement_url": "/v1/problems/P0459/statement",
+    "missing": [],
+    "reference_scope": "发布实例约定等待时保留全部已接受任务，空车首次返回仓库或在空仓等至截止时终止。",
+    "source_domain_restricted": true,
+    "reference_note": "等待动作的等式两侧都用了当前期，无法据此确定下一期的待服务客户集合。"
+  },
+  {
+    "problem": "P0460",
+    "title": "Dynamic-Less-Than-Truckload-Freight-Dispatch_TS_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0460/contract",
+    "statement_url": "/v1/problems/P0460/statement",
+    "missing": [],
+    "reference_scope": "采用发布题面的完整可用物理调度目录、有限闭合状态集和到达目的地即退库的规则。",
+    "source_domain_restricted": true,
+    "reference_note": "状态量仅对 i≠d 定义，守恒式却对 i=d 取值。"
+  },
+  {
+    "problem": "P0461",
+    "title": "Ghost-Kitchen-Meal-Preparation-And-Delivery_TS_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0461/contract",
+    "statement_url": "/v1/problems/P0461/statement",
+    "missing": [],
+    "reference_scope": "两次调度波次，每单遵循自身的备妥时点和截单时点，保留历史开工安排，使用原式给出的延误成本。",
+    "source_domain_restricted": true,
+    "reference_note": "若干状态或行动引用的下标越出原定义域，且条件 A4 的作用范围未定。"
+  },
+  {
+    "problem": "P0462",
+    "title": "Fair-Vehicle-Routing-With-Partial-Deliveries_TS_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "conditional",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0462/contract",
+    "statement_url": "/v1/problems/P0462/statement",
+    "missing": [],
+    "conventions": [
+      "divisible",
+      "wholeUnits"
+    ],
+    "reference_scope": "顾客数为正，容量非负，目标服务率属于 [0,1]，需求服从标准中的正整数分布。",
+    "reference_note": "原文没有指定路线递推中的配送量和剩余容量取值域。整数和连续分配可改变可行路线集合。"
+  },
+  {
+    "problem": "P0463",
+    "title": "Chance-Constrained-Two-Echelon-Delivery_TS_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0463/contract",
+    "statement_url": "/v1/problems/P0463/statement",
+    "missing": [],
+    "reference_scope": "发布实例要求各种自由下标解释给出相同的整数车辆下界，使用逐单位扫描可达的实例。",
+    "source_domain_restricted": true,
+    "reference_note": "车辆数下界对 i 求和却使用自由下标 c，不同解释可能改变最低车数。"
+  },
+  {
+    "problem": "P0464",
+    "title": "Disaster-Relief-Warehouse-And-Inventory-Prepositioning_TRC_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0464/contract",
+    "statement_url": "/v1/problems/P0464/statement",
+    "missing": [],
+    "reference_scope": "采用无符号题面明确的大括号和分级容量项，路段名义容量只计一次；二进制变量与有界变量的乘积用文中的双端界。",
+    "source_domain_restricted": true,
+    "reference_note": "式 (9a) 的求和括号缺失，不同闭合位置会改变目标系数。"
+  },
+  {
+    "problem": "P0465",
+    "title": "Dynamic-Retail-Pricing-And-Replenishment-With-Unknown-Demand_MS（UTD-24）_2022",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0465/contract",
+    "statement_url": "/v1/problems/P0465/statement",
+    "missing": [],
+    "reference_scope": "覆盖发布题面的连续均匀需求及有限期、重复周期和共有经营规则的成本收益。无历史误差时使用原印刷算法的第一步仍需另定初始化。",
+    "source_domain_restricted": true,
+    "reference_note": "第一个决策没有历史样本，经验分布公式分母为零，缺少初始化。"
+  },
+  {
+    "problem": "P0466",
+    "title": "Single-Item-Dynamic-Pricing-With-Finite-Inventory_OR（UTD-24）_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0466/contract",
+    "statement_url": "/v1/problems/P0466/statement",
+    "missing": [],
+    "reference_scope": "比较有界价格支持、支撑内正密度的发布分布（包括均匀分布）；按库存递推收益上确界。无界价格端点的延拓另计。",
+    "source_domain_restricted": true,
+    "reference_note": "零成交概率与无上界价格分布同时出现时，收益公式含有未规定的 0 乘以无穷。"
+  },
+  {
+    "problem": "P0467",
+    "title": "Markov-Modulated-Multiclass-Queue-Control_StochSys_2019",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0467/contract",
+    "statement_url": "/v1/problems/P0467/statement",
+    "missing": [],
+    "reference_scope": "使用满足布朗运动定义且协方差对称的输入，比较许可控制、受控状态演化和长期成本。印刷表达式不能给出合法协方差的输入另列。",
+    "source_domain_restricted": true,
+    "reference_note": "对一般非可逆环境链，印刷公式可能产生非对称矩阵，不能作为 Brownian 噪声的协方差。"
+  },
+  {
+    "problem": "P0468",
+    "title": "Payoff-Learning-And-Routing-In-Skill-Based-Queues_StochSys_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0468/contract",
+    "statement_url": "/v1/problems/P0468/statement",
+    "missing": [],
+    "reference_scope": "采用发布的 2 至 4 阶完全兼容方形网络。两种指定策略都必须由实际完服率达到线性规划收益上界，队长极限和逐时工作量两项要求仅用于发布的另一种不重分配策略。",
+    "source_domain_restricted": true,
+    "reference_note": "长期平均目标引用 t，但没有选择固定评估时点、极限或上下极限。"
+  },
+  {
+    "problem": "P0469",
+    "title": "Dynamic-Assortment-Selection-With-Outlier-Customers_OR（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0469/contract",
+    "statement_url": "/v1/problems/P0469/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0470",
+    "title": "Multi-Visit-Truck-Drone-Routing-With-Soft-Time-Windows_TRB_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0470/contract",
+    "statement_url": "/v1/problems/P0470/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0471",
+    "title": "Retailer-Forecasting-Rebates-And-Returns_MS（UTD-24）_2009",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0471/contract",
+    "statement_url": "/v1/problems/P0471/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0472",
+    "title": "Information-Acquisition-And-Forecast-Based-Contracts_MS（UTD-24）_2016",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0472/contract",
+    "statement_url": "/v1/problems/P0472/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0473",
+    "title": "Green-Technology-Consumer-Subsidies_MS（UTD-24）_2016",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0473/contract",
+    "statement_url": "/v1/problems/P0473/statement",
+    "missing": [],
+    "reference_scope": "采用题面完整数值实例。成本与销售目标均为 3，需求为 8−2(p−r) 加上 [−1,1] 均匀扰动，0≤p≤r+3.5，产量非负。",
+    "source_domain_restricted": true,
+    "reference_note": "式 (1) 没有列出产量域，数值题面要求非负产量。若当成任意实数，在标价为零时负产量使利润无上界。"
+  },
+  {
+    "problem": "P0474",
+    "title": "Manufacturer-Sales-Agency-With-Asymmetric-Information_MSOM（UTD-24）_2014",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0474/contract",
+    "statement_url": "/v1/problems/P0474/statement",
+    "missing": [],
+    "reference_scope": "采用第 30 页的包络式，佣金的下尾积分和制造商利润积分均为有限实数。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0475",
+    "title": "Multi-Manufacturer-And-Retailer-Supply-Chain-Competition_OR（UTD-24）_2011",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0475/contract",
+    "statement_url": "/v1/problems/P0475/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0476",
+    "title": "Chance-Constrained-Public-Transport-Trajectory-Planning_TRB_2020",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0476/contract",
+    "statement_url": "/v1/problems/P0476/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0477",
+    "title": "Predictive-Eco-Driving-On-Signalized-Arterials_TRB_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0477/contract",
+    "statement_url": "/v1/problems/P0477/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0478",
+    "title": "Condition-Based-Railway-Infrastructure-Maintenance_TRC_2017",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0478/contract",
+    "statement_url": "/v1/problems/P0478/statement",
+    "missing": [],
+    "reference_scope": "按发布实例的三层维护计划评分，每构件至多更新一次，各构件的快慢模式独立且整段持续。时窗数与时段数一致，包含两时窗三作业区间的发布配置和追加工时后的重算。",
+    "source_domain_restricted": true,
+    "reference_note": "同一构件的两类干预可以舍入到同一时段，但没有冲突处理规定；另有超出时段数量的索引。"
+  },
+  {
+    "problem": "P0479",
+    "title": "Human-Autonomous-Mixed-Platoon-Predictive-Control_TRC_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0479/contract",
+    "statement_url": "/v1/problems/P0479/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0480",
+    "title": "Koopman-Robust-Predictive-Control-For-Mixed-Platoons_TRC_2026",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0480/contract",
+    "statement_url": "/v1/problems/P0480/statement",
+    "missing": [],
+    "reference_scope": "采用发布实例的离线识别模型所导出的区间递推。物理坐标数随车数变化，初始提升由实测状态确定，阶段约束检验整个区间盒。任意离线数据重新识别矩阵不在本标准的范围内。",
+    "source_domain_restricted": true,
+    "reference_note": "只有物理状态的初始可达集被定义，递推第一步读取的提升状态初始集缺失。"
+  },
+  {
+    "problem": "P0481",
+    "title": "Electric-Bus-Charging-And-Power-Flexibility_TRE_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0481/contract",
+    "statement_url": "/v1/problems/P0481/statement",
+    "missing": [],
+    "reference_scope": "使用题面选定的采购与运营分别计价的物理版本，在已确定的第一阶段最优排班上比较第二阶段。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0482",
+    "title": "Distributed-Predictive-Control-And-Platoon-String-Stability_TRE_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0482/contract",
+    "statement_url": "/v1/problems/P0482/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0483",
+    "title": "Hybrid-Adaptive-Pickup-And-Delivery-Control_TS_2009",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0483/contract",
+    "statement_url": "/v1/problems/P0483/statement",
+    "missing": [],
+    "reference_scope": "匀速直线路段、停站时间为零，所有可选策略均不触发未指定的超载罚函数。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0484",
+    "title": "Evolutionary-Dynamic-Pickup-And-Delivery-Control_TS_2015",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0484/contract",
+    "statement_url": "/v1/problems/P0484/statement",
+    "missing": [],
+    "reference_scope": "任意有限请求树、概率、车数及合法插入次序。服务和转移用时采用发布实例的零值。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0485",
+    "title": "Multiclass-Make-To-Order-Pricing-And-Lead-Times_MS（UTD-24）_2008",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0485/contract",
+    "statement_url": "/v1/problems/P0485/statement",
+    "missing": [],
+    "reference_scope": "采用无符号题面选定的标准布朗运动和一次波动率缩放，交期和经济参数固定。",
+    "source_domain_restricted": true,
+    "reference_note": "同一个布朗噪声既称标准布朗运动，又写成具有给定的非单位瞬时方差，扩散式另外还乘以标准差。"
+  },
+  {
+    "problem": "P0486",
+    "title": "Dynamic-Pricing-With-Financial-Milestones_MS（UTD-24）_2012",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0486/contract",
+    "statement_url": "/v1/problems/P0486/statement",
+    "missing": [],
+    "reference_scope": "采用无符号题面的实物库存口径。库存不足一个单位时停止成交，报价读取历史成交及时间，比较期望收益存在的策略。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0487",
+    "title": "Debt-Constrained-Dynamic-Pricing_MS（UTD-24）_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0487/contract",
+    "statement_url": "/v1/problems/P0487/statement",
+    "missing": [],
+    "reference_scope": "执行末期销售后再核算终端股东收益，涵盖初始库存为正、初始债务非负的子域，允许经营过程中售罄。",
+    "source_domain_restricted": true,
+    "reference_note": "直接收入公式读取末期之后的库存，但库存递推少一期。Bellman 式包含最后一次出售。采用哪一个模型定义关系到同一策略的收益。"
+  },
+  {
+    "problem": "P0488",
+    "title": "Lost-Sales-Inventory-With-Uncertain-Supply_MS（UTD-24）_2024",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0488/contract",
+    "statement_url": "/v1/problems/P0488/statement",
+    "missing": [],
+    "reference_scope": "比较发布实例中的独立同分布离散供给容量，容量的取值及概率显式给出。连续容量分布超出这份标准的覆盖范围。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0489",
+    "title": "Inventory-Management-With-Periodic-And-Controlled-Resets_MSOM（UTD-24）_2025",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0489/contract",
+    "statement_url": "/v1/problems/P0489/statement",
+    "missing": []
+  },
+  {
+    "problem": "P0490",
+    "title": "Lost-Sales-Inventory-With-Long-Lead-Times_MOR_2016",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0490/contract",
+    "statement_url": "/v1/problems/P0490/statement",
+    "missing": [],
+    "reference_scope": "发布实例的提前期为一，独立需求等概率取零或指定正值，第一期以空库存、空管道开始，订货量可为任意非负实数。",
+    "source_domain_restricted": true,
+    "reference_note": "第 0 期给出了初值，递推从第 1 期开始，两期之间缺少连接。同一零订货策略可得到不同期望费用。"
+  },
+  {
+    "problem": "P0491",
+    "title": "Bayesian-Dynamic-Pricing-With-Unknown-Market-Response_OR（UTD-24）_2010",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0491/contract",
+    "statement_url": "/v1/problems/P0491/statement",
+    "missing": [],
+    "reference_scope": "指数愿付价、各正权重 Gamma 分量参数相同。比较无限期、有限实数报价的策略，售罄终止，以扩展实数记录累计折现收入。",
+    "source_domain_restricted": true,
+    "reference_note": "后验混合权重的状态方程与 HJB 算子使用不同的符号和销售概率因子，导致不同的状态演化。"
+  },
+  {
+    "problem": "P0492",
+    "title": "Stochastic-Inventory-Routing-With-Direct-Deliveries_TS_2002",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0492/contract",
+    "statement_url": "/v1/problems/P0492/statement",
+    "missing": [],
+    "reference_scope": "按无符号题面的实例族比较。库存为空或满、每日需求不少于库容，每辆车有逐日工时上限。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0493",
+    "title": "Stochastic-Electric-Vehicle-Fast-Charging-Facility-Deployment_TRE_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0493/contract",
+    "statement_url": "/v1/problems/P0493/statement",
+    "missing": [],
+    "reference_scope": "采用发布的有向环，每个起讫对的路径恰有两条弧、两类正需求，每站至多两台设备，风险档位严格分隔且排队系统稳定。排放采用实数指数。",
+    "source_domain_restricted": true,
+    "reference_note": "下层可行集合引用流量守恒而未给出对应关系，另有需求总量与分车型流量的关系缺失。"
+  },
+  {
+    "problem": "P0494",
+    "title": "Last-Mile-Routing-With-Mobile-Parcel-Lockers_TRE_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0494/contract",
+    "statement_url": "/v1/problems/P0494/statement",
+    "missing": [],
+    "reference_scope": "采用发布实例的任务构造条件。每位客户一个停靠点，每个选中停车点恰好生成一个任务。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0495",
+    "title": "Ridesharing-Dispatch-Repositioning-And-Transit-Transfers_TRE_2019",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0495/contract",
+    "statement_url": "/v1/problems/P0495/statement",
+    "missing": [],
+    "reference_scope": "按发布的两分区有向直线、空闲车辆初态和前三窗口历史，比较派车费用的两种符号及再定位流的两种整域。逐事件重放并核验各阶段的最优性，原文字面分支无定义时记录停止事件。",
+    "source_domain_restricted": true,
+    "reference_note": "启动不足三个历史时段、没有已服务旅客或区内到达率为零时，预测和重心公式没有约定。"
+  },
+  {
+    "problem": "P0496",
+    "title": "Dynamic-Pricing-With-Uncertain-Capacities_MS（UTD-24）_2023",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0496/contract",
+    "statement_url": "/v1/problems/P0496/statement",
+    "missing": [],
+    "reference_scope": "比较定价与后验形成的两阶段完美贝叶斯均衡，采用有限条件期望收益；一阶段的纯价格偏离包括大于 1 的报价。",
+    "source_domain_restricted": true
+  },
+  {
+    "problem": "P0497",
+    "title": "Rich-Vehicle-Routing-With-Stochastic-Demands_TRB_2018",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0497/contract",
+    "statement_url": "/v1/problems/P0497/statement",
+    "missing": [],
+    "reference_scope": "采用发布实例的两日收车边界、具名处置点副本和独立 ±2 的需求误差，分别核算计划、溢出和应急成本。",
+    "source_domain_restricted": true,
+    "reference_note": "规划期末的路径与访问约束读取下一期，下标超出变量定义域，末期后变量没有给值。"
+  },
+  {
+    "problem": "P0498",
+    "title": "Privacy-Preserving-Dynamic-Personalized-Pricing_MS（UTD-24）_2021",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0498/contract",
+    "statement_url": "/v1/problems/P0498/statement",
+    "missing": [],
+    "reference_scope": "发布的标量价无关特征、八分之一顾客信息网格、128 条共同随机轨迹。探索报价在 [0,1] 上连续均匀。给定噪声轨迹后检查历史拟合、上一期发布的统计量、期望与遗憾方差。",
+    "source_domain_restricted": true,
+    "reference_note": "评测版本确定了协方差发布时间，但允许没有初始探索，首次决策所用的第零轮发布仍未定义。"
+  },
+  {
+    "problem": "P0499",
+    "title": "Dynamic-Pricing-With-Gain-Seeking-Reference-Effects_OR（UTD-24）_2016",
+    "mode": "whole-only",
+    "syntax_validation": true,
+    "whole_model_grading": true,
+    "reference_mode": "fixed",
+    "submission_formats": [
+      "whole-model-1"
+    ],
+    "contract_url": "/v1/problems/P0499/contract",
+    "statement_url": "/v1/problems/P0499/statement",
+    "missing": []
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "群组",
+    "集合2": "节点"
+  },
+  "symbols": [
+    {
+      "id": "X_2",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "群组是否选用",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合2",
+        "集合1"
+      ],
+      "meaning": "群组成员关系",
+      "kind": "input",
+      "sort": "bool"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "所选群组数量",
+      "kind": "objective",
+      "expr": ["sum", "g", "集合1", ["at", "X_2", "g"]]
+    },
+    {
+      "id": "R2",
+      "meaning": "每个顶点恰好被一个选中的群组覆盖",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["eq", ["sum", "g", "集合1", ["if", ["eq", ["at", "X_1", "i", "g"], ["bool", true]], ["at", "X_2", "g"], 0]], 1]]
+    },
+    {
+      "id": "R3",
+      "meaning": "群组选用状态为二元",
+      "kind": "constraint",
+      "expr": ["all", "g", "集合1", ["binary", ["at", "X_2", "g"]]]
+    }
+  ]
+}

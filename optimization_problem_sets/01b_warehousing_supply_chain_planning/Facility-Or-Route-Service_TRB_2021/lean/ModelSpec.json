@@ -1,0 +1,39 @@
+{
+"source_notes": ["公式 (SC) 的 (2)–(4)、(6)–(9) 和目标。直接服务域外补零。车辆数均为非负整数且 Q>0，式 (8) 与总车数乘 Q 大于等于域外需求量等价。路径属于给定的可行路径池，成员表由实例提供。"],
+"submission_enabled": true,
+"witnesses": [["(⟨1,1,0⟩ : Parameter)","⟨fun _ _ => true,fun _ _ => false,fun _ _ => false,fun _ _ _ => false,fun _ => 1,fun _ => 0,fun _ => 1,fun _ => 1,fun _ => 0,fun _ _ => 1,1,1,1,1⟩","⟨fun _ => 1,fun _ => 0,fun _ _ => 1,fun _ => 0⟩"]],
+"model": {
+"version": "formula-meaning-1",
+"sense": "min",
+"axes": {"facility":"候选设施集合","customer":"客户集合","route":"可行服务路径集合"},
+"symbols": [
+  {"id":"eligible","meaning":"设施允许直接服务该客户","axes":["facility","customer"],"kind":"input","sort":"bool"},
+  {"id":"visits","meaning":"路径服务该客户","axes":["route","customer"],"kind":"input","sort":"bool"},
+  {"id":"starts","meaning":"路径从该设施发车","axes":["route","facility"],"kind":"input","sort":"bool"},
+  {"id":"linked","meaning":"设施客户对关联的路径成员标记","axes":["facility","customer","route"],"kind":"input","sort":"bool"},
+  {"id":"demand","meaning":"客户需求量","axes":["customer"],"kind":"input","sort":"number"},
+  {"id":"routeLoad","meaning":"路径占用容量","axes":["route"],"kind":"input","sort":"number"},
+  {"id":"capacity","meaning":"设施容量","axes":["facility"],"kind":"input","sort":"number"},
+  {"id":"fixed","meaning":"设施开设费用","axes":["facility"],"kind":"input","sort":"number"},
+  {"id":"routeCost","meaning":"路径行驶费用","axes":["route"],"kind":"input","sort":"number"},
+  {"id":"directCost","meaning":"设施直接服务客户的分配费用","axes":["facility","customer"],"kind":"input","sort":"number"},
+  {"id":"vehicleCap","meaning":"单车载重上限","axes":[],"kind":"input","sort":"number"},
+  {"id":"facilityWeight","meaning":"设施费用权重","axes":[],"kind":"input","sort":"number"},
+  {"id":"routeWeight","meaning":"路径费用权重","axes":[],"kind":"input","sort":"number"},
+  {"id":"assignWeight","meaning":"分配费用权重","axes":[],"kind":"input","sort":"number"},
+  {"id":"opened","meaning":"设施开放数量","axes":["facility"],"kind":"decision","sort":"number"},
+  {"id":"selected","meaning":"路径选择次数","axes":["route"],"kind":"decision","sort":"number"},
+  {"id":"allocation","meaning":"设施直接服务客户的分配数量","axes":["facility","customer"],"kind":"decision","sort":"number"},
+  {"id":"fleet","meaning":"设施出发的车辆数","axes":["facility"],"kind":"decision","sort":"number"}
+],
+"formulas": [
+  {"id":"positiveLoad","meaning":"单车载重上限严格为正","expr":["gt",["at","vehicleCap"],0],"kind":"input"},
+  {"id":"serveOnce","meaning":"每个客户恰好被直接分配或路径服务一次","expr":["all","j","customer",["eq",["add",["sum","i","facility",["if",["eq",["at","eligible","i","j"],["bool",true]],["at","allocation","i","j"],0]],["sum","p","route",["if",["eq",["at","visits","p","j"],["bool",true]],["at","selected","p"],0]]],1]],"kind":"constraint"},
+  {"id":"facilityLimit","meaning":"设施直接服务与路径服务总载荷不超过开放容量","expr":["all","i","facility",["le",["add",["sum","j","customer",["if",["eq",["at","eligible","i","j"],["bool",true]],["mul",["at","demand","j"],["at","allocation","i","j"]],0]],["sum","p","route",["if",["eq",["at","starts","p","i"],["bool",true]],["mul",["at","routeLoad","p"],["at","selected","p"]],0]]],["mul",["at","capacity","i"],["at","opened","i"]]]],"kind":"constraint"},
+  {"id":"allocationLink","meaning":"直接分配只能使用已开放设施","expr":["all","i","facility",["all","j","customer",["implies",["eq",["at","eligible","i","j"],["bool",true]],["le",["at","allocation","i","j"],["at","opened","i"]]]]],"kind":"constraint"},
+  {"id":"routeLink","meaning":"设施客户对的关联路径数不超过设施开放数量","expr":["all","i","facility",["all","j","customer",["le",["sum","p","route",["if",["eq",["at","linked","i","j","p"],["bool",true]],["at","selected","p"],0]],["at","opened","i"]]]],"kind":"constraint"},
+  {"id":"countFleet","meaning":"每个设施发出的路径数等于车辆数","expr":["all","i","facility",["eq",["sum","p","route",["if",["eq",["at","starts","p","i"],["bool",true]],["at","selected","p"],0]],["at","fleet","i"]]],"kind":"constraint"},
+  {"id":"minimumFleet","meaning":"总车数满足范围外需求导出的向上取整下界","expr":["ge",["mul",["sum","i","facility",["at","fleet","i"]],["at","vehicleCap"]],["sum","j","customer",["ifProp",["all","i","facility",["eq",["at","eligible","i","j"],["bool",false]]],["at","demand","j"],0]]],"kind":"constraint"},
+  {"id":"domains","meaning":"设施路径分配车辆均取非负整数并将不存在的分配坐标置零","expr":["and",["all","i","facility",["nat",["at","opened","i"]]],["all","p","route",["nat",["at","selected","p"]]],["all","i","facility",["all","j","customer",["nat",["at","allocation","i","j"]]]],["all","i","facility",["nat",["at","fleet","i"]]],["all","i","facility",["all","j","customer",["implies",["eq",["at","eligible","i","j"],["bool",false]],["eq",["at","allocation","i","j"],0]]]]],"kind":"constraint"},
+  {"id":"totalCost","meaning":"加权设施费用路径费用和直接分配费用之和","expr":["add",["add",["mul",["at","facilityWeight"],["sum","i","facility",["mul",["at","fixed","i"],["at","opened","i"]]]],["mul",["at","routeWeight"],["sum","p","route",["mul",["at","routeCost","p"],["at","selected","p"]]]]],["mul",["at","assignWeight"],["sum","j","customer",["sum","i","facility",["if",["eq",["at","eligible","i","j"],["bool",true]],["mul",["at","directCost","i","j"],["at","allocation","i","j"]],0]]]]],"kind":"objective"}
+]}}

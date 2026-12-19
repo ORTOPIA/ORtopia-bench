@@ -1,0 +1,7 @@
+# Preserve the exact bytes and original line endings of the frozen pilot.
+inputs/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+references/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+candidates/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+proofs/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# This archived source contains an original trailing space.
+references/P0122.tex -whitespace

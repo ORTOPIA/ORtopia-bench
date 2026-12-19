@@ -1,0 +1,203 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "候选箱子",
+    "集合2": "场景",
+    "集合3": "货物"
+  },
+  "symbols": [
+    {
+      "id": "X_3",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "开箱费",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合2",
+        "集合3"
+      ],
+      "meaning": "各件物品在该场景的实际尺寸",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_9",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "是否开箱",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_10",
+      "axes": [
+        "集合1",
+        "集合3"
+      ],
+      "meaning": "物品分配状态",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_4",
+      "axes": [
+        "集合1",
+        "集合3"
+      ],
+      "meaning": "分配费用",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_7",
+      "axes": [],
+      "meaning": "允许违约概率",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_5",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "场景发生概率",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_11",
+      "axes": [
+        "集合1",
+        "集合2"
+      ],
+      "meaning": "逐箱逐场景容量标记",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_8",
+      "axes": [],
+      "meaning": "宽限值有效性声明",
+      "kind": "input",
+      "sort": "prop"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合1"
+      ],
+      "meaning": "各箱容量",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_6",
+      "axes": [
+        "集合1",
+        "集合2"
+      ],
+      "meaning": "装载宽限值",
+      "kind": "input",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "箱容量非负",
+      "kind": "input",
+      "expr": ["all", "j", "集合1", ["le", 0, ["at", "X_2", "j"]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "最小化开箱与分配总费用",
+      "kind": "objective",
+      "expr": ["add", ["sum", "j", "集合1", ["mul", ["at", "X_3", "j"], ["at", "X_9", "j"]]], ["sum", "i", "集合3", ["sum", "j", "集合1", ["mul", ["at", "X_4", "j", "i"], ["at", "X_10", "j", "i"]]]]]
+    },
+    {
+      "id": "R3",
+      "meaning": "逐箱、逐场景的 Big-M 容量约束",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合1", ["all", "s", "集合2", ["le", ["add", ["sum", "i", "集合3", ["mul", ["at", "X_1", "s", "i"], ["at", "X_10", "j", "i"]]], ["mul", ["sub", ["at", "X_6", "j", "s"], ["at", "X_2", "j"]], ["at", "X_11", "j", "s"]]], ["at", "X_6", "j", "s"]]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "逐箱的概率下限",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合1", ["le", ["sub", 1, ["at", "X_7"]], ["sum", "s", "集合2", ["mul", ["at", "X_5", "s"], ["at", "X_11", "j", "s"]]]]]
+    },
+    {
+      "id": "R5",
+      "meaning": "开箱变量为二元",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合1", ["binary", ["at", "X_9", "j"]]]
+    },
+    {
+      "id": "R6",
+      "meaning": "Big-M 有效性声明",
+      "kind": "input",
+      "expr": ["at", "X_8"]
+    },
+    {
+      "id": "R7",
+      "meaning": "场景概率非负",
+      "kind": "input",
+      "expr": ["all", "s", "集合2", ["le", 0, ["at", "X_5", "s"]]]
+    },
+    {
+      "id": "R8",
+      "meaning": "风险参数上界",
+      "kind": "input",
+      "expr": ["le", ["at", "X_7"], 1]
+    },
+    {
+      "id": "R9",
+      "meaning": "场景标记为二元",
+      "kind": "constraint",
+      "expr": ["all", "j", "集合1", ["all", "s", "集合2", ["binary", ["at", "X_11", "j", "s"]]]]
+    },
+    {
+      "id": "R10",
+      "meaning": "分配货物要求开箱",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合3", ["all", "j", "集合1", ["ge", ["at", "X_9", "j"], ["at", "X_10", "j", "i"]]]]
+    },
+    {
+      "id": "R11",
+      "meaning": "货物尺寸非负",
+      "kind": "input",
+      "expr": ["all", "i", "集合3", ["all", "s", "集合2", ["le", 0, ["at", "X_1", "s", "i"]]]]
+    },
+    {
+      "id": "R12",
+      "meaning": "场景概率和为一",
+      "kind": "input",
+      "expr": ["eq", ["sum", "s", "集合2", ["at", "X_5", "s"]], 1]
+    },
+    {
+      "id": "R13",
+      "meaning": "分配变量为二元",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合3", ["all", "j", "集合1", ["binary", ["at", "X_10", "j", "i"]]]]
+    },
+    {
+      "id": "R14",
+      "meaning": "每件物品必须且只能分给一个箱子",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合3", ["eq", ["sum", "j", "集合1", ["at", "X_10", "j", "i"]], 1]]
+    },
+    {
+      "id": "R15",
+      "meaning": "风险参数下界",
+      "kind": "input",
+      "expr": ["le", 0, ["at", "X_7"]]
+    }
+  ]
+}

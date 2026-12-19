@@ -1,0 +1,36 @@
+{
+"source_notes": ["公式 (1)–(9)。以有限带编号的弧为输入，弧的关联矩阵给出其两个端点。请求、互斥和覆盖子集均以弧成员关系表示。弧按有向端点对唯一编码。"],
+"submission_enabled": true,
+"witnesses": [["(⟨1,1,2,0,0,0⟩ : Parameter)","⟨fun n => n.val == 0,fun n => n.val == 1,fun _ n => n.val == 0,fun _ n => n.val == 1,fun _ _ => false,fun _ _ => false,fun _ _ => false,fun _ _ => false,fun _ => 1,fun _ => 1,1⟩","⟨fun _ _ => 1⟩"]],
+"model": {
+"version": "formula-meaning-1",
+"sense": "max",
+"axes": {"vehicle":"电动公交车集合","arc":"时空网络弧集合","node":"时空网络节点集合","request":"乘客请求集合","conflict":"互斥弧组集合","cover":"必须覆盖的弧组集合"},
+"symbols": [
+  {"id":"sourceNode","meaning":"是否为起点节点","axes":["node"],"kind":"input","sort":"bool"},
+  {"id":"sinkNode","meaning":"是否为终点节点","axes":["node"],"kind":"input","sort":"bool"},
+  {"id":"tail","meaning":"弧是否从该节点出发","axes":["arc","node"],"kind":"input","sort":"bool"},
+  {"id":"head","meaning":"弧是否到达该节点","axes":["arc","node"],"kind":"input","sort":"bool"},
+  {"id":"pickup","meaning":"请求上车弧成员标记","axes":["request","arc"],"kind":"input","sort":"bool"},
+  {"id":"dropoff","meaning":"请求下车弧成员标记","axes":["request","arc"],"kind":"input","sort":"bool"},
+  {"id":"conflicts","meaning":"互斥组的弧成员标记","axes":["conflict","arc"],"kind":"input","sort":"bool"},
+  {"id":"required","meaning":"必须覆盖组的弧成员标记","axes":["cover","arc"],"kind":"input","sort":"bool"},
+  {"id":"cost","meaning":"时空弧运行费用","axes":["arc"],"kind":"input","sort":"number"},
+  {"id":"energy","meaning":"时空弧耗电量","axes":["arc"],"kind":"input","sort":"number"},
+  {"id":"capacity","meaning":"车辆最大可用电量","axes":[],"kind":"input","sort":"number"},
+  {"id":"used","meaning":"车辆是否行驶该时空弧","axes":["vehicle","arc"],"kind":"decision","sort":"number"}
+],
+"formulas": [
+  {"id":"terminalData","meaning":"网络恰有一个起点和一个不同的终点","expr":["and",["eq",["sum","n","node",["if",["eq",["at","sourceNode","n"],["bool",true]],1,0]],1],["eq",["sum","n","node",["if",["eq",["at","sinkNode","n"],["bool",true]],1,0]],1],["all","n","node",["implies",["eq",["at","sourceNode","n"],["bool",true]],["eq",["at","sinkNode","n"],["bool",false]]]]],"kind":"input"},
+  {"id":"endpointData","meaning":"每条有向弧各有一个起点和一个终点","expr":["all","a","arc",["and",["eq",["sum","n","node",["if",["eq",["at","tail","a","n"],["bool",true]],1,0]],1],["eq",["sum","n","node",["if",["eq",["at","head","a","n"],["bool",true]],1,0]],1]]],"kind":"input"},
+  {"id":"distinctArcs","meaning":"同一起点和终点仅标识一条时空弧","kind":"input","expr":["all","a","arc",["all","b","arc",["implies",["all","n","node",["and",["eq",["at","tail","a","n"],["at","tail","b","n"]],["eq",["at","head","a","n"],["at","head","b","n"]]]],["idxEq","a","b"]]]]},
+  {"id":"startFlow","meaning":"每辆车从网络起点出发一次","expr":["all","k","vehicle",["all","n","node",["implies",["eq",["at","sourceNode","n"],["bool",true]],["eq",["sum","a","arc",["if",["eq",["at","tail","a","n"],["bool",true]],["at","used","k","a"],0]],1]]]],"kind":"constraint"},
+  {"id":"endFlow","meaning":"每辆车到达网络终点一次","expr":["all","k","vehicle",["all","n","node",["implies",["eq",["at","sinkNode","n"],["bool",true]],["eq",["sum","a","arc",["if",["eq",["at","head","a","n"],["bool",true]],["at","used","k","a"],0]],1]]]],"kind":"constraint"},
+  {"id":"internalFlow","meaning":"每辆车在中间节点流量守恒","expr":["all","k","vehicle",["all","n","node",["implies",["and",["eq",["at","sourceNode","n"],["bool",false]],["eq",["at","sinkNode","n"],["bool",false]]],["eq",["sum","a","arc",["if",["eq",["at","tail","a","n"],["bool",true]],["at","used","k","a"],0]],["sum","a","arc",["if",["eq",["at","head","a","n"],["bool",true]],["at","used","k","a"],0]]]]]],"kind":"constraint"},
+  {"id":"pairedTrips","meaning":"同车同一请求上下车次数相等","expr":["all","k","vehicle",["all","r","request",["eq",["sum","a","arc",["if",["eq",["at","pickup","r","a"],["bool",true]],["at","used","k","a"],0]],["sum","a","arc",["if",["eq",["at","dropoff","r","a"],["bool",true]],["at","used","k","a"],0]]]]],"kind":"constraint"},
+  {"id":"energyBudget","meaning":"每辆车总耗电量不超过电量上限","expr":["all","k","vehicle",["le",["sum","a","arc",["mul",["at","energy","a"],["at","used","k","a"]]],["at","capacity"]]],"kind":"constraint"},
+  {"id":"mutualExclusion","meaning":"每个互斥弧组至多使用一次","expr":["all","g","conflict",["le",["sum","k","vehicle",["sum","a","arc",["if",["eq",["at","conflicts","g","a"],["bool",true]],["at","used","k","a"],0]]],1]],"kind":"constraint"},
+  {"id":"coverTrips","meaning":"每个必须覆盖弧组至少使用一次","expr":["all","h","cover",["ge",["sum","k","vehicle",["sum","a","arc",["if",["eq",["at","required","h","a"],["bool",true]],["at","used","k","a"],0]]],1]],"kind":"constraint"},
+  {"id":"binaryUse","meaning":"车辆行驶时空弧为二元决策","expr":["all","k","vehicle",["all","a","arc",["binary",["at","used","k","a"]]]],"kind":"constraint"},
+  {"id":"negativeCost","meaning":"最大化车辆总运行费用的相反数","expr":["sum","k","vehicle",["sum","a","arc",["mul",["sub",0,["at","cost","a"]],["at","used","k","a"]]]],"kind":"objective"}
+]}}

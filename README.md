@@ -18,6 +18,17 @@ Use the [problem index](tools/generators/problem_index.json) to locate a problem
 2. Ask the LLM to represent the objective and constraints as **abstract syntax trees (ASTs)** and specify the optimization direction, decision variables and meanings of symbols and indices.
 3. The evaluator selects the reference model by problem ID and uses [Lean](lean/) to automatically check whether the LLM’s formulation is a valid reformulation. Both must optimize in the same direction and admit the same pairs of feasible business decisions and objective values for every valid input.
 
+**Local evaluation** · [Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-206-v1/ORtopia-Lean.zip) · [Setup and batch evaluation](lean/README.md)
+
+The whole-model JSON grader covers **206 problems**. From the extracted directory, export the plain statement and public fields. Save the LLM's AST as `model.json`, then check it with the same problem ID.
+
+```bash
+python3 lean/evaluate.py P0450 --input --lang en --out input.json
+python3 lean/evaluate.py P0450 model.json --out verdict.json
+```
+
+Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence. An `unknown` result is inconclusive. The remaining 44 problems use [reformulation certificates or proof replay](lean/README.md).
+
 ### 2. End-to-end problem solving
 
 1. Give the LLM the **statement with mathematical notation** from `problem_description/with_symbols/` and all files for one instance under `data_instances/`. Ask it to write and run the solver, then return the **solver code, solution and objective value**.

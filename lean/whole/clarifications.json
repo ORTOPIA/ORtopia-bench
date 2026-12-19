@@ -1,0 +1,291 @@
+{
+  "P0440": {
+    "paper_line": 97,
+    "issue": "参考公式允许一般 IFR 需求，无符号题面限定均匀需求；此外零本金处的贷款定价未定义。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "TradeCreditEconomicResponse.model",
+      "TradeCreditDemandBoundary.triangularHazardStrictlyIncreases",
+      "TradeCreditDemandBoundary.triangularDemandDiffersFromUniformAtMidpoint"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0441": {
+    "paper_line": 123,
+    "issue": "当生产补贴高于成本、产量没有上限时，利润随产量增加；文中另一处写最优反应与补贴无关。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "SubsidyEconomicResponse.model",
+      "PurchaseSubsidyBoundary.fullCoverageCannotMaximize"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0443": {
+    "paper_line": 156,
+    "issue": "式 (19) 的载货频次按同一服务计；可用运力、港口索引与零运费边界仍有未定义的量。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "SelectedFreight.model",
+      "CargoRevenueBoundary.aggregateFrequencyAddsCrossServiceTerms"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0444": {
+    "paper_line": 103,
+    "issue": "车辆到达时点有三种下标范围，跨过时域端点时缺少补零规则。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "FleetArrivalScopes.model",
+      "FleetArrivalBoundary.finalDispatchHasDifferentIndexScopes"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0446": {
+    "paper_line": 24,
+    "issue": "历史信息集的求和上界 T 未定义，策略能够观察的起始时期不唯一。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "AdaptedBookingScopes.model",
+      "AdaptedBookingBoundary.conditionalCdfDisagreesAtZeroAtom",
+      "AdaptedBookingScopes.extraFareVisibleOnlyWithPrintedHorizon"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0447": {
+    "issue": "参考 LaTeX 刻意保留 V₀(0) 的边界空缺，无符号中文题面明确其为零。最后一期、最后一个座位的递推会读取该值。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "BoundaryVariants.model",
+      "BoundaryVariants.corner_changes_first_revenue"
+    ]
+  },
+  "P0449": {
+    "paper_line": 180,
+    "issue": "最后一期的决策目标读取下一期近似价值，原模型未给终端斜率。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "FleetContinuationScopes.stageModel",
+      "FleetContinuationScopes.model",
+      "FleetContinuationBoundary.unspecifiedTerminalSlopesCanReverseDispatch",
+      "FleetContinuationScopes.positiveIncompatibleDispatchCostsInfinity",
+      "FleetContinuationScopes.noIncompatibleDispatchHasFiniteCost"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0452": {
+    "paper_line": 160,
+    "issue": "同一状态与显式行动可以取不同的工时变量 q，线性规划把这列的成本写成单值，需确定列是否包含 q。",
+    "source": "ColumnCost.lean",
+    "theorems": [
+      "VisitCostColumn.same_listed_action_can_have_two_costs",
+      "CompleteCareAction.model",
+      "CompleteCareAction.costUsesChosenTravel"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0456": {
+    "paper_line": 205,
+    "issue": "目标在闭区间端点可出现零分母，参考文档没有给出端点延拓。",
+    "source": "Endpoint.lean",
+    "theorems": [
+      "WholesaleEndpoint.legal_threshold",
+      "WholesaleEndpoint.denominator_vanishes",
+      "WholesaleEndpoint.right_endpoint_for_every_lower",
+      "ProfitSharing.model",
+      "ProfitSharing.wholesaleEndpointIsUnique"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0459": {
+    "paper_line": 130,
+    "issue": "等待动作的等式两侧都用了当前期，无法据此确定下一期的待服务客户集合。",
+    "source": "SelectedModel.lean",
+    "theorems": [
+      "WaitAndRouting.model",
+      "WaitAndRouting.waitingKeepsAccepted"
+    ]
+  },
+  "P0460": {
+    "paper_line": 109,
+    "issue": "状态量仅对 i≠d 定义，守恒式却对 i=d 取值。",
+    "source": "SelectedModel.lean",
+    "theorems": [
+      "PhysicalFreight.model",
+      "PhysicalFreight.noDestinationCarry"
+    ]
+  },
+  "P0461": {
+    "paper_line": 226,
+    "issue": "若干状态或行动引用的下标越出原定义域，且条件 A4 的作用范围未定。"
+  },
+  "P0462": {
+    "issue": "原文没有指定路线递推中的配送量和剩余容量取值域。整数和连续分配可改变可行路线集合。",
+    "source": "RouteCounterexample.lean",
+    "imports": [
+      "AllocationVariants.lean",
+      "AllocationDomain.lean"
+    ],
+    "theorems": [
+      "AllocationVariants.model",
+      "AllocationVariants.divisible_split",
+      "AllocationDomain.continuous_allocation",
+      "AllocationDomain.indivisible_allocation",
+      "RouteCounterexample.splitChangesRouteValue",
+      "RouteCounterexample.wholeModelsDiffer",
+      "RouteCounterexample.scoringDependsOnAllocation"
+    ]
+  },
+  "P0463": {
+    "paper_line": 17,
+    "issue": "车辆数下界对 i 求和却使用自由下标 c，不同解释可能改变最低车数。"
+  },
+  "P0464": {
+    "paper_line": 188,
+    "issue": "式 (9a) 的求和括号缺失，不同闭合位置会改变目标系数。"
+  },
+  "P0465": {
+    "paper_line": 342,
+    "issue": "第一个决策没有历史样本，经验分布公式分母为零，缺少初始化。"
+  },
+  "P0466": {
+    "paper_line": 226,
+    "issue": "零成交概率与无上界价格分布同时出现时，收益公式含有未规定的 0 乘以无穷。"
+  },
+  "P0467": {
+    "paper_line": 116,
+    "issue": "对一般非可逆环境链，印刷公式可能产生非对称矩阵，不能作为 Brownian 噪声的协方差。"
+  },
+  "P0468": {
+    "paper_line": 28,
+    "issue": "长期平均目标引用 t，但没有选择固定评估时点、极限或上下极限。"
+  },
+  "P0473": {
+    "paper_line": 114,
+    "issue": "式 (1) 没有列出产量域，数值题面要求非负产量。若当成任意实数，在标价为零时负产量使利润无上界。",
+    "source": "ProductionDomain.lean",
+    "theorems": [
+      "ProductionDomain.unbounded_with_signed_quantity",
+      "ProductionDomain.nonpositive_for_nonnegative_quantity",
+      "ConsumerSubsidyScopes.model"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0478": {
+    "paper_line": 74,
+    "issue": "同一构件的两类干预可以舍入到同一时段，但没有冲突处理规定；另有超出时段数量的索引。"
+  },
+  "P0480": {
+    "paper_line": 256,
+    "issue": "只有物理状态的初始可达集被定义，递推第一步读取的提升状态初始集缺失。"
+  },
+  "P0485": {
+    "paper_line": 88,
+    "issue": "同一个布朗噪声既称标准布朗运动，又写成具有给定的非单位瞬时方差，扩散式另外还乘以标准差。",
+    "source": "DiffusionVariance.lean",
+    "theorems": [
+      "WorkloadVariance.standard_driver",
+      "WorkloadVariance.two_variance_readings",
+      "WorkloadDiffusionScopes.model"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0487": {
+    "paper_line": 60,
+    "issue": "直接收入公式读取末期之后的库存，但库存递推少一期。Bellman 式包含最后一次出售。采用哪一个模型定义关系到同一策略的收益。",
+    "source": "TerminalDebt.lean",
+    "theorems": [
+      "TerminalDebt.terminal_sale",
+      "TerminalDebt.terminal_hold",
+      "TerminalDebt.final_transition_matters",
+      "DebtPricingScopes.model"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0490": {
+    "paper_line": 68,
+    "issue": "第 0 期给出了初值，递推从第 1 期开始，两期之间缺少连接。同一零订货策略可得到不同期望费用。",
+    "source": "InitialInventory.lean",
+    "theorems": [
+      "InitialInventory.empty_day_one",
+      "InitialInventory.four_units_day_one",
+      "InitialInventory.boundary_changes_objective",
+      "PipelineInitializationScopes.model"
+    ],
+    "imports": [
+      "SelectedModel.lean"
+    ]
+  },
+  "P0491": {
+    "paper_line": 100,
+    "issue": "后验混合权重的状态方程与 HJB 算子使用不同的符号和销售概率因子，导致不同的状态演化。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "BayesianWeightBoundary.noPurchaseDriftsHaveOppositeSigns",
+      "BayesianWeightBoundary.twoGammaComponentsSeparateTheDrifts",
+      "BayesianWeightBoundary.unboundComponentDoesNotSpecifyDerivative"
+    ]
+  },
+  "P0493": {
+    "paper_line": 59,
+    "issue": "下层可行集合引用流量守恒而未给出对应关系，另有需求总量与分车型流量的关系缺失。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "ChargerThresholdBoundary.strictUniformCutoffHasNoLargest",
+      "ChargerThresholdBoundary.equalityAtAlphaChangesReachability",
+      "ChargerThresholdBoundary.congestionCorrectionsDiffer",
+      "ChargerThresholdBoundary.fixedAndDummyFlowIntegralsChangeLowerObjective"
+    ]
+  },
+  "P0495": {
+    "paper_line": 169,
+    "issue": "启动不足三个历史时段、没有已服务旅客或区内到达率为零时，预测和重心公式没有约定。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "TransitDispatchBoundary.oppositeSignsSelectOppositeVehicles",
+      "TransitDispatchBoundary.queueInequalityAloneDoesNotSelectRoot",
+      "TransitDispatchBoundary.positiveArcFlowCannotRepresentAnEmptyDepot"
+    ]
+  },
+  "P0497": {
+    "paper_line": 353,
+    "issue": "规划期末的路径与访问约束读取下一期，下标超出变量定义域，末期后变量没有给值。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "WasteSamplingBoundary.finiteSampleFrequencyIsNotTheLaw",
+      "WasteSamplingBoundary.unboundPeriodCanFlipStockout",
+      "WasteSamplingBoundary.zeroSurvivorsLeaveConditionalUnidentified"
+    ]
+  },
+  "P0498": {
+    "paper_line": 182,
+    "issue": "评测版本确定了协方差发布时间，但允许没有初始探索，首次决策所用的第零轮发布仍未定义。",
+    "source": "BoundaryVariants.lean",
+    "theorems": [
+      "PrivatePricingBoundary.selectedFeatureAndTrialFeatureGiveDifferentScores",
+      "PrivatePricingBoundary.releasingCurrentRowChangesCovariance",
+      "PrivatePricingBoundary.allocationWithExtraTwoIsStrictlySmaller"
+    ]
+  }
+}

@@ -1,0 +1,1833 @@
+{
+  "P0414": {
+    "axes": {
+      "候选设施集合": "facility",
+      "客户集合": "customer",
+      "给定的可行配送路径集合": "route"
+    },
+    "fields": {
+      "客户 j 是否属于设施 i 的直接服务范围 J_i": {
+        "axes": [
+          "facility",
+          "customer"
+        ],
+        "sort": "bool",
+        "kind": "input",
+        "access": "d.eligible"
+      },
+      "设施 i 是否属于客户 j 的可直接服务设施范围 I_j": {
+        "axes": [
+          "customer",
+          "facility"
+        ],
+        "sort": "bool",
+        "kind": "input",
+        "access": "fun j i => dualTable j i"
+      },
+      "路径 p 是否属于服务客户 j 的给定路径组": {
+        "axes": [
+          "customer",
+          "route"
+        ],
+        "sort": "bool",
+        "kind": "input",
+        "access": "fun j r => d.visits r j"
+      },
+      "路径 p 是否属于从设施 i 出发的给定路径组": {
+        "axes": [
+          "facility",
+          "route"
+        ],
+        "sort": "bool",
+        "kind": "input",
+        "access": "fun i r => d.starts r i"
+      },
+      "路径 p 是否属于设施 i 与客户 j 的给定关联路径组": {
+        "axes": [
+          "facility",
+          "customer",
+          "route"
+        ],
+        "sort": "bool",
+        "kind": "input",
+        "access": "d.linked"
+      },
+      "客户需求": {
+        "axes": [
+          "customer"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.demand"
+      },
+      "路径总需求": {
+        "axes": [
+          "route"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.routeLoad"
+      },
+      "单份设施容量": {
+        "axes": [
+          "facility"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.capacity"
+      },
+      "车辆容量": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.vehicleCap"
+      },
+      "单位设施费用": {
+        "axes": [
+          "facility"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.fixed"
+      },
+      "路径距离或费用": {
+        "axes": [
+          "route"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.routeCost"
+      },
+      "合资格设施与客户之间的直接服务距离，不合资格项不使用": {
+        "axes": [
+          "facility",
+          "customer"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.directCost"
+      },
+      "设施费用权重": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.facilityWeight"
+      },
+      "路径费用权重": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.routeWeight"
+      },
+      "分配费用权重": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.assignWeight"
+      },
+      "各设施选择的设施数量": {
+        "axes": [
+          "facility"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.opened"
+      },
+      "各路径选择的路径数量": {
+        "axes": [
+          "route"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.selected"
+      },
+      "直接服务分配数量，不合资格项固定为零": {
+        "axes": [
+          "facility",
+          "customer"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.allocation"
+      },
+      "各设施出发车辆数": {
+        "axes": [
+          "facility"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.fleet"
+      }
+    },
+    "finding": "双向资格表在输入谓词下互为转置。Lean 在车辆容量为正的前提下证明除法下界与乘法下界等价，并证明两方向保留服务方案和费用。",
+    "data_proofs": [
+      "nativeAlias"
+    ]
+  },
+  "P0274": {
+    "axes": {
+      "时空运行网络的节点集合": "node",
+      "车辆集合": "vehicle",
+      "允许的有向连接集合": "arc",
+      "请求集合": "request",
+      "互斥连接组集合": "conflict",
+      "必须覆盖的连接组集合": "cover"
+    },
+    "fields": {
+      "该节点是该允许连接的起点": {
+        "axes": [
+          "arc",
+          "node"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.tail"
+      },
+      "该节点是该允许连接的终点": {
+        "axes": [
+          "arc",
+          "node"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.head"
+      },
+      "该节点是车辆共同的出发点": {
+        "axes": [
+          "node"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.sourceNode"
+      },
+      "该节点是车辆共同的结束点": {
+        "axes": [
+          "node"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.sinkNode"
+      },
+      "使用该允许连接一次的给定费用": {
+        "axes": [
+          "arc"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.cost"
+      },
+      "使用该允许连接一次的给定电量消耗": {
+        "axes": [
+          "arc"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.energy"
+      },
+      "共同的每车总电量上限": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.capacity"
+      },
+      "该允许连接属于该请求给定的接载连接组": {
+        "axes": [
+          "request",
+          "arc"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.pickup"
+      },
+      "该允许连接属于该请求给定的送达连接组": {
+        "axes": [
+          "request",
+          "arc"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.dropoff"
+      },
+      "该允许连接属于该互斥连接组": {
+        "axes": [
+          "conflict",
+          "arc"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.conflicts"
+      },
+      "该允许连接属于该必须覆盖的连接组": {
+        "axes": [
+          "cover",
+          "arc"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "d.required"
+      },
+      "该车辆对该允许连接的使用量，取零或一": {
+        "axes": [
+          "vehicle",
+          "arc"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.used"
+      }
+    },
+    "finding": "同一节点同时作为起点和终点，提交的输入条件仍成立，原题要求两个端点不同。Lean 已证明这一输入域反例。",
+    "data_proofs": []
+  },
+  "P0063": {
+    "finding": "Lean 已证明，按节点编号识别候选枢纽、交换有限求和顺序并把布尔决策写成 0/1，都保留可行方案与总费用。",
+    "axes": {
+      "全部起终点节点；统一编号，候选枢纽排在前面": "nodes",
+      "候选枢纽节点；按其在全部节点中的编号排列": "hubs",
+      "服务类型": "services"
+    },
+    "fields": {
+      "起点总流出量": {
+        "axes": [
+          "nodes"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.origin"
+      },
+      "从起点发往终点的需求量": {
+        "axes": [
+          "nodes",
+          "nodes"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.demand"
+      },
+      "候选枢纽容量": {
+        "axes": [
+          "hubs"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.capacity"
+      },
+      "有向枢纽对上相应服务的货量上限，仅用于不同枢纽": {
+        "axes": [
+          "hubs",
+          "hubs",
+          "services"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.upper"
+      },
+      "候选枢纽开启费用": {
+        "axes": [
+          "hubs"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.fixed"
+      },
+      "节点分配到候选枢纽的费用": {
+        "axes": [
+          "nodes",
+          "hubs"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.assignCost"
+      },
+      "有向枢纽对上的距离或单位运输因子，含同枢纽配对": {
+        "axes": [
+          "hubs",
+          "hubs"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.dist"
+      },
+      "有向枢纽对上相应服务的启用费用系数，含同枢纽配对": {
+        "axes": [
+          "hubs",
+          "hubs",
+          "services"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.beta"
+      },
+      "有向枢纽对上相应服务的货量费用系数，含同枢纽配对": {
+        "axes": [
+          "hubs",
+          "hubs",
+          "services"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.alpha"
+      },
+      "节点到候选枢纽的二元分配状态，其中同编号节点与枢纽间的自分配即开启状态": {
+        "axes": [
+          "nodes",
+          "hubs"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.assign"
+      },
+      "有向枢纽对上相应服务的二元启用状态，含同枢纽配对": {
+        "axes": [
+          "hubs",
+          "hubs",
+          "services"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.service"
+      },
+      "来自起点的货物经相应服务从发送枢纽到接收枢纽的非负连续货量，含同枢纽配对": {
+        "axes": [
+          "nodes",
+          "hubs",
+          "hubs",
+          "services"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.flow"
+      }
+    },
+    "data_proofs": [
+      "independentDomain"
+    ],
+    "independent_inputs": {
+      "parameters": " (p : Parameter)",
+      "bindings": {}
+    }
+  },
+  "P0201": {
+    "finding": "参考电网允许母线不接发电机，提交却要求每条母线恰好接一台。Lean 验证了合法参考输入被提交排除。",
+    "axes": {
+      "母线集合": "buses",
+      "线路集合": "lines",
+      "全部发电机集合": "generators"
+    },
+    "fields": {
+      "发电机是该母线给定的归属发电机": {
+        "axes": [
+          "buses",
+          "generators"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "fun b g => g ∈ d.busGenerators b"
+      },
+      "母线是该线路的给定起端": {
+        "axes": [
+          "lines",
+          "buses"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "fun l b => d.fromBus l = b"
+      },
+      "母线是该线路的给定末端": {
+        "axes": [
+          "lines",
+          "buses"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "fun l b => d.toBus l = b"
+      },
+      "发电机属于固定运行节点的给定计费发电机子集": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "fun g => g ∈ d.priced"
+      },
+      "固定运行节点各母线的给定需求": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.demand"
+      },
+      "共同相角下限": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.minAngle"
+      },
+      "共同相角上限": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.maxAngle"
+      },
+      "共同单一负荷削减单价": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.sheddingCost"
+      },
+      "固定运行节点的给定线路可用状态": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "fun l => WholeReference.bit (d.available l)"
+      },
+      "仅按线路给定的潮流下限": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.minFlow"
+      },
+      "仅按线路给定的潮流上限": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.maxFlow"
+      },
+      "线路电纳": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.susceptance"
+      },
+      "固定运行节点的节点特定名义额定值": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.nominal"
+      },
+      "固定运行节点的节点特定最大额定值": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.nodeMaxFlow"
+      },
+      "发电下限": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.minPower"
+      },
+      "发电上限": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.maxPower"
+      },
+      "固定父节点的给定发电量": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.parentPower"
+      },
+      "发电上调限额": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.rampUp"
+      },
+      "发电下调限额": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.rampDown"
+      },
+      "单位发电费用，仅在给定计费子集中使用": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.productionCost"
+      },
+      "固定运行节点的连续发电量": {
+        "axes": [
+          "generators"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.power"
+      },
+      "固定运行节点各母线的连续削减负荷量": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.shed"
+      },
+      "固定运行节点各母线的电压相角": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.angle"
+      },
+      "固定运行节点的有符号连续线路潮流": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.flow"
+      },
+      "固定运行节点的线路闭合记录": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "fun l => WholeReference.bit (x.closed l)"
+      },
+      "固定运行节点的超载额定值选择": {
+        "axes": [
+          "lines"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "fun l => WholeReference.bit (x.overloaded l)"
+      }
+    },
+    "data_proofs": []
+  },
+  "P0045": {
+    "finding": "Lean 双向验证按组成员名单求和与按成员指示矩阵求和一致，人数与组数由输入约束确定，个体分配和目标保持。",
+    "axes": {
+      "个体集合": "people",
+      "可选活动集合": "actions",
+      "政策群体集合": "groups"
+    },
+    "fields": {
+      "给定的群体与个体的成员关系": {
+        "axes": [
+          "groups",
+          "people"
+        ],
+        "sort": "bool",
+        "kind": "input",
+        "access": "fun g i => decide (∃ u, d.member g u = i)"
+      },
+      "政策群体总数": {
+        "axes": [],
+        "sort": "number",
+        "kind": "input",
+        "access": "nGroups"
+      },
+      "群体成员人数": {
+        "axes": [
+          "groups"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "nMembers"
+      },
+      "单位分配强度的预计收益": {
+        "axes": [
+          "people",
+          "actions"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.gain"
+      },
+      "群体活动接触总量下限": {
+        "axes": [
+          "groups",
+          "actions"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.low"
+      },
+      "群体活动接触总量上限": {
+        "axes": [
+          "groups",
+          "actions"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.high"
+      },
+      "单位分配强度的资源消耗": {
+        "axes": [
+          "people",
+          "actions"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.resource"
+      },
+      "群体资源用量下限": {
+        "axes": [
+          "groups"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.lower"
+      },
+      "群体资源用量上限": {
+        "axes": [
+          "groups"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.upper"
+      },
+      "活动及有序群体对的平均接触比较倍数": {
+        "axes": [
+          "actions",
+          "groups",
+          "groups"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "fun a g h => d.multiple g h a"
+      },
+      "活动及有序群体对的平均接触容差": {
+        "axes": [
+          "actions",
+          "groups",
+          "groups"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "fun a g h => d.tolerance g h a"
+      },
+      "个体与活动组合的效果权重": {
+        "axes": [
+          "people",
+          "actions"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.effect"
+      },
+      "有序群体对的平均效果比较倍数": {
+        "axes": [
+          "groups",
+          "groups"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.ratio"
+      },
+      "有序群体对的平均效果容差": {
+        "axes": [
+          "groups",
+          "groups"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.slack"
+      },
+      "个人干预总额度": {
+        "axes": [
+          "people"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.budget"
+      },
+      "活动对个体的连续分配强度": {
+        "axes": [
+          "people",
+          "actions"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x"
+      }
+    },
+    "data_proofs": [
+      "countsDetermined",
+      "rosterExists",
+      "independentDomain"
+    ],
+    "independent_inputs": {
+      "parameters": " (p : Parameter) (membership : Fin p.groups → Fin p.people → Bool) (nGroups : ℝ) (nMembers : Fin p.groups → ℝ)",
+      "bindings": {
+        "给定的群体与个体的成员关系": "membership"
+      }
+    }
+  },
+  "P0062": {
+    "finding": "Lean 已证明分离初始能量与各期末能量的表示、前一时段的求和查找，以及终值可选时的输入都保持原模型。",
+    "axes": {
+      "按时间先后排列的 T 个计划时段": "period"
+    },
+    "fields": {
+      "给定的计划时段数": {
+        "kind": "input",
+        "sort": "nat",
+        "axes": [],
+        "access": "horizon"
+      },
+      "各时段单位发电功率的收入": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "period"
+        ],
+        "access": "d.revenue"
+      },
+      "各时段单位充电功率的费用": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "period"
+        ],
+        "access": "d.fee"
+      },
+      "充电功率下限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.minP"
+      },
+      "充电功率上限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.maxP"
+      },
+      "发电功率下限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.minG"
+      },
+      "发电功率上限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.maxG"
+      },
+      "储能下限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.low"
+      },
+      "储能上限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.high"
+      },
+      "充电功率换算为增加存储能量的系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.chargeFactor"
+      },
+      "发电功率换算为消耗存储能量的系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.generationFactor"
+      },
+      "指定固定期末能量时的目标值": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "targetValue"
+      },
+      "运行要求是否明确指定固定期末能量": {
+        "kind": "input",
+        "sort": "bool",
+        "axes": [],
+        "access": "d.target.isSome"
+      },
+      "各时段连续充电功率": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "period"
+        ],
+        "access": "x.charge"
+      },
+      "各时段连续发电功率": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "period"
+        ],
+        "access": "x.generate"
+      },
+      "各时段取零或一的充电状态": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "period"
+        ],
+        "access": "x.chargeMode"
+      },
+      "各时段取零或一的发电状态": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "period"
+        ],
+        "access": "x.generationMode"
+      },
+      "各时段末的连续存储能量": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "period"
+        ],
+        "access": "x.endEnergy"
+      },
+      "在储能上下限内选取的连续初始能量": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [],
+        "access": "x.initial"
+      }
+    },
+    "data_proofs": [
+      "inputHorizon",
+      "unusedTarget"
+    ]
+  },
+  "P0176": {
+    "finding": "Lean 双向验证辅助电压平方、点积、叉积、有功和无功潮流由业务电压和输入唯一确定，保留原题的交流可行域和发电成本。",
+    "axes": {
+      "母线集合": "buses",
+      "有向支路集合，平行支路各自为独立元素": "branches"
+    },
+    "fields": {
+      "母线是否属于发电母线集合 U": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "fun i => d.generator i = true"
+      },
+      "该母线是否为该支路的第一端点": {
+        "axes": [
+          "branches",
+          "buses"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "fun a i => d.fromBus a = i"
+      },
+      "该母线是否为该支路的第二端点": {
+        "axes": [
+          "branches",
+          "buses"
+        ],
+        "sort": "prop",
+        "kind": "input",
+        "access": "fun a i => d.toBus a = i"
+      },
+      "母线有功需求": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.demandP"
+      },
+      "母线无功需求": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.demandQ"
+      },
+      "母线有功并联导纳系数": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.shuntG"
+      },
+      "母线无功并联导纳系数": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.shuntH"
+      },
+      "发电母线有功出力下界，仅在 U 上使用": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.lowerP"
+      },
+      "发电母线有功出力上界，仅在 U 上使用": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.upperP"
+      },
+      "发电母线无功出力下界，仅在 U 上使用": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.lowerQ"
+      },
+      "发电母线无功出力上界，仅在 U 上使用": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.upperQ"
+      },
+      "母线电压幅值下界": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.lowerV"
+      },
+      "母线电压幅值上界": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.upperV"
+      },
+      "发电母线第一成本系数，即有功出力平方项的系数，仅在 U 上使用": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.quadratic"
+      },
+      "发电母线第二成本系数，即有功出力一次项的系数，仅在 U 上使用": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.linear"
+      },
+      "发电母线固定成本项，仅在 U 上使用": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.fixed"
+      },
+      "支路导电系数": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.conductance"
+      },
+      "支路电纳系数": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.susceptance"
+      },
+      "支路热限值": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.thermal"
+      },
+      "支路角度下界的有限正切值": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.minAngleTangent"
+      },
+      "支路角度上界的有限正切值": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "input",
+        "access": "d.maxAngleTangent"
+      },
+      "母线有功发电出力，非发电母线取零": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.business.generateP"
+      },
+      "母线无功发电出力，非发电母线取零": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.business.generateQ"
+      },
+      "母线电压实部": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.business.realV"
+      },
+      "母线电压虚部": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.business.imagV"
+      },
+      "由电压唯一确定的母线电压幅值平方": {
+        "axes": [
+          "buses"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.square"
+      },
+      "有向支路有功潮流": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.active"
+      },
+      "有向支路无功潮流": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.reactive"
+      },
+      "由两端电压唯一确定的同向乘积和": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.dot"
+      },
+      "由两端电压唯一确定的交叉乘积差": {
+        "axes": [
+          "branches"
+        ],
+        "sort": "number",
+        "kind": "decision",
+        "access": "x.cross"
+      }
+    },
+    "data_proofs": [
+      "oneHotEndpoint",
+      "independentDomain"
+    ],
+    "independent_inputs": {
+      "parameters": " (p : Parameter) (first last : Edge p → Bus p → Prop) (gen : Bus p → Bool) (cost : Bus p → ℝ)",
+      "bindings": {
+        "母线是否属于发电母线集合 U": "fun i => gen i = true",
+        "该母线是否为该支路的第一端点": "first",
+        "该母线是否为该支路的第二端点": "last",
+        "发电母线第一成本系数，即有功出力平方项的系数，仅在 U 上使用": "cost"
+      }
+    }
+  },
+  "P0429": {
+    "axes": {
+      "有向网络的全部节点集合": "node",
+      "有向网络的全部道路集合，保留原始有序边标签 (i,j)": "edge",
+      "起终点有序对集合": "pair",
+      "给定流量核算表的行索引集合": "balance"
+    },
+    "fields": {
+      "道路是否属于候选路段集合": {
+        "kind": "input",
+        "sort": "bool",
+        "axes": [
+          "edge"
+        ],
+        "access": "d.candidate"
+      },
+      "节点是否属于候选节点集合": {
+        "kind": "input",
+        "sort": "bool",
+        "axes": [
+          "node"
+        ],
+        "access": "enabled"
+      },
+      "对候选节点，给定道路是否属于其指定入向边范围": {
+        "kind": "input",
+        "sort": "bool",
+        "axes": [
+          "node",
+          "edge"
+        ],
+        "access": "d.incoming"
+      },
+      "对候选节点，给定道路是否属于其指定出向边范围": {
+        "kind": "input",
+        "sort": "bool",
+        "axes": [
+          "node",
+          "edge"
+        ],
+        "access": "d.outgoing"
+      },
+      "候选路段改善费用，非候选项不使用": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "edge"
+        ],
+        "access": "d.edgeCost"
+      },
+      "候选节点改善费用，非候选项不使用": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "node"
+        ],
+        "access": "d.nodeCost"
+      },
+      "路段改善预算": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.edgeBudget"
+      },
+      "节点改善预算": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.nodeBudget"
+      },
+      "给定流量核算表的行与道路对应系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "balance",
+          "edge"
+        ],
+        "access": "d.coefficient"
+      },
+      "起终点对在核算行上的给定总量": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "pair",
+          "balance"
+        ],
+        "access": "d.rhs"
+      },
+      "道路的给定行驶时间值": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "edge"
+        ],
+        "access": "d.travel"
+      },
+      "可达性上界的第一系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.slopeOne"
+      },
+      "可达性上界的第二系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.slopeTwo"
+      },
+      "出行评价的给定分界值": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.breakpoint"
+      },
+      "起终点对的非负重要性权重": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "pair"
+        ],
+        "access": "d.weight"
+      },
+      "是否选择候选路段改善，非候选道路上的延拓值固定为零": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "edge"
+        ],
+        "access": "x.buildEdge"
+      },
+      "是否选择候选节点改善，非候选节点上的延拓值固定为零": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "node"
+        ],
+        "access": "x.buildNode"
+      },
+      "各起终点对在每条道路上的连续流量": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "pair",
+          "edge"
+        ],
+        "access": "x.flow"
+      },
+      "各起终点对的连续非负可达性值": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "pair"
+        ],
+        "access": "x.performance"
+      }
+    },
+    "finding": "Lean 证明稠密节点表与只记录候选节点的模型双向对应。非候选节点的决策必须为零，预算、路段关联、可达性和目标值均保持。",
+    "data_proofs": [
+      "everyMask",
+      "paddedEquivalence"
+    ]
+  },
+  "P0074": {
+    "axes": {
+      "历史配对样本的索引集合，大小为 N": "samples",
+      "辅助信息坐标的索引集合，大小为 d_x": "observationDim",
+      "资产收益及配置分量的共同索引集合，大小为 d_y": "allocationDim",
+      "给定允许配置集合，以集合的配置向量成员为索引，不假定有限": "portfolios",
+      "给定辅助收益允许范围，以范围的实数成员为索引，不假定有限": "targets"
+    },
+    "fields": {
+      "历史配对样本数": {
+        "kind": "input",
+        "sort": "nat",
+        "axes": [],
+        "access": "n"
+      },
+      "辅助信息维数": {
+        "kind": "input",
+        "sort": "nat",
+        "axes": [],
+        "access": "dx"
+      },
+      "资产收益和配置向量的共同维数": {
+        "kind": "input",
+        "sort": "nat",
+        "axes": [],
+        "access": "dy"
+      },
+      "给定历史配对样本的辅助信息坐标": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "samples",
+          "observationDim"
+        ],
+        "access": "d.obs"
+      },
+      "给定历史配对样本的资产收益坐标，与历史辅助信息共用样本索引": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "samples",
+          "allocationDim"
+        ],
+        "access": "d.returns"
+      },
+      "给定当前辅助信息坐标": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "observationDim"
+        ],
+        "access": "d.query"
+      },
+      "给定允许配置集合的坐标投影，取所索引的允许配置向量在相应资产上的分量": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "portfolios",
+          "allocationDim"
+        ],
+        "access": "fun (a : {v // d.allowed v}) => a.val"
+      },
+      "取给定辅助收益允许范围中所索引的成员本身的实数值": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "targets"
+        ],
+        "access": "fun (b : {v // d.rangeB v}) => b.val"
+      },
+      "给定实数传输半径系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.rho"
+      },
+      "给定实数条件系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.eps"
+      },
+      "给定实数收益权衡系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.eta"
+      },
+      "投资经理的配置向量分量": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "allocationDim"
+        ],
+        "access": "x.a"
+      },
+      "辅助收益水平": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [],
+        "access": "x.b"
+      },
+      "全部样本共用的传输权重": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [],
+        "access": "x.lam"
+      },
+      "全部样本共用且不限制符号的调整量": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [],
+        "access": "x.v"
+      },
+      "逐样本评估额": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "samples"
+        ],
+        "access": "x.eval"
+      },
+      "逐样本联结额": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "samples"
+        ],
+        "access": "x.link"
+      },
+      "全部样本共享的比例": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [],
+        "access": "x.w"
+      }
+    },
+    "binder_types": {
+      "portfolios": "{v // d.allowed v}",
+      "targets": "{v // d.rangeB v}"
+    },
+    "finding": "Lean 对任意给定的允许投资集合证明，带非负右端的二阶锥与提交的平方不等式等价，组合、收益水平和目标值均保持。",
+    "data_proofs": [
+      "sizesDetermined"
+    ]
+  },
+  "P0310": {
+    "axes": {
+      "物资类别集合": "kinds",
+      "给定配送中心集合": "centers",
+      "给定区域组集合": "groups",
+      "全部受灾区域集合，按给定组下标取组内成员子集": "regions",
+      "给定车型集合": "vehicles"
+    },
+    "fields": {
+      "本期区域各类物资的预测需求量": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "regions",
+          "kinds"
+        ],
+        "access": "d.demand"
+      },
+      "配送中心各类物资的期初库存": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "centers",
+          "kinds"
+        ],
+        "access": "d.stock"
+      },
+      "各类物资的单位体积": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "kinds"
+        ],
+        "access": "d.volume"
+      },
+      "各车型的单车容量": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "vehicles"
+        ],
+        "access": "d.capacity"
+      },
+      "配送中心各车型本期可用车次数": {
+        "kind": "input",
+        "sort": "nat",
+        "axes": [
+          "centers",
+          "vehicles"
+        ],
+        "access": "fun m v => (d.trips m v : ℝ)"
+      },
+      "配送中心各类物资的单位设置费用系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "centers",
+          "kinds"
+        ],
+        "access": "d.setup"
+      },
+      "本期区域距上次物资到达的时间": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "regions"
+        ],
+        "access": "d.elapsed"
+      },
+      "中心至区域的各类物资单位运输费用": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "centers",
+          "regions",
+          "kinds"
+        ],
+        "access": "d.transit"
+      },
+      "组需求满足程度归一化下界": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "groups"
+        ],
+        "access": "d.lowCoverage"
+      },
+      "组需求满足程度归一化上界": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "groups"
+        ],
+        "access": "d.highCoverage"
+      },
+      "组配送费用归一化下界": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "groups"
+        ],
+        "access": "d.lowCost"
+      },
+      "组配送费用归一化上界": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "groups"
+        ],
+        "access": "d.highCost"
+      },
+      "需求满足程度权重": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.coverageWeight"
+      },
+      "配送费用权重": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "d.costWeight"
+      },
+      "本期给定的组紧急评价": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "groups"
+        ],
+        "access": "d.urgency"
+      },
+      "由组内区域跨物资预测需求确定的组总需求": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "groups"
+        ],
+        "access": "amount"
+      },
+      "本期各配送中心运往各区域的各类物资连续配送量": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "centers",
+          "regions",
+          "kinds"
+        ],
+        "access": "x"
+      }
+    },
+    "memberships": [
+      [
+        "groups",
+        "regions",
+        "members"
+      ]
+    ],
+    "finding": "Lean 证明按受灾区域分组汇总与逐区域汇总相同。零需求组不能发货已由非负性和需求上限推出，双方保留配送量和紧急度加权得分。",
+    "data_proofs": [
+      "partitionDetermined"
+    ]
+  },
+  "P0111": {
+    "axes": {
+      "派单窗口内有限的空闲司机集合": "drivers",
+      "派单窗口内有限的未匹配订单集合": "orders"
+    },
+    "fields": {
+      "每个订单可展示给的司机数上限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "a"
+      },
+      "每位司机的菜单大小上限": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [],
+        "access": "b"
+      },
+      "订单对司机的非负吸引力，可直接给定或按特征公式计算": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers",
+          "orders"
+        ],
+        "access": "d.attractiveness"
+      },
+      "司机严格为正的拒单吸引力": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "d.decline"
+      },
+      "为真时采用给定的系数和特征计算吸引力，为假时直接给出吸引力": {
+        "kind": "input",
+        "sort": "bool",
+        "axes": [],
+        "access": "f.use"
+      },
+      "司机的基准系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "f.base"
+      },
+      "司机的订单类型系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "f.orderTypeCoef"
+      },
+      "司机的车费系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "f.fareCoef"
+      },
+      "司机的接客时间系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "f.pickupCoef"
+      },
+      "司机的目的地系数": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "f.valueCoef"
+      },
+      "订单类型": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "orders"
+        ],
+        "access": "f.orderType"
+      },
+      "订单车费": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "orders"
+        ],
+        "access": "f.fare"
+      },
+      "在司机位置与订单起点上取值的接客时间": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "drivers",
+          "orders"
+        ],
+        "access": "f.pickup"
+      },
+      "在订单终点上取值的未来空间价值": {
+        "kind": "input",
+        "sort": "number",
+        "axes": [
+          "orders"
+        ],
+        "access": "f.destValue"
+      },
+      "订单是否出现在司机菜单中的零一记录，不代表接受订单": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "drivers",
+          "orders"
+        ],
+        "access": "x.display"
+      },
+      "由菜单确定的司机总选择吸引力": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "x.total"
+      },
+      "由菜单确定的司机选择该订单的概率": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "drivers",
+          "orders"
+        ],
+        "access": "x.prob"
+      },
+      "由菜单确定的司机拒单概率": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "drivers"
+        ],
+        "access": "x.refuse"
+      },
+      "由菜单确定的订单匹配概率": {
+        "kind": "decision",
+        "sort": "number",
+        "axes": [
+          "orders"
+        ],
+        "access": "x.matchProb"
+      }
+    },
+    "finding": "在原题合法派单窗口上，Lean 验证菜单与选择概率的双向还原及期望匹配数保持。提交另接受零司机的窗口，参考模型要求司机和订单集合均非空。",
+    "data_proofs": [
+      "legalWindowTransfer",
+      "featureIndependence",
+      "featureData"
+    ],
+    "finding_declaration": "windowFinding",
+    "outcome_text": {
+      "equivalent": "Lean 证明司机与订单窗口的输入域一致，菜单方案双向对应，选择和拒单概率及预期匹配数保持。"
+    },
+    "domain_witness": {
+      "lemma": "emptyRefutes",
+      "tactic": "norm_num [candidate,nativeInputs,direct,emptyData,emptyWindow]",
+      "reason": "Lean 给出零司机、一个订单的输入反例，提交接受该窗口，参考模型要求有司机。"
+    }
+  }
+}

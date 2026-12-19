@@ -1,0 +1,1219 @@
+{
+  "P0015": {
+    "axes": {
+      "候选主行程集合": "I",
+      "可能情况集合": "Omega",
+      "总体路线集合": "Rall"
+    },
+    "fields": {
+      "情况发生的概率": {
+        "role": "p",
+        "axes": [
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "主行程的提前选用费用": {
+        "role": "ell",
+        "axes": [
+          "I"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "可选择的主行程数量上限": {
+        "role": "W",
+        "axes": [],
+        "kind": "input",
+        "sort": "nat"
+      },
+      "行程是否为该情况下的相关行程": {
+        "role": "I_omega",
+        "axes": [
+          "I",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "路线是否属于该行程在该情况下的关联路线集合": {
+        "role": "R_assoc",
+        "axes": [
+          "I",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "路线是否属于该行程在该情况下的可插入路线集合": {
+        "role": "R_in",
+        "axes": [
+          "I",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "路线是否为该情况下的非预定路线": {
+        "role": "R_ns",
+        "axes": [
+          "Rall",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "该情况下是否允许从第一条路线衔接到第二条路线": {
+        "role": "A",
+        "axes": [
+          "Rall",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "基本费用": {
+        "role": "f",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "路线运行费用": {
+        "role": "v",
+        "axes": [
+          "Rall"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "非非预定路线的直接使用及允许的移除或平衡操作所扣除的费用": {
+        "role": "beta",
+        "axes": [
+          "I",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "将该路线插入该行程的费用": {
+        "role": "alpha",
+        "axes": [
+          "I",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "从第一条路线到第二条路线的衔接费用": {
+        "role": "c",
+        "axes": [
+          "Rall",
+          "Rall"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "情况揭晓前是否选用该主行程": {
+        "role": "x",
+        "axes": [
+          "I"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "情况揭晓后行程是否直接使用该路线；不适用处填零": {
+        "role": "y",
+        "axes": [
+          "I",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "情况揭晓后是否将该路线插入该行程；不适用处填零": {
+        "role": "a",
+        "axes": [
+          "I",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "情况揭晓后行程是否对该路线执行移除或平衡操作；不适用处填零": {
+        "role": "b",
+        "axes": [
+          "I",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "情况揭晓后是否使用从第一条路线到第二条路线的衔接；不允许处填零": {
+        "role": "z",
+        "axes": [
+          "Rall",
+          "Rall",
+          "Omega"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "6b522188343ef55736e153d5a08e5e635826a6bc0cf5ec2f7af186365834ff60",
+    "location": "SIPPAR (4)–(11), especially (5)",
+    "reason": "一个场景中，唯一行程含该路线，但不在该场景的相关行程集合中。原式 (5) 按关联路线的并集覆盖，选该行程即可。提交先筛除不相关行程，覆盖式变为 0=1。",
+    "formal_source": "WholeReference.lean",
+    "formal_sha256": "3f895146e5b77184355701cd0925b40a2ef6fa85e095a154e02b69adca80002f"
+  },
+  "P0057": {
+    "axes": {
+      "按时间顺序排列的连续调度时段，从第一期开始，不含初始边界": "T",
+      "以调度时段为父索引、按出力顺序排列的该时段生产费用曲线断点": "K"
+    },
+    "fields": {
+      "给定初始运行状态": {
+        "role": "y0",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "给定初始出力": {
+        "role": "x0",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "以时段数计的最短连续开机时长": {
+        "role": "min_up",
+        "axes": [],
+        "kind": "input",
+        "sort": "nat"
+      },
+      "以时段数计的最短连续停机时长": {
+        "role": "min_down",
+        "axes": [],
+        "kind": "input",
+        "sort": "nat"
+      },
+      "开机时的发电水平下限": {
+        "role": "min_output",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "开机时的发电水平上限": {
+        "role": "max_output",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "正常爬坡额度": {
+        "role": "normal_ramp",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "启停爬坡额度": {
+        "role": "transition_ramp",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "总燃料使用限额": {
+        "role": "fuel_limit",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "给定时段长度，仅用于生产费用计算": {
+        "role": "duration",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各时段售电价格": {
+        "role": "price",
+        "axes": [
+          "T"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各时段运行费用系数": {
+        "role": "on_cost",
+        "axes": [
+          "T"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各时段启动费用系数": {
+        "role": "start_cost",
+        "axes": [
+          "T"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各时段停机费用系数": {
+        "role": "stop_cost",
+        "axes": [
+          "T"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各时段费用曲线断点的出力坐标": {
+        "role": "point_output",
+        "axes": [
+          "T",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各时段费用曲线断点的未乘时段长度的费用坐标": {
+        "role": "point_cost",
+        "axes": [
+          "T",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各时段的零一运行状态记录": {
+        "role": "y",
+        "axes": [
+          "T"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "各时段的零一启动记录": {
+        "role": "u",
+        "axes": [
+          "T"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "各时段的非负发电水平": {
+        "role": "x",
+        "axes": [
+          "T"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "各时段的非负生产费用": {
+        "role": "cf",
+        "axes": [
+          "T"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "7a2e085f800354a7a0fc6761271d3bdf6f77d84ad03b4d037b6a1566e572a242",
+    "location": "(1a)–(1k), in particular the endpoint ray of the supplied PWL curve (1i)",
+    "reason": "机组保持停机，出力为 0。给定出力断点为 1 和 2，费用均为 0，原折线左侧延伸允许该方案。提交只允许在断点上或两断点之间取值，任取费用辅助变量都无法保留该出力。",
+    "formal_source": "WholeReference.lean",
+    "formal_sha256": "c60b07190a1f22c26833bc5d72d5a8c155859693ff362690d2ee1cfef2635080"
+  },
+  "P0432": {
+    "axes": {
+      "全部可选措施": "J",
+      "全部需求组件": "K",
+      "全部原始需求场景，包括无组件需求的场景": "I"
+    },
+    "fields": {
+      "可选措施数，即覆盖贡献表的列数": {
+        "role": "n",
+        "axes": [],
+        "kind": "input",
+        "sort": "nat"
+      },
+      "需求组件数，即覆盖贡献表的行数": {
+        "role": "m",
+        "axes": [],
+        "kind": "input",
+        "sort": "nat"
+      },
+      "原始需求场景数": {
+        "role": "s",
+        "axes": [],
+        "kind": "input",
+        "sort": "nat"
+      },
+      "各措施的实数选用费用，可为负": {
+        "role": "c",
+        "axes": [
+          "J"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各措施对各组件的实数覆盖贡献，可为负": {
+        "role": "A",
+        "axes": [
+          "K",
+          "J"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各场景对各组件的零一需求标记": {
+        "role": "xi",
+        "axes": [
+          "I",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "场景是否属于对应组件的需求场景组": {
+        "role": "S",
+        "axes": [
+          "K",
+          "I"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "各原始场景的发生概率": {
+        "role": "p",
+        "axes": [
+          "I"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "允许未覆盖概率": {
+        "role": "epsilon",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各措施是否选用的零一状态": {
+        "role": "x",
+        "axes": [
+          "J"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "各组件是否认可的零一状态": {
+        "role": "v",
+        "axes": [
+          "K"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      },
+      "各原始场景是否认可的零一状态": {
+        "role": "z",
+        "axes": [
+          "I"
+        ],
+        "kind": "decision",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "6c2190c18bf87473ceed34604fab5b35219fcba7c897a96cb31da14993b934be",
+    "location": "Notation and input data, union of demand scenario sets equals [s]; fixed Reference.model.accepts",
+    "reason": "给唯一的无需求场景概率 1。提交接受这个输入，原题保留的每个场景必须至少含一个有需求的组件。两者接受的输入域不同。",
+    "formal_source": "Reference.lean",
+    "formal_sha256": "b5854bb9ba6146cb3f9f11d9688d67de8394dc4e9f7af07758f3d75f9ec7e673"
+  },
+  "P0006": {
+    "axes": {
+      "产品集合": "P",
+      "工厂集合": "F",
+      "生产水平标签集合，各产品工厂组合的可选集合由 inL 指定": "L",
+      "分布标签集合，各产品的候选分布集合由 inD 指定": "D",
+      "情景标签集合，各产品分布组合的情景集合由 inS 指定": "S"
+    },
+    "fields": {
+      "水平 l 属于产品 p 在工厂 f 的可选生产水平集合": {
+        "role": "inL",
+        "axes": [
+          "P",
+          "F",
+          "L"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "分布 d 属于产品 p 的候选分布集合": {
+        "role": "inD",
+        "axes": [
+          "P",
+          "D"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "情景 s 属于产品 p 的分布 d 的情景集合": {
+        "role": "inS",
+        "axes": [
+          "P",
+          "D",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "候选分布 d 规定产品 p 在工厂 f 采用水平 l，即 l 等于 l(p,f,d)": {
+        "role": "levelOf",
+        "axes": [
+          "P",
+          "F",
+          "D",
+          "L"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "生产水平下限": {
+        "role": "L",
+        "axes": [
+          "P",
+          "F",
+          "L"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "生产水平上限": {
+        "role": "U",
+        "axes": [
+          "P",
+          "F",
+          "L"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "工厂对单种产品的专属投产量上限": {
+        "role": "b",
+        "axes": [
+          "F"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "工厂的总投产容量": {
+        "role": "B",
+        "axes": [
+          "F"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "分布 d 下情景 s 的发生概率": {
+        "role": "pi",
+        "axes": [
+          "S",
+          "D"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "工厂 f 在分布 d 的情景 s 下对产品 p 的产出率": {
+        "role": "Y",
+        "axes": [
+          "P",
+          "F",
+          "D",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "情景需求量": {
+        "role": "D",
+        "axes": [
+          "P",
+          "D",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "情景折价销量的已知有效上限": {
+        "role": "N",
+        "axes": [
+          "P",
+          "D",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "单位原价收入": {
+        "role": "P",
+        "axes": [
+          "P"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "单位折价收入": {
+        "role": "O",
+        "axes": [
+          "P"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "单位投产生产费用": {
+        "role": "C",
+        "axes": [
+          "P",
+          "F"
+        ],
+        "kind": "input",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "093af87ef5df5929fc7e762841eaeea4afd6a9ccfa581f4266abab9c37a535f7",
+    "location": "固定 Lean 输入域 WholeReference.model.accepts",
+    "reason": "模型接受仅有一个情景、概率却为 0 的分布；固定参考要求该分布下概率和为 1。",
+    "domain_probe": {
+      "overrides": {
+        "inD": true,
+        "inS": true,
+        "inL": true,
+        "levelOf": true,
+        "pi": 0
+      },
+      "field": "pi",
+      "condition": "single_probability"
+    },
+    "formal_source": "WholeReference.lean",
+    "formal_sha256": "0781f1011a372481d0a2e23e5e7144129b3bc23e62d99078643f7e684a6f8524"
+  },
+  "P0077": {
+    "axes": {
+      "出发时段集合": "H",
+      "起终点对集合": "K",
+      "各起终点对的可用路径集合的并集": "R",
+      "完整路径选择范围：出发时段、起终点对及其可用路径的组合，按响应系数表的既定行顺序索引": "P",
+      "偏差系数表的列与波动影响记录的共有分量索引集合": "J"
+    },
+    "fields": {
+      "路径 r 是否属于起终点对 k 的可用路径集合 R_k": {
+        "role": "route_available",
+        "axes": [
+          "K",
+          "R"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "完整路径选择范围中的索引 path 是否对应出发时段 h、起终点对 k 和路径 r": {
+        "role": "path_tuple",
+        "axes": [
+          "P",
+          "H",
+          "K",
+          "R"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "出发时段与起终点对的名义需求": {
+        "role": "d_bar",
+        "axes": [
+          "H",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "单项需求上限": {
+        "role": "d_U",
+        "axes": [
+          "H",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "单项需求下限": {
+        "role": "d_L",
+        "axes": [
+          "H",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "时段总需求上限": {
+        "role": "d_H_U",
+        "axes": [
+          "H"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "时段总需求下限": {
+        "role": "d_H_L",
+        "axes": [
+          "H"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "汇总系数表，行是汇总时段，列是单项需求的时段与起终点对": {
+        "role": "S",
+        "axes": [
+          "H",
+          "H",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "偏差系数表，行是单项需求的时段与起终点对，列是偏差分量": {
+        "role": "D",
+        "axes": [
+          "H",
+          "K",
+          "J"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "响应系数表，行是完整路径选择组合，列是单项需求的时段与起终点对": {
+        "role": "A",
+        "axes": [
+          "P",
+          "H",
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "总需求比例因子": {
+        "role": "Gamma",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "置信半径": {
+        "role": "rho",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "路径组合的固定参考流量": {
+        "role": "f_tilde",
+        "axes": [
+          "P"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "在固定参考流量处确定的路径组合边际出行费用系数": {
+        "role": "beta",
+        "axes": [
+          "P"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "固定的参考总出行时间": {
+        "role": "Z_tilde",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "d1567064843a9871f473f201e028e247353caaec12823ba6eed0ced391eff313",
+    "location": "固定 Lean 输入域 WholeReference.model.accepts",
+    "reason": "候选路径三元组逐一对应时，提交的输入谓词仍接受半径 −1；固定参考要求半径非负。",
+    "domain_probe": {
+      "overrides": {
+        "path_tuple": true,
+        "route_available": true,
+        "rho": -1
+      },
+      "field": "rho",
+      "condition": "nonnegative"
+    },
+    "formal_source": "WholeReference.lean",
+    "formal_sha256": "66d36f3d84a0f4f0b88b5d5a245b0676601f4b5dda4ecead26d863b711058efb"
+  },
+  "P0087": {
+    "axes": {
+      "手术集合": "I",
+      "麻醉师集合": "A",
+      "手术室集合": "R",
+      "手术时长情景集合，其基数为样本数量": "N"
+    },
+    "fields": {
+      "可行手术与麻醉师配对；按手术索引切片得到可用麻醉师集合，按麻醉师切片得到其可服务手术集合": {
+        "role": "FA",
+        "axes": [
+          "I",
+          "A"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "可行手术与手术室配对；按手术索引切片得到可用手术室集合，按手术室切片得到其可服务手术集合": {
+        "role": "FR",
+        "axes": [
+          "I",
+          "R"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "麻醉师常规可用状态": {
+        "role": "h_reg",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "麻醉师召集资格": {
+        "role": "h_call",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "麻醉师班次开始时刻": {
+        "role": "t_start",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "麻醉师班次结束时刻": {
+        "role": "t_end",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "手术日结束时刻": {
+        "role": "T_end",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "计划开始时间放宽额度": {
+        "role": "M",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "实际开始顺序放宽额度": {
+        "role": "M_seq",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "麻醉师加班放宽额度": {
+        "role": "M_anes",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "手术室加班放宽额度": {
+        "role": "M_room",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各手术在各情景中的持续时间": {
+        "role": "d",
+        "axes": [
+          "I",
+          "N"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "手术室开启费用": {
+        "role": "f_r",
+        "axes": [
+          "R"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "麻醉师召集费用": {
+        "role": "f_a",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "麻醉师单位空闲费用": {
+        "role": "c_ag",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "麻醉师单位加班费用": {
+        "role": "c_ao",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "手术室单位空闲费用": {
+        "role": "c_rg",
+        "axes": [
+          "R"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "手术室单位加班费用": {
+        "role": "c_ro",
+        "axes": [
+          "R"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "手术单位等待费用": {
+        "role": "c_iw",
+        "axes": [
+          "I"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "置信水平": {
+        "role": "gamma",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "71a379ce5506a7bb3ea5f780b72c23fcfa8823de74d908ff6ef09b51f7f9efa0",
+    "location": "固定 Lean 输入域 WholeReference.model.accepts",
+    "reason": "单个手术、单个样本的持续时间设为 −1，提交的三个输入谓词均成立；固定参考要求每个样本的持续时间非负。",
+    "domain_probe": {
+      "overrides": {
+        "d": -1
+      },
+      "field": "d",
+      "condition": "nonnegative"
+    },
+    "formal_source": "WholeReference.lean",
+    "formal_sha256": "763942ebbefd2ea439618096ed34efccba3589194c60fda218774b869101ce4e"
+  },
+  "P0279": {
+    "axes": {
+      "车队集合": "F",
+      "有向公交线路集合": "L",
+      "站点集合": "S",
+      "商品类别集合": "K"
+    },
+    "fields": {
+      "线路所属车队关系": {
+        "role": "belongs",
+        "axes": [
+          "L",
+          "F"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "线路经过该站点，不限于允许上下货的站点": {
+        "role": "visits",
+        "axes": [
+          "L",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "线路允许在该站点上货": {
+        "role": "line_pickup",
+        "axes": [
+          "L",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "线路允许在该站点下货": {
+        "role": "line_dropoff",
+        "axes": [
+          "L",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "商品可接受该上货站点": {
+        "role": "product_pickup",
+        "axes": [
+          "K",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "商品可接受该下货站点": {
+        "role": "product_dropoff",
+        "axes": [
+          "K",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "合法运输组合的成员关系，依次为商品、单条线路、上货站、下货站": {
+        "role": "W",
+        "axes": [
+          "K",
+          "L",
+          "S",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "prop"
+      },
+      "站点在给定线路有向站序中的位置，数值较小表示较早，线路不经过的站点的位置不使用": {
+        "role": "position",
+        "axes": [
+          "L",
+          "S"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "站点启用费用": {
+        "role": "V_stop",
+        "axes": [
+          "S"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "线路启用费用": {
+        "role": "V_line",
+        "axes": [
+          "L"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "车队启用费用": {
+        "role": "V_fleet",
+        "axes": [
+          "F"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "选用总费用预算": {
+        "role": "B",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "选用站点数量上限": {
+        "role": "maxstops",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "选用线路数量上限": {
+        "role": "maxlines",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "选用车队数量上限": {
+        "role": "maxfleets",
+        "axes": [],
+        "kind": "input",
+        "sort": "number"
+      },
+      "商品包裹需求数量": {
+        "role": "P",
+        "axes": [
+          "K"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "线路总包裹运量容量": {
+        "role": "C_line",
+        "axes": [
+          "L"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "站点上下货合计处理容量": {
+        "role": "C_stop",
+        "axes": [
+          "S"
+        ],
+        "kind": "input",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "db75bd813a9af24676005e3228e1937e41162bf3fc37bfaef6f3bff1af27c39c",
+    "location": "固定 Lean 输入域 WholeReference.legal",
+    "reason": "一条线路归属一个车队，包裹需求为 −1。提交的输入谓词接受此数据，固定参考的 legal 明确要求需求非负。",
+    "domain_probe": {
+      "overrides": {
+        "belongs": true,
+        "P": -1
+      },
+      "field": "P",
+      "condition": "nonnegative"
+    },
+    "formal_source": "WholeReference.lean",
+    "formal_sha256": "7525718833bbc6b4ddd492f869b846f696f1947e14e0d20132a96046fc175587"
+  },
+  "P0322": {
+    "axes": {
+      "给定地点集合": "C",
+      "物资种类集合": "A",
+      "车辆类型集合": "V"
+    },
+    "fields": {
+      "可通行有向道路集合成员标志（出发地点、到达地点）": {
+        "role": "N",
+        "axes": [
+          "C",
+          "C"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "输入列出的需求地点集合成员标志": {
+        "role": "CD",
+        "axes": [
+          "C"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "输入列出的物资供应地点集合成员标志": {
+        "role": "CS",
+        "axes": [
+          "C"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "输入列出的医院处理地点集合成员标志": {
+        "role": "CH",
+        "axes": [
+          "C"
+        ],
+        "kind": "input",
+        "sort": "bool"
+      },
+      "每条道路的距离或单次行驶费用": {
+        "role": "roadCost",
+        "axes": [
+          "C",
+          "C"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各需求点所需的各物资数量": {
+        "role": "materialDemand",
+        "axes": [
+          "A",
+          "C"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各需求点待转运人数": {
+        "role": "casualtyDemand",
+        "axes": [
+          "C"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各医院可接收人数": {
+        "role": "hospitalCapacity",
+        "axes": [
+          "C"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "每种物资的全网总供应量": {
+        "role": "totalSupply",
+        "axes": [
+          "A"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各类车辆的物资容量": {
+        "role": "materialCapacity",
+        "axes": [
+          "V"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各类车辆的伤员容量": {
+        "role": "casualtyCapacity",
+        "axes": [
+          "V"
+        ],
+        "kind": "input",
+        "sort": "number"
+      },
+      "各类车辆从供应或医院地点出发的可用次数": {
+        "role": "availableDepartures",
+        "axes": [
+          "V"
+        ],
+        "kind": "input",
+        "sort": "number"
+      }
+    },
+    "reference_sha256": "3df83bb9a58989f58189c5092e9d5e31edbe813a6db6396849cac2cbef4d1712",
+    "location": "固定 Lean 输入域 WholeReference.model.accepts",
+    "reason": "只设一个地点，并将自身到自身标为可通行。提交没有限制此输入，固定参考逐点排除自环。",
+    "domain_probe": {
+      "overrides": {
+        "N": true
+      },
+      "field": "N",
+      "condition": "diagonal_false"
+    },
+    "formal_source": "WholeReference.lean",
+    "formal_sha256": "5dfa4ee7072982bbb8edfd08eb67d9b7e04767c394d8bd87c21e7b967339fe72"
+  }
+}

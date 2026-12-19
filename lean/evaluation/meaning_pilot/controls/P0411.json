@@ -1,0 +1,118 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "max",
+  "axes": {
+    "集合1": "公共路径",
+    "集合2": "飞行航段",
+    "集合3": "货运订单"
+  },
+  "symbols": [
+    {
+      "id": "X_5",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "航段货物容量",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_6",
+      "axes": [
+        "集合2",
+        "集合1"
+      ],
+      "meaning": "航段与路径的隶属关系",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_3",
+      "axes": [
+        "集合3",
+        "集合1"
+      ],
+      "meaning": "单位路径运输费",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "订单需求量",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "订单单位收入",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_7",
+      "axes": [
+        "集合3",
+        "集合1"
+      ],
+      "meaning": "订单路径运输数量",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_8",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "订单未满足数量",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_4",
+      "axes": [
+        "集合3"
+      ],
+      "meaning": "单位未满足惩罚",
+      "kind": "input",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "运输量是非负整数",
+      "kind": "constraint",
+      "expr": ["all", "b", "集合3", ["all", "r", "集合1", ["nat", ["at", "X_7", "b", "r"]]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "运输净收益扣除未满足惩罚",
+      "kind": "objective",
+      "expr": ["sub", ["sum", "b", "集合3", ["sum", "r", "集合1", ["mul", ["sub", ["at", "X_2", "b"], ["at", "X_3", "b", "r"]], ["at", "X_7", "b", "r"]]]], ["sum", "b", "集合3", ["mul", ["at", "X_4", "b"], ["at", "X_8", "b"]]]]
+    },
+    {
+      "id": "R3",
+      "meaning": "未满足量是非负整数",
+      "kind": "constraint",
+      "expr": ["all", "b", "集合3", ["nat", ["at", "X_8", "b"]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "每一单的承运量加缺口等于需求",
+      "kind": "constraint",
+      "expr": ["all", "b", "集合3", ["eq", ["add", ["sum", "r", "集合1", ["at", "X_7", "b", "r"]], ["at", "X_8", "b"]], ["at", "X_1", "b"]]]
+    },
+    {
+      "id": "R5",
+      "meaning": "航段承运总量不能超过容量",
+      "kind": "constraint",
+      "expr": ["all", "l", "集合2", ["le", ["sum", "b", "集合3", ["sum", "r", "集合1", ["if", ["eq", ["at", "X_6", "l", "r"], ["bool", true]], ["at", "X_7", "b", "r"], 0]]], ["at", "X_5", "l"]]]
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "P0198": {
+    "axes": {
+      "vertex": "顶点|节点",
+      "club": "候选群组|合格群组|群组"
+    },
+    "fields": [
+      {
+        "field": "member",
+        "axes": [
+          "vertex",
+          "club"
+        ],
+        "meaning": "顶点属于候选群组|群组成员关系",
+        "group": "input",
+        "sort": "bool"
+      },
+      {
+        "field": "take",
+        "axes": [
+          "club"
+        ],
+        "meaning": "候选群组选用状态|群组是否选用",
+        "group": "output",
+        "sort": "scalar"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "objective",
+        "line": 39,
+        "meaning": "所选群组数量"
+      },
+      {
+        "name": "cover",
+        "line": 41,
+        "meaning": "每个顶点恰好属于一个所选群组"
+      },
+      {
+        "name": "takeDomain",
+        "line": 43,
+        "meaning": "群组选用状态为二元"
+      }
+    ],
+    "inputs": []
+  },
+  "P0411": {
+    "axes": {
+      "order": "订单|货运订单",
+      "path": "路径|公共路径",
+      "leg": "航段|飞行航段"
+    },
+    "fields": [
+      {
+        "field": "demand",
+        "axes": [
+          "order"
+        ],
+        "meaning": "订单需求量",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "income",
+        "axes": [
+          "order"
+        ],
+        "meaning": "订单单位收入",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "cost",
+        "axes": [
+          "order",
+          "path"
+        ],
+        "meaning": "单位路径运输费",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "penalty",
+        "axes": [
+          "order"
+        ],
+        "meaning": "单位未满足惩罚",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "capacity",
+        "axes": [
+          "leg"
+        ],
+        "meaning": "航段货物容量",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "uses",
+        "axes": [
+          "leg",
+          "path"
+        ],
+        "meaning": "路径使用航段|航段与路径的隶属关系",
+        "group": "input",
+        "sort": "bool"
+      },
+      {
+        "field": "flow",
+        "axes": [
+          "order",
+          "path"
+        ],
+        "meaning": "订单路径运输数量",
+        "group": "output",
+        "sort": "scalar"
+      },
+      {
+        "field": "shortage",
+        "axes": [
+          "order"
+        ],
+        "meaning": "订单未满足数量",
+        "group": "output",
+        "sort": "scalar"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "objective",
+        "line": 36,
+        "meaning": "运输净收益扣除未满足惩罚"
+      },
+      {
+        "name": "balance",
+        "line": 37,
+        "meaning": "运量与未满足量合计等于订单需求"
+      },
+      {
+        "name": "capacityRule",
+        "line": 38,
+        "meaning": "航段承运总量不能超过容量"
+      },
+      {
+        "name": "flowDomain",
+        "line": 39,
+        "meaning": "运输量是非负整数"
+      },
+      {
+        "name": "shortDomain",
+        "line": 39,
+        "meaning": "未满足量是非负整数"
+      }
+    ],
+    "inputs": []
+  },
+  "P0046": {
+    "axes": {
+      "flight": "航班|受影响航班",
+      "plane": "飞机|可用飞机",
+      "path": "路径|候选路径",
+      "maintenance": "维修活动|计划维修",
+      "requirement": "停场要求|停场相关要求",
+      "resource": "机场资源|受限时隙"
+    },
+    "fields": [
+      {
+        "field": "cancelFee",
+        "axes": [
+          "flight"
+        ],
+        "meaning": "航班取消费用",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "pathFee",
+        "axes": [
+          "plane",
+          "path"
+        ],
+        "meaning": "飞机路径分配费用",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "flightHit",
+        "axes": [
+          "flight",
+          "path"
+        ],
+        "meaning": "路径的航班覆盖标记",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "maintHit",
+        "axes": [
+          "maintenance",
+          "path"
+        ],
+        "meaning": "路径的维修覆盖标记",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "restHit",
+        "axes": [
+          "requirement",
+          "path"
+        ],
+        "meaning": "路径的停场要求覆盖标记",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "needs",
+        "axes": [
+          "plane",
+          "requirement"
+        ],
+        "meaning": "飞机具有该停场要求",
+        "group": "input",
+        "sort": "bool"
+      },
+      {
+        "field": "usage",
+        "axes": [
+          "resource",
+          "path"
+        ],
+        "meaning": "路径机场资源用量",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "capacity",
+        "axes": [
+          "resource"
+        ],
+        "meaning": "机场资源容量",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "assign",
+        "axes": [
+          "plane",
+          "path"
+        ],
+        "meaning": "飞机路径分配状态",
+        "group": "output",
+        "sort": "scalar"
+      },
+      {
+        "field": "cancel",
+        "axes": [
+          "flight"
+        ],
+        "meaning": "航班取消状态",
+        "group": "output",
+        "sort": "scalar"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "objective",
+        "line": 19,
+        "meaning": "取消与路径分配的总扰动费用"
+      },
+      {
+        "name": "flightRule",
+        "line": 24,
+        "meaning": "每个航班恰好执行一次或取消"
+      },
+      {
+        "name": "maintenanceRule",
+        "line": 25,
+        "meaning": "每项维修最多覆盖一次"
+      },
+      {
+        "name": "groundRule",
+        "line": 26,
+        "meaning": "每架飞机的每项停场要求恰好覆盖一次"
+      },
+      {
+        "name": "onePath",
+        "line": 27,
+        "meaning": "每架飞机至多分配一条路径"
+      },
+      {
+        "name": "resources",
+        "line": 28,
+        "meaning": "机场资源用量不能超过容量"
+      },
+      {
+        "name": "assignDomain",
+        "line": 29,
+        "meaning": "路径分配状态为二元"
+      },
+      {
+        "name": "cancelDomain",
+        "line": 30,
+        "meaning": "取消状态为二元"
+      }
+    ],
+    "inputs": [
+      {
+        "meaning": "航班覆盖标记为二元",
+        "lean": "∀ f r, binary (d.flightHit f r)"
+      },
+      {
+        "meaning": "维修覆盖标记为二元",
+        "lean": "∀ m r, binary (d.maintHit m r)"
+      },
+      {
+        "meaning": "停场要求覆盖标记为二元",
+        "lean": "∀ t r, binary (d.restHit t r)"
+      }
+    ]
+  },
+  "P0007": {
+    "axes": {
+      "cargo": "货物|商品",
+      "path": "路径|可行路径",
+      "arc": "运输弧|弧"
+    },
+    "fields": [
+      {
+        "field": "demand",
+        "axes": [
+          "cargo"
+        ],
+        "meaning": "货物需求量",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "price",
+        "axes": [
+          "arc"
+        ],
+        "meaning": "弧单位运输费用",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "fixed",
+        "axes": [
+          "arc"
+        ],
+        "meaning": "弧启用固定费用",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "capacity",
+        "axes": [
+          "arc"
+        ],
+        "meaning": "运输弧容量",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "allowed",
+        "axes": [
+          "cargo",
+          "path"
+        ],
+        "meaning": "货物允许使用这条路径",
+        "group": "input",
+        "sort": "bool"
+      },
+      {
+        "field": "uses",
+        "axes": [
+          "path",
+          "arc"
+        ],
+        "meaning": "路径经过运输弧",
+        "group": "input",
+        "sort": "bool"
+      },
+      {
+        "field": "take",
+        "axes": [
+          "cargo",
+          "path"
+        ],
+        "meaning": "货物选择路径的状态",
+        "group": "output",
+        "sort": "scalar"
+      },
+      {
+        "field": "opened",
+        "axes": [
+          "arc"
+        ],
+        "meaning": "运输弧启用状态",
+        "group": "output",
+        "sort": "scalar"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "objective",
+        "line": 16,
+        "meaning": "总运输费用加总固定启用费用"
+      },
+      {
+        "name": "choose",
+        "line": 17,
+        "meaning": "每种货物恰好选择一条可行路径"
+      },
+      {
+        "name": "cap",
+        "line": 18,
+        "meaning": "运输弧负荷不能超过启用容量"
+      },
+      {
+        "name": "arcDomain",
+        "line": 19,
+        "meaning": "弧启用状态为二元"
+      },
+      {
+        "name": "link",
+        "line": 20,
+        "meaning": "货物使用的路径与弧启用联动"
+      },
+      {
+        "name": "pathDomain",
+        "line": 21,
+        "meaning": "可行路径采用状态为二元"
+      }
+    ],
+    "inputs": [
+      {
+        "meaning": "商品需求严格为正",
+        "lean": "∀ k, 0 < d.demand k"
+      },
+      {
+        "meaning": "弧单位运输费用非负",
+        "lean": "∀ a, 0 ≤ d.price a"
+      },
+      {
+        "meaning": "弧固定费用非负",
+        "lean": "∀ a, 0 ≤ d.fixed a"
+      },
+      {
+        "meaning": "弧容量非负",
+        "lean": "∀ a, 0 ≤ d.capacity a"
+      }
+    ]
+  },
+  "P0427": {
+    "axes": {
+      "batch": "分组|观测组",
+      "sample": "观测|观测成员",
+      "representative": "代表场景|代表",
+      "coordinate": "坐标|向量维度"
+    },
+    "fields": [
+      {
+        "field": "member",
+        "axes": [
+          "batch",
+          "sample"
+        ],
+        "meaning": "观测属于分组",
+        "group": "input",
+        "sort": "bool"
+      },
+      {
+        "field": "dataValue",
+        "axes": [
+          "sample",
+          "coordinate"
+        ],
+        "meaning": "观测向量坐标值",
+        "group": "input",
+        "sort": "scalar"
+      },
+      {
+        "field": "center",
+        "axes": [
+          "representative",
+          "coordinate"
+        ],
+        "meaning": "共享代表向量坐标",
+        "group": "output",
+        "sort": "scalar"
+      },
+      {
+        "field": "weight",
+        "axes": [
+          "batch",
+          "sample",
+          "representative"
+        ],
+        "meaning": "组内观测分配权重",
+        "group": "output",
+        "sort": "scalar"
+      },
+      {
+        "field": "chance",
+        "axes": [
+          "batch",
+          "representative"
+        ],
+        "meaning": "组内代表场景概率",
+        "group": "output",
+        "sort": "scalar"
+      },
+      {
+        "field": "loss",
+        "axes": [],
+        "meaning": "总拟合误差记录",
+        "group": "aux",
+        "sort": "scalar"
+      }
+    ],
+    "formulas": [
+      {
+        "name": "objective",
+        "line": 12,
+        "meaning": "最小化总拟合误差"
+      },
+      {
+        "name": "distortion",
+        "line": 14,
+        "meaning": "总误差等于加权平方距离累加"
+      },
+      {
+        "name": "normalize",
+        "line": 15,
+        "meaning": "组内每条观测的分配权重之和为一"
+      },
+      {
+        "name": "mean",
+        "line": 16,
+        "meaning": "场景概率等于组内分配权重的平均值"
+      },
+      {
+        "name": "centerDomain",
+        "line": 17,
+        "meaning": "代表向量坐标非负"
+      },
+      {
+        "name": "chanceDomain",
+        "line": 18,
+        "meaning": "代表场景概率非负"
+      },
+      {
+        "name": "weightDomain",
+        "line": 19,
+        "meaning": "组内成员分配权重非负"
+      }
+    ],
+    "inputs": [
+      {
+        "meaning": "观测向量维数为正",
+        "lean": "∃ _ : Fin p.coordinate, True"
+      },
+      {
+        "meaning": "每个分组的观测成员非空",
+        "lean": "∀ g, ∃ i, d.member g i = true"
+      }
+    ]
+  }
+}

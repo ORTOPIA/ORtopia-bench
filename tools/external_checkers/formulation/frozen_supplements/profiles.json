@@ -1,0 +1,71 @@
+{
+  "P0491": {
+    "submission": "09f377a1b7ba0a8d798af133827d80dd275d7c72c8e61aa52159237077559d8a",
+    "statement": "3ebdd633ecbc3d0c4e9cd2b6416ffc4daf8abec55a1121446291c7cc616bf8da",
+    "reference": "fc5564a5548fa3c1990cdb7f5b1b50b2d3b9319afa6c9c29443075394ab89802",
+    "proof": "4977e03dc21809acff3da4c13ece7af507638425e3c0025fd2102278a115db5b",
+    "argument": "2f4b9f8ed2f4164856afe8234e52cbcc09d63a51787b1f129059e8121be86c49",
+    "theorems": [
+      "Atom.zero_and_negative",
+      "Atom.weak_vs_tail",
+      "Atom.printed_drift"
+    ],
+    "verdict": "different",
+    "finding": "input-domain-zero-price"
+  },
+  "P0500": {
+    "submission": "4c1a91ef61dded867ffb870027ca95b3a5ae648a51f7c7d6fde88be050d7d4ee",
+    "statement": "4eec81a23cb40d1eb6125e828b266de26e6e3df1bd8d8171e9115581121fad9c",
+    "reference": "4b3b1d8c787a126b0d50b0235911b886f1c302e91bd013b65001abb0aa924855",
+    "proof": "f1e5c7ff5649665d1884ab4cee5bb3e328bdafd708d3be9a9085c5785d76ad67",
+    "argument": "43a6df0fbf4069fb4641de148a67e44f0924be3e0c658dd51f3d23115cda454a",
+    "theorems": [
+      "Pointwise.differs",
+      "Pointwise.balance"
+    ],
+    "verdict": "different",
+    "finding": "pointwise-vs-ae"
+  },
+  "P0511": {
+    "submission": "affb509fc41b4d2581f15283b66a7bc8dd2207dd675750b49d52a525fa334805",
+    "statement": "02c1aa5b90082aa08d23546d01529f3fb62f43c9294c0a8acc7a4a39fa1aba82",
+    "reference": "ea2dc5e819a28c8e4d53a0e654286d5f9dcd81ff78cc43a3ab757e0b32354707",
+    "proof": "902125f14bad99463b47ff5b673fb5e5de0445272ae6a8836e9dbd34d43a08f5",
+    "argument": "ae9b094f699b8a34c8e065522318874c8d3d3d7e984059dff242862f6ed61221",
+    "theorems": [
+      "Termination.public_history",
+      "Termination.indistinguishable",
+      "Termination.promises"
+    ],
+    "verdict": "different",
+    "finding": "public-filtration"
+  },
+  "P0512": {
+    "submission": "59895e764c590ec4553c42b454e1ec8b30e0cc99eaacc793ec5275461c295e4c",
+    "statement": "7c583c2ee1e13cbe6bf63e27cfbecba2a2c6fe9e56d72813f86968bc9d872abb",
+    "reference": "33035158a747c7da5f266c60b1d44b37a1dc6056a8f17e1d70b37bb2b699df35",
+    "proof": "721e15c65ac86195a9556b1ae13a696b689a3cc396ade972877ad7ab8ce89afc",
+    "argument": "15ea3ed50e8e0c00ac80bbad018cb4ddd9b1e71670f669952c16a116aca87c9e",
+    "theorems": [
+      "AtHiring.first_event",
+      "AtHiring.later_events",
+      "AtHiring.utility_rates"
+    ],
+    "verdict": "different",
+    "finding": "post-vs-pre-switch"
+  },
+  "P0516": {
+    "submission": "785b781b8bdfa5788e5ad65ee6b156ae6f79fceae5d833fa0542e13f0da5af29",
+    "statement": "4e388fbd8a6ec59c41cde2547883f3541d1d516a3d7f3e6fb9d63abbc1b2f820",
+    "reference": "44e029ed37bf13de1a8c1a4aff5d3c0ceaface6498717a55dd8bd37752034507",
+    "proof": "437f30706a4448502778310f251e74d6aa17a85af09876abdecf52473f78ec76",
+    "argument": "c4dc6d100a38a509f65c5dc83f8ef2e62c73de1f07ccb1bf01786fbb0cf10c32",
+    "theorems": [
+      "Censor.action_sets",
+      "Censor.paths",
+      "Censor.objective"
+    ],
+    "verdict": "equivalent",
+    "finding": "policy-and-path-return-equivalence"
+  }
+}

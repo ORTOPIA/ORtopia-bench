@@ -1,0 +1,149 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "max",
+  "axes": {
+    "集合1": "规则",
+    "集合2": "样本",
+    "集合3": "特征"
+  },
+  "symbols": [
+    {
+      "id": "X_7",
+      "axes": [
+        "集合1",
+        "集合2"
+      ],
+      "meaning": "观测的规则接纳记录",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "样本权重",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_3",
+      "axes": [
+        "集合3",
+        "集合2"
+      ],
+      "meaning": "观测的特征出现记录",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_6",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "观测正类标签记录",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "观测的原有类别",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_4",
+      "axes": [],
+      "meaning": "每条规则的特征数量上限",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_5",
+      "axes": [
+        "集合1",
+        "集合3"
+      ],
+      "meaning": "规则特征选取记录",
+      "kind": "decision",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "负样本标签联结",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["implies", ["eq", ["at", "X_2", "i"], ["bool", false]], ["ge", ["mul", ["sum", "k", "集合1", 1], ["at", "X_6", "i"]], ["sum", "k", "集合1", ["at", "X_7", "k", "i"]]]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "正样本标签上界",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["implies", ["eq", ["at", "X_2", "i"], ["bool", true]], ["le", ["at", "X_6", "i"], ["sum", "k", "集合1", ["at", "X_7", "k", "i"]]]]]
+    },
+    {
+      "id": "R3",
+      "meaning": "负样本的规则接纳下界",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["all", "k", "集合1", ["implies", ["eq", ["at", "X_2", "i"], ["bool", false]], ["ge", ["add", ["at", "X_7", "k", "i"], ["sum", "j", "集合3", ["mul", ["sub", 1, ["at", "X_3", "j", "i"]], ["at", "X_5", "k", "j"]]]], 1]]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "每条规则选择的特征数上限",
+      "kind": "constraint",
+      "expr": ["all", "k", "集合1", ["le", ["sum", "j", "集合3", ["at", "X_5", "k", "j"]], ["at", "X_4"]]]
+    },
+    {
+      "id": "R5",
+      "meaning": "规则接纳变量为二元",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["all", "k", "集合1", ["binary", ["at", "X_7", "k", "i"]]]]
+    },
+    {
+      "id": "R6",
+      "meaning": "样本权重非负",
+      "kind": "input",
+      "expr": ["all", "i", "集合2", ["le", 0, ["at", "X_1", "i"]]]
+    },
+    {
+      "id": "R7",
+      "meaning": "输入特征出现记录为二元",
+      "kind": "input",
+      "expr": ["all", "i", "集合2", ["all", "j", "集合3", ["binary", ["at", "X_3", "j", "i"]]]]
+    },
+    {
+      "id": "R8",
+      "meaning": "负样本标签加强约束",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["all", "k", "集合1", ["implies", ["eq", ["at", "X_2", "i"], ["bool", false]], ["ge", ["at", "X_6", "i"], ["sub", 1, ["sum", "j", "集合3", ["mul", ["sub", 1, ["at", "X_3", "j", "i"]], ["at", "X_5", "k", "j"]]]]]]]]
+    },
+    {
+      "id": "R9",
+      "meaning": "规则特征选择为二元",
+      "kind": "constraint",
+      "expr": ["all", "k", "集合1", ["all", "j", "集合3", ["binary", ["at", "X_5", "k", "j"]]]]
+    },
+    {
+      "id": "R10",
+      "meaning": "最大化正确标签权重",
+      "kind": "objective",
+      "expr": ["add", ["sum", "i", "集合2", ["if", ["eq", ["at", "X_2", "i"], ["bool", true]], ["mul", ["at", "X_1", "i"], ["at", "X_6", "i"]], 0]], ["sum", "i", "集合2", ["if", ["eq", ["at", "X_2", "i"], ["bool", false]], ["mul", ["at", "X_1", "i"], ["sub", 1, ["at", "X_6", "i"]]], 0]]]
+    },
+    {
+      "id": "R11",
+      "meaning": "预测标签为二元",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["binary", ["at", "X_6", "i"]]]
+    },
+    {
+      "id": "R12",
+      "meaning": "正样本的规则接纳上界",
+      "kind": "constraint",
+      "expr": ["all", "i", "集合2", ["all", "k", "集合1", ["all", "j", "集合3", ["implies", ["eq", ["at", "X_2", "i"], ["bool", true]], ["le", ["add", ["at", "X_7", "k", "i"], ["mul", ["sub", 1, ["at", "X_3", "j", "i"]], ["at", "X_5", "k", "j"]]], 1]]]]]
+    }
+  ]
+}

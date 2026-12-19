@@ -1,0 +1,126 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "观测组",
+    "集合2": "代表",
+    "集合3": "观测成员",
+    "集合4": "向量维度"
+  },
+  "symbols": [
+    {
+      "id": "X_1",
+      "axes": [
+        "集合1",
+        "集合3"
+      ],
+      "meaning": "观测属于分组",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_5",
+      "axes": [
+        "集合1",
+        "集合2"
+      ],
+      "meaning": "组内代表场景概率",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合3",
+        "集合4"
+      ],
+      "meaning": "观测向量坐标值",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_6",
+      "axes": [],
+      "meaning": "总拟合误差记录",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_4",
+      "axes": [
+        "集合1",
+        "集合3",
+        "集合2"
+      ],
+      "meaning": "组内观测分配权重",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_3",
+      "axes": [
+        "集合2",
+        "集合4"
+      ],
+      "meaning": "共享代表向量坐标",
+      "kind": "decision",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "场景概率等于组内分配权重的平均值",
+      "kind": "constraint",
+      "expr": ["all", "g", "集合1", ["all", "r", "集合2", ["eq", ["mul", ["at", "X_5", "g", "r"], ["sum", "i", "集合3", ["if", ["eq", ["at", "X_1", "g", "i"], ["bool", true]], 1, 0]]], ["sum", "i", "集合3", ["if", ["eq", ["at", "X_1", "g", "i"], ["bool", true]], ["at", "X_4", "g", "i", "r"], 0]]]]]
+    },
+    {
+      "id": "R2",
+      "meaning": "组内成员分配权重非负",
+      "kind": "constraint",
+      "expr": ["all", "g", "集合1", ["all", "i", "集合3", ["all", "r", "集合2", ["implies", ["eq", ["at", "X_1", "g", "i"], ["bool", true]], ["le", 0, ["at", "X_4", "g", "i", "r"]]]]]]
+    },
+    {
+      "id": "R3",
+      "meaning": "每个分组的观测成员非空",
+      "kind": "input",
+      "expr": ["all", "g", "集合1", ["some", "i", "集合3", ["eq", ["at", "X_1", "g", "i"], ["bool", true]]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "代表向量坐标非负",
+      "kind": "constraint",
+      "expr": ["all", "r", "集合2", ["all", "k", "集合4", ["le", 0, ["at", "X_3", "r", "k"]]]]
+    },
+    {
+      "id": "R5",
+      "meaning": "观测向量维数为正",
+      "kind": "input",
+      "expr": ["some", "k", "集合4", ["true"]]
+    },
+    {
+      "id": "R6",
+      "meaning": "对组内每条观测分配给各代表的份额合计为一",
+      "kind": "constraint",
+      "expr": ["all", "g", "集合1", ["all", "i", "集合3", ["implies", ["eq", ["at", "X_1", "g", "i"], ["bool", true]], ["eq", ["sum", "r", "集合2", ["at", "X_4", "g", "i", "r"]], 1]]]]
+    },
+    {
+      "id": "R7",
+      "meaning": "总误差等于加权平方距离累加",
+      "kind": "constraint",
+      "expr": ["eq", ["at", "X_6"], ["sum", "g", "集合1", ["sum", "i", "集合3", ["if", ["eq", ["at", "X_1", "g", "i"], ["bool", true]], ["sum", "r", "集合2", ["mul", ["at", "X_4", "g", "i", "r"], ["sum", "k", "集合4", ["mul", ["sub", ["at", "X_3", "r", "k"], ["at", "X_2", "i", "k"]], ["sub", ["at", "X_3", "r", "k"], ["at", "X_2", "i", "k"]]]]]], 0]]]]
+    },
+    {
+      "id": "R8",
+      "meaning": "最小化总拟合误差",
+      "kind": "objective",
+      "expr": ["at", "X_6"]
+    },
+    {
+      "id": "R9",
+      "meaning": "代表场景概率非负",
+      "kind": "constraint",
+      "expr": ["all", "g", "集合1", ["all", "r", "集合2", ["le", 0, ["at", "X_5", "g", "r"]]]]
+    }
+  ]
+}

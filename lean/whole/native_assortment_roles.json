@@ -1,0 +1,173 @@
+{
+  "axes": {
+    "候选商品集合 [m]": "products",
+    "商品群集合 [N]": "nests",
+    "以商品群 n 为父下标的有序分段集合 [K_n]": "pieces",
+    "经营费用或资源约束行集合": "rows"
+  },
+  "fields": {
+    "商品 i 是否属于群 n 的联系集合 S_n；整列为假表示空集": {
+      "field": "included",
+      "kind": "input",
+      "sort": "bool",
+      "axes": [
+        "products",
+        "nests"
+      ]
+    },
+    "群 n 的基准效用": {
+      "field": "outside",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "nests"
+      ]
+    },
+    "商品 i 的效用": {
+      "field": "utility",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "products"
+      ]
+    },
+    "联系商品 i 在群 n 的联系权重": {
+      "field": "alpha",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "products",
+        "nests"
+      ]
+    },
+    "群 n 的基准断点": {
+      "field": "lower",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "nests"
+      ]
+    },
+    "群 n 的段 k 的分段增量": {
+      "field": "delta",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "nests",
+        "pieces"
+      ]
+    },
+    "每条经营费用或资源行对每个商品都给定的完整系数": {
+      "field": "weight",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "rows",
+        "products"
+      ]
+    },
+    "每条经营费用或资源行给定的原限额": {
+      "field": "bound",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "rows"
+      ]
+    },
+    "归一化分母的正常数项": {
+      "field": "c",
+      "kind": "input",
+      "sort": "number",
+      "axes": []
+    },
+    "群 n 的段 k 的分母系数": {
+      "field": "d",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "nests",
+        "pieces"
+      ]
+    },
+    "商品 i 与群 n 组合的商品缩放记录价值系数": {
+      "field": "a",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "products",
+        "nests"
+      ]
+    },
+    "商品 i、群 n、段 k 组合的联合评估价值系数": {
+      "field": "b",
+      "kind": "input",
+      "sort": "number",
+      "axes": [
+        "products",
+        "nests",
+        "pieces"
+      ]
+    },
+    "商品 i 是否上架的零一选择": {
+      "field": "picked",
+      "kind": "decision",
+      "sort": "number",
+      "axes": [
+        "products"
+      ]
+    },
+    "群 n 段 k 的零一层级选择": {
+      "field": "level",
+      "kind": "decision",
+      "sort": "number",
+      "axes": [
+        "nests",
+        "pieces"
+      ]
+    },
+    "共同缩放量": {
+      "field": "w",
+      "kind": "decision",
+      "sort": "number",
+      "axes": []
+    },
+    "商品 i 的缩放记录": {
+      "field": "xt",
+      "kind": "decision",
+      "sort": "number",
+      "axes": [
+        "products"
+      ]
+    },
+    "群 n 段 k 的层级缩放记录": {
+      "field": "yt",
+      "kind": "decision",
+      "sort": "number",
+      "axes": [
+        "nests",
+        "pieces"
+      ]
+    },
+    "群 n 段 k 的分段评估": {
+      "field": "zt",
+      "kind": "decision",
+      "sort": "number",
+      "axes": [
+        "nests",
+        "pieces"
+      ]
+    },
+    "商品 i、群 n、段 k 的联合评估": {
+      "field": "st",
+      "kind": "decision",
+      "sort": "number",
+      "axes": [
+        "products",
+        "nests",
+        "pieces"
+      ]
+    }
+  },
+  "tex": "421b4522c96a0645e63823402c59d66012458a88a01da9fcd3b3089069e913ef",
+  "lean": "eedbc6d687034a707aa16e3ccf783a46e8674e28036491d9c27df86b9262f0b5"
+}

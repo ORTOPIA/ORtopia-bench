@@ -1,0 +1,199 @@
+{
+  "version": "whole-model-1",
+  "sense": "min",
+  "bindings": {
+    "channels": "WholeReference.Parameter.legs",
+    "items": "WholeReference.Parameter.products",
+    "later": "WholeReference.Parameter.extraPeriods",
+    "limit": "WholeReference.Input.capacity",
+    "use": "WholeReference.Input.consumption",
+    "reward": "WholeReference.Input.fare",
+    "traffic": "WholeReference.Input.arrival",
+    "demand": "WholeReference.Input.choice",
+    "constant": "WholeReference.Plan.offset",
+    "price": "WholeReference.Plan.marginal"
+  },
+  "accepts": [
+    "and",
+    ["lt", 0, ["field", ["parameter"], "channels"]],
+    ["lt", 0, ["field", ["parameter"], "items"]],
+    ["le", 0, ["field", ["input"], "traffic"]],
+    ["le", ["field", ["input"], "traffic"], 1],
+    [
+      "forall",
+      "menu",
+      ["Finset", ["Fin", ["field", ["parameter"], "items"]]],
+      [
+        "and",
+        [
+          "forall",
+          "j",
+          ["Fin", ["field", ["parameter"], "items"]],
+          [
+            "implies",
+            ["mem", ["var", "j"], ["var", "menu"]],
+            ["le", 0, ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]]
+          ]
+        ],
+        [
+          "le",
+          [
+            "sumIn",
+            "j",
+            ["Fin", ["field", ["parameter"], "items"]],
+            ["var", "menu"],
+            ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]
+          ],
+          1
+        ]
+      ]
+    ]
+  ],
+  "feasible": [
+    "forall",
+    "t",
+    ["Fin", ["add", ["field", ["parameter"], "later"], 1]],
+    [
+      "forall",
+      "stock",
+      ["arrow", ["Fin", ["field", ["parameter"], "channels"]], "Nat"],
+      [
+        "forall",
+        "menu",
+        ["Finset", ["Fin", ["field", ["parameter"], "items"]]],
+        [
+          "implies",
+          [
+            "forall",
+            "i",
+            ["Fin", ["field", ["parameter"], "channels"]],
+            [
+              "le",
+              ["app", ["var", "stock"], ["var", "i"]],
+              ["app", ["field", ["input"], "limit"], ["var", "i"]]
+            ]
+          ],
+          [
+            "implies",
+            [
+              "forall",
+              "j",
+              ["Fin", ["field", ["parameter"], "items"]],
+              [
+                "implies",
+                ["mem", ["var", "j"], ["var", "menu"]],
+                [
+                  "forall",
+                  "i",
+                  ["Fin", ["field", ["parameter"], "channels"]],
+                  [
+                    "le",
+                    ["app", ["field", ["input"], "use"], ["var", "i"], ["var", "j"]],
+                    ["app", ["var", "stock"], ["var", "i"]]
+                  ]
+                ]
+              ]
+            ],
+            [
+              "ge",
+              [
+                "add",
+                [
+                  "sub",
+                  ["app", ["field", ["raw"], "constant"], ["var", "t"]],
+                  [
+                    "finNextOr",
+                    ["field", ["raw"], "constant"],
+                    ["var", "t"],
+                    ["add", ["field", ["parameter"], "later"], 1],
+                    0
+                  ]
+                ],
+                [
+                  "sum",
+                  "i",
+                  ["Fin", ["field", ["parameter"], "channels"]],
+                  [
+                    "sub",
+                    [
+                      "mul",
+                      ["app", ["field", ["raw"], "price"], ["var", "t"], ["var", "i"]],
+                      ["cast", "Real", ["app", ["var", "stock"], ["var", "i"]]]
+                    ],
+                    [
+                      "mul",
+                      [
+                        "finNextOr",
+                        [
+                          "lambda",
+                          "u",
+                          ["Fin", ["add", ["field", ["parameter"], "later"], 1]],
+                          ["app", ["field", ["raw"], "price"], ["var", "u"], ["var", "i"]]
+                        ],
+                        ["var", "t"],
+                        ["add", ["field", ["parameter"], "later"], 1],
+                        0
+                      ],
+                      [
+                        "sub",
+                        ["cast", "Real", ["app", ["var", "stock"], ["var", "i"]]],
+                        [
+                          "sumIn",
+                          "j",
+                          ["Fin", ["field", ["parameter"], "items"]],
+                          ["var", "menu"],
+                          [
+                            "mul",
+                            [
+                              "mul",
+                              ["field", ["input"], "traffic"],
+                              ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]
+                            ],
+                            [
+                              "cast",
+                              "Real",
+                              ["app", ["field", ["input"], "use"], ["var", "i"], ["var", "j"]]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              ],
+              [
+                "sumIn",
+                "j",
+                ["Fin", ["field", ["parameter"], "items"]],
+                ["var", "menu"],
+                [
+                  "mul",
+                  [
+                    "mul",
+                    ["field", ["input"], "traffic"],
+                    ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]
+                  ],
+                  ["app", ["field", ["input"], "reward"], ["var", "j"]]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "value": [
+    "add",
+    ["app", ["field", ["raw"], "constant"], 0],
+    [
+      "sum",
+      "i",
+      ["Fin", ["field", ["parameter"], "channels"]],
+      [
+        "mul",
+        ["app", ["field", ["raw"], "price"], 0, ["var", "i"]],
+        ["cast", "Real", ["app", ["field", ["input"], "limit"], ["var", "i"]]]
+      ]
+    ]
+  ]
+}

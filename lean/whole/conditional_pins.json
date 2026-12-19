@@ -1,0 +1,8 @@
+{
+  "P0462": {
+    "mathematical_model.tex": "f3f15dae8c95111ebae8a87e09d17e8d0e9bfcd8ba77874ca26ddd1702ca91e1",
+    "problem_description/without_symbols/problem_statement_plain_CN.md": "a658f2b01de9257055088aafdac59fd7380070c6ed977c7c647f9c6358b05ece",
+    "lean/AllocationVariants.lean": "cfc22cbdcaa9e859d9cc6750dcbbed7251f5779df7ac26619811c6c1ef272814",
+    "lean/RouteCounterexample.lean": "881b4ed15e3ca37a1a46f9e5ce56a27ba6cf29bde81473c66317e5cac03dd8d7"
+  }
+}

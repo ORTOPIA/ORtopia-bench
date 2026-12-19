@@ -1,0 +1,179 @@
+{
+  "version": "formula-meaning-1",
+  "sense": "min",
+  "axes": {
+    "集合1": "计划维修",
+    "集合2": "受限时隙",
+    "集合3": "可用飞机",
+    "集合4": "停场相关要求",
+    "集合5": "受影响航班",
+    "集合6": "候选路径"
+  },
+  "symbols": [
+    {
+      "id": "X_3",
+      "axes": [
+        "集合5",
+        "集合6"
+      ],
+      "meaning": "路径的航班覆盖标记",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_7",
+      "axes": [
+        "集合2",
+        "集合6"
+      ],
+      "meaning": "路径机场资源用量",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_2",
+      "axes": [
+        "集合3",
+        "集合6"
+      ],
+      "meaning": "飞机路径分配费用",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_10",
+      "axes": [
+        "集合5"
+      ],
+      "meaning": "航班取消状态",
+      "kind": "decision",
+      "sort": "number"
+    },
+    {
+      "id": "X_4",
+      "axes": [
+        "集合1",
+        "集合6"
+      ],
+      "meaning": "路径的维修覆盖标记",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_1",
+      "axes": [
+        "集合5"
+      ],
+      "meaning": "航班取消费用",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_8",
+      "axes": [
+        "集合2"
+      ],
+      "meaning": "机场资源容量",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_6",
+      "axes": [
+        "集合3",
+        "集合4"
+      ],
+      "meaning": "飞机具有该停场要求",
+      "kind": "input",
+      "sort": "bool"
+    },
+    {
+      "id": "X_5",
+      "axes": [
+        "集合4",
+        "集合6"
+      ],
+      "meaning": "路径的停场要求覆盖标记",
+      "kind": "input",
+      "sort": "number"
+    },
+    {
+      "id": "X_9",
+      "axes": [
+        "集合3",
+        "集合6"
+      ],
+      "meaning": "飞机路径分配状态",
+      "kind": "decision",
+      "sort": "number"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "R1",
+      "meaning": "每个航班恰好执行一次或取消",
+      "kind": "constraint",
+      "expr": ["all", "f", "集合5", ["eq", ["add", ["sum", "c", "集合3", ["sum", "r", "集合6", ["mul", ["at", "X_3", "f", "r"], ["at", "X_9", "c", "r"]]]], ["at", "X_10", "f"]], 1]]
+    },
+    {
+      "id": "R2",
+      "meaning": "一架飞机不能同时分配给两条路径",
+      "kind": "constraint",
+      "expr": ["all", "c", "集合3", ["le", ["sum", "r", "集合6", ["at", "X_9", "c", "r"]], 1]]
+    },
+    {
+      "id": "R3",
+      "meaning": "每架飞机的每项停场要求恰好覆盖一次",
+      "kind": "constraint",
+      "expr": ["all", "c", "集合3", ["all", "t", "集合4", ["implies", ["eq", ["at", "X_6", "c", "t"], ["bool", true]], ["eq", ["sum", "r", "集合6", ["mul", ["at", "X_5", "t", "r"], ["at", "X_9", "c", "r"]]], 1]]]]
+    },
+    {
+      "id": "R4",
+      "meaning": "机场资源用量不能超过容量",
+      "kind": "constraint",
+      "expr": ["all", "s", "集合2", ["le", ["sum", "c", "集合3", ["sum", "r", "集合6", ["mul", ["at", "X_7", "s", "r"], ["at", "X_9", "c", "r"]]]], ["at", "X_8", "s"]]]
+    },
+    {
+      "id": "R5",
+      "meaning": "维修覆盖标记为二元",
+      "kind": "input",
+      "expr": ["all", "m", "集合1", ["all", "r", "集合6", ["binary", ["at", "X_4", "m", "r"]]]]
+    },
+    {
+      "id": "R6",
+      "meaning": "路径分配状态为二元",
+      "kind": "constraint",
+      "expr": ["all", "c", "集合3", ["all", "r", "集合6", ["binary", ["at", "X_9", "c", "r"]]]]
+    },
+    {
+      "id": "R7",
+      "meaning": "取消状态为二元",
+      "kind": "constraint",
+      "expr": ["all", "f", "集合5", ["binary", ["at", "X_10", "f"]]]
+    },
+    {
+      "id": "R8",
+      "meaning": "取消与路径分配的总扰动费用",
+      "kind": "objective",
+      "expr": ["add", ["sum", "f", "集合5", ["mul", ["at", "X_1", "f"], ["at", "X_10", "f"]]], ["sum", "c", "集合3", ["sum", "r", "集合6", ["mul", ["at", "X_2", "c", "r"], ["at", "X_9", "c", "r"]]]]]
+    },
+    {
+      "id": "R9",
+      "meaning": "每项维修最多覆盖一次",
+      "kind": "constraint",
+      "expr": ["all", "m", "集合1", ["le", ["sum", "c", "集合3", ["sum", "r", "集合6", ["mul", ["at", "X_4", "m", "r"], ["at", "X_9", "c", "r"]]]], 1]]
+    },
+    {
+      "id": "R10",
+      "meaning": "航班覆盖标记为二元",
+      "kind": "input",
+      "expr": ["all", "f", "集合5", ["all", "r", "集合6", ["binary", ["at", "X_3", "f", "r"]]]]
+    },
+    {
+      "id": "R11",
+      "meaning": "停场要求覆盖标记为二元",
+      "kind": "input",
+      "expr": ["all", "t", "集合4", ["all", "r", "集合6", ["binary", ["at", "X_5", "t", "r"]]]]
+    }
+  ]
+}
