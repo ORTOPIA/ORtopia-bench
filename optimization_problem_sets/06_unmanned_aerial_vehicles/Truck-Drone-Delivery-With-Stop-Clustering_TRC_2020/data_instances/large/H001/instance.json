@@ -1,0 +1,15 @@
+{
+  "locations": 1480,
+  "stop_limit": 1096,
+  "available_drones": 6,
+  "drone_opening": 7.3,
+  "drone_per_km": 0.47,
+  "truck_per_km": 1.13,
+  "model": "JOCR-R (1)-(12), discrete focal points, one visit per focal point, one out-and-back flight per unvisited customer.",
+  "problem": "P0085",
+  "case": "H001",
+  "seed": 3188353876,
+  "data_file": "data.npz",
+  "array_sha256": "f5297e05cfbdf2e77fc39aaf791a5923d063a6c8c8f8d09d36bcfc77a0827288",
+  "frozen_parent_sha256": "d33c36a243a94cc82b70597ee4c41372f4b20473d9e403bf6d613e590890fecd"
+}

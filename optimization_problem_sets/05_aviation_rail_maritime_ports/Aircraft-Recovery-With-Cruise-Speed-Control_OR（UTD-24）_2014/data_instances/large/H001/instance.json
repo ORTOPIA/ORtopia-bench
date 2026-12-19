@@ -1,0 +1,17 @@
+{
+  "groups": 82,
+  "tails_per_group": 235,
+  "stages": 3,
+  "fleet_types": 3,
+  "carbon_factor": 3.15,
+  "fuel_price": 0.62,
+  "carbon_price": 0.048,
+  "allowed_increment_fraction": 0.045,
+  "scope": "Exact source fleet-speed/swap rules and shared emissions limit. Closed successor map uses zero-distance terminal records. The displayed passenger and prescribed scalar-delay inequalities retain their archived direction and scope.",
+  "problem": "P0179",
+  "case": "H001",
+  "seed": 2299361444,
+  "data_file": "data.npz",
+  "array_sha256": "c6448b80503b6edeba178c064dbf68f296a8ca11fbab1530cea96d2c00f7b128",
+  "frozen_parent_sha256": "4673af35735ed572ffe702a9f8ac2ffb455b7d01f4c7c500cf6c08aca0a8a116"
+}

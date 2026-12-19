@@ -1,0 +1,12 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "在真实连接的航段上生成跨段行程和多期独立请求。每期每种行程的正报价为连续均匀分布，观察报价后决定接受；保留每条航段的库存约束。",
+  "fare_law": "Uniform[lo,hi] conditional on the itinerary arriving; at most one request per period.",
+  "formulation": "For any state and itinerary, accepting the highest fare fraction maximizes revenue at fixed transition probability. Integration over the continuous uniform fare is exact.",
+  "problem": "P0446",
+  "case": "H001",
+  "seed": 3490887439,
+  "data_file": "data.npz",
+  "array_sha256": "89cedd34d7f1fd92790d53503e3268379079413c3becbcc3a19c28db46a8f7df",
+  "frozen_parent_sha256": "2562803911e2bed7d1160a007716753427d3f68f13088b3b0b1f907df02b2b77"
+}

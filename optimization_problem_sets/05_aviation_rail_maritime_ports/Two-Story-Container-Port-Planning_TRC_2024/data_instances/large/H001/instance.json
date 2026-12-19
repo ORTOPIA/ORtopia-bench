@@ -1,0 +1,22 @@
+{
+  "ships": 132,
+  "berths": 12,
+  "horizon": 74,
+  "scenarios": 128,
+  "block_size": 10,
+  "yard": 330,
+  "crane_limit": 22,
+  "floor_gap": 5,
+  "dedicated": 1.35,
+  "shared": 0.94,
+  "loaded_dedicated": 0.32,
+  "loaded_shared": 0.71,
+  "unload": 0.28,
+  "scope": "Two-stage model with all legal starts and complete crane profiles; berth assignment stays fixed in every scenario. Shared yard blocks are continuous as specified in the frozen version.",
+  "problem": "P0202",
+  "case": "H001",
+  "seed": 1764080146,
+  "data_file": "data.npz",
+  "array_sha256": "456c2cc7f3165457c32c2dca7dde34d1162baa4119f29d039a35e8a89cf06049",
+  "frozen_parent_sha256": "82f760c7696e76a410193b7d8fa119fc39d1e4cb67760f4c646fe721a5bb17a0"
+}

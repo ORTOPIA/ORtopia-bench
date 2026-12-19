@@ -1,0 +1,18 @@
+{
+  "model": "Locker graph and executable two-drone delivery schedule",
+  "depots": [
+    0
+  ],
+  "initial_drones": 2,
+  "coordinate_divisor": 1024,
+  "loading_seconds": 24,
+  "speed_mps": 13,
+  "distance_unit": "published route length in whole metres, rounded up from coordinates",
+  "objective_unit": "metres of empty flight",
+  "problem": "P0408",
+  "case": "H001",
+  "seed": 3725293617,
+  "data_file": "data.npz",
+  "array_sha256": "e17bfa6512daac67a79ce29d8f135dddb87f5f02196cdfb87ddbb3e1cf44643a",
+  "frozen_parent_sha256": "1e05393c30dc5fc5b09f9f02642977504b44c09199ad78b83e9f4bebadf097a7"
+}

@@ -1,0 +1,18 @@
+{
+  "customers": 201,
+  "eligible": 110,
+  "trucks": 26,
+  "drones": 25,
+  "capacity": 61,
+  "rack": 2,
+  "drone_weight": 2,
+  "launch_time": 2,
+  "big_m": 1415,
+  "paper_distinction": "All 24 archived truck/drone constraint families plus its physical single-owner correction C25. Real drone inventory is scarce, so ownership can constrain decisions. Synthetic asymmetric road and drone times and finite range replace the archived depot-star data.",
+  "problem": "P0072",
+  "case": "H001",
+  "seed": 4118508632,
+  "data_file": "data.npz",
+  "array_sha256": "4c4484981007abc78588a401501fb300fabc6298093466240152c0e9d7314431",
+  "frozen_parent_sha256": "40241a8471fcc6018c9184baadb7dad6050d55a8b1c81187714b32222ae4e1d6"
+}

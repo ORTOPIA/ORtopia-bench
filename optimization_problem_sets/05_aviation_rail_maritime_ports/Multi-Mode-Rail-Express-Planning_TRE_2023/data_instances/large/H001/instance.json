@@ -1,0 +1,19 @@
+{
+  "origins": 5,
+  "destinations": 5,
+  "intermediate": 87,
+  "classes": 16,
+  "od_pairs": 10,
+  "handling": 0.32,
+  "coach_capacity": 12,
+  "coach_cost": 2.6,
+  "unload_time": 0.11,
+  "time_cost": 0.23,
+  "scope": "Standalone deterministic M0 with all three OD-specific train modes, endogenous dedicated departures and paths, capacity shared across cargo classes and OD pairs, mandatory paths for unused dedicated classes.",
+  "problem": "P0353",
+  "case": "H001",
+  "seed": 3045469399,
+  "data_file": "data.npz",
+  "array_sha256": "a57c8030a5f941e297d66fe4837cdcd44f9c64061c9851312ccfdc33fa521cbb",
+  "frozen_parent_sha256": "d2fabb4b30011b993752445941beec6f41f18deb11d4bdc9c0041f327b6240bd"
+}

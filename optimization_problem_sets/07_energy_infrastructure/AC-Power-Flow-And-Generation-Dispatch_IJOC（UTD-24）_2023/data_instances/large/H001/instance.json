@@ -1,0 +1,13 @@
+{
+  "buses": 82944,
+  "physical_branches": 218772,
+  "generator_buses": 26776,
+  "model_scope": "One connected single-period grid; rectangular AC power balance, lossy reciprocal branches, endpoint thermal limits, voltage and angle bands, bounded P/Q supply and convex quadratic generation costs.",
+  "paper_difference": "Synthetic meshed geography with independently drawn heterogeneous loads, admittances, ratings and costs. Reverse endpoint angle bands describe the same physical angle interval. A single phasor reference removes rotation. Shared squared voltages and the real and imaginary cross-products are exact lifts of the printed expressions.",
+  "problem": "P0176",
+  "case": "H001",
+  "seed": 2203324173,
+  "data_file": "data.npz",
+  "array_sha256": "245e2dd1e36a315f78bb3e6a1cee77ee9c8a81b33ee3a0489fe81f2efb4c8f77",
+  "frozen_parent_sha256": "c6cca38d40a2bf5bbc2c44895e4d1d937088e47184b4f8734e6f5a2038f268fb"
+}

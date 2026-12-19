@@ -1,0 +1,18 @@
+{
+  "stops": 1005,
+  "customers": 138,
+  "teams": 2,
+  "drones": 2,
+  "capacity": 197,
+  "truck_cost": 1.18,
+  "air_cost": 0.83,
+  "late_cost": 1.95,
+  "open_cost": 4.9,
+  "scope": "Complete M2 (33), heterogeneous shipment demands, two drones per team, all ground and airborne arcs and synchronized delivery/rendezvous times.",
+  "problem": "P0189",
+  "case": "H001",
+  "seed": 3674295506,
+  "data_file": "data.npz",
+  "array_sha256": "cbe7192a49143701f1756cafdd136a330377cb2909526f9de2d95f5d4575e982",
+  "frozen_parent_sha256": "226fdded321d7127aff5bea46488fe9006f0a5c451d690916f0ea17da1b41841"
+}

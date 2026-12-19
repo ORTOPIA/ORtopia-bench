@@ -1,0 +1,30 @@
+{
+  "model": "Nested stochastic disruption-aware OPF, equations (1) and (2)",
+  "paper_difference": "Synthetic radial feeder, non-proportional storage, and three positive-probability disruption types. Shared investment and entering states are identified directly. Failed lines have zero flow and redundant big-M voltage rows are eliminated.",
+  "horizon": 5,
+  "buses": 1800,
+  "imbalance_penalty": 12.0,
+  "period_hours": 1.0,
+  "big_m": 50.0,
+  "delays": [
+    0,
+    1,
+    2
+  ],
+  "fault_kind": [
+    "line",
+    "generator",
+    "line"
+  ],
+  "fault_index": [
+    0,
+    0,
+    2
+  ],
+  "problem": "P0436",
+  "case": "H001",
+  "seed": 3503826103,
+  "data_file": "data.npz",
+  "array_sha256": "54559eedf08899be6a113d77fbb1eb7003bf1ebee5bef779347c62a7b636fa64",
+  "frozen_parent_sha256": "fa5da75f63d394c8bcb643163a5bc506f4805053aa71f69ef54fe41a7c9dd43b"
+}

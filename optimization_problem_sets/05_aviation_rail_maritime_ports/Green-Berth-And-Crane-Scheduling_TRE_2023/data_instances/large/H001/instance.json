@@ -1,0 +1,20 @@
+{
+  "ships": 400,
+  "hours": 455,
+  "berths": 12,
+  "cranes": 32,
+  "rebate": 0.66,
+  "threshold": 2,
+  "eta": 25,
+  "fuel_names": [
+    "LSMGO",
+    "HFO"
+  ],
+  "scope": "Archived integer-hour quay crane model with positive scalarization 2U1+U2+U3, corrected berth-length index, nonduplicated fuel intervals and full-hour shore-power fees. Exact projection removes berth marker-slot labels, retaining each physical ship-pair/berth conflict. Fuel and shore-power goals are the carrier's conditional lower-level response.",
+  "problem": "P0204",
+  "case": "H001",
+  "seed": 1302899596,
+  "data_file": "data.npz",
+  "array_sha256": "57185dd92ddda07087d9fee34688bf7f96d7de3efb8c4e2d51bc7298326fddc5",
+  "frozen_parent_sha256": "18ba58b3166b81c3354265ebe3c59a132ed8402d52763fe7f2512f2e55b7a3f0"
+}

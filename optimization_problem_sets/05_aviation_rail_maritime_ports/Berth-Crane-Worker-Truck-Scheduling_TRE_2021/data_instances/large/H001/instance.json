@@ -1,0 +1,17 @@
+{
+  "ships": 124,
+  "sections": 50,
+  "slots": 265,
+  "cranes": 7,
+  "workers": 18,
+  "max_trucks": 3,
+  "truck_rate": 3.5,
+  "max_flow": 12.0,
+  "scope": "Full deterministic integrated berth, crane position/activation, staff assignment, truck capacity and bay loading model. The package retains the one-based berth limit and one idle interval in its ordered time exclusion.",
+  "problem": "P0206",
+  "case": "H001",
+  "seed": 3732705743,
+  "data_file": "data.npz",
+  "array_sha256": "246b419a7fec2606fcd996312cc26707dbfaa2d7da9bf6941a2e1bd619b0fce2",
+  "frozen_parent_sha256": "a79b7520364948c4e9f01ef6e7317d7d9137d3b269bad70b25332b686f1a9bd2"
+}

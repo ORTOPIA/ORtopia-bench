@@ -1,0 +1,18 @@
+{
+  "airports": 256,
+  "types": 8,
+  "departures_per_type": 16,
+  "tails_per_group": 12,
+  "banks": 32,
+  "phases": 3,
+  "rotations": 131072,
+  "aircraft": 24576,
+  "night_maintenance_bays": 4,
+  "model": "Aircraft recovery (1)-(8); distinct real flight legs, individually costed aircraft, transferable rotations, bay visits, retiming and congested airport departure/arrival slots",
+  "problem": "P0046",
+  "case": "H001",
+  "seed": 4004533379,
+  "data_file": "data.npz",
+  "array_sha256": "b2b36be6518212eaaed9d4504e6e2cfffe4c4e46acbd0ca7e6ae9830a0283828",
+  "frozen_parent_sha256": "b8d1cedeeba21b1d0bfa327ba5e8607805ef7beed8e5c09630c79a3bcec2880e"
+}

@@ -1,0 +1,18 @@
+{
+  "model_scope": "原论文两阶段高铁货运运力预留与整数分配",
+  "stations": 9,
+  "k1": 8,
+  "k2": 12,
+  "k3": 8,
+  "coaches": 3,
+  "c1": 7,
+  "c2": 5,
+  "c3": 9,
+  "paper_difference": "合成各站装卸上限、不同起讫站的订单与多列车报价，预留和开行决策在全部情景间共用。把原式逐站递推的在途件数按起讫站直接求和，严格保留各区段的运力。",
+  "problem": "P0195",
+  "case": "H001",
+  "seed": 3514189824,
+  "data_file": "data.npz",
+  "array_sha256": "269cd24d23114f946961cb488c98fcb9e48390a41612b61dcf78d46ae876fecb",
+  "frozen_parent_sha256": "ba81716eeffaa6f64a490c975811582cd9f5b02e4aa590bbec571272f392aff2"
+}

@@ -1,0 +1,13 @@
+{
+  "periods": 104,
+  "buses": 8,
+  "units": 24,
+  "model_scope": "Minimize common commitment and startup plus worst-vertex generation cost, over every causal affine dispatch policy and every vertex of the supplied full-dimensional demand polytope.",
+  "paper_difference": "The demand coordinates are centered and expressed in an invertible causal innovation basis. The two signed endpoints for every direction define all extreme points. On the radial lossless DC network line flows are identical to subtree net injection. Absolute-response margins exactly combine inequalities at symmetric vertices; all recourse coefficients, intertemporal ramps and network limits remain. Input costs and demands are synthetic.",
+  "problem": "P0168",
+  "case": "H001",
+  "seed": 3674510735,
+  "data_file": "data.npz",
+  "array_sha256": "22254ff899ac460b0ed8dd86483917463ccb9cd4da2c05da8ab9a6030db77399",
+  "frozen_parent_sha256": "9c3884ca4e508a9588b54649204b38324483d099e09ddc35c6e0918500813b0d"
+}

@@ -1,0 +1,13 @@
+{
+  "orders": 288,
+  "riders": 5,
+  "drones": 32,
+  "alternatives": 2,
+  "model": "M1 with aggregated equal-clock edge activation; terminal clocks and travel accounts substituted exactly",
+  "problem": "P0010",
+  "case": "H001",
+  "seed": 1008711277,
+  "data_file": "data.npz",
+  "array_sha256": "a08d890a76d0d9d4876bac5b0957d197c9715dacd224a3ba0cc7d478a674c9d9",
+  "frozen_parent_sha256": "81a3c18d00330b1a44318fb4b7cb2ab316c13be6082589c3118ab012bce3eee2"
+}

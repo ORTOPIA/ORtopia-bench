@@ -1,0 +1,39 @@
+{
+  "components": 2800,
+  "control": 15,
+  "prediction": 16,
+  "scenarios": 28,
+  "failures": 3,
+  "max_renewals": 2,
+  "spacing": 3,
+  "upper_km": 96,
+  "physical_units_per_component": 3,
+  "cluster_length_min": 1,
+  "cluster_length_max": 12,
+  "max_clusters": 3,
+  "slot_setup": 2,
+  "minimum_slot": 3,
+  "slot_setup_fee": 4,
+  "slot_breaks": [
+    0,
+    24,
+    50,
+    76
+  ],
+  "slot_prices": [
+    1,
+    7,
+    2
+  ],
+  "physical_time_per_km_on": 3,
+  "physical_time_per_km_off": 1,
+  "cluster_switch": 2,
+  "model_scope": "论文联合场景 TIO-MPC 的一个滚动决策时点，条件求解封锁时间窗及维修段范围",
+  "paper_difference": "给同一滚动时点保留完整多期干预、联合机会约束、三段时段价格与三段轨道维修选择。使用有限代表性联合退化轨迹，结果针对输入的这些轨迹。首期操作包括时隙、维修段和反馈，不把后续尚未取得的量测作为当前决策信息。",
+  "problem": "P0478",
+  "case": "H001",
+  "seed": 3630531275,
+  "data_file": "data.npz",
+  "array_sha256": "0700c73dfc11f75f80c2f1a8c4ca1991972bb385a9cae3d51a1eb7da9901b43e",
+  "frozen_parent_sha256": "2f1f3a362e17286eaaea26a7b5a988980db04870c04d70c7f9a096562884db74"
+}

@@ -1,0 +1,14 @@
+{
+  "periods": 800,
+  "rows": 32,
+  "columns": 40,
+  "variant": "substantive_extension",
+  "scope": "Independent copies of original continuous P^M service economics operate in different delivery areas and shifts. Two neighboring areas draw on the same local support resource. Consecutive shifts at an area also share its maintenance crew window.",
+  "paper_difference": "The single-market paper has three variables, one coverage inequality and no inter-area/time resource constraints. Here the continuous facility count is contracted operating-center capacity per market and shift, and the paper network-cost term applies per shift.",
+  "problem": "P0039",
+  "case": "H001",
+  "seed": 3064647525,
+  "data_file": "data.npz",
+  "array_sha256": "579f2924119cdacc73dfb87a500ba650187b46b5f349bc3fb565b2639138f0bc",
+  "frozen_parent_sha256": "b5643f8a86fc9113be46f97deffdd84d35d3ca4769d9071f948e622201452b11"
+}

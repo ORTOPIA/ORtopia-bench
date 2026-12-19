@@ -1,0 +1,17 @@
+{
+  "junctions": 238,
+  "reservoirs": 16,
+  "tanks": 6,
+  "periods": 96,
+  "alpha": 1.852,
+  "tau_on": 2,
+  "tau_off": 1,
+  "model_scope": "论文的流向混合整数分段线性水力松弛 MILP-PW",
+  "paper_difference": "保留论文泵曲线与管损的切线和弦线包络、流向、相邻分段、阀门、时变费率、水池末期恢复及泵的连续启停限制。结果针对 MILP-PW 松弛；另回放候选的原始非线性水力残差。",
+  "problem": "P0208",
+  "case": "H001",
+  "seed": 371162084,
+  "data_file": "data.npz",
+  "array_sha256": "39160f2b109869781853bf71fa26081df6f0462aed14007f0d8434bad93a6b67",
+  "frozen_parent_sha256": "f52864a4360a9a98960f8d7a1d0175d1f22afb8db9f5a6c8a35a967ba01ff41b"
+}

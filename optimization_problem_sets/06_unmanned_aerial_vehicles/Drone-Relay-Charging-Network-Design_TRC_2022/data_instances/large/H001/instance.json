@@ -1,0 +1,17 @@
+{
+  "stations": 87025,
+  "launch_hubs": 323,
+  "customers": 125000,
+  "radius": 1.16,
+  "theta": 0.46,
+  "beta1": 2.0,
+  "beta2": 0.65,
+  "distance_upper": 55.446594011481125,
+  "model": "Original relay placement objective and reach rule. Every optimum admits a multi-source shortest-path forest. Each terminal pays its own full distance, including every shared upstream link.",
+  "problem": "P0164",
+  "case": "H001",
+  "seed": 3049703678,
+  "data_file": "data.npz",
+  "array_sha256": "59e9929bdfed1da9806d513a1a300308153016123f25c881169fac8147a6078e",
+  "frozen_parent_sha256": "4c35d85e3dc6539365fc78fda10da470701e315c66811a5bec05bc8fad3d56d7"
+}

@@ -1,0 +1,18 @@
+{
+  "model_scope": "归档有限时域列车编组与完整 OD 等候目标",
+  "horizon": 2560,
+  "period_length": 512,
+  "unit_capacity": 60,
+  "headway": 1,
+  "couple": 1,
+  "decouple": 1,
+  "turnaround": 1,
+  "dwell": 1,
+  "paper_difference": "双向走廊含双线和单线会车区段，参数、逐期 OD 到达率与库存均为合成数据。保留完整时域、编组选择、车辆周转和未上车客流；按原 OD 服务顺序累积每次上车量，等价消去前序等候的重复变量。",
+  "problem": "P0151",
+  "case": "H001",
+  "seed": 3881033700,
+  "data_file": "data.npz",
+  "array_sha256": "055107d1280ded7e87e7341b5b28372c0c8024e7d12bd74b624f106cb6738a6c",
+  "frozen_parent_sha256": "bbe05ccc469b16a3d92f624e36b94aeda11042d18a9af61339824e78af6a47bf"
+}

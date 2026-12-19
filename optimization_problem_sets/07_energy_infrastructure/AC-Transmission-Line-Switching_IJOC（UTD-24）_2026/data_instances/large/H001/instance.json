@@ -1,0 +1,13 @@
+{
+  "nodes": 24576,
+  "branches": 73728,
+  "theta_big_m": 6389.5,
+  "model_scope": "Guo et al., ACOTS-QC, equation (11), QC relaxation only.",
+  "paper_difference": "Synthetic meshed network with positive resistances, non-unit complex transformers, line charging and heterogeneous loads, limits, costs and generator capacities. One unit per bus. Off-state angle switching is expressed with a gated angle variable; the active integer feasible set is identical.",
+  "problem": "P0026",
+  "case": "H001",
+  "seed": 2933960721,
+  "data_file": "data.npz",
+  "array_sha256": "ad7817efc7ae7db0c4654116781d34a5e7a872c2f5425d6584c7a41ecaef180c",
+  "frozen_parent_sha256": "452a2c6bfccdf0c2235248daac69da7a3a0e4e1c96a274ebcf8a41cae0d55625"
+}

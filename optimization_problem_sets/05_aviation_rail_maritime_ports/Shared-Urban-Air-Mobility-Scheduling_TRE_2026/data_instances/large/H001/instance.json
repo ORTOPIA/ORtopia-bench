@@ -1,0 +1,17 @@
+{
+  "stations": 14,
+  "aircraft": 46,
+  "horizon": 120,
+  "turn": 10,
+  "minute_tick": 1,
+  "minimum_soc": 15,
+  "route_slots": 8,
+  "variant": "original structure with synthetic heterogeneous fleet and demands",
+  "paper_difference": "One-minute event data, synthetic aircraft-specific energy, seats, charging rates and costs. Turnaround is incorporated into time-space flight edges. All served groups travel directly or transfer on the same aircraft. Original ticket prices and rejection penalties are explicit.",
+  "problem": "P0161",
+  "case": "H001",
+  "seed": 1510762015,
+  "data_file": "data.npz",
+  "array_sha256": "48199d0605f48f9f113b0016771271ed7d3efe52f60d0986ff89ba038051ab98",
+  "frozen_parent_sha256": "4d76ab9edaaf664b3c12402c24167dd1df8009c3c08f7b48ca1b7d09d1e4e2c1"
+}

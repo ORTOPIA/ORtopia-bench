@@ -1,0 +1,18 @@
+{
+  "stations": 145,
+  "periods": 49,
+  "factors": 18,
+  "routes": 3,
+  "rho": 2.15,
+  "local_bound": 0.155,
+  "period_bound": 0.057,
+  "total_upper": 0.023,
+  "reference_flow": "One third of nominal OD demand on each itinerary. Reference base cost equals its beta-weighted sum, so the two fixed reference terms in (31a) cancel.",
+  "scope": "Frozen (31a),(28g)-(28h),(31c)-(31d) SOCP; sparse route exposure matrix A uses demand on a direct or a two-leg passenger itinerary, with shared origin/destination/period demand innovations in D.",
+  "problem": "P0077",
+  "case": "H001",
+  "seed": 2048943199,
+  "data_file": "data.npz",
+  "array_sha256": "92e3c2a19bb5a950cabc3b0eeab496617617a43c76783e8c7dfe60b3738fad07",
+  "frozen_parent_sha256": "f91531868526428334b9d8b42b6114118fe805499b08cdaa00569904e6411aa6"
+}

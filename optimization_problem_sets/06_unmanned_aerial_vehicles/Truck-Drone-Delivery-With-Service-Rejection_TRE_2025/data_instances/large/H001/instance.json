@@ -1,0 +1,17 @@
+{
+  "customers": 1040,
+  "vehicles": 3,
+  "horizon": 490.0,
+  "truck_capacity": 1215,
+  "drone_capacity": 5,
+  "endurance": 2.75,
+  "truck_cost": 0.81,
+  "drone_cost": 0.43,
+  "model": "Complete repaired static truck-drone formulation, with stop clocks shared across mutually exclusive service modes; single-drone transport and truck capacity maintained separately for each vehicle.",
+  "problem": "P0145",
+  "case": "H001",
+  "seed": 1174149732,
+  "data_file": "data.npz",
+  "array_sha256": "5d2aece9a1f9378aa992f84d4164868ae7374bafdf7ef334b04cab70940679a4",
+  "frozen_parent_sha256": "cd23207cb19b2a153728ebd0d33176ff2599b0c9b1874c94872fb0bb42c78714"
+}

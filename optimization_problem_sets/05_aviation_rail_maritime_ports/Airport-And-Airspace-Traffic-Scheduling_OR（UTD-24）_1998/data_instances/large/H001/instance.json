@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "width": 35,
+  "paper_difference": "保留固定航路、起降架次、航段在空飞机数与前序航班周转。按航班各事件的可行窗口建立累计到达变量，末时刻固定为一。使用有波峰的发布时刻和独立的逐时段容量。",
+  "problem": "P0071",
+  "case": "H001",
+  "seed": 2930025212,
+  "data_file": "data.npz",
+  "array_sha256": "8b5c7523e192c9caedf9f265f7a46548ecce787e2034d40c61fd52aafa8346e0",
+  "frozen_parent_sha256": "2999fccb739d874312f8e964978382ced2f2862b97db7b8a1b9829bcbbb95047"
+}

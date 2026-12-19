@@ -1,0 +1,11 @@
+{
+  "horizon": 1440,
+  "model_scope": "原模型内变参",
+  "paper_difference": "以整数分钟表示有限路线时刻。增加货列请求及固定客列，允许两条可选通道、双向会车、偏移发车及额外停站。由相同区间运行时间消去到达时刻，仅为潜在冲突设置次序变量。",
+  "problem": "P0416",
+  "case": "H001",
+  "seed": 954139469,
+  "data_file": "data.npz",
+  "array_sha256": "a23aeb583b1eab8b392f27c57ec625c1a12e20bda6c1b565b4a5455305445dfd",
+  "frozen_parent_sha256": "38036204e68a7dafcd357b0f10ffa57535d31fceae949dfc93cb49c31b6d2312"
+}
