@@ -1,0 +1,43 @@
+{
+  "filename": "native-coefficients.bin.zst",
+  "size": 553628933,
+  "sha256": "5dd6e45df91e802ddbe7857f1a556eaa7d68329f505c613aa2dbbcfeb70a5d0f",
+  "join": "binary_concatenation_in_listed_order",
+  "parts": [
+    {
+      "name": "native-coefficients.bin.zst.part0001",
+      "size": 83886080,
+      "sha256": "c578d10483e59f578cd3d214ce4e2cc6e6435be848fb7da35fa8a949ab834075"
+    },
+    {
+      "name": "native-coefficients.bin.zst.part0002",
+      "size": 83886080,
+      "sha256": "5029790f4f3d144b172f92fe546560a11e956caecc4359ae8dd0fdacca40c812"
+    },
+    {
+      "name": "native-coefficients.bin.zst.part0003",
+      "size": 83886080,
+      "sha256": "17d46ca97e1a97c5f723c4d199e453dce85682b5e23716c9d0623e94cc512f5c"
+    },
+    {
+      "name": "native-coefficients.bin.zst.part0004",
+      "size": 83886080,
+      "sha256": "06f672cd13254960d0d7e2cfe034671386a3e4094112718e589a039aaaff1bc9"
+    },
+    {
+      "name": "native-coefficients.bin.zst.part0005",
+      "size": 83886080,
+      "sha256": "2a9654de43482088c923d28a1361d9d0400f9e58bcaf940b5e5e71f714f6e347"
+    },
+    {
+      "name": "native-coefficients.bin.zst.part0006",
+      "size": 83886080,
+      "sha256": "2c1a4af077d0ef38391320e80ed04b737114e4d12f48527ff2b09435a0f831ae"
+    },
+    {
+      "name": "native-coefficients.bin.zst.part0007",
+      "size": 50312453,
+      "sha256": "241e2ddc3ccfc53b598eeb05d4c6480b62bcab807a45645b08c6f5aaaf1976c6"
+    }
+  ]
+}
