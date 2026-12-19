@@ -1,0 +1,14 @@
+{
+  "model_scope": "原模型内变参",
+  "features": 67,
+  "clauses": 7,
+  "max_width": 6,
+  "conflicting_pairs": 1579,
+  "paper_difference": "保留带权 DNF 分类和每条合取规则的长度限制。重叠类别中存在少量同特征异标签的正权记录，不能再用零误分类证书。",
+  "problem": "P0099",
+  "case": "H001",
+  "seed": 2743291094,
+  "data_file": "data.npz",
+  "array_sha256": "e231cfaaca5ca8bebef66a141d399801d0ef138c6fb3e1737e0687d768be79db",
+  "frozen_parent_sha256": "269a3e089f41c2b5a217c88012bd96943d285630730279513635574bf352a89d"
+}

@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "stages": 18,
+  "paper_difference": "按已运行旧例保留库存平衡、整数常规和应急采购、共享常规采购容量。树上每个历史有自己的采购价、下一期需求分布和容量。非前瞻决策仅在相同历史共用。",
+  "problem": "P0082",
+  "case": "H001",
+  "seed": 2405543528,
+  "data_file": "data.npz",
+  "array_sha256": "45c3088175c21856da059ca944bbbe50e5e23a1f8cbb35315a8c6a0e13d0eead",
+  "frozen_parent_sha256": "3c1df60e4482b5ec7926229fd06546043bb302f0dfd848b4e6554db12260aa6c"
+}

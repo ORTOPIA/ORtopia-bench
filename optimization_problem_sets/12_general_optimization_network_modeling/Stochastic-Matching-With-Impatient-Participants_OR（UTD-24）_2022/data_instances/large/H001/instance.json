@@ -1,0 +1,13 @@
+{
+  "array_sha256": "d12c8c96ab2012414b5590d43e73fc98c209682252b7421fdf01f7b69a20f3d2",
+  "case": "H001",
+  "data_file": "data.npz",
+  "frozen_parent_sha256": "9f98ed425b084aadc6d5743e4eab3d577dc9631a40b7b18f4f0bf54e94b7f3eb",
+  "objective": "Original long-run expected match reward per unit time, with unlimited pool and all event-time nonanticipating policies.",
+  "paper_difference": "Synthetic dense payoff and rational heterogeneous rate data. Policy restrictions are used only for a lower bound, and a Poisson domination inequality is used only for an upper bound. Neither changes the input matching system.",
+  "problem": "P0059",
+  "rate_denominator": 131072,
+  "scope": "Dense symmetric rewards including same-type pairs, independent positive Poisson arrivals, independent type-specific exponential patience, no occupancy cap and no limit on simultaneous disjoint pairs.",
+  "seed": 1631278533,
+  "types": 1440
+}

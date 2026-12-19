@@ -1,0 +1,15 @@
+{
+  "pools": 1000033,
+  "discount": 1,
+  "case_section": "7.2 Case I cycle",
+  "service_activities": 5000165,
+  "classes": 2000066,
+  "servers": 2000066,
+  "paper_difference": "选取论文第7节允许的 Case I。所有服务树连成一个有向环，每树两类、两服务器、三个基本服务、一个低效内部非基本服务和一个跨树服务。原连续布朗控制目标保持无限期。另给相同原语四个有限更新网络标度的解析界，明确区分两种目标。",
+  "problem": "P0506",
+  "case": "H001",
+  "seed": 1288048365,
+  "data_file": "data.npz",
+  "array_sha256": "ee856cdfa6574300e4fc194f2fe5c1370a392b0a43ceca0a17c388cc990a2b62",
+  "frozen_parent_sha256": "de5239f75306fa726b1621cf0061099ec125f01d8327e346a5a6b00c19eb5b7c"
+}

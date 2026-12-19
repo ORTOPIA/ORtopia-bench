@@ -1,0 +1,10 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "保留有限期 PCP 的紧凸动作集、逐期凹回报及共享资源预算；每期的收益曲率与用量独立生成。",
+  "problem": "P0453",
+  "case": "H001",
+  "seed": 554374699,
+  "data_file": "data.npz",
+  "array_sha256": "9cb72e07df72ed6d6d2f1db36dbb4ea44b5247a55101be1ac4ff954574f7f2fc",
+  "frozen_parent_sha256": "c1177c711de253cfdeb1e5775e3972fd8f8a0ff8d96ab9cc84a46efe093f3ca2"
+}

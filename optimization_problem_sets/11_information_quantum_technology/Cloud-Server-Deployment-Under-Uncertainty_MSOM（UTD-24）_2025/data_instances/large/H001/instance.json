@@ -1,0 +1,16 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "沿用两阶段行位扩容与服务器采购模型。每个晚到订单从多个兼容中心和供应商中选择，容量、交付时点和重叠吞吐组在同一情景内共享。第一阶段决策跨全部情景共用。",
+  "scenarios": 2303,
+  "centers": 19,
+  "suppliers": 13,
+  "early": 2,
+  "late": 2,
+  "alpha": 0.8,
+  "problem": "P0058",
+  "case": "H001",
+  "seed": 4247000599,
+  "data_file": "data.npz",
+  "array_sha256": "2e9bee7a02acf077e0b26cd1b3697a1abbb2a45677e9685df3ff95fbf5e31e20",
+  "frozen_parent_sha256": "ec24f58221deb1a5518114411a73c9a5f4825ce3874651895858088cd95cc770"
+}

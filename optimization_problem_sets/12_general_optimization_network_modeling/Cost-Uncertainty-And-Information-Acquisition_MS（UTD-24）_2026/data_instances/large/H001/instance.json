@@ -1,0 +1,12 @@
+{
+  "model_scope": "原模型 EC.12 目标不确定、二元两阶段、内生信息的有限维精确重构",
+  "K": 3,
+  "pool_size": 4,
+  "paper_difference": "合成共享成本暴露、可购观测和后续项目选择。非对角不确定集包含相交的两两上限，两组交叉资源池限制三个决策族。二选一采购组合属于原式给定的二元可行集。",
+  "problem": "P0044",
+  "case": "H001",
+  "seed": 251221645,
+  "data_file": "data.npz",
+  "array_sha256": "cb325ba0f3116c5bafe0b7173291f7d3e4b831d01c31f91166b3aea7fefdfc56",
+  "frozen_parent_sha256": "9981a74b654d0227de901fad77a4fe47cd19e183ba9d3e3394d5b1ca5fb80600"
+}

@@ -1,0 +1,14 @@
+{
+  "states": 13,
+  "horizon": 9,
+  "initial_state": 0,
+  "transition_denominator": 32,
+  "observation_denominator": 32,
+  "formulation": "Finite, undiscounted two-agent team with persistent hidden condition and edge/decision-dependent joint signals. Each agent chooses an action using only its own private observation sequence.",
+  "problem": "P0539",
+  "case": "H001",
+  "seed": 2302530208,
+  "data_file": "data.npz",
+  "array_sha256": "000c00c60491711f5f251422bde45f73875b8758ed339cb6800bf48e93606219",
+  "frozen_parent_sha256": "9f184cedf2dbbce8a55c7029198bbe1f57e9ab43cd8c839da0d2e1249aae256f"
+}

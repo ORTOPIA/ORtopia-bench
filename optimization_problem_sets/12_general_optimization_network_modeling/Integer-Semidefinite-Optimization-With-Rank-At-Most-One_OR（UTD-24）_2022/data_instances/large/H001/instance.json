@@ -1,0 +1,13 @@
+{
+  "model_scope": "原模型内变参",
+  "order": 1440,
+  "paper_difference": "在原秩一整数半正定模型中设单位对角，保留所有顶点对的独立目标系数，并对两组交叠划分施加零和测量。取代原实例预定的树边符号和单环代价。",
+  "measurement": "X_ii=1 and sum(X_ij, i,j in each group)=0. C_ij=C_ji=bond_ij/2; C_ii=0.",
+  "equivalence": "A real PSD rank-one matrix with unit diagonal is ss^T with s_i in {-1,1}. Each group measurement equals the square of its signed group sum.",
+  "problem": "P0543",
+  "case": "H001",
+  "seed": 170787248,
+  "data_file": "data.npz",
+  "array_sha256": "609d5ed893bd0625bec9c7d77559fc7d789ec4355e4c0d621bc393e41501bf75",
+  "frozen_parent_sha256": "1e56a4fd0a1e722c9a04b442315968cd97f0362d36821cfb3cf9c68c49551f21"
+}

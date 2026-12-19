@@ -1,0 +1,12 @@
+{
+  "model_scope": "原论文完整 2-club 集合划分",
+  "vertices": 1000019,
+  "s": 2,
+  "paper_difference": "使用一个连通的无向合成图，环边、不同长度的局部弦和随机跨区边共同决定直径。保留全部可行诱导子图和每个顶点的覆盖等式。",
+  "problem": "P0198",
+  "case": "H001",
+  "seed": 3226093973,
+  "data_file": "data.npz",
+  "array_sha256": "e608106f730b63ed327d1e974a550ab9aaf273260d067dfb5c982a9b873d7d61",
+  "frozen_parent_sha256": "171c1c5a67ffcc3a8e06cec00f06b66b8747007deffee2f0fa5cdc8ff3f72f02"
+}

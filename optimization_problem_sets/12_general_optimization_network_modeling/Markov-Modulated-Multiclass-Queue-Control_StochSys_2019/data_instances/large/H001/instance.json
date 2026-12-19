@@ -1,0 +1,17 @@
+{
+  "approximation_scope": "The source diffusion limit (2.12) for every adapted admissible control. Queueing systems before the diffusion limit are outside the selected paper model.",
+  "array_sha256": "7760c9daf13086a347931d675a344a1f5387775a2d4e6cb04831b49225c8d844",
+  "case": "H001",
+  "classes": 1000019,
+  "cost_scale": 1000019,
+  "data_file": "data.npz",
+  "frozen_parent_sha256": "f58754ca821d100891776526df3d0a64b0b4f6a1b133c4870a2db26ae5ed1a43",
+  "markov_environment": "Two-state CTMC, symmetric off-diagonal jump rates 1; stationary probabilities 1/2. Source alpha=1 retains independent and shared Brownian noise.",
+  "paper_difference": "The synthetic two-state environment, all-distinct service speeds, two separated bands of abandonment-to-service ratios and the heterogeneous critical traffic shares instantiate source assumptions. Initial state is zero. All allocations on the entire simplex are admissible.",
+  "problem": "P0467",
+  "ratio_scale": 1024,
+  "scope": "Full average quadratic queue cost (2.12) with shared Markov environmental noise, individual independent Brownian innovations, state feedback and nonanticipative allocations.",
+  "service_scale": 1048576,
+  "source_cost_power": 2,
+  "source_primitives": "For environment sign z, mu_i(z)=(service_ticks_i/H)*(1+z*service_pct_i/100), gamma_i(z)=(service_ticks_i/H)*(ratio_ticks_i/R)*(1+z*patience_pct_i/100). Set rho_i=traffic_mass_i/sum(traffic_mass), h_i=environment_sign_i*rho_i*(service_ticks_i/H)/4, lambda_i(z)=rho_i*mu_i(z)+z*h_i. hat_mu_i(z)=0, hat_lambda_i(z)=(service_ticks_i/H)*raw_drift_mass_i/sum(traffic_mass)."
+}

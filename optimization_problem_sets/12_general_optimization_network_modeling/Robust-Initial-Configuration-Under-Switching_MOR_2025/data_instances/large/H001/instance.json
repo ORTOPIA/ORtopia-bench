@@ -1,0 +1,18 @@
+{
+  "model_scope": "原模型内变参",
+  "dimension": 1000003,
+  "scales": [
+    0.78,
+    0.76
+  ],
+  "max_checked_length": 2,
+  "paper_difference": "按原式选择初始状态，对任意次序和长度的模式切换满足安全域。两个不交换的模式会把部分基准可行点移出安全域。三步起的安全性由严格收缩和输入界证明。",
+  "safety_polytope": "0 <= x_i <= 1, sum_j weight[r,j]*x[group[r,j]] <= budget[r].",
+  "infinite_horizon_certificate": "Nonnegative scaled permutations keep x in [0,1]. Weights in every resource row sum to one. For every word of length >=3 each row value is <=0.78^3, below every budget.",
+  "problem": "P0542",
+  "case": "H001",
+  "seed": 1029749714,
+  "data_file": "data.npz",
+  "array_sha256": "9cf913e20c90fd5df8e7d5cc6e6c45fbf9c78159209aa4fe6bbe39ca7d4234d9",
+  "frozen_parent_sha256": "5792f32cac9d164a9e7df75afa466c07d9c56c10db5c3cfbc33bc201cc7be6dc"
+}

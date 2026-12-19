@@ -1,0 +1,15 @@
+{
+  "model_scope": "原模型内变参",
+  "logical": 30,
+  "hardware": 36,
+  "layers": 80,
+  "tradeoff": 0.63,
+  "paper_difference": "逻辑位随规模增长，自由选择固定硬件子图。每层独立生成不相交双位门，保留全图移动距离、各向门误差和邻位串扰。硬件校准比取自合成输入。",
+  "equivalent_rows": "For each gate, arc and adjacent site, sum_q w[q,k]*z equals occupied[k]*z. Occupied is the chosen common hardware support. Movement variables have one-hot marginals, hence are automatically binary.",
+  "problem": "P0049",
+  "case": "H001",
+  "seed": 1545775812,
+  "data_file": "data.npz",
+  "array_sha256": "95e0e7d45cd7b8cb6f9c66d8753e4d2003c2f48256e8bdbf496b39d98a487573",
+  "frozen_parent_sha256": "c858c8ffbcd58b41082f6db5ad361e6cc2ce0cd39ec66b7b15dbdfbc2d60487e"
+}

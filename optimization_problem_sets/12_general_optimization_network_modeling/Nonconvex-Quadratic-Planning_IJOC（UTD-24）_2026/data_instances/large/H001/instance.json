@@ -1,0 +1,10 @@
+{
+  "model_scope": "归档共享分段 McCormick 有界 QCQP 松弛",
+  "paper_difference": "合成二维相互作用图、远程边、异质断点、带正负号的二次费用和跨变量的线性/二次资源行。每个变量使用两个区间，所有相邻项共享区间选择。对正目标系数且不进入资源约束的对角项，直接以 x² 代替原式下界可取等号的 W_ii。",
+  "problem": "P0197",
+  "case": "H001",
+  "seed": 2240801013,
+  "data_file": "data.npz",
+  "array_sha256": "3742daa1f441ef7b3b9b0d9070104e1e909ce9f6fc4d73a8a3899dacf3eea01b",
+  "frozen_parent_sha256": "a25042a21016f8c93715f45b56be8b8a4bf2c2b892dd8d60a5a5eeaf72a7f9a2"
+}

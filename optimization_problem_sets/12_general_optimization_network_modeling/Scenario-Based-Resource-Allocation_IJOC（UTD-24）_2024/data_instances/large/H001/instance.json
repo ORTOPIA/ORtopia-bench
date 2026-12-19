@@ -1,0 +1,12 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "沿用已归档模型式 (25) 的外生系数输入。各情景影响不同的五个项目，公共预算与风险价格跨情景耦合，预算和截距独立于最优分配。",
+  "budget": 558017.05,
+  "theta": 76800.36,
+  "problem": "P0060",
+  "case": "H001",
+  "seed": 1485598523,
+  "data_file": "data.npz",
+  "array_sha256": "e53a1c5e708bb836c3d07f127fa2514a0556d99eda758aea205563ab8ad577d7",
+  "frozen_parent_sha256": "38e600b06fa801f8ee29bf165800fc6857a2dc72404e031667210f7e2423d72c"
+}

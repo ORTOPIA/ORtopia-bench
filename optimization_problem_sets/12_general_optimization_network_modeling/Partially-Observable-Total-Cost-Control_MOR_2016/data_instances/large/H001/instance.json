@@ -1,0 +1,16 @@
+{
+  "array_sha256": "7fa6f6e0f7c6ee51100be4c5a8f1b44f56f07f01bcb4c0736efbe9caf60b5224",
+  "case": "H001",
+  "closing": "On non-survival close with cost 1 or 2 by source hidden state, then move to zero absorbing cost.",
+  "declared_prior": "Uniform public coordinates and independent uniform hidden condition",
+  "discount": 1,
+  "frozen_parent_sha256": "0305258b20bc4439c66dea394832e86359031f97db28c9b400fdb7548f62ed5e",
+  "initial_hidden_prior": "1/2",
+  "initial_observation": "Public mode is observed uniformly; initial binary indication has accuracy 3/4. Every mode and both initial signals are positive probability.",
+  "levels": 1024,
+  "problem": "P0540",
+  "public_modes": 1048576,
+  "scope": "full_undiscounted_partially_observed_total_cost",
+  "source_difference": "One finite mixed-observability instantiation of the general Borel POMDP. Backlog and maintenance congestion become observed components of the state, while machine condition remains hidden. Actions move between public modes and change the full-rank health transition and informative signal kernel. Costs are synthetic, nonnegative. Independent absorption gives a finite undiscounted total cost.",
+  "survival": "1/2"
+}

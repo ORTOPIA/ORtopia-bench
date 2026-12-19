@@ -1,0 +1,12 @@
+{
+  "vertices": 14108,
+  "objective": "maximize number of edges crossing the selected colorful component boundary",
+  "edge_connectivity": "undirected unit capacities; empty, singleton or disconnected sets have connectivity zero",
+  "paper_difference": "Synthetic irregular bipartite geographic association network. The two original forest witnesses are recovered from the two connected sides. Formula (18h) uses strict induced edge connectivity greater than the selected cut.",
+  "problem": "P0435",
+  "case": "H001",
+  "seed": 4085324267,
+  "data_file": "data.npz",
+  "array_sha256": "626f290bf04f99e36fec9f1702813f31e04794ae101cc06544f32491907bab74",
+  "frozen_parent_sha256": "93abccde85a80f5a29a02eac9455fc463f9234caaffead03a1ff549977e05c43"
+}

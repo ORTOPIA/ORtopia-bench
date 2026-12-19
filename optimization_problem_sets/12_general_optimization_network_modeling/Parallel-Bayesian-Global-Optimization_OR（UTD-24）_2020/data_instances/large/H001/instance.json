@@ -1,0 +1,31 @@
+{
+  "array_sha256": "37c9b9cbacb896b402268896c5ea5a49159378fa6d54fd25702c4eb1feaa86a2",
+  "batch": 4,
+  "case": "H001",
+  "constraints": 1000004,
+  "design_witness_scale": 16,
+  "domain": "Nonnegative continuous design allocations (u_i,v_i), pair capacities u_i+v_i<=1, shared budget sum(u_i+v_i)<=K.",
+  "evaluation_budget_difference": "The large restoration allocates 256 new noiseless queries, in synchronous batches of four, to permit sequential decisions after observing earlier parallel experiments.",
+  "frozen_parent_sha256": "870a2bf84b5b0b1edafaf371000f45f88d2cddd21be6651793adb151e5b67cfa",
+  "mean": "Two heterogeneous linear costs per site plus public coupling times u_i*v_(i+1 mod n).",
+  "observations_prior_to_search": 0,
+  "oracle_sha256": "e12e357f08e18b357b836fb203093371d3e4069fd3dd0706ea9feca207498d6b",
+  "pairs": 1000003,
+  "prior": "Centered GP with independent feature weights for u_i, v_i, and u_i*v_(i+1), of standard deviations 13,13,22. It is a search prior. The frozen realization uses bounded rounded normal residuals; an exact cancellation of a ring-edge coefficient is adjusted by one unit so every neighboring pair interacts.",
+  "problem": "P0537",
+  "public_coefficient_envelopes": [
+    40,
+    40,
+    60
+  ],
+  "query_budget": 256,
+  "resource": 400001,
+  "scope": "full_continuous_deterministic_black_box_minimum",
+  "source_difference": "Retains the continuous outer deterministic objective and noiseless scalar parallel-batch interface. Changes the synthetic low-rank affine realization to a connected, nonlinear full-rank interaction field. Public uniform coefficient envelopes are supplied for certified bounds, with the realized coefficients held by a separate value provider. The search restricts proposed designs to dyadic coordinates; the bound covers the entire original continuous feasible domain.",
+  "surrogate_standard_deviation": [
+    13,
+    13,
+    22
+  ],
+  "variables": 2000006
+}

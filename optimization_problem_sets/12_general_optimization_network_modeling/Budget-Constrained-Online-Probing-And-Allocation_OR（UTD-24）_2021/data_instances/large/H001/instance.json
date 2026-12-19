@@ -1,0 +1,18 @@
+{
+  "horizon": 258,
+  "hires": 98,
+  "probes": 73,
+  "types": 12,
+  "subtypes": 6,
+  "public_denominator": 64,
+  "subtype_denominator": 32,
+  "conditional_objective": "Maximum expected reward given the frozen future public types, with subtypes hidden until probing. The native minimization minimizes the Bellman supersolution at the initial state.",
+  "algorithm2_objective": "Realized online reward on the independent hidden outcome tape. Per-period LP (7) uses unconditional t*p before seeing the current public type. The trace records an actual optimizing first/second stage action.",
+  "paper_difference": "Synthetic dyadic public and subtype probabilities, integer rewards, fixed realization for reporting. The archive selects one admissible way to break genuine score ties; report the realized path separately from the conditional Offline value.",
+  "problem": "P0458",
+  "case": "H001",
+  "seed": 3395222474,
+  "data_file": "data.npz",
+  "array_sha256": "8d095d6b2bdd6cc24dd98171372003227de78c829b29baf21874c68ea82a5403",
+  "frozen_parent_sha256": "638bc864020ffe620273435e824a8d91f02da283e4427a3a7762caf5b1b7fc2c"
+}

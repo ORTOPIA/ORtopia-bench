@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "epsilon": 0.14,
+  "paper_difference": "保留原有限支撑机会约束，改变采购覆盖关系、事件的联合服务需求与概率。",
+  "problem": "P0432",
+  "case": "H001",
+  "seed": 683836594,
+  "data_file": "data.npz",
+  "array_sha256": "a62166e4811017b93b03805820fba2a802fe25e586a638918aa049c36f9e2035",
+  "frozen_parent_sha256": "06848443982e9e5b78b88659fe6616bd5b25137d6e2ea47927ee25e28d77d740"
+}

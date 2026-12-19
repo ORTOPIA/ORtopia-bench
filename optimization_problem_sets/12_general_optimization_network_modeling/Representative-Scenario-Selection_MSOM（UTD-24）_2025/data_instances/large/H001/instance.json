@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "representatives": 5,
+  "paper_difference": "使用多维连续观测、多组分布和多个待估代表点。保留全部连续指派权重、非负代表点和组内概率。",
+  "problem": "P0427",
+  "case": "H001",
+  "seed": 2893104193,
+  "data_file": "data.npz",
+  "array_sha256": "ea93ae3e9349325dd50762d0943a43731fb4f5bbe04f53ba666c25b649782858",
+  "frozen_parent_sha256": "41c52b94eecba0a7df730aa4457c90b909c677349fc4b8236a6679c809c9764e"
+}
