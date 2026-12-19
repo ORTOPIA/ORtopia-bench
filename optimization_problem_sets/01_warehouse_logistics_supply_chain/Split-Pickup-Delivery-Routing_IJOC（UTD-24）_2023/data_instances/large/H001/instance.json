@@ -1,0 +1,13 @@
+{
+  "customers": 508,
+  "vehicles": 4,
+  "capacity": 24,
+  "route_duration": 215.0,
+  "scope": "EC.2 closed directed network including both depot copies; all customer-subset inequalities represented exactly by an oriented forest.",
+  "problem": "P0051",
+  "case": "H001",
+  "seed": 1572266494,
+  "data_file": "data.npz",
+  "array_sha256": "b03724a526ee7207e739921ac32462cc22c887a69400c5f56f4e0aa19ee734e1",
+  "frozen_parent_sha256": "a9c31913d2c948bc333308164526f58775b884516812790c8ce7b356632d0612"
+}

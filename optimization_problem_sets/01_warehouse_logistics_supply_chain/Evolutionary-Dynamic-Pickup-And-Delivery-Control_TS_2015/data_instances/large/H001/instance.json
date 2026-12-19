@@ -1,0 +1,13 @@
+{
+  "early_branches": 32,
+  "terminal_branches": 512,
+  "vehicles": 2,
+  "decision_epochs": 3,
+  "paper_scope": "Three request epochs on a two-dimensional rectilinear street network, moving along the horizontal leg before the vertical leg, with unit speed and zero service dwell. The archived example used Euclidean constant-speed travel. Retains physical anchors, capacity at every stop, load-times-travel and pickup waiting, and the full stochastic nonanticipative insertion objective.",
+  "problem": "P0484",
+  "case": "H001",
+  "seed": 983211232,
+  "data_file": "data.npz",
+  "array_sha256": "58d104ba4a322a90802cd8248e61561078cf94aca8202cc8624a399dcd30733f",
+  "frozen_parent_sha256": "b690b9fe17108893e5839742c57dc9d577567daa85868c6d89e37b6288aed14c"
+}

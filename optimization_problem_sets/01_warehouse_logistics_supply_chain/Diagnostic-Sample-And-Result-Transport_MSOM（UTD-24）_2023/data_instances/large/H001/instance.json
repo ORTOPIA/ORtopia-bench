@@ -1,0 +1,13 @@
+{
+  "locations": 248,
+  "days": 32,
+  "budget": 17819,
+  "week_budget": 3264,
+  "paper_scope": "Full flexible OST, seven stage inventories and terminal return of results, variable completion calendars and day-specific feasible clinic tours.",
+  "problem": "P0008",
+  "case": "H001",
+  "seed": 2340400700,
+  "data_file": "data.npz",
+  "array_sha256": "2af5be6159de5bf789fb29747032a64afc816b60cb90d9f6913aa62b7252639a",
+  "frozen_parent_sha256": "1fad5133e577317526aefcd3bd2a250fd3c7c8bf888be89d5d653d440efe3070"
+}

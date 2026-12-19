@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "epsilon": 0.19,
+  "paper_difference": "保留 CBP-IP 全部箱柜、物品与有限支撑概率约束。各物品的体积受货类与个体情景冲击影响，固定开箱费及装箱报价独立生成。",
+  "problem": "P0029",
+  "case": "H001",
+  "seed": 2607262100,
+  "data_file": "data.npz",
+  "array_sha256": "90685aec8f16f6d7b45812d227fecd0b39992a9cdf322727f269aebc439dec05",
+  "frozen_parent_sha256": "c31723ddded25fef640059729100c76bf8d0b69017da16abc1f131fa46bb62ed"
+}

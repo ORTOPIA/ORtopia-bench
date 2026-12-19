@@ -1,0 +1,17 @@
+{
+  "customers": 1020,
+  "stations": 6,
+  "fleet": 2,
+  "periods": 150,
+  "period_length": 20,
+  "capacity": 1490,
+  "battery": 890,
+  "overnight_rate": 3,
+  "scope": "Archived physically repaired electric delivery/vehicle-to-grid model. Exact energy and cargo conservation on traveled arcs, original aggregate charge/discharge bounds and station visit limits preserved.",
+  "problem": "P0363",
+  "case": "H001",
+  "seed": 2612830394,
+  "data_file": "data.npz",
+  "array_sha256": "2bbf0cb3f5b222bd25b13f8815cad6b2c2aa29f8cf1780ee5f62826e93da0cfa",
+  "frozen_parent_sha256": "6af7a885e3955c099377b01749c40ad995dd1e4c01703715117b2a9bb8e55e59"
+}

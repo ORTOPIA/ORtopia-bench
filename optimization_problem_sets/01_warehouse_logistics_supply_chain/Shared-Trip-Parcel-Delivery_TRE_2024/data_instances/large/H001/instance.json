@@ -1,0 +1,15 @@
+{
+  "orders": 1062,
+  "shared": 132,
+  "dedicated": 72,
+  "detour_rate": 1.25,
+  "per_order": 0.58,
+  "handling": 0.43,
+  "scope": "Equivalent full route family under paper Formulation 2 (20)-(26). Each vehicle first waits at the common warehouse until every order on its route is ready, then visits a nonrepeating sequence and reaches its own endpoint.",
+  "problem": "P0193",
+  "case": "H001",
+  "seed": 3666444589,
+  "data_file": "data.npz",
+  "array_sha256": "46d2fdd321773aa0bbf1b0ce75cbf1849da18e047fc2236b6cf6e174ab41ea73",
+  "frozen_parent_sha256": "aed321dc2a2f913ad8491baa3fe00a46f6f207bc790bbff029d90a8f7537ae38"
+}

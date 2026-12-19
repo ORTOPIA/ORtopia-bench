@@ -1,0 +1,16 @@
+{
+  "customers": 201,
+  "vehicles": 34,
+  "shift": 11.5,
+  "setup": 2,
+  "min_arc_time": 5,
+  "depot_rate": 3.3,
+  "model_scope": "P0160, original physical EV routing and recharging, equations (1), (3)–(21).",
+  "paper_difference": "Synthetic planar all-to-all network, heterogeneous vehicles, customer charging and one revisitable public detour charger. Two travel periods have different road times and expected energy. Full initial and terminal target batteries. On each route the distance and load recursions are reconstructed from its ordered arcs.",
+  "problem": "P0160",
+  "case": "H001",
+  "seed": 2304333580,
+  "data_file": "data.npz",
+  "array_sha256": "b56d6699b02beca224249676f19d80bc0c28feb23321938396c9bb171c50d3f4",
+  "frozen_parent_sha256": "6f9a72268468a15b436c4a27f1f7f9788f89cf51f3aafad058b7f358cd1f1d78"
+}

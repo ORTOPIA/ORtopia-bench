@@ -1,0 +1,17 @@
+{
+  "orders": 26000,
+  "sources": 4,
+  "terminals_a": 8,
+  "terminals_b": 10,
+  "receivers": 3,
+  "waiting_charge": 0.44,
+  "idle_charge": 0.19,
+  "period": 720,
+  "model": "Discrete-frequency shipper equilibrium; path price recovered at the least outside offer, with exact arc-level customer-weighted waiting costs",
+  "problem": "P0028",
+  "case": "H001",
+  "seed": 312787678,
+  "data_file": "data.npz",
+  "array_sha256": "931a45c2ef5373caaf556547cd945015e314f11813aa856a5323f4202008597e",
+  "frozen_parent_sha256": "d32f7fdffdb414c50fcfa338fd0448bb02c23d3b1282ae3da9d40f056f899331"
+}

@@ -1,0 +1,29 @@
+{
+  "T": 10,
+  "U": {
+    "numerator": 3,
+    "denominator": 1
+  },
+  "b": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "x_0": {
+    "numerator": 9,
+    "denominator": 4
+  },
+  "mu": {
+    "numerator": 9,
+    "denominator": 10
+  },
+  "holding_cost": 1,
+  "metadata": {
+    "instance_id": "large_01",
+    "size": "large",
+    "scale": 280,
+    "seed": 20261118,
+    "generator": "paper31_exact_source_rational_candidate_v1",
+    "size_axis": "source_theorem_coefficient_rational_count",
+    "finite_model": "theorem7_full_history_orders"
+  }
+}

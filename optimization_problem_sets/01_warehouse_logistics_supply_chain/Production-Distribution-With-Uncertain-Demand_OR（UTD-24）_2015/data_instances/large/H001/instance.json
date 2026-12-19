@@ -1,0 +1,15 @@
+{
+  "model_scope": "原模型内变参",
+  "fleet": 3,
+  "vehicle_capacity": 32,
+  "production_capacity": 81,
+  "production_cost": 1.4,
+  "setup_cost": 43.39435384307442,
+  "paper_difference": "保留逐期生产启用与全车逐站线路，以及逐情景配送、库存和缺失需求。不合并历史。使用有向弧和访问次序排除客户子环，往返单个客户对应原模型中使用两次的工厂边。",
+  "problem": "P0030",
+  "case": "H001",
+  "seed": 681155828,
+  "data_file": "data.npz",
+  "array_sha256": "12ab3470186ab6bdc58fd8961c5fd3c8dfe7b31e4557fd06708e38d87f3e8706",
+  "frozen_parent_sha256": "b1fa3426a5dc0d41ec4ef9f0da2dc84c3af56d8d669adbc547912eab0db25c34"
+}

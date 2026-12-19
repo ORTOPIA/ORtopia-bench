@@ -1,0 +1,21 @@
+{
+  "suppliers": 5123,
+  "days": 24,
+  "zones": 42,
+  "storage_resources": 12,
+  "truck_volume": 13.0,
+  "truck_weight": 15.0,
+  "ces_max_weight": 29.0,
+  "ltl_min_weight": 0.75,
+  "min_load": 2.0,
+  "entrance": 2150,
+  "ces_count": 1178,
+  "admin": 1.14,
+  "scope": "Frozen corrected three-mode inbound model: supplier stock fractions, twice-repeated shipping patterns or single dispatch, frequency constraints, shared dock/zone/storage resources and physical loaded/empty freight classes.",
+  "problem": "P0183",
+  "case": "H001",
+  "seed": 1083462591,
+  "data_file": "data.npz",
+  "array_sha256": "0657eac532f99c0c588a5c90901f2a2dd3da18073e2b48af11077fbbb56b649a",
+  "frozen_parent_sha256": "9f52dde506a088b0eb43ffa9efea90a3a18a166896159e085fe1531daa45256d"
+}

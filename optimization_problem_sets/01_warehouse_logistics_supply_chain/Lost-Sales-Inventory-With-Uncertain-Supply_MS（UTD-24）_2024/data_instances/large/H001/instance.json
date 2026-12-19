@@ -1,0 +1,15 @@
+{
+  "periods": 18,
+  "lead": 4,
+  "maximum_order": 7,
+  "objective": "Equation (1): expected cumulative holding plus lost-sales cost over all periods.",
+  "supply": "Formulation 2: actual receipt is the smaller of the matured order and supplier capacity.",
+  "information": "Initial inventory and pipeline are zero. Observe receipt before ordering, then observe only sales. The sufficient observable state is available stock and the remaining pipeline.",
+  "paper_difference": "Known independent two-point i.i.d. laws, equiprobable outcomes for both demand and capacity. Orders are restricted to a disclosed unit grid on [0,maximum_order]. Global optimality covers this finite-grid control problem. The paper also studies unknown distributions, unrestricted physical order quantities and an online-learning regret criterion.",
+  "problem": "P0488",
+  "case": "H001",
+  "seed": 418977283,
+  "data_file": "data.npz",
+  "array_sha256": "7c0f8bb618f080e16fb614cd5eaa60e1b70bd1dd1a4197ff35b6e05dd5f4e5d3",
+  "frozen_parent_sha256": "fc05bbc777eb3b1c0ccc1dff45dd9e7326baf98859de4992e3c8c02e785cbd17"
+}

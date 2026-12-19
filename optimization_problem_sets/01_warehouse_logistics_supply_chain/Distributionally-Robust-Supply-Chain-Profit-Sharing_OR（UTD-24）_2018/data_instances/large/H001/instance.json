@@ -1,0 +1,42 @@
+{
+  "array_sha256": "5b4787d39079cbd26385ae1eb9bacde01177d5c975d1f52674798474d6a128d7",
+  "capacity": "100 K_ij = 100(mu_i+mu_j)-margin_ij*(sigma_i+sigma_j). All edges have distinct physical endpoint pairs.",
+  "case": "H001",
+  "data_file": "data.npz",
+  "demand_price_covariance": "sigma * last type coordinate",
+  "frozen_parent_sha256": "c81f7c69856f02beec9d6e0419544f9ea1d374ace4cb32d649c4e448b1b732d0",
+  "markets": 1000003,
+  "moment_type_axes": [
+    [
+      72,
+      76,
+      80,
+      84
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      -2,
+      0,
+      2
+    ]
+  ],
+  "objective": "Maximize summed retailer profit in (21) over the entire continuous implementable domain. The certificate uses rational feasible contracts and outward bounds over the continuum.",
+  "original": "Common-information profit-sharing contract, equations (3),(4),(16)-(22), positive capacity and strong Stackelberg response. All moment laws are unrestricted nonnegative joint measures with the stated five moments.",
+  "paper_difference": "Substantive extension. A retailer negotiates with independent local suppliers. An edge is a regional facility used to fulfill orders from both incident markets. The retailer selects continuous implementable contracts under joint reservation limits; each price-to-capacity supplier/retailer response remains the original uncapacitated response. Feasibility constrains which contracts may be signed.",
+  "price_mean": 24,
+  "price_second_moment": 676,
+  "problem": "P0456",
+  "seed": 2847568637,
+  "warehouse_offsets": [
+    1,
+    4999
+  ]
+}

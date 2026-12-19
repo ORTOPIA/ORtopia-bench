@@ -1,0 +1,15 @@
+{
+  "model_scope": "原完整整数单趟集合 (44)–(48) 的紧凑等价编码",
+  "paper_difference": "合成二维客户、相交时间窗、多趟车队和单个卸货位置。使用真实卸货起始槽标识每趟，客户间弧表示顺序，保留完整可行行程集合。整数时长使每趟总能推迟到整时点发车；保留每个槽内真实车队占用和连续卸货预留。原计数无限的列集合无需逐列存储。",
+  "capacity": 13,
+  "fleet": 5,
+  "slot_length": 6,
+  "slots": 506,
+  "unload_per_unit": 1,
+  "problem": "P0094",
+  "case": "H001",
+  "seed": 1815760635,
+  "data_file": "data.npz",
+  "array_sha256": "5dde72febf413c1cfe32a738cb1a33eaf279b126d86867c83adc2e5474d0d819",
+  "frozen_parent_sha256": "2b2e9570683889f6df0dff674e16368de339140de7321b4c131ee7f61b022a8c"
+}

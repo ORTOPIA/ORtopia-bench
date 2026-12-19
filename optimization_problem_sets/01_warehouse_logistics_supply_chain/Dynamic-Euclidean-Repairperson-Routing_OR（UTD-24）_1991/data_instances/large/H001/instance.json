@@ -1,0 +1,26 @@
+{
+  "anchor": [
+    8192,
+    8192
+  ],
+  "array_sha256": "6712db18e5d96883866f6c7d51d64c9368dbd4b31fcfe5fa628f361420bb4b6d",
+  "arrival_rate": "1/4",
+  "case": "H001",
+  "coordinate_denominator": 16384,
+  "counted_rows": "At departure from the central standby point, exactly two distinct customers are pending. Each listed unordered pair has two immediate dispatch probabilities and one physical single-server row p_i+p_j<=1. Idling is allowed. All pairs are jointly reachable with positive probability under a return-to-centre policy. States with any other backlog, other positions, and all later arrivals remain in the full policy domain and are excluded from the finite lower counts.",
+  "original_input_sha256": "33558a06177724727cb24cec52c3ae717383d2f5d3b700b9ed5e55e0398fa9ae",
+  "problem": "P0527",
+  "scope": "An infinite sequence of independent marked Poisson arrivals. Serve one request at a time at unit travel speed with no preemption of on-site service. All causal routing, waiting and standby policies are admissible; the actual duration is unknown when dispatched. Minimize stationary expected time from arrival to completed service. The weighted, finite, irregular service sites replace the original continuous uniform locations. There is no fixed batch release, fleet, horizon, or pre-specified route.",
+  "seed": 2646846786,
+  "server_count": 1,
+  "service_probabilities": [
+    "1/2",
+    "1/2"
+  ],
+  "service_times": [
+    "1/2",
+    "3/2"
+  ],
+  "speed": 1,
+  "stations": 1440
+}

@@ -1,0 +1,13 @@
+{
+  "vertices": 1361,
+  "capacity": 24,
+  "fleet": 376,
+  "model_scope": "原论文固定速度、容量与时间窗车辆路径模型",
+  "paper_difference": "合成二维客户位置、异质需求、三个时间窗带和逐区段速度。容量割按整数解上等价的累计载量约束表达。等待可并入下游服务开始时刻，任何选定路线均可按最早可行到达时间回放。",
+  "problem": "P0182",
+  "case": "H001",
+  "seed": 642673938,
+  "data_file": "data.npz",
+  "array_sha256": "007af025ae55fc549b5997f04e13d8844f33a4c35d5fc3ad4cc4071e88610753",
+  "frozen_parent_sha256": "1abca6f85a3e1d4dbd62428c9a7f2628516340553f17b326be76fdbfb1a3e931"
+}

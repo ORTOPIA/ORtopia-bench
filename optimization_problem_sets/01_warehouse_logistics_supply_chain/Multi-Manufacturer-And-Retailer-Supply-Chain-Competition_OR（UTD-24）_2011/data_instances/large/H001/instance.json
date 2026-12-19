@@ -1,0 +1,16 @@
+{
+  "array_sha256": "cd389ec5b5920634ca9540198f5f015fe289f53a1906152b67fe3b14f1d2e823",
+  "case": "H001",
+  "certificate_semantics": "For an exact clearing candidate, certify a bound on the maximum profitable unilateral deviation over all continuous wholesale prices and production quantities. A positive bound is an approximate equilibrium guarantee. The optimal residual has universal lower bound zero.",
+  "data_file": "data.npz",
+  "demand_risk_sigma": "1/2",
+  "frozen_parent_sha256": "decda457fd55111868c2b5a7e7a8c77f691767b2bdebf0a2c80ce3ac9aed7bd5",
+  "manufacturers": 6,
+  "original_scope": "Manufacturers choose nonnegative Cournot quantities. One wholesale price clears the unique retail equilibrium. At retail, prices are the endogenous inverse-demand outcomes, not independent controlled quotes.",
+  "paper_difference": "The archived large uses one product. We retain it and use four heterogeneous crossed quantities per retailer on a connected regional network. Other cross effects are zero. The generated demand matrix is strictly diagonally dominant. The original asymmetric decentralized equilibrium and all nonnegative unilateral manufacturer deviations are retained.",
+  "primitive_units": "a_i, H_i, c_m in sixteenths; G_ij in sixty-fourths; eta_i in sixteenths; gamma_i=2*(1-eta_i).",
+  "problem": "P0475",
+  "products": 1,
+  "retailers": 1000003,
+  "seed": 726819944
+}

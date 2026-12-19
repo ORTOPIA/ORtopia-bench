@@ -1,0 +1,16 @@
+{
+  "bins": 184,
+  "periods": 5,
+  "trucks": 8,
+  "disposals": 3,
+  "replicas_per_disposal": 2,
+  "route_failure_multiplier": 0.75,
+  "model_scope": "多期废物收运库存路径 WCIRP，式(54)的运输、溢出紧急收运及分段行程超载风险联合优化",
+  "paper_difference": "按原式取独立等概率误差 ±2，按有限分布精确求概率。设固定车辆跨日返回本车基地，终期无常规收运，仓库取货量为零；维护容量离散目标、按期自由访问、车辆异质性、多个异质处置点及同日重复卸载。每条路线依正时间/流守恒从单一起点至终点。各点往返最近处置点的平均行驶费用按车辆和日期计入 C_S。",
+  "problem": "P0497",
+  "case": "H001",
+  "seed": 2076388837,
+  "data_file": "data.npz",
+  "array_sha256": "d98c56605ed6da95aae16df707a32d5dccef9382087a3f4b1121ec3a04f0898b",
+  "frozen_parent_sha256": "81ac9cce22b8dc7484557eb827e4b3d0cb31478d028d109f83ea58197c1a5eff"
+}

@@ -1,0 +1,16 @@
+{
+  "base_orders": 8,
+  "depth": 8,
+  "horizon": 83,
+  "vehicles": 4,
+  "capacity": 2,
+  "promise_ticks": 38,
+  "model_scope": "多阶段随机厨房备餐和共享车辆送餐；有限情景树上的原论文式(5)非预知政策",
+  "paper_difference": "采用主文的同车有序双订单配送，按实际路线修订 A9–A10 漏掉车辆索引、式(4)漏去程及到单时刻边界。采用 A5 非严格新鲜度、A4 括号内完整备餐工时和 A14 严格放单后起工。式(2)成本保留原印式不含第一段出库行驶；实际到客和回库含第一段。整数分钟起工/出库配合八分之一分钟路程与下单。情景概率由输入给出，没有未来订单的先验承诺。",
+  "problem": "P0461",
+  "case": "H001",
+  "seed": 868281432,
+  "data_file": "data.npz",
+  "array_sha256": "959dfc57f620b5ab6ced22a1a53c62f45770cdc5855f7dcda44fd03aaa6ced3a",
+  "frozen_parent_sha256": "c17f4966fc2ce57356b5acc0e5362c65cf3946c7b1bc2c394910b553f512a25d"
+}

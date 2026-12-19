@@ -1,0 +1,19 @@
+{
+  "days": 20,
+  "due_after": 2,
+  "late_tolerance": 9,
+  "discount_numerator": 7,
+  "discount_denominator": 8,
+  "arrival_denominator": 16,
+  "delivery_revenue": 32,
+  "late_fee": 3,
+  "outsourcing_cost": 5,
+  "initial_origin": 0,
+  "formulation": "Discounted state-action occupation flow for the observed day-zero origin shipment. Each release day has finite joint demand at the two origin terminals, with day-specific positive probabilities. Both terminals offer the direct delivery and interterminal relay option; one capacity-limited service is scheduled each day.",
+  "problem": "P0460",
+  "case": "H001",
+  "seed": 773945408,
+  "data_file": "data.npz",
+  "array_sha256": "b812d33338394ea825546318b8a17972019e58c2ce183620e55039fd6e5e4fb9",
+  "frozen_parent_sha256": "64d9b1f4c695e995f3847d135f07955837b15334c55cb308b6c788993a6d913c"
+}

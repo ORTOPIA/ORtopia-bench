@@ -1,0 +1,14 @@
+{
+  "model_scope": "原模型内变参",
+  "epsilon": 0.15,
+  "radius": 0.075,
+  "common_dual_norm": 1.0,
+  "paper_difference": "沿用每个库存的采购上界和联合需求的 Wasserstein 风险条件。每条观测同时含共同市场因素与独立品种冲击，保留逐场景的可服务选择。已将论文透视式中由二元选择唯一确定的分量代回。",
+  "projection": "For z=1, u=x,w=0; for z=0, u=0,w=x. Bound s <= z*min_i(cap_i-demand_ji) comes from the stated procurement box; with s>=0 this also excludes unserviceable observations.",
+  "problem": "P0036",
+  "case": "H001",
+  "seed": 2703842861,
+  "data_file": "data.npz",
+  "array_sha256": "8536dd3a06b18e4cc4aedd0aa8003be1c4e84806f4bfcd889a8587f07424c9e0",
+  "frozen_parent_sha256": "8678cbda0c40d5659d34de44f7e7bccf24772e5977af818933202a5ec999db56"
+}

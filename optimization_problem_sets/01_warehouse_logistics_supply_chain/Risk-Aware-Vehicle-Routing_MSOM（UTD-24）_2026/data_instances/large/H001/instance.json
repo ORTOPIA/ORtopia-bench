@@ -1,0 +1,15 @@
+{
+  "customers": 1015,
+  "vehicles": 4,
+  "scenarios": 24,
+  "capacity": 1608,
+  "tau": 12.567270088455675,
+  "rho": 1.3,
+  "model": "Archived scaled deterministic positive-part risk surrogate. Positive cumulative loads enforce all rounded capacity cuts on integer routes; direction/district travel aggregates evaluate the exact finite affine risks.",
+  "problem": "P0084",
+  "case": "H001",
+  "seed": 3620629277,
+  "data_file": "data.npz",
+  "array_sha256": "f6028629ae5cb9a55efc0e038b54d676375a1f7648e9de8ac62bf7b77d3dca3e",
+  "frozen_parent_sha256": "f0e440edcb4a3ac4cf4ca97e2db0d45fc85e79a7a1c62ca7fc562bb7db075b69"
+}

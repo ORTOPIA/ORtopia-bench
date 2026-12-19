@@ -1,0 +1,12 @@
+{
+  "model_scope": "原模型内变参",
+  "vehicles": 249,
+  "capacity": 31,
+  "paper_difference": "完整欧氏路网，客户按二人或三人簇分组。预计算所有不同端点的簇内遍历成本。采用等价有向路线和累计载重约束，所有车辆都从同一仓库出发并返回。",
+  "problem": "P0048",
+  "case": "H001",
+  "seed": 1195264207,
+  "data_file": "data.npz",
+  "array_sha256": "ea6852b20141fca3a615f36e5062e842a588831b0e761225617d093215130f85",
+  "frozen_parent_sha256": "ef9fc13106d0d2ea63aef81e6d29b0d8520c3e4400f1750e5aa09d8b1a27923e"
+}

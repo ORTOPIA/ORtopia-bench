@@ -1,0 +1,15 @@
+{
+  "vehicles": 3,
+  "clusters": 257,
+  "forecast_pairs": 65792,
+  "forecast_clock": 14,
+  "wait_weight": 2,
+  "excess_passenger_tick_price": 16,
+  "paper_scope": "Two-step objective (15)-(16), with load+1 charging driver time and alpha-weighted pickup waits. Distinct synthetic observed OD counts weight all forecasts. Road links have varying positive travel times; pickups and deliveries have varying nonzero transfer times. The paper mentions a capacity penalty without a formula. This extension charges 16 units per excess-passenger time unit, once during actually executed travel/service before the next request and then on its remaining issued routes. An in-progress transfer must finish before a reroute.",
+  "problem": "P0483",
+  "case": "H001",
+  "seed": 1678497043,
+  "data_file": "data.npz",
+  "array_sha256": "2a82fe53ef2d11498caea7365d2be992805746f347ab5fe1ab0c6a45061a6fb4",
+  "frozen_parent_sha256": "2ceace3a3a979a433cfece855b637d780a886d58eae90b0c3f27ca30a6d2ec98"
+}

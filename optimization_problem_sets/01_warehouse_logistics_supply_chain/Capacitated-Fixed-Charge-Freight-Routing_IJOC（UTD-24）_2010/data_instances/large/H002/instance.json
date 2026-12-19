@@ -1,0 +1,14 @@
+{
+  "sources": 353,
+  "destinations": 367,
+  "hubs_per_layer": 4,
+  "model": "unsplittable path fixed-charge network flow",
+  "model_scope": "原模型内变参",
+  "paper_difference": "每票货物有唯一的起讫对和独立载重，直接运输与两层转运竞争。",
+  "problem": "P0007",
+  "case": "H002",
+  "seed": 1740433629,
+  "data_file": "data.npz",
+  "array_sha256": "6f747796e528e9da8130c61bc6e7d575aa296448a12d7e2a8e992b003fdfc4d6",
+  "frozen_parent_sha256": "445f2091388511a2e0de7b56e0d5930835dae74c6e7b392e975adffbc891cad3"
+}

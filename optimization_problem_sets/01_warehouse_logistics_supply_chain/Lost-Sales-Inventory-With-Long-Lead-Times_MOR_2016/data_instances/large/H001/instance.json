@@ -1,0 +1,14 @@
+{
+  "model_scope": "有限期固定交货提前期、非预知连续订货、缺货失销的原始期望总成本",
+  "paper_difference": "在前 L 期空库存与零在途后，从第 L+1 期至 T+L 计费。保留连续非负订货，恢复真实多期管线和非等距多点需求。归档 t=0 与首期的衔接沿用其零起始库存和零初始管线，无额外的 0 期订货。未计费且不改变库存的最初 L 次需求观察不重复展开。",
+  "horizon": 10,
+  "lead": 3,
+  "holding": 1.132322285125866,
+  "penalty": 6.537402387377277,
+  "problem": "P0490",
+  "case": "H001",
+  "seed": 3937962725,
+  "data_file": "data.npz",
+  "array_sha256": "86507a747f2e2c6008384cb34623a8bde2bbf5aaef815c20ab7a630b50f01300",
+  "frozen_parent_sha256": "1903831ccd718b75cb73b995f74cf68e08350dde1616ef729ff7cc0ebfbfe014"
+}

@@ -1,0 +1,13 @@
+{
+  "customers": 1010,
+  "lockers": 3,
+  "couriers": 143,
+  "supply_capacity": 877,
+  "scope": "Paper equations (1)-(24): all depot and local road tours, locker replenishment, storage capacities and occasional courier assignment. Positive customer demands permit equivalent cumulative-load route bounds.",
+  "problem": "P0331",
+  "case": "H001",
+  "seed": 3019922053,
+  "data_file": "data.npz",
+  "array_sha256": "fc5c686e31d378e1973f458097b565b3f227415b98d8b1f0b96e69042b1afaac",
+  "frozen_parent_sha256": "29eecca8c2cc81e7db8e501668cf2adec3db1145b34e059a977f8bbfb47c093e"
+}

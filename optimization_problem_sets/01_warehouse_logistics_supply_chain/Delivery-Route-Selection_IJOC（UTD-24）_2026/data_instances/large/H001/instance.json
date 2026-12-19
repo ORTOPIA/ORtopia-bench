@@ -1,0 +1,12 @@
+{
+  "model": "original route set partition",
+  "customers": 1000003,
+  "cost_unit": "cents",
+  "sources": "route geography and independent quotes",
+  "problem": "P0433",
+  "case": "H001",
+  "seed": 579702608,
+  "data_file": "data.npz",
+  "array_sha256": "cce31f65f66a09443f2be0cae9e3c6b2556a8f0c8ed6a661fc12fe3057df64f5",
+  "frozen_parent_sha256": "b777f11e34359f6949a5c7602b5da002747ed07a31e7d2c0cbb6302421da70be"
+}

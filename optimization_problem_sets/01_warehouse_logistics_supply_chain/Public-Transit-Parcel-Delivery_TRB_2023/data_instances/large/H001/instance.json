@@ -1,0 +1,18 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "按各订单允许的起讫站与真实线路停靠表取完整交集。车队、线路、站点的启用和容量互相制约。",
+  "b": 1601,
+  "f": 43,
+  "budget": 4321.37555013957,
+  "count": [
+    2353,
+    346,
+    30
+  ],
+  "problem": "P0279",
+  "case": "H001",
+  "seed": 2766118004,
+  "data_file": "data.npz",
+  "array_sha256": "daca512f1bf5b676ba976d411d678ab81387db78d00b188bf0dc824b6c5681d7",
+  "frozen_parent_sha256": "bc203d17f9a100ce2eccc6135dee440a34ebbcbdd2fa9e4f9243d56cd16d7eab"
+}

@@ -1,0 +1,21 @@
+{
+  "requests": 478,
+  "customer_sites": 98,
+  "charging_sites": 24,
+  "charging_windows": 7,
+  "vehicles": 65,
+  "load_capacity": 12,
+  "battery": 235,
+  "horizon": 2400,
+  "charge_time_per_unit": 0.32,
+  "distance_weight": 0.7,
+  "waiting_weight": 0.3,
+  "scope": "Paired electric routing, heterogeneous 2-D facilities, first-come-first-served queues, finite fleet, battery, full recharge, load and operation time windows.",
+  "paper_difference": "The physically executed battery and load transitions use exact selected-arc balances. Optional charging copies have explicit overlapping service availability windows; their common station remains one FIFO server. Terminal arrivals are checked against a common depot deadline. Queue orders between different physical facilities are eliminated, as are interchangeable vehicle names.",
+  "problem": "P0011",
+  "case": "H001",
+  "seed": 4251963599,
+  "data_file": "data.npz",
+  "array_sha256": "6f739c983137ddfee3fa81c0dfaf0f91530a609c1513d02cfcc50f4fef3e2da8",
+  "frozen_parent_sha256": "257a8463a71068cc99634daf3420af9592e4eb39f9fb644faee108176253ab36"
+}

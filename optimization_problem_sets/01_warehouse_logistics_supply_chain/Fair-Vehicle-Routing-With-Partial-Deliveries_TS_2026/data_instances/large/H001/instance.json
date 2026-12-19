@@ -1,0 +1,23 @@
+{
+  "customers": 1031,
+  "capacity": 18,
+  "demand_support": [
+    6,
+    9,
+    13
+  ],
+  "probability_weights": [
+    2,
+    4,
+    3
+  ],
+  "target_fill": "21/50",
+  "paper_model": "CFR (1)-(6), complete directed graph and IID demand",
+  "reformulation": "Exact arc and route-position formulation of the full ordered route set. The same length threshold is certified for integer or divisible delivery. Distance is a directed planar metric plus independently drawn nonnegative arc tolls.",
+  "problem": "P0462",
+  "case": "H001",
+  "seed": 2639496761,
+  "data_file": "data.npz",
+  "array_sha256": "487e41a1a1f91d71d53d7b2d1243c2ad454994205de4b83dca23a5c9b7a808cb",
+  "frozen_parent_sha256": "71b05e7048f791791b56c5b86f7ba0fcd195b9bca363b29ce54bc8a6880fcc5d"
+}

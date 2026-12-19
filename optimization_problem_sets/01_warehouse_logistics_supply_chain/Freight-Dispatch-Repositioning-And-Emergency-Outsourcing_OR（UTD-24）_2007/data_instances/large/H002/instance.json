@@ -1,0 +1,16 @@
+{
+  "locations": 460,
+  "load_types": 5,
+  "vehicle_types": [
+    "rigid box truck",
+    "tractor trailer"
+  ],
+  "model_scope": "Two distinct fleets share every observed consignment limit; exact one-epoch dispatch and type-specific convex post-decision values.",
+  "paper_difference": "Substantive two-vehicle-type extension of the archive single-type (11)-(17). Both can haul each load, with distinct origin inventories, trip margins, repositioning costs, and future values. Bounds and optimum apply to this conditional dispatch decision. Production retains H001 geography, cargo assortment and quantities, and total trucks at each origin. The smallest test fixtures supply a truck of each type at every origin.",
+  "problem": "P0449",
+  "case": "H002",
+  "seed": 840360155,
+  "data_file": "data.npz",
+  "array_sha256": "fd92c060a7157a386fd442119625f1078608303f43630213cfc3afd3dbf0f1a9",
+  "frozen_parent_sha256": "47677f149512c6a62b538365b7cfcc3fe3b2e0c2dd70f7b54101e6abd4275ae0"
+}

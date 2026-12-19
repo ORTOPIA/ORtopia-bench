@@ -1,0 +1,16 @@
+{
+  "customers": 860,
+  "satellites": 3,
+  "atoms": 6,
+  "success_atoms": 5,
+  "second_capacity": 41,
+  "first_capacity": 125,
+  "operating_scope": "Paper elementary FE/SE tours with full-load direct transfers. Undirected edge-set cost follows the printed convention, including once for a one-customer tour or one-satellite trunk. The joint distribution is exact and discrete.",
+  "chance_probability": "5/6",
+  "problem": "P0463",
+  "case": "H001",
+  "seed": 2953073154,
+  "data_file": "data.npz",
+  "array_sha256": "6e891c79d3003ce684da02e1fe1877014d4d85cc92b6e485c09bb520b23624f1",
+  "frozen_parent_sha256": "e6e4dfa8c5dfa74c7bc8edec17952fda5aa641205300bed09eb328ad7027b9fa"
+}

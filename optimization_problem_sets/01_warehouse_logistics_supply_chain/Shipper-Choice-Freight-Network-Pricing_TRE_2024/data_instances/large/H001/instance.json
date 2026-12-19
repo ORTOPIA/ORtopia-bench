@@ -1,0 +1,20 @@
+{
+  "ports": 48,
+  "services": 96,
+  "stops": 38,
+  "classes": 2,
+  "competitors": 2,
+  "operating_time": 36,
+  "beta_price": -1,
+  "beta_frequency": 1,
+  "frequency_cap": 35,
+  "utility_big_m": 16384,
+  "model_scope": "Printed deterministic CD-SNDP for endogenous frequency, price and competing carriers.",
+  "paper_difference": "Binary encoding uses the applicable service-specific digits. One complementarity switch replaces each pair whose sum is at most one; either printed pair can be recovered. Zero-incidence cargo is omitted. Product integrality, nonnegative lambda and the same-service frequency product of (19) are retained.",
+  "problem": "P0443",
+  "case": "H001",
+  "seed": 456531989,
+  "data_file": "data.npz",
+  "array_sha256": "2ad507f426b6885fd226d7eaebd1931aa4c69c4112fe9db868324c94acd336cd",
+  "frozen_parent_sha256": "1aab70a8499241f7ced34b9c3f069be5fb1bf17a288b489ce44139ab1e2b6a4f"
+}

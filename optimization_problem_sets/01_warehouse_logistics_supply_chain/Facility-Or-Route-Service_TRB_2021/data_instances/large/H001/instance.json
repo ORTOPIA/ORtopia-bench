@@ -1,0 +1,14 @@
+{
+  "model_scope": "原模型内变参",
+  "payload": 14.0,
+  "length_limit": 210.0,
+  "direct_weight": 1.6,
+  "route_weight": 1.0,
+  "paper_difference": "按原文覆盖、模块容量、往返长度与载重限制精确表示所有可行多客户路线。以仓库为索引的有向弧表示消除车辆编号对称性，未预选路线或提供初始解。",
+  "problem": "P0414",
+  "case": "H001",
+  "seed": 1138856897,
+  "data_file": "data.npz",
+  "array_sha256": "f6bf37c72248318034d649d7e1a97fb6b722697e297544fc8a53c837d6e38d61",
+  "frozen_parent_sha256": "991c2057dae53a844a4230b4ddf2e02d2add8712a75a4965c5ce263f68cade42"
+}
