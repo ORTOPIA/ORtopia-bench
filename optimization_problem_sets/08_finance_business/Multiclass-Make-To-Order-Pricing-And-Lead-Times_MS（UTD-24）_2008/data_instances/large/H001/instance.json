@@ -1,0 +1,18 @@
+{
+  "array_sha256": "260f637b2dcf3bdd73737d7188a4099b6f4112990fbef0060d96b2cdb52af9dc",
+  "case": "H001",
+  "data_file": "data.npz",
+  "drift_limit": 5,
+  "frozen_parent_sha256": "d88e000dd4633db4bd07e6656c2e24e0c9937992a90d784d8d2bdc2255a4a75d",
+  "lead_scale": 1048576,
+  "paper_difference": "Each product is a distinct good with a smooth inverse demand curve, own cubic revenue and two undirected interacting cycles; all products share the same machine. The supplied per-good intercept is for its specified lead time; at other lead times it may be extended smoothly with a bounded strictly decreasing intercept. The admissible stationary drift is bounded by the original K-prime.",
+  "price_rate_relation": "p_i=(a_i-b_i q_i-c_i q_i^2-sum_j k_ij q_j)/1024; q>=0 and p>=0. Two independently weighted graph cycles define symmetric off-diagonal k_ij. Revenue is sum_i p_i q_i.",
+  "price_scale": 1024,
+  "problem": "P0485",
+  "products": 1000003,
+  "scope": "Original stationary reflected workload average cost (26). All price, full-utilization and Hessian coefficients of (4),(11),(12) are recomputed from the nonlinear coupled product economy.",
+  "service_denominator": 827002481,
+  "variability_scale": 16,
+  "workload_intervals": 1000003,
+  "workload_variance_convention": "Standard Brownian motion with the printed sigma_w coefficient."
+}

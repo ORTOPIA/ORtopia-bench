@@ -1,0 +1,18 @@
+{
+  "agent_discount": 2,
+  "array_sha256": "56c7a7f239032fdd809f3ba46db4b9cb321995ae0da584c8eeb87b7f6bdb8ecd",
+  "baseline_intensity": 5,
+  "capacities": "Initial utility w_i plus w_(i+1 mod N) cannot exceed cap_i. Contracts are individually adapted to their observed project arrivals; promises are coordinated centrally at issuance.",
+  "case": "H001",
+  "constraints": 1000004,
+  "cost": "Two times the per-arrival reservation bonus beta, so beta=c/(7-5), and the reference promise 5*beta/2 is strictly greater than beta.",
+  "effort_intensity": 7,
+  "frozen_parent_sha256": "9d255a2ea0652ae341d3c155d6108bb5c1d742b021ac0bd5ea55234c2aea1901",
+  "money_unit": 1000000,
+  "principal_discount": 1,
+  "problem": "P0513",
+  "projects": 1000004,
+  "scope": "unequal_discount_general_contracts_shared_promise_capital_extension",
+  "source_difference": "Substantive multi-project extension. Every project retains the general continuous-time Poisson principal-agent contract, adapted nonnegative payments, arbitrary stopping, and obedience against all predictable hidden efforts. Each pair of neighboring projects uses the same facility for its initial promised utilities, and facilities overlap around a cycle. The objective is average principal value, including the original baseline salvage at termination.",
+  "variables": 1000004
+}

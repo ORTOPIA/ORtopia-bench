@@ -1,0 +1,15 @@
+{
+  "sites": 3,
+  "items": 2,
+  "roads": 2,
+  "disaster_levels": 1,
+  "support": "Full Cartesian product of local disaster indicators and continuous demand, procurement, stock-survival and road-capacity intervals. Dependence is unrestricted subject to all marginal means.",
+  "transformation": "For each fixed hit pattern the recourse LP is convex in its affine uncertain right-hand side. Interpolate to box vertices preserving all moments. An inactive endpoint column is minimized analytically over its full range in the moment-dual epigraph.",
+  "paper_difference": "Synthetic directed relief corridor with one disaster level. All nodes may open warehouses; distinct commodities compete for each warehouse and road. Post-event procurement, shortage and holding are represented by their exact three-piece cost.",
+  "problem": "P0464",
+  "case": "H001",
+  "seed": 4123955607,
+  "data_file": "data.npz",
+  "array_sha256": "1677dbbdd8c79efdc5f7267603ec40305bdf15b5ae58eb2705de6b587a594fff",
+  "frozen_parent_sha256": "d00c64b0c9948e606caffd1747b6eadf0bc12df711f4e2df4cd98e149d5aa99d"
+}

@@ -1,0 +1,11 @@
+{
+  "model_scope": "原模型内变参",
+  "room_end": 175.0,
+  "paper_difference": "保留原有限样本均值、共同分配排序、房间开启和人员启用；采用合成资格图、班次、成本和时长。按归档原式，启用待命麻醉师会松弛其加班项。消去可还原的排班辅助变量，未加入日程初解。",
+  "problem": "P0181",
+  "case": "H001",
+  "seed": 1223626495,
+  "data_file": "data.npz",
+  "array_sha256": "df11efd59cf0fc50c3022ddc010b3f5f2e65d70e174c14dad539bb060ce3c644",
+  "frozen_parent_sha256": "24e500d098ecc0ce6f4e1803f34662979c8f06d869a2a8f4afd4222bf85b1e2e"
+}

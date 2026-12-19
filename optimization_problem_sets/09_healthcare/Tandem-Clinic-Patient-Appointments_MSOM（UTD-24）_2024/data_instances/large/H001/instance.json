@@ -1,0 +1,10 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "多站点、固定就诊顺序和事前共同预约表沿用命题 2。普通与可利用空闲费用、普通与休闲等待费用分别抽取，诊疗工时保留日内相关性。",
+  "problem": "P0001",
+  "case": "H001",
+  "seed": 819699430,
+  "data_file": "data.npz",
+  "array_sha256": "38700b5488b4a23db1680831da1383a60b8bc432f0a3d1901ada1db62de6bfbb",
+  "frozen_parent_sha256": "f3826f382b225b23ddcdd7c1ea4dce9c5689358c484d0347316ba442e5ea02ee"
+}

@@ -1,0 +1,23 @@
+{
+  "counties": 1600,
+  "periods": 651,
+  "cap": 2510,
+  "delta": 0.07692307692307693,
+  "mat": 1.25,
+  "rmin": 1.0,
+  "drop": 0.57,
+  "lambda_D": 2.2,
+  "lambda_A": 0.17,
+  "lambda_pr": 0.32,
+  "lambda_SVI": 0.26,
+  "lambda_Pop": 0.017,
+  "lambda_inf": 12.0,
+  "scope": "Practical MILP relaxation (27)-(29) with six initial conditions. A week is 1/13 quarter; appropriations and MAT expenditures use quarterly-equivalent rates at each weekly decision. Original cost terms are summed over decision dates.",
+  "paper_difference": "Synthetic administrative catchments sharing one appropriation each date. A binary place-value representation encodes the original integer facility count and reciprocal exactly. All four original McCormick funding inequalities are preserved.",
+  "problem": "P0053",
+  "case": "H001",
+  "seed": 1353686083,
+  "data_file": "data.npz",
+  "array_sha256": "ea1bcf65a8ff8f6edae8bb3e2e1dee427535a13268e555751868ecd9115998ca",
+  "frozen_parent_sha256": "f3ba493a2e8932473aefb88a00f63ed6a9d9548a4bc600c4dace6126c93fab65"
+}

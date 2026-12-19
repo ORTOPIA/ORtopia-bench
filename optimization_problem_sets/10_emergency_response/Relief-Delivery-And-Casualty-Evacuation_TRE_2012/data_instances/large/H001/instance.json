@@ -1,0 +1,19 @@
+{
+  "demand_sites": 65536,
+  "depots": 512,
+  "hospitals": 768,
+  "side": 256,
+  "aid_types": 3,
+  "vehicle_types": 3,
+  "depot_roads": 131072,
+  "regional_roads": 261120,
+  "hospital_roads": 131072,
+  "paper_difference": "Synthetic bidirectional disaster-region road grid, multiple relief depots and receiving hospitals. Original equations (0)-(10), including independent cargo and casualty compartments on the same vehicle trips. Both global shortfalls are positive; their allocation remains a decision.",
+  "projection": "No road enters a depot or leaves a hospital. Positive supply and bed shortfalls fix net community deliveries to aggregate available stock and beds. Therefore aid on hospital-entry roads and patients on depot-exit roads are identically zero; only those forced zeros and their vacuous capacity inequalities are omitted.",
+  "problem": "P0322",
+  "case": "H001",
+  "seed": 2288816386,
+  "data_file": "data.npz",
+  "array_sha256": "aa2a42a2a26fe3e4ef93ca2ca40548a161a6251b8785473fc2e890b956da0869",
+  "frozen_parent_sha256": "0d5e4bed4b0587a9fb770391888cfb22daa74d80d56ba351b3abe53130354342"
+}

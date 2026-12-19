@@ -1,0 +1,13 @@
+{
+  "model_scope": "实质扩展",
+  "markets": 160003,
+  "paper_difference": "单一供应商—零售商合同扩展为多市场合同组合。各市场有独立的成本、现金、违约损耗及均匀需求上界。供应商的多个仓库限供，授信组合约束市场间贸易信贷本金之和。",
+  "unit": "q,qc,qt,b,t are expressed as fractions of the actual market demand support U. The trade-credit face value equals U*(t-b).",
+  "source_model": "Equation (7) and all three uniform-law retailer response branches.",
+  "problem": "P0440",
+  "case": "H001",
+  "seed": 2470065797,
+  "data_file": "data.npz",
+  "array_sha256": "e6189e699cc21163754065898e27173ec78da8791663a2880edb0cda7faab08d",
+  "frozen_parent_sha256": "f2247ccdd8d92e17516f9b742eefa546bf97685d46863529d050a4dcbea7ecb1"
+}

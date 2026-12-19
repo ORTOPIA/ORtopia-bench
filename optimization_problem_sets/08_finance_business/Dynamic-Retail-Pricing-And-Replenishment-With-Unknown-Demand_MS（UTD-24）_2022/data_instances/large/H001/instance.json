@@ -1,0 +1,54 @@
+{
+  "array_sha256": "5bdf889628b86abcac17d651f4a9a8273af54f93c191db74d45e03d177316c5d",
+  "case": "H001",
+  "data_file": "data.npz",
+  "demand_coefficients": [
+    "11/10",
+    "3/10",
+    "9/20"
+  ],
+  "fixed_order": "23/50",
+  "frozen_parent_sha256": "267aab09e5801a5ef0440719b6699d354844fc23dc9f818e1acdeac1582ee403",
+  "holding_base": "1/100",
+  "holding_breaks": [
+    "-1/3",
+    "0",
+    "4/3"
+  ],
+  "holding_left_slope": "-5/2",
+  "holding_slope_jumps": [
+    "9/10",
+    "91/50",
+    "7/20"
+  ],
+  "initial_stock": "11/50",
+  "noise_centers": [
+    "-9/100",
+    "0",
+    "9/100"
+  ],
+  "noise_halfwidth": "7/100",
+  "noise_weights": [
+    3,
+    5,
+    3
+  ],
+  "paper_difference": "Synthetic nonlinear member of the parametric demand family, overlapping continuous noise mixture, convex asymmetric holding and backlogging cost, and an undiscounted finite horizon. The online reward problem is bounded directly. The paper-specific regret algorithm and its s,S benchmark are not used as the objective.",
+  "periods": 1000037,
+  "problem": "P0465",
+  "public_demand_range": [
+    "19/100",
+    "63/50"
+  ],
+  "public_feature_map": [
+    "1",
+    "p",
+    "p^2"
+  ],
+  "public_price_interval": [
+    "0",
+    "1"
+  ],
+  "scope": "Full finite-horizon expected average profit over all nonanticipative prices and order-up-to quantities subject to the source inventory balance. Unknown demand and noise are hidden from the executed policy.",
+  "unit_order": "9/50"
+}

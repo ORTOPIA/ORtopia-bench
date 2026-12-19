@@ -1,0 +1,34 @@
+{
+  "periods": 19,
+  "theta": [
+    1.0,
+    1.49
+  ],
+  "good_share": 0.47500000000000003,
+  "reservation": 0.437,
+  "effort": 1.2,
+  "effort_cost": 0.047,
+  "sigma": 0.89,
+  "dt": 0.5,
+  "rate": 0.185,
+  "wage_cap": 1.5,
+  "public_signal": "Sign of output increment; within-step effort is constant.",
+  "menu": "Two fixed wages from original witnesses and two history-dependent streams.",
+  "variable_streams": [
+    [
+      0.038000000000000006,
+      0.95,
+      0.46
+    ],
+    [
+      0.08,
+      0.55,
+      0.39
+    ]
+  ],
+  "terminal": "At horizon freeze wage determined by observed signs and continue at zero effort.",
+  "source": "Paper 11 model (2.1)–(2.4), exclusion (4.8), joint choice (5.36).",
+  "case": "large_02",
+  "paper": 11,
+  "minimum_per_dimension": 1000000
+}

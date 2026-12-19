@@ -1,0 +1,71 @@
+{
+  "array_sha256": "d63572e6bf93248ffa1c40e9c5e74ae0ecc5a8dfd3a3123eaa8313cda6ee5cc4",
+  "case": "H001",
+  "cell_types": 3,
+  "days": 24,
+  "dose_resource_weights": [
+    1,
+    2,
+    1
+  ],
+  "drugs": 3,
+  "formal_parameters": {
+    "W_turnover": "1/32",
+    "caps": [
+      5,
+      5,
+      6
+    ],
+    "concentration_retention": [
+      "1/2",
+      "3/4",
+      "1/2"
+    ],
+    "daily_limits": [
+      3,
+      3,
+      3
+    ],
+    "delayed_slots": 2,
+    "effect_threshold": [
+      "1/4",
+      "1/4",
+      "1/2"
+    ],
+    "grid_floor": 80,
+    "grid_width": 2,
+    "initial_W": 100,
+    "rates": [
+      2,
+      3,
+      2
+    ],
+    "resistance": "exp(-rho[k,q,j])=(126-(k+2*q+3*j)%5)/128",
+    "response_denominator": 128,
+    "scenario_independent_bigM": "max_k Pinf by patient and cell",
+    "step": 1,
+    "tumor_retention": "63/64",
+    "volume": 1
+  },
+  "frozen_parent_sha256": "35368cf8b63240fb98b2894f35498538d99b55e0b47ededaf8f3ffaa81789cd7",
+  "model_scope": "synthetic_shared_pharmacy_heterogeneous_response_extension",
+  "objective": "Minimize sum of terminal type log2 populations in the designated nominal scenario over patients. Multiplication by ln(2) converts the full objective back to the source natural-log units.",
+  "operational_description": "Two integral synthetic agents at two meal slots daily; one continuous synthetic infusion with a two-day recovery interval. The shared course-level pharmacy workload is a single pooled constraint.",
+  "patients": 6144,
+  "probability_weights": [
+    5,
+    3,
+    3,
+    2,
+    2,
+    1
+  ],
+  "problem": "P0437",
+  "required_probability_mass": 12,
+  "scenarios": 6,
+  "seed": 43720261211,
+  "slots_per_day": 4,
+  "source_difference": "Adds shared pharmacy capacity and distinct patient/forecast treatment sensitivities and time resistance. Each patient has one treatment plan for all six scenarios. Local administration, exposure thresholds, delayed grid white-cell model and the original joint operability probability requirement are retained. Synthetic normalized units, no patient records or clinical calibration.",
+  "steps": 96,
+  "stock_units_per_patient": 100
+}

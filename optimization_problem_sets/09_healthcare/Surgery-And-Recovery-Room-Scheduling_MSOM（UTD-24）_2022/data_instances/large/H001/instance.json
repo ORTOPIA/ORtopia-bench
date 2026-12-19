@@ -1,0 +1,16 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "沿用两阶段不可等待转运、固定手术室与恢复室和逐室加班费用。两类工时组合逐患者不同，正常工时不足以完成全部手术和恢复。",
+  "slots": 337,
+  "regular": 113,
+  "rooms": [
+    18,
+    16
+  ],
+  "problem": "P0012",
+  "case": "H001",
+  "seed": 4155244711,
+  "data_file": "data.npz",
+  "array_sha256": "b36a9573a6ab14ca92e099cfe134409125904914d6c817c5420285132668f4e7",
+  "frozen_parent_sha256": "7e073fb6483b0a2151a35e121e43b81841fced4e2db58bb6dc5cc7b9c4e39b91"
+}

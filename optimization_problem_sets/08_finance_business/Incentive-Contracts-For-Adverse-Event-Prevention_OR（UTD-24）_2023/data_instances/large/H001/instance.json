@@ -1,0 +1,19 @@
+{
+  "agents": 1048576,
+  "zones": 1024,
+  "agents_per_zone": 1024,
+  "flow_ticks": 536870912,
+  "rho": 1,
+  "lambda_effort": 0.25,
+  "agent_revenue": 0.25,
+  "principal_revenue": 6,
+  "event_cost": 1,
+  "scope": "Full infinite-horizon, public Poisson history EIC contract under operational capacity limits.",
+  "paper_difference": "把论文的对称代理人扩展为预防激励系数和承诺上限各异的服务点，增加各点及各服务区每时刻的接纳上限。仍以同一可分资源实施全努力，保留可预测支付、承诺保持、事件后逐人激励、有限责任和上下界。对称边界定理不用于这一扩展，优化允许跨区和跨历史重新分配。",
+  "problem": "P0508",
+  "case": "H001",
+  "seed": 3083795672,
+  "data_file": "data.npz",
+  "array_sha256": "04d106d68defbf487800c092475a21eb998c2eb29ba545f9578aa41d08acc6b4",
+  "frozen_parent_sha256": "d8be82bd2dd509fa9812d76ce6b94c2c0b2d9bcfeb36cbad9cc009a584183476"
+}

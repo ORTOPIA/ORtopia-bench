@@ -1,0 +1,14 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "在共同整数预约表上同时优化类型顺序。高负荷日保留每个时隙和患者类型的独立差异，所有顺序对部分高负荷日都有正加班。",
+  "horizon": 508,
+  "beta": 0.22,
+  "phi": 0.04,
+  "p": 2,
+  "problem": "P0431",
+  "case": "H001",
+  "seed": 3510534853,
+  "data_file": "data.npz",
+  "array_sha256": "ba237ab267680f54b48b33ee3055230f0ed7a5868dfd8a4b4ac1034cf3bf9fb5",
+  "frozen_parent_sha256": "42e804bd2c7b32be2d603fc649519e7183f38f726344a5b0b0ab1c35c1e09d5a"
+}

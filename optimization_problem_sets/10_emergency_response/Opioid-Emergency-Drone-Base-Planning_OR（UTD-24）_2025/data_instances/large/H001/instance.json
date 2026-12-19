@@ -1,0 +1,15 @@
+{
+  "model_scope": "归档 R-MILP 原式内变参",
+  "max_bases": 19,
+  "fleet": 29,
+  "speed": 1.45,
+  "epsilon": 0.0,
+  "rate_denominator": 890,
+  "paper_difference": "使用二维服务区和重叠候选基地，按归档式 13d 纳入每个基地的全部无序地点对。9b 若对关闭基地也减正数会排除关站；沿用归档生成器可取的 ε=0。服务量格点使每个实际开站的稳定性不等式自动严格。",
+  "problem": "P0018",
+  "case": "H001",
+  "seed": 4278196976,
+  "data_file": "data.npz",
+  "array_sha256": "40003c3b78be53250603b44c9510cb85667670ca582c4c93ee1ed10d6e11b786",
+  "frozen_parent_sha256": "aad3bf433537d3e3dce5497d1a5c73f9a8c055264360bcdde11f34211180b8cc"
+}

@@ -1,0 +1,16 @@
+{
+  "periods": 120,
+  "segments": 48,
+  "units": 96,
+  "regulated": 53.0,
+  "liquidity": 0.5,
+  "loss_limit": 407334.3567392649,
+  "model_scope": "Original deterministic single-scenario integrated electricity/gas forwards and physical generation (1)-(24), including period profit and daily loss tests.",
+  "paper_difference": "Commercial and physical choices are both free. Signed spot, fuel totals and intermediate gas inventories are recovered algebraically without loss: gas forwards are purchases only and the paper imposes no intermediate gas holding cap. Affine fuel intercepts apply even when units are off. Each delivery period retains its supplied independent initial unit states.",
+  "problem": "P0169",
+  "case": "H001",
+  "seed": 2322452923,
+  "data_file": "data.npz",
+  "array_sha256": "ddbd31740282b923cf34f7d8cb5f5b88a6efc226bacb86e46d1280d732d660e0",
+  "frozen_parent_sha256": "4cf7b025114a61a8c1dcce1ddcdf55975f90b98846f9a81acc13a55cb4cd011a"
+}

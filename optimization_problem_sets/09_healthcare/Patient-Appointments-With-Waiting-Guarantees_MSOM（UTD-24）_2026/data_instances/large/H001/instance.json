@@ -1,0 +1,14 @@
+{
+  "patients": 153,
+  "showups": 99,
+  "horizon": 1163,
+  "big_m": 5508,
+  "overtime_cost": 7.7,
+  "formulation": "Archived finite-M single-duration RASWTG with endogenous permutation, proper k show-ups, early and late labels, patient-specific waiting guarantees and endogenous priced idle breakpoints.",
+  "problem": "P0023",
+  "case": "H001",
+  "seed": 3379822016,
+  "data_file": "data.npz",
+  "array_sha256": "7482f2f0b280a618168ee00dc76fd10871677679ba8a63ea4a2d9b52f8f48fb3",
+  "frozen_parent_sha256": "21d3c753b3c8f60664ef7d7925df36d00d6a9cc10d09a1b12e30375b8e6481e8"
+}

@@ -1,0 +1,12 @@
+{
+  "model_scope": "原有限样本 CVaR 模型内变参",
+  "room_end": 175.0,
+  "paper_difference": "使用合成的随机手术时长、重叠资格、班次，以及逐人、逐房和逐病人的成本。保留共同的计划时刻、分配与排序及跨情景风险成本。按归档原式启用待命人员松弛其加班项。以等价投影消去等待、闲置和资源顺序辅助量。",
+  "gamma": 0.88,
+  "problem": "P0087",
+  "case": "H001",
+  "seed": 1794911512,
+  "data_file": "data.npz",
+  "array_sha256": "f5d8ec572df3cc3744d16d8101398db38da5bc620c2e0d41a5f14c3f59370be9",
+  "frozen_parent_sha256": "2ae4146ded8cff6904a89c75bbc67b607682fc0714c2f5978140217b5f8c2e77"
+}

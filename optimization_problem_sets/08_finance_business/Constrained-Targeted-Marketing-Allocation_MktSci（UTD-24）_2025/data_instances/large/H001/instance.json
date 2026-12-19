@@ -1,0 +1,10 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "保留个体层面全部计数、费用及两类组间差异限制。地区和渠道群体交叠，受资金和投放额度约束。",
+  "problem": "P0045",
+  "case": "H001",
+  "seed": 943272032,
+  "data_file": "data.npz",
+  "array_sha256": "5962626b0f81ec156b9c25d453f633e516117b1ea8bbfef93bb39b1c0c565359",
+  "frozen_parent_sha256": "9105ff1bcd4e6a6085f4be555106e97f5b781c337348e471834d59fb872c8a26"
+}

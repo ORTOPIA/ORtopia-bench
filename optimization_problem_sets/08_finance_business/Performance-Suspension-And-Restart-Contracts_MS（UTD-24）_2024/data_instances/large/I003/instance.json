@@ -1,0 +1,16 @@
+{
+  "paper": 13,
+  "id": "large_03",
+  "grid_or_stage_count": 1000507,
+  "minimum_variables_and_rows": 1000000,
+  "r": 1,
+  "rho": 2,
+  "mu": 2001014,
+  "mu_low": 1000507,
+  "b": 1.3125,
+  "c": 1.8125,
+  "R": 2.5986824679887298e-05,
+  "K": 1.3118348997058492e-06,
+  "W_max": 32,
+  "cooldown_salt": 1570
+}

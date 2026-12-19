@@ -1,0 +1,28 @@
+{
+  "assortment": {
+    "assortment_direct_layout": "heterogeneous-overlap-v2",
+    "dimensions": {
+      "m": 1000003,
+      "N": 3
+    },
+    "seed": 1727430375,
+    "time_limit_seconds": 3600,
+    "resource_limits": {
+      "sku_count": 480001,
+      "shelf_units": 1710005,
+      "overlapping_quotas": [
+        164000,
+        156000,
+        150000
+      ]
+    }
+  },
+  "model": "general linear assortment budgets",
+  "pair_max": 1,
+  "problem": "P0095",
+  "case": "H001",
+  "seed": 629591124,
+  "data_file": "data.npz",
+  "array_sha256": "2f1362b6c036f25bc80525393f1a12334fa00ac3ff70fcaed309c4f4caad3fb5",
+  "frozen_parent_sha256": "310fd785e9de8a18580e5333602deb66bc407d9c03fb93cbc14bd037189769a0"
+}

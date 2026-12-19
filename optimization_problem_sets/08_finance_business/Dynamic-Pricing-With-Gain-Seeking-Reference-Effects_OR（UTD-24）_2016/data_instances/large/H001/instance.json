@@ -1,0 +1,19 @@
+{
+  "array_sha256": "3bd73dbf27197c483dc3743d6463082ba08229524870c9f0cf00b6ee3400d61b",
+  "audited_prefix_length": 1000415,
+  "base_slope": "21",
+  "case": "H001",
+  "data_file": "data.npz",
+  "demand_intercept": "257",
+  "discount": "4194303/4194304",
+  "frozen_parent_sha256": "fcfb1c10cfaf564beb1e07db9a851508fae074e7b18b0a648419d9c2e5437bd4",
+  "gain_slope": "46",
+  "initial_reference": "231/64",
+  "loss_slope": "2",
+  "memory": "11/32",
+  "paper_difference": "Chooses synthetic rational demand, memory and high discount under the original gain-seeking assumptions. The displayed finite prefix is a submatrix of the original infinite sequence. Neither a continuation policy nor a reference trajectory is supplied in the input.",
+  "problem": "P0499",
+  "scope": "Original scalar continuous-price infinite-horizon discounted reference-price control, with all periods and all admissible prices retained.",
+  "seed": 4139780655,
+  "upper_price": "11"
+}

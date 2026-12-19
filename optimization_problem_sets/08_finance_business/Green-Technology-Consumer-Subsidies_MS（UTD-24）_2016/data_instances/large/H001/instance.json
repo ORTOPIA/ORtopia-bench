@@ -1,0 +1,18 @@
+{
+  "array_sha256": "bca738074ae640c33252291614ab08d01f8f5f79a37b217a34075949cb999607",
+  "case": "H001",
+  "coverage": "Row i requires the expected sales at market i plus those at (i+1) mod n to meet quota_ticks[i] / 2^20.",
+  "coverage_rows": 1000003,
+  "demand": "For uniform U, shock=a*(U-1/2)+b*(U^2-1/3). Sales are min(stock,max(0,A-price+rebate+shock)). All prices and quantities are nonnegative.",
+  "markets": 1000003,
+  "method": "green_subsidy_supplier_equilibrium_and_strong_convex_dual",
+  "noise_scale": 32,
+  "objective": "Minimize total per-unit consumer rebate times market expected sales, anticipating each supplier choosing price and stock to maximize its own expected revenue minus production cost.",
+  "original_input_sha256": "70356d947d4a4a1409656b3b245cda4ffea38b8ad4fb5f420387bd72b3be2f00",
+  "paper_differences": "The single consumer subsidy, supplier and adoption target become distinct geographic prices, quantities and subsidies with overlapping two-market adoption targets. The nominal demand is specialized to affine and nonnegative physical realized demand is enforced at extreme prices. The positive interior supplier optimum of the original additive model is preserved for every subsidy in each market.",
+  "price_quantity_scale": 1048576,
+  "problem": "P0473",
+  "scope": "geographic_market_subsidies_with_overlapping_expected_adoption_targets",
+  "seed": 3877205213,
+  "subsidy_decisions": 1000003
+}

@@ -1,0 +1,14 @@
+{
+  "model_scope": "原单产品有限期连续定价与期末债务正部",
+  "paper_difference": "保留归档大例的独立连续均匀支付意愿以及连续报价，将初始库存从两件扩到九件。按式 (2)–(3) 的末期 Bellman 边界计入末期实际销售；只保留可达且仍可能超过债务的销售历史，不设置离散价目或预先计算最优报价。",
+  "horizon": 19,
+  "inventory": 9,
+  "price_upper": 3.144285997922398,
+  "debt": 13.737826276983755,
+  "problem": "P0487",
+  "case": "H001",
+  "seed": 576618855,
+  "data_file": "data.npz",
+  "array_sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85",
+  "frozen_parent_sha256": "76a9da8fdc853b1a46df40c4a18269fc249bf4dca83d0ad5738197be71bf6ccf"
+}

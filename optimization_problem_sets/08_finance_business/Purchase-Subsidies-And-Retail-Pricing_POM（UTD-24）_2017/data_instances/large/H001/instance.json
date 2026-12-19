@@ -1,0 +1,15 @@
+{
+  "model_scope": "实质扩展",
+  "markets": 200003,
+  "national_budget": 68917.76418319994,
+  "paper_difference": "单个资助者和企业扩展为多个异质市场。各企业保留原文的内生定价与订货响应。资助者同时受中央总预算、地区预算和跨地区配送中心吞吐容量限制。",
+  "demand": "D_i(p) uniform on [0, A_i-B_i p]; p in [c_i, A_i/B_i].",
+  "subsidy_domain": "0 <= r_i <= c_i, sponsor reimbursement policy.",
+  "pricing": "The unique interior maximum on the chosen domain satisfies 2B p^2=A(p+c-r).",
+  "problem": "P0441",
+  "case": "H001",
+  "seed": 3346954257,
+  "data_file": "data.npz",
+  "array_sha256": "9abc68a848c666da8ad926251faefdf5ed6b1ebd8439bc7185f273e07b496014",
+  "frozen_parent_sha256": "9c20d407dd4435b28c0d0671fd6f62d828b7148717f0403a9cb2507d0910f129"
+}

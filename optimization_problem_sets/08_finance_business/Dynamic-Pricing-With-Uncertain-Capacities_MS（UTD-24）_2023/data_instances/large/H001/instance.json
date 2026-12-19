@@ -1,0 +1,14 @@
+{
+  "array_sha256": "738debde7def019a7a7d1ffda5511a4c440b2b907ee74d6162bb0f3910bbabb3",
+  "capacity_prior": "7/16",
+  "case": "H001",
+  "consumer_valuation": "1",
+  "data_file": "data.npz",
+  "frozen_parent_sha256": "db190898c2ff2585df7a456b10efde82ba5e5722e06c48114bf8ce6e74be263e",
+  "paper_difference": "Adds an informative public capacity certificate generated only after the shared first sale and before the second auction. Its positive, distinct likelihood ratios enter all shared first-period incentives. The baseline paper has no such disclosure. No equilibrium branch or price-support endpoint is given in the primitives.",
+  "problem": "P0496",
+  "scalar_reporting": "Bounds on the supremum of average ex-ante firm profit among all PBE; individual sequential-best-response proofs are reported separately. The source game itself has vector payoffs.",
+  "scope": "Source two-firm, two-type, two-period Bayesian pricing game with one explicitly labeled extension: a common midgame capacity signal. First and second prices and arbitrary unilateral deviations remain continuous. Each buyer buys a single lowest-priced available unit at any gross price up to one. Symmetric ties randomize all demand equally.",
+  "signal_laws": "Conditional on a period-one sale, the public mark s describes the selling firm. Given unconstrained capacity its probability is mass[s]/sum(mass). Given constrained capacity it is mass[s]*likelihood_tick[s]/sum(mass*likelihood_tick). It is observed before second-period pricing. If nobody sells, both firms retain one usable unit in period two.",
+  "signals": 1000003
+}

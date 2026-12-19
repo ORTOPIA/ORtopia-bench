@@ -1,0 +1,13 @@
+{
+  "periods": 102,
+  "model_scope": "Exact finite-horizon booking control under full physical inventory-state probability flow",
+  "paper_difference": "H002 solves the underlying stochastic control Bellman problem. The H001 paper affine LP is an upper bound. Both use identical business inputs. States unattainable by the current period are removed by exact reachability.",
+  "original_business_seed": 1835810088,
+  "arrival_model": "exogenous",
+  "problem": "P0448",
+  "case": "H002",
+  "seed": 1039887309,
+  "data_file": "data.npz",
+  "array_sha256": "fb8ef6ebe331ea0fc9321f7faf90b03505498fabf7f3aa1f2c24b3a5a30e080b",
+  "frozen_parent_sha256": "4ff5f252bc42004f5fecb342d59e50169871156142dcfd23a3cd2001b81a7360"
+}

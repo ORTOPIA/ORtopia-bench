@@ -1,0 +1,13 @@
+{
+  "model_scope": "原论文 ADP-2 线性近似内变参",
+  "phi": 3,
+  "global_budget": 269.40318038211797,
+  "global_epsilon": 0.07569410053583565,
+  "paper_difference": "保留按观众细分市场的交付、稳健覆盖与现货预算约束。逐合同独立确定受众、保量、覆盖要求和不确定预算，逐市场生成受众规模、供应半宽和单价。目标沿用论文 ADP-2 收入近似。",
+  "problem": "P0454",
+  "case": "H001",
+  "seed": 675860872,
+  "data_file": "data.npz",
+  "array_sha256": "120dce063392448e38c48a73295b69c6ec1ef75a3192a4aaa924e2dc8a5591e9",
+  "frozen_parent_sha256": "9052de55ae9970b2f7ef7e5104eb54b8e6396f0191c0be031b894cc5b2cf359b"
+}

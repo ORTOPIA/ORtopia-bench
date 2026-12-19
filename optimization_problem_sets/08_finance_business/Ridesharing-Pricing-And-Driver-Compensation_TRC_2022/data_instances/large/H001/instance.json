@@ -1,0 +1,39 @@
+{
+  "hours": 12,
+  "regions": 3,
+  "fleet_blocks": 60,
+  "drivers_per_block": 3,
+  "demand_regimes": 6,
+  "reserve_ceiling": 16,
+  "trips_per_premium_block": 6,
+  "fare_cents_per_km": [
+    240,
+    280,
+    330
+  ],
+  "wage_cents_per_km": [
+    130,
+    165
+  ],
+  "discount": [
+    97,
+    100
+  ],
+  "transition_weights": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "terminal_reward": 0,
+  "monetary_unit": "one hundredth of a cent",
+  "variant": "coupled_extension",
+  "formulation": "Bellman value at each observed state, one inequality per affordable action; equivalent occupation LP transposes these dimensions",
+  "paper_difference": "Synthetic rational trip responses and four market shocks replace the empirical simulator. Observed fleet counts move in blocks among three regions. The shared premium-trip reserve and uncertain opening balance follow the archived large extension.",
+  "problem": "P0115",
+  "case": "H001",
+  "seed": 2916362613,
+  "data_file": "data.npz",
+  "array_sha256": "46455c01723bfaaea2a43c00b4ae6c77f2a41901383e5186664e8976974025b1",
+  "frozen_parent_sha256": "54fa4166a7db2f30c773778e840bb566a312fbcc5cc7de10ab3ad7766da1c68e"
+}

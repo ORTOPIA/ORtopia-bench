@@ -1,0 +1,16 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "采用状态依赖的非重组二叉金融市场。每个成交历史单独定批发价，全部历史共用预算与同一个乘子。各节点的两种证券收益和现金账户张成可交易索取权，市场需求另有不可交易扰动。",
+  "depth": 20,
+  "cost": 2.7,
+  "xi": 1.05,
+  "budget": 22.0,
+  "demand_forecast": "c + 4 + 0.11 X_tau + 0.0005 X_tau^2",
+  "timing": "Zero-interest asset jumps at binary event times before procurement; residual demand is independent of traded information conditional on the terminal history.",
+  "problem": "P0455",
+  "case": "H001",
+  "seed": 2768321191,
+  "data_file": "data.npz",
+  "array_sha256": "62cea5027195d114483b0762f922f2c418cb3145156176ae21ce8c822e97e54e",
+  "frozen_parent_sha256": "2c308d3e21fa21b0422740654265403dd3a36e20a88cd8f5a8e198199b137315"
+}

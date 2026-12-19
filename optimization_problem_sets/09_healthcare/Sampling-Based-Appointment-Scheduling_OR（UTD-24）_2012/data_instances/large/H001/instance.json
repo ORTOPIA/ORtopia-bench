@@ -1,0 +1,10 @@
+{
+  "model_scope": "原模型内变参",
+  "paper_difference": "各观测独立抽取工作日强度，并保留每个作业的条件随机工时；预约表跨观测共用。",
+  "problem": "P0536",
+  "case": "H001",
+  "seed": 2843432660,
+  "data_file": "data.npz",
+  "array_sha256": "036ddc4694d448dfc0ad3a65257d16a9c80026928c7c35fb06c68ff5205c9ba8",
+  "frozen_parent_sha256": "ceaac41e3f9bb91823b5729615ab222542f0bdc8e4ae6f1529cfa1b9e0c4b211"
+}

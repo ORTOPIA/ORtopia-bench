@@ -1,0 +1,21 @@
+{
+  "array_sha256": "5d7a3a086d1799dfb360c6a0996977f9a96854f6767927b15bdc0cae7aecf838",
+  "case": "H001",
+  "data_file": "data.npz",
+  "effort_base_curvature": "1/12",
+  "effort_initial_marginal": "1/15",
+  "emergency_cost": "7/4",
+  "frozen_parent_sha256": "f65a9a4da118ee22d9ccc38b37a4ab6eb6843ad911535696aa9fe611dd526239",
+  "independent_menu_intervals": 1000005,
+  "mean": 10,
+  "noise_sigma": "1/2",
+  "paper_difference": "Symmetric unit overage and underage costs, a smooth C2 convex piecewise information technology and the specified nondegenerate demand variances instantiate the original data. The seller retains all precision, effort and reporting deviations. The native menu block is a subset of the full infinite-dimensional decision space.",
+  "prior_sigma": "3",
+  "problem": "P0472",
+  "salvage": "1/4",
+  "scope": "Original P2 for all measurable continuous-type Gaussian menus satisfying global IC1, unrestricted fixed transfers, global acquisition response IC2, nonnegative commission and participation.",
+  "source_cost_function": "Information effort e=1-sigma. G(0)=0, Gprime(0)=1/15, Gsecond(e)=1/12+curvature_ticks[j]*6*u*(1-u)/(4*N) for j=floor(N*e), u=N*e-j. Gamma(sigma)=G(1-sigma). Each genuine precision band has its own positive curvature intensity and the second derivative is continuous.",
+  "technology_bands": 1000003,
+  "technology_scale": 4000012,
+  "unit_cost": "1"
+}

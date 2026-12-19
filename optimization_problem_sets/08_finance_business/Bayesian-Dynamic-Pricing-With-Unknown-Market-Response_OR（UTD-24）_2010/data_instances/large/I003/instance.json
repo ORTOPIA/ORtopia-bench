@@ -1,0 +1,66 @@
+{
+  "instance_id": "large_03",
+  "x_0": 1000202,
+  "alpha": 65536,
+  "K": 4,
+  "a_0": [
+    75557863725914323419136,
+    75557863725914323419136,
+    75557863725914323419136,
+    75557863725914323419136
+  ],
+  "b_0": [
+    137438953472.0,
+    137438953472.0,
+    137438953472.0,
+    137438953472.0
+  ],
+  "w_0": [
+    0.25,
+    0.125,
+    0.125,
+    0.5
+  ],
+  "F": {
+    "family": "exponential",
+    "r": 1
+  },
+  "derived": {
+    "reservation_functions": {
+      "family": "exponential",
+      "r": 1
+    },
+    "arrival_rate_law": {
+      "family": "gamma_mixture_rate",
+      "a_0": [
+        75557863725914323419136,
+        75557863725914323419136,
+        75557863725914323419136,
+        75557863725914323419136
+      ],
+      "b_0": [
+        137438953472.0,
+        137438953472.0,
+        137438953472.0,
+        137438953472.0
+      ],
+      "w_0": [
+        0.25,
+        0.125,
+        0.125,
+        0.5
+      ]
+    },
+    "mu_0": 549755813888.0,
+    "lambda_variance": 4.0
+  },
+  "metadata": {
+    "mathematical_model_sha256": "fc5564a5548fa3c1990cdb7f5b1b50b2d3b9319afa6c9c29443075394ab89802",
+    "tier": "large",
+    "input_bookkeeping_metric": 13002639,
+    "scale_scope": "The decision vector specifies a real quote at every reachable positive inventory. A sale transfers the one store to the succeeding state. Posterior uncertainty is integrated over its nondegenerate Gamma prior.",
+    "prior_scope": "Every positive-weight component has the same shape and rate. Gamma parameters use the rate convention.",
+    "pricing_subproblem": "two_price_discounted_occupancy_v1",
+    "policy_coordinates": "independent quote for each remaining physical stock"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "generators": 84000,
+  "slow": 28000,
+  "orders_per_generator": 5,
+  "consumers": 417000,
+  "zones": 4,
+  "nodes": 5,
+  "reserve_areas": 2,
+  "paper_distinction": "Restores the paper's day-ahead FBMC-EP only. New synthetic bids, generators and network replace the paired test data. EC.29 is retained literally: its negative fast-generator surplus permits an arbitrarily large dual lift, so passing it does not establish strict European economic price support. The separate real-time settlement model is outside the archived problem.",
+  "scope": "Day-ahead FBMC-EP EC.22--29. Four zones across five physical buses; one intrazonal redispatch coordinate. Both generator classes, heterogeneous block bids and demand response, reserve and every single-line outage are present. The negative fast surplus in printed EC.29 is retained.",
+  "problem": "P0209",
+  "case": "H001",
+  "seed": 385044811,
+  "data_file": "data.npz",
+  "array_sha256": "53f718e625241496f9da6dea1b6929a374c24887b964d31dcb4d8b985d112a83",
+  "frozen_parent_sha256": "a64fe7c5aa3166be5999eba882d0276dfbf725050cedbae3af44e63990cb990b"
+}
