@@ -6,7 +6,7 @@
   "outcomes": 3,
   "probability_denominator": 4,
   "model_scope": "Exact finite-horizon stochastic policy for customer-indexed multitype freight dispatch with multiperiod travel.",
-  "paper_difference": "Empty self moves mean waiting. No outside-horizon earnings or salvage are added to the stated finite reward sum. Demand is observed before dispatch each day and independent between days; within-day lane and customer demands follow a joint outcome. The nonanticipative scenario tree permits historical policies. For independent demands the best such policy has an equivalent deterministic Markov optimum; the validator reconstructs a feasible deterministic Markov policy.",
+  "paper_difference": "Empty self moves mean waiting. No outside-horizon earnings or salvage are added to the stated finite reward sum. Demand is observed before dispatch each day and independent between days; within-day lane and customer demands follow a joint outcome. The nonanticipative scenario tree permits historical policies.",
   "problem": "P0444",
   "case": "H001",
   "seed": 91293248,

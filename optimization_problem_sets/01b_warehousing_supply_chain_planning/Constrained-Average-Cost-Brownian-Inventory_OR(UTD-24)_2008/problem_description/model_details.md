@@ -131,14 +131,8 @@ To determine `\Delta`, add its square to its product with `s`. Multiply the sum 
 
 To determine `Q`, subtract the cube of `\Delta` from the cube of `Q`, multiply the difference by `h`, and divide by three times `\sigma^2`. Next subtract the square of `\Delta` from the square of `Q`. Multiply this squared-level difference by `h` and `s`, divide by twice `\sigma^2`, and add the result to the cubic contribution. Subtract `q` times the sum of `\ell`, `\tau`, `k` and `\eta`, using the reconstructed `q`. Finally add `\lambda` times the same squared-level difference divided by twice `s`. The total must equal `K` less `\eta` times `u`.
 
-## Reading the solution
+## Control band and long-run average cost
 
-The three reported levels specify an implementable policy over the infinite time horizon. At zero stock, replenish to the lower reset level. At the upper trigger, reduce stock to the upper reset level. The initial reset is free and exempt from both adjustment limits. Charges and limits apply from the first subsequent intervention.
+Three inventory levels determine an infinite-horizon policy. At zero stock, the inventory is replenished to the lower reset level. At the upper trigger, it is reduced to the upper reset level. The initial adjustment is free and exempt from both adjustment limits. Charges and limits apply from the first subsequent intervention.
 
-The reported policy cost is its long-run average holding and intervention cost per unit time. The solution gives a separate lower and upper bound on the minimum cost over all admissible policies. The absolute gap bounds how much more the reported policy can cost than that minimum, in the same cost-per-time units.
-
-## Finite grid and original continuous model
-
-In these instances the three control-band levels are restricted to a finite grid. The underlying Brownian motion, continuous time, intervention policy and long-run holding and intervention costs retain their original definitions. The small, medium and large tiers use 6, 23 and 105 grid levels. For each feasible band the occupation model calculates the frequencies of the two boundary interventions and chooses a minimum-cost grid band.
-
-Each case’s `grid_solution.json` records the exact rational coordinates in `original_feasible_policy` and the corresponding long-run average cost in `original_policy_cost_interval`. The continuous model allows levels between the grid points. Its optimum interval and feasible reference policy are in the same case’s `continuous_solution.json`. The index `data_instances/reference_index.json` lists both optimum intervals and the cost difference bound for every instance.
+Policy cost is the long-run average of holding and intervention costs per unit time.

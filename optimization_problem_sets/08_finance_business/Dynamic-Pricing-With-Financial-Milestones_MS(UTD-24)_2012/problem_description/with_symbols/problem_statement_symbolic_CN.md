@@ -10,10 +10,8 @@
 
 $$R(t)=\int_0^t p_{\rm quote}(u)\,dS(u),\qquad J(p)=\mathbb E_p\!\left[R(T)-\sum_{i=1}^{m}h_i(S(\tau_i),R(\tau_i))\right].$$
 
-在满足上述路径约定、且 $S(T)\le C$ 几乎必然成立的非预见性策略中，求 $J^*=\sup_p J(p)$。由于销量非递减，硬库存限制在整个销售期内有效，期末允许有剩余库存。未完成里程碑时支付缺口罚金，策略仍然可行。罚金不改变后续考核所使用的 $R$。每个正共同日期均保留两项罚金。一般实值策略可能因负报价形成负收入，即使收入目标为零也可能有缺口。期望涵盖完整的到达和支付意愿分布。论文将 $J^*$ 定义为上确界，未要求存在达到该值的策略。
+在满足上述路径约定、且 $S(T)\le C$ 几乎必然成立的非预见性策略中，求 $J^*=\sup_p J(p)$。由于销量非递减，硬库存限制在整个销售期内有效，期末允许有剩余库存。未完成里程碑时支付缺口罚金，策略仍然可行。罚金不改变后续考核所使用的 $R$。每个正共同日期均保留两项罚金。一般实值策略可能因负报价形成负收入，即使收入目标为零也可能有缺口。期望涵盖完整的到达和支付意愿分布。上确界 $J^*$ 不一定能由某个策略达到。
 
-论文假定支付意愿的支撑区间为 $[0,P]$，其中 $P=\bar p$ 为有限正数。生存函数在该区间连续可微，并具有定义中使用的普通反函数 $\psi=\bar F^{-1}$，其定义域为 $[0,1]$。收入率 $r(q)=q\psi(q/\Lambda)$ 在 $[0,\Lambda]$ 上严格凹。定义 $p^*\in\arg\max_{0\le a\le P}a\bar F(a)$ 和 $\lambda^*=\lambda(p^*)$。对同一个 $\sigma>0$，须满足 $C/T\le\lambda^*-\sigma$，并在每个正共同日期满足 $\xi_i/\tau_i\le\lambda^*-\sigma$ 和 $\zeta_i/\tau_i\le p^*\lambda^*-\sigma$。给定正的 $\underline K,\bar K,\underline\kappa$，还须在 $[p^*,P]$ 上满足 $\underline K\le F'(a)\le\bar K$，且有 $r'(\lambda^*-\sigma/2)\ge\underline\kappa$。这些条件约束固定输入。
+支付意愿的支撑区间为 $[0,P]$，其中 $P=\bar p$ 为有限正数。生存函数在该区间连续可微，并具有定义中使用的普通反函数 $\psi=\bar F^{-1}$，其定义域为 $[0,1]$。收入率 $r(q)=q\psi(q/\Lambda)$ 在 $[0,\Lambda]$ 上严格凹。定义 $p^*\in\arg\max_{0\le a\le P}a\bar F(a)$ 和 $\lambda^*=\lambda(p^*)$。对同一个 $\sigma>0$，须满足 $C/T\le\lambda^*-\sigma$，并在每个正共同日期满足 $\xi_i/\tau_i\le\lambda^*-\sigma$ 和 $\zeta_i/\tau_i\le p^*\lambda^*-\sigma$。给定正的 $\underline K,\bar K,\underline\kappa$，还须在 $[p^*,P]$ 上满足 $\underline K\le F'(a)\le\bar K$，且有 $r'(\lambda^*-\sigma/2)\ge\underline\kappa$。这些条件约束固定输入。
 
-对可达到的收入率 $u$，$\varphi(u)=\min\{q\in[0,\Lambda]:r(q)=u\}$ 取值于 $[0,\lambda^*]$。库存消耗参考价格为 $p_0=\psi(C/(T\Lambda))$，销量及收入目标的参考价格分别为 $p_i^s=\psi(\xi_i/(\tau_i\Lambda))$ 和 $p_i^r=\psi(\varphi(\zeta_i/\tau_i)/\Lambda)$。$p_0$ 描述按平均速率在期末耗尽库存的价格。论文指出，当价格不低于这些参考价格中的最小值时，需求具有弹性。论文给出的随机问题未另行规定初始报价或逐时点报价区间。
-
-均匀分布的整数库存实例满足 \(\lambda(a)=\Lambda(1-a/P)\)（\(0\le a\le P\)）及 \(r(q)=Pq(1-q/\Lambda)\)。提交可执行的反馈定价策略及证书 \(L\le J(p)\le J^*\le U\)。正差距 \(U-L\) 给出可能损失的上限，精确最优性仍待确定。候选策略在整个连续时域内可使用实际收入及库存历史。
+对可达到的收入率 $u$，$\varphi(u)=\min\{q\in[0,\Lambda]:r(q)=u\}$ 取值于 $[0,\lambda^*]$。库存消耗参考价格为 $p_0=\psi(C/(T\Lambda))$，销量及收入目标的参考价格分别为 $p_i^s=\psi(\xi_i/(\tau_i\Lambda))$ 和 $p_i^r=\psi(\varphi(\zeta_i/\tau_i)/\Lambda)$。$p_0$ 描述按平均速率在期末耗尽库存的价格。当价格不低于这些参考价格中的最小值时，需求具有弹性。初始报价由销售者决定，各时刻的报价不另设上下限。

@@ -2,7 +2,7 @@
 
 ## Setting and policy choice
 
-A team of at least two agents cooperates to control a stochastic system in discrete time. For example, robots at different worksites act on their own sensor readings, while their combined actions determine how the system evolves and what reward the team earns. A planner who knows the instance data chooses all local policies before execution. The model follows the direct formulation in Section Four of *The Complexity of Decentralized Control of Markov Decision Processes*, including the paper’s extension from two agents to a team of any specified size of at least two.
+A team of at least two agents controls a stochastic system in discrete time. Each agent acts on its own observation history. Their joint action determines how the system evolves and what reward the team earns. The planner knows the system data and chooses all local policies before execution.
 
 Each agent’s local policy assigns exactly one action from its own action set to every finite ordered sequence of its own observations. These sequences include the unique empty history and all histories with zero probability. The agent’s own observation history is the sole input to its policy. In particular, neither the current state, other agents’ histories, nor a separate reward signal enters the policy. A given local history therefore calls for the same action across all current states and all histories of the other agents. The joint policy consists of all these local policies.
 

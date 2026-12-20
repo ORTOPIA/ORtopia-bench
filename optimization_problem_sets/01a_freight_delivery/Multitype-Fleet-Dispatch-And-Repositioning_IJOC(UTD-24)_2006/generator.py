@@ -40,7 +40,7 @@ def _draw(rng, small, medium=False):
         outcomes=B,
         probability_denominator=int(num[0].sum()),
         model_scope="Exact finite-horizon stochastic policy for customer-indexed multitype freight dispatch with multiperiod travel.",
-        paper_difference="Empty self moves mean waiting. No outside-horizon earnings or salvage are added to the stated finite reward sum. Demand is observed before dispatch each day and Markov between days (initial probability_numerator[0], then transition_numerator[t,previous,next] over probability_denominator); within-day lane and customer demands follow a joint outcome. The nonanticipative scenario tree permits historical policies. For independent demands the best such policy has an equivalent deterministic Markov optimum; the validator reconstructs a feasible deterministic Markov policy.",
+        paper_difference="Empty self moves mean waiting. No outside-horizon earnings or salvage are added to the stated finite reward sum. Demand is observed before dispatch each day and Markov between days (initial probability_numerator[0], then transition_numerator[t,previous,next] over probability_denominator); within-day lane and customer demands follow a joint outcome. The nonanticipative scenario tree permits historical policies.",
     )
     return desc, dict(
         travel=tau,

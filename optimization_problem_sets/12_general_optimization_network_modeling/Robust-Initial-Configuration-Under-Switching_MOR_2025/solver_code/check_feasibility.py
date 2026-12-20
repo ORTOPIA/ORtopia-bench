@@ -7,10 +7,10 @@ PID = 'P0542'
 CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '36669252c6d4dc23f20b14330468c3abcff4716bc5c86511da5d48da94130679', None),
     'medium': ('I004', 'data_instances/medium/I004/instance.json', '06bbaac3a4929f71d1f3529a37e62ccb312f6b7f946e13bf200ecebff59c7c23', None),
-    'large': ('H001', 'data_instances/large/H001/instance.json', '916928f4ce4f378545504455dc87a1e3615e75a15c651b37a45e4a394492e18f', '9cf913e20c90fd5df8e7d5cc6e6c45fbf9c78159209aa4fe6bbe39ca7d4234d9'),
+    'large': ('H001', 'data_instances/large/H001/instance.json', '24ff47c4d381178fda0876ec14e8895739368d3b45d76935bc74042177cb4f3c', '9cf913e20c90fd5df8e7d5cc6e6c45fbf9c78159209aa4fe6bbe39ca7d4234d9'),
     'real': ('IV-09', 'data_instances/real/IV-09/instance.json', 'c656e806118e27a1068a670c465b129fa6390c7772b37fdc6c382fad296cd493', None),
 }
-REGISTERED = ('916928f4ce4f378545504455dc87a1e3615e75a15c651b37a45e4a394492e18f', '9cf913e20c90fd5df8e7d5cc6e6c45fbf9c78159209aa4fe6bbe39ca7d4234d9')
+REGISTERED = ('24ff47c4d381178fda0876ec14e8895739368d3b45d76935bc74042177cb4f3c', '9cf913e20c90fd5df8e7d5cc6e6c45fbf9c78159209aa4fe6bbe39ca7d4234d9')
 ROUTE = 'replay'
 
 if __name__ == "__main__":

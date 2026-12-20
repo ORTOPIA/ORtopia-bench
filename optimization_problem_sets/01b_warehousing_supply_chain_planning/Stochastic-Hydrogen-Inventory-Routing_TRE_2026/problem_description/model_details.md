@@ -101,9 +101,3 @@ For each customer `i` in `\mathcal{N}` and each joint outcome `\phi` in `\Phi_t`
 `V_t(x)` is the expected cumulative future cost under the optimal policy starting on day `t` at state `x`. For each candidate `a_t` in `A_t(x)` and its accompanying assignment, start with `c_x(a_t)`. For every `\phi_t` in `\Phi_t`, combine `c_s(\phi_t)` with the value function evaluated on the following day at the resulting `x'`. Weight each combined amount by the joint mass that `\mathbb{P}` assigns to this realization of `O_t`. Add all weighted amounts to the action cost and take the minimum across feasible decisions.
 
 The recursion accumulates undiscounted costs without an average-cost adjustment. Finiteness of its cumulative value and equivalence to objective (9) would require separate justification. The formulation also leaves open whether the ordinary average limit exists for every feasible policy and whether all starting states yield the same optimal average.
-
-## The ten published instances
-
-The ten instances supply the daily fleet size, vehicle capacity, initial supplier stock, supplier capacity and discrete supply law in the JSON. The named NPZ contains the station columns, including the travel-distance numerators and the station-specific data used to construct discrete demand. Use these input data for each direct, round-trip delivery. Evaluate a feasible inventory, dispatch and outside-sales policy by its expected long-run average cost per day under (9). The separate initial-day sparse program has a surrogate objective.
-
-The reference groups the stations into three daily rotation phases. It limits deliveries by available stock, fleet and receiving space, then sells the remaining supplier stock. The three-day inventory transition and Poisson equations give its exact rational average cost, an upper bound on the optimum. A long-run flow relaxation gives a separate rational lower bound.

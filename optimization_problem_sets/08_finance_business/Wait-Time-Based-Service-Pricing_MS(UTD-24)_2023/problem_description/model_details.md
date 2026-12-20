@@ -98,9 +98,3 @@ For every feasible unit price `p`, compute `v(p)` by charging that price for eac
 ### Threshold representation of the payment on its domain
 
 For each `w` from zero through `\bar w` and each feasible `p`, the direct charge for the actual duration `\mathsf{t}(p,w)` has a threshold representation. At or below `\Gamma(w)`, take `v(p)` and deduct the waiting cost `c(w)` weighted by `\alpha`. At a higher price, the payment is zero. Since `\alpha` is zero, an admitted customer pays the full service charge. For waits strictly above `\bar w`, the direct charge in the objective is zero by the actual-service rule, which applies throughout the workload range.
-
-## The ten published instances
-
-Each instance has positive Poisson demand, empty initial workload and a three-minute cap. Service utility at duration s is a times s minus s squared divided by two, and waiting w minutes costs w/4. The input gives the utility coefficient and arrival rate in eighths. Apply the customer’s optimal duration and admission rule, including admission at indifference. Report revenue per unit time under a feasible continuous-time pricing policy. The finite slot model instead accumulates revenue over its given horizon.
-
-The archived policy quotes an idle-state price for a fixed positive duration and excludes positive-duration service while busy. Renewal reward gives its exact rational revenue and hence a lower bound on optimal average revenue. Bounding the possible payment from each Poisson arrival gives the original-model upper bound. The most profitable duration within the idle-only policy family need not maximize revenue among all wait-dependent prices.

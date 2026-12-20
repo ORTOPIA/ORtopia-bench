@@ -1,7 +1,5 @@
 **Online dynamic pricing: recursive variational reformulation**
 
-Each of the ten cases supplies a bounded uniform valuation law and a finite selling horizon. Its lower valuation is nonnegative and at most half its upper valuation. For each remaining inventory level, report the optimal value, initial posted price and initial purchase probability. The reported decimal value is the midpoint of a certified interval of width below one hundred-millionth. The policy is defined in continuous time, including the zero-inventory boundary.
-
 A risk-neutral firm sells a single product from a finite initial inventory over a finite selling horizon. Marginal costs are zero, and each customer can purchase at most one unit. Customers arrive according to a Poisson process with known rate `\lambda`. Customer valuations `X_n`, indexed by `n` in `\mathbb N_+`, are nonnegative, independent and identically distributed with known distribution function `F` and finite mean. The firm knows the valuation distribution but does not observe individual valuations before choosing prices. A customer purchases when the valuation is at least the posted price.
 
 The selected model is the complete recursive variational formulation A115–A116. It optimizes a function over continuous time and uses optimal continuation values from the same online pricing problem at lower inventory levels. Its optimal value is `J^\star`. The concrete numerical input family described below consists of bounded uniform valuation distributions; this input choice does not restrict the general mathematical model to uniform distributions.
@@ -86,5 +84,3 @@ When `t` is zero, the objective is zero. For bounded-uniform valuations, the ide
 For a general distribution with infinite `x_U`, the admitted zero purchasing probability makes the objective's multiplication of that probability by its endpoint quantile unresolved unless an endpoint convention is specified. No such convention is imposed here. The bounded-uniform family avoids this ambiguity because its endpoint quantiles are finite.
 
 The formulation retains the unrestricted functional decision domain and exact recursively inherited values. It requires no Gumbel-domain, von Mises, unimodality or additional uniqueness assumptions. No finite exact Gurobi representation or executed numerical solution is established. Discretizing time, restricting paths to a finite parameterization, or replacing continuation values by approximations would require a separately stated approximation.
-
-The checker verifies a continuous-time uniform-law feedback identified by its differential equations and rational enclosures at each initial inventory. It certifies this feedback representation; alternative path descriptions require their own attainment proof.

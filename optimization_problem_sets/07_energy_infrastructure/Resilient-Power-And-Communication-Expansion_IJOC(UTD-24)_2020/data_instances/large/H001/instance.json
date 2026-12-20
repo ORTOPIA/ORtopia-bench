@@ -1,7 +1,7 @@
 {
   "array_sha256": "28e97210482a0a569fffac8013d18c03e6e2617ac081e0561936bf9b673a85b7",
   "case": "H001",
-  "certificate_scope": "Costs apply to the whole portfolio, including all weather. A feasible upper design must pass every physical and communication scenario. The lower uses necessary inequalities valid for any continuous operations. The candidate operational policy may restrict its search; these restrictions do not limit the full-model lower bound.",
+  "certificate_scope": "Costs apply to the whole portfolio, including all weather. The design must meet the physical and communication constraints in every scenario.",
   "communication_nodes": 15,
   "critical_fraction": "1",
   "data_file": "data.npz",

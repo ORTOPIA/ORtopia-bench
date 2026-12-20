@@ -19,7 +19,6 @@
   "retrieval": 5,
   "scenarios": 8192,
   "scope": "Full original two-stage sampled truck/drone Eq. (21). Shared first-stage tours, soft-window waiting and synchronization adapt to each sampled arc-time realization.",
-  "search_scope": "The lower bound covers all source routes and dwell decisions. Upper bounds are feasible policies searched over paired truck routes, synchronized sorties and scenario-specific dwell. A positive gap certifies bounds only.",
   "seed": 2085227845,
   "tick": 16,
   "truck_capacity": 15,

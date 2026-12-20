@@ -52,8 +52,6 @@ For every `n` in `\mathcal N`, every `h` in `\mathcal P_n` and every facility `f
 
 At every `n` in `\mathcal N`, the selectors `w_n^j` over all `j` in `J_n` must sum to one. Their binary domain therefore selects exactly one complete feasible request tuple and its associated operating plan, including at the root and at every node of probability zero.
 
-## Scope and numerical instances
+## Operating set
 
-This problem uses the general multiple-expansion master problem on pages 10–11 of the 2005 author manuscript. The 2009 journal article calls the same master SV-MP on page 1275. The application supplies the operating set in (11). The solver accepts operating sets defined by rational linear constraints and bounds on continuous, integer or binary variables. For explicit columns, it checks coverage and conditional optimality. For this batch, fallback service meets demand for every request word. The number of requested units determines its exact minimum operating cost, covering the full index set at each node.
-
-The ten synthetic cases use one expandable facility and two activities with distinct operating costs that jointly meet demand. Their small, medium and large trees span five, ten and sixteen stages, respectively. The complete request columns are represented exactly. Small cases are also materialized and solved by Gurobi. The medium and large cases use exact dynamic programming on the same mathematical model. The journal article gives its application-specific distribution-network model CF-E in equations (42)–(50) on page 1278.
+The application specifies the operating set in (11). It can be defined by rational linear constraints and variable bounds with continuous, integer or binary variables.

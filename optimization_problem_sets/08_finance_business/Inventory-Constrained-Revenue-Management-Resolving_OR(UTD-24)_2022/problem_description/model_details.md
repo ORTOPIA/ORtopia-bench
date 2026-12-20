@@ -72,7 +72,3 @@ In every forward period `t`, take the smaller of realized demand in `\mathbf{d}_
 ### Ending inventory
 
 In every forward period `t`, for each product `k` in `[n]`, subtract its realized demand in `\mathbf{d}_t` from its opening stock in `\mathbf{y}_{t-1}`. Take the greater of this difference and zero as its component of `\mathbf{y}_t`. This determines nonnegative closing stock through the final period. Whenever another period remains, this vector is the opening inventory for its pricing rule.
-
-## Reference policy and evaluation for the ten published instances
-
-All ten inputs use one product, a known affine demand curve and a continuous price interval. The reference policy selects from four prices at each remaining-inventory state. Their mean demands are 1, 2, 3 and 4 units. A fresh independent three-point shock changes realized demand by −1, 0 or +1 unit, and sales are capped by stock on hand. Backward induction chooses the best policy on this four-price menu. Forward evaluation gives its expected revenue under the input demand law. The original continuous-price problem has a separate upper bound.

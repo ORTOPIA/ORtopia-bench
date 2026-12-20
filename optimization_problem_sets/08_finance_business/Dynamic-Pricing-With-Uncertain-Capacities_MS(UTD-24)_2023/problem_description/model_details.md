@@ -101,7 +101,7 @@ For every applicable interior posterior and `p_2` from `\theta`, inclusive, to o
 
 ### `fully_revealing_continuation_cases`
 
-Following an actual first-period sale, a local `\theta` of zero means that the seller is known to retain capacity, producing competition at price zero. A local `\theta` of one means that the seller is known to be sold out, producing monopoly at price one. These are separate continuation cases; the interior CDF expressions are not evaluated at either posterior endpoint. At posterior one, the monopoly quote of one describes the nonseller acting on its belief. A seller that actually remains active would need its own best-response check. Every sale posterior in the ten supplied pooling assessments is strictly interior. Following no first-period sale, both firms quote zero in the chosen continuation.
+Following an actual first-period sale, a local `\theta` of zero means that the seller is known to retain capacity, producing competition at price zero. A local `\theta` of one means that the seller is known to be sold out, producing monopoly at price one. These are separate continuation cases; the interior CDF expressions are not evaluated at either posterior endpoint. At posterior one, the monopoly quote of one describes the nonseller acting on its belief. A seller that actually remains active would need its own best-response check.
 
 ## Conditional symmetric pooling characterization
 
@@ -241,6 +241,6 @@ The retained model has continuous-price strategy distributions, endogenous belie
 
 The purchasing rule and capacity semantics imply an upper total profit of one for a constrained firm and two for an unconstrained firm; averaging by the prior gives an upper ex-ante profit of two reduced by `\alpha`. These are derived payoff bounds, not global price bounds, and do not establish lower bounds or well-defined expectations for every possible strategy.
 
-The general paper leaves the full action domain implicit and prints conflicting forms for some semi-separating endpoint conditions. The instances specify symmetric pooling.
+The general paper leaves the full action domain implicit and prints conflicting forms for some semi-separating endpoint conditions.
 
-For each of the ten priors, give one symmetric pooling perfect Bayesian equilibrium. Supply both sellers’ type-dependent first prices, public-history continuation laws, and beliefs after deviations. If no first-period sale occurs, this assessment uses the continuation in which both sellers quote zero. Verify that neither seller can improve its own expected profit at any relevant history and report the resulting type-specific payoffs.
+In the symmetric pooling branch, the sellers use symmetric pricing strategies, and each seller quotes the same first-period price for both capacity types. If no sale occurs in the first period, the selected continuation has both sellers quote zero.

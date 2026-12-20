@@ -56,7 +56,6 @@ def _draw(rng, small=False, medium=False):
         late_cost=3,
         scope="Full original two-stage sampled truck/drone Eq. (21). Shared first-stage tours, soft-window waiting and synchronization adapt to each sampled arc-time realization.",
         input_convention="Monetary coefficients are per recorded distance/time tick. Euclidean flight distances are rounded once to 1/16, as measured distance inputs. Truck speed is sampled independently by arc and scenario. Payload, energy, time windows and truck capacity are finite.",
-        search_scope="The lower bound covers all source routes and dwell decisions. Upper bounds are feasible policies searched over paired truck routes, synchronized sorties and scenario-specific dwell. A positive gap certifies bounds only.",
     )
     return d, dict(
         coords=coords,

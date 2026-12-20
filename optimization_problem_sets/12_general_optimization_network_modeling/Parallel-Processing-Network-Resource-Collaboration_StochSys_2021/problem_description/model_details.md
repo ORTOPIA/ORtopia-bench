@@ -108,9 +108,3 @@ For every `j` in `\mathcal J` and diffusion time `t` in `\mathbb R_+`, multiply 
 ### Diffusion queue scaling (8c)
 
 For every `j` in `\mathcal J` and diffusion time `t` in `\mathbb R_+`, multiply `\bar Q_j^r(t)` by `r` to obtain `\widehat Q_j^r(t)`. Under `\pi^r`, the objective therefore uses `\widehat Q_j^{\pi,r}(t)` obtained by reading the physical queue `Q_j^{\pi,r}` at the accelerated observation time from (7c) and dividing that count by `r`.
-
-## The ten published instances
-
-Evaluate (13) on the instance’s actual finite-index stochastic network over the full discounted horizon. A reference policy is specified by its FIFO service and priority decisions. Report the certified interval for its cost, separately from bounds on the optimal cost and any truncated state-space calculation. In small_01 the network has two resources and three job classes, and its time and holding-cost multipliers are part of the input.
-
-All ten cases use an admissible ancestor-priority scheduling policy. The system is observed at an independent exponential time to bracket its discounted holding cost. For small_01 the common physical clock and discount rate are multiplied by 5/4, and the three class costs are multiplied by 7/4, 7/8 and 5/4. A forced one-buffer optimum would describe a different instance. No original-model global optimum is claimed for these ten cases.

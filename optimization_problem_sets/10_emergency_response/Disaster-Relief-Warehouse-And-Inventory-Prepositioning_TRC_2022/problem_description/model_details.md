@@ -375,7 +375,3 @@ The inventory notation is `z_{t,i}` throughout; the malformed printed inventory 
 All four C.3i rows use `\eta_{i,j,l}`, as specified by the arc-product definition. The conflicting printed `\eta_{t,i,l}` in the last two rows is not treated as a separate item-indexed variable. This is the adopted arc-product interpretation, not a claim of equivalence to a literal model containing both conflicting families. The commas after `\beta_{t,i}` in C.3c and C.3e are treated as punctuation under their stated product definitions. The separate affected-capacity, nominal-capacity, and occurrence contributions in `H` use the specified contextual grouping despite the unmatched printed bracket.
 
 The complete inner maximum is retained. Intermediate formulations, sampled alternatives, and algorithmic master problems are not additional simultaneous model blocks. Any decomposition must enforce the full epigraph, rather than a predetermined or truncated collection of inner outcomes.
-
-## Scope of the supplied results
-
-For a proposed opening and inventory plan, validation checks variable domains, original storage limits and the complete worst-case epigraph, then recomputes the outer cost from the original coefficients. Each of the ten reference costs lies within one millionth of its rounding-corrected global lower bound. Optimality is reported at that absolute tolerance.

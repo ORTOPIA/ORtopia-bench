@@ -38,7 +38,7 @@ def _draw(rng, small, medium=False):
         service_law="Independent exponential per server; FIFO after arrival marking.",
         reward_law="Independent Bernoulli by line, revealed only on completion. Only eligible edges in skill are valid; unknown_line_j/Q contains private probabilities.",
         scope="The printed finite-time expectation of cumulative completion reward divided by the stated observation time; source (7) and (8) apply. The long-run interpretation is reported separately.",
-        paper_difference="Three skill-restricted heterogeneous servers share traffic from multiple positive-rate classes. Public causal paired learning provides the finite feasible bound. The nominal equation (1) and the auxiliary known-payoff flow upper bound are retained separately.",
+        paper_difference="Three skill-restricted heterogeneous servers share traffic from multiple positive-rate classes. The nominal equation (1) and the auxiliary known-payoff flow upper bound are retained separately.",
         data_file="data.npz",
     )
     return d, dict(arrivals=w, skill=mask)

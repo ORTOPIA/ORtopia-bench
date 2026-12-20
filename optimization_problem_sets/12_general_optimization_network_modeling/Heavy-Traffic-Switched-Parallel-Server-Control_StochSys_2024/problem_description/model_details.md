@@ -146,7 +146,7 @@ For each first-order service matrix, the two server factors `\beta_k` must sum t
 
 For each set of first-order rates, divide each class demand `\lambda_i` by its own factor `\alpha_i`. The two resulting workloads must sum to one, exhausting the normalized first-order capacity.
 
-For each registered system, take the entire family stated in its input. At every positive integer index, keep its base rates, corrections, renewal laws, shared primitive streams, discount and holding costs fixed. Find the limiting minimum scaled discounted holding cost and identify the paper's nonpreemptive policy sequence attaining this limit. Establish that the hypotheses on resource load, distinct allocations, nondegeneracy, variability and moments hold. Report the separate finite-system interval at the registered index. Each family has its own limiting cost. The ten systems supply ten different families.
+Within a queueing family, all positive integer indices share the base rates, second-order corrections, renewal laws, primitive streams, discount rate and holding costs. The limiting problem concerns the minimum scaled discounted holding cost and a sequence of nonpreemptive policies attaining its limit. The load, allocation multiplicity, nondegeneracy, variability and moment conditions apply to that same family. Different families can have different limits.
 
 ## Workload and moment conditions for the heavy-traffic family
 
@@ -154,12 +154,6 @@ Divide each class population by its service factor and sum the two quantities to
 
 At each extreme allocation one class has one basic activity and the other has two. If a mode has both drift and volatility no greater than the other's, use that single mode. Choose P or T₂ according as the high-priority class has one or two basic activities there. When the drift and volatility rankings oppose, use the larger-drift, smaller-volatility mode at low workload and the smaller-drift, larger-volatility mode at high workload. The ordered counts of basic activities of the high-priority class in these two modes select PP, T₂T₂, T₁T₂ and T₂T₁ for (1,1), (2,2), (1,2) and (2,1), respectively.
 
-Use the two interarrival laws and four potential service-time laws of the same family. All six unit-mean primitive intervals must have a finite moment of a common order strictly above two. For policies T₂, T₂T₂ and T₁T₂ this order must also exceed one half of five plus the square root of seventeen, with the sum taken before division. P, PP and T₂T₁ require the first condition. Compute the eighth moment of each of the six registered atomic laws from its masses and atom values, and record the applicable branch. With order eight the queue-threshold exponent, when needed, lies strictly between 75/176 and 1/2. The registered choice is 9/20.
+Use the two interarrival laws and four potential service-time laws of the same family. All six unit-mean primitive intervals must have a finite moment of a common order strictly above two. For policies T₂, T₂T₂ and T₁T₂ this order must also exceed one half of five plus the square root of seventeen, with the sum taken before division. P, PP and T₂T₁ require the first condition. If all six laws have finite eighth moments, the queue-threshold exponent based on order eight, when needed, lies strictly between 75/176 and 1/2.
 
 In the finite queues, PP and T₂T₂ update the mode on completions of the current single-activity server. T₁T₂ and T₂T₁ update on every arrival and completion. At a sampling event use the low mode strictly below the switching level and the high mode at equality or above. These rules are nonpreemptive.
-
-## The ten published instances
-
-For each registered instance, report a nonpreemptive scheduling policy and an interval for its infinite-horizon discounted holding cost in the actual finite two-class, two-server queue of (2.6). The workload diffusion uses its own drifts and variances. Its limiting mode and the finite workload-grid calculation have separate objectives from the finite queue.
-
-The reference dedicates one server to each class and serves that class first-come, first-served. The per-class renewal transforms bound discounted occupancy under this continuing policy. The resulting finite-queue cost is reported as an interval for all ten instances.

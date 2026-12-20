@@ -97,9 +97,3 @@ This requirement determines whether the route, and therefore its tour-tree, belo
 For every tour-tree `t` in `T`, count the routes in each `R_k` across all intermediate satellite positions `k`, from the first through the `m`th position of its first-echelon route. The total number of attached second-echelon routes must not exceed `\theta`.
 
 Each counted route departs with the full capacity `Q^{\mathrm{SE}}`, supplied through direct transfer by the tour-tree's single first-echelon vehicle of capacity `Q^{\mathrm{FE}}`. This condition enforces the prescribed full-load supply limit. It defines membership in `T` and introduces no additional MP decision variables.
-
-## Scope of the published instances
-
-Each published input specifies one depot, one satellite, positive edge costs and the full joint demand law for all customers. The three small cases serve 99, 101 and 103 customers and use eight joint demand outcomes. The first- and second-echelon capacities are eight and five and the required service probability is three quarters. They have 7,384, 7,746 and 8,132 admissible tour-trees. The medium and large cases have four and five customers, capacities of five and two, and 59 and 156 admissible tour-trees respectively. In the printed minimum-count formula, every possible choice for the free customer index and the separately indexed sum give the same integer for these inputs. A numerical optimum is reported only in the domain where that check succeeds.
-
-One depot, one satellite, finite integer-weight joint demand, positive integer physical edge costs and capacities satisfying first echelon > second echelon > 0. All customer interpretations of the source’s free index must agree on the same integer strengthening, and its positive maximum feasible mean must be reached by the source’s unit scan. Supply a list of chosen complete tour-tree identifiers. All cost and exact-cover conditions and the best objective are recomputed.

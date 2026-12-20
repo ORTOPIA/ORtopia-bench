@@ -111,7 +111,3 @@ At all nonnegative times under `\nu^*`, adjusting `W_{t-}` by the signed continu
 At every active `t` selected by the up pre-arrival state `\theta_{t-}`, `W_{t-}` must be at least `\beta_{\mathbf{u}}`. Firing can remove the entire outstanding promise, and the participation jump bound leaves a nonnegative promise on continuation. The expected breakdown loss can therefore be at most the outstanding promise. Covering the maintenance threshold implies the floor, even when `q_t` gives certain firing.
 
 Public histories record the initial state and the times of machine state changes. At a change of state the termination draw enters the promise-keeping equation. When both outcomes have positive probability, the model leaves unspecified how the outcome enters public information after the draw.
-
-## Reference policy and evaluation for the ten published instances
-
-Each registered input supplies the rates, effort costs and flow revenue for one machine. The same full-effort contract is evaluated twice, once starting up and once starting down. It stops after a specified number of observed failures and repairs. Backward promise balances determine the payments, and the checker tests the gain from shirking in every phase. The record reports feasible profit and a gross-revenue upper bound separately for each initial state. The backward recursion optimizes promises within this event-count contract class. The unrestricted continuous-time problem permits other contracts.

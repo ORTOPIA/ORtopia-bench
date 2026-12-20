@@ -129,9 +129,3 @@ Under the stated initial-inventory and demand bounds, every policy in `\hat\Pi` 
 The formulation retains all admissible rational-valued measurable policies and all joint laws in `\mathbf{MAR}_T`. A finite demand grid, restricted policy family, independent-demand model, or prescribed finite support would change these decision sets.
 
 This is an infinite-dimensional minimax formulation. Arbitrary action functions, rational action membership, and countably many possible probability coordinates are not directly represented by finite continuous-variable Gurobi models. An exact solution method exists for the same mathematical problem, but a complete exact finite Gurobi construction and an independently validated executable implementation are not established. No numerical instance validation or solver execution is asserted.
-
-## Scope of the published instances
-
-The published instances vary the horizon between 5 and 35 periods. Their initial inventories and common demand means are given independently. For each input the reported value is the full martingale minimax value of (2.4). The exact policy covers every admissible rational demand history. The worst-case conditional laws and their support follow from the paper’s policy and value theorems.
-
-Rational primitives, positive horizon, holding cost one, positive bound and backlog charge, initial inventory and common mean within the bound. The default theorem implementation checks up to 256 periods subject to arithmetic resources. Supply the full source-theorem policy and conditional demand-law tables plus an exact rational value.

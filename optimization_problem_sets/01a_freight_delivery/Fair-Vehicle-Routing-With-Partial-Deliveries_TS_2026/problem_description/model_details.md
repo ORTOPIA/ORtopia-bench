@@ -1,7 +1,5 @@
 # Fair stochastic vehicle routing with partial deliveries
 
-Each of the ten supplied networks has directed travel costs and independent customer demands with the same two positive possible quantities. A route must be selected in its entirety. Its eligibility follows from the printed collective fill recursion. On these inputs integer shipments attain the same cutoff in route length as continuous shipments. The cover still ranges over every eligible customer order; its cost sums the depot departure, inter-customer arcs and return arc.
-
 ## Scenario and formulation
 
 A homogeneous vehicle fleet delivers goods from a depot to customers whose demands are uncertain. Applications include humanitarian distribution and food rescue, where available supplies may require partial deliveries. A customer's fill rate is the proportion of its realized demand supplied. Routes are planned before demands are known. Each customer's demand becomes known only upon arrival, and the allocation to that customer is decided without knowing the demands of customers still to be visited.
@@ -110,5 +108,3 @@ The lower bound and numerical domain of `x`, and the admissible state domain of 
 Consequently, the recursive coefficients and complete membership of `R` cannot generally be constructed or validated until those definitions are resolved. The described route-selection model is a finite binary linear model once the genuine full route set and coefficients are available; that fact does not complete the missing evaluator definition.
 
 Fleet cardinality has no separate constraint. Capacity enters through route evaluation. The selected formulation includes no additional deterministic demand-capacity inequalities, recourse decisions, or algorithmic cuts. Experimental size limits and solver optimality gaps impose no model bounds or route-admission tolerance here.
-
-Feasible service-qualified routes form an exact cover; the submitted directed travel cost must attain the recomputed minimum. Every optimum cover is accepted.

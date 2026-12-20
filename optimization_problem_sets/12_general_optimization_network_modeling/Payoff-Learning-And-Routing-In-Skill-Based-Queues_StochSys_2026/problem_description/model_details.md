@@ -1,7 +1,5 @@
 # Adaptive learning-and-routing policy optimization
 
-For these ten networks, determine the limiting expected reward per unit time as the observation horizon grows. The flow linear program supplies a bound. Attainment requires a policy that uses only observations available at the time and satisfies the queue and workload conditions. The published calculation certifies the limiting rate for the paper’s Algorithm 1 and for a separately specified learning policy. Finite event traces describe sample paths; no finite-horizon maximum is inferred from them.
-
 ## Scenario and selected formulation
 
 A service system receives customers of several types and assigns them to servers. Applications include contact centers, computer networks, and manufacturing systems, where the quality of a customer–server match can vary. A match produces a payoff only when service finishes. Its mean is initially unknown, so routing decisions affect both earned rewards and the observations available for learning.
@@ -226,5 +224,3 @@ The selected construction uses global actual-departure counts, current indices f
 For any nonnegative time `t`, `R^\theta_\pi(t)` is the linked expected regret. For each line in `\mathcal L`, take elapsed time multiplied by the oracle routing rate `x^\theta_{ij}`, subtract the expected actual completions `D_{ij}(t)` under `\mathbb E^\theta_\pi`, and weight that difference by `\theta_{ij}`. Add over all lines. Use the same fixed `\varepsilon` and complete auxiliary problem as in the action construction. This benchmark is neither a replacement objective nor an additional feasibility condition; no finite-time nonnegativity constraint is imposed on regret.
 
 The retained model is an infinite-episode, continuous-time stochastic policy problem. No finite exact history-tree representation or complete finite Gurobi encoding of its policy decisions, expectations, and infinite-time requirements is supplied. The auxiliary linear programs do not remove that limitation. The slack indexing, Bernoulli boundary restrictions, positive-load applicability, and annotated interpretation choices remain explicit; they do not establish a validated numerical instance or a successful full-policy solve.
-
-The compact submission identifies the published adaptive FCFS policy with vanishing exploration and supplies its limiting flow on each route. The checker certifies this policy on eligible complete, nondegenerate queue networks of order two to four. A different stabilizing policy requires a separate attainment proof.

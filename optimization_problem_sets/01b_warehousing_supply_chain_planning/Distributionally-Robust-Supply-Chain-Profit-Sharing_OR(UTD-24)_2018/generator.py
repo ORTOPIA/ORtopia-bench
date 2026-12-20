@@ -28,7 +28,7 @@ def _draw(rng, small, medium=False):
         original="Common-information profit-sharing contract, equations (3),(4),(16)-(22), positive capacity and strong Stackelberg response. All moment laws are unrestricted nonnegative joint measures with the stated five moments.",
         paper_difference="Substantive extension. A retailer negotiates with independent local suppliers. An edge is a regional facility used to fulfill orders from both incident markets. The retailer selects continuous implementable contracts under joint reservation limits; each price-to-capacity supplier/retailer response remains the original uncapacitated response. Feasibility constrains which contracts may be signed.",
         capacity="100 K_ij = 100(mu_i+mu_j)-margin_ij*(sigma_i+sigma_j). All edges have distinct physical endpoint pairs.",
-        objective="Maximize summed retailer profit in (21) over the entire continuous implementable domain. The certificate uses rational feasible contracts and outward bounds over the continuum.",
+        objective="Maximize summed retailer profit in (21) over the entire continuous implementable domain.",
     )
     return d, dict(market_type=ids, margin=margins, warehouse_end=endpoints.astype("i4"))
 

@@ -1,7 +1,6 @@
 {
   "array_sha256": "0aec460b38c28e8e11666bd9897ff1e20fd57cbc2fffda1693067d94061c6e23",
   "case": "H001",
-  "certificate": "Exact rational q and integer openings determine all shortest paths and hydrogen demand. The witness assigns each positive station demand to one producer and supplies all renewable and import flows according to its DC angles. All feasible fractional shipments and all other DC angles are retained in the problem and in the global lower bound.",
   "covariance": "Sigma_i = n diag(diag_i) + factor_i factor_i^T. Every diagonal coefficient is strictly positive.",
   "frozen_parent_sha256": "02466b27819bcd4de0989f39074f796951943d54f4d15e82614a23174e16a71a",
   "geometry": "Ordered destinations j=(i+k) mod n, k=1,...,n-1; k=0 is self. Two routes use their indexed individual refuelling sites. Station rows remain distinct across origins, trip weights, retail and shipping costs.",

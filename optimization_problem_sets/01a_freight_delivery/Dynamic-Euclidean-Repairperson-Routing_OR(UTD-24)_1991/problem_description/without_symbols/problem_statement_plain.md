@@ -23,5 +23,3 @@ For each request, the system time is the elapsed time from arrival to completion
 A request’s waiting time is its system time minus its on-site service duration. The steady-state waiting time is the steady-state system time minus the mean on-site service duration.
 
 For each served request with a predecessor in service order, its travel time is the time the vehicle takes to go from the immediately preceding request’s location to its location. The request’s total service requirement is the sum of this travel time and its on-site service duration. Travel times are generally dependent. The model assumes that the expected travel times approach a steady-state limit as the arrival number increases without bound, with each request’s travel time defined by its position in service order.
-
-This is the single-vehicle formulation in Section 2 of Bertsimas and van Ryzin (1991, p. 604).

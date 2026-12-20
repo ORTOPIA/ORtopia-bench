@@ -165,7 +165,3 @@ At every `t` for a continuation utility subject to participation, `H_t^q` must b
 ### Working-state incentive compatibility (IC)
 
 At every `t` when `E_t` is `I`, the arrival coefficient `H_t` evaluated under `\bar\nu` must be at least `\beta`. An arrival then rewards the agent enough for the extra arrival rate from effort to cover its flow cost. This threshold applies during directed work. During suspension the base rate is the only admissible choice.
-
-## Reference policy and evaluation for the ten published instances
-
-Each of the ten cases specifies a number of public work stages and a schedule of cooldowns. At each active stage the contract recommends full effort and pays on success. Before the final stage, success is followed by suspension and restart after the prescribed delay. Work ends after the final success. The calculation includes the cost of entering work and checks the stage promises and incentive conditions. The published number is the discounted payoff of this feasible continuous-time contract, checked by forward evaluation. The finite-stage optimum and the upper bound over unrestricted contracts are recorded separately.

@@ -14,7 +14,7 @@ For large markets and proportionally fast production, the paper approximates the
 
 Workload and both cumulative boundary adjustments start at zero. Idleness adds a lower push only at zero. Expediting removes workload only at the ceiling. Both totals are continuous and nondecreasing. Reflection determines the pushes needed under the chosen rule. The manager minimizes the long-run upper limit of expected cumulative cost divided by elapsed time. The running charge is the pricing-loss coefficient times the square of the current action plus its offset, with the addition performed before squaring. The plant also pays for each unit of expedited workload. Idleness has zero direct charge.
 
-For a given aggregate action, the plant distributes the demand adjustment across classes to minimize lost revenue and recovers prices by inverse demand. Least-slack scheduling keeps the same fraction of each class’s backlog allowance in use in the diffusion. Expediting at the ceiling uses the class with the lowest cost per unit of workload removed. The paper gives separate bounds for class and aggregate adjustments. The class reconstruction respects both the class bounds and attainable demand on the ten generated inputs.
+For a given aggregate action, the plant distributes the demand adjustment across classes to minimize lost revenue and recovers prices by inverse demand. Least-slack scheduling keeps the same fraction of each class’s backlog allowance in use in the diffusion. Expediting at the ceiling uses the class with the lowest cost per unit of workload removed. The paper gives separate bounds for class and aggregate adjustments.
 
 ## Interpreting the plant’s operating cost
 

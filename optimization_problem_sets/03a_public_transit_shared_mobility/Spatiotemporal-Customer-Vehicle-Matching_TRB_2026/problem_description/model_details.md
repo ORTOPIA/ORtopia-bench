@@ -107,9 +107,3 @@ At every `t` in `[0,\mathcal T]`, `\tau(t)` must be at most the full duration `\
 For every zone `z` and every `t` in `[0,\mathcal T]`, `r_z(t)` lies between zero and one, inclusive. Multiply it by `R_{V_z}` to obtain the physical cutoff for demand originating in that zone. A pair farther apart than this cutoff is infeasible.
 
 Where the positive counts support the rank estimate, a radius fraction of one gives match probability one and the untruncated mean distance at the zone's volume scale. At a radius fraction of zero, the probability is zero and both incomplete beta functions in each distance ratio vanish. The conditional distance and its product with the match probability both tend to zero as the radius approaches zero from above. Their values at the endpoint itself are unspecified.
-
-## The ten published instances
-
-The ten instances specify each zone’s volume, initial demand count and excess supply. Demand and supply have equal, constant arrival rates within each zone. The original control problem permits a common time-varying pooling interval and a local radius in each zone. Evaluate a feasible continuous-time policy over the input horizon and report its cost in the units of (33). The half-step time grid, two choices of constant pooling interval and four radius choices define a separate finite approximation.
-
-The registered control uses full zonal radii and one common interval of four. With the specified rates, both densities stay constant. The exact rank-weighted distance, waiting term and terminal cost give its rational cost and the original problem’s upper bound. A separate lower bound follows from unavoidable waiting and the terminal supply surplus. In every instance the two bounds differ.

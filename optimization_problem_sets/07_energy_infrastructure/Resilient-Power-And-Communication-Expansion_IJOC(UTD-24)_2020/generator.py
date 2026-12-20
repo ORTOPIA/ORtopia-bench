@@ -116,7 +116,7 @@ def _draw(rng, small=False, medium=False):
         transformer_share_lower="1/3",
         transformer_share_upper="5/3",
         domain="Original finite-scenario minimum common investment in power lines, switches, hardening, generators and communications. No artificial budget cap. Independent extreme-weather samples are exogenous. Balanced-voltage lossless phase approximation, endpoint conservation and conditional Ohm law follow the repaired source.",
-        certificate_scope="Costs apply to the whole portfolio, including all weather. A feasible upper design must pass every physical and communication scenario. The lower uses necessary inequalities valid for any continuous operations. The candidate operational policy may restrict its search; these restrictions do not limit the full-model lower bound.",
+        certificate_scope="Costs apply to the whole portfolio, including all weather. The design must meet the physical and communication constraints in every scenario.",
     )
     data = dict(
         edge=endpoints,

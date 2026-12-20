@@ -312,7 +312,3 @@ For every `i` in `N_c` and `k` in `K`, `\bar\tau_i^{k,\xi}` cannot exceed `\tau_
 ## Formulation qualifications
 
 The specified arc restrictions, corrected customer-arrival scope, and annotated depot-service convention are part of this selected formulation. The complete integrated sample-average model is retained, including all scenario blocks and otherwise inactive finite bounds. No rolling-horizon initialization, additional ordering constraints, hard service windows, or finite planning horizon is introduced. A maximum relation alone would not preserve all finite restrictions in the readiness rows. No numerical compilation, feasible witness, optimization result, or completed model audit is established by the supplied formulation.
-
-## Scope of the supplied results
-
-A solution specifies the complete deployment, routing, service, payload and scenario-time decisions. All rows use the finite large constant in the instance. The three small cases carry native optimality results. The other seven have verified feasible assignments, including three time-limited incumbents and four reconstructed assignments.

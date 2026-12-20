@@ -45,7 +45,6 @@ def _draw(rng, small, medium=False, *, test_sites=None):
         physical_units="xi=tau=rho=1. Coverage target Gamma=1/6, distance threshold=(5/4)*base+1/8 (ties excluded), implemented as gamma=1/4 with d_ij=base+1/10. Outside length=3*base. DC susceptances are one.",
         geometry="Ordered destinations j=(i+k) mod n, k=1,...,n-1; k=0 is self. route_sites stores one or two required stations; -1 denotes no second stop. Station rows remain distinct across origins, trip weights, retail and shipping costs.",
         covariance="Sigma_i = n diag(diag_i) + factor_i factor_i^T. Every diagonal coefficient is strictly positive.",
-        certificate="Exact rational q and integer openings determine all shortest paths and hydrogen demand. The witness assigns each positive station demand to one producer and supplies all renewable and import flows according to its DC angles. All feasible fractional shipments and all other DC angles are retained in the problem and in the global lower bound.",
     )
     mu = rng.integers(1, 7, (n, n), dtype="u1")
     delta = np.abs(idx - idx.T)

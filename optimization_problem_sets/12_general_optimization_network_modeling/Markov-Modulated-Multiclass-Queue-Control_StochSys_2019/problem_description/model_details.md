@@ -1,7 +1,5 @@
 # Ergodic control of the limiting Markov-modulated multiclass diffusion
 
-In the ten supplied environments, averaging the primitive rates against the invariant environment distribution gives one common service rate across classes and one common abandonment rate across classes. The unaveraged rates can differ. Total workload then has a control-independent drift with negative slopes on both sides of zero. Equal shares for all classes attain the optimal long-run cost among all admissible controls. The solution gives the exact integral and a numerical approximation of its value.
-
 ## Scenario and selected model
 
 A many-server queue serves several customer classes in a common random environment. The environment changes arrival rates, service rates, and customer patience rates. Customers may abandon the queue when their patience expires. The system is critically loaded after averaging over the stationary environmental distribution; critical loading is not required separately in every environmental state.
@@ -170,5 +168,3 @@ For every `i` in `\mathcal I`, define `\rho_i` by dividing the stationary-averag
 The operative model is the complete limiting-diffusion ergodic-control problem with the power running cost and all admissible controls. It does not impose a stationary occupation-measure formulation or optimality equations, and it does not substitute a discounted problem or prelimit queueing optimization.
 
 The decision and constraint collections extend over stochastic processes and continuous infinite time. No exact finite formulation for Gurobi is supplied. Finite time or state grids, sampled Brownian paths, finite horizons, and finite policy parametrizations would introduce additional approximations that are not part of this model. No numerical instance, feasible-policy verification, simulation, or optimization result is asserted.
-
-For common stationary-average service and abandonment rates, the checker certifies a constant simplex policy by the workload law and the minimum Euclidean norm. A history-dependent policy can require a separate admissibility and equality proof.

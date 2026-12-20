@@ -2,7 +2,7 @@
 
 ## Setting and decisions
 
-A team of cooperating agents controls a stochastic system in discrete time. For example, robots operating in different locations can act on their own sensor readings while their combined actions determine how the system evolves and what reward the team earns. The team planner knows the instance data and selects all local policies before execution. The formulation is the direct DEC-POMDP of Section 4 of *The Complexity of Decentralized Control of Markov Decision Processes*, with the stated extension from two agents to $m$ agents.
+A team of at least two agents controls a stochastic system in discrete time. Each agent acts on its own observation history. Their joint action determines how the system evolves and what reward the team earns. The planner knows the system data and chooses all local policies before execution.
 
 Let $m$ be an integer with $m\ge 2$, and let $i$ range from $1$ to $m$. The joint policy is $\delta=\langle\delta_1,\ldots,\delta_m\rangle$. Each $\delta_i:\Omega_i^*\to A_i$ is a deterministic function from agent $i$’s finite ordered observation histories to its action set. The history space $\Omega_i^*$ includes the unique empty history $\epsilon$. For every local history $\bar o_i$, including histories of zero probability, the policy assigns exactly one action. That action is shared across all current states and all histories of the other agents. The agent’s own observation history is its sole policy input, so the current state, other agents’ histories and any separate reward signal are excluded.
 

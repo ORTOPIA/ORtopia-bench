@@ -1,6 +1,6 @@
 # Choosing Transport Links and Junction Improvements for Accessibility
 
-A transport planner chooses improvements in a directed network, for example a network of routes intended to support comfortable cycling. Candidate edges and nodes have zero-or-one edge selections and node selections. The sum of each selected edge’s given cost cannot exceed the separate edge budget; the corresponding sum of selected-node costs cannot exceed the node budget. Costs and budgets use their supplied real values, without imposing an additional positivity assumption.
+A transport planner chooses improvements in a directed network. Candidate edges and nodes have zero-or-one edge selections and node selections. The sum of each selected edge’s given cost cannot exceed the separate edge budget; the corresponding sum of selected-node costs cannot exceed the node budget. Costs and budgets use their supplied real values, without imposing an additional positivity assumption.
 
 For every origin–destination pair, continuous edge flows lie between zero and one, including on edges that are not candidates. For every row of the given flow accounting table, the sum of its coefficients times this pair’s edge flows must equal the corresponding given accounting total. The table and totals are used as supplied, rather than replaced with an assumed unit-demand route. Flow may split among edges; it is not restricted to a single indivisible path. On each candidate edge, every pair’s flow cannot exceed that edge’s selection.
 

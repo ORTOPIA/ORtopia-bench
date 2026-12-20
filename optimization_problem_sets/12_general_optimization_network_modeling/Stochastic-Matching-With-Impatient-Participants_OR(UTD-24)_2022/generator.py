@@ -29,7 +29,7 @@ def _draw(rng, smoke, medium=False):
         rate_denominator=RATE,
         objective="Original long-run expected match reward per unit time, with unlimited pool and all event-time nonanticipating policies.",
         scope="Dense symmetric rewards including same-type pairs, independent positive Poisson arrivals, independent type-specific exponential patience, no occupancy cap and no limit on simultaneous disjoint pairs.",
-        paper_difference="Synthetic dense payoff and rational heterogeneous rate data. Policy restrictions are used only for a lower bound, and a Poisson domination inequality is used only for an upper bound. Neither changes the input matching system.",
+        paper_difference="Synthetic dense payoff and rational heterogeneous rate data.",
     ), dict(arrival=arrival, patience=mu, rewards=rewards)
 
 

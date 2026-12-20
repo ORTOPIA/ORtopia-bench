@@ -21,5 +21,3 @@ The single vehicle travels at constant unit speed between demand locations. For 
 For demand $i$, $T_i$ is the elapsed time from arrival to completion of on-site service. Under a given policy, take the expectation of $T_i$ for each arrival index under the stochastic inputs and then take the limit in arrival order. This defines the steady-state system time $T\equiv\lim_{i\to\infty}\mathrm{E}[T_i]$. The dispatcher chooses an admissible policy to minimize $T$. The optimal system time is denoted by $T^*$.
 
 The waiting time of demand $i$ is $W_i=T_i-s_i$, and the steady-state waiting time is $W\equiv T-\bar{s}$. For each served demand $i$ with a predecessor in service order, $d_i$ is the travel time from the immediately preceding demand’s location to the location of demand $i$. Its total service requirement consists of $d_i$ and $s_i$. Travel times are generally dependent. The model assumes that the steady-state expected travel time $\bar{d}\equiv\lim_{i\to\infty}\mathrm{E}[d_i]$ exists, with the limit taken in arrival order.
-
-This is the single-vehicle formulation in Section 2 of Bertsimas and van Ryzin (1991, p. 604).

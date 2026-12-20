@@ -1,7 +1,5 @@
 # Robust dynamic assortment optimization with a known contamination upper bound
 
-For the ten supplied environments, evaluate regret against the best assortment under the typical customer law in every period, including periods with an outlier. The retailer may use public revenues, capacity and observed history. Hidden utilities are available to the evaluator alone. On this family the capacity-sized set of highest-revenue items maximizes typical revenue throughout the certified utility box. Offering it in every period attains zero regret under all permitted contaminations. The paper’s initialization and epoch rules are evaluated separately over the portions where their actions are defined.
-
 ## Scenario and model scope
 
 A retailer offers a capacity-limited selection of substitutable products to each arriving customer. Product revenues are known, but typical customers’ preferences must be learned from observed purchases. This setting arises in retailing and online advertising when historical demand information is limited. Some customers may behave atypically, and their purchases can distort preference estimates.
@@ -289,5 +287,3 @@ For defined finite nonnegative estimates, a candidate universe containing `i`, a
 The estimate ratio can be undefined on allowed purchase histories, and its printed maximum conflicts with the reported utility domain. The error-width expression conflicts with its reported upper bound. The epoch loop has no supported rounding or horizon-termination rule. Algorithm 2 additionally lacks a printed required-item score assignment, shortage handling, a specified invocation accuracy, and a guarantee that its stored output meets the stated must-have and optimality claims.
 
 These issues do not create additional restrictions on the stochastic environment. No clipping, pseudocount, discarded history, rounded duration, terminal truncation, or invented accuracy schedule is part of the model. Exact local assortment optimization leaves these full-construction issues unresolved. The specified object remains the sequential TOTE policy design together with its information protocol and printed construction.
-
-A compact submission lists a constant assortment in zero-based item order. The verifier checks that public revenues determine it within capacity, that it maximizes typical revenue throughout the certified utility range, and that zero TOTE regret is attained. A general history-dependent policy requires its own evaluation.

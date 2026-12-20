@@ -208,9 +208,3 @@ For each active `i` at every `t`, use `w_i^*` and `y_i^*` from that same left-li
 ### Policy promise dynamics (4.8)
 
 For each active `i` at every `t`, accrue `W_{i,t}` at the drift `y_i^*` from the same evaluation at `\bm\alpha_{t-}`. For each arrival counted by `N_{j,t}` at any active `j`, add the change obtained by subtracting `w_i^*` from `Z_{ij}^*`. Deduct the increment of `L_{i,t}` separately. The policy’s post-arrival promise is at most `\bar w`. Starting from any lower-boundary promise, these dynamics and the active-coordinate update preserve the boundary and satisfy the contract constraints.
-
-## The ten published instances
-
-The ten instances vary the number of agents and the weights for reallocating traffic after an adverse event. They use a common discount and symmetric economic primitives for each instance. Evaluate the disaggregated promise-keeping, resource-allocation and unilateral-effort conditions in each event state and report the original principal’s payoff under (2.6).
-
-The constructed event-responsive allocation induces full effort with zero wages. Limited liability requires nonnegative payments, so the principal’s revenue net of event costs is an upper bound on profit under full effort. The feasible allocation attains that profit in all ten instances.

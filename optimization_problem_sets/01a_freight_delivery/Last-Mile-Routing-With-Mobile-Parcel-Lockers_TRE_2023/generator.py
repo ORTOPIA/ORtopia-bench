@@ -111,7 +111,7 @@ def _draw(rng, smoke, medium=False):
             break
     else:
         raise ValueError("Could not draw a unique parking stage in 64 attempts")
-    assignment, centres, alternative = parking_plan
+    assignment, centres, _ = parking_plan
     sites = len(centres)
     service = rng.integers(2, 7, sites)
     task_counts = np.ones(sites, dtype=int) if smoke else 1 + (rng.random(sites) < 0.17)
@@ -147,11 +147,8 @@ def _draw(rng, smoke, medium=False):
         capacity=cap,
         maximum_lockers=lockers,
         travel_minutes_per_km=3.0,
-        alternative_parking_components=alternative,
     ), dict(
         customer_xy=points,
-        assignment=assignment,
-        centres=centres,
         parking=parking,
         customer_windows=windows,
         service=service,
@@ -168,17 +165,19 @@ def _draw(rng, smoke, medium=False):
 
 def structure(d, a):
     site = a["site"]
-    k = len(a["centres"])
+    # Reconstruct the location stage for validation without publishing its decisions.
+    assignment, centres, alternative = locate(a["customer_xy"], d["walking_radius_m"])
+    k = len(centres)
     n = len(site)
     early = np.empty(k)
     late = np.empty(k)
     for i in range(k):
-        w = a["customer_windows"][a["assignment"] == i]
+        w = a["customer_windows"][assignment == i]
         early[i] = max(a["parking"][i, 0], w[:, 0].max())
         late[i] = min(a["parking"][i, 1], w[:, 1].min())
     return dict(
-        planar=bool(np.linalg.matrix_rank(a["centres"] - a["centres"].mean(axis=0)) == 2),
-        overlapping_walking_coverage=bool(d["alternative_parking_components"] > 0),
+        planar=bool(np.linalg.matrix_rank(centres - centres.mean(axis=0)) == 2),
+        overlapping_walking_coverage=bool(alternative > 0),
         multiple_tasks=bool(n > k),
         accurate_window_intersections=bool(
             np.all(a["early"] >= early[site])

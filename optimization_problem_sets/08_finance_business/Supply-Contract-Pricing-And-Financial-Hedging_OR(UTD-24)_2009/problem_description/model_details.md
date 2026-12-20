@@ -228,7 +228,3 @@ A printed monotonicity statement describes `\delta^{\mathrm H}` as nondecreasing
 The finite implementation uses one `w_l`, one `z_l`, and one `q_l` per leaf, plus the single `\lambda`. There is one response quadratic equality and one MAX general constraint per leaf, and one expected-expenditure quadratic inequality in total. Price and quantity variables and the scalar multiplier have zero lower bounds; response arguments are unrestricted in sign. The objective is quadratic. Nonconvex quadratic processing is required, and MAX reformulation details are solver managed. No guessed big-M bounds are introduced.
 
 The complete financial tree and both residual states per leaf must be preserved. Finite-support laws, cost certificates, numerical ranges, and size tiers are input-family or engineering choices, not new economic constraints. Numerical validation tolerances check arithmetic consistency and do not relax the mathematical model. No semidefinite condition, pathwise producer budget cap, production-capacity limit, complementarity constraint, wholesale-cost floor, or additional operational recourse stage is part of this formulation.
-
-## Scope of the supplied results
-
-The supplied cases fix the procurement time and use a complete financial tree. The submitted menu must induce the retailer response and the reported expected producer profit. Node-by-node holdings replicate terminal hedge gains from zero initial wealth. Equality between the feasible profit and the dual upper bound certifies global optimality.

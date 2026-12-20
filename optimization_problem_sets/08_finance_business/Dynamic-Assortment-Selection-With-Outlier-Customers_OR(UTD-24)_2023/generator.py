@@ -23,7 +23,7 @@ def _draw(rng, small, medium=False):
         contamination_budget=B,
         declared_known_contamination_bound=str(F(B, T)),
         scope="The source (2) expected finite-horizon TOTE regret is bounded in every private environment for all A1/A2 contamination laws. One public policy serves all environments. Its worst-environment objective is an explicitly marked robust finite-family extension.",
-        paper_difference="Multiple hidden MNL utility vectors share the same public revenues and capacity. The fitted learning policy uses singleton purchases and ordinary MNL menu maximization. The oracle objective is used only as the regret benchmark. The paper Algorithm 1 max/min and zero-denominator ambiguities are not altered or invoked.",
+        paper_difference="Multiple hidden MNL utility vectors share the same public revenues and capacity. The oracle objective is used only as the regret benchmark. The paper Algorithm 1 max/min and zero-denominator ambiguities are not altered or invoked.",
         data_file="data.npz",
     )
     return d, dict(
@@ -50,7 +50,7 @@ def structure(d, a):
 PROBLEM = "P0469"
 EXTENSION = True
 SCOPE = "实质扩展"
-DIFFERENCE = "Multiple hidden MNL utility vectors share the same public revenues and capacity. The fitted learning policy uses singleton purchases and ordinary MNL menu maximization. The oracle objective is used only as the regret benchmark. The paper Algorithm 1 max/min and zero-denominator ambiguities are not altered or invoked.\nThe source (2) expected finite-horizon TOTE regret is bounded in every private environment for all A1/A2 contamination laws. One public policy serves all environments. Its worst-environment objective is an explicitly marked robust finite-family extension.\n原 TOTE 遗憾在每个隐藏的 MNL 环境内计算。另要求一套公开策略覆盖有限个环境，并按最差环境的遗憾评价。"
+DIFFERENCE = "Multiple hidden MNL utility vectors share the same public revenues and capacity. The oracle objective is used only as the regret benchmark. The paper Algorithm 1 max/min and zero-denominator ambiguities are not altered or invoked.\nThe source (2) expected finite-horizon TOTE regret is bounded in every private environment for all A1/A2 contamination laws. One public policy serves all environments. Its worst-environment objective is an explicitly marked robust finite-family extension.\n原 TOTE 遗憾在每个隐藏的 MNL 环境内计算。另要求一套公开策略覆盖有限个环境，并按最差环境的遗憾评价。"
 RETIRED_OPTIONS = {}
 
 

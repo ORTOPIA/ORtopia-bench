@@ -5,11 +5,10 @@
   "capacity": 16,
   "maximum_lockers": 29,
   "travel_minutes_per_km": 3.0,
-  "alternative_parking_components": 322,
   "problem": "P0494",
   "case": "H001",
   "seed": 122818633,
   "data_file": "data.npz",
-  "array_sha256": "42ae4a9e059f859bc286f70ff1959d2d76d5c016f9e27903b714f1145e91592c",
+  "array_sha256": "e5b8d44c85367545bf24412de3b1357176e0ac200ef797f0c39a4f25786d77dd",
   "frozen_parent_sha256": "c26c9b2a4ebf0b488c49cf5676806f632db62700adfd6d3e93565c8a7398cc46"
 }

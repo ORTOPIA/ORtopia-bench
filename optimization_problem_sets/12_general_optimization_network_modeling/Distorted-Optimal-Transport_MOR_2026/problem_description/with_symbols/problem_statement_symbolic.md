@@ -1,4 +1,4 @@
-# Unrestricted distorted transport for Example 2
+# Unrestricted distorted transport
 
 ## Setting and decision timing
 

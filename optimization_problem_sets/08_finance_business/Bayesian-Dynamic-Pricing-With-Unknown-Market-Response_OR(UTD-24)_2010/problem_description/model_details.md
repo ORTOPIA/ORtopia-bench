@@ -8,4 +8,4 @@ A quiet afternoon therefore carries different information at different prices. A
 
 Choose a measurable pricing rule using the current inventory and posterior distribution parameters. It can set any finite real price while stock remains and must display an infinite price at stockout. Maximize the expected sum of discounts times payments up to and including the final sale, averaging over the unknown rate, arrivals and reservation prices. Charging zero wherever the rule would charge a negative price preserves who buys and weakly improves revenue.
 
-The ten frozen cases use exponential reservation prices. All positive-weight components of a case describe the same uncertain Gamma rate, so their probabilities stay fixed while the rate estimate changes. These cases admit certified bounds on the best expected revenue and on the loss of the returned rule. For genuinely different active components, the paper gives conflicting updates for the probabilities during a wait, and the certificates do not extend to that setting.
+For positive-weight Gamma components with different shapes or rates, the paper gives conflicting formulas for weight updates during a wait.
