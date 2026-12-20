@@ -6,10 +6,23 @@
 
 ## 1. 给 LLM 提供材料
 
-把[题面](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/problem_description/with_symbols/problem_statement_symbolic_CN.md)和[实例数据](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/data_instances/small/I001/instance.json)发给 LLM。这个实例用种子表示数据，请把下方的还原规则和解格式一起发给 LLM。换用其他实例时，提供对应的规则和全部数据附件。
+把[题面](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/problem_description/with_symbols/problem_statement_symbolic_CN.md)、[实例数据](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/data_instances/small/I001/instance.json)和下方的**输出格式模板**一起发给 LLM。这个小规模实例使用 `witness` 格式。题目根目录下的 [`solution_template.json`](https://github.com/ORTOPIA/ORtopia-bench/blob/main/optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/solution_template.json) 用于数组格式的解。
 
 <details>
-<summary>P0543 small I001 的数据还原规则和解格式</summary>
+<summary>P0543 small I001 的输出格式模板和数据说明</summary>
+
+```json
+{
+  "sense": "min",
+  "claim": "original_optimal",
+  "value": null,
+  "lower_bound": null,
+  "upper_bound": null,
+  "witness": {"negative_group_signs_hex": ""}
+}
+```
+
+求解程序将三个 `null` 替换为求得的最优值，将空字符串替换为下文说明的十六进制编码。
 
 按下列顺序读取实例并还原数据。
 
@@ -30,7 +43,7 @@ d = r.integers(-4, 6, (g, w), dtype=np.int64)
 
 矩阵的行列索引按组排列，每组有 `w` 个位置。对角元为 `m**2`，组内相邻位置的矩阵元素为 `e * m[:, :-1] * m[:, 1:]`。目标是最小化对角元与 `d` 的加权和，加上各组末位与下一组首位之间的矩阵元素与 `c` 的加权和。最后一组接回第一组。
 
-输出 JSON 中，`sense` 为 `"min"`，`claim` 为 `"original_optimal"`，`value`、`lower_bound` 和 `upper_bound` 均填求得的最优值。对秩一分解 $X=vv^\top$，按组取 $v$ 的每组首项，负数记 1，否则记 0。用 `np.packbits(bits, bitorder="big").tobytes().hex()` 编码后写入 `witness.negative_group_signs_hex`。
+对秩一分解 $X=vv^\top$，按组取 $v$ 的每组首项，负数记 1，否则记 0。用 `np.packbits(bits, bitorder="big").tobytes().hex()` 编码后写入 `witness.negative_group_signs_hex`。
 
 </details>
 

@@ -40,13 +40,13 @@ Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence to the re
 
 You complete steps 1–3. Once you submit the solver, we handle step 4.
 
-**Step 1. Give the LLM the problem and input data**
+**Step 1. Give the LLM three inputs**
 
-Find the problem in the [index](tools/generators/problem_index.json) and choose one instance. Give the LLM the following materials.
+Find the problem in the [index](tools/generators/problem_index.json) and choose one instance.
 
 - **Problem statement** — Choose the English or Chinese statement in `problem_description/with_symbols/`.
 - **Instance data** — Include every file in the selected instance directory. For example, for small instance `I001`, use all files in `data_instances/small/I001/`.
-- **Input and output requirements** — If the instance uses a seed, include the data reconstruction rules. Specify the required fields in the solution. Keep reference solutions and reference solver code out of the prompt.
+- **Solution format template** — Give the LLM `solution_template.json` from the problem’s root directory to show how to structure and encode the solution JSON. Use the instance-specific template when one is provided.
 
 **Step 2. Design your own prompts and workflow**
 

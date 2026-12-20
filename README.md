@@ -43,13 +43,13 @@ python3 lean/evaluate.py P0543 model.json --out verdict.json
 
 你负责前 3 步，提交求解代码后，由我们完成第 4 步。
 
-**第 1 步　把题目和数据发给 LLM**
+**第 1 步　向 LLM 提供三项材料**
 
-从[题号索引](tools/generators/problem_index.json)找到题目目录，选定一个实例。把以下材料发给 LLM。
+从[题号索引](tools/generators/problem_index.json)找到题目目录，选定一个实例。
 
 - **题面**　从 `problem_description/with_symbols/` 中选择中文版或英文版。
 - **实例数据**　提供所选实例目录下的全部文件。例如，选择小规模实例 `I001` 时，提供 `data_instances/small/I001/` 中的所有文件。
-- **输入输出要求**　如果实例使用随机种子，请附上数据还原规则。说明该实例的解应包含哪些字段。不要提供参考解或参考求解代码。
+- **输出格式模板**　提供题目根目录下的 `solution_template.json`，让 LLM 了解求解结果的 JSON 结构和编码方式。所选实例有专用模板时，优先使用专用模板。
 
 **第 2 步　自行设计提示词和求解流程**
 
@@ -155,13 +155,13 @@ Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence to the re
 
 You complete steps 1–3. Once you submit the solver, we handle step 4.
 
-**Step 1. Give the LLM the problem and input data**
+**Step 1. Give the LLM three inputs**
 
-Find the problem in the [index](tools/generators/problem_index.json) and choose one instance. Give the LLM the following materials.
+Find the problem in the [index](tools/generators/problem_index.json) and choose one instance.
 
 - **Problem statement** — Choose the English or Chinese statement in `problem_description/with_symbols/`.
 - **Instance data** — Include every file in the selected instance directory. For example, for small instance `I001`, use all files in `data_instances/small/I001/`.
-- **Input and output requirements** — If the instance uses a seed, include the data reconstruction rules. Specify the required fields in the solution. Keep reference solutions and reference solver code out of the prompt.
+- **Solution format template** — Give the LLM `solution_template.json` from the problem’s root directory to show how to structure and encode the solution JSON. Use the instance-specific template when one is provided.
 
 **Step 2. Design your own prompts and workflow**
 

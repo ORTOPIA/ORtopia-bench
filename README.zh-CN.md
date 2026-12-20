@@ -40,13 +40,13 @@ python3 lean/evaluate.py P0543 model.json --out verdict.json
 
 你负责前 3 步，提交求解代码后，由我们完成第 4 步。
 
-**第 1 步　把题目和数据发给 LLM**
+**第 1 步　向 LLM 提供三项材料**
 
-从[题号索引](tools/generators/problem_index.json)找到题目目录，选定一个实例。把以下材料发给 LLM。
+从[题号索引](tools/generators/problem_index.json)找到题目目录，选定一个实例。
 
 - **题面**　从 `problem_description/with_symbols/` 中选择中文版或英文版。
 - **实例数据**　提供所选实例目录下的全部文件。例如，选择小规模实例 `I001` 时，提供 `data_instances/small/I001/` 中的所有文件。
-- **输入输出要求**　如果实例使用随机种子，请附上数据还原规则。说明该实例的解应包含哪些字段。不要提供参考解或参考求解代码。
+- **输出格式模板**　提供题目根目录下的 `solution_template.json`，让 LLM 了解求解结果的 JSON 结构和编码方式。所选实例有专用模板时，优先使用专用模板。
 
 **第 2 步　自行设计提示词和求解流程**
 

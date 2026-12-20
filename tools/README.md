@@ -6,10 +6,23 @@ This example uses problem `P0543`, tier `small`, case `I001`. You complete steps
 
 ## 1. Give the LLM the materials
 
-Give the LLM the [problem statement](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/problem_description/with_symbols/problem_statement_symbolic.md) and [instance data](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/data_instances/small/I001/instance.json). This instance uses a seed. Include the reconstruction rules and output format below. For other instances, use their own rules and include all data attachments.
+Give the LLM the [problem statement](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/problem_description/with_symbols/problem_statement_symbolic.md), the [instance data](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/data_instances/small/I001/instance.json) and the **solution format template** below. This small instance uses the `witness` format. The [`solution_template.json`](https://github.com/ORTOPIA/ORtopia-bench/blob/main/optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/solution_template.json) file in the problem directory describes array-based solutions.
 
 <details>
-<summary>Data reconstruction and solution format for P0543 small I001</summary>
+<summary>Solution format template and input details for P0543 small I001</summary>
+
+```json
+{
+  "sense": "min",
+  "claim": "original_optimal",
+  "value": null,
+  "lower_bound": null,
+  "upper_bound": null,
+  "witness": {"negative_group_signs_hex": ""}
+}
+```
+
+The solver replaces all three `null` entries with the computed optimum and the empty string with the hexadecimal encoding described below.
 
 Read the instance and reconstruct the data in this order.
 
@@ -30,7 +43,7 @@ d = r.integers(-4, 6, (g, w), dtype=np.int64)
 
 The matrix indices are grouped into blocks of `w` positions. Its diagonal entries are `m**2`. The entries between adjacent positions within each block are `e * m[:, :-1] * m[:, 1:]`. Minimize the sum of the diagonal entries weighted by `d` plus the entries linking the last position of each block to the first of the next, weighted by `c`. The last block wraps to the first.
 
-In the output JSON, set `sense` to `"min"`, `claim` to `"original_optimal"` and `value`, `lower_bound` and `upper_bound` to the computed optimum. For a rank-one factorization $X=vv^\top$, encode the first component of $v$ in each block as 1 if negative and 0 otherwise, in block order. Store `np.packbits(bits, bitorder="big").tobytes().hex()` in `witness.negative_group_signs_hex`.
+For a rank-one factorization $X=vv^\top$, encode the first component of $v$ in each block as 1 if negative and 0 otherwise, in block order. Store `np.packbits(bits, bitorder="big").tobytes().hex()` in `witness.negative_group_signs_hex`.
 
 </details>
 
