@@ -1,6 +1,6 @@
 # Nonanticipative American put with observed variance and stochastic rates
 
-The holder of an American put can sell a stock at a fixed strike $K$, a finite real amount in the same price units as the stock. The holder chooses an exercise policy to maximize the expected reward discounted to the initial date. This is the fully observed discrete-time primal formulation of Brown, Smith, and Sun, with its equivalent Bellman recursion.
+The holder of an American put can sell a stock at a fixed strike $K$, a finite real amount in the same price units as the stock. The holder chooses an exercise policy to maximize the expected reward discounted to the initial date.
 
 ## Market data and observations
 
@@ -16,15 +16,7 @@ Let $\mathcal A$ be the class of maps $\alpha\colon\Omega\to A$. The decision is
 
 For each path and date, the discount factor to the initial date is $\phi_t=\exp(-\delta\sum_{i=0}^{t-1}\gamma_i)$. It uses the short rates from date $0$ through the date preceding $t$. The sum is empty at $t=0$, giving $\phi_0=1$. For a fixed sequence $a$, the period reward $r_t(a,\omega)$ is $-\phi_t(s_t-K)$ if $a_t=\mathrm{exercise}$ and zero otherwise. The exercise reward is signed, so it is negative above the strike, zero at the strike, and positive below it. The period reward is $\mathcal F_t$-measurable for each fixed sequence and depends on the actions only through the prefix ending at $t$.
 
-The path total is $r(a,\omega)=\sum_{t=0}^{T}r_t(a,\omega)$, and the policy realizes $r(\alpha)(\omega)=r(\alpha(\omega),\omega)$. Take the expectation of that total under $\mathbb P$ for each admissible policy, then take the supremum $\sup_{\alpha\in\mathcal A_{\mathbb F}}\mathbb E[r(\alpha)]$. Declining exercise at every date is feasible and gives zero. The sum $\sum_{t=0}^{T}\phi_t\max\{K-s_t,0\}$ bounds every policy reward from above on each path. A finite expectation of this sum is sufficient for a finite supremum. The well-definedness and finiteness of expectations depend on the supplied law.
-
-## Equivalent Bellman recursion
-
-For each feasible prefix $(a_0,\ldots,a_{t-1})$, let $A_t(a_0,\ldots,a_{t-1})$ contain the actions in $A_t$ that extend it to a prefix of some sequence in $A$. It contains both actions if exercise has yet to occur, and only do not exercise if exercise has already occurred. At $t=0$, the prefix is empty and $A_0()=A_0$, since either initial action can be followed by do not exercise at all later dates.
-
-Set $V_{T+1}(a_0,\ldots,a_T)=0$ for every sequence in $A$. Work backward for $t=T,\ldots,0$. For every feasible prefix, consider each $a_t\in A_t(a_0,\ldots,a_{t-1})$. Add the current reward $r_t(a_0,\ldots,a_t)$ to the continuation $\mathbb E[V_{t+1}(a_0,\ldots,a_t)\mid\mathcal F_t]$ for that same extended prefix, using the supplied $\mathbb P$. Then take the supremum over those actions to obtain $V_t(a_0,\ldots,a_{t-1})$. The continuation at $T$ is zero, and the initial value $V_0$ for the empty prefix equals the primal supremum.
-
-For $t<T$, the continuation can also be evaluated by integrating the next value over the conditional distribution of $(s_{t+1},v_{t+1},\gamma_{t+1})$ given the full observed grid history through $t$. The joint law determines this conditional distribution almost surely with respect to the distribution of observed histories. Conditional expectations are understood up to almost-sure equality. The pointwise policy requirements apply even on histories of probability zero.
+The path total is $r(a,\omega)=\sum_{t=0}^{T}r_t(a,\omega)$, and the policy realizes $r(\alpha)(\omega)=r(\alpha(\omega),\omega)$. Take the expectation of that total under $\mathbb P$ for each admissible policy, then take the supremum $\sup_{\alpha\in\mathcal A_{\mathbb F}}\mathbb E[r(\alpha)]$.
 
 ## Underlying market process when specified
 

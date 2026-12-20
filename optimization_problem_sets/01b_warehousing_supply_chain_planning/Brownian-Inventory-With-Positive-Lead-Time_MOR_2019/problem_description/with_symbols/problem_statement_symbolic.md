@@ -1,12 +1,12 @@
 # Continuous-review Brownian inventory control with a positive replenishment lead time
 
-An inventory manager controls a storage system whose content fluctuates continuously. The manager can initiate replenishment or remove inventory at any time $t\ge0$. Every replenishment arrives after the same fixed, finite lead time $\ell>0$ and is charged when initiated. A removal takes effect and is charged immediately. Holding costs accrue on actual on-hand content, which may be negative. The planning horizon is continuous and infinite, as in equations (2)–(4) of Xu, Zhang, and Zhang (2019, Section 3.1).
+An inventory manager controls a storage system whose content fluctuates continuously. The manager can initiate replenishment or remove inventory at any time $t\ge0$. Every replenishment arrives after the same fixed, finite lead time $\ell>0$ and is charged when initiated. A removal takes effect and is charged immediately. Holding costs accrue on actual on-hand content, which may be negative. The planning horizon is continuous and infinite.
 
 ## Data and information
 
 The manager knows the fixed inputs before control begins. The canonical sample space is $\Omega=C([0,\infty),\mathbb R)$. For every $\omega\in\Omega$ and $t\ge0$, the coordinate process reads $W_t(\omega)=\omega(t)$. All coordinate evaluations generate $\mathcal F=\sigma(W_t:t\ge0)$. At time $t$, the manager has the history through the current observation, represented by $\mathcal F_t=\sigma(W_s:0\le s\le t)$.
 
-The Brownian law $\mathbb P$ on $(\Omega,\mathcal F)$ is determined by the drift $\mu$ and variance rate $\sigma^2$. Under this law, $W_0=0$ almost surely. For every $0\le s<t$, the increment $W_t-W_s$ is independent of $\mathcal F_s$ and has a normal law with mean $(t-s)\mu$ and variance $(t-s)\sigma^2$. The drift is a finite real number and the variance rate is finite and nonnegative. The Brownian definition leaves the admission of the degenerate zero-variance case unspecified. The operator $\mathbb E$ takes expectation under $\mathbb P$.
+The Brownian law $\mathbb P$ on $(\Omega,\mathcal F)$ is determined by the drift $\mu$ and variance rate $\sigma^2$. Under this law, $W_0=0$ almost surely. For every $0\le s<t$, the increment $W_t-W_s$ is independent of $\mathcal F_s$ and has a normal law with mean $(t-s)\mu$ and variance $(t-s)\sigma^2$. The drift is a finite real number and the variance rate is finite and nonnegative. The operator $\mathbb E$ takes expectation under $\mathbb P$.
 
 The finite discount rate $\gamma>0$ gives the factor $e^{-\gamma t}$ at time $t$. The unit adjustment cost coefficients $k^\uparrow$ and $k^\downarrow$ are fixed finite real numbers. For nonnegative action amounts $\xi^\uparrow$ and $\xi^\downarrow$, the proportional charge is $\phi(\xi^\uparrow,\xi^\downarrow)=k^\uparrow\xi^\uparrow+k^\downarrow\xi^\downarrow$. The holding cost rate $h:\mathbb R\to[0,\infty)$ is convex and piecewise twice continuously differentiable, with $h(0)=0$. There must exist a finite $M>0$ such that $|h'(x)|\le M$ wherever $h'$ is defined.
 
@@ -16,7 +16,7 @@ The initial profile $\mathscr X=\mathscr X_0$ is fixed before any time-zero acti
 
 The manager chooses a policy $\pi=(Y^\uparrow,Y^\downarrow)$ consisting of two real-valued cumulative processes on the canonical paths. The value $Y^\uparrow(t)$ counts replenishment quantities initiated through $t$, and $Y^\downarrow(t)$ counts quantities removed through $t$. Both include any initial action. For every $t\ge0$ and each direction $i\in\{\uparrow,\downarrow\}$, $Y^i(t)$ must be $\mathcal F_t$-measurable. Along each control path, $0\le Y^i(r)\le Y^i(t)$ for every $0\le r\le t$ and each direction $i$. The same admissibility conditions apply to removals at every inventory level, including negative content. Neither cumulative process has a finite pointwise upper bound, and on-hand content has no hard inventory bound.
 
-The admissible set $\Pi$ consists of policies satisfying these conditions and $\mathbb E[\int_0^\infty e^{-\gamma t}(dY^\uparrow(t)+dY^\downarrow(t))]<\infty$. This condition takes a single expectation of the sum of the two discounted physical adjustment quantities, including any initial increments. It applies even when all costs vanish. For example, with $h\equiv0$ and $k^\uparrow=k^\downarrow=0$, the deterministic controls $Y^\uparrow(t)=e^{\gamma t}-1$ and $Y^\downarrow(t)=0$ have zero cost and an infinite discounted total increment.
+The admissible set $\Pi$ consists of policies satisfying these conditions and $\mathbb E[\int_0^\infty e^{-\gamma t}(dY^\uparrow(t)+dY^\downarrow(t))]<\infty$. This condition takes a single expectation of the sum of the two discounted physical adjustment quantities, including any initial increments. It applies even when all costs vanish.
 
 ## Inventory evolution
 
@@ -27,5 +27,3 @@ Immediately after the time-zero action, the profile is $\Phi_{Y^\uparrow(0),Y^\d
 ## Objective
 
 For the fixed initial profile, the manager seeks the infimum $C^*(\mathscr X)=\inf_{\pi\in\Pi}C(\mathscr X,\pi)$, where $C(\mathscr X,\pi)=\mathbb E[\int_0^\infty e^{-\gamma t}h(H_t)\,dt+\int_0^\infty e^{-\gamma t}(k^\uparrow\,dY^\uparrow(t)+k^\downarrow\,dY^\downarrow(t))]$. The first integral accumulates holding costs continuously along each path. The second charges each adjustment increment at its own time. Replenishments are discounted at initiation, and time-zero increments enter at unit discount. The expectation is taken over the sum of the two pathwise costs.
-
-The zero-adjustment policy is admissible and has finite cost. If both unit coefficients are nonnegative, zero is a lower bound for $C^*(\mathscr X)$. The infimum can be $-\infty$ on the stated domain. If $h\equiv0$ and a unit coefficient is negative, arbitrarily large finite initial adjustments in that direction are each admissible and make the cost arbitrarily low.

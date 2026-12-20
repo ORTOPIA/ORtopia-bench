@@ -1,7 +1,5 @@
 # Risk-averse multistage capacity planning under uncertain demand
 
-The required solution is a multistage policy. Report acquisitions and service allocations for each observed demand history, one cost threshold shared by the children of each nonterminal node, and an excess cost for each nonroot node. Use these decisions and the unconditional node probabilities to report the risk-adjusted total cost. Expansion may differ between histories observed in the same period.
-
 A service provider must meet demand at customer sites using resources held at its facilities. The numbers of sites, facilities and planning periods are positive integers. In each period, the provider first observes demand at every site. It then decides how many resource units to acquire at each facility and how much service each facility will deliver to each site. A new unit can serve customers immediately and stays at the facility for all later periods. The provider seeks a policy that accounts for both average costs and the risk of high costs in each period.
 
 ## Demand histories and decisions
@@ -22,7 +20,7 @@ In each period, a facility has a finite, strictly positive service capacity per 
 
 Allocations, service rates and the entries used to check demand and capacity follow the same order, first by facility and then by site. Each allocation counts in full toward service at its destination site alone. At each site, total service from all facilities must equal realized demand exactly, including when demand is zero. Each allocation also uses capacity at its supplying facility alone. For each facility, total service across all sites divided by its current capacity per unit must be no greater than the number of units it holds.
 
-The full period cost includes maintenance on every unit held, including units acquired that period, at each facility's current rate. It also includes the amount served by each facility at each site multiplied by the current service rate for that pair. Every period uses its own allocations, including the penultimate period when one exists.
+The full period cost includes maintenance on every unit held, including units acquired that period, at each facility's current rate. It also includes the amount served by each facility at each site multiplied by the current service rate for that pair.
 
 ## Conditional risk and objective
 
@@ -30,9 +28,7 @@ Each period after the first has a fixed risk weight between zero and one inclusi
 
 To compute conditional value-at-risk at such a history, take any real cost threshold. For each child, count the amount by which its full period cost exceeds the threshold, counting zero when its cost is at or below the threshold. Average these amounts using the conditional child probabilities. Divide that average by the upper-tail probability, which is one minus the confidence level, and add the threshold. Conditional value-at-risk is the minimum of this result over all real thresholds.
 
-One minimizing threshold is the smallest cost at which the conditional probability of incurring that cost or less reaches or exceeds the confidence level. To evaluate the upper tail at this quantile, include the full conditional probability of every cost strictly above it, at its realized cost. At the quantile itself, include only the cumulative conditional probability through the quantile less the confidence level, valued at the quantile cost. Divide the resulting probability-weighted cost by the upper-tail probability. If no positive probability lies strictly above the quantile, conditional value-at-risk equals the quantile.
-
-In the scenario-tree formulation, each nonleaf node chooses one unrestricted real threshold using its observed history, before the next demand is known. All its children share that threshold. Each child, after observing its demand, chooses its own nonnegative continuous excess. The excess plus the parent's threshold must be at least the child's full period cost. When the probability-weighted objective coefficient of the excess is zero, the excess may exceed its lower bound without increasing the objective.
+Each nonleaf node chooses one unrestricted real threshold using its observed history, before the next demand is known. All its children share that threshold. Each child, after observing its demand, chooses its own nonnegative continuous excess. The excess plus the parent's threshold must be at least the child's full period cost. When the probability-weighted objective coefficient of the excess is zero, the excess may exceed its lower bound without increasing the objective.
 
 The provider chooses acquisitions, allocations, thresholds and excesses to minimize the sum of these contributions, using unconditional node probabilities throughout.
 

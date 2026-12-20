@@ -1,6 +1,6 @@
 # Nonanticipative American put with observed variance and stochastic rates
 
-The holder of an American put can sell a stock at a fixed strike price. The strike is a finite real amount expressed in the same units as the stock price. The holder chooses when, if ever, to exercise to maximize the expected reward discounted to the initial date. The problem uses the fully observed discrete-time primal formulation of Brown, Smith, and Sun and its equivalent Bellman recursion.
+The holder of an American put can sell a stock at a fixed strike price. The strike is a finite real amount expressed in the same units as the stock price. The holder chooses when, if ever, to exercise to maximize the expected reward discounted to the initial date.
 
 ## Market data and observations
 
@@ -20,15 +20,7 @@ To obtain the discount factor for an exercise date, add the short rates from the
 
 If the holder exercises, the reward for that date is the strike price minus the current stock price, multiplied by that date’s discount factor. The reward is negative when the stock price is above the strike, zero when it equals the strike, and positive when it is below the strike. If the holder does not exercise, the reward is zero. For any fixed action sequence, each date’s reward is measurable with respect to that date’s market information and depends on the actions only through that date.
 
-On each market outcome, add the rewards from all exercise dates under the sequence assigned to that outcome. Take the expectation of this total under the supplied risk-neutral law, then take the supremum of those expectations over admissible policies. Declining to exercise on every date gives zero. To obtain a pathwise upper bound on every policy’s total reward, take the larger of zero and the strike price minus the stock price at each date, multiply by that date’s discount factor, and sum over all dates. A finite expectation of this bound is sufficient for a finite supremum. Whether the expectations are well defined and finite depends on the supplied law.
-
-## Equivalent Bellman recursion
-
-For each feasible sequence of past actions, consider the actions that can be appended while still allowing a complete feasible sequence. Both actions are available before exercise, and only do not exercise is available afterward. The initial sequence of past actions is empty. Either initial action can be followed by do not exercise at every later date.
-
-Set the value immediately after expiration to zero for every complete feasible action sequence. Work backward from expiration through the initial date. For each feasible sequence of past actions, consider each available current action. Add the current reward to the conditional expectation of the next date’s value for the same sequence extended by that action. Compute the conditional expectation under the supplied risk-neutral law given the market information available on the current date. The value for the given sequence of past actions is the larger of these totals when both actions are available, or the only total when one action is available. The continuation at expiration is zero. The initial value for the empty sequence of past actions equals the primal supremum.
-
-Before expiration, the continuation can also be computed by integrating the next date’s value over the conditional distribution of the next stock price, variance, and short rate given the full exercise-date market history through the current date. The joint law determines this conditional distribution almost surely with respect to the distribution of observed histories. Conditional expectations are understood up to almost-sure equality. The policy requirements apply to every outcome, including those on histories of probability zero.
+On each market outcome, add the rewards from all exercise dates under the sequence assigned to that outcome. Take the expectation of this total under the supplied risk-neutral law, then take the supremum of those expectations over admissible policies.
 
 ## Underlying market process when specified
 

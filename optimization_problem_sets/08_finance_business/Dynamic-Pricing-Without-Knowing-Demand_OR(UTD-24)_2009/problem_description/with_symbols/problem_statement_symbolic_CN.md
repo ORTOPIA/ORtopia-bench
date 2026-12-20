@@ -10,7 +10,7 @@
 
 对每个常规价格 $p$，需求率满足 $|\lambda(p)|\le M$。对任意 $p,p'\in[\underline p,\bar p]$，需求率的变化满足 $|\lambda(p)-\lambda(p')|\le\bar K|p-p'|$。逆需求函数相应的约束为 $|\gamma(l)-\gamma(l')|\le\underline K^{-1}|l-l'|$，适用于任意 $l,l'\in[\lambda(\bar p),\lambda(\underline p)]$。每个需求函数还须保证至少有一个常规价格能带来不低于 $m$ 的收入率，即 $\max_{p\in[\underline p,\bar p]}p\lambda(p)\ge m$。
 
-若 $p_\infty$ 有限，则它严格为正，且每个需求函数都满足 $\lambda(p_\infty)=0$ 和 $r(\lambda(p_\infty))=0$。若 $p_\infty=\infty$，则停售时的收入率按极限定义，满足 $r(\lambda(p_\infty)):=\lim_{p\to\infty}r(\lambda(p))=0$。由此有 $\lim_{p\to\infty}\lambda(p)=0$。在这一情形下，停售时的需求率和收入率均取相应的零极限值。
+若 $p_\infty$ 有限，则它严格为正，且每个需求函数都满足 $\lambda(p_\infty)=0$ 和 $r(\lambda(p_\infty))=0$。若 $p_\infty=\infty$，则停售时的收入率按极限定义，满足 $r(\lambda(p_\infty)):=\lim_{p\to\infty}r(\lambda(p))=0$。停售时的需求率也为零。
 
 ## 定价策略与实际销量
 
@@ -18,18 +18,10 @@
 
 当期报价决定需求强度 $\lambda_t=\lambda(p(t))$。设 $N(\cdot)$ 是从零开始的单位速率泊松过程。在该过程自身的时间尺度上，互不相交区间的增量相互独立。正长度区间内的到达次数服从均值等于区间长度的泊松分布，经过的时间为零时，到达次数也为零。将实际销售时间内累计的需求强度作为该过程的运行时间，就得到任一 $t\in[0,T]$ 时卖方观察到的计数 $D(t)=N^\pi(t)=N(\int_0^t\lambda(p(s))\,ds)$。
 
-可行策略类 $\mathcal P$ 由具备上述信息与路径性质、并在每个 $\lambda\in\mathcal L$ 下均满足以下两项要求的策略组成。每一时刻的报价都须属于 $[\underline p,\bar p]\cup\{p_\infty\}$，实际销售总件数则须在该策略与需求函数共同决定的概率律下以概率一满足 $\int_0^T dN^\pi(s)\le x$。全程采用停售价格是一个可行策略。每售出一件商品，就按成交时的报价计入收入，因此在同一概率律下的期望收入为 $J^\pi(x,T;\lambda):=\mathbb E[\int_0^T p(s)\,dN^\pi(s)]$。
+可行策略类 $\mathcal P$ 由具备上述信息与路径性质、并在每个 $\lambda\in\mathcal L$ 下均满足以下两项要求的策略组成。每一时刻的报价都须属于 $[\underline p,\bar p]\cup\{p_\infty\}$，实际销售总件数则须在该策略与需求函数共同决定的概率律下以概率一满足 $\int_0^T dN^\pi(s)\le x$。每售出一件商品，就按成交时的报价计入收入，因此在同一概率律下的期望收入为 $J^\pi(x,T;\lambda):=\mathbb E[\int_0^T p(s)\,dN^\pi(s)]$。
 
 ## 完全信息基准与最坏情形遗憾
 
-对每个给定的 $\lambda\in\mathcal L$，确定性基准在零时刻就知道该函数，面对与卖方相同的初始库存和销售期限。基准选择确定性价格路径 $p(\cdot)$，使每一时刻 $s\in[0,T]$ 的报价都满足 $p(s)\in[\underline p,\bar p]\cup\{p_\infty\}$。其库存约束限制沿路径对需求率积分所得的累计需求，即 $\int_0^T\lambda(p(s))\,ds\le x$。基准值 $J^D(x,T\mid\lambda)$ 是总收入 $\int_0^T r(\lambda(p(s)))\,ds$ 在所有此类路径上的上确界。峰值收入率条件保证至少有一个常规价格的收入率为正，且对应的需求率有限、为正。基准可以采用该价格销售一段足够短的正时长，随后停售，从而在库存限制内获得正收入，故 $J^D(x,T\mid\lambda)>0$。
+对每个给定的 $\lambda\in\mathcal L$，确定性基准在零时刻就知道该函数，面对与卖方相同的初始库存和销售期限。基准选择确定性价格路径 $p(\cdot)$，使每一时刻 $s\in[0,T]$ 的报价都满足 $p(s)\in[\underline p,\bar p]\cup\{p_\infty\}$。其库存约束限制沿路径对需求率积分所得的累计需求，即 $\int_0^T\lambda(p(s))\,ds\le x$。基准值 $J^D(x,T\mid\lambda)$ 是总收入 $\int_0^T r(\lambda(p(s)))\,ds$ 在所有此类路径上的上确界。
 
-对策略 $\pi$ 和需求函数 $\lambda$，相对遗憾是损失的收入占基准收入的比例，即 $\mathcal R^\pi(x,T;\lambda)=1-J^\pi(x,T;\lambda)/J^D(x,T\mid\lambda)$。两项收入均按同一个 $\lambda$ 计算，且 $0\le J^\pi(x,T;\lambda)\le J^D(x,T\mid\lambda)$，因此遗憾属于 $[0,1]$。卖方先确定策略，自然一方再选择一个需求函数用于整个销售期。最坏情形在全部需求函数上取上确界，无需为它们指定先验概率。卖方所求的目标值为 $\inf_{\pi\in\mathcal P}\sup_{\lambda\in\mathcal L}\mathcal R^\pi(x,T;\lambda)$。即使相应的值只能无限逼近，该下确界与上确界仍定义了目标值。
-
-请给出一项可行策略 $\pi$，并报告它在整个非参数需求函数类上的最坏遗憾 $\sup_{\lambda\in\mathcal L}\mathcal R^\pi(x,T;\lambda)$。如果该策略的最坏遗憾尚未算准，请给出可证明的界。同时报告式（8）的下界和上界。下界对每项可行策略的最坏遗憾均成立。一项可行策略对全部 $\lambda\in\mathcal L$ 的统一遗憾上界可作为式（8）的上界。请分别说明最优值是否已确定、所给策略是否已证明达到该值。两界尚有间隙且无其他定值证明时，报告区间并将最优值记为未知。
-
-## 十个可复算的有限实例
-
-每个有限实例使用原库存和销售时长。市场在开售时从 `demand_curves` 的两条曲线 $\lambda_i(p)=\max(0,A_i-B_i p)$ 中选定一条，卖方全程不知道选择结果。第 $t$ 期时长为 $\Delta_t$，需求率上界为 $M$，每批订货量为 $b_t=1+\lfloor M\Delta_t\rfloor$。报常规价格 $p$ 时，本期以条件概率 $\lambda_i(p)\Delta_t/b_t$ 收到一笔订单，否则没有订单。若剩余库存为 $s$，一笔订单按报价售出 $\min(s,b_t)$ 件。停售时销量为零。下一次报价只能使用过去的报价和已观察的销量。
-
-将策略写入 `variables.policy_tree`。每个节点按 `[报价动作, 零销量子树, 正销量子树]` 编码。动作 0 和 1 分别选取 `ordinary_prices` 中的第一、第二个价格。动作 2 采用 `shutoff_price`，其正销量子树填 `null`。售罄或销售期结束时节点也填 `null`。对每条曲线 $i$，全程按该曲线对应的分支概率计算期望总收入 $R_i$。按曲线顺序从 `benchmark_original_eq5` 读取 $J_i^D$，目标为最小化最坏相对遗憾 $\max_i(1-R_i/J_i^D)$，提交时报告所给策略的这一数值。原连续时间式（8）的界另行核验。
+对策略 $\pi$ 和需求函数 $\lambda$，相对遗憾是损失的收入占基准收入的比例，即 $\mathcal R^\pi(x,T;\lambda)=1-J^\pi(x,T;\lambda)/J^D(x,T\mid\lambda)$。两项收入均按同一个 $\lambda$ 计算。卖方先确定策略，自然一方再选择一个需求函数用于整个销售期。最坏情形在全部需求函数上取上确界，无需为它们指定先验概率。卖方所求的目标值为 $\inf_{\pi\in\mathcal P}\sup_{\lambda\in\mathcal L}\mathcal R^\pi(x,T;\lambda)$。即使相应的值只能无限逼近，该下确界与上确界仍定义了目标值。

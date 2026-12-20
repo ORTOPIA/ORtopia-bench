@@ -1,14 +1,12 @@
-# Symbolic full security-constrained AC dispatch problem
+# Security-constrained AC dispatch
 
-This is the explicitly selected single-component-outage version of the selected mathematical model. It retains the full joint problem (2.8), replaces the paper's mixed e/f destination-transformer row (2.5) by transformer f from cited official (57), and reconciles official S+ segment-bound notation with the same S variables used in penalties and aggregation. These are documented source-supported repairs, not literal identity with every printed equation, and do not reproduce the paper's multi-component experimental contingencies.
-
-Every distinct contingency label is retained, even when the same equipment outage occurs under multiple labels; its weight remains in the actual |K| average. The explicit physical squared-rating rows are normative. Abstract c/varsigma group those rows and do not add another norm constraint or a squared-residual penalty. Rational equipment formulas require finite nonzero winding ratios and a finite nonzero ratio; positive winding values are a choice of this generated family, not an extra universal mathematical restriction.
+Each distinct label in $\mathcal K$ contributes separately to the average penalty, even for repeated outages of the same equipment. Winding ratios and their quotient are finite and nonzero.
 
 ## Scenario and scope
 
-This model jointly chooses a base-case operating point and an operating point for every supplied single-component outage. It represents a balanced, single-phase AC network with constant-power loads, fixed transformer taps and phase shifts, and continuously adjustable controllable shunts. The base-case and all contingency controls and states are decisions in one complete optimization problem; no contingency is screened out or replaced by a fixed-base evaluation. Every supplied contingency is retained, and the contingency penalty is averaged over the actual contingency set.
+This model jointly chooses a base-case operating point and an operating point for every supplied single-component outage. It represents a balanced, single-phase AC network with constant-power loads, fixed transformer taps and phase shifts, and continuously adjustable controllable shunts. The base-case and all contingency controls and states are decisions in one complete optimization problem.
 
-Generation costs are represented by convex combinations of supplied cost samples. Bus-balance and branch-rating violations are permitted only through the specified nonnegative, segmented penalty slacks. Branch apparent-power ratings use the selected squared-rating construction, with one physical slack shared by the two ends of a branch. Generator response between the base case and a contingency is imposed by the specified complementarity disjunctions. There are no binary response decisions, discrete shunt-step decisions, extra contingency reference angles, or additional angle bounds.
+Generation costs are represented by convex combinations of supplied cost samples. Bus-balance and branch-rating violations are permitted only through the specified nonnegative, segmented penalty slacks. Branch apparent-power ratings use the selected squared-rating construction, with one physical slack shared by the two ends of a branch. Generator response between the base case and a contingency is imposed by the specified complementarity disjunctions. Angles and angle differences have no upper or lower bounds.
 
 ## Sets and indices
 
@@ -42,7 +40,7 @@ All electrical power, conductance, susceptance, and voltage-magnitude quantities
 ## Decision variables
 
 - $u_0$ and $u_k$ are control-vector views, not additional independent variables. The base controls include $p_g$, $q_g$, and $b_i^{CS}$; contingency controls include only $b_{ik}^{CS}$.
-- $y_0$ and $y_k$ are state-vector views, not additional independent variables. They include voltage magnitudes, voltage angles, branch-end flows, contingency generator outputs, and $\Delta_k$. Cost auxiliaries are also decision variables; their placement within the abstract vectors is unspecified.
+- $y_0$ and $y_k$ are state-vector views, not additional independent variables. They include voltage magnitudes, voltage angles, branch-end flows, contingency generator outputs, and $\Delta_k$. Cost auxiliaries are also decision variables.
 - $v_i$ and $\theta_i$ are base-case bus voltage magnitudes and angles. $v_{ik}$ and $\theta_{ik}$ are their contingency counterparts. Only one base-case angle is fixed as the reference; no contingency reference angle is imposed.
 - $p_g$ and $q_g$ are base-case generator active and reactive outputs. $p_{gk}$ and $q_{gk}$ are their contingency counterparts. Inactive or outaged generators have zero output.
 - $b_i^{CS}$ and $b_{ik}^{CS}$ are base-case and contingency controllable-shunt susceptances. $\Delta_k$ is an unrestricted real contingency response-scale decision multiplying the fixed participation factors.
@@ -52,7 +50,7 @@ All electrical power, conductance, susceptance, and voltage-magnitude quantities
 - $\sigma_{in}^{P+}$, $\sigma_{in}^{P-}$, $\sigma_{in}^{Q+}$, and $\sigma_{in}^{Q-}$, along with their $k$-indexed counterparts, are the bus penalty-segment variables.
 - $\sigma_e^S$ and $\sigma_f^S$ are the single aggregate base-case rating slacks for a line and transformer, respectively. $\sigma_{ek}^S$ and $\sigma_{fk}^S$ are the contingency aggregate rating slacks, defined for every $e$ in $E$ and every $f$ in $F$, including outaged branches. Each active branch uses one such slack at both endpoints.
 - $\sigma_{en}^S$, $\sigma_{fn}^S$, $\sigma_{ekn}^S$, and $\sigma_{fkn}^S$ are the single branch rating penalty-segment families. There is no second branch slack family with a plus superscript. Each aggregate branch slack is the sum of its segment variables.
-- The schematic nonnegative slack vectors $\varsigma_0$, $\varsigma_k$, $\varsigma_0^+$, $\varsigma_0^-$, $\varsigma_k^+$, and $\varsigma_k^-$ represent the physical aggregate rating slacks and aggregate bus slacks described above. They do not introduce duplicate variables.
+- The nonnegative slack vectors $\varsigma_0$, $\varsigma_k$, $\varsigma_0^+$, $\varsigma_0^-$, $\varsigma_k^+$, and $\varsigma_k^-$ represent the physical aggregate rating slacks and aggregate bus slacks described above.
 
 ## Objective
 
@@ -82,7 +80,7 @@ For each bus $i$ in $\mathcal I$, $v_i$ lies between $\underline v_i$ and $\over
 
 ### Base reference angle
 
-At the single selected reference bus $i$ in $\mathcal I$, the base-case angle $\theta_i$ is fixed to zero to set the angular reference. The source does not select a particular bus. No corresponding constraint is imposed on $\theta_{ik}$.
+At the single selected reference bus $i$ in $\mathcal I$, the base-case angle $\theta_i$ is fixed to zero to set the angular reference. No corresponding constraint is imposed on $\theta_{ik}$.
 
 ### Flow definitions
 
@@ -101,7 +99,7 @@ For each base-case bus $i$ in $\mathcal I$, the active balance equates active ge
 
 For every $k$ in $\mathcal K$ and $i$ in $\mathcal I$, impose the corresponding contingency active and reactive balances. They use $G_{ik}$, the contingency loads and bus voltages, $b_{ik}^{CS}$, contingency branch-end flows, and the $k$-indexed aggregate bus slacks. Incident branches are restricted to $E_{ik}^o$, $E_{ik}^d$, $F_{ik}^o$, and $F_{ik}^d$. All aggregate bus slacks appearing in these balances are nonnegative. The two slack directions are not required to be mutually exclusive.
 
-### Squared ratings and schematic mapping
+### Branch rating limits
 
 Both ends use the same branch slack. The entire right-hand sum is squared; contingency rows substitute the contingency rating, voltage and slack:
 
@@ -117,7 +115,7 @@ At each end of every active base-case line $e$ in $E$, the sum of squared active
 
 For every $k$ in $\mathcal K$, the same two-end rule applies to each surviving line $e$ in $E_k$ using $\overline R_e^K$, the corresponding contingency endpoint voltage, and $\sigma_{ek}^S$; it applies to each surviving transformer $f$ in $F_k$ using $\overline s_f^K$ and $\sigma_{fk}^S$. The contingency physical rating constraints are imposed only on surviving branches. The all-$E$ and all-$F$ definitions of segment aggregates and caps still apply, including for an outaged branch.
 
-The physical slack is the same aggregate branch slack defined by the segment sums. The corresponding schematic $\varsigma_0$ or $\varsigma_k$ component represents that slack; its schematic rating violation is the endpoint flow-pair Euclidean norm minus the applicable rating, with the line rating including terminal voltage. Since ratings and slacks are nonnegative, the squared rows express the same norm rating allowance. The penalty prices the $S$ segment variables, not a squared residual, and no duplicate slack is introduced. The unsquared norm rows are not additionally enforced.
+The two ends of each branch share the slack obtained by summing its $S$ segments. Penalties are assessed on individual segments.
 
 ### Nonparticipating active response
 
@@ -125,12 +123,8 @@ For each $k$ in $\mathcal K$ and surviving generator $g$ in $G_k$ but not in $G_
 
 ### Participating active response
 
-For each $k$ in $\mathcal K$ and each participating generator $g$ in $G_k^P$, $p_{gk}$ and the response residual $p_g+\alpha_g\Delta_k-p_{gk}$ obey the specified two-branch complementarity disjunction. In its lower-bound branch, the output is on or above $\underline p_g$, the residual is nonpositive, and the two quantities are complementary. In its upper-bound branch, the output is on or below $\overline p_g$, the residual is nonnegative, and the two quantities are complementary. The ordinary generator bounds also apply. This permits interior output when the residual is zero and enforces the appropriate generator limit when response is constrained at a limit. No binaries, projected response rule, or active-set replacement is imposed.
+For each $k$ in $\mathcal K$ and each participating generator $g$ in $G_k^P$, $p_{gk}$ and the response residual $p_g+\alpha_g\Delta_k-p_{gk}$ obey the specified two-branch complementarity disjunction. In its lower-bound branch, the output is on or above $\underline p_g$, the residual is nonpositive, and the two quantities are complementary. In its upper-bound branch, the output is on or below $\overline p_g$, the residual is nonnegative, and the two quantities are complementary. The ordinary generator bounds also apply. This permits interior output when the residual is zero and enforces the appropriate generator limit when response is constrained at a limit.
 
 ### Reactive response
 
-For every $k$ in $\mathcal K$ and surviving generator $g$ in $G_k$, $q_{gk}$ and the voltage-difference residual $v_{i_g}-v_{i_g k}$ obey the specified two-branch complementarity disjunction. In its lower-bound branch, the reactive output is on or above $\underline q_g$, the residual is nonpositive, and the two quantities are complementary. In its upper-bound branch, the reactive output is on or below $\overline q_g$, the residual is nonnegative, and the two quantities are complementary. The ordinary reactive generator bounds also apply. Thus an interior reactive output requires the specified voltage residual to vanish, while an output at a limit may satisfy the corresponding signed residual. No binaries, projection, or fixed active segment is added.
-
-## Scope notes
-
-The source's printed mixed line/transformer subscripts in the base transformer destination rating are not used as an operative rule: the rating applies to transformer $f$ at both ends. The printed branch segment-cap superscript discrepancy does not create a second branch slack family; the model uses the single $S$ family for penalties, aggregation, and caps. The contingency penalty denominator is the actual, positive $|\mathcal K|$; no zero-contingency convention is introduced.
+For every $k$ in $\mathcal K$ and surviving generator $g$ in $G_k$, $q_{gk}$ and the voltage-difference residual $v_{i_g}-v_{i_g k}$ obey the specified two-branch complementarity disjunction. In its lower-bound branch, the reactive output is on or above $\underline q_g$, the residual is nonpositive, and the two quantities are complementary. In its upper-bound branch, the reactive output is on or below $\overline q_g$, the residual is nonnegative, and the two quantities are complementary. The ordinary reactive generator bounds also apply. Thus an interior reactive output requires the specified voltage residual to vanish, while an output at a limit may satisfy the corresponding signed residual.

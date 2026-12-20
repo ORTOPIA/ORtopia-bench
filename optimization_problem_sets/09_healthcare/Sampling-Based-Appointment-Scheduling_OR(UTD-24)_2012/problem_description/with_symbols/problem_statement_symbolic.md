@@ -1,6 +1,6 @@
 # Sampling-based appointment scheduling
 
-One processor handles $n$ real jobs in the fixed order $1,\ldots,n$, followed by a dummy job $n+1$. Each job becomes available at its appointment. For example, in an operating room, an early finish can leave the room idle until the next patient is available, while a late finish can make the next patient wait or cause staff overtime.
+One processor handles $n$ real jobs in the fixed order $1,\ldots,n$, followed by a dummy job $n+1$. Each job becomes available at its appointment.
 
 The scheduler knows the job order, cost rates, duration support maxima, and joint duration sample. At time zero, before processing starts and before any scheduled job’s duration is realized, the scheduler chooses one appointment vector $\mathbf A=(A_1,\ldots,A_{n+1})$ for all observations. The dummy’s appointment $A_{n+1}$ is the planned makespan and is chosen with the real-job appointments. In a common base time unit, $\mathbf A\in\mathbb Z^{n+1}$ and $A_1=0$. Each remaining appointment can take any integer value, and the appointment times may occur in any numerical order. Processing still follows the job indices.
 
@@ -21,5 +21,3 @@ For every real job $i$, the underage rate $u_i$ in $\mathbf u=(u_1,\ldots,u_n)$ 
 ## Objective
 
 Choose $\mathbf A$ to minimize $F_{\hat{\mathbf p}}(\mathbf A)=\frac{1}{N}\sum_{k=1}^N F(\mathbf A\mid\mathbf p^k)$ over the stated appointment domain. This is the expected realized cost under the empirical law, with timing and cost evaluated for each occurrence before averaging. The notation $\hat{\mathbf A}(N)$ denotes an empirical minimizer. The estimation target is the population objective $F_{\mathbf p}(\mathbf A)=\mathbb E_{\mathbf p}[F(\mathbf A\mid\mathbf p)]$ under the unknown true joint law.
-
-The empirical problem admits all finite nonnegative rates. The convexity and sampling analysis uses $\alpha$-monotone rates, meaning that there exist real numbers $\alpha_i$ with $0\le\alpha_i\le o_i$ for every $i=1,\ldots,n$ such that $u_i+\alpha_i$ is nonincreasing in job order.

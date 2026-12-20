@@ -1,6 +1,6 @@
 # Sampling-based appointment scheduling
 
-One processor handles a positive whole number of real jobs in a fixed order, followed by a dummy job. Each job becomes available at its appointment time. In an operating room, for example, an early finish can leave the room idle until the next patient's appointment, while a late finish can make the next patient wait or cause staff overtime.
+One processor handles a positive whole number of real jobs in a fixed order, followed by a dummy job. Each job becomes available at its appointment time.
 
 At time zero, the scheduler knows the processing order, the cost rates, the maximum possible duration of each real job, and the joint sample of job durations. Before processing begins and before any scheduled job's actual duration is realized, the scheduler chooses a single set of appointments to use for every observation. The dummy job's appointment is the planned makespan and is chosen together with the real jobs' appointments. All times are measured in a common base unit. The first job's appointment is fixed at zero, and each remaining appointment may be any integer, including a negative integer. The appointment times may occur in any numerical order. The processor still follows the fixed job order.
 
@@ -21,5 +21,3 @@ Each real job has an idle-time rate and an overage rate, both finite nonnegative
 ## Objective
 
 Choose the appointments from the stated domain to minimize the average realized cost across the observations. Compute timing and cost separately for each occurrence before taking the average. This average is the expected realized cost under the empirical joint distribution. Any appointment schedule that attains the minimum is an empirical minimizer. The population objective that this average estimates is the expected realized cost under the unknown true joint distribution.
-
-The empirical problem allows all finite nonnegative rates. The convexity and sampling analysis uses a rate condition under which one can choose a real-valued adjustment for each real job, between zero and that job's overage rate inclusive, so that the sums of the idle-time rates and their respective adjustments form a nonincreasing sequence in processing order.

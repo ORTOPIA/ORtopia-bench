@@ -1,6 +1,6 @@
 # Population staffing with optimal dynamic service allocation
 
-A call center serves $m$ customer classes through $r$ pools of agents. Each class has a dedicated waiting queue of unlimited capacity. In the population problem of Bassamboo and Zeevi (2009), equations (1)–(8), the manager knows the joint law of arrival intensities and the other operating primitives. Before observing demand for the segment $[0,T]$, the manager chooses a deterministic staffing vector $b=(b_1,\ldots,b_r)\in\mathbb R_+^r$. The nonnegative real staffing level $b_k$ stays fixed for the entire segment. Given $b$, the manager chooses a dynamic service allocation policy that can respond to information as the segment unfolds.
+A call center serves $m$ customer classes through $r$ pools of agents. Each class has a dedicated waiting queue of unlimited capacity. The manager knows the joint law of arrival intensities and the other operating primitives. Before observing demand for the segment $[0,T]$, the manager chooses a deterministic staffing vector $b=(b_1,\ldots,b_r)\in\mathbb R_+^r$. The nonnegative real staffing level $b_k$ stays fixed for the entire segment. Given $b$, the manager chooses a dynamic service allocation policy that can respond to information as the segment unfolds.
 
 ## Operating data
 
@@ -22,12 +22,10 @@ The admissible set $\mathcal X(b)$ consists of controls with these path and info
 - For each class $i$, the waiting amount equals the number present less the amount in service. This is $Q(t)=Z(t)-BX(t)\ge 0$ componentwise.
 - For each class $i$, the headcount equals cumulative arrivals less cumulative completions and abandonments, so $Z_i(t)=F_i(t)-S_i(t)-H_i(t)\ge 0$.
 
-All integrated intensities and counts are zero at $t=0$. The balances and nonnegativity force $Z(0)=Q(0)=0$. Since each activity belongs to a class, they also force $X(0)=0$. If $T=0$, all counts and abandonment costs are zero, leaving only the whole-segment staffing charge. If $\ell=0$, the activity vector and the columns of $A$, $B$ and $R$ are empty, the service completion intensity is zero, and $Q(t)=Z(t)$ throughout the segment.
+Initially, all class populations, queue sizes, activity allocations, integrated intensities and event counts are zero.
 
 ## Objective
 
 For every admissible pair $(b,X)$, the cost is $\mathcal J(b,X)=c\cdot b+\sum_{i=1}^m p_i\,\mathbb E[H_i(T)]$. The scalar product $c\cdot b$ charges for each pool's staffing once for the whole segment. The second term weights the expected number of abandonments in each class by its per-abandonment cost. The expectation is under the population law of the operated segment with the chosen policy.
 
-The integrated abandonment intensity is the compensator for each class count, so $\mathbb E[H_i(T)]=\mathbb E[\int_0^T\gamma_iQ_i(s)\,ds]$. This expectation is finite because $0\le Q_i(s)\le Z_i(s)\le F_i(s)\le F_i(T)$ and $\mathbb E[F_i(T)]=\mathbb E[\int_0^T\Lambda_i(s)\,ds]<\infty$. Thus the same cost is $\mathcal J(b,X)=c\cdot b+\mathbb E[\int_0^T p\cdot\Gamma Q(s)\,ds]$, where the integrand weights each class queue by $p_i\gamma_i$ and sums across classes.
-
-For each fixed $b$, the manager takes the infimum over admissible policies, giving $\mathcal V(b)=\inf_{X\in\mathcal X(b)}\mathcal J(b,X)$. The staffing problem then takes $\inf_{b\in\mathbb R_+^r}\mathcal V(b)$. If any $c_k<0$, increasing that pool's staffing under the admissible zero-service policy gives an outer infimum of $-\infty$. If every $c_k>0$, continuity of $\mathcal V$ and the uniform bound on the abandonment term give attainment on a compact staffing sublevel set. Whenever the outer infimum is attained at $b_*$, its value is $\mathcal V_*=\mathcal V(b_*)$. An optimal cost of zero is possible.
+For each fixed $b$, the manager takes the infimum over admissible policies, giving $\mathcal V(b)=\inf_{X\in\mathcal X(b)}\mathcal J(b,X)$. The staffing problem then takes $\inf_{b\in\mathbb R_+^r}\mathcal V(b)$.

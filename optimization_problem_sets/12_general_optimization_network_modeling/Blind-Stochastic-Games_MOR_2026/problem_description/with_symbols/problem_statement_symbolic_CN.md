@@ -20,14 +20,14 @@
 
 对每个正整数 $n$ 和每条有序联合行动序列 $a^n=(a_1,\ldots,a_n)\in(\mathcal I\times\mathcal J)^n$，令位置 $m$ 的联合行动为 $a_m=(i_m,j_m)$，对应矩阵为 $P(a_m)=P(i_m,j_m)$。按时间顺序形成前向乘积 $T^n(a^n)=P(a_1)P(a_2)\cdots P(a_n)$。该乘积是行随机矩阵，行 $k$、列 $k'$ 的条目记为 $t^n_{k,k'}$。
 
-对条目非负且每行之和为一的随机矩阵 $P=(p_{k,k'})_{k,k'\in\mathcal K}$，取遍历系数 $\tau_1(P)=\frac{1}{2}\max_{k,\bar k\in\mathcal K}\sum_{k'=1}^{|\mathcal K|}|p_{k,k'}-p_{\bar k,k'}|$，其中求和遍历按状态顺序排列的各列。也就是对每对矩阵行求对应条目差的绝对值之和，再取这些和的最大值的一半。该系数在这类随机矩阵的集合上连续，取值在 $[0,1]$ 内。它为零当且仅当各行相同，此时可写成 $P=\mathbf 1 b^\top$，其中 $b\in\Delta(\mathcal K)$，$\mathbf 1$ 为全一向量。对任意两个这样的随机矩阵 $P$ 和 $Q$，有 $\tau_1(PQ)\le\tau_1(P)\tau_1(Q)$。
+对条目非负且每行之和为一的随机矩阵 $P=(p_{k,k'})_{k,k'\in\mathcal K}$，取遍历系数 $\tau_1(P)=\frac{1}{2}\max_{k,\bar k\in\mathcal K}\sum_{k'=1}^{|\mathcal K|}|p_{k,k'}-p_{\bar k,k'}|$，其中求和遍历按状态顺序排列的各列。也就是对每对矩阵行求对应条目差的绝对值之和，再取这些和的最大值的一半。
 
-转移数据须满足一致遍历条件。对每个 $\varepsilon>0$，存在整数 $n_0$，使每个满足 $n\ge n_0$ 的正整数长度 $n$ 和该长度下的每条联合行动序列 $a^n$ 都满足 $\tau_1(T^n(a^n))\le\varepsilon$。同一个 $n_0$ 适用于所有这些序列，包括在某对策略下出现概率为零的序列。所有公共历史仍属于策略的定义域。对一条固定的无限矩阵序列，弱遍历性是指对每个 $k,\bar k,k'\in\mathcal K$，差值 $t^n_{k,k'}-t^n_{\bar k,k'}$ 趋于零，等价于 $\tau_1(T^n)$ 趋于零。前向乘积的单个条目可以不收敛。
+转移数据须满足一致遍历条件。对每个 $\varepsilon>0$，存在整数 $n_0$，使每个满足 $n\ge n_0$ 的正整数长度 $n$ 和该长度下的每条联合行动序列 $a^n$ 都满足 $\tau_1(T^n(a^n))\le\varepsilon$。同一个 $n_0$ 适用于所有这些序列，包括在某对策略下出现概率为零的序列。所有公共历史仍属于策略的定义域。
 
 ## 收益与精确一致值
 
 对每个正整数评价期 $N\in\mathbb N^*$ 和每对策略 $(\sigma,\pi)\in\Sigma\times\Pi$，收益为 $\gamma_N^{b_1}(\sigma,\pi)=\mathbb E_{\sigma,\pi}^{b_1}(\frac{1}{N}\sum_{m=1}^{N}G_m)$，即先对前 $N$ 个阶段的收益取等权平均，再取期望。有限期值为 $v_N(b_1)=\max_{\sigma\in\Sigma}\min_{\pi\in\Pi}\gamma_N^{b_1}(\sigma,\pi)=\min_{\pi\in\Pi}\max_{\sigma\in\Sigma}\gamma_N^{b_1}(\sigma,\pi)$。按第一种次序，对玩家一的每项策略先在玩家二的策略中取最小收益，再对这些最小值取最大值。按第二种次序，对玩家二的每项策略先在玩家一的策略中取最大收益，再对这些最大值取最小值。
 
-目标是确定给定初始信念下的 $v(b_1)$，其中 $v:\Delta(\mathcal K)\to[0,1]$ 满足两项一致保证。对每个 $b_1\in\Delta(\mathcal K)$ 和每个 $\varepsilon>0$，须存在策略对 $(\sigma^*,\pi^*)\in\Sigma\times\Pi$ 以及共同的正整数起点 $\bar n$，使得对每个满足 $N\ge\bar n$ 的正整数评价期，任意 $\pi\in\Pi$ 都有 $\gamma_N^{b_1}(\sigma^*,\pi)\ge v(b_1)-\varepsilon$，任意 $\sigma\in\Sigma$ 都有 $\gamma_N^{b_1}(\sigma,\pi^*)\le v(b_1)+\varepsilon$。策略对和起点可以依赖于 $b_1$ 和 $\varepsilon$。在所有符合条件的评价期内，两项保证都由同一对策略实现。收益保证的起点 $\bar n$ 和遍历条件的起点 $n_0$ 分别量化。每个满足条件的博弈都存在一致值，且当 $N$ 趋于无穷时，$v_N(b_1)$ 收敛到 $v(b_1)$。在同一个满足条件的博弈中，任意两个初始信念都满足 $v(b_1)=v(b'_1)$。
+目标是确定给定初始信念下的 $v(b_1)$，其中 $v:\Delta(\mathcal K)\to[0,1]$ 满足两项一致保证。对每个 $b_1\in\Delta(\mathcal K)$ 和每个 $\varepsilon>0$，须存在策略对 $(\sigma^*,\pi^*)\in\Sigma\times\Pi$ 以及共同的正整数起点 $\bar n$，使得对每个满足 $N\ge\bar n$ 的正整数评价期，任意 $\pi\in\Pi$ 都有 $\gamma_N^{b_1}(\sigma^*,\pi)\ge v(b_1)-\varepsilon$，任意 $\sigma\in\Sigma$ 都有 $\gamma_N^{b_1}(\sigma,\pi^*)\le v(b_1)+\varepsilon$。策略对和起点可以依赖于 $b_1$ 和 $\varepsilon$。在所有符合条件的评价期内，两项保证都由同一对策略实现。收益保证的起点 $\bar n$ 和遍历条件的起点 $n_0$ 分别量化。
 
-若请求精确阈值判定，给定 $x\in[0,1]$，判断 $v(b_1)>x$ 还是 $v(b_1)\le x$。等于阈值时归入后一种结果。该精确问题在一般情形下不可判定，即使限制为满足马尔可夫列条件的单玩家子类也是如此。在该子类中，每个行动矩阵 $P(i)$ 都至少有一列的条目全部严格为正，符合条件的列可以随 $i$ 而变化。另行定义的近似判定问题是可判定的。给定 $x\in[0,1]$ 和 $\varepsilon>0$，它区分 $v(b_1)>x+\varepsilon$ 与 $v(b_1)<x-\varepsilon$。当两个严格不等式均不成立时，包括间隔的边界，允许给出任一答案。
+若请求精确阈值判定，给定 $x\in[0,1]$，判断 $v(b_1)>x$ 还是 $v(b_1)\le x$。等于阈值时归入后一种结果。
