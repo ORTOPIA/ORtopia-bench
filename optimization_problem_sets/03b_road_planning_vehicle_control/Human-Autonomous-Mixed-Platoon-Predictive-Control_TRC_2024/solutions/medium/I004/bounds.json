@@ -2,8 +2,8 @@
   "benchmark": {
     "type": "optimal",
     "sense": "min",
-    "lower_bound": 72.06140673198212,
-    "upper_bound": 72.06141091173922,
+    "lower_bound": "72.061410909302987965354481552289700330107911762570120839054278136677",
+    "upper_bound": "72.061410909302987965354481552289700330107911762570120839054278137087",
     "evidence": {
       "source": "solution.json → exact_solution.optimality、exact_objective，certificates.medium/P0479",
       "basis": "严格凸性、精确驻点方程与全约束有理数可行性证明。",
@@ -11,4 +11,4 @@
     },
     "note": "精确最优值由隐式方程给出，原 objective 为近似轨迹的成本。"
   },
-  "instance_sha256":"a9d5dc861a6eefafaa3d4ad866e4d6864ab8988c6fbd36c5480b3047be09ef71","sense":"min","lower_bound":72.06140673198212,"upper_bound":72.06141091173922}
+  "instance_sha256":"a9d5dc861a6eefafaa3d4ad866e4d6864ab8988c6fbd36c5480b3047be09ef71","sense":"min","lower_bound":72.06141090930298,"upper_bound":72.06141090930299}

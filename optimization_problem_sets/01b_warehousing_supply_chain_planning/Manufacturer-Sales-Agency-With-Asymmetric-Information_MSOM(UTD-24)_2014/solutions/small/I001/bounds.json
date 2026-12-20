@@ -2,8 +2,8 @@
   "benchmark": {
     "type": "optimal",
     "sense": "max",
-    "lower_bound": -2.528244806147,
-    "upper_bound": -2.5282448061459997,
+    "lower_bound": "-2.528244806147",
+    "upper_bound": "-2.528244806146",
     "evidence": {
       "source": "solution.json → objective_enclosure、global_certificate，certificates.small/P0474",
       "basis": "全局利润上界及达到该界的方案有解析证明。",

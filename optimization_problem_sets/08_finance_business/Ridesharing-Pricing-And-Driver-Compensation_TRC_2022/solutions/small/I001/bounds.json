@@ -2,8 +2,7 @@
   "benchmark": {
     "type": "optimal",
     "sense": "max",
-    "lower_bound": 4733.910741084061,
-    "upper_bound": 4733.910741084062,
+    "value": "4733910741084060826139226342368156309059972344042978231/1000000000000000000000000000000000000000000000000000",
     "evidence": {
       "source": "solution.json → optimality_scope、policy_action_index，certificates.small/P0115",
       "basis": "108 个状态、23328 个动作的完整 Bellman 递推和逐状态有理数最优性核验。",
@@ -11,4 +10,4 @@
     },
     "note": "仅限登记的含时钟状态 MDP。初始概率总量的末位差异已计入区间。"
   },
-  "instance_sha256":"fe357ee40fd7a5c0241f2929456c6bf50adf86bc062d823ba87dc7f502cf533b","sense":"max","lower_bound":4733.910741084061,"upper_bound":4733.910741084062}
+  "instance_sha256":"fe357ee40fd7a5c0241f2929456c6bf50adf86bc062d823ba87dc7f502cf533b","sense":"max","lower_bound":4733.91074108406,"upper_bound":4733.910741084062}

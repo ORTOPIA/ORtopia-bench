@@ -2,8 +2,8 @@
   "benchmark": {
     "type": "optimal",
     "sense": "min",
-    "lower_bound": 111289.845566601,
-    "upper_bound": 111289.845566602,
+    "lower_bound": "111289.845566601241784511565048062970648102486901276196428",
+    "upper_bound": "111289.845566601241784533596591642327304878114666045414776",
     "evidence": {
       "source": "solution.json → global_optimum_proved、objective_interval、lower_proof，certificates.small/P0477",
       "basis": "半正定块核验、区间牛顿法的驻点证明与全局凸下界。",
@@ -11,4 +11,4 @@
     },
     "note": "原解以隐式根和高精度区间给出。"
   },
-  "instance_sha256":"c5ba3c3ead8ce953148d6fdb492f4a41d4dc45b2dabda6d34f0dbb490e2c9f90","sense":"min","lower_bound":111289.845566601,"upper_bound":111289.845566602}
+  "instance_sha256":"c5ba3c3ead8ce953148d6fdb492f4a41d4dc45b2dabda6d34f0dbb490e2c9f90","sense":"min","lower_bound":111289.84556660123,"upper_bound":111289.84556660125}

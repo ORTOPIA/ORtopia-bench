@@ -2,8 +2,7 @@
   "benchmark": {
     "type": "optimal",
     "sense": "max",
-    "lower_bound": 0.3333333333332575,
-    "upper_bound": 0.33333333333340914,
+    "value": "1/3",
     "evidence": {
       "source": "solution.json → solver_metadata.objective_lower、objective_upper、variables.policy，certificates.small/P0466",
       "basis": "连续时间 Bellman 最优值与最优定价策略的有理数积分包围。",
@@ -11,4 +10,4 @@
     },
     "note": "原目标显示值是区间中点，限给定均匀估值分布。"
   },
-  "instance_sha256":"6b195ea83b322974074f16aad745299958ce40b0c2e025ef20352b71dac9f73d","sense":"max","lower_bound":0.3333333333332575,"upper_bound":0.33333333333340914}
+  "instance_sha256":"6b195ea83b322974074f16aad745299958ce40b0c2e025ef20352b71dac9f73d","sense":"max","lower_bound":0.3333333333333333,"upper_bound":0.33333333333333337}

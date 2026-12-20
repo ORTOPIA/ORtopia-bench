@@ -2,8 +2,8 @@
   "benchmark": {
     "type": "optimal",
     "sense": "max",
-    "lower_bound": 0.2612922920826874,
-    "upper_bound": 0.26129229208268745,
+    "lower_bound": "0.26129229208268742878806417603472879372",
+    "upper_bound": "0.26129229208268742878806417603480771270",
     "evidence": {
       "source": "solution.json → exact_solution.optimality、retailer_profit_enclosure，certificates.medium/P0456",
       "basis": "Sturm 隔离唯一导数根，以内层矩接触条件证明全局最优。",
