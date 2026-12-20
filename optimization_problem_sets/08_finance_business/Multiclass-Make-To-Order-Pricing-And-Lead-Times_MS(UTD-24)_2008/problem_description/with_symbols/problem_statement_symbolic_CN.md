@@ -1,39 +1,37 @@
-# 双端反射工作量的平稳需求控制
+# 交期承诺下的平稳工作量控制
 
-产品 $i=1,\ldots,I$ 由货品与预先承诺的交期 $d_i\ge0$ 确定。要求 $\Pr\{\text{第 }i\text{ 类订单从下单到完工的时间}>d_i\}\le\epsilon_i=0$。客户到达时看到菜单 $(p(t),d)$，可选购一项产品，也可离开。同一货品若 $d_i>d_j$，则 $p_i<p_j$。对于每个交期向量 $d$，可行价格 $p\in\mathcal P\subseteq\mathbb R^I$ 的需求像集 $\mathcal L(d)=\{\lambda(p;d):p\in\mathcal P\}\subseteq\mathbb R_+^I$ 为凸集。需求有界，关于价格和交期连续可微，且严格随自身价格下降。固定其他价格与交期时，自身价格趋近某个有限值，本类需求便趋于零。在需求像集上存在反求价格的映射。收入率 $r(\lambda;d)=\lambda^Tp(\lambda;d)$ 关于需求率有界、严格凹、二阶连续可微，并有有限的最大化解。假定沿适当的交期趋零菜单序列具有可微性。
+一家按订单生产的企业经营 $I$ 类产品。每一类 $i$ 由货品和预先承诺的交期 $d_i\ge0$ 确定，订单的完成时间超过该交期的概率为零。企业通过调节需求控制未完工订单的总工作量。需要选择一条仅依赖当前工作量的平稳反馈规则，使长期平均成本最低。
 
-选择非预见的需求率 $\lambda(t)\in\mathcal L(d)$、累计分配工时 $T_i$ 和累计加急单数 $B_i$。同类加工时间独立同分布，均值为 $m_i=1/\mu_i>0$，变异系数平方 $\xi_i$ 有限。各类的单位速率泊松到达时钟 $N_i$ 和服务完成计数的原始过程 $S_i$ 相互独立。各类队列的等候空间不限，共用一个生产资源，同类按到达顺序加工，允许抢占后从中断处继续。各 $T_i$ 从零开始，连续且单调不减，仅在该类有订单时增长。对所有 $0\le s\le t$，有 $\sum_i[T_i(t)-T_i(s)]\le t-s$。累计闲置时间为 $t-\sum_iT_i(t)$。加急使未完工订单立即完工并移出系统，每单费用为 $c_i$。编号满足 $c_1\mu_1\ge\cdots\ge c_I\mu_I$。从 $Q(0)=B(0)=0$ 开始，各类订单数满足
+各类订单按非齐次泊松过程到达。同类订单的加工时间独立同分布，均值为 $1/\mu_i>0$，变异系数平方为有限值 $\xi_i$。各类的到达与加工原始过程相互独立。每单加急费用为 $c_i$，类别按 $c_1\mu_1\ge\cdots\ge c_I\mu_I$ 编号。
 
-$$Q_i(t)=N_i\!\left(\int_0^t\lambda_i(s)ds\right)-S_i(T_i(t))-B_i(t)\ge0.$$
+给定交期向量 $d$ 和可行价格集合 $\mathcal P$，可实现的需求率集合 $\mathcal L(d)=\{\lambda(p;d):p\in\mathcal P\}\subseteq\mathbb R_+^I$ 为凸集。需求关于价格和交期有界且连续可微，各类需求随自身价格严格递减。其他价格固定时，随着该类价格趋近某个有限值，该类需求趋于零。同一货品的交期越长，价格越低。逆需求 $p(\lambda;d)$ 存在，单位时间收入 $r(\lambda;d)=\lambda^\top p(\lambda;d)$ 有界、严格凹、二阶连续可微，并存在有限最大化解。
 
-时刻 $t$ 的各项决策只能利用截至 $t$ 已获得的信息。原始经营目标 为最大化通常意义下的极限 $\lim_{t\to\infty}t^{-1}\mathbb E[\int_0^t r(\lambda(s);d)ds-c^TB(t)]$。
+记 $\hat\lambda$ 为不受产能限制时收入最高的需求率向量，$\bar\lambda$ 为满负荷时收入最高的需求率向量。存在使产能恰好用尽的非负价格向量，且两组名义需求率的每个分量均严格为正。定义
 
-令 $\hat\lambda=\arg\max_{\mathcal L(d)}r$。$\bar\lambda=\arg\max\{r(\lambda;d):\lambda\in\mathcal L(d),\ m^T\lambda=1\}$。假设存在能实现满负荷的非负价格，两组最优解的各分量均为正。定义
+$$\hat\lambda=\arg\max_{\lambda\in\mathcal L(d)}r(\lambda;d),\qquad \bar\lambda=\arg\max_{\lambda\in\mathcal L(d),\ \sum_i\lambda_i/\mu_i=1}r(\lambda;d),\qquad \Lambda=\sum_i\hat\lambda_i.$$
 
-$$\Lambda=\sum_i\hat\lambda_i,\quad n=\sqrt\Lambda,\quad \bar\rho_i=m_i\bar\lambda_i,\quad \hat x=\hat\lambda/\Lambda,\quad \tilde\lambda=\bar\lambda/\Lambda,\quad \tilde\mu=\mu/\Lambda,\quad \tilde m_i=1/\tilde\mu_i,$$
+市场规模 $\Lambda$ 确定下列缩放量和工作量权重 $\tilde m_i$。
 
-$$\tilde d=nd,\quad \tilde c=nc,\quad b_i=\tilde\lambda_i\tilde d_i,\quad \kappa=(\hat\lambda-\bar\lambda)/n.$$
+$$\tilde\lambda=\bar\lambda/\Lambda,\qquad \tilde\mu_i=\mu_i/\Lambda,\qquad \tilde m_i=1/\tilde\mu_i,\qquad \tilde d=\sqrt\Lambda\,d,\qquad \tilde c=\sqrt\Lambda\,c.$$
 
-定义 $\tilde r(x;\tilde d)=r(\Lambda x;\tilde d/n)/\Lambda$。在 $\hat x$ 处有 $\nabla_x\tilde r(\hat x;\tilde d)=0$。曲率矩阵为 $A=-\tfrac12\nabla_x^2\tilde r(\hat x;\tilde d)$.
+令 $\tilde r(x;\tilde d)=r(\Lambda x;\tilde d/\sqrt\Lambda)/\Lambda$，$\hat x=\hat\lambda/\Lambda$，且 $\nabla_x\tilde r(\hat x;\tilde d)=0$。收入曲率矩阵 $A$、需求偏移向量 $\kappa$ 和各类积压上限 $b_i$ 为
 
-分类需求调节量 $\theta$ 对应的实际需求率为 $\lambda(t)=[\bar\lambda-n\theta(t)]^+$，正部逐分量计算。取 $Z=Q/n$，$Y_i=n(\bar\rho_it-T_i)$，$D=B/n$，$M=\operatorname{diag}(\tilde\mu_i)$，$\Sigma=\operatorname{diag}(\sqrt{\tilde\lambda_i(1+\xi_i)})$。到达和服务分别贡献方差率 $\tilde\lambda_i$ 和 $\tilde\lambda_i\xi_i$。信息流由几乎必然从零开始的 $I$ 维标准布朗运动 $X$ 生成。
+$$A=-\tfrac12\nabla_x^2\tilde r(\hat x;\tilde d),\qquad \kappa=(\hat\lambda-\bar\lambda)/\sqrt\Lambda,\qquad b_i=\tilde\lambda_i\tilde d_i.$$
 
-$$dZ=-\theta\,dt+\Sigma\,dX+M\,dY-dD,\qquad Z(0)=0,\qquad 0\le Z(t)\le b\quad(t\ge0).$$
+工作量上限、方差率、损失系数和偏移量分别为
 
-选择取值于 $[-K,K]^I$ 的非预见、可测的平稳马尔可夫分类漂移，以及适应上述信息流、路径右连续且有左极限的工时分配和加急过程 $Y,D$。各 $D_i$ 和总闲置量 $L=\sum_iY_i$ 均从零开始，连续且单调不减。单个类别的工时分配偏差可以下降。分类目标 最小化
+$$\tilde w=\tilde m^\top b,\quad \sigma_w^2=\sum_i(1+\xi_i)\tilde m_i^2\tilde\lambda_i,\quad \alpha_w=(\tilde m^\top A^{-1}\tilde m)^{-1}>0,\quad \kappa_w=\tilde m^\top\kappa.$$
 
-$$\limsup_{t\to\infty}t^{-1}\mathbb E\left[\int_0^t(2\kappa^TA\theta(s)+\theta(s)^TA\theta(s))ds+\tilde c^TD(t)\right].$$
+工作量 $W(t)$ 是各类缩放积压量以 $\tilde m_i$ 为权重的总和。给定动作界限 $K'$，选择非预见、可测的平稳马尔可夫规则 $\psi:[0,\tilde w]\to[-K',K']$。设 $X_w$ 为标准布朗运动，$L(t)$ 为累计闲置量，$U(t)$ 为累计加急工作量。对所有 $t\ge0$，要求
 
-定义 $W=\tilde m^TZ$，$U=\tilde m^TD$，$H=\tilde w=\tilde m^Tb$，$a=\alpha_w=(\tilde m^TA^{-1}\tilde m)^{-1}>0$，$k=\kappa_w=\tilde m^T\kappa$，$g=\tilde c_I\tilde\mu_I=c_I\mu_I/n$，$q=\sigma_w^2=\sum_i\tilde m_i^2\tilde\lambda_i(1+\xi_i)$。选择一条非预见、可测的平稳马尔可夫规则 $\psi:[0,H]\to[-K',K']$，最小化
+$$W(0)=L(0)=U(0)=0,\qquad 0\le W(t)\le\tilde w,$$
 
-$$J(\psi)=\limsup_{t\to\infty}\frac1t\mathbb E\left[\int_0^t a\,[\psi(W(s))+k]^2ds+gU(t)\right].$$
+$$dW(t)=-\psi(W(t))\,dt+\sigma_w\,dX_w(t)+dL(t)-dU(t).$$
 
-取 $W(0)=L(0)=U(0)=0$。对所有 $t\ge0$，要求
+$L,U$ 连续且单调不减，分别只能在工作量达到下界和上界时增加，满足
 
-$$0\le W(t)\le H,$$
+$$\int_0^t\mathbf1_{\{W(s)>0\}}\,dL(s)=0,\qquad \int_0^t\mathbf1_{\{W(s)<\tilde w\}}\,dU(s)=0.$$
 
-$$dW(t)=-\psi(W(t))dt+\sqrt q\,dX_w(t)+dL(t)-dU(t),$$
+每单位加急工作量的费用为 $\tilde c_I\tilde\mu_I$，闲置不直接计费。企业的目标为
 
-$$\int_0^t\mathbf1_{\{W(s)>0\}}dL(s)=0,\qquad \int_0^t\mathbf1_{\{W(s)<H\}}dU(s)=0.$$
-
-$X_w$ 为标准布朗运动。所有状态均可取整个动作区间中的任一值。$L,U$ 连续且单调不减，分别表示累计闲置量和累计加急工作量。下端反射的直接费用为零。
+$$\min_{\psi}\ \limsup_{t\to\infty}\frac1t\,\mathbb E\!\left[\int_0^t\alpha_w\bigl(\psi(W(s))+\kappa_w\bigr)^2\,ds+\tilde c_I\tilde\mu_I\,U(t)\right].$$

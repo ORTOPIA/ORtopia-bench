@@ -2,7 +2,7 @@
 
 ## Setting and decision timing
 
-A decision maker chooses how to pair two uncertain scalar quantities. A realized pair $(x,y)$ incurs the sum of its two values. The cost function is $c:\colon\mathbb R^2\to\mathbb R$, with $c(x,y)=x+y$ for every $(x,y)\in\mathbb R^2$. The decision maker knows both marginal distributions, the cost function and the probability distortion $h$ before either quantity is realized. The decision maker chooses a single joint law $\pi$ at that time, fixing the dependence between the two quantities.
+A decision maker chooses how to pair two uncertain scalar quantities. A realized pair $(x,y)$ incurs the sum of its two values. The cost function is $c\colon\mathbb R^2\to\mathbb R$, with $c(x,y)=x+y$ for every $(x,y)\in\mathbb R^2$. The decision maker knows both marginal distributions, the cost function and the probability distortion $h$ before either quantity is realized. The decision maker chooses a single joint law $\pi$ at that time, fixing the dependence between the two quantities.
 
 ## Admissible joint laws
 

@@ -1,8 +1,8 @@
-# Single-horizon interval predictive control for a mixed platoon
+# Receding-horizon control of a mixed platoon
 
 At time $k$, vehicle 0 is the external head vehicle, vehicle 1 is the controlled connected and automated vehicle, and vehicles $2,\ldots,n$ are human-driven. Write $d=2n$, $m=n_z>d$ and $\bar x=x(k)$. The physical coordinates in vehicle order are $(s_j,v_j)$ with $s_j=p_{j-1}-p_j$. The scalar control is vehicle 1’s acceleration. The measured disturbance is $\bar\epsilon=v_0(k)$, the scalar $\vartheta$ is an additive non-time-delay attack on the command, and $\omega\in\mathbb R^d$ is unobserved physical noise. Assume $|\epsilon|\le e$, $|\vartheta|\le h$ and $|\omega|\le\omega_{\max}$ componentwise, with $e=\epsilon_{\max}$ and $h=\vartheta_{\max}$.
 
-Choose jointly $u_i=u(i\mid k)\in\mathbb R$ for $i=0,\ldots,N-1$ and $x_j=x(j\mid k)\in\mathbb R^d$ for $j=1,\ldots,N$. The repeated stage reference is $r=(s_1^*,v_1^*,\ldots,s_n^*,v_n^*)^\top$ evaluated at $k$. With common deviation limits $D_s,D_v$ and command magnitude limit $U_m$, put
+Let $N_s$ be the final control instant. At each $k=0,\ldots,N_s$, vehicle 1 applies only the first command $u^*(0\mid k)$ of the current optimal sequence. At the next control instant, the new measured state is the starting point for replanning. Over the $N$-step prediction horizon at $k$, choose jointly $u_i=u(i\mid k)\in\mathbb R$ for $i=0,\ldots,N-1$ and $x_j=x(j\mid k)\in\mathbb R^d$ for $j=1,\ldots,N$. The repeated stage reference is $r=(s_1^*,v_1^*,\ldots,s_n^*,v_n^*)^\top$ evaluated at $k$. With common deviation limits $D_s,D_v$ and command magnitude limit $U_m$, put
 
 $$D_x=\mathbf1_n\otimes(D_s,D_v)^\top,\quad X_l=r-D_x,\quad X_u=r+D_x,\quad \mathcal X=[X_l,X_u],\quad \mathcal U=[-U_m,U_m].$$
 

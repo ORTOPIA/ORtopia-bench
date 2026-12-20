@@ -1,8 +1,8 @@
-# 混合车队的单时域区间预测控制
+# 混合车队的滚动预测控制
 
 在时刻 $k$，车辆 0 是车队外的先导车，车辆 1 是受控的网联自动驾驶车，车辆 $2,\ldots,n$ 由人工驾驶。记 $d=2n$、$m=n_z>d$、$\bar x=x(k)$。物理状态按车辆顺序排列，每辆车贡献间距和车速 $(s_j,v_j)$，其中 $s_j=p_{j-1}-p_j$。标量控制量是车辆 1 的加速度。扰动测量值为 $\bar\epsilon=v_0(k)$，标量 $\vartheta$ 表示作用于指令的加性非时延攻击，$\omega\in\mathbb R^d$ 是无法直接观测的物理噪声。假设 $|\epsilon|\le e$、$|\vartheta|\le h$、$|\omega|\le\omega_{\max}$，其中 $e=\epsilon_{\max}$、$h=\vartheta_{\max}$，向量不等式逐坐标成立。
 
-联合选择 $u_i=u(i\mid k)\in\mathbb R$，$i=0,\ldots,N-1$，以及 $x_j=x(j\mid k)\in\mathbb R^d$，$j=1,\ldots,N$。各步共用时刻 $k$ 的参考向量 $r=(s_1^*,v_1^*,\ldots,s_n^*,v_n^*)^\top$。设共用的间距和速度偏差限值为 $D_s,D_v$，指令幅值上限为 $U_m$，则
+设最后一个控制时刻为 $N_s$。在每个 $k=0,\ldots,N_s$，车辆 1 只执行当前最优指令序列中的第一条指令 $u^*(0\mid k)$。下一控制时刻以新测得的状态为起点重新规划。在时刻 $k$ 的 $N$ 步预测时域内，联合选择 $u_i=u(i\mid k)\in\mathbb R$，$i=0,\ldots,N-1$，以及 $x_j=x(j\mid k)\in\mathbb R^d$，$j=1,\ldots,N$。各步共用时刻 $k$ 的参考向量 $r=(s_1^*,v_1^*,\ldots,s_n^*,v_n^*)^\top$。设共用的间距和速度偏差限值为 $D_s,D_v$，指令幅值上限为 $U_m$，则
 
 $$D_x=\mathbf1_n\otimes(D_s,D_v)^\top,\quad X_l=r-D_x,\quad X_u=r+D_x,\quad \mathcal X=[X_l,X_u],\quad \mathcal U=[-U_m,U_m].$$
 

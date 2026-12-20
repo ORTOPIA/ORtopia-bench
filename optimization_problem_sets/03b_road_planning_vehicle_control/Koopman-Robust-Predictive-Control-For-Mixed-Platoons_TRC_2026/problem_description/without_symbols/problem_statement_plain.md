@@ -1,4 +1,4 @@
-# Plan one horizon of platoon motion
+# Receding-horizon control of a mixed platoon
 
 A connected and automated vehicle follows a head vehicle, with human-driven vehicles behind it. Record each platoon vehicle’s signed spacing and its own speed, from the front of the platoon to the rear. Spacing is the immediate predecessor’s longitudinal position minus the vehicle’s own longitudinal position. The head vehicle is outside the platoon. Its speed supplies the disturbance. Only the automated vehicle receives an acceleration command.
 
@@ -8,7 +8,7 @@ Construct the possible error histories by allowing every error coordinate at eve
 
 Given the current measurements, horizon, references, weights and limits, choose a signed acceleration for every step and a physical state for the end of every step. Minimize the sum of weighted squared spacing errors, speed errors and accelerations over all steps. Use each vehicle’s current desired spacing and speed throughout the horizon. The automated vehicle receives the given spacing and speed weights. Moving one vehicle farther back multiplies both weights by the discount factor once more. The factor is greater than zero and at most one. All vehicles share one spacing-deviation limit and one speed-deviation limit.
 
-Initialize the physical trajectory once at the measured state and the physical reachable set at the singleton containing that measurement. Applying the fixed encoder to the single measured point gives the lifted starting point needed by the first step. Projection and its error begin with the first future state.
+At each control instant through the specified final instant, the automated vehicle applies only the first acceleration command of the current optimal sequence. At the next instant, the plan is updated over a horizon of the same length using the newly measured state. Each horizon starts with the physical trajectory at the current measured state and the physical reachable set containing only that state. Applying the fixed encoder to the single measured point gives the lifted starting point needed by the first step. Projection and its error begin with the first future state.
 
 The following conditions define the reachable sets and feasible decisions at every step.
 

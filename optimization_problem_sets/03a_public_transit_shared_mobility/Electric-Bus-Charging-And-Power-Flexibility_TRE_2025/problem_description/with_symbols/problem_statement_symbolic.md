@@ -2,7 +2,7 @@
 
 Given service start and end times $a_i,b_i$, service and deadhead durations $\tau_i,h_i$ and unit bus price $k$, choose binary arcs $x_{ij}$ for departures, service connections and returns. Each service has exactly one incoming and one outgoing arc, with $x_{ii}=0$. For distinct services require $b_i+\tau_i+h_i\le a_j+M(1-x_{ij})$ with given large $M$. Minimize procurement on departure arcs, $k\sum_{o,i}x_{oi}$.
 
-Fix the selected first-stage schedule. Choose a charging plan common to all scenarios, network operation in each scenario and demand-response offers. Consider both individual connection ratings alone and individual ratings combined with shared station limits.
+Fix the selected first-stage schedule. The operator jointly chooses the charging plan, capacitor injections, other network operating decisions for each scenario, and demand-response offers. The charging plan and the reactive power injected by capacitors at each node in each period are common to all scenarios. Consider both individual connection ratings alone and individual ratings combined with shared station limits.
 
 Use $\mathcal T=\{0,2,\ldots,1438\}$ in minutes, $N=|\mathcal T|$. For $i\to j$ the window at the designated terminal of $i$ is $[b_i+h_i,a_j-h_j]$. For first and last services $f,l$ the depot window is $[b_l+\tau_l^{\rm S2D},1440+a_f-\tau_f^{\rm O2S}]$ modulo $1440$, with return and outbound durations respectively. Count each sample once. At station $n$ opportunity $e$ has $0\le p_{et}\le K_n$ inside its window and zero outside, with $E_e=\sum_t p_{et}/N$. Shared limits also require $\sum_{e\text{ at }n}p_{et}\le K_n$.
 
@@ -14,7 +14,7 @@ In scenario $w$, aggregator $g$ chooses curtailment $C_t$, recovery $S_t$ and un
 
 $$\sum_{b\text{ registered with }g}\sum_t[(c_{bt}-\lambda_{gtw})C_t+\nu_b U],\quad 0\le C_t,S_t\le\Phi_b d_{bt},\quad \sum_t S_t\le\sum_t C_t\le\Lambda_b\sum_t d_{bt},\quad U=\sum_t(C_t-S_t).$$
 
-The operator may choose among tied optimal responses. The grid supplies all nodal charging $H_{bt}$. Let $0\le G_{bwt}\le\bar G_{bw}$ denote photovoltaic output and $Q^{\rm CAP}_{bt}$ capacitor injection. Net demands and radial branch flows satisfy, at each time in each scenario,
+The operator may choose among tied optimal responses. The grid supplies all nodal charging $H_{bt}$. Let $Q^{\rm CAP}_{bt}$ denote capacitor injection and $\bar G_{bw}$ the photovoltaic nameplate capacity at node $b$ in scenario $w$. When a time-dependent solar availability profile $\eta_{bwt}$ is given, photovoltaic output in period $t$ satisfies $0\le G_{bwt}\le\eta_{bwt}\bar G_{bw}$. Zero availability implies zero output. When only the nameplate capacity is given, $\eta_{bwt}=1$ in all periods. Net demands and radial branch flows satisfy, at each time in each scenario,
 
 $$\begin{aligned}p_{bwt}&=d_{bt}+\sum_g(S_{gbwt}-C_{gbwt})-G_{bwt}+H_{bt},\quad q_{bwt}=D^Q_{bt}-Q^{\rm CAP}_{bt},\\P_{b+1}&=P_b-r_b I_b-p_b,\quad Q_{b+1}=Q_b-x_b I_b-q_b,\\ V_{b+1}&=V_b-2(r_bP_b+x_bQ_b)-(r_b^2+x_b^2)I_b,\quad V_bI_b\ge P_b^2+Q_b^2.\end{aligned}$$
 
