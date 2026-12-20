@@ -50,6 +50,11 @@ def check(pid,instance,solution,scratch):
         if 'objective_value' in submitted: submitted.setdefault('objective', submitted['objective_value'])
     candidate = SubmittedDocument(submitted)
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        for check in res.get("checks", ()):
+            if isinstance(check, dict) and "original_primal_cost" in check:
+                res["objective_exact"] = str(check["original_primal_cost"])
+                break
     if isinstance(res,bool):
         return {'passed':res}
     return res

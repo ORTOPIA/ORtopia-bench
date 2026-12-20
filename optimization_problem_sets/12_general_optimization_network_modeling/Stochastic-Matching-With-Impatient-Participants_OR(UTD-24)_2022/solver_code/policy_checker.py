@@ -45,6 +45,9 @@ def check_policy(data, result, tolerance=1e-9):
         zero_key = ",".join("0" for _ in names)
         if zero_key not in table:
             records.append((zero_key, []))
+        # Unlisted states wait. If every listed action earns zero as well,
+        # the policy's reward vanishes on every path, for any time horizon.
+        zero_reward = True
         for key, actions in records:
             state = tuple(int(x) for x in key.split(","))
             if len(state) != len(names) or any(v < 0 for v in state):
@@ -69,6 +72,8 @@ def check_policy(data, result, tolerance=1e-9):
                 used[i] += int(count)
                 used[j] += int(count)  # same-type matches consume two distinct people
                 reward += rewards[i][j]*count
+                if count and rewards[i][j]:
+                    zero_reward = False
             residual = [state[i]-used[i] for i in range(len(names))]
             if any(v < 0 for v in residual):
                 raise ValueError("A violated: action exceeds a type's available people")
@@ -95,6 +100,7 @@ def check_policy(data, result, tolerance=1e-9):
     except (KeyError, TypeError, ValueError, OverflowError) as exc:
         errors.append(str(exc))
     return {"passed": not errors, "scope": "complete_policy_feasibility", "certificate_type": "policy_feasibility_certificate",
-            "groups": groups, "listed_states_checked": states_checked, "errors": errors,
+            "groups": groups, "listed_states_checked": states_checked,
+            "objective_recomputed": 0 if not errors and zero_reward else None, "errors": errors,
             "infinite_state_argument": "For every unlisted nonnegative integer state, a=0 gives v=nu, g=0 and satisfies A; positive finite rates yield q>0 and the T2/T3 probabilities sum to one. The finite table and empty fallback depend only on current state.",
             "initial_state": "nu0=0,tau0=0,a0=0", "optimality_checked": False}

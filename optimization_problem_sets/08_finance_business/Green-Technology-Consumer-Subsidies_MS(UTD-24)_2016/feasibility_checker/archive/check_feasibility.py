@@ -269,6 +269,7 @@ def verify(data, solution, identifier, byte_count, checks):
     compare(solution['status'], 'optimal', 'status')
     checks.append(f'All-subsidy bracket margins m-a={m-a}, b-2a/c={b-2*a/c}. Inverse response limit at c={rebate_at_cost_limit}, derivative lower bound={slope_floor}.')
     checks.append(f'Government expenditure bounds=[{lower},{cost}], gap={cost-lower}. Binding slack={sales-g}, second-policy slack={slack_sales-g}, excess expenditure={slack_gap}. c-R={c-r}, bc-(2Gamma-m+a)={headroom}.')
+    return cost
 
 
 def verify_documents(instance, solution_doc):
@@ -278,7 +279,7 @@ def verify_documents(instance, solution_doc):
         require(type(data) is dict and type(data.get('instance_id')) is str, 'instance must carry a string instance_id')
         report['instance_id'] = data['instance_id']
         solution, _ = read_document(solution_doc)
-        verify(data, solution, data['instance_id'], byte_count, report['checks'])
+        report['objective_exact'] = str(verify(data, solution, data['instance_id'], byte_count, report['checks']))
         report['passed'] = True
     except (ValueError, TypeError, KeyError, ArithmeticError, OSError, RecursionError) as error:
         report['checks'].append(f'Verification failed: {type(error).__name__}: {error}')

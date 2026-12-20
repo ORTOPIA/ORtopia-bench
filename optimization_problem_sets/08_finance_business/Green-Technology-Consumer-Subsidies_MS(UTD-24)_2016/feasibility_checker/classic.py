@@ -65,7 +65,7 @@ def check(pid,instance,solution,scratch):
                 return dict(passed=False,reason='Supplier response or adoption constraint')
             if not (h>0 and c>0 and b>0 and d-b*(p-r)-h>0 and h<b*c):
                 return dict(passed=None,reason='Supplier response proof required for this support')
-            return dict(passed=Fraction(str(submitted['objective']))==r*sales,scope='adoption, supplier response and expenditure',optimality_checked=False)
+            return dict(passed=Fraction(str(submitted['objective']))==r*sales,objective_exact=str(r*sales),scope='adoption, supplier response and expenditure',optimality_checked=False)
     candidate = SubmittedDocument(submitted)
     res=publication_check.check(instance,candidate)
     if isinstance(res,bool):

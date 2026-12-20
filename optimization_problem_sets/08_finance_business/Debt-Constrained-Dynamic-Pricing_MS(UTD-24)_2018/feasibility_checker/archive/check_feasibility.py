@@ -313,7 +313,7 @@ def verify(solution, name, model, checks):
                        conditional_optima=len(active), zero_mass_active=sum(mass[i] == 0 for i in active),
                        final_period_actions=sum(nodes[i]['stage'] == T for i in active), leaves_evaluated=len(leaves),
                        leaf_mass='1', forward_backward_difference='0', maximum_conditional_gap='0',
-                       root_equity_exact=solution['objective'], root_global_gap='0'))
+                       root_equity_exact=str(forward), root_global_gap='0'))
 
 
 def debt_tree_parameters(data):

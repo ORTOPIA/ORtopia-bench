@@ -67,5 +67,6 @@ def check_solution(data,answer):
                 for q in [checktheta,hattheta,lam]:le('zeta_upper',zeta,q)
                 p=b['speed_profiles'][s];vin,vc,vout=p['v_in'],p['v_cru'],p['v_out'];ii=[int(vin<=vc),int(vin==vc),int(vin>=vc),int(vc<=vout),int(vc==vout),int(vc>=vout)];vmax=max(vin,vc,vout)
                 for ia,ib in [(1,4),(3,6),(2,5),(1,5),(2,6),(1,6)]:le('safety_34_pair_%d_%d'%(ia,ib),vmax/d['emergency_braking']+d['delta']-(3-ii[ia-1]-ii[ib-1]-zeta)*M,tb[s+1]-ta[sp+1])
-    eq('objective',answer['objective'],sum(t['times'][-1] for t in trains))
-    return {'passed':not errors,'errors':errors,'groups':groups,'appendix_C_indicators':indicator_values,'time_upper_bound':bound,'M':M,'scope':'all running/order/headway/link/type domains, complete speed/kinematic/boundary groups, both ordered Q directions, exact six indicators and all six safety34 pairs'}
+    objective=sum(t['times'][-1] for t in trains)
+    eq('objective',answer['objective'],objective)
+    return {'passed':not errors,'objective_recomputed':objective,'errors':errors,'groups':groups,'appendix_C_indicators':indicator_values,'time_upper_bound':bound,'M':M,'scope':'all running/order/headway/link/type domains, complete speed/kinematic/boundary groups, both ordered Q directions, exact six indicators and all six safety34 pairs'}

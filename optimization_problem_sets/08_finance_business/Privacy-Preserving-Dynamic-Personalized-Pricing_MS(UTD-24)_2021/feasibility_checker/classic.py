@@ -1,8 +1,20 @@
 """Archive adapter. Original certificates are checked by the paper-specific verifier."""
+from fractions import Fraction
 from pathlib import Path
 import json, sys, hashlib
 HERE=Path(__file__).resolve().parent
 SOLVER=HERE.parent/'solver_code'
+
+def _vector_regret(data):
+    # Exploratory prices have mean 1/2. Every verified adaptive offer is 1,
+    # so the adaptive terms cancel against the oracle.
+    from vector_pricing import true_demand
+    rounds, extra = divmod(data['T0'], data['d'])
+    probabilities = true_demand(data)
+    loss = sum(Fraction(float(p)) * (rounds + (j < extra))
+               for j, p in enumerate(probabilities)) / 2
+    return float(loss)
+
 
 def check(pid,instance,solution,scratch):
     if not __debug__:
@@ -51,6 +63,11 @@ def check(pid,instance,solution,scratch):
         v.equal=match
         c=v.decode(raw)
         ticks=v.verify_instance(c,digest)
+        # Recompute sigmoid enclosures from the input rather than using
+        # the rounded mean table inside a submitted certificate.
+        means = [v.sigmoid_bounds(Fraction(tick, 16) * Fraction(c['theta_true']))
+                 for tick in ticks[:c['T0']]]
+        regret = [str(Fraction(sum(row[i] for row in means), 2*v.Q)) for i in (0, 1)]
         if 'status' not in submitted:
             if (submitted.get('actions_replication_id')!=1 or submitted.get('price_selection')!='largest element of the computed capped-score argmax'):
                 return dict(passed=False,reason='Wrong action stream')
@@ -60,14 +77,17 @@ def check(pid,instance,solution,scratch):
             for j,p in enumerate(submitted['actions']):
                 expected=stream.uniform_units()/v.P if j<c['T0'] else 1.
                 v.equal(v.number(p,'price'),expected,'selected price')
-            return dict(passed=True,scope='First price trajectory, seeded offers and largest adaptive maximizer',replication_statistics_checked=False)
+            return dict(passed=True,scope='First price trajectory, seeded offers and largest adaptive maximizer',replication_statistics_checked=False,verified_objective_interval=regret)
         verify_fit=v.verify_fit
         def checked_fit(call,n,cache,w,ridge,history):
             match(call['w'],w,'fit w')
             return verify_fit(call,n,cache,call['w'],ridge,history)
         v.verify_fit=checked_fit
-        v.verify(c,submitted,digest,ticks,[],['submission'])
-        return dict(passed=True,scope='scalar policy and all simulated decisions')
+        try:
+            v.verify(c,submitted,digest,ticks,[],['submission'])
+        except ValueError as exc:
+            return dict(passed=False, category='invalid_candidate', reason=str(exc)[:300])
+        return dict(passed=True,scope='scalar policy and all simulated decisions',verified_objective_interval=regret)
     
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
@@ -103,10 +123,12 @@ def check(pid,instance,solution,scratch):
                 return dict(passed=None,reason='Need the omitted fitted parameters to certify the clipping bound')
         offers=submitted['adaptive_offers']
         return dict(passed=offers==[1.]*(data['T']-t0) and all(type(p) in (int,float) for p in offers),
-                    scope='Seeded price stream, covariance gates and all price maximizers',fit_statistics_checked=False)
+                    scope='Seeded price stream, covariance gates and all price maximizers',fit_statistics_checked=False, objective=_vector_regret(data))
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get('passed') and data.get('schema') == 'full_rank_private_logistic_trajectory_v1':
+        res['objective'] = _vector_regret(data)
     if isinstance(res,bool):
         return {'passed':res}
     return res

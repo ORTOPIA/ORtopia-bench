@@ -70,7 +70,8 @@ def exp_check(data,result):
         else:
             lower,upper=exp_value_interval(data);value=float((lower+upper)/2)
     stated=candidate.get("objective_value",result.get("objective_value"))
-    return stated is None or (type(stated) in (int,float) and math.isfinite(stated) and abs(stated-value)<=1e-7)
+    valid = stated is None or (type(stated) in (int,float) and math.isfinite(stated) and abs(stated-value)<=1e-7)
+    return dict(passed=True, objective_recomputed=value) if valid else False
 
 
 def check(instance_path,solution_path):
@@ -88,6 +89,9 @@ def check(instance_path,solution_path):
             for key in ('value','initial_price','initial_purchase_probability','Pi_at_zero'):
                 lo,hi=(F(row[key][k]) for k in ('lower','upper'));tl,th=(F(true[key][k]) for k in ('lower','upper'))
                 if not lo<=tl<=th<=hi or hi-lo>max(F(1,10**8),th-tl):return False
-        return 'objective_value' not in s or s['objective_value']==levels[-1]['value']['display_midpoint']
+        result = levels[-1]['value']
+        if 'objective_value' in s and s['objective_value'] != result['display_midpoint']:
+            return False
+        return dict(passed=True, verified_objective_interval=[str(result['lower']), str(result['upper'])])
     except (AssertionError,KeyError,TypeError,ValueError,IndexError,ArithmeticError,OSError,AttributeError):
         return False

@@ -442,6 +442,18 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
     if paired:
         state.update(published_input_verified=True, evaluation_input_verified=True)
     oracle = args.oracle_file
+    # An optional base receipt is bound by the immutable instance header.
+    if tier and tier != "real" and info.get("base_receipt_sha256"):
+        receipt = oracle or instance.with_name("base_reference.json")
+        if oracle or receipt.is_file():
+            if not receipt.is_file() or receipt.stat().st_size > 64 * 1024**2:
+                raise InputError("Expected a base_reference.json receipt")
+            data = receipt.read_bytes()
+            if hashlib.sha256(data).hexdigest() != info["base_receipt_sha256"]:
+                raise InputError("Mismatched base reference")
+            (scratch / "base_reference.json").write_bytes(data)
+            state["oracle_checked"] = True
+            oracle = None
     if oracle is None and info.get("oracle_sha256") and instance.with_name("design-oracle.npz").is_file():
         oracle = instance.with_name("design-oracle.npz")
     if oracle is not None:

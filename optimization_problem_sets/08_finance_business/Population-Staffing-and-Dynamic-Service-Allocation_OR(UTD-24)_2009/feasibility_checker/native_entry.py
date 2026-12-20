@@ -148,6 +148,8 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
     return {
         "passed": True,
         "verification": result,
+        "verified_estimate": result["policy_cost"],
+        "estimated_confidence_interval_99": result["policy_cost_99pct_ci"],
         "feasibility_passed": True,
         "optimality_passed": None,
     }

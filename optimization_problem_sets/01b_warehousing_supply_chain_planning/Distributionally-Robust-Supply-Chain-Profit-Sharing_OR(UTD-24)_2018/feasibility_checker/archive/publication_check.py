@@ -46,7 +46,7 @@ def check(instance_path, solution_path):
             for k,v in expected.items()), 'Recovered contracts must follow equations (18), (21), (22)')
     # This archive contains no reference bounds. Only certify primal feasibility.
     require(out.get('status','FEASIBLE') in ('OPTIMAL','OPTIMAL_IMPLICIT_EXACT','FEASIBLE','FEASIBLE_CERTIFIED','SUBOPTIMAL','TIME_LIMIT','INTERRUPTED'), 'Invalid incumbent status')
-    return dict(passed=True,retailer_profit=values['v'],native_global_upper=None,optimality_checked=False,
+    return dict(passed=True,objective_recomputed=values['v'],retailer_profit=values['v'],native_global_upper=None,optimality_checked=False,
                 max_normalized_violation=residuals['maximum_normalized_violation'])
 
 
@@ -70,6 +70,7 @@ def check(instance_path,solution_path):
         if not same_input or submission.get('exact_solution')!=expected:
             return dict(passed=False,state='rejected',check_completed=True,optimization_executed=False,
                         violations=['Incorrect exact global sharing certificate or input digest'])
-        report.update(optimality_checked=True,global_optimum_verified=True,exact_solution_encoding=expected['encoding'],
+        report.update(verified_objective_interval=expected['retailer_profit_enclosure'],
+                      optimality_checked=True,global_optimum_verified=True,exact_solution_encoding=expected['encoding'],
                       numeric_objective_semantics='The reported binary64 objective refers to the independently checked numeric companion')
     return report

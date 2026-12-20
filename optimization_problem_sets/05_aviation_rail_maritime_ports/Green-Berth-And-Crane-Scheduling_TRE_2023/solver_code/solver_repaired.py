@@ -359,13 +359,14 @@ def validate(raw, r, deadline=None):
         equation_rows.append({"ship":i,"x_nonzeros":len(xx),"y_nonzeros":len(yy),
                               "gamma_nonzeros":h,"work_slot_count":active,
                               "cargo_recomputed":cargo,"start":s,"departure":end})
-    eq(2*upper[0]+upper[1]+upper[2],r["objective"],"upper objective weight")
+    objective=2*upper[0]+upper[1]+upper[2]
+    eq(objective,r["objective"],"upper objective weight")
     eq(sum(companies.values()),r["conditional_lower_total"],"all company lower costs")
     for key, val in zip(("SSE_priority_delay","scrubber_priority_delay","all_delay"),upper):
         eq(val,r["upper_objective_vector"][key],"upper vector "+key)
     for k,v in companies.items():
         eq(v,float(r["conditional_lower_company_costs"].get(str(k),r["conditional_lower_company_costs"].get(k,math.nan))),"company cost")
-    return {"passed":not errors,"complete_for_selected_tex":not errors,"errors":errors,"max_residual":peak,"checks":checks,
+    return {"passed":not errors,"objective_recomputed":objective,"complete_for_selected_tex":not errors,"errors":errors,"max_residual":peak,"checks":checks,
             "equation_witness":equation_rows,
             "scope":"All original discrete rows (4)-(16), full-hour binary gamma (32)-(34), original speed/arrival bounds, Fig2-corrected nonoverlapping fuel and global fixed-leader lower KKT/cardinality certificate."}
 

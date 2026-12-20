@@ -272,6 +272,8 @@ def separate_verdict(report, packet, direction, pid):
     if str(packet.get("status", "")).lower() in ("optimal", "exact_optimal"):
         report["optimality_claimed"] = True
         report["claim_verified"] = report.get("optimality_passed")
+    if report.get("passed") is True and "exact_integer_optimum" in report:
+        report["objective_exact"] = report["exact_integer_optimum"]
     score = measured_objective(report)
     if score is not None:
         report["verified_objective"] = score

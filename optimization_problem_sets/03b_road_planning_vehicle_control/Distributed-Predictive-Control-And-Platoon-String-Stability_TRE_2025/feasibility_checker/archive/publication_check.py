@@ -69,7 +69,10 @@ def check(instance_path,solution_path):
     d=json.loads(Path(instance_path).read_bytes())
     s=json.loads(Path(solution_path).read_bytes())
     if d.get('trajectory_encoding')=='constant_speed_tube_v1':
-        return check_cruise(d,s)
+        report = check_cruise(d,s)
+        report['verified_components'] = {'windows': report['certified_windows'],
+                                         'value_per_window': report['feasible_upper']}
+        return report
     if s['status']!='finite_closed_loop_with_certified_local_optima':
         raise ValueError('Incorrect finite controller scope')
     proof=verify_case(d,s,3600)
@@ -82,4 +85,10 @@ def check(instance_path,solution_path):
                 or hi-lo>Fraction(1,100000)*(1+abs(hi))
                 or abs(float((hi-lo)/(1+abs(hi)))-a['relative_gap'])>1e-13):
             raise ValueError('Primal or dual bound is unsupported')
-    return {'passed':True,'steps':s['steps'],'maximum_certified_relative_gap':proof['maximum_certified_relative_gap']}
+    # Later states depend on earlier control actions. The applicable lower
+    # bounds are the ones proved along this same trajectory.
+    costs = {str(i): row['feasible_upper'] for i,row in enumerate(proof['certificates'], 1)}
+    bounds = {str(i): row['universal_lower'] for i,row in enumerate(proof['certificates'], 1)}
+    return {'passed': True, 'steps': proof['checked_samples'],
+            'maximum_certified_relative_gap': proof['maximum_certified_relative_gap'],
+            'verified_components': costs, 'paired_component_targets': bounds}

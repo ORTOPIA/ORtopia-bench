@@ -65,7 +65,7 @@ def check(pid,instance,solution,scratch):
                 report=publication_check.check_night(data,dict(actual_chains=chains),mode,part,base)
                 result[mode]=report['attained_economic_value']
             return dict(passed=result==submitted['objective'],scope='Daytime primal and dual, cyclic recourse rebuilt for the submitted chains and independently verified',
-                        cyclic_schedule_reconstructed=True)
+                        cyclic_schedule_reconstructed=True,verified_components=result)
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)

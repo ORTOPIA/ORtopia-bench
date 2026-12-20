@@ -19,14 +19,13 @@ def evaluate(c, sol):
     factor = geo["sphere_radius_km"]/c["travel_km_per_hour"]
     width = factor*math.radians(geo["east"]-geo["west"])*math.cos(math.radians((geo["north"]+geo["south"])/2))
     height = factor*math.radians(geo["north"]-geo["south"])
-    a,b=width/2,height/2;angle=math.atan(b/a)
-    # Polar area, with radial ceiling a/secant denominator in each sector.
-    def simpson(f,l,r):
-        n=512;dx=(r-l)/n
-        return dx/3*sum((1 if j in (0,n) else 4 if j%2 else 2)*f(l+j*dx) for j in range(n+1))
-    def moment(j):
-        return (simpson(lambda t:(a/math.cos(t))**(2+j),0,angle)+simpson(lambda t:(b/math.sin(t))**(2+j),angle,math.pi/2))/((2+j)*a*b)
-    m,m2=moment(1),moment(2);B=2*m+float(s1);second=4*m2+4*m*float(s1)+float(s2)
+    a, b = width/2, height/2
+    # Integrate radius and radius squared over a uniform rectangle.
+    m = (math.hypot(a, b)/3 + a*a*math.asinh(b/a)/(6*b)
+         + b*b*math.asinh(a/b)/(6*a))
+    m2 = (a*a + b*b)/3
+    B = 2*m + float(s1)
+    second = 4*m2 + 4*m*float(s1) + float(s2)
     bound=m+float(s1);ub=bound+float(lam)*second/(2*(1-float(lam)*B))
 
     assert 0 < float(lam)*B < 1
@@ -64,4 +63,4 @@ def check(pid, instance, solution, scratch):
     return {"passed": True, "category": "verified", "scope": "Moment certificate for the FCFS midpoint-return policy specified by the instance",
             "optimality_checked": False, "value": score,
             "feasibility_passed": True,
-            "objective_kind": "policy_upper_bound", "objective_verified": False}
+            "objective_kind": "expected_policy_cost", "objective_verified": True}

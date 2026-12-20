@@ -114,7 +114,11 @@ def load_reference(instance, reference, report):
     fingerprint = digest(instance)
     if report.get("line_endings_restored"):
         fingerprint = report["instance_sha256"]
-    if report.get("instance_sha256", fingerprint) != fingerprint:
+    paired = (report.get("published_input_verified") is True
+              and report.get("evaluation_input_verified") is True)
+    checked_hash = (report.get("published_instance_sha256") if paired
+                    else report.get("instance_sha256", fingerprint))
+    if checked_hash != fingerprint:
         raise ValueError("reference_input_mismatch")
 
     def read(path):
@@ -123,7 +127,7 @@ def load_reference(instance, reference, report):
             raise ValueError("reference_input_mismatch")
         if record.get("array_sha256"):
             archive = instance.with_name("data.npz")
-            actual = report.get("array_sha256")
+            actual = report.get("published_array_sha256" if paired else "array_sha256")
             if actual is None and archive.is_file():
                 actual = digest(archive)
             if actual != record["array_sha256"]:
@@ -141,9 +145,9 @@ def load_reference(instance, reference, report):
     return path, ref, meta
 
 
-def registered_score(instance, reference, report, recheck=None):
+def registered_score(instance, reference, report, recheck=None, *, loaded=None):
     """Return one comparison value, its status, the objective sense and the model scope."""
-    path, ref, meta = load_reference(instance, reference, report)
+    path, ref, meta = loaded or load_reference(instance, reference, report)
     direction = report.get("objective_sense")
     if ref is None:
         return None, "missing_optimum", direction, None
@@ -202,6 +206,111 @@ def registered_score(instance, reference, report, recheck=None):
     return optimum, source, direction, scope
 
 
+def relative_distance(value, target):
+    if value == target:
+        return 0.0
+    return float(abs(value - target) / abs(target)) if target else None
+
+
+def component_distances(actual, targets):
+    """Match named environments and ordered vectors without dropping any objective."""
+    if isinstance(targets, dict):
+        if not targets or not isinstance(actual, dict) or actual.keys() != targets.keys():
+            raise ValueError("component_mismatch")
+        for key, target in targets.items():
+            yield from component_distances(actual[key], target)
+    elif isinstance(targets, list):
+        if not targets or not isinstance(actual, list) or len(actual) != len(targets):
+            raise ValueError("component_mismatch")
+        for x, y in zip(actual, targets):
+            yield from component_distances(x, y)
+    else:
+        value, target = exact_scalar(actual), exact_scalar(targets)
+        if value is None or target is None:
+            raise ValueError("non_numeric_component")
+        yield relative_distance(value, target)
+
+
+def structured_score(score, report, meta, target, direction):
+    """Handle verified policies, vectors, estimates and enclosures separately."""
+    if not meta or report.get("passed") is not True or report.get("check_completed") is False:
+        return None
+    pid = report.get("problem_id")
+    if (report.get("verified_policy_match") is True and meta.get("type") == "optimal"
+            and report.get("optimality_checked") is True and report.get("optimality_passed") is True):
+        return dict(score, gap=0.0, gap_kind="certified_policy")
+    if (pid == "P0019" and meta.get("sense") == "pathwise_vector"
+            and report.get("pathwise_verified") is True):
+        distance = exact_scalar(report.get("pathwise_gap_max"))
+        if distance is not None and distance >= 0:
+            return dict(score, gap=float(distance), gap_kind="max_pathwise")
+    components = report.get("verified_components")
+    interval = report.get("verified_objective_interval")
+    if report.get("objective_verified") is True:
+        data = report.get("evaluation")
+        if pid in ("P0511", "P0518") and isinstance(data, dict):
+            components = data
+        elif pid in ("P0514", "P0516") and isinstance(data, dict):
+            components = {str(i): item["value"] for i, item in enumerate(data["environments"])}
+        elif pid == "P0519" and isinstance(data, dict):
+            interval = data.get("interval_exact")
+    if components is not None:
+        targets = meta.get("value")
+        if meta.get("type") == "bounds" and direction in ("min", "max"):
+            targets = meta.get("lower_bound" if direction == "min" else "upper_bound")
+        if pid == "P0482" and report.get("paired_component_targets") is not None:
+            # Closed-loop control changes the initial state at the next window.
+            targets = report["paired_component_targets"]
+        if not isinstance(targets, (dict, list)):
+            raise ValueError("missing_component_reference")
+        gaps = list(component_distances(components, targets))
+        if None in gaps:
+            return dict(score, gap_reason="zero_component_reference")
+        return dict(score, gap=max(gaps), gap_kind="max_component")
+    if target is None:
+        return None
+    estimate = exact_scalar(report.get("verified_estimate"))
+    if estimate is not None:
+        score.update(objective_estimate=scalar_json(estimate), gap_kind="sample_mean")
+        result = estimate
+    else:
+        if interval is None:
+            # Only these adapters prove a one-sided guarantee for a feasible policy.
+            kind = report.get("objective_kind")
+            if (pid, kind) in {("P0506", "feasible_upper_bound"),
+                                ("P0467", "policy_cost_upper_bound"),
+                                ("P0469", "worst_regret_upper_bound")}:
+                interval = [None, report.get("objective")]
+            elif (pid, kind) in {("P0508", "feasible_lower_bound"),
+                                  ("P0450", "policy_reward_lower_bound"),
+                                  ("P0468", "policy_reward_lower_bound"),
+                                  ("P0472", "contract_profit_lower_bound")}:
+                interval = [report.get("objective"), None]
+            elif pid == "P0507" and kind == "policy_upper_bound":
+                interval = [None, report.get("value")]
+        if interval is None:
+            return None
+        if not isinstance(interval, (tuple, list)) or len(interval) != 2:
+            raise ValueError("invalid_policy_interval")
+        lo, hi = map(exact_scalar, interval)
+        if any(v is not None and q is None for v, q in zip(interval, (lo, hi))):
+            raise ValueError("invalid_policy_interval")
+        if lo is not None and hi is not None:
+            if lo > hi:
+                raise ValueError("invalid_policy_interval")
+            result = max((lo, hi), key=lambda x: abs(x - target))
+        else:
+            result = hi if direction == "min" else lo if direction == "max" else None
+            if result is None or meta.get("type") == "reference":
+                return dict(score, gap_reason="incomparable_policy_interval")
+        score.update(gap_kind="conservative")
+    score["reference_value"] = scalar_json(target)
+    score["gap"] = relative_distance(result, target)
+    if score["gap"] is None:
+        score.update(gap_reason="zero_reference", absolute_gap=scalar_json(abs(result - target)))
+    return score
+
+
 def compare(instance, reference, report, recheck=None):
     score = {key: report.get(key) for key in (
         "format_passed", "instance_matched", "feasibility_passed", "objective_verified",
@@ -210,12 +319,20 @@ def compare(instance, reference, report, recheck=None):
     if score["feasibility_passed"] is not True or score["instance_matched"] is False:
         return dict(score, optimality_passed=None, gap_reason="no_verified_feasible_decision")
     value = measure(report)
-    if value is None:
-        return dict(score, gap_reason="no_verified_scalar_objective")
-    score["objective"] = scalar_json(value)
+    if value is not None:
+        score["objective"] = scalar_json(value)
     try:
-        target, source, direction, scope = registered_score(instance, reference, report, recheck)
-    except (OSError, TypeError, ValueError, ArithmeticError, subprocess.SubprocessError) as exc:
+        loaded = load_reference(instance, reference, report)
+        target, source, direction, scope = registered_score(
+            instance, reference, report, recheck, loaded=loaded)
+        if value is None:
+            extra = structured_score(score, report, loaded[2], target, direction)
+            if extra is not None:
+                return extra
+            reason = ("supplemental_data_required" if report.get("scoring_requires_private_input")
+                      else "no_verified_scalar_objective")
+            return dict(score, gap_reason=reason)
+    except (OSError, KeyError, TypeError, ValueError, ArithmeticError, subprocess.SubprocessError) as exc:
         reason = str(exc) if type(exc) is ValueError else "reference_check_incomplete"
         return dict(score, gap_reason=reason)
     certified = exact_scalar(report.get("verified_optimum"))
@@ -253,11 +370,9 @@ def compare(instance, reference, report, recheck=None):
         if scope is not None:
             score["reference_scope"] = scope
 
-    if value == target:
-        score["gap"] = 0.0
-    elif target:
-        score["gap"] = float(abs(value - target) / abs(target))
-    else:
+    score["gap"] = relative_distance(value, target)
+    if score["gap"] is None:
+        score["absolute_gap"] = scalar_json(abs(value - target))
         score["gap_reason"] = "zero_optimum" if source != "reference" else "zero_reference"
     return score
 

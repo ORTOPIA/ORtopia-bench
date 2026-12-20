@@ -2,8 +2,8 @@
   "benchmark": {
     "type": "optimal",
     "sense": "max",
-    "lower_bound": 0.0039384671,
-    "upper_bound": 0.0039384672,
+    "lower_bound": "0.003938467179329759756297335606694471606159607",
+    "upper_bound": "0.003938467179329759756297335606694471606159608",
     "evidence": {
       "source": "verification.json → VaR_bracket",
       "basis": "最坏情形 VaR 上确界的端点运输成本证书"

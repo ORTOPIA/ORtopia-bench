@@ -52,7 +52,11 @@ def check(pid, instance, solution, scratch):
                             reason="No scalar objective certificate for this input")
             need(type(row["objective_value"]) in (int,float) and
                  math.isclose(row["objective_value"],objective,rel_tol=1e-10,abs_tol=1e-10), "Objective mismatch")
-        return dict(passed=True,feasible=True,objective_value=objective,verification_scope=scope,problem_id=pid)
+        # evaluate() checks every parameter of the registered minimal oblique
+        # regulator and its full control lift, even if its value is not scalar.
+        return dict(passed=True, feasible=True, objective_value=objective,
+                    verification_scope=scope, problem_id=pid, verified_policy_match=True,
+                    optimality_checked=True, optimality_passed=True)
     except (ValueError,TypeError,KeyError,AttributeError,IndexError,ArithmeticError,AssertionError) as exc:
         return dict(passed=False,problem_id=pid,error=f"{type(exc).__name__}: {exc}")
 

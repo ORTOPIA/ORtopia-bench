@@ -46,7 +46,12 @@ def _folder_grade(pid, d, a, sol):
         (folder / 'instance.json').write_text(json.dumps(d), encoding='utf8')
         np.savez(folder / 'solution.npz', sales_ticks=s, dual_ticks=lam)
         cert = verify(folder)
-        return _result(Fraction(cert['upper_ticks'], cert['scale']), kind='subsidy_upper_bound')
+        # Each independently recomputed market contribution was rounded up by
+        # less than one tick. The dual bound is for the global optimum.
+        lo = Fraction(cert['upper_ticks'] - cert['verified_supplier_responses'], cert['scale'])
+        hi = Fraction(cert['upper_ticks'], cert['scale'])
+        return dict(_result(hi, kind='subsidy_upper_bound'),
+                    verified_objective_interval=[str(lo), str(hi)])
 
 def _grade(pid, d, a, sol):
     return _folder_grade(pid, d, a, sol)

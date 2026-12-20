@@ -37,7 +37,11 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'Four modeled branches including the documented halt condition, excluding a guarantee of complete service', 'optimality_checked': False, 'branches': {k: {'served': v['served'], 'scheduled': v['scheduled'], 'halted': bool(v['halt'])} for k, v in results.items()}}
+    return {'passed': True, 'category': 'verified', 'scope': 'Four modeled branches including the documented halt condition, excluding a guarantee of complete service', 'optimality_checked': False, 'verified_components': {
+                k: {'完成时间': v['last_passenger_time'], '已服务': v['served'],
+                    '计划': v['scheduled'], '各次P2目标': [r.get('objective') for r in v['P2_certificates']]}
+                for k, v in results.items()},
+            'branches': {k: {'served': v['served'], 'scheduled': v['scheduled'], 'halted': bool(v['halt'])} for k, v in results.items()}}
 from fractions import Fraction as F
 from itertools import product
 from collections import defaultdict, deque
@@ -408,7 +412,7 @@ def replay(packet, submission):
             assert any((not x['at'] or not sum(x['served']) for b in range(period - 3, period) for x in observed[b]))
         else:
             assert set(s['finished']) == set(recorded_requests) and all((not v['jobs'] and (not v['route']) and (not v['aboard']) and (v['relocating'] is None) for v in vstates.values()))
-        return {'served': len(s['finished']), 'scheduled': len(recorded_requests), 'projected_vehicle_offers_evaluated': count, 'route_mode_station_combinations': options, 'P2_certificates': p2_summary, 'halt': s['halt'], 'train_trips_used': len(rail), 'last_passenger_time': s['maximum_completion_time']}
+        return {'served': len(s['finished']), 'scheduled': len(recorded_requests), 'projected_vehicle_offers_evaluated': count, 'route_mode_station_combinations': options, 'P2_certificates': p2_summary, 'halt': s['halt'], 'train_trips_used': len(rail), 'last_passenger_time': str(max(map(F, s['finished'].values())))}
 
     def geo(a, b):
         a1, a2, b1, b2 = map(math.radians, (*a, *b))

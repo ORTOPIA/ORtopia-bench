@@ -254,6 +254,9 @@ def _format(pid, report):
             output[k] = value
         elif isinstance(value, numbers.Real) and math.isfinite(float(value)):
             output[k] = float(value)
+    for key in ('verified_objective_interval',):
+        if key in report:
+            output[key] = report[key]
     return output
 
 

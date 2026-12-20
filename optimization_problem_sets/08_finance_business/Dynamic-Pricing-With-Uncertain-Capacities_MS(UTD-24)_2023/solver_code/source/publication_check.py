@@ -358,7 +358,7 @@ def verify(data, solution):
             expected[firm] += prior[own_kind]*attained
     claimed = solution["expected_profit_per_firm"]
     if set(claimed) != set(FIRMS) or any(exact(claimed[firm]) != expected[firm] for firm in FIRMS):
-        raise ValueError("Incorrect ex-ante profit")
+        return {"passed": False, "category": "invalid_candidate", "reason": "Incorrect ex-ante profit"}
 
     # Only probability coordinates of actual strategic choices and the associated
     # pure-deviation inequalities are counted. Belief bounds and normalization
@@ -377,6 +377,7 @@ def verify(data, solution):
         "strategy_coordinates_count_basis": "One free distribution coordinate per available quote, feasible public history and active firm, plus each first-period firm/type policy",
         "constraint_count_basis": "One full expected-payoff best-response inequality for each available unilateral pure quote at each counted policy",
         "max_deviation_gain": 0,
+        "verified_components": {firm: str(profit) for firm, profit in expected.items()},
     }
 
 

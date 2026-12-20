@@ -117,7 +117,23 @@ def evaluate(d, v, instance, solution, scratch):
     if "prices" in v or "price" in v:
         prices = price_sequence(v, h)
         need(np.all((prices >= low) & (prices <= high)), "Price outside admissible interval")
-        return "Continuous open-loop prices. Sales are censored by on-hand stock.", None, None
+        # For deterministic prices and nonnegative demand, cumulative sales
+        # equal min(initial stock, cumulative demand). Propagate the shock sum.
+        schedule = np.broadcast_to(prices, (h,))
+        tail = np.longdouble(d["shock_tail"])
+        shock = np.array([tail, 1 - 2 * tail, tail], dtype=np.longdouble)
+        mass = np.ones(1, dtype=np.longdouble)
+        demand = previous = revenue = np.longdouble(0)
+        for t, price in enumerate(schedule, 1):
+            mean = d["intercept"] - d["slope"] * price
+            need(mean >= 1 - 1e-12, "Negative demand outside the registered model")
+            demand += np.longdouble(mean)
+            mass = np.convolve(mass, shock)
+            sold = mass @ np.minimum(stock, demand + np.arange(-t, t + 1))
+            revenue += price * (sold - previous)
+            previous = sold
+        need(abs(mass.sum() - 1) < 1e-9, "Demand probability mass changed")
+        return "Open-loop prices and inventory-censored sales", float(revenue), float(revenue)
     check_fields(v, {"policy_file","policy_sha256"})
     support("demand_menu" in d, "Continuous model expects price or prices")
     z = policy_arrays(v, instance, solution)

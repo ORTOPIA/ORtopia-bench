@@ -215,6 +215,13 @@ def measured_objective(report):
             or report.get("check_completed") is False or report.get("official_replay") is False
             or report.get("category") == "model_conflict"):
         return None
+    # Independent cases have no aggregate objective. A single case has
+    # exactly one score, computed by the case verifier from its decisions.
+    details = report.get("details")
+    if isinstance(details, dict) and details.get("passed") is True:
+        cases = details.get("cases")
+        if isinstance(cases, list) and len(cases) == 1 and cases[0].get("passed") is True:
+            return _number(cases[0].get("objective_recomputed"))
     for name in ("objective_recomputed", "recomputed_objective", "objective_original",
                  "original_objective", "objective_exact", "exact_objective",
                  "exact_policy_value", "objective", "value", "objective_value",
@@ -287,7 +294,7 @@ def separate_verdict(report, packet, direction, pid):
             for key in ("objective", "objective_value", "value"):
                 if key not in packet or (key == "objective_value" and isinstance(packet[key], (dict, list))):
                     continue
-                if key == "objective_value" and packet[key] is None and pid == "P0523":
+                if packet[key] is None and key in ("objective", "objective_value"):
                     continue
                 val = _number(packet[key])
                 if val is None or not _consistent(val, score):

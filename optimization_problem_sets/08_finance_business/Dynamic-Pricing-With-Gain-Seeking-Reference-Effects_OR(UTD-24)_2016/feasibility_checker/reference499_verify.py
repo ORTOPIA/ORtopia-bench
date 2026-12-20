@@ -12,12 +12,31 @@ def value(d,prices,transient):
     answer=Q(0)
     for j,t in enumerate(transient):
         p=u*t/DEN;answer+=g**j*max(p*(B-(A+e)*p+e*r) for e in (G,L));r=a*r+(1-a)*p
-    start=r;pp=[t*u/DEN for t in prices];n=len(pp)
-    fixed=(1-a)*sum(p*a**(n-1-j) for j,p in enumerate(pp))/(1-a**n)
-    persistent=fixed;deviation=start-fixed;repeat=g**n
-    for j,p in enumerate(pp):
-        # The discounted sum of max(gain revenue,loss revenue) over repetitions
-        # is at least the maximum of the two discounted infinite affine sums.
-        earnings=[p*(B-(A+e)*p+e*persistent)/(1-repeat)+p*e*deviation/(1-(g*a)**n) for e in (G,L)]
-        answer+=g**(len(transient)+j)*max(earnings);deviation*=a;persistent=a*persistent+(1-a)*p
-    return answer
+    return answer + g**len(transient) * cycle_revenue(
+        [t*u/DEN for t in prices], r, a, g, B, A, G, L)
+
+
+def cycle_revenue(prices, reference, memory, discount, intercept, slope, gain, loss):
+    """Sum the infinite discounted price path, including switches of revenue branch."""
+    n = len(prices)
+    decay, repeat = memory**n, discount**n
+    if not (0 <= memory < 1 and 0 <= discount < 1):
+        raise ValueError("Noncontracting price dynamics")
+    fixed = (1-memory) * sum(p*memory**(n-j-1) for j,p in enumerate(prices)) / (1-decay)
+    deviation = reference - fixed
+    total = Q(0)
+    for j, price in enumerate(prices):
+        # At this phase of cycle k the reference is fixed + deviation*decay**k.
+        # The two affine revenues can cross at most once along this sequence.
+        delta, weight = deviation, discount**j
+        base = price * (intercept - slope*price)
+        gap = fixed - price
+        while gap * (gap + delta) < 0:
+            total += weight * (base + max(gain*(gap+delta), loss*(gap+delta))*price)
+            delta *= decay
+            weight *= repeat
+        total += weight * (base/(1-repeat) + price*max(
+            e*(gap/(1-repeat) + delta/(1-repeat*decay)) for e in (gain, loss)))
+        deviation *= memory
+        fixed = memory*fixed + (1-memory)*price
+    return total

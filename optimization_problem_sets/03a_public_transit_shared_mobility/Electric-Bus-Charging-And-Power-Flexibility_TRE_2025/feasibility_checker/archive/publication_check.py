@@ -48,4 +48,6 @@ def check(instance_path,solution_path):
     checked={name:check_night(d,y,name,y['by_capacity'][name],c) for name in ('individual','shared','unmasked_individual')}
     if checked!=s['cyclic_verified'] or s['objective']!={k:r['attained_economic_value'] for k,r in checked.items()}:
         raise ValueError('Cyclic bounds, signed slack or reported values differ')
-    return {'passed':True,'fleet_size':independent['shared_charging']['fleet_size'],'branch_objectives':s['objective']}
+    costs = {key: row['attained_economic_value'] for key, row in checked.items()}
+    return {'passed': True, 'fleet_size': independent['shared_charging']['fleet_size'],
+            'branch_objectives': costs, 'verified_components': costs}

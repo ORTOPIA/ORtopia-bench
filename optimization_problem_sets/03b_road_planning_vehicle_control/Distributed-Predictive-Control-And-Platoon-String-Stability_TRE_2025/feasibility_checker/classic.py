@@ -69,7 +69,8 @@ def check(pid,instance,solution,scratch):
                         return dict(passed=False,reason='Measured state out of bounds')
                 ep,ev=ep+dt*ev+dt*dt*control/2,ev+dt*control
                 p+=dt*v
-            return dict(passed=True,certified_windows=H,universal_lower=0,feasible_upper=0)
+            return dict(passed=True,certified_windows=H,universal_lower=0,feasible_upper=0,
+                        verified_components={"windows": H, "value_per_window": 0})
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)

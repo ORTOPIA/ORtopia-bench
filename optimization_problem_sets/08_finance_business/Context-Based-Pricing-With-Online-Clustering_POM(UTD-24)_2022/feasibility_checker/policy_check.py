@@ -113,21 +113,25 @@ def policy_arrays(v, instance, solution):
 def evaluate(d, v, instance, solution, scratch):
     import numpy as np
     n, t = d["products"], d["periods"]
+    from scipy.special import expit
+    schedule = None
     if "prices" in v or "price" in v:
         prices = price_sequence(v, n, (t,n))
         low, high = d["price_interval"]
         need(np.all((low<=prices)&(prices<=high)), "Outside the price interval")
-        return "Observable product price schedule. Hidden catalog and customer outcomes excluded.", None, None
-    check_fields(v, {"policy_file","policy_sha256"})
-    support("latent_prior" in d and t==2, "For continuous contexts provide a product price schedule")
-    z = policy_arrays(v, instance, solution)
-    first, terminal = z["first_price_index"], z["next_price_index"]
-    prices = np.asarray(d["prices"])
-    k = len(prices)
-    need(first.shape==(n,) and terminal.shape==(n,k,2,n) and len(z)==2, "Wrong policy dimensions")
-    for a in (first,terminal):
-        need(a.dtype.kind in "iu" and np.all((0<=a)&(a<k)), "Invalid price indices")
-    from scipy.special import expit
+        if "latent_prior" not in d or t != 2:
+            return "Price domain checked without registered catalogs", None, None
+        schedule = np.broadcast_to(prices, (t, n))
+    else:
+        check_fields(v, {"policy_file","policy_sha256"})
+        support("latent_prior" in d and t==2, "For continuous contexts provide a product price schedule")
+        z = policy_arrays(v, instance, solution)
+        first, terminal = z["first_price_index"], z["next_price_index"]
+        prices = np.asarray(d["prices"])
+        k = len(prices)
+        need(first.shape==(n,) and terminal.shape==(n,k,2,n) and len(z)==2, "Wrong policy dimensions")
+        for a in (first,terminal):
+            need(a.dtype.kind in "iu" and np.all((0<=a)&(a<k)), "Invalid price indices")
     rng = np.random.default_rng(d["seed"])
     for _ in range(1000):
         base = rng.permutation(n)%3
@@ -144,6 +148,11 @@ def evaluate(d, v, instance, solution, scratch):
     values = {}
     for world,group in enumerate(groups):
         coef = np.asarray(d["cluster_parameters"])[group]
+        if schedule is not None:
+            values[str(world)] = sum(float(q @ (price * expit(
+                coef[:,0] + coef[:,1]*context[j] + coef[:,2]*price)))
+                for j, price in enumerate(schedule))
+            continue
         def likelihood(j,action):
             return expit(coef[:,0]+coef[:,1]*context[j]+coef[:,2]*prices[action])
         initial = likelihood(0,first)

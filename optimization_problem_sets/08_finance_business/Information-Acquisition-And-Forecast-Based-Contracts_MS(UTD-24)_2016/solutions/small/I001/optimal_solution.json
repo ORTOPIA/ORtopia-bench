@@ -2,11 +2,11 @@
   "benchmark": {
     "type": "optimal",
     "sense": "max",
-    "lower_bound": "9.98595409818153785004",
-    "upper_bound": "9.98595409818153785011",
+    "lower_bound": "9.9859540981815378500622219",
+    "upper_bound": "9.9859540981815378500622220",
     "evidence": {
       "source": "solution.json → objective.global_value_enclosure，certificates.small/P0472",
-      "basis": "全局目标的解析区间 [9.98595409818153785004, 9.98595409818153785011]",
+      "basis": "主设置的全局目标解析区间。",
       "method": "Derivative-sign and moment witnesses enclose all contracts and participating responses."
     },
     "note": "原分数或高精度端点不同，按区间比较。"

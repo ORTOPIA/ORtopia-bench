@@ -55,12 +55,13 @@ def _p0496(d, a, s):
     _check(bins <= d['signals'] and 30 <= bits <= 8192 and (prior < cap < 1) and (4 <= grid <= 512) and (4 <= steps <= 256), 'invalid equilibrium parameters')
     with _inputs(d, a) as root:
         model = Signal(root, d)
-    low, _, _ = economy(d, model, bins, bits)
+    low, _, proof = economy(d, model, bins, bits)
     try:
         curve(model, prior, cap, grid, steps)
     except (ValueError, ZeroDivisionError):
         raise _Invalid('posterior support and mixing bounds were not certified')
-    return _result(low, 'lower_bound')
+    return dict(_result(low, 'lower_bound'),
+                verified_objective_interval=proof['pooled_PBE_profit_interval'])
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):

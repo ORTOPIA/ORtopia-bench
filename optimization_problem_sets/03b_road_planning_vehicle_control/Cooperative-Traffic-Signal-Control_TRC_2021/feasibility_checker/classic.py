@@ -155,7 +155,8 @@ def _traffic_policy(module, data, candidate):
         summary = module.summarize(reproduced)
         for key in ('objective', 'episode_objectives', 'sample_standard_deviation'):
             _equal(saved[key], summary[key], 'scenario/' + key, mismatch=CandidateMismatch)
-    return {'passed': True, 'scenarios_checked': len(scenarios), 'evaluation_episodes_checked': total_episodes, 'scope': 'Supplied policy, every recorded evaluation action, simulated state and flow domains, and empirical objective.'}
+    return {'passed': True, 'objective_recomputed': summary['objective'] if len(scenarios) == 1 else None,
+            'scenarios_checked': len(scenarios), 'evaluation_episodes_checked': total_episodes, 'scope': 'Supplied policy, every recorded evaluation action, simulated state and flow domains, and empirical objective.'}
 
 def check_special(context):
     """Return a newly computed report, or None for other problem families."""

@@ -43,6 +43,13 @@ def check(pid,instance,solution,scratch):
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        if "objective_isolating_interval" in res:
+            # Decimal strings keep the width of the interval-Newton enclosure.
+            pair = json.loads(res["objective_isolating_interval"], parse_float=str)
+            res["verified_objective_interval"] = pair
+        elif "original_objective_bounds" in res:
+            res["verified_objective_interval"] = res["original_objective_bounds"]
     if isinstance(res,bool):
         return {'passed':res}
     return res

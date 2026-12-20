@@ -59,10 +59,11 @@ def _p0498(d, a, s):
         return dict(passed=None, reason='Restore the private simulator parameter in the trusted grader only.')
     with _inputs(d, a) as root:
         try:
-            lo, _, _ = expected(root, d, 17, proof)
+            lo, hi, _ = expected(root, d, 17, proof)
         except ValueError:
             raise _Invalid('a claimed band elimination failed independent projection coverage')
-    return _result(lo, 'lower_bound')
+    return dict(_result(lo, 'lower_bound'),
+                verified_objective_interval=[str(lo), str(hi)])
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):

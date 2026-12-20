@@ -1,5 +1,6 @@
 """Run the independent mathematical verifier for a submitted certificate."""
 import json
+from fractions import Fraction
 from pathlib import Path
 import subprocess
 import sys
@@ -97,7 +98,9 @@ def check_menu(raw,result,continuous_report):
     need(F(result['global_regret_bound'])==loss and F(obj['lower'])==F(J['lower_integer'],unit)-loss and F(obj['upper'])==F(J['upper_integer'],unit),'policy objective and global regret bounds')
     st=result['menu_fit_model']
     need(st['variables']==n+1 and st['linear_constraints']==3*n-1 and st['native_status']=='OPTIMAL','native size')
-    return dict(continuous_report,finite_menu_bands=n,all_rates_checked=True,global_regret_bound=str(loss),meanings='monotone finite menu with common rent envelope; whole real type line covered')
+    return dict(continuous_report, objective_exact=str(a*error/(n*den)),
+                objective_scope='minimize_maximum_absolute_commission_implementation_error',
+                finite_menu_bands=n,all_rates_checked=True,global_regret_bound=str(loss),meanings='monotone finite menu with common rent envelope; whole real type line covered')
 
 
 
@@ -271,6 +274,9 @@ def check_profit_bands(raw, submission, continuum_report):
                 active_commissions=n-zero,zero_commissions=zero,global_finite_optimality_proven=True,
                 verified_policy_scope=PROFIT_BAND_SCOPE,
                 finite_objective=reported,
+                verified_objective_interval=[
+                    str(Fraction(v, 10**PROFIT_BAND_PLACES)) for v in profit_band_bounds(profit)
+                ],
                 continuum_profit_gap_lower=profit_band_bounds(low-profit),
                 continuum_profit_gap_upper=profit_band_bounds(high-profit),
                 continuum_profit_gap_decimal_places=PROFIT_BAND_PLACES,

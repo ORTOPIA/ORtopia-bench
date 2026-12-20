@@ -80,6 +80,12 @@ def _verify(instance, solution, scratch, row, wrapped):
         solution = scratch / "submitted.json"
         solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
     result = verify(instance, solution)
+    # Only the continuous envelope contract uses the whole-line expected profit.
+    if (isinstance(result, dict) and result.get("passed") is True
+            and result.get("source_fixed_whole_real_line") is True
+            and result.get("all_20_input_fields_checked") is True
+            and "finite_menu_bands" not in result and "finite_objective" not in result):
+        result["objective"] = float(result["independent_objective_reference"])
     return result if isinstance(result, dict) else {"passed": result}
 
 

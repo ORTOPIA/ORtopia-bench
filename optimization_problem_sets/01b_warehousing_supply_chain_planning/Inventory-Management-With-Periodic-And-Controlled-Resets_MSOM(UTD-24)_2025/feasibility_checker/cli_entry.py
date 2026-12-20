@@ -106,6 +106,16 @@ def _verify(instance, solution, scratch, row, wrapped):
         solution = scratch / "submitted.json"
         solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
     result = verify(instance, solution)
+    if isinstance(result, dict) and result.get("passed") is True:
+        for check in result.get("checks", ()):
+            if isinstance(check, dict) and "initial_lower_and_upper" in check:
+                from fractions import Fraction
+                lo, hi = map(Fraction, check["initial_lower_and_upper"])
+                if lo == hi:
+                    result.update(objective_exact=str(lo), objective=float(lo))
+                else:
+                    result.update(verified_objective_interval=[str(lo), str(hi)])
+                break
     return result if isinstance(result, dict) else {"passed": result}
 
 

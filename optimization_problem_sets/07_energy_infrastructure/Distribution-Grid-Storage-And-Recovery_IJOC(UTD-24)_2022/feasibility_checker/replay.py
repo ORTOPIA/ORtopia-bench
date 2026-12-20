@@ -225,7 +225,8 @@ def read_candidate(path, pid=None):
 def _replay(pid, module, special, d, arrays, sol):
     if 'local_dispatch' in sol:
         require(set(sol) == {'local_dispatch'}, 'Use one local dispatch or a full history')
-        return dict(module.replay_budget(None, d, dict(arrays), sol), objective_kind='expected_policy_cost_upper_bound')
+        exact = module.policy_cost(d, dict(arrays), sol['local_dispatch'])
+        return dict(passed=True, objective=float(exact), objective_exact=str(exact))
     r = module.verify(d, arrays, sol)
     return r
 
@@ -252,7 +253,7 @@ def _format(pid, report):
         if not math.isfinite(objective):
             return failed(False, 'rejected', 'Nonfinite objective')
     output = dict(passed=True, objective=objective, category='verified')
-    for k in ('objective_kind', 'objective_sense', 'verification_scope', 'bound_type', 'minimum_leaf_reward', 'maximum_leaf_reward', 'mean_leaf_reward_diagnostic', 'candidate_gain_lower', 'max_violation'):
+    for k in ('objective_exact', 'objective_kind', 'objective_sense', 'verification_scope', 'bound_type', 'minimum_leaf_reward', 'maximum_leaf_reward', 'mean_leaf_reward_diagnostic', 'candidate_gain_lower', 'max_violation'):
         value = report.get(k)
         if isinstance(value, str) and len(value) < 128:
             output[k] = value

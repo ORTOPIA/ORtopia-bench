@@ -224,11 +224,23 @@ def read_candidate(path, pid=None):
 
 def _replay(pid, module, special, d, arrays, sol):
     if 'weights' in sol:
-        from reroute_search77 import Model, replay
+        from reroute_search77 import DEN, Model, replay
         require(set(sol) == {'weights', 'multipliers'}, 'Use weights and multipliers together')
         model = Model(d, dict(arrays))
-        r = replay(model, np.zeros(model.q), _exact_cast(sol['weights'], np.dtype('i8')), _exact_cast(sol['multipliers'], np.dtype('f8')))
-        return dict(r, objective_kind='feasible_route_cost_upper_bound')
+        w = _exact_cast(sol['weights'], np.dtype('i8'))
+        m = _exact_cast(sol['multipliers'], np.dtype('f8'))
+        replay(model, np.zeros(model.q), w, m)
+        # Lift normalized route weights and box multipliers to the original
+        # conic formulation. Score its decision, not a rounded interval end.
+        n, h = model.n, model.h
+        x = w.astype(float) / DEN
+        u1, u2 = m[:n], m[n:2*n]
+        v1, v2 = m[2*n:2*n+h], m[2*n+h:2*n+2*h]
+        y = (model.A.T @ x.ravel() - model.D.T @ (u1 - u2)
+             - model.S[:-1].T @ (v1 - v2) - model.S[-1] * m[-1])
+        full = dict(shares=x.reshape(*arrays['mean'].shape, -1), u1=u1, u2=u2,
+                    v1=v1, v2=v2, u3=m[-1:], y=y, norm=np.array([np.linalg.norm(y)]))
+        return module.verify(d, arrays, full)
     r = module.verify(d, arrays, sol)
     return r
 

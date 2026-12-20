@@ -4,16 +4,16 @@
     "sense": "max",
     "lower_bound": {
       "0": 162.097,
-      "1": 182.065
+      "1": 184.2467690796657
     },
     "upper_bound": {
       "0": 175.76,
       "1": 196.625
     },
-    "display": "0 [162.097, 175.76]，1 [182.065, 196.625]",
+    "display": "0 [162.097, 175.76]，1 [184.2467690796657, 196.625]",
     "evidence": {
       "source": "components",
       "basis": "按各分量的上下界比较。"
     }
   },
-  "instance_sha256":"37b22dcc97106abaf5ec0f2c438df058f2e7c1fcec36dabaa130a49a277b5b5e","sense":"max","components":{"0":{"lower_bound":162.097,"upper_bound":175.76},"1":{"lower_bound":182.065,"upper_bound":196.625}}}
+  "instance_sha256":"37b22dcc97106abaf5ec0f2c438df058f2e7c1fcec36dabaa130a49a277b5b5e","sense":"max","components":{"0":{"lower_bound":162.097,"upper_bound":175.76},"1":{"lower_bound":184.2467690796657,"upper_bound":196.625}}}

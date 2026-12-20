@@ -3,10 +3,10 @@
     "type": "bounds",
     "sense": "min",
     "lower_bound": "487.21499744279595",
-    "upper_bound": "488.15366199595985",
+    "upper_bound": "488.1536264103436",
     "evidence": {
-      "source": "bounds.csv P0523 下界、上界",
-      "basis": "cash-interval-BB，双侧界。证书 bound-2bfb17abb9d7.json。"
+      "source": "bounds.csv P0523, feasibility_checker",
+      "basis": "原始下界与同一实例的可行目标值。"
     }
   },
-  "problem_id":"P0523","instance_id":"P0523-AYUDHYA-NETWORK-ROLLING-BANDS-v2","instance_sha256":"b64c689c1a7ca066b4fd4f6b5c553f1537dfb7bd46f777b116709c001e661fe1","sense":"min","lower_bound":487.21499744279595,"upper_bound":488.15366199595985}
+  "problem_id":"P0523","instance_id":"P0523-AYUDHYA-NETWORK-ROLLING-BANDS-v2","instance_sha256":"b64c689c1a7ca066b4fd4f6b5c553f1537dfb7bd46f777b116709c001e661fe1","sense":"min","lower_bound":487.21499744279595,"upper_bound":488.1536264103436}

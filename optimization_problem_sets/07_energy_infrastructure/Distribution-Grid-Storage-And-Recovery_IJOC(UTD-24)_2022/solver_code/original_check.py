@@ -48,10 +48,10 @@ def check(data, values=None, objective=None, tolerance=1e-6):
         witness['nodes'][h]=w
     actual=sum(len(x) for x in values.values())
     if expected_coordinates!=actual:raise ValueError(f'Coordinate coverage mismatch {actual} vs {expected_coordinates}')
-    rows=check_rows(d,witness,tolerance)
+    rows,total=check_rows(d,witness,tolerance,return_objective=True)
     maxima={f:max([0.]+[v[0] for v in rs.values()]) for f,rs in rows.items()}
     maxima['root_initial_inventory']=max(root_initial.values(),default=0.)
-    return {'passed':all(x<=tolerance for x in maxima.values()),'absolute_tolerance':tolerance,
+    return {'passed':all(x<=tolerance for x in maxima.values()),'absolute_tolerance':tolerance,'objective_recomputed':total,
       'max_violations':maxima,'row_counts':{f:len(rs) for f,rs in rows.items()},'variables_checked':actual,
       'recursive_cost_and_occupancy_checked':True}
 

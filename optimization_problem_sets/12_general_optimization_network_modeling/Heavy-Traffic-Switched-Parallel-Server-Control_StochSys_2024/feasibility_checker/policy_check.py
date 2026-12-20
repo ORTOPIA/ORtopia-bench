@@ -88,9 +88,23 @@ def public_check(instance, solution, row, scratch):
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
                     verification_scope=scope, objective_verified=False)
-    return dict(passed=True, feasible=True, state="verified", check_completed=True,
+    result = dict(passed=True, feasible=True, state="verified", check_completed=True,
                 verification_scope=scope, objective_verified=value is not None,
                 objective_value=objective, evaluation=value)
+    receipt = scratch / "base_reference.json"
+    if receipt.is_file():
+        cert = json.loads(receipt.read_bytes())
+        check = cert["independent_verification"]
+        need(check["passed"] is True and not check["issues"], "Unverified physical certificate")
+        e = cert["primary_proposal"]["evidence"]
+        # Select the certificate for the submitted assignment, including the nonpreferred order.
+        order = v["server_for_each_class_zero_based"]
+        key = "dedicated_" + "".join(map(str, order)) + "_upper"
+        upper = e["bound_enclosures"][key][1]
+        result["verified_objective_interval"] = [check["lower_bound"], upper]
+    else:
+        result["scoring_requires_private_input"] = True
+    return result
 
 def evaluate(d, v, instance, solution, scratch):
     check_fields(v, {"kind", "server_for_each_class_zero_based"}, {"rule"})

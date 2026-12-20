@@ -121,7 +121,7 @@ def _number(x):
             if type(n) is not int or type(d) is not int:
                 return None
             q = Fraction(n, d)
-        elif isinstance(x, str) and len(x) <= 200:
+        elif isinstance(x, str) and len(x) <= 4096:
             if not re.fullmatch(r"[+-]?(?:\d+/[1-9]\d*|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d{1,3})?)", x.strip()):
                 return None
             q = Fraction(x)

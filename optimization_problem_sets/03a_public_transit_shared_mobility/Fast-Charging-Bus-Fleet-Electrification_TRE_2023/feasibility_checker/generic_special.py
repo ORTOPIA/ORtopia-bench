@@ -95,20 +95,33 @@ def _budget(ctx, data, result):
         if not isinstance(branch['decisions'], dict):
             raise AlignmentError('Budget branch decisions must be a named object, not an array of pairs.')
         values = dict(branch['decisions'])
-        model = _capture(module._solve_budget, data, i)
-        try:
+        def audit(model):
             check = _audit(ctx, model, values, branch['objective_value'])
             if i == 0 and 'decisions' in result:
                 primary = align_variable_values(ctx, [v.VarName for v in model.getVars()], result['decisions'], 'primary.decisions')
                 if primary != values:
                     raise ValueError('Top-level primary decisions disagree with budget branch zero')
-        finally:
-            model.dispose()
+            return check
+
+        if 'charging_options' in data:
+            # The catalogue in the unexpanded input omits the optional stops.
+            # Both submission encodings must pass the same full charging model.
+            if data.get('charging_option_layout') != 'mandatory-stop-subsets-v1':
+                raise ValueError('Unknown charging option layout')
+            import charging_options
+            check = charging_options.options_model(data, module, None, audit=audit, budget_index=i)
+        else:
+            model = _capture(module._solve_budget, data, i)
+            try:
+                check = audit(model)
+            finally:
+                model.dispose()
         checks.append({'budget_index': i, **check})
     if 'primary_budget_index' in result and result['primary_budget_index'] != 0:
         raise ValueError('Primary budget index must be zero')
     return {'passed': all(x['passed'] for x in checks), 'complete_for_current_tex': True,
             'method': 'each_budget_full_current_model_replay', 'branches': checks,
+            'objective_recomputed': checks[0]['objective_recomputed'],
             'optimization_performed': False}
 
 

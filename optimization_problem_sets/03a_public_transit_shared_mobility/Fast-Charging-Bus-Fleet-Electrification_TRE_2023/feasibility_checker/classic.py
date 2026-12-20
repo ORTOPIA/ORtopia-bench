@@ -151,7 +151,14 @@ def check(pid, instance, solution, scratch):
     if flow_report is not None:
         report = flow_report
     elif data.get('charging_option_layout') == 'mandatory-stop-subsets-v1' and 'charging_plan' in candidate and (not ctx['name_map']):
-        report = load_module(WORK / 'charging_options.py').check_charging_options(data, candidate)
+        if 'budget_branches' in candidate or 'decisions' in candidate:
+            raise ProtocolError('Submit either a charging plan or budget branches')
+        values = json.loads(candidate['charging_plan'], parse_constant=reject_constant,
+                            object_pairs_hook=reject_duplicate_pairs)
+        ctx['candidate'] = {'budget_branches': [dict(budget_index=0, decisions=values,
+                                                     objective_value=candidate['objective'])]}
+        import generic_special
+        report = generic_special.check_multi(ctx)
     else:
         ctx['candidate'] = candidate
         import generic_special

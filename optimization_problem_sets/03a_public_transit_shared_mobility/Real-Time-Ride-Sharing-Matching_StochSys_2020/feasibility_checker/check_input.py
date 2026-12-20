@@ -372,6 +372,54 @@ def route_check(pid, route, tier, instance, solution, scratch, info, packet, arr
     return cli_entry.check(pid, instance, solution, scratch)
 
 
+def compare_policy(result, packet, tier, cases, fingerprint, registered):
+    """Compare a checked policy only against the matching registered case."""
+    rewards = result.pop("_leaf_rewards", None)
+    if result.get("passed") is not True or tier not in ("small", "medium", "large"):
+        return
+    case, _, published_hash, archive_hash = cases[tier]
+    folder = Path(__file__).resolve().parents[1] / "solutions" / tier / case
+    if tier in ("small", "medium"):
+        source = folder / "optimal_solution.json"
+        if fingerprint != published_hash or not source.is_file():
+            return
+        reference = read(source)
+        if (reference.get("instance_sha256") != fingerprint or
+                reference.get("benchmark", {}).get("type") != "optimal"):
+            return
+        # Equality to the proved policy suffices. A different policy need
+        # not be suboptimal and receives no optimality verdict here.
+        policy = packet.get("policy")
+        if packet.get("schema_version") == "benchmark.template.v1":
+            policy = packet["decisions"].get("policy")
+        expected = reference.get("policy")
+        if (isinstance(expected, dict) and expected and
+                json.dumps(policy, sort_keys=True) == json.dumps(expected, sort_keys=True)):
+            result.update(verified_policy_match=True, optimality_checked=True, optimality_passed=True,
+                          optimality_scope="pathwise_policy")
+        return
+    source = folder / "bounds.json"
+    if rewards is None or fingerprint != registered[0] or not source.is_file():
+        return
+    reference = read(source)
+    if (reference.get("instance_sha256") != published_hash or
+            reference.get("array_sha256") != archive_hash or
+            reference.get("objective_sense") != "pathwise_vector"):
+        return
+    import numpy as np
+    upper = np.asarray(reference["upper_bound"])
+    if (upper.shape != rewards.shape or upper.ndim != 1 or not upper.size or
+            upper.dtype.kind not in "iuf" or not np.isfinite(upper).all() or
+            np.any(upper < 0) or np.any(rewards > upper) or np.any(rewards < 0)):
+        result["model_conflict"] = True
+        return
+    # Compare aligned leaves. When both rewards are zero, their gap is zero.
+    delta = upper.astype(float) - rewards
+    ratios = np.divide(delta, upper, out=np.zeros_like(delta), where=upper != 0)
+    result.update(pathwise_verified=True, pathwise_leaf_count=int(upper.size),
+                  pathwise_gap_max=float(ratios.max()))
+
+
 def check(args, pid, cases, registered, route, instance, solution, scratch, state):
     os.environ.pop("ORTOPIA_OFFICIAL_DIR", None)
     os.environ.pop("ORTOPIA_STRICT", None)
@@ -527,6 +575,7 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
     if result["passed"] is None:
         result["check_completed"] = False
         result.setdefault("category",result.get("state","incomplete"))
+    compare_policy(result, packet, tier, cases, fingerprint, registered)
     return separate_verdict(result, packet, direction, pid)
 
 

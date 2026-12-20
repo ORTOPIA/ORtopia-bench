@@ -250,6 +250,8 @@ def _format(pid, report):
         if not math.isfinite(objective):
             return failed(False, 'rejected', 'Nonfinite objective')
     output = dict(passed=True, objective=objective, category='verified')
+    if '_leaf_rewards' in report:
+        output['_leaf_rewards'] = report['_leaf_rewards']
     for k in ('objective_kind', 'objective_sense', 'verification_scope', 'bound_type', 'minimum_leaf_reward', 'maximum_leaf_reward', 'mean_leaf_reward_diagnostic', 'candidate_gain_lower', 'max_violation'):
         value = report.get(k)
         if isinstance(value, str) and len(value) < 128:

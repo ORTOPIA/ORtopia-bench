@@ -123,7 +123,9 @@ def evaluate(case, solution, case_id, checks):
         row_values.append(row)
     gain = max(upper[s] - attained[s] for s in prior)
     require(gain == 0, 'Profitable type-conditional deviation')
-    return dict(passed=True,max_deviation_gain=0)
+    return dict(passed=True, max_deviation_gain=0, verified_components={
+        "ex_ante_per_firm": str(sum(prior[t] * attained[t] for t in prior)),
+        "constrained": str(attained["c"]), "unconstrained": str(attained["u"])})
 
 def verify(data, solution):
     """Exhaustive exact replay of submitted strategies, no use of closed-form prices or probabilities."""
@@ -231,4 +233,5 @@ def verify(data, solution):
         "strategy_coordinates_count_basis": "One free distribution coordinate per available quote, feasible public history and active firm, plus each first-period firm/type policy",
         "constraint_count_basis": "One full expected-payoff best-response inequality for each available unilateral pure quote at each counted policy",
         "max_deviation_gain": 0,
+        "verified_components": {firm: str(profit) for firm, profit in expected.items()},
     }

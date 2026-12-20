@@ -50,6 +50,13 @@ def check(pid,instance,solution,scratch):
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        for check in res.get("checks", ()):
+            if isinstance(check, dict) and "typewise_attained_and_upper" in check:
+                values = check["typewise_attained_and_upper"]
+                res["verified_components"] = {"ex_ante_per_firm": check["per_firm_ex_ante_interval"][0],
+                                              "constrained": values["c"][0], "unconstrained": values["u"][0]}
+                break
     if isinstance(res,bool):
         return {'passed':res}
     return res

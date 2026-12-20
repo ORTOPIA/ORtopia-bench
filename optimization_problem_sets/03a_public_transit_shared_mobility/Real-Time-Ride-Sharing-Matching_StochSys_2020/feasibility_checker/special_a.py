@@ -29,7 +29,7 @@ def _paths(d, a, sol):
         if 'lower_by_leaf' in sol and (not np.array_equal(_array(sol, 'lower_by_leaf', rewards.shape), rewards)):
             raise ValueError('lower_by_leaf disagrees with replay')
         detail = audit_shared_policy(d, a, params, actions, rewards)
-    return dict(passed=True, objective=None, objective_sense='pathwise_vector', minimum_leaf_reward=int(rewards.min()), maximum_leaf_reward=int(rewards.max()), mean_leaf_reward_diagnostic=float(rewards.mean()), **detail)
+    return dict(passed=True, objective=None, _leaf_rewards=rewards, objective_sense='pathwise_vector', minimum_leaf_reward=int(rewards.min()), maximum_leaf_reward=int(rewards.max()), mean_leaf_reward_diagnostic=float(rewards.mean()), **detail)
 
 def _grade(pid, d, a, sol):
     return _paths(d, a, sol)

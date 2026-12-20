@@ -64,6 +64,10 @@ def check(pid,instance,solution,scratch):
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        days = res.get("strategic_and_operational_checks", res.get("checks"))
+        if days and all(isinstance(row, dict) and "objective" in row for row in days):
+            res["verified_components"] = [row["objective"] for row in days]
     if isinstance(res,bool):
         return {'passed':res}
     return res

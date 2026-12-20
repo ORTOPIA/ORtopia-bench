@@ -67,9 +67,13 @@ def check(instance_path,solution_path):
             norm=squared_allocation_norm(u,count)
             if str(s.get('status','')).upper()=='OPTIMAL' and norm!=F(1,count):return False
             expected=real['numerical']['vertex_cost']*float(norm)**(float(case['m'])/2)
-            return 'objective_value' not in s or (type(s['objective_value']) in (int,float) and
+            valid = 'objective_value' not in s or (type(s['objective_value']) in (int,float) and
                 math.isfinite(s['objective_value']) and math.isclose(s['objective_value'],expected,rel_tol=1e-10,abs_tol=0))
+            return dict(passed=True, objective_recomputed=expected) if valid else False
         if real['status']!='optimal' or u['kind']!='constant' or len(u['u_exact'])!=count or any(F(str(z))!=F(1,count) for z in u['u_exact']):return False
-        return 'objective_value' not in s or math.isclose(s['objective_value'],real['numerical']['objective'],rel_tol=1e-10,abs_tol=1e-12)
+        value = real['numerical']['objective']
+        if 'objective_value' in s and not math.isclose(s['objective_value'],value,rel_tol=1e-10,abs_tol=1e-12):
+            return False
+        return dict(passed=True, objective_recomputed=value)
     except (AssertionError,KeyError,TypeError,ValueError,IndexError,ArithmeticError,OSError,AttributeError):
         return False

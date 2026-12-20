@@ -46,5 +46,8 @@ def check(instance_path,solution_path):
     if not (Fraction(lo)==Fraction(s['objective']['lower'])<=Fraction(s['objective']['upper'])==Fraction(hi)
             and Fraction(s['absolute_gap_upper'])==Fraction(hi)-Fraction(lo)):
         raise ValueError('Invalid global value interval')
-    return {'passed':True,'global_lower':lo,'global_upper':hi,'absolute_gap_upper':s['absolute_gap_upper']}
+    achieved = ([checked['policy_lower'],checked['policy_upper']]
+                if s['policy']['format']=='feedback-npz'
+                else [checked['greedy_policy_value_lower'],checked['optimal_value_upper']])
+    return {'passed':True,'verified_objective_interval':achieved,'global_lower':lo,'global_upper':hi,'absolute_gap_upper':s['absolute_gap_upper']}
 

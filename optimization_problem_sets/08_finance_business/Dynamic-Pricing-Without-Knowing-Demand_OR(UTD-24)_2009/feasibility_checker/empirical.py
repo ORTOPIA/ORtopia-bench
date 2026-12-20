@@ -53,4 +53,5 @@ def check(pid, instance, solution, scratch):
     return {"passed": True, "category": "verified", "scope": "Fixed low-price policy and a Poisson regret upper bound. The value is the bound.",
             "optimality_checked": False, "value": score,
             "feasibility_passed": True,
-            "objective_kind": "policy_upper_bound", "objective_verified": False}
+            "objective_kind": "policy_upper_bound", "objective_verified": False,
+            "verified_objective_interval": [None, str(value)]}

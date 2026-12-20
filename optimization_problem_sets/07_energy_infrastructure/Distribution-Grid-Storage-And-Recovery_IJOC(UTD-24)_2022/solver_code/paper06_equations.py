@@ -5,7 +5,7 @@ from collections import defaultdict
 from row_values import equation, interval, paper06_line, paper06_storage
 
 
-def check_rows(data, witness, tolerance=1e-6):
+def check_rows(data, witness, tolerance=1e-6, *, return_objective=False):
     """Numerically keyed networks, all listed children and one state per node-period."""
     families=("balance","ac_limits_and_drop","ramp_and_generation","storage_and_efficiency",
               "state_inheritance","outage_and_recovery","probability_and_terminal_cost")
@@ -167,4 +167,4 @@ def check_rows(data, witness, tolerance=1e-6):
     record("probability_and_terminal_cost","Bellman objective",equation(investment_cost+future[root],total))
     if "objective" in witness:
         record("probability_and_terminal_cost","reported objective",equation(witness["objective"],total))
-    return rows
+    return (rows, total) if return_objective else rows

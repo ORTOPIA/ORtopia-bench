@@ -75,11 +75,13 @@ def check(pid,instance,solution,scratch):
                     if [Fraction(repr(float(q))) for q in row]!=shown:
                         return dict(passed=False,reason='Action differs from exact market response')
             verifier.shared(model,y,x,v,'equilibrium')
+            profits = []
             for i in range(model.m):
                 profit,upper,_=verifier.firm_values(model,y,v,i)
+                profits.append(str(profit))
                 if profit!=upper:
                     return dict(passed=False,reason='Profitable unilateral deviation')
-            return dict(passed=True,scope='Rational market clearing, shared constraints and all manufacturer best responses')
+            return dict(passed=True,verified_components=profits,scope='Rational market clearing, shared constraints and all manufacturer best responses')
     candidate = SubmittedDocument(submitted)
     res=publication_check.check(instance,candidate)
     if isinstance(res,bool):

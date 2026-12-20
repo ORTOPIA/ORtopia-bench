@@ -88,5 +88,6 @@ def verify(path, row):
     require(global_upper == capacity * limit and gap == global_upper - lower,
             "Incorrect all-policy upper bound or global gap")
     return {"passed": True, "scope": "constant price until stockout, power demand",
+            "verified_objective_interval": [str(lo), str(hi)],
             "global_lower": str(lower), "policy_upper": str(policy_upper),
             "global_upper": str(global_upper), "absolute_gap_upper": str(gap)}

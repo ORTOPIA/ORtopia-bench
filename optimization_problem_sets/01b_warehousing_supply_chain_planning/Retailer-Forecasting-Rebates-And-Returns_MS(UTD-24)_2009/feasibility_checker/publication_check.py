@@ -77,4 +77,9 @@ def check(instance_path, solution_path):
             report = json.load(stream)
         if result.returncode and report.get("passed") is True:
             return {"passed": False, "error": "The verifier did not complete successfully"}
+        if report.get("passed") is True:
+            for check in report.get("checks", []):
+                if "selected_profit" in check:
+                    report["objective_exact"] = check["selected_profit"]
+                    break
         return report

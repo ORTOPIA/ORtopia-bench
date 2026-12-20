@@ -122,11 +122,31 @@ def policy_arrays(v, instance, solution):
 def evaluate(d, v, instance, solution, scratch):
     import numpy as np
     s,c,t = (d[k] for k in ("S","C","T"))
+    # Recover the evaluation parameter from the registered generator only
+    # when every observable coefficient and the design agree.
+    import runpy
+    inputs = Path(__file__).resolve().parents[1] / "solver_code" / "methods" / "inputs.py"
+    data = runpy.run_path(str(inputs))["generate"](d["id"])
+    beta = data.pop("evaluation_only_beta")
+    if data != d:
+        beta = None
     if "prices" in v or "price" in v:
         prices = price_sequence(v, s*t)
         low, high = d["price_bounds"]
         need(np.all((prices>=low)&(prices<=high)), "Price outside admissible interval")
-        return "Nonanticipating posted prices, sales cease at stockout. Private revenue excluded.", None, None
+        if beta is None:
+            return "Price domain verified without evaluation inputs", None, None
+        revenue = 0.0
+        for j, price in enumerate(np.broadcast_to(prices, (s*t,))):
+            if j % s == 0:
+                mass = np.zeros(c + 1)
+                mass[c] = 1
+            prob = 1 / (1 + math.exp(-beta[0] - beta[1] * price))
+            sales = mass[1:] * prob
+            revenue += float(price * sales.sum())
+            mass[1:] -= sales
+            mass[:-1] += sales
+        return "Posted prices with stock resets and logit sales", revenue, revenue
     check_fields(v, {"policy_file","policy_sha256","public_prices"}, {"key_encoding"})
     support("prices" in d["design"] and s*t < 32, "For a continuous prior, provide an observable price schedule")
     need(v["public_prices"] == d["design"]["prices"], "Price design mismatch")
@@ -149,4 +169,28 @@ def evaluate(d, v, instance, solution, scratch):
                     for outcome in (0,1):
                         nxt.add((c if reset else stock-outcome,code+32**(2*a+outcome)))
         states = nxt
-    return "All public history states, prices and stock resets. Private revenue excluded.", None, None
+    if beta is None:
+        return "Policy domain verified without evaluation inputs", None, None
+    # Each visited state was checked above, including histories absent from
+    # the induced distribution. Stop feedback until the next stock reset.
+    mass = {(c, 0): 1.0}
+    revenue = 0.0
+    for j in range(s*t):
+        reset = (j + 1) % s == 0
+        keys, acts = z[f"keys_{j:03}"], z[f"actions_{j:03}"]
+        nxt = {}
+        for (stock, code), weight in mass.items():
+            if not stock:
+                key = (c if reset else 0, code)
+                nxt[key] = nxt.get(key, 0.0) + weight
+                continue
+            action = int(acts[np.searchsorted(keys, stock*32**4 + code)])
+            price = v["public_prices"][action]
+            prob = 1 / (1 + math.exp(-beta[0] - beta[1] * price))
+            revenue += weight * prob * price
+            for sale, chance in enumerate((1 - prob, prob)):
+                key = (c if reset else stock - sale, code + 32**(2*action + sale))
+                nxt[key] = nxt.get(key, 0.0) + weight * chance
+        mass = nxt
+    need(abs(sum(mass.values()) - 1) < 1e-9, "Sales probability mass changed")
+    return "Prices, reachable histories and seasonal stock resets", revenue, revenue

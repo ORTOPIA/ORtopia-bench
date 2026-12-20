@@ -36,6 +36,7 @@ def check(instance_path,solution_path):
         raise ValueError('Unexpected policy or instance')
     if set(s['trajectories'])!={f'sign{k}_w{w}' for k in (1,-1) for w in (0,1)}:
         raise ValueError('All four printed source branches are required')
+    components={}
     for sign in (1,-1):
         for w in (0,1):
             key=f'sign{sign}_w{w}'
@@ -46,7 +47,9 @@ def check(instance_path,solution_path):
             expected={'complete':checked['completed'],'served':trace['served_original'],'ordinary':trace['scheduled_original'],
                 'physical_rides':checked['rides_checked'],'trains':len(trace['train_segments']),
                 'relocation_calls':len(trace['relocations']),'last_arrival':trace['maximum_completion_time'],'halt':trace['halt']}
-            if s['sources'][key]!=expected or s['objective'][key]!=[v.get('objective') for v in checked['verified_relocations']]:
-                raise ValueError('Policy summary or P2 objective does not match the full event replay')
-    return {'passed':True,'branches':s['sources']}
+            components[key]=[v.get('objective') for v in checked['verified_relocations']]
+            if s['sources'][key]!=expected or s['objective'][key]!=components[key]:
+                return dict(passed=False, category='invalid_candidate',
+                            reason='Policy summary or P2 objective does not match the full event replay')
+    return {'passed':True,'branches':s['sources'],'verified_components':components}
 

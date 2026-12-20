@@ -27,7 +27,8 @@ def check(pid, instance, solution, scratch):
     return {"passed": True, "category": "verified", "scope": "empirical primal constraints",
             "optimality_checked": False, "value": score,
             "feasibility_passed": True,
-            "objective_kind": "policy_lower_bound", "objective_verified": False}
+            "objective_kind": "discounted_revenue", "objective_verified": True,
+            "objective_exact": str(value)}
 
 
 from fractions import Fraction as F
@@ -57,4 +58,7 @@ def evaluate(c, s):
         r = (r + y) / 2
     if 'value' in s:
         assert total <= F(s['value']) <= total + g ** 400 * cap
-    return total
+    from reference499_verify import cycle_revenue
+    exact = cycle_revenue(offers, p, F(1, 2), g, b, a, a/2, a/8)
+    assert total <= exact <= total + g**400 * cap
+    return exact

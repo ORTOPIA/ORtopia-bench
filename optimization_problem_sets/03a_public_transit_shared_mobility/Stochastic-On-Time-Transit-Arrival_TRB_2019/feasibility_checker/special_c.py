@@ -32,7 +32,7 @@ def _result(value, kind):
     return dict(passed=True, objective=x, objective_kind=kind)
 
 def _p0503(d, a, s):
-    from transit503_verify import replay_policy, S
+    from transit503_verify import replay_policy, stationary_probability, S
     step = F(*map(int, _ints(s, 'step', (2,), 1, 2 ** 31 - 1)))
     bins = math.ceil(F(d['deadline_numerator'], d['deadline_denominator']) / step)
     _check(step <= 2 and bins <= 1024, 'step outside replay grid range')
@@ -43,7 +43,15 @@ def _p0503(d, a, s):
         policy[i] = _ints(s, name, shape, 1 - i, limit)
     if 'outbound' in a:
         _check(not np.any((policy[0]&16)[a['outbound'][:,4]<0]),'Return service unavailable at this station')
-    return _result(F(replay_policy(d, dict(a), step, policy), S), 'lower_bound')
+    arrays = dict(a)
+    lower = F(replay_policy(d, arrays, step, policy), S)
+    exact = stationary_probability(d, arrays, policy)
+    if exact is not None:
+        _check(lower <= exact <= 1, 'Probability inconsistent with grid replay')
+        return dict(passed=True, objective=float(exact), objective_exact=str(exact),
+                    objective_kind='on_time_probability')
+    return dict(_result(lower, 'lower_bound'),
+                verified_objective_interval=[str(lower), None])
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):

@@ -484,7 +484,7 @@ def verify_compact_market(data,solution):
             if right is not None:peak=min(right,peak)
             if peak*(alpha-cost-(peak+rivals)/weight)>profits[i]:raise ValueError("A manufacturer has a profitable unilateral deviation")
     if solution.get("dimensions")!={"variables":n+len(y)+1,"constraints_lower_bound":2*n+1}:raise ValueError("Incorrect equilibrium dimension")
-    return dict(check="Each retailer optimality condition and complementarity product, market clearing, and every producer's deviation profit",retailers=n,manufacturers=len(y))
+    return dict(check="Each retailer optimality condition and complementarity product, market clearing, and every producer's deviation profit",retailers=n,manufacturers=len(y),profits=list(map(str, profits)))
 
 
 def verify_documents(instance, solution_doc):
@@ -503,10 +503,14 @@ def verify_documents(instance, solution_doc):
         with solution_doc.open(encoding='utf-8') as source:
             solution = json.load(source, **JSON_OPTIONS)
         if 'compact_diagonal_market' in data:
-            report['checks'].append(verify_compact_market(data,solution))
+            result = verify_compact_market(data,solution)
+            report['checks'].append(result)
+            report['verified_components'] = result['profits']
         else:
             model = Instance(data,len(raw),report['checks'])
             verify(model,solution,report['checks'])
+            report['verified_components'] = [str(row['profit']) for row in report['checks']
+                                             if 'manufacturer' in row and 'attained_profit' in row]
         report['passed'] = True
     except (OSError, ValueError, KeyError, IndexError, TypeError, ArithmeticError, RecursionError) as error:
         report['checks'].append({'check': 'verification failed', 'error': str(error)})

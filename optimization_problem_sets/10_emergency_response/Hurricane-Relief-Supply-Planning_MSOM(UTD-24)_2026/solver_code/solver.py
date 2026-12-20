@@ -135,10 +135,30 @@ def check_solution(data, solution, tolerance=1e-5):
                 add(domain, f"z_binary[{node},{ell}]", max(-activation, activation-1, abs(activation-round(activation))))
                 if not is_root:
                     add("10f", f"persistent_activation[{node},{ell}]", value("z_nℓ", parent[node], ell)-activation)
+        # Accumulate the expected cost over every node, including the root.
+        probability = {root: 1.0}
+        costs = []
+        for node in nodes:
+            if node != root:
+                prev = parent[node]
+                probability[node] = probability[prev] * float(_dig(data["bar_p"], [prev, node], "bar_p"))
+            q = data["q_rj"] if node == root else _lookup(data["q_nj"], node, "q_nj")
+            f = data["f_rij"] if node == root else _lookup(data["f_nij"], node, "f_nij")
+            terms = [float(_lookup(data["g_j"], j, "g_j")) * value("x_nj^I", node, j) for j in centers]
+            terms.extend(float(_lookup(q, j, "q")) * value("v_j", node, j) for j in centers)
+            terms.extend(float(_dig(f, [i, j], "f")) * value("y_ij", node, i, j)
+                         for i in shelters for j in centers)
+            terms.extend(float(_lookup(data["b_i"], i, "b_i")) * value("w_i", node, i) for i in shelters)
+            terms.extend(float(_lookup(data["c_ℓ"], ell, "c_ℓ")) * value("z_nℓ", node, ell)
+                         for ell in modalities)
+            costs.append(probability[node] * math.fsum(terms))
+        objective = math.fsum(costs)
+        if not math.isfinite(objective):
+            raise ValueError("Nonfinite expected cost")
     except (KeyError, TypeError, ValueError, OverflowError) as exc:
         return {"passed": False, "scope": "all_HDR_constraints", "error": str(exc), "groups": groups, "failures": failures}
     return {"passed": not failures, "scope": "all_HDR_constraints", "tolerance": tolerance,
-            "groups": groups, "checked_constraint_groups": len(groups), "failures": failures,
+            "objective_recomputed": objective, "groups": groups, "checked_constraint_groups": len(groups), "failures": failures,
             "maximum_violation": max(g["maximum_violation"] for g in groups.values())}
 
 

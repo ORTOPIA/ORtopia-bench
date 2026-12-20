@@ -40,7 +40,11 @@ def _p0499(d, a, s):
     from reference499_verify import value
     cycle = _vector(s, 'cycle', 1, 80, 0, 1 << 20)
     prefix = _vector(s, 'prefix', 0, 160, 0, 1 << 20) if 'prefix' in s else []
-    return _result(value(d, cycle, prefix), 'lower_bound')
+    revenue = value(d, cycle, prefix)
+    report = dict(passed=True, objective=float(revenue), objective_kind='discounted_revenue')
+    if max(revenue.numerator.bit_length(), revenue.denominator.bit_length()) < 13000:
+        report['objective_exact'] = str(revenue)
+    return report
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):

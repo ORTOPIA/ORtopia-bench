@@ -20,7 +20,8 @@ def check(pid, instance, solution, scratch):
         if hashlib.sha256(raw).hexdigest() != '0a15922590942421d16a038d7251b724' + '87e7035e6ff1c88d02615c109f420287':
             return {'passed': None, 'reason': 'Unrecognized registered retailer data'}
         model['_shops'] = json.loads(raw)
-        value = verify(model, decisions)
+        holdings = {}
+        value = verify(model, decisions, holdings)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError('Nonfinite objective')
@@ -28,11 +29,11 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'retailer complementarity and manufacturer best responses, with aggregate profit in USD', 'optimality_checked': False, 'aggregate_profit_usd': score}
+    return {'passed': True, 'category': 'verified', 'scope': 'retailer complementarity and manufacturer best responses, with aggregate profit in USD', 'optimality_checked': False, 'aggregate_profit_usd': score, 'verified_components': holdings}
 from collections import Counter
 from fractions import Fraction as R
 
-def verify(i, d):
+def verify(i, d, components=None):
     shops = i['_shops']
     s = d['products']
     eta = R(i['eta'])
@@ -109,4 +110,6 @@ def verify(i, d):
         for h, y in Y.items():
             assert best[h] == (v - c[h]) * y, (k, h, float(best[h] - (v - c[h]) * y))
             holdings[h] += best[h]
+    if components is not None:
+        components.update({firm: str(profit) for firm, profit in holdings.items()})
     return sum(holdings.values()) / 100

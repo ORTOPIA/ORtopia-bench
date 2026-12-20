@@ -84,10 +84,19 @@ def check(pid,instance,solution,scratch):
             w=q*y/(2*a*k*k-k*y)
             lo,hi=map(F,row['workload_interval'])
             v.need(0<=lo<=w<=hi<=H and u==-k*q/(q+k*w),'Incorrect workload interval')
-        return dict(passed=F(str(submitted['objective_value']))==beta,scope='Projection, class reconstruction, feedback and exact workload cost')
+        return dict(passed=F(str(submitted['objective_value']))==beta,scope='Projection, class reconstruction, feedback and exact workload cost', objective_exact=str(beta), objective=float(beta))
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        for check in res.get("checks", ()):
+            if isinstance(check, dict) and "objective_bounds" in check:
+                lo, hi = map(Fraction, check["objective_bounds"])
+                if lo == hi:
+                    res.update(objective_exact=str(lo), objective=float(lo))
+                else:
+                    res.update(verified_objective_interval=[str(lo), str(hi)])
+                break
     if isinstance(res,bool):
         return {'passed':res}
     return res

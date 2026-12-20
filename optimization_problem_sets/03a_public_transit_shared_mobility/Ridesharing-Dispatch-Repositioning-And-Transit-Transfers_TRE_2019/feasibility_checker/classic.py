@@ -59,7 +59,7 @@ def check(pid,instance,solution,scratch):
                           relocation_calls=len(row['relocations']),last_arrival=row['maximum_completion_time'],halt=row['halt'])
                 costs[name]=[decision.get('objective') for decision in v['verified_relocations']]
         return dict(passed=(costs==submitted['objective'] and submitted.get('sources',verified)==verified),
-                    scope='Full dispatch and relocation histories')
+                    scope='Full dispatch and relocation histories',verified_components=costs)
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)

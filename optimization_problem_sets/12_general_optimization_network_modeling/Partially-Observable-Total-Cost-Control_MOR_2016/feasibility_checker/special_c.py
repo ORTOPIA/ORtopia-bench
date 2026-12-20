@@ -81,7 +81,49 @@ def _observed_policy(d, arrays, s):
                 after=int(observed@(future@H[j]))
                 expectation=F(direct,v)+surv*F(after,2*int(den[action])*int(H[j].sum())*v)
                 total+=priors[j]*expectation/(n*int(den[0]))
-    return _result(total/1024,'upper_bound')
+    return dict(_result(total/1024,'upper_bound'),
+                verified_objective_interval=[None, str(total/1024)])
+
+
+def _constant_action_value(a, action):
+    """Solve the fixed-action Markov reward equations on each additive axis."""
+    moves = a['public_moves'][action]
+    transition = a['transition_numerators'][action]
+    coeff = a['cost_coefficients'][action]
+    if len(moves) != 2 or transition.shape != (2, 2):
+        return None
+    den = int(sum(transition[0]))
+    if den <= 0 or int(sum(transition[1])) != den:
+        return None
+    P = [[F(int(x), 4*den) for x in row] for row in transition]
+    # One half survival probability, with two equally likely public moves.
+    result = F(0)
+    for axis, grid in enumerate((a['backlog'], a['congestion'])):
+        steps = sorted(int(m[axis]) for m in moves)
+        if steps not in ([-1, 0], [0, 1], [0, 0]):
+            return None
+        ordered = grid[::-1] if steps[1] > 0 else grid
+        prior = None
+        subtotal = F(0)
+        for x in ordered:
+            static = prior is None or steps == [0, 0]
+            copies = 2 if static else 1
+            reward = []
+            for h, row in enumerate(coeff):
+                units = F(int(row[axis+1])*int(x))
+                if axis == 0:
+                    units += int(row[0]) + F(int(a['closing_cost'][h]), 2)
+                if not static:
+                    units += sum(p*v for p,v in zip(P[h], prior))
+                reward.append(units)
+            aa, bb = 1-copies*P[0][0], -copies*P[0][1]
+            cc, dd = -copies*P[1][0], 1-copies*P[1][1]
+            det = aa*dd - bb*cc
+            prior = ((dd*reward[0]-bb*reward[1])/det,
+                     (aa*reward[1]-cc*reward[0])/det)
+            subtotal += sum(prior)
+        result += subtotal / (2 * len(grid) * 1024)
+    return result
 
 
 def _p0540(d, a, s):
@@ -112,7 +154,14 @@ def _p0540(d, a, s):
         bound = replay(d, a, g, scale, values, action)
     except ValueError as exc:
         raise _Invalid(str(exc))
-    return _result(bound, 'upper_bound')
+    if np.all(action == action[0, 0]):
+        exact = _constant_action_value(a, int(action[0, 0]))
+        if exact is not None:
+            _check(0 <= exact <= bound, 'Controller result exceeds its verified bound')
+            return dict(passed=True, objective=float(exact), objective_exact=str(exact),
+                        objective_kind='expected_policy_cost')
+    return dict(_result(bound, 'upper_bound'),
+                verified_objective_interval=[None, str(bound)])
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):

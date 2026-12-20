@@ -66,7 +66,24 @@ def _p0485(d, a, s):
         np.savez(root / 'workload-market-proof.npz', **proof)
         co, _ = coefficients(root, d)
     _, cost = independently_replay(co, d['drift_limit'], knots, controls)
-    return _result(cost, 'upper_bound')
+    # Integrate the generator inequality for this control, not the
+    # lower envelope over policies. The gradient is affine on each knot span.
+    a0, _ = co['alpha']
+    low, high = co['kappa']
+    c0, c1 = co['boundary']
+    count = len(controls)
+    lower = None
+    for j, tick in enumerate(controls):
+        drift = F(int(tick), 1 << 22)
+        left, right = low + drift, high + drift
+        running = a0 * (0 if left <= 0 <= right else min(left**2, right**2))
+        slope = F(1 << 32, count * (knots[j+1] - knots[j]))
+        generator = slope * co['variance'][0] * c0 / (2 * co['width'][1])
+        derivative = min(-drift*c0*j, -drift*c1*(j+1)) / count
+        term = running + generator + derivative
+        lower = term if lower is None else min(lower, term)
+    return dict(_result(cost, 'upper_bound'),
+                verified_objective_interval=[str(max(0, lower)), str(cost)])
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):

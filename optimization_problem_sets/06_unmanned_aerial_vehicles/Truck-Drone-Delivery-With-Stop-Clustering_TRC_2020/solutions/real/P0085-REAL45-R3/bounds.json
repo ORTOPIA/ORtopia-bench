@@ -3,10 +3,10 @@
     "type": "bounds",
     "sense": "min",
     "lower_bound": "90.46440753349573",
-    "upper_bound": "106.49729640562796",
+    "upper_bound": "104.996656298661",
     "evidence": {
       "source": "result.json#lower, upper, optimality_reported, raw_opposite_bound",
       "basis": "原档给出全局界和可行值，未证最优。"
     }
   },
-  "problem_id":"P0085","instance_id":"P0085-REAL45-R3","instance_sha256":"86c9ffcb2fa8d99e02501f75aa41dd2bfd650f3f0b1888072c7c5a2ceeb4dd7d","sense":"min","lower_bound":90.46440753349573,"upper_bound":106.49729640562796}
+  "problem_id":"P0085","instance_id":"P0085-REAL45-R3","instance_sha256":"86c9ffcb2fa8d99e02501f75aa41dd2bfd650f3f0b1888072c7c5a2ceeb4dd7d","sense":"min","lower_bound":90.46440753349573,"upper_bound":104.996656298661}

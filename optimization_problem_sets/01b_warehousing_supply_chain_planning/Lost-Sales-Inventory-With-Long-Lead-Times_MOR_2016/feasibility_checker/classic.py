@@ -56,6 +56,14 @@ def check(pid,instance,solution,scratch):
         submitted['objective_exact']=str(Fraction(str(submitted.get('objective', submitted.get('objective_value')))))
     candidate = SubmittedDocument(submitted)
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        for check in res.get("checks", ()):
+            if isinstance(check, dict) and "charged_leaf_sum" in check:
+                value = Fraction(check["charged_leaf_sum"])
+                if value != Fraction(check["charged_edge_sum"]):
+                    raise ValueError("Inconsistent expected charged costs")
+                res.update(objective_exact=str(value), objective=float(value))
+                break
     if isinstance(res,bool):
         return {'passed':res}
     return res

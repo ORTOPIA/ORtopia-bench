@@ -18,6 +18,19 @@ def check(instance_path, solution_path):
             report = json.load(stream)
         if result.returncode and report.get("passed") is True:
             return {"passed": False, "error": "The verifier did not complete successfully"}
+        checks = report.get("checks", [])
+        if report.get("passed") is True and len(checks) >= 2:
+            # The initial check describes the inputs, followed by the primary setting.
+            # Subsequent checks are sensitivity studies with different parameters.
+            primary = checks[1]
+            interval = primary.get("actual_producer_payoff")
+            if primary.get("setting") == "primary":
+                interval = primary.get("trial", {}).get("feasible_value", interval)
+            if interval and len(interval) == 2:
+                if interval[0] == interval[1]:
+                    report["objective_exact"] = interval[0]
+                else:
+                    report["verified_objective_interval"] = interval
         return report
 
 def explicit_menu(n,limit):

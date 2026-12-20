@@ -218,6 +218,7 @@ def measured_objective(report):
     for name in ("objective_recomputed", "recomputed_objective", "objective_original",
                  "original_objective", "objective_exact", "exact_objective",
                  "exact_policy_value", "objective", "value", "objective_value",
+                 "details.source_clinical_replay.objective_recomputed",
                  "details.checks.objective_recomputed", "details.objective_recomputed",
                  "details.recomputed_objective", "details.original_objective_recomputed",
                  "details.details.objective_recomputed", "details.objective",

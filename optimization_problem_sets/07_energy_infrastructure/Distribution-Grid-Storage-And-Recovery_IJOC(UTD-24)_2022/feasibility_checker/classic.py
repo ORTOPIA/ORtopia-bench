@@ -20,4 +20,6 @@ def check(pid,instance,solution,scratch):
         submitted.setdefault("objective",submitted["objective_value"])
     submitted.pop('instance_sha256',None)
     from original_check import check as evaluate
-    return evaluate(data, submitted.get('variables'), submitted.get('objective_value'))
+    if not isinstance(submitted.get('variables'), dict) or not submitted['variables']:
+        return dict(passed=False, category='format_error', reason='Missing decision variables')
+    return evaluate(data, submitted['variables'], submitted.get('objective'))

@@ -40,7 +40,7 @@ def attach_cohort_sales(data,result):
     return result
 
 
-def cohort_policy_check(data,result):
+def cohort_policy_check(data,result,metrics=None):
     import base64,math,zlib
     import numpy as np
     from fractions import Fraction as F
@@ -57,13 +57,19 @@ def cohort_policy_check(data,result):
         if not np.isfinite(sales).all() or not np.allclose(sales,rhs,rtol=0,atol=1e-9):return False
         if abs(float(s)-float(np.mean(sales)))>1e-9:return False
         obj=raw.get("objective",result.get("objective"))
-        return obj is None or F(str(obj))==r*s
+        if obj is not None and F(str(obj)) != r*s:
+            return False
+        if metrics is not None:
+            metrics["objective_exact"] = str(r*s)
+        return True
     except (KeyError,ValueError,TypeError,OverflowError,ZeroDivisionError,zlib.error):return False
 
 def check(instance_path, solution_path):
     data=json.loads(Path(instance_path).read_bytes())
     if 'consumer_groups' in data:
-        return {'passed':cohort_policy_check(data,json.loads(solution_path.read_bytes())), 'method':'Supplier global response, common adoption target and complete conditional sales'}
+        metrics = {}
+        passed = cohort_policy_check(data, json.loads(solution_path.read_bytes()), metrics)
+        return {**metrics, 'passed': passed, 'method':'Supplier global response, common adoption target and complete conditional sales'}
     spec = importlib.util.spec_from_file_location("_P0473_verification", Path(__file__).with_name("check_feasibility.py"))
     verifier = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(verifier)

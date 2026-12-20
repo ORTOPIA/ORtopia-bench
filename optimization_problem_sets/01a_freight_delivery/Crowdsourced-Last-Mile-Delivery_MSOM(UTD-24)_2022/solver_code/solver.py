@@ -64,7 +64,7 @@ def check_solution(data, candidate, tolerance=1e-7):
         maximum=max(residuals.values(),default=0.0)
         return {'passed':maximum<=tolerance and error<=tolerance,
                 'complete_for_tex_model':True,'checked_service_rows':len(rows),
-                'residuals':residuals,'max_violation':maximum,'objective_error':error,
+                'residuals':residuals,'max_violation':maximum,'objective_error':error,'objective_recomputed':objective,
                 'strict_P_and_w_positive':True,'tolerance':tolerance}
     except (KeyError,ValueError,TypeError,OverflowError,ZeroDivisionError) as exc:
         return {'passed':False,'complete_for_tex_model':False,'reason':str(exc)}

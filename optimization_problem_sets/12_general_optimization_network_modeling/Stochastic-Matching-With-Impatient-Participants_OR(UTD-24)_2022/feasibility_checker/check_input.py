@@ -283,7 +283,7 @@ def separate_verdict(report, packet, direction, pid):
             for key in ("objective", "objective_value", "value"):
                 if key not in packet or (key == "objective_value" and isinstance(packet[key], (dict, list))):
                     continue
-                if key == "objective_value" and packet[key] is None and pid == "P0523":
+                if packet[key] is None and key in ("objective", "objective_value"):
                     continue
                 val = _number(packet[key])
                 if val is None or not _consistent(val, score):

@@ -73,7 +73,10 @@ def _p0492(d, a, s):
             break
         v = rhs
     start = sum((x * p for x, p in zip(d['initial'], powers)))
-    return _result((int(v[start]) + F(lo) / (1 - gamma)) / scale, 'lower_bound')
+    # The integer backup rounded down. One tick encloses its discarded part.
+    bounds = [(int(v[start]) + F(r) / (1 - gamma)) / scale for r in (lo, hi + 1)]
+    return dict(_result(bounds[0], 'lower_bound'),
+                verified_objective_interval=list(map(str, bounds)))
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):

@@ -153,5 +153,36 @@ class EvaluationTests(unittest.TestCase):
         self.assertIsNone(self.score(10)["gap"])
 
 
+    def test_certified_components(self):
+        self.benchmark("bounds.json", dict(type="bounds", sense="max",
+                                           lower_bound={"a": 5, "b": 6}, upper_bound={"a": 10, "b": 8}))
+        report = self.score(None, verified_components={"a": "19/2", "b": 6})
+        self.assertEqual(report["gap"], 0.25)
+        self.assertIsNone(report["optimality_passed"])
+        self.assertIsNone(self.score(None, verified_components={"a": 7})["gap"])
+        self.assertIsNone(self.score(None, verified_components={"a": 8, "b": 6}, passed=False)["gap"])
+
+    def test_policy_cost_and_statistics(self):
+        self.benchmark("bounds.json", dict(type="bounds", sense="min", lower_bound=8, upper_bound=11))
+        self.assertEqual(self.score(None, verified_objective_interval=[9, 10])["gap"], 0.25)
+        self.assertIsNone(self.score(None, verified_objective_interval=[10, 9])["gap"])
+        self.assertIsNone(self.score(None, verified_objective_interval=[9, None])["gap"])
+        self.assertEqual(self.score(None, verified_estimate=9)["gap_kind"], "sample_mean")
+        self.assertIsNone(self.score(None, verified_estimate=9)["optimality_passed"])
+        self.benchmark("bounds.json", dict(type="bounds", sense="max", lower_bound=-12, upper_bound=-8))
+        self.assertEqual(self.score(None, verified_objective_interval=[-10, None])["gap"], 0.25)
+        self.benchmark("bounds.json", dict(type="optimal", sense="min", value=0))
+        self.assertIsNone(self.score(5)["gap"])
+        self.assertEqual(self.score(5)["absolute_gap"], 5)
+
+    def test_verified_input_pair(self):
+        self.benchmark("bounds.json", dict(type="bounds", sense="min", lower_bound=10, upper_bound=12))
+        paired = dict(instance_sha256="full", published_instance_sha256=evaluator.digest(self.work / "instance.json"),
+                      published_input_verified=True, evaluation_input_verified=True)
+        self.assertEqual(self.score(11, **paired)["gap"], 0.1)
+        paired["evaluation_input_verified"] = False
+        self.assertIsNone(self.score(11, **paired)["gap"])
+
+
 if __name__ == "__main__":
     unittest.main()

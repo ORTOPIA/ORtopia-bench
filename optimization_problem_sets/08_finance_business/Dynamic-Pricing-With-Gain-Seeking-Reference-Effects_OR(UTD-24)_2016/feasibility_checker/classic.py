@@ -1,4 +1,5 @@
 """Archive adapter. Original certificates are checked by the paper-specific verifier."""
+from fractions import Fraction
 from pathlib import Path
 import json, sys, hashlib
 HERE=Path(__file__).resolve().parent
@@ -83,10 +84,30 @@ def check(pid,instance,solution,scratch):
         payoff=price*(b-a*price+eta*(state-price))
         v.need(payoff+g*max(values(next_state))==max(first),'Bellman equality')
         return dict(passed=(price==v.rational(actions['first_price']) and max(first)==v.rational(submitted['value'])),
-                    scope='Both affine prices and all continuous Bellman inequalities')
+                    scope='Both affine prices and all continuous Bellman inequalities', objective_exact=str(max(first)), objective=float(max(first)))
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        for check in res.get("checks", ()):
+            if isinstance(check, dict) and check.get("check") == "initial policy and objective":
+                output = check["verified_outputs"]
+                # The bounds-only verifier prices the constant sequence
+                # directly and reports that return as the lower endpoint.
+                value = output["value"] if "value" in output else output["lower_bound"]
+                if isinstance(value, list):
+                    # A + B*sqrt(D) in the exact Bellman certificate.
+                    from math import isqrt
+                    radicand = Fraction(next(row["radicand"] for row in res["checks"]
+                                              if isinstance(row, dict) and "radicand" in row))
+                    a, b = map(Fraction, value)
+                    scale = 1 << 128
+                    low = isqrt(int(radicand * scale**2))
+                    pair = sorted(a + b*Fraction(tick, scale) for tick in (low, low + 1))
+                    res["verified_objective_interval"] = list(map(str, pair))
+                else:
+                    res.update(objective_exact=str(value), objective=float(Fraction(value)))
+                break
     if isinstance(res,bool):
         return {'passed':res}
     return res

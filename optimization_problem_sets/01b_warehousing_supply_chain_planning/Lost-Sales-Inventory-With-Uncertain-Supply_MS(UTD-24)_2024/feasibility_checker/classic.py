@@ -1,4 +1,5 @@
 """Archive adapter. Original certificates are checked by the paper-specific verifier."""
+from fractions import Fraction
 from pathlib import Path
 import json, sys, hashlib, io
 HERE=Path(__file__).resolve().parent
@@ -51,6 +52,12 @@ def check(pid,instance,solution,scratch):
         submitted.pop('objective_value',None)
     candidate = SubmittedDocument(submitted)
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        for check in res.get("checks", ()):
+            if isinstance(check, dict) and check.get("check") == "global lower bound, attained policy cost and stationary benchmark":
+                value = Fraction(check["upper"])
+                res.update(objective_exact=str(value), objective=float(value))
+                break
     if isinstance(res,bool):
         return {'passed':res}
     return res

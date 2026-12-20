@@ -94,7 +94,7 @@ def check_matrix(m,values,objective):
     return dict(passed=bool(err<=1e-5 and abs(obj-objective)<=1e-5),maximum_violation=err,objective_recomputed=obj)
 
 
-def options_model(d,source,deadline,submission=None,explicit=False,witness_size=None):
+def options_model(d,source,deadline,submission=None,explicit=False,witness_size=None,*,audit=None,budget_index=0):
     cfg=d["charging_options"];r,b,c=cfg["route"],cfg["bus"],cfg["charger"];k=len(cfg["optional"])
     def handle(model,ys,active,cap,oper):
         model.Params.OutputFlag=0;model.Params.Threads=1;model.Params.IntFeasTol=1e-9;model.Params.FeasibilityTol=1e-8
@@ -111,6 +111,8 @@ def options_model(d,source,deadline,submission=None,explicit=False,witness_size=
         model.update();native=dict(variables=model.NumVars,constraints=model.NumConstrs)
         original=native if explicit else dict(variables=native["variables"]+2*n+k*(n//2)-2*(k+1),
             constraints=native["constraints"]+n-2*(k+1))
+        if audit is not None:
+            return audit(model)
         if submission is not None:
             values=json.loads(submission["charging_plan"])
             return check_matrix(model,values,submission["objective"]),native
@@ -125,7 +127,7 @@ def options_model(d,source,deadline,submission=None,explicit=False,witness_size=
               reduced_model={**native,"scope":"Equivalent charging-option master with all other original fleet and infrastructure rows"},
               solver_seconds=model.Runtime,native_status=model.Status),budget_usage=dict(cc=cap.getValue(),uoc=oper.getValue()))
         return out
-    return source._solve_budget(options_input(d,explicit),0,deadline,handle)
+    return source._solve_budget(options_input(d,explicit),budget_index,deadline,handle)
 
 
 def check_charging_options(d,candidate):

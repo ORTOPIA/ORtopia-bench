@@ -52,7 +52,8 @@ def _market(d, a, sol):
         if middle in knots or top == max(lo):
             break
         knots = sorted([*knots, middle])
-    return dict(_result(top, kind='maximum_unilateral_gain_upper_bound'), candidate_gain_lower=_result(max(lo), maximize=True)['objective'], price_evaluations=market.evals)
+    return dict(_result(top, kind='maximum_unilateral_gain_upper_bound'),
+                verified_objective_interval=[str(max(lo)), str(top)], candidate_gain_lower=_result(max(lo), maximize=True)['objective'], price_evaluations=market.evals)
 
 def _grade(pid, d, a, sol):
     return _market(d, a, sol)

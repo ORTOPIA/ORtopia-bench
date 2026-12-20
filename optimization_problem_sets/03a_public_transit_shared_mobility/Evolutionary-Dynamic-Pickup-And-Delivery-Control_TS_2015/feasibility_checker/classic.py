@@ -46,6 +46,12 @@ def check(pid,instance,solution,scratch):
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)
+    if isinstance(res, dict) and res.get("passed") is True:
+        for check in res.get("checks", ()):
+            if isinstance(check, dict) and "feasible_policy_value" in check:
+                num, den = check["feasible_policy_value"]
+                res["objective_exact"] = str(Fraction(num, den))
+                break
     if isinstance(res,bool):
         return {'passed':res}
     return res

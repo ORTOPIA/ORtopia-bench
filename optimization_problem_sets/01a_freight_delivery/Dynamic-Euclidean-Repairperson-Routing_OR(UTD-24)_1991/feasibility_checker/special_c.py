@@ -52,7 +52,8 @@ def _p0527(d, a, s):
     hub = list(map(int, _ints(s, 'policy_hub', (2,), 0, d['coordinate_denominator'])))
     with _inputs(d, a) as root:
         out = verify(root, hub, hub)
-    return _result(F(out['upper_ticks'], out['scale']), 'upper_bound')
+    lo, hi = [F(out[name], out['scale']) for name in ('policy_cost_lower_ticks', 'upper_ticks')]
+    return dict(_result(hi, 'upper_bound'), verified_objective_interval=[str(lo), str(hi)])
 
 def grade(pid, d, arrays, sol):
     if pid != d.get('problem'):
