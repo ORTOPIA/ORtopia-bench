@@ -14,7 +14,7 @@ from whole import basis
 from evaluation.counterexample_budget import get_budget
 
 CORE = (basis.LEAN / "lean_equivalence/ModelJudge.lean", basis.LEAN / "Reformulation.lean",
-        basis.LEAN / "evaluation/Pilot.lean")
+        basis.LEAN / "evaluation/Pilot.lean", Path(__file__).with_name("PlanGraph.lean"))
 OPTIONS = """set_option autoImplicit false
 set_option linter.unusedVariables false
 noncomputable section
@@ -78,10 +78,12 @@ def _point(pid, depth, number=0):
 
 
 def _model(compiled):
+    # Only the reference supplies mathematical hypotheses. Discard any submitted
+    # input filter before elaboration, including in additional witness searches.
     sense = compiled.get("sense_term") or "." + compiled["sense"]
     return f"""def submitted (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) where
   Raw := fun d => {compiled['raw_type']}
-  accepts := fun d => {compiled['accepts']}
+  accepts := fun _ => True
   feasible := fun d x => {compiled['feasible']}
   observe := fun d x => {compiled['observe']}
   value := fun d x => {compiled['value']}
@@ -108,15 +110,16 @@ def _outcome_probe(pid, defs, extra, left, right, which, points=None):
     return f"""  | apply Pilot.Finding.different
     intro h
     refine (fun (p : GParam) (d : GInput p) (x : ({left} p).Raw d)
-      (hi : ({left} p).accepts d) (hx : ({left} p).feasible d x)
-      (hn : ¬ ModelJudge.Attains ({right} p) d (({left} p).observe d x) (({left} p).value d x)) =>
-      (ModelJudge.Difference.{which} d x hi hx hn).refutes (h p)) ?_ ?_ ?_ ?_ ?_ ?_
+      (hi : (gold p).accepts d) (hx : ({left} p).feasible d x)
+      (hn : ¬ PlanGraph.Reachable ({right} p) d (({left} p).observe d x) (({left} p).value d x)) =>
+      PlanGraph.{which} (a := gold p) (b := submitted p) d x hi hx hn (h p)) ?_ ?_ ?_ ?_ ?_ ?_
     · {parameter}
     · {data}
-    · {decision}
+    · try dsimp only [{defs}]
+      {decision}
     · solve | trivial | decide | simp [{defs}{extra}]
     · solve | trivial | decide | simp [{defs}{extra}]
-    · rintro ⟨_, y, hy, hplan, hv⟩
+    · rintro ⟨y, hy, hplan, hv⟩
       dsimp only [{defs}] at hplan hv
       try subst y
       solve | contradiction | simp [{defs}{extra}] at hv hy
@@ -129,7 +132,6 @@ def _find(pid, gold, extra_defs, unfold=()):
     defs = ", ".join(["gold", "submitted", *extra_defs, "and_assoc", "and_left_comm", "and_comm"])
     pilot = basis.pilot.has_reference(pid)
     point = "exact Probe.p" if pilot else _point(pid, 2)
-    input_point = "exact Probe.d" if pilot else _point("", 1)
     direction_cases = ""
     if pid == "P0448":
         for primal in ("false", "true"):
@@ -145,7 +147,7 @@ def _find(pid, gold, extra_defs, unfold=()):
     outcomes = (_outcome_probe(pid, defs, extra, "gold", "submitted", "refOnly")
                 + _outcome_probe(pid, defs, extra, "submitted", "gold", "candOnly"))
     return f"""def gold (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) := {gold}
-def finding : Pilot.Finding (∀ p, ModelJudge.Equivalent (gold p) (submitted p)) := by
+def finding : Pilot.Finding (∀ p, PlanGraph.Equivalent (gold p) (submitted p)) := by
   first
   | apply Pilot.Finding.different
     intro h
@@ -156,27 +158,19 @@ def finding : Pilot.Finding (∀ p, ModelJudge.Equivalent (gold p) (submitted p)
     · {point}
 {direction_cases}  | apply Pilot.Finding.equivalent
     intro p
-    apply ModelJudge.equivalentOfTransfers
+    apply PlanGraph.equivalentOfTransfers
     · rfl
-    · intro d
-      solve | rfl | simp only [{defs}]
     · intro d hd x hx
 {forward}    · intro d hd x hx
 {backward}  | apply Pilot.Finding.equivalent
     intro p
-    refine ⟨rfl, ?_, ?_⟩
-    · intro d
-      solve | rfl | simp only [{defs}]
-    · intro d y v
-      solve | rfl | simp only [ModelJudge.Attains, {defs}, exists_prop, exists_and_left]
-  | apply Pilot.Finding.different
-    intro h
-    refine (fun (p : GParam) (d : GInput p) (bad : ¬ ((gold p).accepts d ↔ (submitted p).accepts d)) =>
-      bad ((h p).2.1 d)) ?_ ?_ ?_
-    · {point}
-    · {input_point}
-    · intro dom
-      solve | contradiction | simp [{defs}{extra}] at dom
+    refine ⟨rfl, ?_⟩
+    · intro d hd y v
+      solve
+      | rfl
+      | simp only [PlanGraph.Reachable, {defs}, exists_prop, exists_and_left]
+      | simp only [{defs}] at hd
+        simp [PlanGraph.Reachable, {defs}, hd]
 {outcomes}  | exact .unknown
 end
 #print axioms finding
@@ -215,7 +209,7 @@ def sampleInput : Option (Sigma GInput) := by
     · {param}
     · {data}
   | exact none
-def finding : Pilot.Finding (∀ p, ModelJudge.Equivalent (gold p) (submitted p)) := by
+def finding : Pilot.Finding (∀ p, PlanGraph.Equivalent (gold p) (submitted p)) := by
   first
   | apply Pilot.Finding.different
     intro h
@@ -223,14 +217,6 @@ def finding : Pilot.Finding (∀ p, ModelJudge.Equivalent (gold p) (submitted p)
     · {param}
     · intro clash
       solve | cases clash
-  | apply Pilot.Finding.different
-    intro h
-    refine (fun (p : GParam) (d : GInput p) (bad : ¬ ((gold p).accepts d ↔ (submitted p).accepts d)) =>
-      bad ((h p).2.1 d)) ?_ ?_ ?_
-    · {param}
-    · {data}
-    · intro dom
-      solve | contradiction | simp [{simp}{extra}] at dom
 {left}{right}  | exact .unknown
 end
 #print axioms finding
@@ -327,7 +313,7 @@ def _one(pid, work, compiler, interface, compiled):
     attempts = {}
     for rule, gold in rules.items():
         probe_import = "import Probe\n" if module == "Reference" else ""
-        prefix = "import Submission\n" + probe_import + options
+        prefix = "import PlanGraph\nimport Submission\n" + probe_import + options
         status, _, issue = _proof_result(compiler, work, prefix + _find(pid, gold, defs, unfold))
         if issue and issue.startswith(("dependency-unavailable:", "certificate-audit-error:")):
             return {"problem": pid, "stage": issue.partition(":")[0], "whole": "not-graded", "reason": issue}
@@ -362,6 +348,7 @@ def _one(pid, work, compiler, interface, compiled):
     certificate = {"equivalent": "universal-whole-equivalence", "different": "refutation-of-whole-equivalence",
                    "unknown": None, "convention-dependent": "conditional-variant-proofs"}
     receipt = {"problem": pid, "stage": "lean", "whole": whole, "certificate": certificate[whole],
+               "criterion": "lean-plan-1", "scope": "reference-only",
                "additional_counterexamples": {"budget_per_rule": budget, "rules": attempts}}
     if len(rules) > 1:
         receipt["variants"] = results

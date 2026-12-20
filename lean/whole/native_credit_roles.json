@@ -2607,6 +2607,5 @@
   ],
   "dependencies": {
     "SelectedModel.lean": "972b1311cd768e259fb862cc3e8f15b0c77ac9f0da417a88a34998985f834109"
-  },
-  "review_sha256": "6effa599e426da9d02743fb055b7e580375194c9aac3729ae67bab2aa1cc587e"
+  }
 }

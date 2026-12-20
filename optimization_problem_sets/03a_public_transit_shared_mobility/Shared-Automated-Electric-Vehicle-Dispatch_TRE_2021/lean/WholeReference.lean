@@ -25,7 +25,7 @@ def served {p : Parameter} (x : Plan p) (c : Customer p) : ℝ := ∑ v, bit (x 
 -- The complete reported cost table includes charging-inclusive travel times.
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
-  accepts := fun d => 0 ≤ d.penalty
+  accepts := fun d => 0 ≤ d.penalty ∧ ∀ v c, 0 ≤ d.cost v c
   feasible := fun _ x => (∀ v, (∑ c, bit (x v c)) ≤ 1) ∧ ∀ c, served x c ≤ 1
   observe := fun _ x => x
   value := fun d x => d.penalty*(∑ c, ∑ v, d.cost v c*bit (x v c)) - ∑ c, (d.waiting c : ℝ)*served x c

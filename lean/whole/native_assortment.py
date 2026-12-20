@@ -219,7 +219,7 @@ def check(pid, doc, folder, lean, *, artifact_dir=None):
     if artifact_dir:
         (artifact_dir / (pid + ".lean")).write_bytes(src.encode())
     return dict(
-        whole="equivalent",
+        whole="not-graded",
         stage="lean-native-transfer",
         reason="Lean 已证明商品选择、分群分段的可行方案及其目标值双向保持。",
         certificate=dict(

@@ -53,8 +53,9 @@ def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
     ∀ t, 0 < d.track t ∧ 0 < d.inputWeight t
   feasible := fun d x => x.speed 0=d.speed ∧ x.position 0=d.position ∧
     |d.reference (Fin.last _) - x.position (Fin.last _)| < d.tolerance ∧ x.speed (Fin.last _)=0 ∧
-    ∀ t, 0 ≤ x.control t ∧ x.control t ≤ min d.limit d.bottleneck ∧
-      x.speed t.succ = (1-2/d.relaxation)*x.speed t.castSucc+(2/d.relaxation)*x.control t ∧
+    -- Equation (34) bounds only the current input. Equations (37)–(38) range over every step.
+    0 ≤ x.control 0 ∧ x.control 0 ≤ min d.limit d.bottleneck ∧
+    ∀ t, x.speed t.succ = (1-2/d.relaxation)*x.speed t.castSucc+(2/d.relaxation)*x.control t ∧
       x.position t.succ = x.position t.castSucc+2*x.speed t.castSucc ∧
       ∀ l b, (inside (x.position t.succ) (d.jam t l b) → x.speed t.succ=0) ∧
         (inside (x.position t.succ) (d.discharge t l b) → x.speed t.succ=d.critical l)

@@ -13,35 +13,33 @@
 -- L58-L81: Defining collective-fill-rate equations
 -- L82-L85: Source notes.
 
-import Reformulation
-import ConditionalReformulation
+import PlanGraph
 import AllocationVariants
 
 namespace Whole.P0462
 set_option autoImplicit false
 
--- The full paper semantics must be supplied by a referee before grading.
--- The existing Standard.row has a narrower scope and cannot fill this slot.
-variable {Parameter : Type} {Input Plan Value : Parameter → Type}
-variable (reviewedReference candidate : (p : Parameter) →
-  ModelJudge.Model (Input p) (Plan p) (Value p))
+-- Apply the same criterion separately to each of the two published allocation rules.
+open AllocationVariants
+variable (rule : AllocationRule)
+variable (candidate : (n : Nat) → ModelJudge.Model (Input n) (Plan n) ℝ)
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reviewedReference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (AllocationVariants.model rule p) (candidate p)
 
-theorem criterion : RequiredProof reviewedReference candidate ↔
-    ∀ p, ModelJudge.Equivalent (reviewedReference p) (candidate p) := by
+theorem criterion : RequiredProof rule candidate ↔
+    ∀ p, PlanGraph.Equivalent (AllocationVariants.model rule p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0462
 
 namespace Whole.P0462.Variants
-abbrev Candidate := ConditionalReformulation.Family Nat AllocationVariants.Input AllocationVariants.Plan (fun _ => ℝ)
-def Judgement (c : Candidate) := ConditionalReformulation.Evidence AllocationVariants.model c
+abbrev Candidate := PlanGraph.Conditional.Family Nat AllocationVariants.Input AllocationVariants.Plan (fun _ => ℝ)
+def Judgement (c : Candidate) := PlanGraph.Conditional.Evidence AllocationVariants.model c
 theorem criterion (c : Candidate) (r : AllocationVariants.AllocationRule) :
-    ConditionalReformulation.Fits AllocationVariants.model c r ↔
-    ∀ p, ModelJudge.Equivalent (AllocationVariants.model r p) (c p) :=
-  ConditionalReformulation.fits_iff AllocationVariants.model c r
+    PlanGraph.Conditional.Fits AllocationVariants.model c r ↔
+    ∀ p, PlanGraph.Equivalent (AllocationVariants.model r p) (c p) :=
+  PlanGraph.Conditional.fits_iff AllocationVariants.model c r
 end Whole.P0462.Variants

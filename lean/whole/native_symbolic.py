@@ -347,7 +347,7 @@ def match(pid, doc, folder):
             remaining_obligation="input validM",
         )
     return dict(
-        whole="equivalent",
+        whole="not-graded",
         stage="symbolic-whole-proof",
         reason=TRANSFERS[pid],
         certificate=certificate,

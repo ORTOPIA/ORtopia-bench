@@ -51,6 +51,7 @@ def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
     (∀ v0 : (Fin p.nNode), (((d.stage v0) < d.stages) → ((∃ v1 : (Fin p.nNode), ((v1 ≠ d.root) ∧ ((d.parent v1) = v0))) ∧ ((∑ v1 : (Fin p.nNode), (if ((v1 ≠ d.root) ∧ ((d.parent v1) = v0)) then (d.probability v1) else 0)) = (d.probability v0))))) ∧
     (p.nSite > 0) ∧
     (∀ v0 : (Fin p.nNode), (∀ v1 : (Fin p.nSite), ((d.demand v0 v1) ≥ 0))) ∧
+    (∀ v0 : (Fin p.nNode), (∀ v1 : (Fin p.nNode), (((v0 ≠ d.root) ∧ (v1 ≠ d.root) ∧ (v0 ≠ v1) ∧ ((d.parent v0) = (d.parent v1))) → (∃ v2 : (Fin p.nSite), ((d.demand v0 v2) ≠ (d.demand v1 v2)))))) ∧
     (∀ v0 : (Fin p.nNode), (∀ v1 : (Fin p.nFacility), ((d.capacity (d.stage v0) v1) > 0))) ∧
     (∀ v0 : (Fin p.nNode), ((v0 ≠ d.root) → ((0 ≤ (d.weight (d.stage v0))) ∧ ((d.weight (d.stage v0)) ≤ 1) ∧ (0 < (d.confidence (d.stage v0))) ∧ ((d.confidence (d.stage v0)) < 1))))
   feasible := fun d x =>

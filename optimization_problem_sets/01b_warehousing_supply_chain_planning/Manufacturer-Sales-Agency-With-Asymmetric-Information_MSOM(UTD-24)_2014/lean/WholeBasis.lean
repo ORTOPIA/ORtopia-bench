@@ -14,7 +14,7 @@
 -- L152-L156: Printed inconsistencies in this construction.
 -- L157-L189: The conclusion attached to the selected formulation
 
-import Reformulation
+import PlanGraph
 import WholeReference
 
 noncomputable abbrev Whole.P0474.reference := WholeReference.model
@@ -26,12 +26,12 @@ open WholeReference
 variable (candidate : (p : Parameter) → ModelJudge.Model (Input p) (Plan p) (Value p))
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (reference p) (candidate p)
 
 theorem criterion : RequiredProof candidate ↔
-    ∀ p, ModelJudge.Equivalent (reference p) (candidate p) := by
+    ∀ p, PlanGraph.Equivalent (reference p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0474

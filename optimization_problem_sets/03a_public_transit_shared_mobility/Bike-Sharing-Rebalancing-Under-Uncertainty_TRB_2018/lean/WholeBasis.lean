@@ -10,7 +10,7 @@
 -- L13-L41: Problem: **问题类型**：随机规划（两阶段随机整数规划） **具体归类**：带随机需求的单车共享再平衡问题（BRPSD），属于随机车辆路径问题（Stochastic VRP）的变体，可进一步归类为“单商品多对多取送货车辆路径问题”的随机版本。
 -- L42-L58: Complete Mathematical Model
 
-import Reformulation
+import PlanGraph
 import WholeReference
 
 noncomputable abbrev Whole.P0068.reference := WholeReference.model
@@ -22,12 +22,12 @@ open WholeReference
 variable (candidate : (p : Parameter) → ModelJudge.Model (Input p) (Plan p) (Value p))
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (reference p) (candidate p)
 
 theorem criterion : RequiredProof candidate ↔
-    ∀ p, ModelJudge.Equivalent (reference p) (candidate p) := by
+    ∀ p, PlanGraph.Equivalent (reference p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0068

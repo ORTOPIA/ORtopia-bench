@@ -13,7 +13,7 @@
 -- L22-L33: 库存与周转
 -- L34-L59: 时变客流及完整目标
 
-import Reformulation
+import PlanGraph
 import WholeReference
 
 noncomputable abbrev Whole.P0151.reference := WholeReference.model
@@ -25,12 +25,12 @@ open WholeReference
 variable (candidate : (p : Parameter) → ModelJudge.Model (Input p) (Plan p) (Value p))
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (reference p) (candidate p)
 
 theorem criterion : RequiredProof candidate ↔
-    ∀ p, ModelJudge.Equivalent (reference p) (candidate p) := by
+    ∀ p, PlanGraph.Equivalent (reference p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0151

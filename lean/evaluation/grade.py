@@ -1,4 +1,4 @@
-"""Grade a model-only Lean submission against a referee-owned pilot reference."""
+"""Check a pilot model against its pinned reference using PlanGraph.Equivalent."""
 import argparse
 from hashlib import sha256
 import json
@@ -15,9 +15,9 @@ import ast_frontend
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from whole_support import LeanWithImports, audit, problem_dirs, run_lean, source_digest
-import formula_audit
+import proof_limits
+# graph_formula uses only the trusted probe data builders from this module.
 import model_counterexamples
-from counterexample_budget import get_budget
 
 
 ROWS = {"P0029": ["activation", "assignment", "capacityRule", "risk", "integrality", "extra"],
@@ -26,10 +26,8 @@ ROWS = {"P0029": ["activation", "assignment", "capacityRule", "risk", "integrali
         "P0099": ["positiveRule", "negativeRule", "positiveLabel", "negativeLabel", "cardinality",
                   "strengthening", "labelDomain", "acceptDomain", "ruleDomain", "extra"],
         "P0432": ["coverage", "recognition", "probability", "integrality", "extra"]}
-DETAIL = {"P0433": "One customer, one covering route of cost 1, no route selected.",
-          "P0099": "See Probe.p, Probe.d and Probe.x.", "P0060": "See Probe.p, Probe.d and Probe.x.",
-          "P0029": "One item and one bin of size 1; probability 1, epsilon 0, M=1; closed bin, unassigned item, marker 1.",
-          "P0432": "One measure, component and required scenario; contribution, unit cost and probability 1, epsilon 0; all three flags 1."}
+# Populated by the pilot profile registry for diagnostic compatibility.
+DETAIL = {}
 IDENT = re.compile(r"[A-Za-z][A-Za-z0-9]*")
 TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9]*|[0-9]+|=>|→|↔|∧|∨|¬|≤|≥|≠|∀|∃|[._(),+*=/<>-]|\s+")
 
@@ -114,188 +112,6 @@ def row_arithmetic(pid, field):
     return ""
 
 
-# A submitted constraint can be redundant only on admitted inputs. Likewise the
-# objective is observed only at feasible decisions. The original stronger lemma
-# still gives a short proof for models that agree everywhere.
-ADMITTED_PILOT_TRANSFER = """private theorem reformulationOnDomain (p : Parameter) (a b : Form p)
-    (sense : a.sense = b.sense) (domains : ∀ d, a.accepts d ↔ b.accepts d)
-    (feasible : ∀ d (x : Decision p), a.accepts d →
-      ((asModel p a).feasible d x ↔ (asModel p b).feasible d x))
-    (value : ∀ d (x : Decision p), a.accepts d → (asModel p a).feasible d x →
-      a.objective d x = b.objective d x) :
-    Reformulation.Obligations (asModel p a) (asModel p b) := by
-  refine ⟨sense, domains, ?_, ?_⟩
-  · exact Reformulation.transferOfMap (fun _ _ x _ => x)
-      (fun d hd x hx => ⟨(feasible d x hd).mp hx, rfl, (value d x hd hx).symm⟩)
-  · refine Reformulation.transferOfMap (fun _ _ x _ => x) ?_
-    intro d hd x hx
-    have valid := (domains d).mpr hd
-    have same := (feasible d x valid).mpr hx
-    exact ⟨same, rfl, value d x valid same⟩
-"""
-
-
-def obligations(pid, aligned=False, ast=False, *, whole_only=False):
-    cand = "Candidate.model"
-    if aligned:
-        cand += ", Submission.model, Align.toSubmittedData, Align.toSubmittedDecision"
-    if ast:
-        cand += ", ModelAST.eval"
-    arithmetic = ", p.subLeZero, p.zeroLeSub" if pid == "P0099" else ""
-    if whole_only and pid == "P0411":
-        arithmetic = ", Contract.sum_mask_swap p"
-
-    fields = ["accepts", *ROWS[pid], "objective", "sense"]
-    chunks = ["import Candidate\nimport Probe\nimport Reformulation\nopen Pilot Contract\nset_option autoImplicit false\nset_option linter.unusedVariables false\n"]
-    if pid == "P0411":
-        # A successful branch deliberately leaves later proof-search tactics unused.
-        chunks += ["set_option linter.unreachableTactic false", "set_option linter.unnecessarySeqFocus false"]
-    if pid == "P0433":
-        chunks += ["private abbrev doubleP : Parameter := ⟨integers, 1, 2⟩",
-                   "private def doubleData : Data doubleP := ⟨fun _ _ => 1, fun _ => 1⟩",
-                   "private def doubleX : Decision doubleP := ⟨fun _ => 1⟩",
-                   "private theorem doubleAbsent (fee : Int) : ¬ ModelJudge.Attains (asModel doubleP (Reference.model doubleP)) doubleData doubleX.selected fee := by",
-                   "  rintro ⟨_, y, hy, hp, _⟩", "  have h := hy.1 (0 : Fin 1)",
-                   "  change y.selected = doubleX.selected at hp",
-                   "  change sum 2 (fun r => doubleData.incidence 0 r * y.selected r) = (1 : Int) at h",
-                   "  rw [hp] at h", "  exact (by decide : sum 2 (fun r => doubleData.incidence 0 r * doubleX.selected r) ≠ (1 : Int)) h"]
-    for k in ([] if whole_only else fields):
-        if k == "sense":
-            bind, args, cmp = "(p : Parameter)", "", "="
-        elif k == "accepts":
-            bind, args, cmp = "(p : Parameter) (d : Data p)", " d", "↔"
-        else:
-            bind, args = "(p : Parameter) (d : Data p) (x : Decision p)", " d x"
-            cmp = "=" if k == "objective" else "↔"
-        chunks += [f"def check_{k} : Finding (∀ {bind}, (Reference.model p).{k}{args} {cmp} (Candidate.model p).{k}{args}) := by",
-                   "  first", "  | apply Finding.equivalent", "    intro p", "    repeat intro",
-                   f"    first | rfl | exact forall_comm | solve | simp [Reference.model, {cand}{row_arithmetic(pid, k)}, and_assoc, and_comm, and_left_comm]"]
-        points = ["Probe.x", "Probe.assignedClosed"] if pid == "P0029" and " x" in args else ["Probe.x"]
-        for point in points:
-            example_args = args.replace(" d", " Probe.d").replace(" x", " " + point)
-            chunks += ["  | apply Finding.different", "    intro h", f"    have h' := h Probe.p{example_args}",
-                       f"    simp only [Reference.model, {cand}] at h' <;> revert h' <;> decide"]
-        if pid == "P0411" and k == "capacityRule":
-            chunks += ["  | apply Finding.different", "    intro h",
-                       "    have hc := (h Probe.p Probe.d Probe.full).mp (fun _ => Int.le_refl _)",
-                       "    exact (Int.lt_irrefl _) (hc (0 : Fin 1))"]
-        if pid=="P0433" and k=="service":
-            chunks += ["  | apply Finding.different", "    intro h", "    have clash := h doubleP doubleData doubleX",
-                       f"    simp only [Reference.model, {cand}] at clash <;> revert clash <;> decide"]
-        chunks += ["  | exact .unknown", ""]
-    if whole_only:
-        chunks.append(ADMITTED_PILOT_TRANSFER)
-    # Candidate.model has already been transported to the common business coordinates.
-    # Each transfer constructs a witness for every feasible decision on every accepted input.
-    chunks += ["""private theorem reformulationOfPointwise (p : Parameter) (a b : Form p)
-    (sense : a.sense = b.sense) (domains : ∀ d, a.accepts d ↔ b.accepts d)
-    (feasible : ∀ d x, (asModel p a).feasible d x ↔ (asModel p b).feasible d x)
-    (value : ∀ d x, a.objective d x = b.objective d x) :
-    Reformulation.Obligations (asModel p a) (asModel p b) := by
-  refine ⟨sense, domains, ?_, ?_⟩
-  · exact Reformulation.transferOfMap (fun _ _ x _ => x)
-      (fun d _ x hx => ⟨(feasible d x).mp hx, rfl, (value d x).symm⟩)
-  · exact Reformulation.transferOfMap (fun _ _ x _ => x)
-      (fun d _ x hx => ⟨(feasible d x).mpr hx, rfl, value d x⟩)
-
-private abbrev WholeReformulation := ∀ p,
-  Reformulation.Obligations (asModel p (Reference.model p)) (asModel p (Candidate.model p))
-
-private def refutedReformulation (refute : ¬ ∀ p,
-    ModelJudge.Equivalent (asModel p (Reference.model p)) (asModel p (Candidate.model p))) :
-    Finding WholeReformulation :=
-  .different (fun h => refute (fun p => (h p).equivalent))
-""",
-               "def whole : Finding WholeReformulation := by",
-               "  first", "  | apply refutedReformulation", "    intro h", "    have clash := (h Probe.p).1",
-               f"    simp only [asModel, Reference.model, {cand}] at clash <;> revert clash <;> decide",
-    ]
-    if not whole_only:
-        chunks += ["  | apply Finding.equivalent", "    intro p"]
-        for k in fields:
-            chunks.append(f"    have h_{k} := (Finding.proved check_{k} (by rfl)) p")
-        chunks += ["    apply reformulationOfPointwise p (Reference.model p) (Candidate.model p) h_sense h_accepts",
-                   "    · intro d x", "      change (" + " ∧ ".join(f"(Reference.model p).{k} d x" for k in ROWS[pid]) +
-                   ") ↔ (" + " ∧ ".join(f"(Candidate.model p).{k} d x" for k in ROWS[pid]) + ")",
-                   "      simp only [" + ", ".join(f"h_{k}" for k in ROWS[pid]) + "]",
-                   "    · exact h_objective"]
-    aggregate_simp = f"asModel, Reference.model, {cand}{arithmetic}"
-    direct = f"solve | simp [{aggregate_simp}, and_assoc, and_comm, and_left_comm]"
-    if whole_only:
-        # Definitional equality can identify terms (e.g. eta-expanded sums)
-        # which the simplifier orders differently when sorting conjunctions.
-        regroup = (f"solve | simp only [{aggregate_simp}, and_true, true_and, and_self] "
-                   "<;> constructor <;> simp only [and_imp] <;> intros "
-                   "<;> repeat' (first | assumption | apply And.intro)")
-        direct = regroup + " | " + direct
-    chunks += ["  | apply Finding.equivalent", "    intro p",
-               "    apply reformulationOfPointwise p (Reference.model p) (Candidate.model p)",
-               f"    all_goals intros <;> first | rfl | {direct}"]
-    if whole_only:
-        scoped = f"{aggregate_simp}, true_and, and_true, and_self"
-        chunks += ["  | apply Finding.equivalent", "    intro p",
-                   "    apply reformulationOnDomain p (Reference.model p) (Candidate.model p)",
-                   "    · rfl", f"    · intros; first | rfl | {direct}",
-                   "    · intro d x valid",
-                   f"      simp only [{scoped}] at valid ⊢",
-                   "      constructor <;> revert valid <;> simp only [and_imp] <;> intros",
-                   "      all_goals repeat' (first | assumption | apply And.intro)",
-                   "    · intro d x valid feasible",
-                   "      first", "      | rfl", f"      | simp only [{scoped}] at valid feasible ⊢",
-                   "        revert valid feasible; simp only [and_imp]; intros; simp_all"]
-    chunks += ["  | apply refutedReformulation", "    intro h"]
-    if pid in ("P0029", "P0433"):
-        chunks += ["    apply Probe.absent ((Candidate.model Probe.p).objective Probe.d Probe.x)",
-                   "    apply ((h Probe.p).2.2 _ _ _).mpr",
-                   "    apply ModelJudge.attainsOfFeasible (asModel Probe.p (Candidate.model Probe.p)) Probe.d Probe.x",
-                   f"    all_goals simp only [asModel, {cand}, Probe.d, Probe.x, Probe.p, Pilot.binary] <;> decide"]
-    elif pid == "P0432":
-        integrality = ([f"      revert hy; simp only [asModel, Reference.model, {cand}, and_true, true_and, and_self, and_imp]",
-                        "      intros; repeat' (first | assumption | apply And.intro)"] if whole_only else
-                       ["      first | exact hy.2.2.2.1 | apply ((Finding.proved check_integrality (by rfl)) Probe.p Probe.d y).mpr; exact hy.2.2.2.1"])
-        chunks += ["    have yes := ModelJudge.attainsOfFeasible (asModel Probe.p (Reference.model Probe.p)) Probe.d Probe.x",
-                   "      Probe.valid",
-                   "      (by simp only [asModel, Reference.model, Probe.d, Probe.x, Probe.p, Pilot.binary] <;> decide)",
-                   "    obtain ⟨_, y, hy, hp, hv⟩ := ((h Probe.p).2.2 _ _ _).mp yes",
-                   "    have integr : (Reference.model Probe.p).integrality Probe.d y := by",
-                   *integrality,
-                   "    rcases Probe.lifts y hp (integr.2.1 0) (integr.2.2 0) with e | e | e | e",
-                   "    all_goals subst y; revert hv hy",
-                   f"    all_goals simp only [asModel, Reference.model, {cand}, Probe.d, Probe.x, Probe.lift, Pilot.binary] <;> decide"]
-    else:
-        chunks += ["    have same := (h Probe.p).2.1 Probe.d",
-                   f"    simp only [asModel, Reference.model, {cand}] at same <;> revert same <;> decide"]
-    if pid == "P0411":
-        # flow and shortage together identify every raw decision. The public
-        # full-load plan must therefore be feasible in the submitted model too.
-        chunks += ["  | apply refutedReformulation", "    intro h",
-                   "    obtain ⟨_, y, hy, hp, _⟩ := ((h Probe.p).2.2 _ _ _).mp Probe.fullAttains",
-                   "    have ey : y = Probe.full := Probe.eq_of_plan y hp",
-                   "    subst y",
-                   "    first",
-                   "    | exact (Int.lt_irrefl _) (hy.2.1 (0 : Fin 1))",
-                   # Unpaired predicates are retained as extra feasible-set restrictions.
-                   "    | exact (Int.lt_irrefl _) (hy.2.2.2.2 (0 : Fin 1))",
-                   f"    | solve | simp [asModel, {cand}, Probe.p, Probe.d, Probe.full, Pilot.sum, Fin.forall_fin_one] at hy"]
-        if whole_only:
-            chunks += ["    | revert hy",
-                       f"      simp only [asModel, {cand}, true_and, and_true, and_imp]",
-                       "      intros",
-                       "      exact Int.lt_irrefl 1 ((‹∀ _ : Fin 1, (1 : Int) < 1›) 0)"]
-    if pid=="P0433":
-        chunks += ["  | apply refutedReformulation", "    intro h",
-                   "    apply doubleAbsent ((Candidate.model doubleP).objective doubleData doubleX)",
-                   "    apply ((h doubleP).2.2 _ _ _).mpr",
-                   "    apply ModelJudge.attainsOfFeasible (asModel doubleP (Candidate.model doubleP)) doubleData doubleX",
-                   f"    all_goals simp only [asModel, {cand}, doubleData, doubleX, doubleP, Pilot.binary] <;> decide"]
-    chunks += ["  | exact .unknown", ""]
-    names = [] if whole_only else ["check_" + k for k in fields]
-    names.append("whole")
-    chunks += [f"#print axioms {n}" for n in names]
-    chunks += [f"#reduce {n}.status" for n in names]
-    return "\n".join(chunks), names
-
-
 def reference_pins(pid):
     folder = HERE / pid
     pins = json.loads((folder / "pins.json").read_text(encoding="utf-8"))
@@ -307,17 +123,34 @@ def reference_pins(pid):
 
 
 def grade(pid, filename, lean, *, inspect_build=None, whole_only=False):
+    """Use one proof criterion for both submission formats and both whole_only values.
+
+    The trusted inspector receives the compiled, audited pilot before judgment.
+    Public formula submissions use it to run the same PlanGraph proof on their
+    normalized model while keeping the outer receipt tied to the original bytes.
+    """
+    with proof_limits.proof_window():
+        result = _grade(pid, filename, lean, inspect_build)
+        if proof_limits.expired():
+            raise subprocess.TimeoutExpired("lean", proof_limits.PROOF_SECONDS)
+        return result
+
+
+def _grade(pid, filename, lean, inspect_build):
+    if pid not in ROWS:
+        raise InvalidSubmission("Unknown pilot problem")
     if filename.stat().st_size > 128000:
         raise InvalidSubmission("Submission too large for this pilot")
     raw = filename.read_bytes()
+    if len(raw) > 128000:
+        raise InvalidSubmission("Submission too large for this pilot")
     folder = HERE / pid
     pins = reference_pins(pid)
     original = raw.decode("utf-8-sig")
     contract = (folder / "Contract.lean").read_text(encoding="utf-8")
     ast = filename.suffix.lower() == ".json"
     if ast:
-        submitted_parts = None if whole_only else {}
-        original, mapping = ast_frontend.compile_model(pid, raw, ROWS[pid], submitted_parts)
+        original, mapping = ast_frontend.compile_model(pid, raw, ROWS[pid])
         candidate_bytes = original.encode("utf-8")
         custom = mapping is not None
     else:
@@ -335,11 +168,10 @@ def grade(pid, filename, lean, *, inspect_build=None, whole_only=False):
         build = Path(name)
         if "version 4.8.0," not in run_lean(lean, build, ["--version"]):
             raise RuntimeError("Use Lean 4.8.0")
-        common = [HERE.parent / "lean_equivalence/ModelJudge.lean", HERE.parent / "Reformulation.lean",
-                  HERE / "Pilot.lean", folder / "Contract.lean"]
+        # The common graph proof unfolds ModelAST.eval even on raw Lean inputs.
+        common = [HERE.parent / "lean_equivalence/ModelJudge.lean", HERE / "Pilot.lean",
+                  folder / "Contract.lean", HERE / "ModelAST.lean"]
         modules = [(p.stem, p.read_bytes()) for p in common]
-        if ast:
-            modules.append(("ModelAST", (HERE / "ModelAST.lean").read_bytes()))
         alignment_proofs = []
         if custom:
             interface, adapter, alignment_proofs = alignment.modules(pid, mapping, contract, ROWS[pid])
@@ -349,6 +181,8 @@ def grade(pid, filename, lean, *, inspect_build=None, whole_only=False):
         modules += [(name,(folder / (name + ".lean")).read_bytes()) for name in ("Reference","Probe")]
         for module, content in modules:
             file = build / (module + ".lean")
+            if module in ("Contract", "Reference", "Probe") and source_digest(content) != pins[file.name]:
+                raise RuntimeError(f"Pilot source changed before compilation: {file.name}")
             file.write_bytes(content)
             is_submission = module == ("Submitted" if custom else "Candidate")
             try:
@@ -362,98 +196,40 @@ def grade(pid, filename, lean, *, inspect_build=None, whole_only=False):
                     raise MathlibUnavailable("P0411 cannot import its compiled mathlib dependencies. "
                                              "Fetch the v4.8.0 Lake cache and use the complete Lean 4.8.0 toolchain.") from error
                 raise
+        arithmetic = ["Finset.sum_comm", "Contract.sum_mask_swap"] if pid == "P0411" else []
+        names = ["Candidate.model", "Reference.model", *arithmetic, *alignment_proofs]
+        stamps = "import Candidate\nimport Probe\n" + "\n".join("#print axioms " + n for n in names)
+        audit(run_lean(lean, build, ["--stdin"], stamps), names)
         if inspect_build is not None:
             return inspect_build(lean, build)
-        source, names = obligations(pid, aligned=custom, ast=ast, whole_only=whole_only)
-        arithmetic_lemmas = ["Finset.sum_comm", "Contract.sum_mask_swap"] if pid == "P0411" else []
-        source += "\n" + "\n".join("#print axioms " + n for n in [*arithmetic_lemmas, *alignment_proofs])
-        whole_limit = None
-        try:
-            out = run_lean(lean, build, ["--stdin"], source)
-        except (subprocess.TimeoutExpired, ValueError) as error:
-            # Recheck the rows independently; a terminated process supplies no certificates.
-            header = source.index("def whole :")
-            start = source.index(" := by",header)
-            end = source.index("#print axioms",start)
-            match = re.search(r"<stdin>:(\d+):\d+: error: \(deterministic\) timeout",str(error))
-            if isinstance(error, subprocess.TimeoutExpired):
-                whole_limit = "Lean whole-proof search reached its wall-clock limit."
-            elif match and source[:header].count("\n")+1 <= int(match[1]) <= source[:end].count("\n"):
-                whole_limit = "Lean whole-proof search reached its heartbeat limit."
-            else:
-                raise
-            fallback = source[:start] + " := .unknown\n\n" + source[end:]
-            out = run_lean(lean, build, ["--stdin"], fallback)
-        audit(out, [*names, *arithmetic_lemmas, *alignment_proofs])
-        tags = re.findall(r"^(?:Pilot\.)?Status\.(equivalent|different|unknown)\s*$", out, re.M)
-        if len(tags) != len(names):
-            raise RuntimeError("Failed to read kernel-reduced verdicts: " + out)
-        if whole_only:
-            whole = tags[0]
-            search = model_counterexamples.search(pid, {}, whole, get_budget(), lean, build, custom, ast)
-            if "whole" in search["hits"]:
-                whole = "different"
-                whole_limit = None
-            record = {"gold_pins": pins, "whole": whole, "counterexample_search": search,
-                      "emitted_lean_sha256": sha256(candidate_bytes).hexdigest()}
-            if whole_limit:
-                record["whole_reason"] = whole_limit
-            return record
-        record = {"problem": pid, "submission_sha256": sha256(raw).hexdigest(), "gold_pins": pins,
-                "rows": dict(zip([n[6:] for n in names[:-1]], tags[:-1])), "whole": tags[-1],
-                "witness": (("Optimization directions differ." if tags[-2] == "different" else ("See the one-route and two-route witnesses in obligations for P0433." if pid=="P0433" else DETAIL[pid]))
-                            if tags[-1] == "different" else None)}
-        if (pid == "P0411" and record["whole"] == "different"
-                and record["rows"]["sense"] == record["rows"]["accepts"] == "equivalent"):
-            record["witness"] = ("On Probe.d, one order ships one unit on the only path with zero shortage. "
-                                 "The reference attains this plan at full leg capacity. "
-                                 "No submitted decision realizes the same plan and value (Probe.full).")
-        if whole_limit:
-            record["whole_reason"] = whole_limit
-        if arithmetic_lemmas:
-            record["audited_arithmetic_lemmas"] = arithmetic_lemmas
-        search = model_counterexamples.search(pid, record["rows"], record["whole"], get_budget(),
-                                             lean, build, custom, ast)
-        record["counterexample_search"] = search
-        for field, witness in search["hits"].items():
-            if field == "whole":
-                record["whole"] = "different"
-                record["witness"] = (f"Counterexample at Probe.p, point {witness['point']}. "
-                                     "See counterexample_search.hits.whole for data and decision overrides.")
-                record.pop("whole_reason", None)
-            else:
-                record["rows"][field] = "different"
-        record["reformulation"] = {
-            "criterion": "Reformulation.Obligations", "whole": record["whole"],
-            "certified_obligations": (["sense", "domains", "forward", "backward"]
-                                      if record["whole"] == "equivalent" else []),
-        }
-        strict_checks = dict(record["rows"])
-        if ast:
-            details = formula_audit.check(pid, submitted_parts, record["rows"], lean, build, custom)
-            for items in details.values():
-                for item in items.values():
-                    hit = search["hits"].get(item["field"])
-                    if hit and item.get("proof") == "check_" + item["field"]:
-                        item["proof"] = hit["proof"]
-                    if hit and item["field"] == "objective":
-                        item["proofs"] = [hit["proof"], "check_sense"]
-            record.update(details)
-            for kind, items in details.items():
-                strict_checks.update({(kind, key): item["status"] for key, item in items.items()})
-        record["strict_result"] = ast_frontend.strict_result(strict_checks, record["whole"])
-        if ast:
-            record["emitted_lean_sha256"] = sha256(candidate_bytes).hexdigest()
+
+        # Delay the import until the pilot registry has been initialized.
+        from whole import graph_formula
+        base = dict(problem=pid, mode="whole-only", criterion="lean-plan-1", scope="reference-only",
+                    submission_sha256=sha256(raw).hexdigest(), reference_sha256=pins["paper"],
+                    gold_pins=pins, emitted_lean_sha256=sha256(candidate_bytes).hexdigest(),
+                    proof_timeout_seconds=proof_limits.PROOF_SECONDS)
+        text = graph_formula._pilot_text(pid, custom)
+        if not ast:
+            text = "import ModelAST\n" + text
+        status = graph_formula._check(lean, build, text, base)
+        record = graph_formula._result(base, status)
+        record["reformulation"] = record["lean"]["reformulation"]
+        if arithmetic:
+            record["audited_arithmetic_lemmas"] = arithmetic
         if custom:
-            record["alignment"] = {"status":"aligned", "bindings":mapping,
-                "binding_sha256":alignment.manifest_hash(mapping), "adapter_sha256":sha256(adapter.encode()).hexdigest(),
-                "kernel_checked":alignment_proofs}
+            record["alignment"] = {"status": "aligned", "bindings": mapping,
+                "binding_sha256": alignment.manifest_hash(mapping),
+                "adapter_sha256": sha256(adapter.encode()).hexdigest(), "kernel_checked": alignment_proofs}
         elif ast:
-            record["alignment"] = {"status":"shared-symbols"}
+            record["alignment"] = {"status": "shared-symbols"}
         return record
 
 
 if __name__ == "__main__":
+    # Share this module with the ordinary judge when the file is the CLI.
+    sys.modules["grade"] = sys.modules[__name__]
+    from whole import graph_formula
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("problem", choices=sorted(ROWS))
     parser.add_argument("submission", type=Path)

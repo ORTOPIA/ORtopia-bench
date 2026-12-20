@@ -16,7 +16,7 @@ import judge
 
 ERROR_STAGES = {
     "dependency-unavailable", "reference-unavailable", "referee-timeout",
-    "referee-resource-limit", "certificate-replay-error", "evaluator-error",
+    "referee-resource-limit", "certificate-replay-error", "certificate-audit-error", "evaluator-error",
 }
 
 
@@ -45,7 +45,7 @@ def evaluate_one(pid, source, lean, validate_only):
 
 def batch_report(receipts, missing):
     errors = [r["problem"] for r in receipts if r["stage"] in ERROR_STAGES]
-    return {"submitted": len(receipts), "whole_counts": dict(Counter(r["whole"] for r in receipts)),
+    return {"criterion": "lean-plan-1", "submitted": len(receipts), "whole_counts": dict(Counter(r["whole"] for r in receipts)),
             "stage_counts": dict(Counter(r["stage"] for r in receipts)),
             "evaluator_errors": errors, "missing": missing, "results": receipts}
 

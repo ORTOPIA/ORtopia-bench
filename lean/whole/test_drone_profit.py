@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation/meaning_pilot"))
 import judge
 from whole.submit_drone_profit import drone_sample
+from whole.test_only_registered import assert_graph
 
 
 def grade(doc):
@@ -20,24 +21,25 @@ class DroneProfitTests(unittest.TestCase):
         doc["symbols"].reverse()
         doc["formulas"].reverse()
         result = grade(doc)
-        self.assertEqual((result["strict_result"], result["whole"]), ("correct", "equivalent"), result)
-        self.assertGreater(result["arithmetic_domain"]["sqrt_obligations"], 0)
+        assert_graph(self, result, "equivalent")
+        # Four distinct square-root guards and three nonzero denominator guards.
+        self.assertEqual(result["arithmetic_domain"]["status"], "proved")
+        self.assertEqual(result["arithmetic_domain"]["checks"], 7)
 
     def test_omitted_network_cost(self):
         doc = drone_sample()
         obj = doc["formulas"][-1]
         obj["expr"] = obj["expr"][1]
         result = grade(doc)
-        self.assertEqual(result["source_formulas"]["objective"]["status"], "different", result)
-        self.assertEqual(result["whole"], "different", result)
+        assert_graph(self, result, "different")
 
     def test_negative_radicand(self):
         doc = drone_sample()
         obj = doc["formulas"][-1]
         obj["expr"] = ["add", obj["expr"], ["sqrt", ["rat", -1, 1]]]
         result = grade(doc)
-        self.assertEqual(result["strict_result"], "unknown", result)
-        self.assertIn(obj["id"], result["arithmetic_domain"]["unproved_formula_ids"])
+        assert_graph(self, result, "unknown")
+        self.assertEqual(result["arithmetic_domain"]["status"], "unknown", result)
 
 
 if __name__ == "__main__":

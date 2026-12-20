@@ -10,7 +10,7 @@
 -- L13-L135: MILP1 for Fixed OR and PACU Capacities
 -- L136-L148: Start-time domain clarification (2026-10-23).
 
-import Reformulation
+import PlanGraph
 import WholeReference
 
 noncomputable abbrev Whole.P0012.reference := WholeReference.model
@@ -22,12 +22,12 @@ open WholeReference
 variable (candidate : (p : Parameter) → ModelJudge.Model (Input p) (Plan p) (Value p))
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (reference p) (candidate p)
 
 theorem criterion : RequiredProof candidate ↔
-    ∀ p, ModelJudge.Equivalent (reference p) (candidate p) := by
+    ∀ p, PlanGraph.Equivalent (reference p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0012

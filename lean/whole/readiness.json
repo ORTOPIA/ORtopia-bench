@@ -2270,7 +2270,7 @@
     "contract_url": "/v1/problems/P0451/contract",
     "statement_url": "/v1/problems/P0451/statement",
     "missing": [],
-    "reference_scope": "每个时段给出完整的车辆—客户费用表。仅给出部分弧的费用时，还需规定其余弧能否选择。",
+    "reference_scope": "每个时段给出完整的车辆—客户费用表。仅给出部分弧的费用时，还需规定其余弧能否选择。上报的行驶时长均须非负。",
     "source_domain_restricted": true
   },
   {
@@ -2302,7 +2302,9 @@
     ],
     "contract_url": "/v1/problems/P0453/contract",
     "statement_url": "/v1/problems/P0453/statement",
-    "missing": []
+    "missing": [],
+    "reference_scope": "按题面要求时期数和预算数均为正，保留原先对行动与类型空间的约定。",
+    "source_domain_restricted": true
   },
   {
     "problem": "P0454",
@@ -2316,7 +2318,9 @@
     ],
     "contract_url": "/v1/problems/P0454/contract",
     "statement_url": "/v1/problems/P0454/statement",
-    "missing": []
+    "missing": [],
+    "reference_scope": "按题面采用实数广告位参数，用户数按人数取自然数。触达割线使用给定的分段断点，检查定向分群的端点及严格单调性。曲率积分生成断点的过程不在此线性规划证书内。",
+    "source_domain_restricted": true
   },
   {
     "problem": "P0455",
@@ -2330,7 +2334,9 @@
     ],
     "contract_url": "/v1/problems/P0455/contract",
     "statement_url": "/v1/problems/P0455/statement",
-    "missing": []
+    "missing": [],
+    "reference_scope": "选择定价模型，按每个初始金融信息事件检验支付上限。目标值为初始可测事件到该事件上利润积分的函数，非初始可测事件上统一为零。这样比较条件期望的几乎处处等价类，无需在零概率事件上相除。未验证证券复制定理。",
+    "source_domain_restricted": true
   },
   {
     "problem": "P0456",
@@ -2375,7 +2381,9 @@
     ],
     "contract_url": "/v1/problems/P0458/contract",
     "statement_url": "/v1/problems/P0458/statement",
-    "missing": []
+    "missing": [],
+    "reference_scope": "按公开题面，时期数为正，子类型计入所有列出的类别，允许其中部分概率为零。与仅统计正概率支撑集大小的用法有区别。",
+    "source_domain_restricted": true
   },
   {
     "problem": "P0459",
@@ -2651,7 +2659,9 @@
     ],
     "contract_url": "/v1/problems/P0475/contract",
     "statement_url": "/v1/problems/P0475/statement",
-    "missing": []
+    "missing": [],
+    "reference_scope": "制造商、零售商和产品均至少有一个。偏离时其他制造商的生产量固定，批发价格和零售响应可以改变。",
+    "source_domain_restricted": true
   },
   {
     "problem": "P0476",
@@ -2665,7 +2675,9 @@
     ],
     "contract_url": "/v1/problems/P0476/contract",
     "statement_url": "/v1/problems/P0476/statement",
-    "missing": []
+    "missing": [],
+    "reference_scope": "按式 (34) 仅第一条期望车速指令受当前上下界约束。其余时步仍检查动态与信号约束。信号对应的保留区段作为给定输入。",
+    "source_domain_restricted": true
   },
   {
     "problem": "P0477",
@@ -2869,7 +2881,9 @@
     ],
     "contract_url": "/v1/problems/P0489/contract",
     "statement_url": "/v1/problems/P0489/statement",
-    "missing": []
+    "missing": [],
+    "reference_scope": "最大换水间隔至少为一，初始水龄不超过该上界。初始水量按题面允许超过容量。",
+    "source_domain_restricted": true
   },
   {
     "problem": "P0490",
@@ -3384,7 +3398,7 @@
     "contract_url": "/v1/problems/P0521/contract",
     "statement_url": "/v1/problems/P0521/statement",
     "missing": [],
-    "reference_scope": "按情景树展开式 (8) 检查整数增购、服务分配及条件风险价值的线性化。各子节点共享父节点的风险阈值，超额基于完整当期成本。未使用的叶节点阈值与根节点超额补零。",
+    "reference_scope": "按情景树展开式 (8) 检查整数增购、服务分配及条件风险价值的线性化。各子节点共享父节点的风险阈值，超额基于完整当期成本。未使用的叶节点阈值与根节点超额补零。同一父节点下各子节点的需求向量互异。",
     "source_domain_restricted": true
   },
   {
@@ -3464,7 +3478,7 @@
     "contract_url": "/v1/problems/P0526/contract",
     "statement_url": "/v1/problems/P0526/statement",
     "missing": [],
-    "reference_scope": "优化按当前事件状态选站的策略，未完成医院服务的车以全零行表示无动作。事件转移包含给定的优先级派车、队列及随机历时规则。iterateEvent 为自然数递推，按转移起点的绝对时刻折现至全事件序列，超时严格大于阈值，采用期望有限的成本口径。六基函数近似不作为最优性条件。",
+    "reference_scope": "优化按当前事件状态选站的策略，未完成医院服务的车以全零行表示无动作。事件转移包含给定的优先级派车、队列及随机历时规则。iterateEvent 为自然数递推，按转移起点的绝对时刻折现至全事件序列，超时严格大于阈值，采用期望有限的成本口径。六基函数近似不作为最优性条件。允许零辆车，事件状态的时钟非负。仅在有交接时需要基地才能作出可行选择。响应时限按题面取有限实数。",
     "source_domain_restricted": true
   },
   {

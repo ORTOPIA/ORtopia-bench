@@ -16,7 +16,7 @@
 -- L63-L80: Infinite-horizon discounted objective (pp.~5--6, 22, 27)
 -- L81-L96: Conditional HJB characterization (pp.~4, 7, 23, 28, 41)
 
-import Reformulation
+import PlanGraph
 import WholeReference
 
 noncomputable abbrev Whole.P0530.reference := WholeReference.model
@@ -28,12 +28,12 @@ open WholeReference
 variable (candidate : (p : Parameter) → ModelJudge.Model (Input p) (Plan p) (Value p))
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (reference p) (candidate p)
 
 theorem criterion : RequiredProof candidate ↔
-    ∀ p, ModelJudge.Equivalent (reference p) (candidate p) := by
+    ∀ p, PlanGraph.Equivalent (reference p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0530

@@ -133,14 +133,30 @@ class EvaluationTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("LEAN_BIN") or shutil.which("lean"), "requires Lean and mathlib 4.8.0")
     def test_whole_model_and_wrong_direction(self):
-        self.assertEqual(self.cli("P0450", str(self.example))["whole"], "equivalent")
+        receipt = self.cli("P0450", str(self.example))
+        self.assertEqual((receipt["whole"], receipt["criterion"], receipt["proof_timeout_seconds"]),
+                         ("equivalent", "lean-plan-1", 3600))
         model = json.loads(self.example.read_bytes())
         model["sense"] = "max"
         wrong = self.root / "P0450.json"
         wrong.write_text(json.dumps(model), encoding="utf-8")
         result = self.cli("--batch", str(self.root))
+        self.assertEqual(result["criterion"], "lean-plan-1")
         self.assertEqual(result["whole_counts"], {"different": 1})
         self.assertEqual(result["evaluator_errors"], [])
+
+
+    @unittest.skipUnless(os.getenv("LEAN_BIN") or shutil.which("lean"), "requires Lean and mathlib 4.8.0")
+    def test_input_filter_and_feasibility_are_distinct(self):
+        model = json.loads(self.example.read_bytes())
+        extra = {"kind": "input", "meaning": "额外的输入筛选条件", "expr": ["false"]}
+        model["formulas"].append(extra)
+        submitted = self.root / "P0450.json"
+        for kind, expected in (("input", "equivalent"), ("constraint", "different")):
+            extra["kind"] = kind
+            submitted.write_text(json.dumps(model), encoding="utf-8")
+            result = self.cli("P0450", str(submitted))
+            self.assertEqual((result["scope"], result["whole"]), ("reference-only", expected), result)
 
 
 if __name__ == "__main__":

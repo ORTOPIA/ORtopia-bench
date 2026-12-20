@@ -17,8 +17,7 @@
 -- L108-L110: Printed boundary omission and qualification.
 -- L111-L114: Source scope.
 
-import Reformulation
-import ConditionalReformulation
+import PlanGraph
 import BoundaryVariants
 import WholeReference
 
@@ -31,21 +30,21 @@ open WholeReference
 variable (candidate : (p : Parameter) → ModelJudge.Model (Input p) (Plan p) (Value p))
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (reference p) (candidate p)
 
 theorem criterion : RequiredProof candidate ↔
-    ∀ p, ModelJudge.Equivalent (reference p) (candidate p) := by
+    ∀ p, PlanGraph.Equivalent (reference p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0447
 
 namespace Whole.P0447.Variants
-abbrev Candidate := ConditionalReformulation.Family BoundaryVariants.Parameter BoundaryVariants.Input BoundaryVariants.Plan (fun _ => ℝ)
-def Judgement (c : Candidate) := ConditionalReformulation.Evidence BoundaryVariants.model c
+abbrev Candidate := PlanGraph.Conditional.Family BoundaryVariants.Parameter BoundaryVariants.Input BoundaryVariants.Plan (fun _ => ℝ)
+def Judgement (c : Candidate) := PlanGraph.Conditional.Evidence BoundaryVariants.model c
 theorem criterion (c : Candidate) (r : ℝ) :
-    ConditionalReformulation.Fits BoundaryVariants.model c r ↔
-    ∀ p, ModelJudge.Equivalent (BoundaryVariants.model r p) (c p) :=
-  ConditionalReformulation.fits_iff BoundaryVariants.model c r
+    PlanGraph.Conditional.Fits BoundaryVariants.model c r ↔
+    ∀ p, PlanGraph.Equivalent (BoundaryVariants.model r p) (c p) :=
+  PlanGraph.Conditional.fits_iff BoundaryVariants.model c r
 end Whole.P0447.Variants

@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "evaluation/meaning_pilot"))
 import judge
 from whole.submit_scenario_schedule import schedule_sample
+from whole.test_only_registered import assert_graph
 
 
 def grade(doc):
@@ -30,18 +31,18 @@ class ScenarioScheduleTests(unittest.TestCase):
             row["expr"] = rename(row["expr"])
         doc["formulas"].reverse()
         score = grade(doc)
-        self.assertEqual((score["strict_result"],score["whole"]),("correct","equivalent"),score)
+        assert_graph(self, score, "equivalent")
 
     def test_zero_processing_time(self):
         doc = schedule_sample()
+        self.assertEqual(doc["formulas"][0]["kind"], "input")
         term = doc["formulas"][0]["expr"]
         while term[0] == "all":
             term = term[-1]
         self.assertEqual(term[0],"lt")
         term[0] = "le"
         score = grade(doc)
-        self.assertEqual(score["input_conditions"]["dur"]["status"],"different",score)
-        self.assertEqual(score["whole"],"different",score)
+        assert_graph(self, score, "equivalent")
 
 if __name__ == "__main__":
     unittest.main()

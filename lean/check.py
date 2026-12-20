@@ -11,6 +11,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 import reformulations
+from proof_limits import PROOF_SECONDS
 from row_auto import AUTO, refine_unknown
 
 
@@ -50,7 +51,7 @@ def audit(output, names):
             raise ValueError(f"{name} depends on {sorted(used - ALLOWED_AXIOMS)}")
 
 
-def run_lean(lean, work, args, source=None, timeout=90):
+def run_lean(lean, work, args, source=None, timeout=PROOF_SECONDS):
     result = subprocess.run([lean, *args], cwd=work, input=source, capture_output=True,
                             env=dict(os.environ, LEAN_PATH=str(work), ELAN_TOOLCHAIN="leanprover/lean4:v4.8.0"),
                             encoding="utf-8", timeout=timeout)
@@ -139,7 +140,7 @@ def main():
                         help="Check the published pair of formulations for one problem or all registered pairs")
     parser.add_argument("--lean", default=os.environ.get("LEAN_BIN") or shutil.which("lean"))
     parser.add_argument("--jobs", type=int, default=4)
-    parser.add_argument("--timeout", type=int, default=90, help="Seconds per row compiler invocation")
+    parser.add_argument("--timeout", type=int, default=PROOF_SECONDS, help="Seconds per row compiler invocation")
     parser.add_argument("--registered-only", action="store_true",
                         help="With --all or --list, omit notices about separate Lean replay modules")
     args = parser.parse_args()

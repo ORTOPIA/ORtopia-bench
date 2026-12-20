@@ -37,6 +37,7 @@ def continuousOnSet {p : Parameter} (s : Set (Action p)) (f : Action p → ℝ) 
 def concave {p : Parameter} (s : Set (Action p)) (f : Action p → ℝ) :=
   ∀ x ∈ s, ∀ y ∈ s, ∀ a : ℝ, 0 ≤ a → a ≤ 1 → a*f x+(1-a)*f y ≤ f (mix x y a)
 def inputs {p : Parameter} (d : Input p) : Prop :=
+  0 < p.horizon ∧ 0 < p.resources ∧
   compactConvex d.actionSet ∧ (fun _ => 0) ∈ d.actionSet ∧ (∀ t, d.observed t ∈ d.kinds) ∧
   (∀ θ ∈ d.kinds, continuousOnSet d.actionSet (fun x => d.reward x θ) ∧ concave d.actionSet (fun x => d.reward x θ) ∧
     (∀ x ∈ d.actionSet, |d.reward x θ| ≤ 1) ∧ ∀ i,

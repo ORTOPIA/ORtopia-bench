@@ -9,6 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation/meaning_pilot"))
 import judge
 from whole.tables import specs
+from whole.test_only_registered import assert_graph
 
 
 def renamed(model):
@@ -49,21 +50,19 @@ def renamed(model):
 class PublicTableTests(unittest.TestCase):
     def check_problem(self, pid):
         model = next(s["model"] for k, _, s in specs() if k == pid)
-        objective_id = next(r["id"] for r in model["formulas"] if r["kind"] == "objective")
         doc = renamed(model)
 
         def grade():
             return judge.evaluate_strict(pid, json.dumps(doc).encode(), os.environ.get("LEAN_BIN"))
 
         result = grade()
-        self.assertEqual((result["strict_result"], result["whole"]), ("correct", "equivalent"), result)
-        self.assertEqual(len(result["mapping"]["formulas"]), len(doc["formulas"]))
+        assert_graph(self, result, "equivalent")
+        self.assertEqual(set(result["mapping"]["axes"]), set(doc["axes"]))
+        self.assertEqual(set(result["mapping"]["symbols"]), {s["id"] for s in doc["symbols"]})
         obj = next(r for r in doc["formulas"] if r["kind"] == "objective")
         obj["expr"] = ["add", obj["expr"], 1]
         result = grade()
-        self.assertEqual(result["strict_result"], "not-passed", result)
-        self.assertEqual(result["source_formulas"][objective_id]["status"], "different", result)
-        self.assertEqual(result["whole"], "different", result)
+        assert_graph(self, result, "different")
 
     def test_bus(self):
         self.check_problem("P0274")
@@ -86,8 +85,7 @@ class PublicTableTests(unittest.TestCase):
         # Retain the row's text, the original one-sided bound and every other constraint.
         conservation["expr"] = ["true"]
         result = judge.evaluate_strict("P0363", json.dumps(doc).encode(), os.environ.get("LEAN_BIN"))
-        self.assertEqual(result["source_formulas"]["energyExact"]["status"], "different", result)
-        self.assertEqual((result["strict_result"], result["whole"]), ("not-passed", "different"), result)
+        assert_graph(self, result, "different")
 
 
 if __name__ == "__main__":

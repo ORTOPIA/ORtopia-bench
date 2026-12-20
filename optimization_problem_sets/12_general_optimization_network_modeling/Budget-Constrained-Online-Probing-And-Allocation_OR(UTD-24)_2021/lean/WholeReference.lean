@@ -101,8 +101,9 @@ structure Plan (p : Parameter) extends Submission p where
 
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Decision p
-  accepts := fun d => (∑ j, d.typeProb j)=1 ∧ ∀ j, 0 ≤ d.typeProb j ∧ 0 ≤ d.arrivals j ∧
-    (∀ k, 0 < d.outcomeProb j k) ∧ (∑ k, d.outcomeProb j k)=1 ∧
+  -- The public statement counts listed subtypes, including zero-probability entries.
+  accepts := fun d => 0 < d.realized.length ∧ (∑ j, d.typeProb j)=1 ∧ ∀ j, 0 ≤ d.typeProb j ∧ 0 ≤ d.arrivals j ∧
+    (∀ k, 0 ≤ d.outcomeProb j k) ∧ (∑ k, d.outcomeProb j k)=1 ∧
     StrictMono (d.reward j) ∧ 0 < d.reward j (Fin.last _)
   feasible := fun d x => feasibleLP d d.resource d.probes d.arrivals x.volume ∧
     ∀ t h b, 1 ≤ t → t ≤ d.realized.length → h ≤ d.resource → b ≤ d.probes → policyRule d x t h b

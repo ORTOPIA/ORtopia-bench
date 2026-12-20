@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation/meaning_pilot"))
 import judge
 from whole.submit_transit_reroute import reroute_sample
+from whole.test_only_registered import assert_graph
 
 
 def grade(doc):
@@ -19,8 +20,9 @@ class TransitRerouteTests(unittest.TestCase):
         doc = reroute_sample()
         doc["formulas"].reverse()
         result = grade(doc)
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"),result)
-        self.assertEqual(result["arithmetic_domain"]["sqrt_obligations"],1)
+        assert_graph(self, result, "equivalent")
+        self.assertEqual(result["arithmetic_domain"]["status"], "proved")
+        self.assertEqual(result["arithmetic_domain"]["checks"], 1)
 
     def test_missing_reference_cost(self):
         doc = reroute_sample()
@@ -28,8 +30,7 @@ class TransitRerouteTests(unittest.TestCase):
         self.assertEqual(objective["expr"][2],["at","reference"])
         objective["expr"] = objective["expr"][1]
         result = grade(doc)
-        self.assertEqual(result["source_formulas"]["objective"]["status"],"different",result)
-        self.assertEqual((result["strict_result"],result["whole"]),("not-passed","different"),result)
+        assert_graph(self, result, "different")
 
 if __name__ == "__main__":
     unittest.main()

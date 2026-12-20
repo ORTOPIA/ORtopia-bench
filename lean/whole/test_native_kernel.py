@@ -182,7 +182,8 @@ class NativeKernelTests(unittest.TestCase):
         doc = graph()
         problem = judge.problem_folders()["P0274"]
         result = native_kernel.check("P0274", doc, problem, os.environ["LEAN_BIN"])
-        self.assertEqual(result["whole"], "different")
+        self.assertEqual(result["whole"], "not-graded")
+        self.assertIn(result["stage"], ("input-diagnostic", "coordinate-diagnostic"))
         self.assertEqual(result["certificate"]["objective_graph"]["objective_var"], "z")
 
 

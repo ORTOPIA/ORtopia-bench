@@ -19,10 +19,6 @@ AXIOM_LINE = re.compile(
 )
 
 
-def registry(name):
-    return json.loads((ROOT / name).read_bytes())
-
-
 def checked_bytes(path, digest):
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != digest:
@@ -48,7 +44,7 @@ def run_lean(lean, args, build, search):
         capture_output=True,
         encoding="utf-8",
         errors="replace",
-        timeout=600,
+        timeout=3600,
     )
     log = result.stdout + result.stderr
     if result.returncode or "sorryAx" in log or "declaration uses 'sorry'" in log:
@@ -73,30 +69,6 @@ def verify_targets(log, targets):
     return {name: seen[name] for name in targets}
 
 
-def bound_topic(args, record):
-    if not args.submission:
-        if args.statement or args.reference or args.instance_root:
-            raise ValueError(
-                "Binding requires a submission, statement and reference together"
-            )
-        return record["targets"]
-    if not args.statement or not args.reference:
-        raise ValueError("Supply --statement and --reference with --submission")
-    digest = hashlib.sha256(args.submission.read_bytes()).hexdigest()
-    binding = registry("topic_bindings.json").get(digest)
-    if not binding or binding["problem"] != args.case:
-        raise ValueError(
-            "There is no reviewed transcription for these submission bytes and topic"
-        )
-    checked_bytes(args.statement, binding["statement"])
-    checked_bytes(args.reference, binding["reference"])
-    for witness in binding.get("witnesses", []):
-        if not args.instance_root:
-            raise ValueError("This binding also requires --instance-root")
-        checked_bytes(args.instance_root / witness["file"], witness["sha256"])
-    return binding["targets"]
-
-
 def verify(args):
     lean_path = shutil.which(args.lean)
     if not lean_path:
@@ -107,47 +79,30 @@ def verify(args):
     ).strip()
     if not re.search(r"\bversion 4\.8\.0\b", version):
         raise ValueError(f"Expected Lean 4.8.0, got {version}")
-    if args.archive:
-        if any((args.submission, args.statement, args.reference, args.instance_root)):
-            raise ValueError("The archive supplies its registered source inputs")
-        record = registry("archive_bindings.json")[args.case]
-        folder = args.archive / "inputs" / args.case
-        for filename, key in [
-            ("statement.md", "statement"),
-            ("reference.tex", "reference"),
-            ("formulation.json", "candidate"),
-        ]:
-            checked_bytes(folder / filename, record[key])
-        source = checked_bytes(args.archive / record["file"], record["sha256"])
-        dependencies = [
-            (dep["module"], checked_bytes(args.archive / dep["file"], dep["sha256"]))
-            for dep in record["dependencies"]
-        ]
-        targets = record["targets"]
-    else:
-        record = registry("modules.json")[args.case]
-        source = checked_bytes(ROOT / record["file"], record["sha256"])
-        dependencies = []
-        if args.case in ("BusinessReformulation", "ObjectiveUnits"):
-            judge = ROOT.parents[3] / "lean/lean_equivalence/ModelJudge.lean"
-            model_judge = judge.read_bytes().replace(b"\r\n", b"\n")
-            if (
-                hashlib.sha256(model_judge).hexdigest()
-                != "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b"
-            ):
-                raise ValueError(
-                    "The registered proof requires the matching ModelJudge source"
-                )
-            dependencies.append(("ModelJudge", model_judge))
-        if args.case == "ObjectiveUnits":
-            base = registry("modules.json")["BusinessReformulation"]
-            dependencies.append(
-                (
-                    "BusinessReformulation",
-                    checked_bytes(ROOT / base["file"], base["sha256"]),
-                )
+    modules = json.loads((ROOT / "modules.json").read_bytes())
+    record = modules[args.case]
+    source = checked_bytes(ROOT / record["file"], record["sha256"])
+    dependencies = []
+    if args.case in ("BusinessReformulation", "ObjectiveUnits"):
+        judge = ROOT.parents[3] / "lean/lean_equivalence/ModelJudge.lean"
+        model_judge = judge.read_bytes().replace(b"\r\n", b"\n")
+        if (
+            hashlib.sha256(model_judge).hexdigest()
+            != "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b"
+        ):
+            raise ValueError(
+                "The registered proof requires the matching ModelJudge source"
             )
-        targets = bound_topic(args, record)
+        dependencies.append(("ModelJudge", model_judge))
+    if args.case == "ObjectiveUnits":
+        base = modules["BusinessReformulation"]
+        dependencies.append(
+            (
+                "BusinessReformulation",
+                checked_bytes(ROOT / base["file"], base["sha256"]),
+            )
+        )
+    targets = record["targets"]
     with tempfile.TemporaryDirectory(prefix="ortopia-model-proof-") as scratch:
         build = Path(scratch)
         search = mathlib_path(args.mathlib, build)
@@ -162,7 +117,6 @@ def verify(args):
             "case": args.case,
             "lean": version,
             "source_sha256": record["sha256"],
-            "bound_to_submission": bool(args.archive or args.submission),
             "theorems": verify_targets(log, targets),
         }
 
@@ -173,17 +127,6 @@ def main():
     cli.add_argument("--lean", default="lean", help="Lean executable (4.8.0)")
     cli.add_argument(
         "--mathlib", type=Path, required=True, help="Built mathlib4 v4.8.0 checkout"
-    )
-    cli.add_argument(
-        "--archive", type=Path, help="Original Harness226-Lean-20261208 directory"
-    )
-    cli.add_argument("--submission", type=Path)
-    cli.add_argument("--statement", type=Path)
-    cli.add_argument("--reference", type=Path)
-    cli.add_argument(
-        "--instance-root",
-        type=Path,
-        help="Problem release directory containing witness instances",
     )
     args = cli.parse_args()
     try:

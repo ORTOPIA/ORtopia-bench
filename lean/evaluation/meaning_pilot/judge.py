@@ -2,14 +2,12 @@
 
 import argparse
 from collections import defaultdict
-from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import re
 import shutil
 import sys
-import tempfile
 import unicodedata
 
 HERE = Path(__file__).resolve().parent
@@ -285,7 +283,8 @@ def problem_status(pid, folder):
     accepted = list(status["submission_formats"])
     if status["whole_model_grading"] and "formula-meaning-1" not in accepted:
         accepted.append("formula-meaning-1")
-    return dict(status, accepted_input_formats=accepted)
+    return dict(status, accepted_input_formats=accepted, criterion="lean-plan-1", scope="reference-only",
+                input_precheck_scored=False)
 
 
 def validate_shorthand(pid, raw):
@@ -294,8 +293,10 @@ def validate_shorthand(pid, raw):
         return submit.validate(pid, raw)
     try:
         preflight(unpack(raw))
-    except (ValueError, RecursionError) as error:
-        return {"stage": "invalid-submission", "problem": pid, "reason": str(error)}
+    except (ValueError, RecursionError):
+        # Extended native syntax can be valid even if the pilot compiler has no mapping.
+        from whole import submit
+        return submit.validate(pid, raw)
     return {"stage": "valid-syntax", "problem": pid}
 
 
@@ -319,154 +320,9 @@ def evaluate(pid, raw, lean, *, after_clarification=False):
 
 
 def evaluate_strict(pid, raw, lean, *, after_clarification=False):
-    """Historical formula-by-formula regression entry point."""
-    if pid not in shorthand_problems():
-        return {"problem": pid, "stage": "unsupported-legacy-format", "whole": "not-graded"}
-    if pid not in grade.ROWS:
-        from whole import submit
-        return submit.evaluate(pid, raw, lean)
-    return _evaluate(pid, raw, lean, field_experiment=False, after_clarification=after_clarification)
-
-
-def evaluate_field_diagnostic(pid, raw, lean):
-    """Replay the opt-in index-projection experiment using the same submission."""
-    if pid not in grade.ROWS:
-        return evaluate_strict(pid, raw, lean)
-    return _evaluate(pid, raw, lean, field_experiment=True)
-
-
-def _evaluate(pid, raw, lean, *, field_experiment, after_clarification=False):
-    trace = {"axes": {}, "symbols": {}, "formulas": {}}
-    report = {
-        "problem": pid,
-        "submission_sha256": sha256(raw).hexdigest(),
-        "mapping": trace,
-        "whole": "not-graded",
-        "strict_result": "not-graded",
-    }
-    try:
-        doc = unpack(raw)
-        fields, expressions = align(pid, doc, trace)
-        with tempfile.TemporaryDirectory() as name:
-            tmp = Path(name) / "candidate.json"
-
-            def write_model():
-                model = pack(pid, doc["sense"], fields, expressions, trace)
-                data = json.dumps(model, ensure_ascii=False, separators=(",", ":")).encode()
-                tmp.write_bytes(data)
-                return data
-
-            binary = write_model()
-            plan = pairing.plan(pid, trace["formulas"])
-            if plan:
-                def inspect(executable, build):
-                    return pairing.prove(pid, fields, expressions, plan, executable, build)
-
-                pairs, evidence = grade.grade(pid, tmp, lean, inspect_build=inspect)
-                trace["proof_pairing"] = evidence
-                for local, tag, field in pairs:
-                    trace["formulas"][local].update(reference_id=tag, field=field, basis="lean-proof")
-                binary = write_model()
-            checked = grade.grade(pid, tmp, lean)
-    except Unmapped as e:
-        result = dict(report, stage="mapping-unresolved", reason=str(e))
-        clarified_field = None
-        if not field_experiment:
-            feedback = mapping_feedback.for_return(doc, trace, e, len(alignment.ROLES[pid]))
-            result["submission_feedback"] = feedback
-            issues = feedback["issues"]
-            if not (pid == "P0007" and after_clarification and len(issues) == 1
-                    and issues[0]["code"] == "shape-mismatch"):
-                return result
-            clarified_field = issues[0]["local_id"]
-        if pid == "P0007" and trace.get("symbol_matching", {}).get("status") == "incompatible":
-            import index_diagnosis
-            field = index_diagnosis.diagnose(pid, doc, preflight(doc), trace, alignment.ROLES[pid],
-                                             normalize, lean, require_axis_explanation=not field_experiment)
-            if field and (field_experiment or field["field"] == clarified_field):
-                result.pop("submission_feedback", None)
-                result["field_diagnosis"] = field
-                if field["status"] == "different":
-                    result.update(stage="field-diagnosis", strict_result="not-passed",
-                                  reason=f"Lean 已证明输入字段 {field['field']} 与公共路径用弧表不等价。"
-                                         "两种货物都能走同一条路径，但对同一条弧的记录一真一假。"
-                                         "该反例满足提交的全部输入条件。")
-                elif field["status"] == "equivalent":
-                    result.update(stage="field-diagnosis", strict_result="unknown",
-                                  reason=f"{field['field']} 在允许路径上可消去货物下标。"
-                                         "当前字段证书仅涵盖输入表示，完整模型待核对。")
-                elif after_clarification:
-                    result.update(stage="field-diagnosis", strict_result="unknown",
-                                  reason=f"{field['field']} 的下标含义已经明确。该字段能否还原为公共路径用弧表，数学检查未决。")
-        return result
-    except (
-        Invalid,
-        ast.ASTError,
-        grade.InvalidSubmission,
-        UnicodeError,
-        json.JSONDecodeError,
-        RecursionError,
-    ) as e:
-        return dict(report, stage="invalid-submission", reason=str(e))
-    except alignment.Unresolved as e:
-        return dict(report, stage="mapping-unresolved", reason=str(e))
-    covered = [v["reference_id"] for v in trace["formulas"].values()]
-    expected = set(checked["source_formulas"]) | set(checked["input_conditions"])
-    gaps = sorted(expected - set(covered))
-    unpaired = [k for k, v in trace["formulas"].items() if not v["reference_id"]]
-    conflicts = []
-    for tag, item in {**checked["source_formulas"], **checked["input_conditions"]}.items():
-        if item.get("candidate_path") is None:
-            continue
-        matched = [
-            rid
-            for rid, info in trace["formulas"].items()
-            if item["candidate_path"] in info["candidate_paths"]
-        ]
-        if len(matched) != 1 or trace["formulas"][matched[0]]["reference_id"] != tag:
-            conflicts.append({"reference_id": tag, "proven_submission_rows": matched})
-    strict = checked["strict_result"]
-    if conflicts or gaps or unpaired or len(covered) != len(set(covered)):
-        # A mapped bucket may be empty because a paraphrased formula was
-        # retained in extra. Refuting that empty bucket does not refute the
-        # submitter's original formula. The full model still includes it.
-        strict = "not-passed" if checked["whole"] == "different" else "unknown"
-
-    def findings(items):
-        out = {}
-        for tag, check in items.items():
-            matches = [
-                rid for rid, info in trace["formulas"].items() if info["reference_id"] == tag
-            ]
-            disputed = any(c["reference_id"] == tag for c in conflicts)
-            status = check["status"] if len(matches) == 1 and not disputed else "unpaired"
-            out[tag] = {
-                "status": status,
-                "submitted_ids": matches,
-                "description": check["description"],
-            }
-        return out
-
-    result = dict(
-        report,
-        stage="lean",
-        whole=checked["whole"],
-        strict_result=strict,
-        lean=checked,
-        source_formulas=findings(checked["source_formulas"]),
-        input_conditions=findings(checked["input_conditions"]),
-        uncovered=gaps,
-        unpaired=unpaired,
-        annotation_conflicts=conflicts,
-        normalized_sha256=sha256(binary).hexdigest(),
-    )
-    if (not field_experiment and conflicts and not gaps and not unpaired
-            and len(covered) == len(set(covered)) and checked["strict_result"] == "correct"
-            and checked["whole"] == "equivalent"):
-        feedback = mapping_feedback.for_annotations(doc, trace["formulas"], conflicts)
-        if feedback:
-            result["submission_feedback"] = feedback
-    return result
+    """Compatibility entry point for the registered formula compiler."""
+    from whole import graph_formula
+    return graph_formula.evaluate(pid, raw, lean)
 
 
 if __name__ == "__main__":

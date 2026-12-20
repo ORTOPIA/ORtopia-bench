@@ -7,7 +7,9 @@ namespace ReformulationCheck
 structure Market (K W H S : Type) where
   horizon : Nat
   stores : List S
-  history : W → Nat → H
+  initial : H
+  history : (H → S → K) → W → Nat → H
+  advance : H → List (K × K) → H
   opening : H → S → K
   demand : W → Nat → S → K
   warehouse : K
@@ -18,7 +20,7 @@ structure Market (K W H S : Type) where
   almostSure : (H → S → K) → (W → Prop) → Prop
   expectation : (H → S → K) → (W → K) → K
 
-variable {K W H S : Type} [OfNat K 0] [Add K] [Sub K] [Mul K] [Max K] [LE K]
+variable {K W H S : Type} [OfNat K 0] [Add K] [Sub K] [Mul K] [Max K] [Min K] [LE K]
 variable (m : Market K W H S)
 
 private def sumCells (f : Nat → S → K) : K :=
@@ -29,19 +31,22 @@ def levelOf (ship : H → S → K) (h : H) (i : S) := m.opening h i + ship h i
 
 def balances (level ship : H → S → K) (allowed : H → S → Prop) : Prop :=
   m.almostSure ship (fun ω =>
-    sumCells m (fun t i => ship (m.history ω t) i) ≤ m.warehouse ∧
-    ∀ t, t < m.horizon → ∀ i, i ∈ m.stores →
-      let h := m.history ω t
-      allowed h i ∧
-      m.opening (m.history ω (t+1)) i = max (level h i - m.demand ω t i) 0)
+    m.history ship ω 0 = m.initial ∧
+    sumCells m (fun t i => ship (m.history ship ω t) i) ≤ m.warehouse ∧
+    ∀ t, t < m.horizon →
+      let h := m.history ship ω t
+      let feedback := m.stores.map fun i => (ship h i, min (level h i) (m.demand ω t i))
+      m.history ship ω (t+1) = m.advance h feedback ∧
+      ∀ i, i ∈ m.stores → allowed h i ∧
+        m.opening (m.history ship ω (t+1)) i = max (level h i - m.demand ω t i) 0)
 
 def cost (level ship : H → S → K) : K :=
   sumCells m (fun t i =>
     m.expectation ship (fun ω =>
-      let y := level (m.history ω t) i
+      let y := level (m.history ship ω t) i
       let d := m.demand ω t i
       m.penalty i * max (d-y) 0 + m.holding i * max (y-d) 0) +
-    m.adjustedShipping i * m.expectation ship (fun ω => ship (m.history ω t) i))
+    m.adjustedShipping i * m.expectation ship (fun ω => ship (m.history ship ω t) i))
   + m.disposal * m.warehouse
 
 /-- For a scalar with the stated additive cancellations (in particular the reals),

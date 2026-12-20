@@ -39,7 +39,7 @@ def outflow (d : Data Time Zone R) (x : Schedule Time Zone R) (t z) :=
 def admissibleBounds (d : Data Time Zone R) (x : Schedule Time Zone R) : Prop :=
   (∀ z, x.demand d.start z = d.demand0 z ∧ x.supply d.start z = d.supply0 z) ∧
   (∀ z, d.differentiable (fun s => x.demand s z) ∧ d.differentiable (fun s => x.supply s z)) ∧
-  ∀ t z, x.demand t z ≤ x.supply t z ∧ 1 / (d.arrivals t z * d.volume z) ≤ x.interval t ∧
+  ∀ t z, 0 ≤ x.demand t z ∧ x.demand t z ≤ x.supply t z ∧ 1 / (d.arrivals t z * d.volume z) ≤ x.interval t ∧
     x.interval t ≤ d.horizon ∧ 0 ≤ x.radius t z ∧ x.radius t z ≤ 1
 
 def balances (d : Data Time Zone R) (x : Schedule Time Zone R) (matched : Time → Zone → R) : Prop :=

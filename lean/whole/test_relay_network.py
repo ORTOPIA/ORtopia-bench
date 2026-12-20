@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation/meaning_pilot"))
 import judge
 from whole.submit_relay_network import relay_sample
+from whole.test_only_registered import assert_graph
 
 
 def grade(doc):
@@ -31,22 +32,20 @@ class RelayNetworkTests(unittest.TestCase):
             row["expr"] = transpose(row["expr"])
         doc["formulas"].reverse()
         result = grade(doc)
-        self.assertEqual((result["strict_result"],result["whole"]), ("correct","equivalent"), result)
+        assert_graph(self, result, "equivalent")
 
     def test_uncovered_demand(self):
         doc = relay_sample()
         next(row for row in doc["formulas"] if row["id"]=="coverage")["expr"] = ["true"]
         result = grade(doc)
-        self.assertEqual(result["source_formulas"]["coverage"]["status"], "different", result)
-        self.assertEqual((result["strict_result"],result["whole"]), ("not-passed","different"), result)
+        assert_graph(self, result, "different")
 
     def test_removing_site_count_from_objective(self):
         doc = relay_sample()
         objective = next(row for row in doc["formulas"] if row["kind"]=="objective")
         objective["expr"] = objective["expr"][1]
         result = grade(doc)
-        self.assertEqual(result["source_formulas"]["objective"]["status"], "different", result)
-        self.assertEqual((result["strict_result"],result["whole"]), ("not-passed","different"), result)
+        assert_graph(self, result, "different")
 
 
 if __name__ == "__main__":

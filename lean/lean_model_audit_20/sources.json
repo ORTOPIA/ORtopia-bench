@@ -7,7 +7,8 @@
       "plain_path": "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "bc8609c8e00b9aee869aafc0206448d700073f5d98a015085d0809b2dad0cd53",
-      "reference_sha256": "7354a0375047cf3b428764043d49945adec06f44392dd94e7ef7ed3e7632fcb4"
+      "reference_sha256": "7354a0375047cf3b428764043d49945adec06f44392dd94e7ef7ed3e7632fcb4",
+      "proof_sha256": "d1cc4e41d521e074dc32e0cd0faa5cf1e074e4d57bfc8d50eeffd33263d18e45"
     },
     "P0029": {
       "title": "Chance-Constrained Multiple Bin Packing Problem with an Application to Operating Room Planning",
@@ -15,7 +16,8 @@
       "plain_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Bin-Packing-With-Uncertain-Sizes_IJOC(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Bin-Packing-With-Uncertain-Sizes_IJOC(UTD-24)_2021/mathematical_model.tex",
       "input_sha256": "f26ca326a14a0e84c2e709356742ffecaef396a5374974754c16bd73d484e0b8",
-      "reference_sha256": "55644ec4e3bc9804828877a00dac0ace39ffff3630e856e03f37a94138d6c652"
+      "reference_sha256": "55644ec4e3bc9804828877a00dac0ace39ffff3630e856e03f37a94138d6c652",
+      "proof_sha256": "37191b123c6ea18a27b8034122ccb1fa19fcfe61f111ddcc0cde0c0078b2591f"
     },
     "P0045": {
       "title": "Optimizing Scalable Targeted Marketing Policies with Constraints",
@@ -23,7 +25,8 @@
       "plain_path": "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "345bf46224c6415650719cdbcaa58e57f7379333b1b210112121e886dc97866f",
-      "reference_sha256": "21e22605c6f0ef94f715753958b552282cf87efa9a25ac2e731f4c116abdb39d"
+      "reference_sha256": "21e22605c6f0ef94f715753958b552282cf87efa9a25ac2e731f4c116abdb39d",
+      "proof_sha256": "451a6d91dd4fa11cad3b32cb56592ff99797947a81520fae7ad1b95d8065563a"
     },
     "P0056": {
       "title": "Binary Quantum Control Optimization with Uncertain Hamiltonians",
@@ -31,7 +34,8 @@
       "plain_path": "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "e8a434763f7fcd4cb09362e9a1b2b4905375d04e9e896670c1a836084e538604",
-      "reference_sha256": "65d6d73df28a896ca2ed0e6aec9a5cd6a0f7edc3e837aec93024a31f47279d3f"
+      "reference_sha256": "65d6d73df28a896ca2ed0e6aec9a5cd6a0f7edc3e837aec93024a31f47279d3f",
+      "proof_sha256": "8a9c340a8ad3a662b63c6fea5c612f5017c7301a9c74f782887b26293bc8fbea"
     },
     "P0062": {
       "title": "Optimization Formulations for Storage Devices with Disjoint Operating Modes",
@@ -39,7 +43,8 @@
       "plain_path": "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR(UTD-24)_2023/mathematical_model.tex",
       "input_sha256": "72869b19c202fead1826aefe43cd037cb4afa9dcae0b77ebcbd4198f5f2d5240",
-      "reference_sha256": "b67f31fee2bd76d917a212cedba8dc3693f94204afa65f31530c07a6990962ea"
+      "reference_sha256": "b67f31fee2bd76d917a212cedba8dc3693f94204afa65f31530c07a6990962ea",
+      "proof_sha256": "6876157ac0ca20ee61264a8f4a89c79c641d389544acb4a156a2665103a29224"
     },
     "P0063": {
       "title": "Single Allocation Hub Location with Heterogeneous Economies of Scale",
@@ -47,7 +52,8 @@
       "plain_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Capacitated-Freight-Hub-Network-Design_OR(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/01b_warehousing_supply_chain_planning/Capacitated-Freight-Hub-Network-Design_OR(UTD-24)_2022/mathematical_model.tex",
       "input_sha256": "c9d3a2c7b5dad81e47a9b9f6e4dc45bd0c9119d4691cecbbfae9715f8cb4a628",
-      "reference_sha256": "7b70e625f1ca3f48437de820a07503f79c379d60c7608f91970612fbc3681fca"
+      "reference_sha256": "7b70e625f1ca3f48437de820a07503f79c379d60c7608f91970612fbc3681fca",
+      "proof_sha256": "69591bd1637ac03b633a87fe34e57529a37a0086e487936a2c922df3102664ab"
     },
     "P0074": {
       "title": "Robustifying Conditional Portfolio Decisions via Optimal Transport",
@@ -55,7 +61,8 @@
       "plain_path": "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "5cc56f10254e83b7ab2992d0c5b6e836a167f56b9fde0874011e465d3aca6535",
-      "reference_sha256": "975497222bba22284a685d36cbdd5ebffe7618095fbfb91a0b04d59c0af71b39"
+      "reference_sha256": "975497222bba22284a685d36cbdd5ebffe7618095fbfb91a0b04d59c0af71b39",
+      "proof_sha256": "e126d22bb8b49410e40deff0d1716ebf942f73b1ee6845d5d95c8fb53cfb9593"
     },
     "P0095": {
       "title": "Constrained Assortment Optimization Under the Cross-Nested Logit Model",
@@ -63,7 +70,8 @@
       "plain_path": "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM(UTD-24)_2024/mathematical_model.tex",
       "input_sha256": "f85b0135df64cc64411121a2b0edbff10bec3e422d8b89be87d3830cceb46d9b",
-      "reference_sha256": "8722fccc4afacf86a833f32674a2cfa27f13ad5e55c6cf3d234ce24abbc4e720"
+      "reference_sha256": "8722fccc4afacf86a833f32674a2cfa27f13ad5e55c6cf3d234ce24abbc4e720",
+      "proof_sha256": "82f6fa5f2b8ec98e45e3deb32111b14778ad657aca82615bc4dd9f6359214c82"
     },
     "P0122": {
       "title": "AILS-II: An Adaptive Iterated Local Search Heuristic for the Large-Scale Capacitated Vehicle Routing Problem",
@@ -71,7 +79,8 @@
       "plain_path": "optimization_problem_sets/01a_freight_delivery/Capacitated-Single-Depot-Vehicle-Routing_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/01a_freight_delivery/Capacitated-Single-Depot-Vehicle-Routing_IJOC(UTD-24)_2024/mathematical_model.tex",
       "input_sha256": "5261ced979ecd4197b9cf7acea3136cd9cc0ba736491bb1450e5d27cc3585b2b",
-      "reference_sha256": "de4df0e57a5699fbe19f3ad7330af15ff56a20d8e372c2149acedce4d5247859"
+      "reference_sha256": "de4df0e57a5699fbe19f3ad7330af15ff56a20d8e372c2149acedce4d5247859",
+      "proof_sha256": "6d84347c8b2f656b25663c809038bd6ada02e6493c0cb1d12dffefc71b63aab8"
     },
     "P0198": {
       "title": "Partitioning a Graph into Low-Diameter Clusters",
@@ -79,7 +88,8 @@
       "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "97a39ebb2f70f2000e316606efb6cacebd4a0a7084e2125a7e4b5ff0bb502c30",
-      "reference_sha256": "a22f353f793de0228cb124deb3454456901497c2f57fa52ec130bad8560b8404"
+      "reference_sha256": "a22f353f793de0228cb124deb3454456901497c2f57fa52ec130bad8560b8404",
+      "proof_sha256": "92280b0ce22d703645a9b8c19a551a96f5a99b725cf689d29099851100312cca"
     },
     "P0048": {
       "title": "Exact Algorithms for the Clustered Vehicle Routing Problem",
@@ -87,7 +97,8 @@
       "plain_path": "optimization_problem_sets/01a_freight_delivery/Clustered-Customer-Vehicle-Routing_OR(UTD-24)_2014/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/01a_freight_delivery/Clustered-Customer-Vehicle-Routing_OR(UTD-24)_2014/mathematical_model.tex",
       "input_sha256": "8885e191ca5bebdfe3df07901725588c3343bc527f5fa3793766b0bc005f2fdd",
-      "reference_sha256": "a2a1ce13f16e5093909d5a4ad4b11f6462a77c2ecf6ccd4a6c1fd3a0164f709a"
+      "reference_sha256": "a2a1ce13f16e5093909d5a4ad4b11f6462a77c2ecf6ccd4a6c1fd3a0164f709a",
+      "proof_sha256": "85ef77c9ee1bf54b389e8cd801ef451f5f8504a5ee3b48bc48d2befa0ff0bc7c"
     },
     "P0058": {
       "title": "Efficient Cloud Server Deployment Under Demand Uncertainty",
@@ -95,7 +106,8 @@
       "plain_path": "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM(UTD-24)_2025/mathematical_model.tex",
       "input_sha256": "15502ce23ef13e991c798bd15cd842de835afaeedfacac19b685005690f91279",
-      "reference_sha256": "3f543b13c8fdcfcc5bfb7214cac9cf6a26f9b293d61cf8b4a448f70fc55b098f"
+      "reference_sha256": "3f543b13c8fdcfcc5bfb7214cac9cf6a26f9b293d61cf8b4a448f70fc55b098f",
+      "proof_sha256": "ecff42eec279595593f51fe2df44214a0698bc79d7870fc8d7e5383c0c27f079"
     },
     "P0075": {
       "title": "On the Multiresource Flexible Job-Shop Scheduling Problem with Arbitrary Precedence Graphs",
@@ -103,7 +115,8 @@
       "plain_path": "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM(UTD-24)_2023/mathematical_model.tex",
       "input_sha256": "69764fc1dda31b7845a09bd20602e374e751c5e4c15c4d45eca4967da2c2299a",
-      "reference_sha256": "9280ec30886f07f85ab11cb771635c41e7301bd2219555d09bea042642274cbc"
+      "reference_sha256": "9280ec30886f07f85ab11cb771635c41e7301bd2219555d09bea042642274cbc",
+      "proof_sha256": "21ff561f80fa2bf75de8dd566556b0edcc37e2bf69c5121665ee2258aaea966e"
     },
     "P0092": {
       "title": "Adaptive rescheduling of rail transit services with short-turnings under disruptions via a multi-agent deep reinforcement learning approach",
@@ -111,7 +124,8 @@
       "plain_path": "optimization_problem_sets/04_urban_rail_transit/Disrupted-Rail-Service-With-Short-Turns_TRB_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/04_urban_rail_transit/Disrupted-Rail-Service-With-Short-Turns_TRB_2024/mathematical_model.tex",
       "input_sha256": "9c7c727bf311fd34b8fc26571ff52691032ea7722abe57de27e48ddf38762cbb",
-      "reference_sha256": "d76c464c8272f2727bac066c8a79f1b1cacacc2489465a524e1c221dee022be6"
+      "reference_sha256": "d76c464c8272f2727bac066c8a79f1b1cacacc2489465a524e1c221dee022be6",
+      "proof_sha256": "53e5184de48197c4db6f38f65a3573ec02f1a95a40d296e85b4b58f5371a4b41"
     },
     "P0189": {
       "title": "Scheduling trucks and drones for cooperative deliveries",
@@ -119,7 +133,8 @@
       "plain_path": "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Supported-Drone-Delivery-Scheduling_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Supported-Drone-Delivery-Scheduling_TRE_2023/mathematical_model.tex",
       "input_sha256": "7875e227b10c375c0405cbe344bacbc8b3d4b92cc6f385ab38a02f5b5ba6c9d8",
-      "reference_sha256": "db3d0c9c7a9ce0e4efb777739421c93e558a76a28093d91a45adcd616bfec92c"
+      "reference_sha256": "db3d0c9c7a9ce0e4efb777739421c93e558a76a28093d91a45adcd616bfec92c",
+      "proof_sha256": "3de99803b9070b859102e2e5f57b7040cad5692542350966edea35b33b551c48"
     },
     "P0310": {
       "title": "An emergency logistics distribution approach for quick response to urgent relief demand in disasters",
@@ -127,7 +142,8 @@
       "plain_path": "optimization_problem_sets/10_emergency_response/Urgent-Relief-Supply-Allocation_TRE_2007/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/10_emergency_response/Urgent-Relief-Supply-Allocation_TRE_2007/mathematical_model.tex",
       "input_sha256": "48367bb9253dc4ee5bc2a5ac42012d16d006b0dcda1969f919de5f2f437447dd",
-      "reference_sha256": "bf82140ec6ce8c0807e6acf8c574a8fbecd50bde37aa8f6f94f9369bdf708d8a"
+      "reference_sha256": "bf82140ec6ce8c0807e6acf8c574a8fbecd50bde37aa8f6f94f9369bdf708d8a",
+      "proof_sha256": "f8c71b4c6ad03b0e852c05d3154d19bbdc81381fc56a2bdb0c61e255690f1d60"
     },
     "P0432": {
       "title": "Towards Large-Scale Probabilistic Set Covering Problems: An Efficient Benders Decomposition Approach",
@@ -135,7 +151,8 @@
       "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "98c050012e77f9936e05578d6288845c8aedc1709b9a7c9c2444e23e470a7306",
-      "reference_sha256": "6c2190c18bf87473ceed34604fab5b35219fcba7c897a96cb31da14993b934be"
+      "reference_sha256": "6c2190c18bf87473ceed34604fab5b35219fcba7c897a96cb31da14993b934be",
+      "proof_sha256": "8aa9b9b5dd424acee53046acd18bc6e3eb3598819be64dcb0a3512a60ab5b41b"
     },
     "P0435": {
       "title": "Branch-and-Cut Algorithms for Colorful Components Problems",
@@ -143,7 +160,8 @@
       "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026/mathematical_model.tex",
       "input_sha256": "331a7fc7e7387836eb995afc3cd70e1e8f069177fd73dd2a26a2fe2305b8caee",
-      "reference_sha256": "f52e89c6d0990a1337eb6139a3d5a21a48145073ed270e7a91752e8d709cd3e2"
+      "reference_sha256": "f52e89c6d0990a1337eb6139a3d5a21a48145073ed270e7a91752e8d709cd3e2",
+      "proof_sha256": "b109bb3525385eb5187918d788ed203b970316ed34479e620f2f0029cdde70de"
     },
     "P0454": {
       "title": "Integrated Ad Delivery Planning for Targeted Display Advertising",
@@ -151,7 +169,8 @@
       "plain_path": "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR(UTD-24)_2021/mathematical_model.tex",
       "input_sha256": "a21ae14a0f08aa8843e420fe35bf81d64c60380063ce49dd7fd680fdbcc31283",
-      "reference_sha256": "9989dc272b4a9e04184e7830e37eeaa91ee518986e686f5fc3dd2cd143cc43a1"
+      "reference_sha256": "9989dc272b4a9e04184e7830e37eeaa91ee518986e686f5fc3dd2cd143cc43a1",
+      "proof_sha256": "d652339b725f9222fc7a289043d60b67d0e9b12c570999e064c6a88764cf6f31"
     },
     "P0467": {
       "title": "Optimal Control of Markov-Modulated Multiclass Many-Server Queues",
@@ -159,7 +178,8 @@
       "plain_path": "optimization_problem_sets/12_general_optimization_network_modeling/Markov-Modulated-Multiclass-Queue-Control_StochSys_2019/problem_description/without_symbols/problem_statement_plain_CN.md",
       "reference_path": "optimization_problem_sets/12_general_optimization_network_modeling/Markov-Modulated-Multiclass-Queue-Control_StochSys_2019/mathematical_model.tex",
       "input_sha256": "3a010cb6dfa064d17880b225a3ff0c5acc152747c62315e432950a7161f42de8",
-      "reference_sha256": "30b3983eb7d4a79f5af1d20f8ec6d74589f52fe3dfbf9986ddb96cda68ced39c"
+      "reference_sha256": "30b3983eb7d4a79f5af1d20f8ec6d74589f52fe3dfbf9986ddb96cda68ced39c",
+      "proof_sha256": "e27aca821782996c7e89c727caaa90c56af821ebc321e8f23a8ffbcfcf15d555"
     }
   }
 }

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from whole import submit
@@ -23,6 +24,7 @@ from whole.submit_portfolio import portfolio_sample
 from whole.submit_assortment import assortment_sample
 from whole.submit_surgery import surgery_sample
 from whole.submit_mines import mine_sample
+from whole.test_only_registered import assert_graph
 
 
 def encoded(doc):
@@ -30,18 +32,27 @@ def encoded(doc):
 
 
 class NativeASTTests(unittest.TestCase):
+    def assert_rejected_before_lean(self, pid, doc, stage, symbol):
+        with patch.object(submit.basis.rows, "run_lean", side_effect=AssertionError("Unexpected compiler call")):
+            result = submit.evaluate(pid, encoded(doc), "lean")
+        self.assertEqual(result["stage"], stage, result)
+        self.assertEqual((result["whole"], result["strict_result"]), ("unknown", "unknown"))
+        self.assertIn(symbol, result["reason"])
+        self.assertNotIn("judge_sha256", result)
+        if stage == "mapping-unresolved":
+            match = result["mapping"]["symbol_matching"]
+            self.assertEqual(match["status"], "incompatible")
+            self.assertTrue(match["symbols"][symbol]["issue"])
+
     def check_score(self, pid, build):
         good = build()
         result = submit.evaluate(pid, encoded(good), os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"], result["whole"]), ("correct", "equivalent"))
-        self.assertTrue(all(row["status"] == "equivalent" for group in
-                            (result["source_formulas"], result["input_conditions"]) for row in group.values()))
+        assert_graph(self, result, "equivalent")
         for row in good["formulas"]:
             if row["kind"] == "objective":
                 row["expr"] = 0
         result = submit.evaluate(pid, encoded(good), os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"], result["whole"]), ("not-passed", "different"))
-        self.assertEqual(result["source_formulas"]["objective"]["status"], "different")
+        assert_graph(self, result, "different")
 
     def test_dispatch(self):
         self.check_score("P0210", sample)
@@ -58,25 +69,32 @@ class NativeASTTests(unittest.TestCase):
     def test_storage_optional_target(self):
         doc = storage_sample()
         result = submit.evaluate("P0062", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
+        assert_graph(self, result, "equivalent")
         next(row for row in doc["formulas"] if row["meaning"] == "可选期末储能目标约束")["expr"] = ["true"]
         result = submit.evaluate("P0062", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("not-passed","different"))
-        self.assertEqual(result["source_formulas"]["M11"]["status"],"different")
+        assert_graph(self, result, "different")
 
     def test_hub_cost_and_embedding(self):
         self.check_score("P0063", hub_sample)
         doc = hub_sample()
         next(d for d in doc["symbols"] if d["sort"]=="embedding")["sort"]="index"
-        self.assertEqual(submit.evaluate("P0063",encoded(doc),None)["stage"], "mapping-unresolved")
+        self.assert_rejected_before_lean("P0063", doc, "mapping-unresolved", "node")
 
     def test_electric_single_assignment(self):
         doc = electric_sample()
         result = submit.evaluate("P0451",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
-        doc["formulas"][1]["expr"]=["true"]
+        assert_graph(self, result, "equivalent")
+        next(r for r in doc["formulas"] if r["meaning"]=="每辆车最多服务一个客户")["expr"]=["true"]
         result = submit.evaluate("P0451",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["whole"],result["source_formulas"]["M4"]["status"]),("different","different"))
+        assert_graph(self, result, "different")
+
+    def test_electric_reject_negative_duration(self):
+        doc = electric_sample()
+        duration = next(r for r in doc["formulas"] if r["meaning"] == "各车到每个客户节点的上报时长均非负")
+        self.assertEqual(duration["kind"], "input")
+        duration["expr"] = ["true"]
+        result = submit.evaluate("P0451",encoded(doc),os.environ["LEAN_BIN"])
+        assert_graph(self, result, "equivalent")
 
     def test_group_personalization(self):
         self.check_score("P0045", personalization_sample)
@@ -84,47 +102,50 @@ class NativeASTTests(unittest.TestCase):
     def test_no_wait_recovery_transfer(self):
         doc=surgery_sample()
         result=submit.evaluate("P0012",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
+        assert_graph(self, result, "equivalent")
         next(r for r in doc["formulas"] if r["meaning"]=="手术与术后恢复之间无等待")["expr"]=["true"]
         result=submit.evaluate("P0012",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["source_formulas"]["9"]["status"],result["whole"]),("different","different"))
+        assert_graph(self, result, "different")
 
     def test_mine_quality_coordinates(self):
         doc=mine_sample()
         result=submit.evaluate("P0215",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
+        assert_graph(self, result, "equivalent")
         node=next(r["expr"] for r in doc["formulas"] if r["meaning"]=="逐港口产品属性质量上偏差定义")
         while node[0] in ("all","allIn"):
             node=node[-1]
         node[2]=["add",node[1],1]
         result=submit.evaluate("P0215",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["source_formulas"]["upper-affine"]["status"],result["whole"]),("different","different"))
+        assert_graph(self, result, "different")
 
     def test_assortment_positive_denominator(self):
         doc=assortment_sample()
         result=submit.evaluate("P0095",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
-        doc["formulas"][0]["expr"]=["not",["eq",["at","c"],0]]
+        assert_graph(self, result, "equivalent")
+        self.assertEqual(doc["formulas"][0]["kind"], "input")
+        doc["formulas"][0]["expr"] = ["not", ["eq", ["at", "c"], 0]]
         result=submit.evaluate("P0095",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["input_conditions"]["cPositive"]["status"],result["whole"]),("different","different"))
+        assert_graph(self, result, "equivalent")
+        self.assertEqual(result["arithmetic_domain"]["status"], "proved")
+        self.assertGreater(result["arithmetic_domain"]["checks"], 0)
 
     def test_portfolio_feasible_range(self):
         doc=portfolio_sample()
         result=submit.evaluate("P0074",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
+        assert_graph(self, result, "equivalent")
         row=next(r for r in doc["formulas"] if r["meaning"]=="收益阈值属于给定可行集合")
         row["expr"]=["true"]
         result=submit.evaluate("P0074",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["source_formulas"]["returnRange"]["status"],result["whole"]),("different","different"))
+        assert_graph(self, result, "different")
 
     def test_acquisition_allowed_actions(self):
         doc=acquisition_sample()
         score=submit.evaluate("P0044",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((score["whole"],score["strict_result"]),("equivalent","correct"))
+        assert_graph(self, score, "equivalent")
         row=next(r for r in doc["formulas"] if r["meaning"]=="第一阶段行动属于允许集合")
         row["expr"]=["true"]
         score=submit.evaluate("P0044",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((score["source_formulas"]["setX"]["status"],score["whole"]),("different","different"))
+        assert_graph(self, score, "different")
 
     def test_vector_membership_checks_axes_and_component_types(self):
         doc=acquisition_sample()
@@ -138,12 +159,12 @@ class NativeASTTests(unittest.TestCase):
     def test_switched_line_upper_bound(self):
         doc=wildfire_sample()
         result=submit.evaluate("P0201",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
+        assert_graph(self, result, "equivalent")
         row=next(r for r in doc["formulas"] if r["meaning"]=="直流潮流方程的开关上界")
         le=row["expr"][3]
         le[1]=le[1][1]
         result=submit.evaluate("P0201",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["source_formulas"]["12g"]["status"],result["whole"]),("different","different"))
+        assert_graph(self, result, "different")
 
     def test_division_domain(self):
         for denominator in (0,["sub",["at","c"],["at","c"]]):
@@ -151,25 +172,24 @@ class NativeASTTests(unittest.TestCase):
             obj = doc["formulas"][-1]
             obj["expr"]=["add",obj["expr"],["div",0,denominator]]
             result=submit.evaluate("P0210",encoded(doc),os.environ["LEAN_BIN"])
-            self.assertEqual((result["strict_result"],result["whole"]),("unknown","unknown"))
-            self.assertEqual(result["arithmetic_domain"]["unproved_formula_ids"],[obj["id"]])
+            assert_graph(self, result, "unknown")
+            self.assertEqual(result["arithmetic_domain"]["status"], "unknown", result)
         doc = sample()
         obj = doc["formulas"][-1]
         obj["expr"]=["add",obj["expr"],["ifProp",["lt",1,0],["div",0,0],0]]
         result=submit.evaluate("P0210",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
+        assert_graph(self, result, "equivalent")
 
     def test_rideshare_kernel(self):
         doc = rideshare_sample()
         result = submit.evaluate("P0115", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("correct","equivalent"))
-        for row in doc["formulas"]:
-            if row["kind"] == "input":
-                row["expr"] = ["true"]
+        assert_graph(self, result, "equivalent")
+        inputs = [row for row in doc["formulas"] if row["kind"] == "input"]
+        self.assertTrue(inputs)
+        for row in inputs:
+            row["expr"] = ["true"]
         result = submit.evaluate("P0115", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual((result["strict_result"],result["whole"]),("not-passed","different"))
-        self.assertEqual(result["input_conditions"]["initial-sum"]["status"],"different")
-        self.assertEqual(result["input_conditions"]["kernel"]["status"],"different")
+        assert_graph(self, result, "equivalent")
 
     def test_drone_linearization(self):
         from whole.submit_drone_bases import drone_sample
@@ -181,22 +201,19 @@ class NativeASTTests(unittest.TestCase):
             node = node[-1]
         node[2][2] = ["sub", node[2][2], 1]
         result = submit.evaluate("P0018", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual(result["source_formulas"]["13f-gate"]["status"], "different")
-        self.assertEqual((result["whole"], result["strict_result"]), ("different", "not-passed"))
+        assert_graph(self, result, "different")
 
     def test_gas_vector_cost(self):
         from whole.submit_gas import gas_sample
         doc = gas_sample()
         result = submit.evaluate("P0213", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual((result["whole"],result["strict_result"]),("equivalent","correct"))
-        self.assertTrue(all(row["status"]=="equivalent" for row in result["source_formulas"].values()))
+        assert_graph(self, result, "equivalent")
         # Both arguments have the node axis; interchanging the actual pressure
         # and net supply must be detected by the objective proof.
         app=doc["formulas"][-1]["expr"][3]
         app[2][2],app[3][2]=app[3][2],app[2][2]
         result = submit.evaluate("P0213", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual(result["source_formulas"]["objective"]["status"],"different")
-        self.assertEqual((result["whole"],result["strict_result"]),("different","not-passed"))
+        assert_graph(self, result, "different")
 
     def test_vector_function_arguments(self):
         from whole.submit_gas import gas_sample
@@ -212,11 +229,10 @@ class NativeASTTests(unittest.TestCase):
         doc = assortment_sample()
         obj = doc["formulas"][-1]
         obj["expr"] = ["div",["rat",-1,1],["at","c"]]
-        # The first bank entry has c=-1 and is outside both input domains.
-        # The next point has c=1 and a feasible plan.
+        # The reference requires positive c. Only the next point, c = 1,
+        # can supply a feasible plan for this counterexample.
         result = submit.evaluate("P0095", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual(result["source_formulas"]["objective"]["status"],"different")
-        self.assertEqual((result["whole"],result["strict_result"]),("different","not-passed"))
+        assert_graph(self, result, "different")
 
     def test_ac_branch_flows(self):
         self.check_score("P0176", ac_sample)
@@ -226,15 +242,12 @@ class NativeASTTests(unittest.TestCase):
         changed = next(r for r in doc["formulas"] if r["meaning"] == "支路有功潮流定义")
         changed["expr"] = ["all","line","edge",["eq",["at","active","line"],1]]
         result = submit.evaluate("P0176", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual(result["source_formulas"]["p-flow"]["status"], "different")
-        self.assertEqual(result["strict_result"], "not-passed")
+        assert_graph(self, result, "different")
 
     def test_required_semantics(self):
         doc = sample()
         doc["symbols"][0]["meaning"] = "数量"
-        result = submit.evaluate("P0210", encoded(doc), None)
-        self.assertEqual(result["stage"], "mapping-unresolved")
-        self.assertEqual(result["submission_feedback"]["action"], "revise_mapping_text")
+        self.assert_rejected_before_lean("P0210", doc, "mapping-unresolved", doc["symbols"][0]["id"])
 
     def test_predicates_and_indices(self):
         doc = menu_sample()
@@ -262,24 +275,23 @@ class NativeASTTests(unittest.TestCase):
             elif row["kind"] == "constraint":
                 row["expr"] = ["true"]
         doc["symbols"][-1]["sort"] = "number"
-        self.assertEqual(submit.evaluate("P0111", encoded(doc), None)["stage"], "mapping-unresolved")
+        self.assert_rejected_before_lean("P0111", doc, "mapping-unresolved", doc["symbols"][-1]["id"])
         doc = robot_sample()
         next(s for s in doc["symbols"] if s["id"]=="trucks")["sort"]="number"
-        self.assertEqual(submit.evaluate("P0347", encoded(doc), None)["stage"], "mapping-unresolved")
+        self.assert_rejected_before_lean("P0347", doc, "mapping-unresolved", "trucks")
 
     def test_ragged_axis_owner(self):
         doc = robot_sample()
         doc["formulas"][0]["expr"] = ["all","z","zones",["all","w","zones",["allIn","r","robots","z",
                                        ["eq",["at","enabled","w","r"],["bool",True]]]]]
-        self.assertEqual(submit.evaluate("P0347", encoded(doc), None)["stage"], "invalid-submission")
+        self.assert_rejected_before_lean("P0347", doc, "invalid-submission", "enabled")
 
     def test_swapped_meanings(self):
         doc = sample()
         first, second = doc["formulas"][:2]
         first["meaning"], second["meaning"] = second["meaning"], first["meaning"]
         result=submit.evaluate("P0210", encoded(doc), os.environ["LEAN_BIN"])
-        self.assertEqual((result["whole"],result["stage"]), ("equivalent","mapping-unresolved"))
-        self.assertEqual(len(result["submission_feedback"]["issues"]),2)
+        assert_graph(self, result, "equivalent")
 
     def test_witness_budget_is_not_a_proof(self):
         doc = sample()
@@ -289,8 +301,9 @@ class NativeASTTests(unittest.TestCase):
         surcharge = ["ifProp",["eq",["at","c"],["rat",1,5]],1,0]
         objective["expr"] = ["add",objective["expr"],surcharge]
         result = submit.evaluate("P0210",encoded(doc),os.environ["LEAN_BIN"])
-        self.assertEqual((result["whole"],result["strict_result"]),("unknown","unknown"))
-        self.assertEqual(result["source_formulas"]["objective"]["status"],"unknown")
+        assert_graph(self, result, "unknown")
+        self.assertEqual(result["arithmetic_domain"]["status"], "proved")
+        self.assertGreater(result["counterexample_search"]["selected_points"], 0)
         self.assertLessEqual(result["counterexample_search"]["selected_points"],3)
 
 

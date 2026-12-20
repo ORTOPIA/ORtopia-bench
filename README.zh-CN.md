@@ -12,7 +12,9 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ### 1. 用 Lean 检查数学模型
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v3/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
+
+Lean 按 [`PlanGraph.Equivalent`](lean/whole/PlanGraph.lean) 判断重构是否有效。两个模型的优化方向必须一致。在参考模型的数学条件下，从任一模型选取一个可行解，都能在另一模型中找到公开方案和目标值完全相同的可行解。无需逐条对齐公式或证明输入域一致。每份模型的验证时限为 3600 秒。
 
 配置好 [Lean 环境](lean/README.zh-CN.md)后，在仓库或评测包根目录运行 [lean/evaluate.py](lean/evaluate.py)。全部 250 题都可使用以下流程，请将 `P0543` 统一替换为所选[题号](tools/generators/problem_index.json)。
 
@@ -34,7 +36,7 @@ python3 lean/evaluate.py P0543 --schema --out schema.json
 python3 lean/evaluate.py P0543 model.json --out verdict.json
 ```
 
-查看 `verdict.json` 的 `whole` 字段。`equivalent` 表示已证明与参考模型等价，`different` 表示已证明不等价，`unknown` 表示尚未判定。
+查看 `verdict.json` 的 `whole` 字段。`equivalent` 表示已证等价，`different` 表示已证不等价，`unknown` 表示证明搜索未得出结论。超时会返回 `not-graded`，`stage` 为 `referee-timeout`。
 
 ### 2. 端到端求解实验
 

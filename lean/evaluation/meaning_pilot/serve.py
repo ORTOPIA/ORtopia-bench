@@ -39,7 +39,8 @@ def public_receipt(pid, raw, result):
     if resubmission.needs_revision(result):
         # The internal mapping and proof reports contain gold identifiers and aliases.
         public_keys = ("problem", "stage", "submission_sha256", "strict_result", "whole",
-                       "submission_feedback", "resubmission", "mode", "contract_url")
+                       "submission_feedback", "resubmission", "mode", "contract_url",
+                       "criterion", "scope", "proof_timeout_seconds")
         result = {key: result[key] for key in public_keys if key in result}
         result["reason"] = result["submission_feedback"]["summary"]
         result["return_token"] = return_token(pid, resubmission.canonical(judge.unpack(raw)))
@@ -111,7 +112,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(500, {"error": "evaluator-error", "mode": "whole-only", "whole": "not-graded"})
         if result.get("reason_code") == "submission-too-large":
             return self.reply(413, result)
-        if result["stage"] in ("dependency-unavailable", "reference-unavailable", "referee-timeout", "referee-resource-limit"):
+        if result["stage"] in ("dependency-unavailable", "reference-unavailable", "referee-timeout", "referee-resource-limit", "certificate-replay-error", "certificate-audit-error"):
             return self.reply(503, result)
         self.reply(422 if result["stage"] in ("invalid-submission", "resubmission-rejected") else 200, result)
 

@@ -2,11 +2,13 @@
 
 [English](README.md) · **简体中文** · [AST 格式](whole/WHOLE_AST.md) · [逐题检查范围](whole/readiness.json)
 
-使用 [evaluate.py](evaluate.py) 检查 LLM 生成的数学模型与参考模型是否等价。Lean 核对优化方向和合法输入域，并检查对任意合法输入，两个模型能否实现相同的业务决策及对应目标值。各题的具体假设见[题目清单](whole/readiness.json)中的 `reference_scope`。
+使用 [evaluate.py](evaluate.py) 检查数学模型是否为参考模型的有效重构。从[逐题索引](whole/PROBLEMS.md)打开对应的 `WholeBasis.lean`，即可查看基于 [`PlanGraph.Equivalent`](whole/PlanGraph.lean) 的 `criterion`。
+
+两个模型的优化方向必须一致。对满足参考模型数学条件的每个输入，从任一模型选取一个可行解，都能在另一模型中找到公开方案和目标值完全相同的可行解。这个要求包括非最优方案。两个模型可以使用不同的辅助变量，无需逐条对齐公式或证明输入域一致。各题的具体假设见[题目清单](whole/readiness.json)中的 `reference_scope`。
 
 ## 配置环境
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v3/ORtopia-Lean.zip)或使用当前仓库。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4/ORtopia-Lean.zip)或使用当前仓库。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
 
 已有环境时，将 `LEAN_BIN` 设为 Lean 可执行文件的绝对路径，将 `RCO_MATHLIB_ROOT` 设为包含 `lean-toolchain` 和 `.lake/build/lib` 的 mathlib 根目录。首次安装时，先安装 [elan](https://github.com/leanprover/elan) 和 Git，再运行以下 Bash 命令。
 
@@ -50,7 +52,7 @@ python3 lean/evaluate.py P0543 --schema --out schema.json
 | `roots` | `raw` 描述整个决策，直接使用的输入或元组分量也要注明含义 |
 | `axes` | 每个集合索引和局部变量的含义，无局部量时填 `{}` |
 | `bindings` | 每个本地字段名对应一个含 `meaning` 的对象。按 `schema.json` 的 `fields` 选择匹配的中文含义，无字段时填 `{}` |
-| `formulas` | 逐条给出输入条件、约束和目标函数的 `kind`、中文 `meaning` 与表达式 `expr` |
+| `formulas` | 为约束和唯一的目标函数填写 `kind`、中文 `meaning` 与 `expr`。可另列输入条件 |
 
 **4. 运行 Lean 检查。**
 
@@ -84,7 +86,7 @@ python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out result
 
 ## 读取结果
 
-单题查看 `verdict.json` 中的 `whole`。批量检查时，在 `results.json` 的 `results` 数组中逐题查看。
+每份模型的验证时限为 3600 秒。批量检查时，各份模型独立计时。单题查看 `verdict.json` 的 `whole`，批量查看 `results.json` 的 `results` 数组。
 
 | `whole` | 含义 |
 | --- | --- |
@@ -92,6 +94,6 @@ python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out result
 | `different` | 已证明不等价。 |
 | `unknown` | 证明搜索尚未得出结论。 |
 | `convention-dependent` | 不同约定下结论不同，查看 `variants`。 |
-| `not-graded` | 未评分，查看 `stage` 和 `reason`。 |
+| `not-graded` | 未评分，查看 `stage` 和 `reason`。超时对应 `referee-timeout`。 |
 
 批量统计见 `whole_counts` 和 `stage_counts`。`missing` 列出缺交题号，`evaluator_errors` 列出评测出错的题号。排除错误后可单独重跑对应题目。

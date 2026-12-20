@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
+import proof_limits
 from . import basis, general_kernel, general_terms, meanings
 
 
@@ -29,6 +30,8 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
     def invalid(message):
         return dict(receipt, stage="invalid-submission", reason=message)
 
+    if (folder / "mathematical_model.tex").is_file():
+        receipt["reference_sha256"] = sha256((folder / "mathematical_model.tex").read_bytes()).hexdigest()
     if not status["whole_model_grading"]:
         return dict(receipt, stage="reference-unavailable", reason=status["reason"])
     try:
@@ -46,12 +49,13 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
             supplemental_math.check(supplemental_math.read_json(raw))
             return dict(
                 receipt, mode="supplemental-structured-math",
-                stage="valid-syntax" if validate_only else "structured-math-received",
+                stage="valid-syntax" if validate_only else "proof-unavailable",
+                whole="not-graded" if validate_only else "unknown",
                 format=form, formulas=len(doc["formulas"]), symbols=len(doc["symbols"]),
-                reason="已接收带量词和 LaTeX 公式的补交原稿，整模证明单独记录。",
+                reason="该格式仅检查语法。整模证明请提交 whole-model-1。",
             )
-        if form not in status["submission_formats"]:
-            return invalid("本题接受 " + "、".join(status["submission_formats"]) + "。字段与类型见 contract_url。")
+        if form not in status["accepted_input_formats"]:
+            return invalid("本题接受 " + "、".join(status["accepted_input_formats"]) + "。字段与类型见 contract_url。")
         if form == "whole-model-1":
             public = general_terms.contract(pid, folder)
             compiled = general_terms.compile_model(doc, public)
@@ -69,6 +73,7 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
 
     if validate_only:
         return dict(receipt, stage="valid-syntax", format=form)
+    lean = lean or os.getenv("LEAN_BIN") or shutil.which("lean")
     if not lean:
         return dict(receipt, stage="dependency-unavailable", reason="需要指定 Lean 4.8.0 可执行文件。")
     try:
@@ -79,8 +84,8 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
             return dict(receipt, stage="dependency-unavailable", reason="需要 Lean 4.8.0，当前为 " + version)
         lean = str(path)
         if form == "formula-meaning-1":
-            from . import only_registered
-            result = only_registered.evaluate(pid, raw, lean)
+            from . import graph_formula
+            result = graph_formula.evaluate(pid, raw, lean)
             return {**receipt, **result}
         result = general_kernel.verify(pid, compiled, lean, cache=os.getenv("RCO_WHOLE_CORE_CACHE"))
     except subprocess.TimeoutExpired:
@@ -97,50 +102,27 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
         return invalid(result.get("reason", "提交的数学表达式与本题公开类型不相容。"))
     return {**receipt, **result}
 
+
 def dispatch(pid, raw, lean=None, *, validate_only=False):
-    """Try the original referee first, then the native intake on a frozen object."""
-    import judge
-    from . import native_intake
-    previous = _dispatch(pid, raw, lean, validate_only=validate_only)
-    if previous.get("reason_code") == "missing-business-meaning":
-        return previous
-    if not validate_only and lean and (pid == "P0029" or previous.get("stage") == "structured-math-received"):
-        from . import supplement_certificates
-        try:
-            doc = judge.unpack(raw)
-            if (isinstance(doc, dict) and doc.get("version") in ("formula-meaning-1", "structured-math-1")
-                    and isinstance(doc.get("symbols"), list)
-                    and isinstance(doc.get("formulas"), list)):
-                result = supplement_certificates.verify(pid, doc, judge.problem_folders()[pid], lean)
-                if result is not None:
-                    return {**previous, **result}
-        except (ValueError, TypeError, KeyError, OSError, subprocess.SubprocessError) as exc:
-            if previous.get("stage") != "invalid-submission":
-                return dict(previous, whole="not-graded", stage="certificate-replay-error", reason=str(exc)[:1600])
-    if previous.get("stage") not in ("invalid-submission", "mapping-unresolved"):
-        return previous
-    try:
-        doc = judge.unpack(raw)
-        if not isinstance(doc, dict) or doc.get("version") != "formula-meaning-1":
-            return previous
-        if not validate_only and not lean:
-            return dict(previous, stage="dependency-unavailable", reason="需要提供 Lean 4.8.0。")
-        if not validate_only and (pid in native_intake.ROLES or pid in native_intake.native_kernel.PROFILES):
-            path = Path(shutil.which(str(lean)) or str(lean)).resolve()
-            if "version 4.8.0," not in _toolchain_version(
-                str(path), path.stat().st_mtime_ns
-            ):
-                return dict(
-                    previous, stage="dependency-unavailable", reason="需要 Lean 4.8.0。"
-                )
-        return native_intake.inspect(
-            pid, raw, judge.problem_folders()[pid], previous, lean, validate_only
-        )
-    except (ValueError, UnicodeError, RecursionError) as exc:
-        return dict(previous, native_intake_error=str(exc))
-    except subprocess.TimeoutExpired:
-        return dict(
-            previous, stage="referee-timeout", reason="原生公式的整模证明达到限时。"
-        )
-    except (FileNotFoundError, subprocess.CalledProcessError) as exc:
-        return dict(previous, stage="dependency-unavailable", reason=str(exc))
+    """Start timing only when a worker actually receives a submission."""
+    if validate_only:
+        return _dispatch_plan(pid, raw, lean, validate_only=True)
+    with proof_limits.proof_window():
+        result = _dispatch_plan(pid, raw, lean)
+        if proof_limits.expired() or result.get("stage") == "referee-timeout":
+            result = {key: result[key] for key in (
+                "problem", "submission_sha256", "reference_sha256", "statement_sha256",
+                "mode", "criterion", "scope", "contract_url") if key in result}
+            result.update(stage="referee-timeout", whole="not-graded", strict_result="not-graded",
+                          reason=f"Lean verification reached the {proof_limits.PROOF_SECONDS} second time limit.")
+        result["proof_timeout_seconds"] = proof_limits.PROOF_SECONDS
+        return result
+
+
+def _dispatch_plan(pid, raw, lean, *, validate_only=False):
+    """Use the same proof search for every submission, including resubmissions."""
+    result = _dispatch(pid, raw, lean, validate_only=validate_only)
+    result.update(criterion="lean-plan-1", scope="reference-only",
+                  strict_result={"equivalent": "correct", "different": "not-passed",
+                                 "unknown": "unknown"}.get(result["whole"], "not-graded"))
+    return result

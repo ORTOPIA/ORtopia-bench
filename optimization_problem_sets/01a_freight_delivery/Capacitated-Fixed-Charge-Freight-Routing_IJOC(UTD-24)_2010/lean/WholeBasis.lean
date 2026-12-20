@@ -12,7 +12,7 @@
 -- L8-L12: 集合与参数
 -- L13-L25: 变量及完整模型
 
-import Reformulation
+import PlanGraph
 import Reference
 
 def Whole.P0007.reference (p : Contract.Parameter) :
@@ -27,12 +27,12 @@ variable (candidate : (p : Contract.Parameter) →
   ModelJudge.Model (Contract.Data p) (Contract.Plan p) p.num.R)
 
 def RequiredProof : Prop :=
-  ∀ p, Reformulation.Obligations (reference p) (candidate p)
+  ∀ p, PlanGraph.Obligations (reference p) (candidate p)
 
 theorem criterion : RequiredProof candidate ↔
-    ∀ p, ModelJudge.Equivalent (reference p) (candidate p) := by
+    ∀ p, PlanGraph.Equivalent (reference p) (candidate p) := by
   constructor
   · exact fun h p => (h p).equivalent
-  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)
+  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)
 
 end Whole.P0007

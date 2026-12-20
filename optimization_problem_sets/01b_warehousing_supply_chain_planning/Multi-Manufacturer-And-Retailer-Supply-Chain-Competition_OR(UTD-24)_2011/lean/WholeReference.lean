@@ -41,7 +41,8 @@ def profit {p : Parameter} (d : Input p) (x : Plan p) (i : Maker p) :=
 -- MPEC deviation. Wholesale prices and retailer responses may change in a deviation.
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
-  accepts := fun d => 0 ≤ d.sigma ∧ (∀ j, 0 ≤ d.risk j ∧ 0 < 1-d.risk j*d.sigma) ∧
+  accepts := fun d => 0 < p.manufacturers ∧ 0 < p.retailers ∧ 0 < p.products ∧
+    0 ≤ d.sigma ∧ (∀ j, 0 ≤ d.risk j ∧ 0 < 1-d.risk j*d.sigma) ∧
     ∀ z : Retail p, (∃ j g, z j g ≠ 0) → 0 < ∑ j, ∑ g, z j g*matrix d z j g
   feasible := fun d x => feasibleBlock d x ∧ ∀ i y, feasibleBlock d y →
     (∀ k, k ≠ i → ∀ g, x.production k g=y.production k g) → profit d y i ≤ profit d x i

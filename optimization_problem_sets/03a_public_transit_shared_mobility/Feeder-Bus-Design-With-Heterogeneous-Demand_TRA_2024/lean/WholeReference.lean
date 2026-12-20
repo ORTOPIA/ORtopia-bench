@@ -47,7 +47,7 @@ abbrev Value (_ : Parameter) := ℝ
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
   accepts := fun d =>
-    ((d.lengthRoad > 0) ∧ (d.widthRoad > 0) ∧ (d.capacity > 0) ∧ (d.trunk > 0) ∧ (d.walkSpeed > 0) ∧ (d.busSpeed > 0) ∧ (d.timeValue > 0)) ∧
+    ((d.lengthRoad > 0) ∧ (d.widthRoad > 0) ∧ (d.capacity ≥ 0) ∧ (d.trunk > 0) ∧ (d.walkSpeed > 0) ∧ (d.busSpeed > 0) ∧ (d.timeValue > 0) ∧ (d.fixedLoss ≥ 0) ∧ (d.alight ≥ 0) ∧ (d.board ≥ 0) ∧ (d.toTrunk ≥ 0) ∧ (d.toFeeder ≥ 0) ∧ (d.stopRate ≥ 0) ∧ (d.distanceRate ≥ 0) ∧ (d.fleetRate ≥ 0)) ∧
     ((d.continuousArea d.lengthRoad d.widthRoad d.pickup) ∧ (d.continuousArea d.lengthRoad d.widthRoad d.dropoff)) ∧
     (∀ v0 : ℝ, (∀ v1 : ℝ, ((((0 ≤ v0) ∧ (v0 ≤ d.lengthRoad)) ∧ ((0 ≤ v1) ∧ (v1 ≤ d.widthRoad))) → (((d.pickup v0 v1) ≥ 0) ∧ ((d.dropoff v0 v1) ≥ 0)))))
   feasible := fun d x =>

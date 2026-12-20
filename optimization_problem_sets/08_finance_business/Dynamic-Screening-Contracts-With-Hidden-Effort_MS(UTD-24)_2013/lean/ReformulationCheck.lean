@@ -21,7 +21,7 @@ def eligibleOnly [LE S] (d : Data C S) (g : C) : Prop :=
   d.goodContract g ∧ d.reserve ≤ d.goodFrom g ∧ d.badFrom g ≤ d.reserve
 
 def eligibleBoth [LE S] (d : Data C S) (g b : C) : Prop :=
-  d.goodContract g ∧ d.badContract b ∧ d.reserve ≤ d.badFrom b ∧
+  d.goodContract g ∧ d.badContract b ∧ d.reserve ≤ d.goodFrom g ∧ d.reserve ≤ d.badFrom b ∧
   d.badFrom g ≤ d.badFrom b ∧ d.goodFrom b ≤ d.goodFrom g
 
 /-- A menu names the good-type offer and makes the bad-type offer optional.
@@ -31,7 +31,7 @@ def menuRows [LE S] (d : Data C S) (g : C) (b : Option C) : Prop :=
   d.goodContract g ∧
     match b with
     | none => d.badFrom g ≤ d.reserve ∧ d.reserve ≤ d.goodFrom g
-    | some c => d.badContract c ∧ d.goodFrom c ≤ d.goodFrom g ∧
+    | some c => d.badContract c ∧ d.reserve ≤ d.goodFrom g ∧ d.goodFrom c ≤ d.goodFrom g ∧
         d.badFrom g ≤ d.badFrom c ∧ d.reserve ≤ d.badFrom c
 
 def menuProfit [Add S] [Mul S] (d : Data C S) (g : C) (b : Option C) : S :=

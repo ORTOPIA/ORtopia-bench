@@ -336,7 +336,7 @@ def refute(pid, doc, folder):
     ):
         return None
     return dict(
-        whole="different",
+        whole="not-graded",
         stage="finite-mathematical-counterexample",
         reason=spec["reason"],
         witness=dict(

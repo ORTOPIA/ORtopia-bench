@@ -40,7 +40,8 @@ abbrev Value (_ : Parameter) := ℝ
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
   accepts := fun d =>
-    ((p.nBase > 0) ∧ (p.nAmbulance > 0) ∧ (d.horizon ≥ 0) ∧ (d.threshold ≥ 0) ∧ (0 ≤ d.discount) ∧ (d.discount < 1)) ∧
+    ((d.horizon ≥ 0) ∧ (0 ≤ d.discount) ∧ (d.discount < 1)) ∧
+    (∀ v0 : p.EventState, (d.eventTime v0) ≥ 0) ∧
     (∀ v0 : (Nat → (p.EventState → p.EventState)), (((d.iterateEvent d.initial v0 0) = d.initial) ∧ (∀ v1 : Nat, ((d.iterateEvent d.initial v0 (v1 + 1)) = (v0 v1 (d.iterateEvent d.initial v0 v1)))))) ∧
     (∀ v0 : p.EventState, (∀ v1 : (Fin p.nAmbulance), (∀ v2 : (Fin p.nAmbulance), (((d.finishHospital v0 v1) ∧ (d.finishHospital v0 v2)) → (v1 = v2)))))
   feasible := fun d x =>

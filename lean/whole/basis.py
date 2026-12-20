@@ -127,9 +127,9 @@ def render(pid, folder, evidence, note):
     lines.append("-- 原文定位（行号为闭区间，包含公式和文字前提）")
     for s in evidence["sections"]:
         lines.append(f"-- L{s['first']}-L{s['last']}: " + s.get("heading", "引言与定义"))
-    lines.extend(["", "import Reformulation"])
+    lines.extend(["", "import PlanGraph"])
     if pid in VARIANT_FAMILIES:
-        lines += ["import ConditionalReformulation", "import " + VARIANT_FAMILIES[pid][0]]
+        lines.append("import " + VARIANT_FAMILIES[pid][0])
     if state == "pilot-reference":
         lines.extend(["import Reference", "", pilot.reference_source(pid).strip()])
     elif state == "paper-reference":
@@ -145,70 +145,59 @@ def render(pid, folder, evidence, note):
         lines.extend(["open WholeReference",
                       "variable (candidate : (p : Parameter) → ModelJudge.Model (Input p) (Plan p) (Value p))"])
         args, reference = "candidate", "reference"
+    elif pid == "P0462":
+        verify_allocation_conventions(folder)
+        lines.extend(["-- Apply the same criterion separately to each of the two published allocation rules.",
+                      "open AllocationVariants",
+                      "variable (rule : AllocationRule)",
+                      "variable (candidate : (n : Nat) → ModelJudge.Model (Input n) (Plan n) ℝ)"])
+        args, reference = "rule candidate", "AllocationVariants.model rule"
     else:
-        lines.extend(["-- The full paper semantics must be supplied by a referee before grading.",
-                      "-- The existing Standard.row has a narrower scope and cannot fill this slot.",
-                      "variable {Parameter : Type} {Input Plan Value : Parameter → Type}",
-                      "variable (reviewedReference candidate : (p : Parameter) →",
-                      "  ModelJudge.Model (Input p) (Plan p) (Value p))"])
-        args, reference = "reviewedReference candidate", "reviewedReference"
+        raise ValueError(f"{pid}: missing whole-model reference")
     lines.extend(["",
                   "def RequiredProof : Prop :=",
-                  f"  ∀ p, Reformulation.Obligations ({reference} p) (candidate p)", "",
+                  f"  ∀ p, PlanGraph.Obligations ({reference} p) (candidate p)", "",
                   f"theorem criterion : RequiredProof {args} ↔",
-                  f"    ∀ p, ModelJudge.Equivalent ({reference} p) (candidate p) := by",
+                  f"    ∀ p, PlanGraph.Equivalent ({reference} p) (candidate p) := by",
                   "  constructor",
                   "  · exact fun h p => (h p).equivalent",
-                  "  · exact fun h p => Reformulation.obligations_iff_equivalent.mpr (h p)",
+                  "  · exact fun h p => PlanGraph.obligations_iff_equivalent.mpr (h p)",
                   "", f"end Whole.{pid}", ""])
     if pid in VARIANT_FAMILIES:
         module, rule, param = VARIANT_FAMILIES[pid]
         lines.extend([f"namespace Whole.{pid}.Variants",
-                      f"abbrev Candidate := ConditionalReformulation.Family {param} {module}.Input {module}.Plan (fun _ => ℝ)",
-                      "def Judgement (c : Candidate) := ConditionalReformulation.Evidence " + module + ".model c",
+                      f"abbrev Candidate := PlanGraph.Conditional.Family {param} {module}.Input {module}.Plan (fun _ => ℝ)",
+                      "def Judgement (c : Candidate) := PlanGraph.Conditional.Evidence " + module + ".model c",
                       f"theorem criterion (c : Candidate) (r : {rule}) :",
-                      f"    ConditionalReformulation.Fits {module}.model c r ↔",
-                      f"    ∀ p, ModelJudge.Equivalent ({module}.model r p) (c p) :=",
-                      f"  ConditionalReformulation.fits_iff {module}.model c r",
+                      f"    PlanGraph.Conditional.Fits {module}.model c r ↔",
+                      f"    ∀ p, PlanGraph.Equivalent ({module}.model r p) (c p) :=",
+                      f"  PlanGraph.Conditional.fits_iff {module}.model c r",
                       f"end Whole.{pid}.Variants", ""])
     return "\n".join(lines)
 
 
 def catalog(folders):
-    from whole.submit_profiles import PROFILES
-    from whole.tables import PROFILE_ERRORS
-    if PROFILE_ERRORS:
-        raise ValueError(f"Invalid public table grading profiles: {PROFILE_ERRORS}")
-    lines = ["# 逐题整模重构证明依据", "",
-             "每个入口包含本题业务核对要点、完整参考 LaTeX 的定位以及 Lean 双向判据。"
-             "固定标准题按公布范围判定；条件标准题分别核对两种约定。"
-             "每道题都可以在收到参评模型时独立启动测评。", "",
-             "所有题接受 whole-model-1 整模 AST。最后一列列出可提交的格式，原逐式标准保留作独立复核。", "",
-             "| 题号 | 问题 | 双向证明依据 | 整模标准 | 原逐式标准或证明回放 | AST 提交入口 |",
-             "| --- | --- | --- | --- | --- | --- |"]
+    lines = ["# 各题的整模重构判据", "",
+             "每题的 WholeBasis.lean 给出 criterion 定理。"
+             "它使用 [PlanGraph.Equivalent](PlanGraph.lean)，要求优化方向一致，"
+             "并在参考模型允许的每组数据上，双向保留可行的业务方案及其目标值。"
+             "提交模型可使用不同的辅助变量，无需逐条匹配公式或比较双方输入域。", "",
+             "P0462 的两种交付约定分别检验。各题的参考条件见 [readiness.json](readiness.json)。", "",
+             "| 题号 | 问题 | Lean 判据 | 参考模型 |",
+             "| --- | --- | --- | --- |"]
     for pid, folder in sorted(folders.items()):
         path = "../../" + quote(folder.relative_to(LEAN.parent).as_posix(), safe="/")
         status = binding(pid, folder)
         if status == "paper-reference":
-            state = f"[已绑定题目标准]({path}/lean/WholeReference.lean)"
-            if pid in SCOPE_LIMITS:
-                state += "（限指定输入范围）"
+            reference = f"[WholeReference.lean]({path}/lean/WholeReference.lean)"
         elif status == "pilot-reference":
-            state = f"[已绑定 AST 试点标准](../evaluation/{pid}/Reference.lean)"
+            reference = f"[Reference.lean](../evaluation/{pid}/Reference.lean)"
         elif pid == "P0462":
-            state = f"[分别核验连续交付与整单位交付]({path}/lean/AllocationVariants.lean)"
+            verify_allocation_conventions(folder)
+            reference = f"[AllocationVariants.lean]({path}/lean/AllocationVariants.lean)"
         else:
-            state = "待绑定"
-        enabled = status == "pilot-reference" or pid in PROFILES
-        legacy = f"[Standard.lean]({path}/lean/Standard.lean)"
-        if not (folder / "lean/Standard.lean").is_file():
-            replay = f"tools/external_checkers/formulation/modeling_replay/topics/{pid}.lean"
-            legacy = f"[证明回放](../../{replay})" if (LEAN.parent / replay).is_file() else "—"
-        lines.append(f"| {pid} | {folder.name} | [WholeBasis.lean]({path}/lean/WholeBasis.lean) | "
-                     f"{state} | {legacy} | {'whole-model-1、formula-meaning-1' if enabled else 'whole-model-1'} |")
-    lines += ["", "## 整模标准的适用范围", ""]
-    for pid, scope in sorted(SCOPE_LIMITS.items()):
-        lines.append(f"- {pid}　{scope}")
+            raise ValueError(f"{pid}: missing whole-model reference")
+        lines.append(f"| {pid} | {folder.name} | [WholeBasis.lean]({path}/lean/WholeBasis.lean) | {reference} |")
     return "\n".join(lines) + "\n"
 
 
@@ -230,11 +219,67 @@ def compile_module(lean, work, path):
     rows.run_lean(lean, work, ["-o", path.stem + ".olean", path.name])
 
 
+# Exercise the exported per-problem criteria with concrete Lean witnesses.
+# Compilation of either refutation must fail if its distinguishing plan is lost.
+REGRESSIONS = {
+    "P0462": (
+        ["allocationPositive", "allocationNegative"],
+        """import RouteCounterexample
+
+open AllocationVariants RouteCounterexample
+
+theorem allocationPositive :
+    Whole.P0462.RequiredProof .divisible (model .divisible) :=
+  (Whole.P0462.criterion .divisible (model .divisible)).mpr
+    (fun n => PlanGraph.equivalentSelf (model .divisible n))
+
+theorem allocationNegative :
+    ¬ Whole.P0462.RequiredProof .wholeUnits (model .divisible) := by
+  intro cert
+  have h := (Whole.P0462.criterion .wholeUnits (model .divisible)).mp cert 2
+  obtain ⟨other, hf, hp, _⟩ :=
+    (h.2 data data_legal plan ((model .divisible 2).value data plan)).mpr
+      ⟨plan, continuousPlan, rfl, rfl⟩
+  change other = plan at hp
+  exact integerPlan (hp ▸ hf)
+"""),
+    "P0476": (
+        ["acceptsIgnored", "extraBoundRejected"],
+        """import P0476Regression
+
+open WholeReference P0476Regression
+
+theorem acceptsIgnored :
+    Whole.P0476.RequiredProof (fun q => { model q with accepts := fun _ => False }) := by
+  apply (Whole.P0476.criterion _).mpr
+  intro q
+  exact (PlanGraph.ignoresSubmittedDomain (model q) (model q) (fun _ => False)).mpr
+    (PlanGraph.equivalentSelf (model q))
+
+noncomputable def everyStep (q : Parameter) : ModelJudge.Model (Input q) (Plan q) (Value q) :=
+  { model q with feasible := fun input raw =>
+      (model q).feasible input raw ∧
+      ∀ t, 0 ≤ (model q).observe input raw t ∧
+        (model q).observe input raw t ≤ min input.limit input.bottleneck }
+
+theorem extraBoundRejected : ¬ Whole.P0476.RequiredProof everyStep := by
+  intro cert
+  have h := (Whole.P0476.criterion everyStep).mp cert p
+  obtain ⟨other, hf, hp, _⟩ :=
+    (h.2 d exampleValid x.control ((model p).value d x)).mp
+      ⟨x, exampleFeasible, rfl, rfl⟩
+  apply excludedByOldRow
+  rw [← hp]
+  exact hf.2
+"""),
+}
+
+
 def verify_problem(pid, folder, lean, common):
     state = binding(pid, folder)
     with tempfile.TemporaryDirectory(prefix=f"rco-whole-{pid}-") as temp:
         work = Path(temp)
-        for name in ("ModelJudge.olean", "Reformulation.olean", "ConditionalReformulation.olean"):
+        for name in ("ModelJudge.olean", "PlanGraph.olean", "Reformulation.olean", "ConditionalReformulation.olean"):
             shutil.copyfile(common / name, work / name)
         names = [f"Whole.{pid}.RequiredProof", f"Whole.{pid}.criterion"]
         if state == "pilot-reference":
@@ -260,7 +305,14 @@ def verify_problem(pid, folder, lean, common):
                 lean = with_mathlib(lean)
             names.extend([f"Whole.{pid}.Variants.Judgement", f"Whole.{pid}.Variants.criterion"])
         compile_module(lean, work, folder / "lean/WholeBasis.lean")
-        source = "import WholeBasis\n" + "\n".join("#print axioms " + name for name in names)
+        source = "import WholeBasis\n"
+        if pid in REGRESSIONS:
+            if pid == "P0476":
+                compile_module(lean, work, folder / "lean/P0476Regression.lean")
+            extra_names, regression = REGRESSIONS[pid]
+            source += regression + "\n"
+            names.extend(extra_names)
+        source += "\n".join("#print axioms " + name for name in names)
         rows.audit(rows.run_lean(lean, work, ["--stdin"], source), names)
     if pid == "P0462" and state == "awaiting-reference":
         verify_allocation_conventions(folder)
@@ -303,12 +355,15 @@ def run(args):
         if "version 4.8.0," not in rows.run_lean(lean, build, ["--version"]):
             raise ValueError("Expected Lean 4.8.0")
         compile_module(lean, build, LEAN / "lean_equivalence/ModelJudge.lean")
+        compile_module(lean, build, HERE / "PlanGraph.lean")
+        # The independent P0462 counterexample imports this earlier library.
         compile_module(lean, build, LEAN / "Reformulation.lean")
         compile_module(lean, build, LEAN / "ConditionalReformulation.lean")
-        core_names = ["Reformulation.transferOfMap", "Reformulation.Obligations.equivalent",
-                      "Reformulation.obligations_iff_equivalent"]
-        core_names += ["ConditionalReformulation.fits_iff", "ConditionalReformulation.depends_excludes_uniform"]
-        src = "import ConditionalReformulation\n" + "\n".join("#print axioms " + n for n in core_names)
+        core_names = ["PlanGraph." + name for name in (
+            "transferOfMap", "equivalentOfTransfers", "Obligations.equivalent",
+            "obligations_iff_equivalent", "equivalentSelf", "differentSense", "refOnly", "candOnly",
+            "ignoresSubmittedDomain", "Conditional.fits_iff", "Conditional.depends_excludes_uniform")]
+        src = "import PlanGraph\n" + "\n".join("#print axioms " + n for n in core_names)
         rows.audit(rows.run_lean(lean, build, ["--stdin"], src), core_names)
         def verify(pid):
             try:

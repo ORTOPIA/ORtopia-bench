@@ -48,7 +48,7 @@ abbrev Value (_ : Parameter) := ℝ
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
   accepts := fun d =>
-    ((d.horizon > 0) ∧ (p.nClassIdx > 0) ∧ (p.nPool > 0)) ∧
+    ((d.horizon ≥ 0) ∧ (p.nClassIdx > 0) ∧ (p.nPool > 0)) ∧
     (∀ v0 : (Fin p.nActivity), ((d.mu v0) > 0)) ∧
     (∀ v0 : (Fin p.nClassIdx), ((d.gamma v0) > 0)) ∧
     (d.poissonIndependent d.clockA d.clockS d.clockH d.intensity) ∧

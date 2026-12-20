@@ -48,14 +48,13 @@ def prepare_archive(pid, lean, work, timeout=None):
     """Replay the pinned source used by a problem-local adapter importing ArchiveReference."""
     archive = EVALUATION.parent / "lean_model_audit_20"
     pins = json.loads((archive / "sources.json").read_bytes())["problems"][pid]
-    proof_pin = json.loads((archive / "verification.json").read_bytes())["problems"][pid]["proof_sha256"]
     paper = (archive / "references" / (pid + ".tex")).read_bytes()
     current = (grade.problem_dirs()[pid] / "mathematical_model.tex").read_bytes()
     proof = (archive / "proofs" / (pid + ".lean")).read_bytes()
     core = (archive / "AuditCore.lean").read_bytes()
     if (sha256(paper).hexdigest() != pins["reference_sha256"]
             or grade.source_digest(paper) != grade.source_digest(current)
-            or sha256(proof).hexdigest() != proof_pin
+            or sha256(proof).hexdigest() != pins["proof_sha256"]
             or grade.source_digest(core) != "53ba949ffa0ec81fdc4c34a98e0f005d2d88d638e828fbc8e7f3166b33a6191b"):
         raise ValueError(f"{pid}: archived Lean proof, dependency, or mathematical reference changed")
     for module, content in (("AuditCore", core), ("ArchiveReference", proof)):

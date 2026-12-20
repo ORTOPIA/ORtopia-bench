@@ -30,7 +30,10 @@ def history {p : Parameter} (d : Input p) (t : ℝ) : MeasurableSpace p.Outcome 
 structure Plan (p : Parameter) where
   price : p.Outcome → ℝ
   multiplier : ℝ
-abbrev Value (_ : Parameter) := ℝ
+-- Record expected profit on each time-zero event. For integrable profits,
+-- equality on these events is exactly equality of conditional means a.s.
+-- Keeping the event masses avoids choosing versions on null sets.
+abbrev Value (p : Parameter) := Set p.Outcome → ℝ
 def ordered {p : Parameter} (d : Input p) (x : Plan p) (w : p.Outcome) : ℝ :=
   max 0 ((d.forecast d.procurement w-x.price w*(1+x.multiplier))/(2*d.slope))
 def payment {p : Parameter} (d : Input p) (x : Plan p) (w : p.Outcome) :=
@@ -61,9 +64,13 @@ def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   accepts := validInput
   feasible := fun d x => 0 ≤ x.multiplier ∧ (∀ w, 0 ≤ x.price w) ∧
     @Measurable _ _ (history d d.procurement) _ x.price ∧ Integrable (payment d x) d.law ∧
-    Integrable (profit d x) d.law ∧ (∫ w, payment d x w ∂d.law) ≤ d.budget
+    Integrable (profit d x) d.law ∧
+    ∀ a : Set p.Outcome, @MeasurableSet _ (history d 0) a →
+      (∫ w in a, payment d x w ∂d.law) ≤ ∫ _w in a, d.budget ∂d.law
   observe := fun _ x => x
-  value := fun d x => ∫ w, profit d x w ∂d.law
+  value := fun d x a => by
+    classical
+    exact if @MeasurableSet _ (history d 0) a then ∫ w in a, profit d x w ∂d.law else 0
   sense := .max
 
 end

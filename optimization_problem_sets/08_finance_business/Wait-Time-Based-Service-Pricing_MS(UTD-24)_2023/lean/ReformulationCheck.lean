@@ -29,7 +29,7 @@ noncomputable def served [LE S] [OfNat S 0] [Sub S] [Mul S] (d : Data H S V)
   fun s => if joins d p w s then d.desiredDuration (p s) else 0
 
 def domain [LE S] [OfNat S 0] (d : Data H S V) (p w : H → S) : Prop :=
-  d.predictable p ∧ d.adapted w ∧ d.initialPreWork w = 0 ∧ ∀ s, 0 ≤ p s ∧ p s ≤ d.maxPrice
+  d.predictable p ∧ d.adapted w ∧ d.initialPreWork w = 0 ∧ ∀ s, 0 ≤ p s ∧ p s ≤ d.maxPrice ∧ 0 ≤ w s
 
 def sourceOutcomes [LE S] [OfNat S 0] [Sub S] [Mul S] (d : Data H S V)
     (p w : H → S) (z : V) : Prop :=

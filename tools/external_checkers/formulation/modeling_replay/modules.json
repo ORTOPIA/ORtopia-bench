@@ -422,7 +422,7 @@
   },
   "P0540": {
     "file": "topics/P0540.lean",
-    "sha256": "1e6c61a0a1a1ac34cf4ffe525ff42017a0e15c7abb4e4a6257d4c2b42dcd0b41",
+    "sha256": "53b0c1b732d39a92929074c00b627b075fa508402b4d8ebecec695ebf7db6306",
     "targets": [
       "BeliefHistory.filterStage",
       "BeliefHistory.implement",
@@ -431,7 +431,8 @@
       "BeliefHistory.pathMatch",
       "BeliefHistory.scoredPolicies",
       "P0540.increasing",
-      "P0540.reachableCost"
+      "P0540.reachableCost",
+      "BeliefHistory.scoredHistoryKernels"
     ]
   },
   "P0541": {
@@ -449,10 +450,11 @@
   },
   "P0542": {
     "file": "topics/P0542.lean",
-    "sha256": "99f4a2c3db8ead0bff663109ded8b4d155952af0ef7a9e16aef279f833cfaa21",
+    "sha256": "32fe97b9e7e628a41dbc60ea06546c2b517f081a451cc7b367db383b551d2d8e",
     "targets": [
       "Switching.whole",
-      "Switching.words"
+      "Switching.words",
+      "Switching.reachOnly"
     ]
   },
   "P0543": {

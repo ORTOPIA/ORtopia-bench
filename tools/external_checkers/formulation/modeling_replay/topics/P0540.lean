@@ -89,6 +89,31 @@ theorem scoredPolicies (j : (t : ℕ) → Measure (Hist t × Act)) [∀ t, IsFin
       ∃ δ, Matched j δ ∧ (∑' t, (∫⁻ ω, cost t ω ∂P)) = value := by
   rw [lintegral_tsum (fun t => (hc t).aemeasurable)]
   exact ⟨fun h => ⟨(everyPolicy j).choose,(everyPolicy j).choose_spec,h⟩,fun ⟨_,_,h⟩ => h⟩
+
+/-- With fixed history/action laws, factor each law without changing the
+    summed stage costs. The right side evaluates the actual chosen kernels.
+    This statement concerns the given marginals, with no claim of optimality. -/
+theorem scoredHistoryKernels (j : (t : ℕ) → Measure (Hist t × Act))
+    [∀ t, IsFiniteMeasure (j t)] (cost : (t : ℕ) → Hist t × Act → ℝ≥0∞)
+    (hc : ∀ t, Measurable (cost t)) (value : ℝ≥0∞) :
+    (∑' t, ∫⁻ w, cost t w ∂(j t)) = value ↔
+    ∃ δ : (t : ℕ) → kernel (Hist t) Act, (∀ t, IsMarkovKernel (δ t)) ∧
+      (∀ t, (j t).fst ⊗ₘ δ t = j t) ∧
+      (∑' t, ∫⁻ i, ∫⁻ a, cost t (i,a) ∂(δ t i) ∂(j t).fst) = value := by
+  constructor
+  · intro h
+    refine ⟨fun t => (j t).condKernel, fun t => inferInstance,
+      fun t => Measure.compProd_fst_condKernel (j t), ?_⟩
+    refine Eq.trans (tsum_congr fun t => ?_) h
+    exact (filterStage (j t) (cost t) (hc t)).symm
+  · rintro ⟨δ, mark, joint, h⟩
+    refine Eq.trans (tsum_congr fun t => ?_) h
+    letI : IsMarkovKernel (δ t) := mark t
+    calc
+      _ = ∫⁻ w, cost t w ∂((j t).fst ⊗ₘ δ t) := by rw [joint t]
+      _ = _ := Measure.lintegral_compProd (hc t)
+#print axioms scoredHistoryKernels
+
 end FixedPrior
 -- Existence of an actual path probability already supplies a nonempty action type;
 -- a globally nonempty action space need not be imposed as a separate model input.

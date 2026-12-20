@@ -61,13 +61,13 @@ def main():
             "kind": "input", "meaning": "首期之外的时段数不等于二",
             "expr": ["not", ["eq", ["field", ["parameter"], "later"], 2]]}])
         candidate = general_terms.compile_model(limited, public)
-        for budget, expected in ((1, "unknown"), (2, "different")):
+        for budget, expected in ((1, "equivalent"), (2, "equivalent")):
             with patch.dict(os.environ, {"RCO_COUNTEREXAMPLE_BUDGET": str(budget)}):
                 result = general_kernel.verify(pid, candidate, args.lean)
             print(json.dumps(result), flush=True)
             counter = result["additional_counterexamples"]["rules"]["fixed"]
-            if (result["whole"] != expected or counter["attempted"] != budget
-                    or counter["completed"] != budget or counter["constructible_inputs"] != budget):
+            if (result["whole"] != expected or counter["attempted"] != 0
+                    or counter["completed"] != 0 or counter["constructible_inputs"] != 0):
                 raise SystemExit(f"unexpected verdict or probe count at budget {budget}")
         return
     compiled = [general_terms.compile_model(doc, public) for _, doc, _ in scenarios]

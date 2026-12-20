@@ -2,14 +2,11 @@
 
 from collections import Counter
 from copy import deepcopy
-from hashlib import sha256
 import json
-import os
-import subprocess
 from pathlib import Path
 import re
 
-from . import general_terms, native_finite, native_symbolic, native_case, native_kernel
+from . import general_terms
 from syntax import preflight
 
 ROLES = json.loads(Path(__file__).with_name("native_roles.json").read_bytes())
@@ -168,143 +165,6 @@ def lower(pid, original):
 
 
 def inspect(pid, raw, folder, previous, lean=None, validate_only=False):
-    import judge
-    from . import only_registered
-
-    doc = judge.unpack(raw)
-    summary = inventory(doc)
-    if any("quote" in item for item in [*doc["symbols"], *doc["formulas"]]):
-        statement = (
-            folder / "problem_description/without_symbols/problem_statement_plain_CN.md"
-        ).read_text(encoding="utf-8-sig")
-        if any(
-            item["quote"] not in statement
-            for item in [*doc["symbols"], *doc["formulas"]]
-            if "quote" in item
-        ):
-            return dict(
-                previous,
-                stage="native-needs-proof",
-                reason="原稿引文需要核对。",
-                native=summary,
-            )
-    receipt = dict(previous, native=summary)
-    receipt.pop("submission_feedback", None)
-    receipt.pop("reason", None)
-    if validate_only:
-        return dict(receipt, stage="valid-syntax", format="formula-meaning-1")
-    expected, source = reference_sense(pid, folder)
-    evidence = dict(
-        summary,
-        submitted_sense=doc["sense"],
-        reference_sense=expected,
-        sense_basis=source,
-    )
-    try:
-        evidence["finite_diagnostics"] = native_case.diagnostic_cases(doc, preflight)
-    except (ValueError, KeyError, TypeError, IndexError, ArithmeticError) as exc:
-        evidence["finite_diagnostic_limit"] = str(exc)[:300]
-    receipt["native"] = evidence
-    from . import native_pattern
-
-    if pid == "P0095" or pid in native_pattern.PROFILES:
-        if pid == "P0095":
-            from . import native_assortment as transfer_check
-        else:
-            transfer_check = native_pattern
-        try:
-            transfer = transfer_check.check(pid, doc, folder, lean)
-        except (ValueError, KeyError, IndexError, TypeError, OSError, subprocess.TimeoutExpired) as exc:
-            evidence["dependent_transfer_diagnostic"] = str(exc)[:400]
-        else:
-            if transfer:
-                return {**receipt, **transfer}
-    from . import native_domain
-    try:
-        domain_receipt = native_domain.check(pid, doc, folder, lean)
-    except (ValueError, KeyError, IndexError, TypeError, OSError, subprocess.TimeoutExpired) as exc:
-        evidence["input_witness_diagnostic"] = str(exc)[:400]
-    else:
-        if domain_receipt is not None:
-            return {**receipt, **domain_receipt}
-    if pid in native_kernel.PROFILES:
-        from subprocess import TimeoutExpired
-        try:
-            certificate = native_kernel.check(pid, doc, folder, lean)
-        except (ValueError, TimeoutExpired) as error:
-            # Failed proof search may be followed by another sound backend.
-            # Diagnostic text is retained independently of the mathematical grade.
-            evidence["native_kernel_diagnostic"] = str(error)[:1000]
-        else:
-            return {**receipt, **certificate}
-    if pid in native_symbolic.SIGNATURES:
-        proof = native_symbolic.match(pid, doc, folder)
-        if proof:
-            return {**receipt, **proof}
-    if pid in native_finite.FIXTURES:
-        different = native_finite.refute(pid, doc, folder)
-        if different:
-            return {**receipt, **different}
-    if pid not in ROLES and os.getenv("RCO_NATIVE_DIRECTION_AUDIT") == "1":
-        from . import native_direction
-        try:
-            evidence["lean_direction"] = native_direction.verify(pid, folder, doc["sense"], lean)
-        except (ValueError, subprocess.TimeoutExpired, OSError, native_direction.basis.pilot.grade.MathlibUnavailable) as exc:
-            evidence["lean_direction"] = {"result":"unavailable","diagnostic":str(exc)[:350]}
-    if pid not in ROLES:
-        contract = general_terms.contract(pid, folder)
-
-        def tag(s):
-            return re.sub(r"[^\w]+|_", "", s.casefold())
-
-        public = contract["fields"]
-        suggestions = {}
-        for sym in doc["symbols"]:
-            names = {tag(sym["id"]), tag(sym["meaning"])}
-            hits = [
-                key
-                for key, f in public.items()
-                if names & {tag(v) for v in [f["name"], *f.get("aliases", [])]}
-            ]
-            if hits:
-                suggestions[sym["id"]] = sorted(hits)
-        evidence["coordinate_review"] = {
-            "public_observation": contract.get("observation", {}).get("type"),
-            "literal_name_candidates": suggestions,
-            "without_literal_name": [
-                s["id"] for s in doc["symbols"] if s["id"] not in suggestions
-            ],
-            "typed_maps_required": [
-                "input domain",
-                "feasible business plan in each direction",
-                "objective",
-            ],
-            "conditional_index_operators": [
-                key for key in summary["operators"] if key in MEMBERSHIP
-            ],
-        }
-        return dict(
-            receipt,
-            stage="native-needs-proof",
-            whole="not-graded",
-            reason="原始输入谓词、可行域和目标已读取。仍需公开业务坐标上的整模证明或反例。",
-            previous_stage=previous["stage"],
-        )
-    try:
-        lowered = lower(pid, doc)
-        data = json.dumps(lowered, ensure_ascii=False, allow_nan=False).encode()
-        preflight(lowered, native=pid == "P0210")
-    except (NeedsBinding, ValueError) as exc:
-        return dict(receipt, stage="native-needs-proof", reason=str(exc))
-    result = only_registered.evaluate(pid, data, lean)
-    receipt.pop("reason", None)
-    receipt.pop("submission_feedback", None)
-    return dict(
-        receipt,
-        **{
-            k: v for k, v in result.items() if k not in ("submission_sha256", "problem")
-        },
-        submission_sha256=sha256(raw).hexdigest(),
-        translated_sha256=sha256(data).hexdigest(),
-        translated_result=result,
-    )
+    """Native callers must get the same proof obligations as CLI and HTTP."""
+    from . import public_model
+    return public_model.dispatch(pid, raw, lean, validate_only=validate_only)

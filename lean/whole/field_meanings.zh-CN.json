@@ -4327,8 +4327,8 @@
   "P0451": {
     "WholeReference.Parameter.vehicles": "车辆数",
     "WholeReference.Parameter.customerNodes": "顾客节点数",
-    "WholeReference.Input.penalty": "等待惩罚",
-    "WholeReference.Input.cost": "派车成本",
+    "WholeReference.Input.penalty": "派车时长惩罚系数",
+    "WholeReference.Input.cost": "包含必要充电时间的上报派车时长",
     "WholeReference.Input.waiting": "顾客等待时间"
   },
   "P0452": {
@@ -4454,8 +4454,8 @@
     "WholeReference.Input.reward": "接受收益",
     "WholeReference.Input.resource": "可用资源量",
     "WholeReference.Input.probes": "探测预算",
-    "WholeReference.Input.arrivals": "到达对象序列",
-    "WholeReference.Input.realized": "实际探测结果",
+    "WholeReference.Input.arrivals": "各公开类型的剩余到达总量",
+    "WholeReference.Input.realized": "按时间排序的公开类型与实际收益子类型",
     "WholeReference.Choices.first": "第一阶段选择",
     "WholeReference.Choices.second": "第二阶段选择",
     "WholeReference.Submission.volume": "流量方案",

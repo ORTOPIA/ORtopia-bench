@@ -29,7 +29,7 @@ structure Input (p : Parameter) where
   mean : Viewer p → ℝ
   width : Viewer p → ℝ
   people : Viewer p → Nat
-  slots : Nat
+  slots : ℝ
   revenueRisk : ℝ
   knots : Viewer p → Knot p → ℝ
 structure Plan (p : Parameter) where
@@ -52,7 +52,7 @@ def powReal (b s : ℝ) : ℝ :=
   if b=0 then (if s=0 then 1 else 0) else expReal (s*sSup {v : ℝ | expReal v ≤ b})
 def reachCurve {p : Parameter} (d : Input p) (v : Viewer p) (s a : ℝ) :=
   let pop : ℝ := d.people v
-  pop-pop*powReal (1-1/pop+(1-a)^d.slots/pop) s
+  pop-pop*powReal (1-1/pop+powReal (1-a) d.slots/pop) s
 def reachLine {p : Parameter} (d : Input p) (v : Viewer p) (k : Piece p) (s a : ℝ) :=
   let lower := d.knots v k.castSucc
   let upper := d.knots v k.succ
@@ -85,9 +85,13 @@ def promises {p : Parameter} (d : Input p) (x : Decision p) : Prop :=
               x.mReach v j ≤ reachLine d v k (d.mean v) a
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Decision p
-  accepts := fun d => 0 < p.segments ∧ 1 ≤ d.slots ∧ (∀ j, (d.targetG j).Nonempty) ∧
-    (∀ v, 0 < d.people v ∧ 0 ≤ d.width v ∧ d.width v ≤ d.mean v ∧
-      (∀ j, v ∈ d.targetG j → 0 < d.width v) ∧ StrictMono (d.knots v) ∧ d.knots v 0=0 ∧ d.knots v (Fin.last _)=1)
+  -- The LP takes precomputed breakpoints. Only guaranteed targets need a reach curve.
+  accepts := fun d => 0 < p.segments ∧ 1 ≤ d.slots ∧ 0 ≤ d.revenueRisk ∧ d.revenueRisk ≤ 1 ∧
+    (∀ j, (d.targetG j).Nonempty ∧ 0 ≤ d.deliveryRisk j ∧ d.deliveryRisk j ≤ 1 ∧
+      0 ≤ d.reachRisk j ∧ d.reachRisk j ≤ 1) ∧
+    (∀ v, 0 ≤ d.width v ∧ ∀ j, v ∈ d.targetG j →
+      0 < d.people v ∧ 0 < d.width v ∧ (d.people v = 1 → d.width v < d.mean v) ∧
+      StrictMono (d.knots v) ∧ d.knots v 0 = 0 ∧ d.knots v (Fin.last _) = 1)
   feasible := fun d x => revenue d x ∧ promises d x ∧ ∀ v,
     (∀ j, (v ∈ d.targetG j → 0 ≤ x.guaranteed v j ∧ x.guaranteed v j ≤ 1) ∧
       (v ∉ d.targetG j → x.guaranteed v j=0)) ∧

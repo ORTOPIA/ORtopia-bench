@@ -42,7 +42,7 @@ abbrev Value (_ : Parameter) := ℝ
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
   accepts := fun d =>
-    ((d.circumference > 0) ∧ (d.capacity > 0) ∧ (d.walkSpeed > 0) ∧ (d.cruise > 0) ∧ (d.timeValue > 0) ∧ (d.stopLoss ≥ 0)) ∧
+    ((d.circumference > 0) ∧ (d.capacity ≥ 0) ∧ (d.walkSpeed > 0) ∧ (d.cruise > 0) ∧ (d.timeValue > 0) ∧ (d.stopLoss ≥ 0) ∧ (d.minHead ≥ 0) ∧ (d.transferPenalty ≥ 0)) ∧
     (d.slowDemand d.circumference d.demand) ∧
     (∀ v0 : ℝ, (∀ v1 : ℝ, (((d.demand v0 v1) ≥ 0) ∧ ((d.demand (v0 + d.circumference) v1) = (d.demand v0 v1)) ∧ ((d.demand v0 (v1 + d.circumference)) = (d.demand v0 v1)))))
   feasible := fun d x =>

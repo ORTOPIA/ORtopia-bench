@@ -57,6 +57,22 @@ theorem words {G : I → E →ₗ[ℝ] E} (A : J → E →ₗ[ℝ] ℝ) (b : J �
     ((∀ g ∈ Set.range (product G), g x ∈ safe A b) ∧ z = c x) ↔
     ((∀ w, ∀ j, A j (product G w x) ≤ b j) ∧ z = c x) := by
   simp [safe,Set.mem_iInter,Set.mem_range]
+
+/-- The convex trajectory constraint alone suffices. This direction does not
+    require retaining the original constraints on products in the new model. -/
+theorem reachOnly {G : I → E →ₗ[ℝ] E} (A : J → E →ₗ[ℝ] ℝ) (b : J → ℝ)
+    (c : E →ₗ[ℝ] ℝ) (x : E) (z : ℝ) :
+    ((∀ g ∈ Set.range (product G), g x ∈ safe A b) ∧ z = c x) ↔
+    ((∀ y, Reach G x y → y ∈ safe A b) ∧ z = c x) := by
+  constructor
+  · intro h
+    exact ((whole (G := G) A b c x z).mp h).2
+  · rintro ⟨hr,hz⟩
+    refine ⟨?_,hz⟩
+    rintro _ ⟨w,rfl⟩
+    exact hr _ (productsAreTrajectories G w x)
+#print axioms reachOnly
+
 #print axioms whole
 #print axioms words
 end Switching

@@ -570,20 +570,10 @@ def check(pid, doc, folder, lean, *, artifact_dir=None):
     if artifact_dir is not None:
         (artifact_dir / (pid + "-generated.lean")).write_bytes(script.encode())
     grade = grades[0]
+    # Input-set witnesses and coordinate checks are not whole-model verdicts.
     return dict(
-        whole=grade,
-        stage="lean-native-transfer",
-        reason=(
-            "Lean 证明两个模型的优化方向相反。"
-            if opposite
-            else (
-                PROFILES[pid]["domain_witness"]["reason"]
-                if domain_only
-                else PROFILES[pid]
-                .get("outcome_text", {})
-                .get(grade, PROFILES[pid]["finding"])
-            )
-        ),
+        whole="not-graded",
+        stage="input-diagnostic" if domain_only else "coordinate-diagnostic",
         certificate=dict(
             **({"proof_scope": "input-domain"} if domain_only else {}),
             theorem=claim if grade == "equivalent" else "¬ (" + claim + ")",

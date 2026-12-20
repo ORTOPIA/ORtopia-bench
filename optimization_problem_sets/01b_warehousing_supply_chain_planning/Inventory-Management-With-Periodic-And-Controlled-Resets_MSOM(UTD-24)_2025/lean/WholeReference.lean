@@ -48,6 +48,7 @@ def valid (d : Data) : Prop :=
   d.paths univ = 1 ∧ d.marginal univ = 1 ∧ d.marginal (Iio 0) = 0 ∧
   (∀ (t : Finset Nat) (E : Nat → Set ℝ), (∀ j ∈ t, MeasurableSet (E j)) →
     d.paths {w | ∀ j ∈ t, w j ∈ E j} = ∏ j ∈ t, d.marginal (E j)) ∧
+  0 < d.gapLimit ∧ d.initialAge ≤ d.gapLimit ∧
   0 ≤ d.initialWater ∧ 0 ≤ d.capacity ∧ 0 ≤ d.purchaseCost ∧ 0 ≤ d.flushCost ∧
   0 ≤ d.lostCost ∧ 0 ≤ d.discount ∧ d.discount < 1 ∧
   (∀ a : ℝ, 0 ≤ a → 0 ≤ d.health a) ∧ MonotoneOn d.health (Ici 0)
