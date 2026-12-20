@@ -4,9 +4,27 @@
 
 以下以 `P0543` 的小规模实例 `I001` 为例。你负责前 3 步，我们负责第 4 步。
 
-## 1. 给 LLM 提供材料
+## 1. 准备发给大模型的三份材料
 
-把[题面](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/problem_description/with_symbols/problem_statement_symbolic_CN.md)、[实例数据](../optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/data_instances/small/I001/instance.json)和下方的**输出格式模板**一起发给 LLM。这个小规模实例使用 `witness` 格式。题目根目录下的 [`solution_template.json`](https://github.com/ORTOPIA/ORtopia-bench/blob/main/optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR%28UTD-24%29_2022/solution_template.json) 用于数组格式的解。
+在仓库根目录运行以下命令。使用分级下载包时，先将 [prepare.py](https://raw.githubusercontent.com/ORTOPIA/ORtopia-bench/main/prepare.py) 保存到解压后含 `tools/` 和 `optimization_problem_sets/` 的目录。
+
+```bash
+python prepare.py P0543 small I001
+```
+
+**目的**　一次取出带符号的题面、所选实例的全部数据和解的 JSON 格式模板。
+
+**输入**　[题号](generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用中文题面，英文版加 `--lang en`。
+
+**输出**　本例在 `inputs/` 下生成以下三个文件。将命令列出的全部文件一起发给大模型。
+
+- `problem.md` 是带符号的题面，本例还附有从随机种子还原数据的规则。
+- `instance.json` 是实例数据。若该实例还有其他文件，脚本会一并复制并保留子目录。
+- `solution_template.json` 规定解的字段和编码方式。脚本优先使用实例专用模板，否则使用题目根目录的模板。
+
+脚本按题号索引定位题目，从 `problem_description/with_symbols/` 读取题面，复制 `data_instances/small/I001/` 中的所有文件。其他实例请使用对应目录名。查看终端打印的实际路径。若 `inputs/` 已有不同内容，脚本会另存到按题号、规模、实例号和语言命名的目录，也可以用 `--out` 指定新目录。
+
+本例使用 `witness` 格式。脚本已内置专用模板和数据还原规则。若其他题目的模板要求填写 `instance_sha256`，提交时应按所选 `instance.json` 的原始字节计算该值。
 
 <details>
 <summary>P0543 small I001 的输出格式模板和数据说明</summary>

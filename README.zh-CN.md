@@ -40,13 +40,23 @@ python3 lean/evaluate.py P0543 model.json --out verdict.json
 
 你负责前 3 步，提交求解代码后，由我们完成第 4 步。
 
-**第 1 步　向 LLM 提供三项材料**
+**第 1 步　准备发给大模型的三份材料**
 
-从[题号索引](tools/generators/problem_index.json)找到题目目录，选定一个实例。
+在仓库根目录运行以下命令。使用分级下载包时，先将 [prepare.py](https://raw.githubusercontent.com/ORTOPIA/ORtopia-bench/main/prepare.py) 保存到解压后含 `tools/` 和 `optimization_problem_sets/` 的目录。
 
-- **题面**　从 `problem_description/with_symbols/` 中选择中文版或英文版。
-- **实例数据**　提供所选实例目录下的全部文件。例如，选择小规模实例 `I001` 时，提供 `data_instances/small/I001/` 中的所有文件。
-- **输出格式模板**　提供题目根目录下的 `solution_template.json`，让 LLM 了解求解结果的 JSON 结构和编码方式。所选实例有专用模板时，优先使用专用模板。
+```bash
+python prepare.py P0543 small I001
+```
+
+**目的**　一次取出带符号的题面、所选实例的全部数据和解的 JSON 格式模板。
+
+**输入**　[题号](tools/generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用中文题面，英文版加 `--lang en`。
+
+**输出**　本例在 `inputs/` 下生成以下三个文件。将命令列出的全部文件一起发给大模型。
+
+- `problem.md` 是带符号的题面，本例还附有从随机种子还原数据的规则。
+- `instance.json` 是实例数据。若该实例还有其他文件，脚本会一并复制并保留子目录。
+- `solution_template.json` 规定解的字段和编码方式。脚本优先使用实例专用模板，否则使用题目根目录的模板。
 
 **第 2 步　自行设计提示词和求解流程**
 

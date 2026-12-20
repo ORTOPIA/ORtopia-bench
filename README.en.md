@@ -40,13 +40,23 @@ Read `whole` in `verdict.json`. Only `equivalent` confirms equivalence to the re
 
 You complete steps 1–3. Once you submit the solver, we handle step 4.
 
-**Step 1. Give the LLM three inputs**
+**Step 1. Prepare the three inputs for the LLM**
 
-Find the problem in the [index](tools/generators/problem_index.json) and choose one instance.
+Run this command from the repository root. If you use a download package, first save [prepare.py](https://raw.githubusercontent.com/ORTOPIA/ORtopia-bench/main/prepare.py) in the extracted directory containing `tools/` and `optimization_problem_sets/`.
 
-- **Problem statement** — Choose the English or Chinese statement in `problem_description/with_symbols/`.
-- **Instance data** — Include every file in the selected instance directory. For example, for small instance `I001`, use all files in `data_instances/small/I001/`.
-- **Solution format template** — Give the LLM `solution_template.json` from the problem’s root directory to show how to structure and encode the solution JSON. Use the instance-specific template when one is provided.
+```bash
+python prepare.py P0543 small I001 --lang en
+```
+
+**Purpose**　Collect the symbolic problem statement, all data for the selected instance and the JSON solution template.
+
+**Inputs**　[Problem ID](tools/generators/problem_index.json) `P0543`, tier `small` and instance ID `I001`. Omit `--lang en` for Chinese.
+
+**Output**　This example creates three files in `inputs/`. Give the LLM every file listed by the command.
+
+- `problem.md` contains the symbolic statement and, for this example, instructions for reconstructing the data from the seed.
+- `instance.json` contains the instance data. The script also copies any other files in the selected instance directory, preserving subdirectories.
+- `solution_template.json` specifies the fields and encoding of the solution. The script uses the instance-specific template when available and otherwise copies the template from the problem directory.
 
 **Step 2. Design your own prompts and workflow**
 
