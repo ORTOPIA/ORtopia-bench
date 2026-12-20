@@ -21,7 +21,7 @@ def rebuilt (shipments : H → S → K) (value : K) : Prop :=
 theorem certified (addSub : ∀ a b : K, (a + b) - a = b)
     (subAdd : ∀ a b : K, a + (b - a) = b)
     (orderedSub : ∀ a b : K, 0 ≤ b - a ↔ a ≤ b) :
-    ModelJudge.Equivalent (OutcomeModels.atInput .min (source m))
+    PlanGraph.Equivalent (OutcomeModels.atInput .min (source m))
       (OutcomeModels.atInput .min (rebuilt m)) :=
   OutcomeModels.ofIff .min (ReformulationCheck.equivalent m addSub subAdd orderedSub)
 

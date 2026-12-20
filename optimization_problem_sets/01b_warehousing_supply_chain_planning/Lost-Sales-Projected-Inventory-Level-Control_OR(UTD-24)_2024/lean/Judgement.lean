@@ -20,7 +20,7 @@ def rebuilt (stock order : Path W K) (u value : K) : Prop :=
     averageCost m (ending m stock) (lost m stock) = value
 
 theorem certified :
-    ModelJudge.Equivalent (OutcomeModels.atInput .min (fun (p : Path W K × Path W K × K) v => source m p.1 p.2.1 p.2.2 v))
+    PlanGraph.Equivalent (OutcomeModels.atInput .min (fun (p : Path W K × Path W K × K) v => source m p.1 p.2.1 p.2.2 v))
       (OutcomeModels.atInput .min (fun (p : Path W K × Path W K × K) v => rebuilt m p.1 p.2.1 p.2.2 v)) :=
   OutcomeModels.ofIff .min (fun p v => ReformulationCheck.equivalent m p.1 p.2.1 p.2.2 v)
 

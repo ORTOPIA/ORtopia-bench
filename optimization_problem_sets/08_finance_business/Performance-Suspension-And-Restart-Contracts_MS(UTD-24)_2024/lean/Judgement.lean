@@ -32,7 +32,7 @@ def rebuilt [LE S] [OfNat S 0] [Neg S] (environment : Environment H S V) : Model
 
 theorem certified [LE S] [OfNat S 0] [Neg S]
     (environment : Environment H S V) :
-    ModelJudge.Equivalent (source environment) (rebuilt environment) :=
+    PlanGraph.Equivalent (source environment) (rebuilt environment) :=
   OutcomeModels.ofIff .max (fun p z => equivalent (environment.forPlan p) z)
 
 end Judgement

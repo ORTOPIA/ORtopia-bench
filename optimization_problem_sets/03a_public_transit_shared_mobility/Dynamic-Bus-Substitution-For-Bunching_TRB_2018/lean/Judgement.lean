@@ -16,7 +16,7 @@ def reconstructed (d : Epoch Trip Spare Shock R) (p : (Spare → Trip → Bool) 
 
 /-- Observe the dispatch matrix and availability flags for the fixed epoch; minimize the same one-step Bellman cost. -/
 theorem certified (d : Epoch Trip Spare Shock R) :
-    ModelJudge.Equivalent (OutcomeModels.atInput .min (source d))
+    PlanGraph.Equivalent (OutcomeModels.atInput .min (source d))
       (OutcomeModels.atInput .min (reconstructed d)) :=
   OutcomeModels.ofIff .min (fun p v => equivalent d p.1 p.2 v)
 

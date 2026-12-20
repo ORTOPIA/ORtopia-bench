@@ -21,7 +21,7 @@ def rebuilt (π : Policy H I K) (value : K) : Prop :=
                 q * m.link (m.contextScore ω t i + m.priceSlope i * q))) 0 = value
 
 theorem certified :
-    ModelJudge.Equivalent (OutcomeModels.atInput .max (source m))
+    PlanGraph.Equivalent (OutcomeModels.atInput .max (source m))
       (OutcomeModels.atInput .max (rebuilt m)) :=
   OutcomeModels.ofIff .max (ReformulationCheck.equivalent m)
 

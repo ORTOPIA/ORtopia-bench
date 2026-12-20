@@ -8,7 +8,7 @@
 
 ## 配置环境
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4/ORtopia-Lean.zip)或使用当前仓库。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.1/ORtopia-Lean.zip)或使用当前仓库。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
 
 已有环境时，将 `LEAN_BIN` 设为 Lean 可执行文件的绝对路径，将 `RCO_MATHLIB_ROOT` 设为包含 `lean-toolchain` 和 `.lake/build/lib` 的 mathlib 根目录。首次安装时，先安装 [elan](https://github.com/leanprover/elan) 和 Git，再运行以下 Bash 命令。
 

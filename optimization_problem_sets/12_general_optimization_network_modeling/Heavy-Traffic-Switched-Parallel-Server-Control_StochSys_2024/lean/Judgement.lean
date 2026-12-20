@@ -15,7 +15,7 @@ def reconstructed (d : System Ω T R V) (p : Allocation Ω T R) (v : V) : Prop :
 
 /-- Observe all four cumulative service clocks together with the cost to minimize; departures are internal to both the state balance and filtration. -/
 theorem certified (d : System Ω T R V) :
-    ModelJudge.Equivalent (OutcomeModels.atInput .min (source d))
+    PlanGraph.Equivalent (OutcomeModels.atInput .min (source d))
       (OutcomeModels.atInput .min (reconstructed d)) :=
   OutcomeModels.ofIff .min (fun p v => equivalent d p v)
 

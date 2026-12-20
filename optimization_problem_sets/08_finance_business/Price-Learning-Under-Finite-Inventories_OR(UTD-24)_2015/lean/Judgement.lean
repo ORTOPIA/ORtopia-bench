@@ -16,7 +16,7 @@ def rebuilt (rule : Paired K) (z : Trace K W) (value : K) : Prop :=
   pairedBounds m rule ∧ pairedQuotes m rule z ∧ dynamics m z ∧ revenue m z = value
 
 theorem certified :
-    ModelJudge.Equivalent (OutcomeModels.atInput .max (fun (p : Paired K × Trace K W) v => source m p.1 p.2 v))
+    PlanGraph.Equivalent (OutcomeModels.atInput .max (fun (p : Paired K × Trace K W) v => source m p.1 p.2 v))
       (OutcomeModels.atInput .max (fun (p : Paired K × Trace K W) v => rebuilt m p.1 p.2 v)) :=
   OutcomeModels.ofIff .max (fun p v => ReformulationCheck.equivalent m p.1 p.2 v)
 

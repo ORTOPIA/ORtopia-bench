@@ -14,7 +14,7 @@ def rebuilt [LE S] [OfNat S 0] (d : Data C E H S) (initial : Machine) : ModelJud
 
 theorem certified [LE S] [OfNat S 0]
     (d : Data C E H S) (initial : Machine) :
-    ModelJudge.Equivalent (source d initial) (rebuilt d initial) :=
+    PlanGraph.Equivalent (source d initial) (rebuilt d initial) :=
   OutcomeModels.ofIff .max (fun p z => equivalent d p initial z)
 
 end Judgement

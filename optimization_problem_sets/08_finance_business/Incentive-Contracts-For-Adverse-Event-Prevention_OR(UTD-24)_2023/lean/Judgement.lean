@@ -42,7 +42,7 @@ theorem certified [LE S] [OfNat S 0] [OfNat S 1] [Sub S] [Mul S]
     (invol : ∀ a b : S, a - (a - b) = b)
     (orderSub : ∀ a b : S, b ≤ a ↔ 0 ≤ a - b)
     (environment : Environment T I S) :
-    ModelJudge.Equivalent (source environment) (rebuilt environment) :=
+    PlanGraph.Equivalent (source environment) (rebuilt environment) :=
   OutcomeModels.ofIff .max (fun p z => equivalent invol orderSub (environment.forPlan p) z)
 
 end Judgement

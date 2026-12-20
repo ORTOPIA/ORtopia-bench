@@ -18,7 +18,7 @@ def rebuilt (posted : H → P) (value : K) : Prop :=
 
 theorem certified (pr : ∀ p, m.price (m.rate p) = p)
     (rp : ∀ d, m.rate (m.price d) = d) :
-    ModelJudge.Equivalent (OutcomeModels.atInput .max (source m))
+    PlanGraph.Equivalent (OutcomeModels.atInput .max (source m))
       (OutcomeModels.atInput .max (rebuilt m)) :=
   OutcomeModels.ofIff .max (ReformulationCheck.equivalent m pr rp)
 

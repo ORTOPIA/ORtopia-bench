@@ -18,7 +18,7 @@ def rebuilt (π : Decisions K H) (value : K) : Prop :=
   base m π (sales m π) ∧ expectedTotal m π (profit m π (sales m π)) = value
 
 theorem certified :
-    ModelJudge.Equivalent (OutcomeModels.atInput .max (source m))
+    PlanGraph.Equivalent (OutcomeModels.atInput .max (source m))
       (OutcomeModels.atInput .max (rebuilt m)) :=
   OutcomeModels.ofIff .max (ReformulationCheck.equivalent m)
 

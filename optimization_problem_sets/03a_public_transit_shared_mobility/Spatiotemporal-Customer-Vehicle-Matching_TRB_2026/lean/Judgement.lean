@@ -16,7 +16,7 @@ def reconstructed (d : Data Time Zone R) (p : Schedule Time Zone R) (v : R) : Pr
 
 /-- Observe the shared pooling interval, zonal radii and both density fields; minimize the terminal-plus-running cost. -/
 theorem certified (d : Data Time Zone R) :
-    ModelJudge.Equivalent (OutcomeModels.atInput .min (source d))
+    PlanGraph.Equivalent (OutcomeModels.atInput .min (source d))
       (OutcomeModels.atInput .min (reconstructed d)) :=
   OutcomeModels.ofIff .min (fun p v => equivalent d p v)
 

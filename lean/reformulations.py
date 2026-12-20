@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SHARED = ("lean_equivalence/ModelJudge.lean", "OutcomeModels.lean")
+SHARED = ("lean_equivalence/ModelJudge.lean", "whole/PlanGraph.lean", "OutcomeModels.lean")
 FILES = ("Contract.lean", "Standard.lean", "ReformulationCheck.lean", "Judgement.lean")
 
 
@@ -64,7 +64,7 @@ def check(compiler, project, record, shared, digest, run_lean, audit, timeout, c
             raise ValueError("Upper judgement and registered player directions disagree")
         suffixes = ["", "Upper"] if has_upper else [""]
         names = ["ReformulationCheck.equivalent"] + ["Judgement.certified" + s for s in suffixes]
-        heads = ["Iff"] + ["ModelJudge.Equivalent"] * len(suffixes)
+        heads = ["Iff"] + ["PlanGraph.Equivalent"] * len(suffixes)
         targets = ", ".join(f"(``{name}, ``{head})" for name, head in zip(names, heads))
         query = f"""import Lean
 import Judgement
@@ -90,7 +90,7 @@ run_meta do
                 names.extend([model, proof])
         query += "\n".join("#print axioms " + name for name in names)
         audit(run_lean(compiler, work, ["--stdin"], query, timeout), names)
-    result = {"status": "kernel-checked", "judgement": "ModelJudge.Equivalent",
+    result = {"status": "kernel-checked", "judgement": "PlanGraph.Equivalent",
               "source_lines": record["source_lines"],
               "proof": str(candidate) if candidate is not None else "lean/Judgement.lean"}
     if record.get("check_upper"):

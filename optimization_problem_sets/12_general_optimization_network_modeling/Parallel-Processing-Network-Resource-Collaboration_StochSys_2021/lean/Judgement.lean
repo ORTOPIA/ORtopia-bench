@@ -15,7 +15,7 @@ def reconstructed (d : System J I Ω T R V) (p : Service J Ω T R) (v : V) : Pro
 
 /-- Observe the entire sample-dependent cumulative service-time allocation by job class; minimize the discounted scaled holding cost. -/
 theorem certified (d : System J I Ω T R V) :
-    ModelJudge.Equivalent (OutcomeModels.atInput .min (source d))
+    PlanGraph.Equivalent (OutcomeModels.atInput .min (source d))
       (OutcomeModels.atInput .min (reconstructed d)) :=
   OutcomeModels.ofIff .min (fun p v => equivalent d p v)
 

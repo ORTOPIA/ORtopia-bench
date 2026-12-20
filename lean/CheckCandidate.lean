@@ -1,5 +1,5 @@
 import Lean
-import ModelJudge
+import PlanGraph
 
 /-! Validate a submitted claim against the published theorem's complete
     telescope. Instantiate the candidate on those exact parameters so
@@ -11,7 +11,7 @@ def checkReformulation (reference model proof : Name) : MetaM Unit := do
   let modelInfo ← getConstInfo model
   let proofInfo ← getConstInfo proof
   forallTelescope refInfo.type fun args goal => do
-    unless goal.isAppOfArity ``ModelJudge.Equivalent 5 do
+    unless goal.isAppOfArity ``PlanGraph.Equivalent 5 do
       throwError "unexpected reference claim {reference}"
     let source := goal.getAppArgs[3]!
     let modelType ← mkForallFVars args (← inferType source)

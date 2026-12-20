@@ -19,7 +19,7 @@ def reconstructed (d : Workload Ω T W V) (m : Controls Ω T W U) (p : U) (v : V
 theorem certified (d : Workload Ω T W V) (m : Controls Ω T W U)
     (adaptedSum : ∀ u, m.adapted u → d.adaptedWorkload (workloadPath d m u))
     (cadlagSum : ∀ u, m.cadlag u → d.cadlagWorkload (workloadPath d m u)) :
-    ModelJudge.Equivalent (OutcomeModels.atInput .min (source d m))
+    PlanGraph.Equivalent (OutcomeModels.atInput .min (source d m))
       (OutcomeModels.atInput .min (reconstructed d m)) :=
   OutcomeModels.ofIff .min (fun p v => equivalent d m p v (adaptedSum p) (cadlagSum p))
 

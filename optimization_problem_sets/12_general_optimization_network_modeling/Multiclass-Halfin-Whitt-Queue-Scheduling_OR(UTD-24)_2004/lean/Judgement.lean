@@ -14,7 +14,7 @@ def rebuilt [LE S] [Min S] [OfNat S 0] [Sub S] [Neg S] [Mul S] (d : Data I S V) 
 
 theorem certified [LE S] [Min S] [OfNat S 0] [Sub S] [Neg S] [Mul S]
     (d : Data I S V) :
-    ModelJudge.Equivalent (source d) (rebuilt d) :=
+    PlanGraph.Equivalent (source d) (rebuilt d) :=
   OutcomeModels.ofIff .min (fun p z => equivalent d p z)
 
 end Judgement

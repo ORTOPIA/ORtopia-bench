@@ -14,7 +14,7 @@ def rebuilt [LE S] [OfNat S 0] [Sub S] [Mul S] (d : Data H S V) : ModelJudge.Mod
 
 theorem certified [LE S] [OfNat S 0] [Sub S] [Mul S]
     (d : Data H S V) :
-    ModelJudge.Equivalent (source d) (rebuilt d) :=
+    PlanGraph.Equivalent (source d) (rebuilt d) :=
   OutcomeModels.ofIff .max (fun p z => equivalent d p.1 p.2 z)
 
 end Judgement
