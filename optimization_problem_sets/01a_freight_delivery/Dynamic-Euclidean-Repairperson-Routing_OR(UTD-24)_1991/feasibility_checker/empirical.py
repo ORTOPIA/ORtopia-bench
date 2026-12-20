@@ -62,4 +62,6 @@ def check(pid, instance, solution, scratch):
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError, RecursionError) as exc:
         return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
     return {"passed": True, "category": "verified", "scope": "Moment certificate for the FCFS midpoint-return policy specified by the instance",
-            "optimality_checked": False, "value": score}
+            "optimality_checked": False, "value": score,
+            "feasibility_passed": True,
+            "objective_kind": "policy_upper_bound", "objective_verified": False}

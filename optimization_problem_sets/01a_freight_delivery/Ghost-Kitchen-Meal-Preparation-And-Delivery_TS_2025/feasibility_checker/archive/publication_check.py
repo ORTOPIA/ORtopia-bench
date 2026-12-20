@@ -76,9 +76,9 @@ def verify(raw,inp):
         equation3=sum(plans[h[:j]][0]-(plans[h[:j-1]][0] if j else 0) for j in range(len(h)+1))
         eq(equation3,val);active+=len(frozen)
     if 'exact_incumbent_objective' in z: eq(cost,F(z['exact_incumbent_objective']))
-    eq(cost,F(standard['objective']))
+    le(F(standard['objective']),cost)
     if 'objective_value' in v: le(abs(F(v['objective_value'])-cost),F(1,10**6))
-    return {'instance_id':name,'exact_incumbent_objective':str(cost),'independent_clock_optimum':standard['objective'],'matches_exact_optimum':cost==F(standard['objective']),'strict_information_value':standard['gap'],'checked_scenario_count':len(plans),'vehicle_return_and_timing_checks':comparisons,'worst_raw_residual_eighth_time_units':str(worst),'frozen_orders_across_state_checks':active,'original_input_sha256':standard['input_sha256'],'standard_input_sha256':sha(inp),'source_rows':'A1–A21 with documented scope; active/inactive timing and chronological A16, complete common information'}
+    return {'feasibility_passed':True,'optimality_passed':cost==F(standard['objective']),'objective':float(cost),'instance_id':name,'exact_incumbent_objective':str(cost),'independent_clock_optimum':standard['objective'],'matches_exact_optimum':cost==F(standard['objective']),'strict_information_value':standard['gap'],'checked_scenario_count':len(plans),'vehicle_return_and_timing_checks':comparisons,'worst_raw_residual_eighth_time_units':str(worst),'frozen_orders_across_state_checks':active,'original_input_sha256':standard['input_sha256'],'standard_input_sha256':sha(inp),'source_rows':'A1–A21 with documented scope; active/inactive timing and chronological A16, complete common information'}
 
 
 def check(instance_path, solution_path):

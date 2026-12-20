@@ -16,7 +16,14 @@ def verify(d,a,sol):
         if not 1<=len(route_starts)<=d['vehicles'] or len(succ)!=sum(u>0 for u in src):
             raise ValueError('Degree or fleet violation')
         times=np.array([sol[k] for k in ('arr','start','leave','incoming_energy','available_energy','incoming_load','depart_load','route','visit')])
-        if times.shape!=(9,N) or not np.isfinite(times).all():raise ValueError('State dimensions')
+        if times.shape != (9, N) or times.dtype.kind not in 'iuf' or not np.isfinite(times).all():
+            raise ValueError('Invalid vehicle state')
+        times = times.astype(np.float64, copy=False)
+        # Placeholders at the depots and unused charging nodes still have physical domains.
+        upper = np.array([H, H, H, B, B, Q, Q, last, 1], dtype=float)[:, None]
+        if (np.any(times < -2e-5) or np.any(times > upper + 2e-5)
+                or np.any(np.abs(times[7:] - np.rint(times[7:])) > 2e-5)):
+            raise ValueError('Invalid vehicle state domain')
         arr,start,leave,e0,e1,load0,load1,tag,visit=times
         xy=a['site_xy'][a['site']];seen={};violation=0.;travel=0;wait=0.;chargings=0
         def check(value):

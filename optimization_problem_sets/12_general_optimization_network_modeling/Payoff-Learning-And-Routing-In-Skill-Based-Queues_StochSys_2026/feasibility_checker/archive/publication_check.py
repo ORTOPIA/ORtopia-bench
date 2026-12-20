@@ -34,18 +34,20 @@ def check_large_routes(case,s):
     # reward. w_j=theta_j-v is dual feasible at every server.
     lower=int(x.astype(np.int64)@ranks)
     upper=int(caps.astype(np.int64)@ranks)-unused*int(ranks[worst])
-    if lower!=upper:return False
+    optimal = lower == upper
     value=F(lower,den*(n+1))
     if 'objective_value' in s and not math.isclose(s['objective_value'],float(value),rel_tol=1e-12,abs_tol=1e-12):return False
     if 'exact_long_run_expected_reward_rate' in s and F(s['exact_long_run_expected_reward_rate'])!=value:return False
     if 'iid' in submitted or submitted.get('true_payoffs_hidden_from_policy',True) is not True:return False
     if 'constraint_7_limit_by_type' in submitted:
-        backlog=F(rate-int(x[worst]),den)/eps+F(int(x[worst]),den)/(eps+F(unused,den))
+        backlog = sum(F(int(load), den) / (eps + F(int(cap) - int(load), den))
+                      for cap, load in zip(caps, x))
         if list(map(F,submitted['constraint_7_limit_by_type']))!=[backlog]:return False
     for branch,mode in (('original_algorithm_1','original'),('attaining_admissible_online_policy','adaptive')):
         expected=s.get(branch,{}).get('time_40_sample')
         if expected is not None and expected!=geo.star_trace(case,caps,ranks,den,unused,lam,eps,mode):return False
-    return True
+    return dict(passed=True, feasibility_passed=True, optimality_checked=True,
+                optimality_passed=optimal, optimality_scope='fluid_allocation', value=float(value))
 
 
 def check(instance_path,solution_path):
@@ -57,7 +59,11 @@ def check(instance_path,solution_path):
         proof=module('inspect54.py').independently(d);label=s.get('policy',s.get('attaining_admissible_online_policy',{}).get('name'))
         if label not in ('adaptive_fcfs_vanishing_exploration','adaptive FCFS with fixed initial assignments and vanishing exploration'):return False
         flow=s.get('limiting_route_flows',s.get('auxiliary_lp',{}).get('optimal_flow'))
-        if list(map(F,flow))!=list(map(F,proof['optimal_flow'])):return False
-        return 'objective_value' not in s or math.isclose(s['objective_value'],float(F(proof['objective_rate'])),abs_tol=1e-10)
+        x = list(map(F,flow))
+        if len(x) != 4 or min(x) < 0 or [sum(x[:2]),sum(x[2:])] != d['lambda']:return False
+        if any(x[j]+x[j+2] > d['mu'][j]-d['epsilon'] for j in range(2)):return False
+        value = sum(q*r for q,r in zip(x,d['theta_numerator'])) / d['theta_denominator']
+        return dict(passed=True, feasibility_passed=True, value=float(value), optimality_checked=True,
+                    optimality_passed=value == F(proof['objective_rate']), optimality_scope='fluid_allocation')
     except (AssertionError,KeyError,TypeError,ValueError,IndexError,ArithmeticError,OSError,AttributeError):
         return False

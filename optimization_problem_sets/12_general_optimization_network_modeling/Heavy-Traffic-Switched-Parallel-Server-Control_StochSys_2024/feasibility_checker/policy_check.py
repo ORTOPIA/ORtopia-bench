@@ -71,11 +71,20 @@ def public_check(instance, solution, row, scratch):
     scope, value, objective = evaluate(d, v, instance, solution, scratch)
     submitted = row.get("reference_evaluation")
     claim = row.get("objective_value")
-    if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-        compare(value, submitted["value"])
-    if objective is not None and claim is not None:
-        need(close(objective, claim), "Incorrect objective value")
-    if value is None and submitted is not None or objective is None and claim is not None:
+    if submitted is not None and not isinstance(submitted, dict):
+        return dict(passed=False, feasible=True, state="incorrect_evaluation",
+                    reason="Invalid reference evaluation", objective_verified=False)
+    supplied = submitted.get("value") if submitted else None
+    try:
+        if value is not None and supplied is not None:
+            compare(value, supplied)
+        if objective is not None and claim is not None:
+            need(close(objective, claim), "Incorrect objective value")
+    except ValueError as exc:
+        return dict(passed=False, feasible=True, state="incorrect_evaluation", check_completed=True,
+                    reason=str(exc), verification_scope=scope, objective_verified=False,
+                    objective_value=objective)
+    if (value is None and supplied is not None) or (objective is None and claim is not None):
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
                     verification_scope=scope, objective_verified=False)

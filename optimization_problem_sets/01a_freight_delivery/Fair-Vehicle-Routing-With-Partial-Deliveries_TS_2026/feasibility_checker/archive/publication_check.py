@@ -108,6 +108,11 @@ def check(instance_path,solution_path):
         L,bound=optimum(raw)
         if any(len(r)>L for r in routes):return False
         actual=sum(directed_cost(mat,a,b,n) for r in routes for a,b in zip([0]+r,r+[0]))
-        return actual==bound and ('objective' not in s or F(s['objective'])==actual)
+        if actual<bound:raise ArithmeticError("Feasible route cost beats its lower bound")
+        valid = all(type(row[key]) is not bool and F(row[key])==actual
+                    for row in (doc,s) for key in ('objective','objective_value') if key in row)
+        return dict(passed=valid,feasibility_passed=True,optimality_passed=actual==bound,
+                    objective=actual,verified_lower_bound=bound,
+                    issues=[] if valid else ['Objective differs from the submitted route cover'])
     except (ArithmeticError,AssertionError,KeyError,TypeError,ValueError,IndexError,OSError,AttributeError):
         return False

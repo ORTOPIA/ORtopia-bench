@@ -36,10 +36,12 @@ def check(pid,instance,solution,scratch):
         copytree(HERE/'archive',target,dirs_exist_ok=True)
     sys.path.insert(0,str(target))
     import publication_check
+    if str(submitted.get('status','')).lower() in ('feasible','submitted','incumbent') and 'solver_metadata' not in submitted:
+        submitted.pop('status',None)
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
         small=case=='small_03'
-        submitted['status']='globally_optimal_approved_chronological_routes'
+        submitted['status']='feasible'
         if 'objective_value' in submitted: submitted.setdefault('objective', submitted['objective_value'])
         submitted['input_sha256']=digest
         submitted.pop('objective_value',None)
@@ -54,8 +56,8 @@ def check(pid,instance,solution,scratch):
             group_trace=[dict(i=i,customer_ids=g) for i,g in groups.items()]))
         if not small:
             positions=[0]+[Fraction(loc['g'][str(i)][0]) for i in sorted(groups)]
-            cap=data['capacity']
-            dist=sum(2*(b-a)*((m-j+cap-1)//cap) for j,(a,b) in enumerate(zip(positions,positions[1:])))
+            dist=sum(abs(positions[i['site']]-positions[j['site']])
+                     for route in submitted['routes'] for i,j in zip(route['visits'],route['visits'][1:]))
             submitted.setdefault('total_travel_distance',int(dist))
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))

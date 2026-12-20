@@ -36,10 +36,12 @@ def check(pid,instance,solution,scratch):
         copytree(HERE/'archive',target,dirs_exist_ok=True)
     sys.path.insert(0,str(target))
     import publication_check
+    if str(submitted.get('status','')).lower() in ('feasible','submitted','incumbent') and 'solver_metadata' not in submitted:
+        submitted.pop('status',None)
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
         small=case=='small_03'
-        if small: submitted['status']='globally_optimal_charger_plan'
+        if small: submitted['status']='feasible'
         if 'objective_value' in submitted: submitted.setdefault('objective', submitted['objective_value'])
         submitted.pop('objective_value',None)
         if small:

@@ -15,7 +15,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
     model = json.loads(instance.read_bytes())
     try:
-        value = verify(model, decisions)
+        value, optimal = verify(model, decisions)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError('Nonfinite objective')
@@ -23,7 +23,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'Fluid allocation and accounting for the submitted FCFS trajectory, excluding a stochastic path proof', 'optimality_checked': False, 'value': score}
+    return {'passed': True, 'category': 'verified', 'scope': 'Fluid allocation and accounting for the submitted FCFS trajectory, excluding a stochastic path proof', 'optimality_checked': True, 'optimality_scope': 'fluid_allocation', 'optimality_passed': optimal, 'value': score}
 from fractions import Fraction as F
 from itertools import combinations
 
@@ -58,10 +58,20 @@ def verify(d, s):
     def compatible(flow):
         load = [flow[0] + flow[2], flow[1] + flow[3]]
         return all((sum((flow[2 * i + j] / (mu[j] - load[j]) for j in range(2))) == limits[i] for i in range(2)))
-    flows = [v for v in vertices if compatible(v)]
-    assert len(flows) == 1
-    flow = flows[0]
-    assert all((reward(v) <= reward(flow) for v in vertices))
+    submitted = s.get('limiting_route_flows', s.get('auxiliary_lp', {}).get('optimal_flow'))
+    if submitted is not None:
+        assert isinstance(submitted, list) and len(submitted) == 4 and not any(isinstance(x, bool) for x in submitted)
+        flow = tuple(F(str(x)) for x in submitted)
+        assert min(flow) >= 0
+        assert [sum(flow[2*i:2*i+2]) for i in range(2)] == lam
+        assert all(flow[j] + flow[j+2] <= caps[j] for j in range(2))
+        assert compatible(flow)
+    else:
+        flows = [v for v in vertices if compatible(v)]
+        if len(flows) != 1:
+            raise NotImplementedError('Supply limiting_route_flows to identify a unique allocation')
+        flow = flows[0]
+    optimal = all(reward(v) <= reward(flow) for v in vertices)
     assert sum(caps) > sum(lam) > max(caps) and min((m - l for m, l in zip(mu, lam))) > eps
     assert all((any((v[k] > 0 for v in vertices)) for k in range(4)))
     assert d['alpha'] >= max((F(7 * m, eps * eps) for m in mu)) and d['beta'] > 1 and (d['H0'] >= 4)
@@ -75,4 +85,4 @@ def verify(d, s):
     assert all((0 <= x <= y for x, y in zip(a['payoff'], a['completions'])))
     assert all((type(x) is int and x >= 0 for key in ('arrivals', 'first_assignments', 'completions', 'payoff', 'in_system') for x in a[key]))
     assert len(a['first_assignments']) == len(a['completions']) == len(a['payoff']) == len(a['in_system']) == 4
-    return reward(flow)
+    return reward(flow), optimal

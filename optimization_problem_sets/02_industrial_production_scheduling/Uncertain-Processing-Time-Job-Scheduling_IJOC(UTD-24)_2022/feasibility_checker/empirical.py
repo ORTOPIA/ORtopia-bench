@@ -15,7 +15,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
     model = json.loads(instance.read_bytes())
     try:
-        value = verify79(model, decisions)
+        value, proved = verify79(model, decisions)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError('Nonfinite objective')
@@ -23,7 +23,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
+    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': proved, 'optimality_passed': True if proved else None, 'value': score}
 from fractions import Fraction as Q
 import numpy as np
 import itertools
@@ -71,5 +71,5 @@ def verify79(x, d):
             qrow = bound[q].reshape(3, -1, 2, 1 << k)
             np.maximum(qrow[:, :, 0, :], qrow[:, :, 1, :], out=qrow[:, :, 1, :])
     low = int(np.maximum(bound[0], bound[1, :, ::-1]).sum(axis=0).min())
-    assert low == sum(ends), (low, ends)
-    return Q(sum(ends), 3)
+    # A lower bound can certify equality. A gap to this bound does not invalidate a schedule.
+    return Q(sum(ends), 3), low == sum(ends)

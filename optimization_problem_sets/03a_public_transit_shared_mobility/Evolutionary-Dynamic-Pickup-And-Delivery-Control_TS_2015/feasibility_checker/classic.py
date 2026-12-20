@@ -36,10 +36,12 @@ def check(pid,instance,solution,scratch):
         copytree(HERE/'archive',target,dirs_exist_ok=True)
     sys.path.insert(0,str(target))
     import publication_check
+    if str(submitted.get('status','')).lower() in ('feasible','submitted','incumbent') and 'solver_metadata' not in submitted:
+        submitted.pop('status',None)
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
         small=case=='small_01'
-        if small: submitted['status']='OPTIMAL'
+        if small: submitted['status']='FEASIBLE'
         if small: submitted['objective_value']=str(Fraction(str(submitted['objective_value'])))
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))

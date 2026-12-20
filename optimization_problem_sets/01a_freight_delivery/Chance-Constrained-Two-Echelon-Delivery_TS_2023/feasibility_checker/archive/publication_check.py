@@ -4,6 +4,13 @@ from pathlib import Path
 from columns import compile_data
 from independent_check import audit_input, exact_dp, verify
 
+def report_cover(result,value,bound,**metrics):
+    if value<bound:raise ArithmeticError("Cover cost beats its exact lower bound")
+    valid=all(type(result[key]) in (int,float) and result[key]==value for key in ('objective','objective_value') if key in result)
+    return dict(passed=valid,feasibility_passed=True,optimality_passed=value==bound,
+                objective=value,exact_objective=value,verified_lower_bound=bound,
+                issues=[] if valid else ['Objective differs from the selected tree cover'],**metrics)
+
 def check_ring(raw, data, result):
     """Certify the tree cover and its exact cost independently by weighted matching."""
     from columns import ring_parameters
@@ -41,8 +48,7 @@ def check_ring(raw, data, result):
         return one
     benefit=max(path_savings(0,n-1),hub-edges[-1]+path_savings(1,n-2))
     exact=n*hub+sum(spokes)-benefit
-    if cost!=exact or ('objective' in result and result['objective']!=exact):raise ValueError('Tree selection or reported cost is suboptimal')
-    return {'passed':True,'exact_objective':exact,'verified_covered_customers':n,'verified_printed_row':rhs}
+    return report_cover(result,cost,exact,verified_covered_customers=n,verified_printed_row=rhs)
 
 
 def check(instance_path, solution_path):
@@ -55,8 +61,7 @@ def check(instance_path, solution_path):
         columns,n,rhs,cover,metrics = audit_input({**data,"derived":built,"valuation_guard":guard})
         optimum,_=exact_dp(columns,n,rhs)
         value=cover(result["selected_trees"])
-        if value!=optimum: raise ValueError("Feasible selection is suboptimal")
-        return {"passed":True,"exact_objective":optimum,**metrics}
+        return report_cover(result,value,optimum,**metrics)
     if data["metadata"]["instance_id"] != result["instance_id"]:
         raise ValueError("Solution identifier differs from the input")
     return verify(raw,result)

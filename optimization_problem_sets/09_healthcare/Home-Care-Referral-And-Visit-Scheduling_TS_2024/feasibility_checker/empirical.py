@@ -15,7 +15,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
     model = json.loads(instance.read_bytes())
     try:
-        value = verify(model, decisions)
+        value, bound, dual_valid = verify(model, decisions)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError('Nonfinite objective')
@@ -23,7 +23,20 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'Primal support, state balance and pricing inequalities for the registered model', 'optimality_checked': False, 'value': score}
+    # Feasible occupancy measures do not need dual prices. Only a valid
+    # price certificate with zero primal-dual gap proves optimality.
+    result = dict(passed=True, category="verified", scope="Primal support and state balance",
+                  feasibility_passed=True, objective_verified=True, value=score,
+                  optimality_checked=False, optimality_passed=None)
+    if bound is not None:
+        result["certificate_verified"] = dual_valid
+        if not dual_valid:
+            result.update(passed=False, category="invalid_certificate",
+                          reason="A submitted dual price violates the pricing inequalities")
+        elif value == bound:
+            result.update(optimality_checked=True, optimality_passed=True,
+                          verified_optimum=score)
+    return result
 from fractions import Fraction as F
 import itertools
 
@@ -51,9 +64,16 @@ def verify(model, sol):
     continuation = [sum(pmf[i + 1:]) / sum(pmf[i:]) for i in range(3)]
     gamma, epsilon = (data['gamma'], data['epsilon'])
     assert 0 < gamma < 1 and 0 < epsilon < 1
-    assert list(sol['structural_zero_prices']) == [0] * 4
-    eta, *multipliers = map(F, sol['prices'])
-    assert min(multipliers) >= 0
+    supplied = "prices" in sol or "structural_zero_prices" in sol
+    if supplied:
+        prices = sol["prices"]
+        if (sol["structural_zero_prices"] != [0] * 4 or type(prices) is not list
+                or len(prices) != 6 or any(type(p) not in (str, float, int) for p in prices)):
+            raise ValueError("Expected six prices and four structural zeros")
+        eta, *multipliers = map(F, prices)
+    else:
+        eta, multipliers = F(0), [F(0)] * 5
+    dual_valid = min(multipliers) >= 0
     tau = multipliers[:4]
     rho = multipliers[-1]
     dot = lambda xs, ys: sum((x * y for x, y in zip(xs, ys)))
@@ -90,7 +110,8 @@ def verify(model, sol):
                     assert travel + served <= 3 + overtime
                     cost = 4 * m * rejected + F(5, 2) * diverted + F(3, 2) * overtime + travel
                     score = cost + gamma * after
-                    assert before <= score
+                    if before > score:
+                        dual_valid = False
                     least = score if least is None else min(least, score)
                     k = (state, act)
                     if k in support:
@@ -102,5 +123,4 @@ def verify(model, sol):
     assert seen == set(support)
     bound = eta + epsilon * sum(tau) + rho * mu
     assert balance[0] == 1 and min(balance[1:5]) >= epsilon and (balance[-1] >= mu)
-    assert primal == bound
-    return primal
+    return primal, bound if supplied else None, dual_valid

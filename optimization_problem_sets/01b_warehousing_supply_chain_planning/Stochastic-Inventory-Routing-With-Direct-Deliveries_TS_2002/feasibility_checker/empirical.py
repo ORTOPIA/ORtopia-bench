@@ -16,7 +16,24 @@ def check(pid, instance, solution, scratch):
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
     model = json.loads(instance.read_bytes())
     try:
-        value = evaluate(model, decisions)
+        # An explicit asset directory is authoritative. Otherwise read the
+        # decision attachments shipped next to this submission only.
+        root = Path(os.environ.get("ORTOPIA_EMPIRICAL_DIR") or solution.parent)
+        if "attachments_base64" in packet:
+            # Decode a full set of decision files for this registered case.
+            # Never fill missing parts from previously evaluated submissions.
+            from base64 import b64decode
+            required = {"values.npz"}
+            files = packet["attachments_base64"]
+            if not isinstance(files, dict) or set(files) != required:
+                raise ValueError("Missing or unexpected decision attachments")
+            root = scratch / "attachments"
+            root.mkdir()
+            for name in sorted(required):
+                if not isinstance(files[name], str):
+                    raise ValueError("Expected base64 text for " + name)
+                (root / name).write_bytes(b64decode(files[name], validate=True))
+        value = evaluate(model, decisions, root)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError("Nonfinite objective")
@@ -108,7 +125,7 @@ def calendar(i, out):
         value += tail[s['initial_kg']]
     return value
 
-def evaluate(i, out):
+def evaluate(i, out, root):
     if 'delivery_calendar' in out:
         return calendar(i, out)
     assert set(out) <= {'problem', 'first_customer', 'delivery_kg', 'lookahead_reward', 'runner_up_score', 'alternative_customer_or_idle_count', 'policy', 'discounted_optimum_lower', 'discounted_optimum_upper', 'global_optimality_proved', 'feasible_bound_policy', 'iterations', 'calendar_lower', 'relaxation_upper'}
@@ -127,10 +144,12 @@ def evaluate(i, out):
         ids = [j for j, v in enumerate(s) if v['id'] == out['first_customer']]
         k, = ids
         assert 0 < out['delivery_kg'] <= min(C[k] - x[k], truck) and s[k]['trip_minutes'] <= i['minutes'] and (min((v['trip_minutes'] for v in s)) * 2 > i['minutes'])
-    root = os.environ.get('ORTOPIA_EMPIRICAL_DIR')
-    if not root or not (Path(root) / 'values.npz').is_file():
-        raise NotImplementedError('Initial shipment fits. Submit values.npz via --empirical-dir for all-state policy verification.')
-    B = read_arrays(Path(root) / 'values.npz', s)
+    path = root / 'values.npz'
+    if not path.is_file():
+        raise NotImplementedError('Initial shipment fits. Submit values.npz next to the submission or via --empirical-dir for all-state policy verification.')
+    if path.is_symlink():
+        raise ValueError('Expected a regular values.npz file')
+    B = read_arrays(path, s)
     op = U.mean(axis=1) / np.minimum(C, truck)
     op /= op.sum()
     state = x.copy()

@@ -71,11 +71,20 @@ def public_check(instance, solution, row, scratch):
     scope, value, objective = evaluate(d, v, instance, solution, scratch)
     submitted = row.get("reference_evaluation")
     claim = row.get("objective_value")
-    if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-        compare(value, submitted["value"])
-    if objective is not None and claim is not None:
-        need(close(objective, claim), "Incorrect objective value")
-    if value is None and submitted is not None or objective is None and claim is not None:
+    if submitted is not None and not isinstance(submitted, dict):
+        return dict(passed=False, feasible=True, state="incorrect_evaluation",
+                    reason="Invalid reference evaluation", objective_verified=False)
+    supplied = submitted.get("value") if submitted else None
+    try:
+        if value is not None and supplied is not None:
+            compare(value, supplied)
+        if objective is not None and claim is not None:
+            need(close(objective, claim), "Incorrect objective value")
+    except ValueError as exc:
+        return dict(passed=False, feasible=True, state="incorrect_evaluation", check_completed=True,
+                    reason=str(exc), verification_scope=scope, objective_verified=False,
+                    objective_value=objective)
+    if (value is None and supplied is not None) or (objective is None and claim is not None):
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
                     verification_scope=scope, objective_verified=False)
@@ -102,7 +111,21 @@ def evaluate(d, v, instance, solution, scratch):
         cols = {key: np.asarray(raw[key], dtype=np.int32 if key == names[0] else np.uint8) for key in names}
         filename = d["columns"]
         need(Path(filename).name == filename and filename.endswith(".npz"), "Invalid station file name")
-        np.savez_compressed(scratch / filename, **cols)
+        archive = scratch / filename
+        np.savez_compressed(archive, **cols)
+        archive_hash = hashlib.sha256(archive.read_bytes()).hexdigest()
+        if archive_hash != d["column_sha256"]:
+            # The public JSON binds every entry. ZIP compression varies across
+            # implementations. Authenticate the JSON, check the reconstructed
+            # columns, then bind the local dispatch verifier to its own archive.
+            from check_feasibility import CASES
+            need(hashlib.sha256(instance.read_bytes()).hexdigest() in
+                 {CASES[t][2] for t in ("small", "medium", "large")},
+                 "Unregistered station data")
+            with np.load(archive, allow_pickle=False) as z:
+                need(set(z.files) == set(cols) and all(z[key].dtype == v.dtype and
+                     np.array_equal(z[key], v) for key, v in cols.items()), "Station data changed")
+            d = dict(d, column_sha256=archive_hash)
         instance = scratch / "instance.json"
     else:
         name = d["columns"]

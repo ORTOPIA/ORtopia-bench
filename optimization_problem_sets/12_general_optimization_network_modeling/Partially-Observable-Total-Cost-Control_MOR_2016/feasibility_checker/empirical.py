@@ -15,7 +15,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
     model = json.loads(instance.read_bytes())
     try:
-        value = check0540(model, decisions)
+        value, optimum = check0540(model, decisions)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError('Nonfinite objective')
@@ -23,7 +23,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
+    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': True, 'optimality_passed': value == optimum, 'value': score}
 from fractions import Fraction as Q
 
 def close(a, b, tol=1e-07):
@@ -41,19 +41,24 @@ def check0540(x, dec):
     obs = [d['query_weights'] for d in dates]
     costs = {k: [Q(d['flight_costs'][k]) for d in dates] for k in ('B6', 'DL')}
     vals = {}
-    num = 0
+    minimum = {}
     for i, j, k, action, cost in sorted(states, key=lambda a: -sum(a[:3])):
+        assert all(type(a) is int for a in (i, j, k))
         assert min(i, j, k) >= 0 and (i, j, k) not in vals and (i + j + k <= maxq)
         w = [v[0] ** i * v[1] ** j * v[2] ** k for v in obs]
         M = sum(w)
         alternatives = {key: sum((c * u for c, u in zip(row, w))) / M for key, row in costs.items()}
+        best = min(alternatives.values())
         if i + j + k < maxq:
-            continuation = sum((sum((r[y] * u for r, u in zip(obs, w))) * vals[child] for y, child in enumerate([(i + 1, j, k), (i, j + 1, k), (i, j, k + 1)])))
-            alternatives['query'] = fee + continuation / (1000 * M)
+            children = [(i + 1, j, k), (i, j + 1, k), (i, j, k + 1)]
+            weights = [sum(r[y] * u for r, u in zip(obs, w)) for y in range(3)]
+            def query_cost(table):
+                return fee + sum(p * table[c] for p, c in zip(weights, children)) / (1000 * M)
+            alternatives['query'] = query_cost(vals)
+            best = min(best, query_cost(minimum))
+        minimum[i, j, k] = best
         v = alternatives[action]
-        assert v == min(alternatives.values())
+        assert type(cost) in (float, int, str)
         close(v, cost, 1e-11)
         vals[i, j, k] = v
-        if action == 'query':
-            num += 1
-    return vals[0, 0, 0]
+    return vals[0, 0, 0], minimum[0, 0, 0]

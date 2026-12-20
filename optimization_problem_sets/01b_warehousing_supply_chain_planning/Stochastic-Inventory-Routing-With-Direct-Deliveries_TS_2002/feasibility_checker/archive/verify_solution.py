@@ -431,9 +431,29 @@ def verify(a, sol, input_bytes, solution_bytes):
     dims = dict(customers=n, vehicles=m, inventory_states=len(states), marginal_support_sizes=[len(law['support']) for law in a['marg']], joint_atoms=len(a['atoms']), trip_bounds=scale['B_n'], local_state_count=H, knapsack_selectors=K, local_Bellman_rows=Hrows, reduced_nonzeros=sum(b + 1 for b in scale['B_n']), expanded_local_nonzeros=sum(2 * (b + 1)**2 for b in scale['B_n']), system_kernel_nonzeros=len(a['kernel']), pooled_vectors=len(a['pooled']), one_vehicle_vectors=len(columns), feasible_count_matrices=matrices, schedulable_vectors=len(groups), iterations=len(measurements), local_profile_vertices=sum(len(r['vertices']) for p in profiles for r in p['local']), system_profile_vertices=sum(len(r['vertices']) for p in profiles for r in p['system']), approved_logical_variables_per_iteration=V, approved_logical_constraints_per_iteration=C)
     top = dict(instance_id=a['id'], status='optimal_on_generated_inputs', solver=VERSION, dimensions=dims, inventory_states=states, controls=controls, joint_demand=a['demand'], demand_marginals=a['marg'], system_transition=a['kernel'], system_idle_witness_by_state=idle_witnesses, reward_profiles=profiles, pooled_vectors=a['pooled'], schedulable_vectors=vectors, lex_min_count_matrix_by_schedulable_vector=[min(groups[v]) for v in vectors], system_absolute_discounted_bound=total_bound, final_policy=policy, rational_encoding=ENCODING, certificate_guide=GUIDE)
     if compact:
-        same(sol['final_policy'],policy,'final_policy')
         same(sol['inventory_states'],states,'inventory_states')
-        require(F(str(sol['objective_value']))==look[0]['true_system_value_on_this_family'],'Wrong discounted objective')
+        chosen=sol['final_policy']
+        require(type(chosen) is list and len(chosen)==len(states),'Missing physical states')
+        stage=[]
+        for s,(state,action) in enumerate(zip(states,chosen)):
+            require(type(action) is dict and set(action)=={'state_id','visit_counts','deliveries'} and
+                    type(action['state_id']) is int and action['state_id']==s,'Policy state index or keys')
+            counts=action['visit_counts']
+            loads=action['deliveries']
+            for matrix in (counts,loads):
+                require(type(matrix) is list and len(matrix)==n and
+                        all(type(row) is list and len(row)==m for row in matrix),'Physical policy dimensions')
+            require(all(type(k) is int and 0<=k<=a['B'][i] for i,row in enumerate(counts) for k in row),'Visit domain')
+            require(all(type(z) in (int,Decimal) for row in loads for z in row),'Load domain')
+            plan=itinerary(a,state,counts,[[F(z) for z in row] for row in loads])
+            reward=sum(components(a,i,x,plan['visits'][i],plan['delivery'][i],True)['reward'] for i,x in enumerate(state))
+            require(reward<=look[s]['stage_reward'],'Policy reward exceeds enumerated upper bound')
+            stage.append(reward)
+        discounted=stage[0]/(1-a['alpha'])
+        require(F(str(sol['objective_value']))==discounted,'Wrong discounted objective')
+        return dict(objective=float(discounted),objective_exact=str(discounted),verified_states=len(stage),
+                    optimality_passed=all(r==opt['stage_reward'] for r,opt in zip(stage,look)),
+                    zero_state_optimal=discounted==look[0]['true_system_value_on_this_family'])
     else:
         same({k: v for k, v in sol.items() if k != 'iterations'}, top, 'solution')
     return dict(historical_scale=scale, instance_bytes=input_bytes, solution_bytes=solution_bytes, pooled_vectors=len(a['pooled']), one_vehicle_vectors=len(columns), feasible_matrices=matrices, local_profile_vertices=dims['local_profile_vertices'], system_profile_vertices=dims['system_profile_vertices'], minimum_joint_demand_minus_capacity=str(min(u[i] - a['caps'][i] for u in a['atoms'] for i in range(n))), updates=measurements)
@@ -499,12 +519,14 @@ def verify_fleet(data,submission,physics):
                     v = terms(c,x,k,F(int(d)),True)['reward']*denominator
                     require(v.denominator==1,'Nonintegral evaluation in objective units')
                     rewards[select & (total==d)] += int(v)
-    require(np.array_equal(rewards,maximum),'A prescribed opening state has a suboptimal action')
+    require(np.all(rewards<=maximum),'A prescribed opening action beats its upper bound')
+    all_optimal=bool(np.array_equal(rewards,maximum))
     discounted = F(int(rewards[0]),denominator)/(1-model['alpha'])
     require(submission['zero_state_discounted_value']==str(discounted),'Incorrect discounted value')
     replayed=routing_updates(model,policy)
     if not compact: require(submission['updates']==replayed,'Estimator or simulation replay disagrees')
-    return dict(verified_states=len(ids),fleet_capacity_rows=len(ids)*n*2,zero_state_value=str(discounted))
+    return dict(verified_states=len(ids),fleet_capacity_rows=len(ids)*n*2,zero_state_value=str(discounted),
+                optimality_passed=all_optimal,objective=float(discounted))
 
 
 def verify_documents(instance, solution_doc):
@@ -514,12 +536,19 @@ def verify_documents(instance, solution_doc):
         if type(data.get('instance_id')) is str:
             result['instance_id'] = data['instance_id']
         if isinstance(data.get('inventory_states'),dict):
-            result['checks'].append(verify_compact_case(instance,solution_doc,input_bytes))
+            check=verify_compact_case(instance,solution_doc,input_bytes)
+            result['checks'].append(check)
+            result.update(feasibility_passed=True,optimality_passed=check['optimality_passed'],
+                          objective=check['objective'])
             result['passed']=True
             return result
         a = expect_instance(data)
         sol, solution_bytes = read_json(solution_doc, LIMIT - input_bytes)
-        result['checks'].append(verify(a, sol, input_bytes, solution_bytes))
+        checked=verify(a, sol, input_bytes, solution_bytes)
+        result['checks'].append(checked)
+        if 'objective' in checked:
+            result.update(feasibility_passed=True,optimality_passed=checked['optimality_passed'],
+                          objective=checked['objective'],objective_exact=checked['objective_exact'])
         result['passed'] = True
     except (OSError, ValueError, TypeError, LookupError, ArithmeticError, RecursionError) as error:
         result['checks'].append(dict(error=type(error).__name__, detail=str(error)[:600]))

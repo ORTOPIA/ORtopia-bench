@@ -33,7 +33,7 @@ def grid_contract_values(d,actions):
     return obj
 
 
-def grid_sales_check(d,result):
+def grid_sales_check(d,result,report=None):
     import base64,json,math,zlib
     import numpy as np
     from fractions import Fraction as F
@@ -52,13 +52,19 @@ def grid_sales_check(d,result):
                 if not np.allclose(data[i:i+width],expected,rtol=0,atol=1e-8):return False
                 i+=width
         stated=s.get("objective",result.get("objective"))
-        return stated is None or math.isclose(float(obj),float(stated),rel_tol=0,abs_tol=1e-7)
+        if stated is not None and not math.isclose(float(obj),float(stated),rel_tol=0,abs_tol=1e-7):
+            return False
+        if report is not None:
+            report.update(objective=float(obj), objective_exact=str(obj), objective_verified=True)
+        return True
     except (ValueError,TypeError,KeyError,OverflowError,zlib.error):return False
 
 def check(instance_path, solution_path):
     data=json.loads(Path(instance_path).read_bytes())
     if data.get('grid_sales_layout')=='original-finite-demand-sales-v1':
-        return {"passed":bool(grid_sales_check(data,json.loads(Path(solution_path).read_bytes()))),"method":"Original IC/IR, signal-dependent expected sales, and every realized sale"}
+        report={"method":"Original IC/IR, signal-dependent expected sales, and every realized sale"}
+        report["passed"]=grid_sales_check(data,json.loads(Path(solution_path).read_bytes()),report)
+        return report
     with tempfile.TemporaryDirectory() as directory:
         report_path = Path(directory) / "verification.json"
         command = [sys.executable, "-B", str(Path(__file__).with_name('publication_verifier.py')),

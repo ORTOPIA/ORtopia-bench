@@ -15,7 +15,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
     model = json.loads(instance.read_bytes())
     try:
-        value = verify84(model, decisions)
+        value, optimum = verify84(model, decisions)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError('Nonfinite objective')
@@ -23,7 +23,15 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
+    # Relaxing the number of vehicles gives a lower bound. An attaining
+    # partition within the fleet limit also gives an exact optimum.
+    result = dict(passed=True, category="verified", scope="empirical primal constraints",
+                  feasibility_passed=True, objective_verified=True, value=score,
+                  optimality_checked=optimum is not None,
+                  optimality_passed=None if optimum is None else value==optimum)
+    if optimum is not None:
+        result["verified_optimum"] = float(optimum)
+    return result
 from fractions import Fraction as Q
 import numpy as np
 import itertools
@@ -37,6 +45,8 @@ def verify84(x, d):
     mats = x['theta']
     assert n == 18 and len(routes) == L and (x['terminal'] == 0) and (len(mats) == x['T'])
     assert x['rho'] == 1 and x['intercept'] == 0 and (x['tau'] > 0)
+    if type(routes) is not list or any(type(t) is not list or any(type(i) is not int for i in t) for t in routes):
+        raise ValueError("Use a list of routes containing integer customer IDs")
     assert sorted(itertools.chain.from_iterable(routes)) == list(range(1, n + 1))
     assert all((len(a) >= len(b) for a, b in itertools.pairwise(routes)))
     assert min(dem) > 0 and max(dem) <= Qcap
@@ -77,8 +87,12 @@ def verify84(x, d):
         for j in range(n):
             if b >> j & 1:
                 R[j].append((b, c))
-    bound = [0] * (1 << n)
-    for z in range(1, len(bound)):
-        bound[z] = min((bound[z ^ b] + c for b, c in R[z.bit_length() - 1] if z & b == b))
-    assert bound[-1] == numer, (bound[-1], numer)
-    return Q(numer, len(mats) + 1)
+    # Minimize fleet usage among tied minimum-cost partitions. Reordering
+    # routes by length and padding with empty routes preserves their cost.
+    best = [(0, 0)] * (1 << n)
+    for z in range(1, len(best)):
+        best[z] = min((best[z ^ b][0] + c, best[z ^ b][1] + 1)
+                      for b, c in R[z.bit_length() - 1] if z & b == b)
+    lower, vehicles = best[-1]
+    optimum = Q(lower, len(mats) + 1) if vehicles <= L or numer == lower else None
+    return Q(numer, len(mats) + 1), optimum

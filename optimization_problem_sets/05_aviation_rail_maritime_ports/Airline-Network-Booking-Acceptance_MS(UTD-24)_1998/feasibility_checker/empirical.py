@@ -16,9 +16,12 @@ def check(pid, instance, solution, scratch):
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
     model = json.loads(instance.read_bytes())
     try:
-        value = evaluate(model, decisions)
+        # An explicit asset directory is authoritative. Otherwise read the
+        # decision attachments shipped next to this submission only.
+        root = Path(os.environ.get("ORTOPIA_EMPIRICAL_DIR") or solution.parent)
+        value = evaluate(model, decisions, root)
         if value is None:
-            return {"passed":None, "feasibility_passed":True, "category":"objective_unavailable", "reason":"Itinerary capacity and nonanticipativity verified. Supply fare-histogram.csv via --empirical-dir for expected revenue."}
+            return {"passed":None, "feasibility_passed":True, "category":"objective_unavailable", "reason":"Itinerary capacity and nonanticipativity verified. Supply fare-histogram.csv next to the submission or via --empirical-dir for expected revenue."}
         score = float(value)
         if not math.isfinite(score):
             raise ValueError("Nonfinite objective")
@@ -27,7 +30,10 @@ def check(pid, instance, solution, scratch):
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
     return {"passed": True, "category": "verified", "scope": "empirical primal constraints",
-            "optimality_checked": False, "value": score, "objective_units":"USD", "objective_rounding_width":0.0 if "thresholds_cents" in decisions else model["periods"]/(100*model["cell_units_per_cent"])}
+            "optimality_checked": False, "value": score,
+            "feasibility_passed": True,
+            "objective_kind": "policy_value" if "thresholds_cents" in decisions else "policy_lower_bound",
+            "objective_verified": "thresholds_cents" in decisions, "objective_units":"USD", "objective_rounding_width":0.0 if "thresholds_cents" in decisions else model["periods"]/(100*model["cell_units_per_cent"])}
 
 
 import csv, hashlib, io, os
@@ -39,10 +45,17 @@ from itertools import accumulate
 import numpy as np
 
 def fares(root, sp):
-    if not root or not (Path(root) / 'fare-histogram.csv').is_file():
+    path = root / 'fare-histogram.csv'
+    if not path.is_file():
         return None
-    data = (Path(root) / 'fare-histogram.csv').read_bytes()
-    if hashlib.sha256(data).hexdigest() != '8cadb44d806637fac8d4893c36d6dfcd764bf72dad268f90bdecbbd358987007':
+    if path.is_symlink() or path.stat().st_size not in (81844, 90120):
+        raise NotImplementedError('Unrecognized fare-histogram.csv')
+    # Git may have converted LF to CRLF. Only the exact registered LF
+    # histogram (length and digest) may be used to compute revenues.
+    data = path.read_bytes()
+    if len(data) == 90120 and data.count(b'\r\n') == 8276:
+        data = data.replace(b'\r\n', b'\n')
+    if len(data) != 81844 or hashlib.sha256(data).hexdigest() != '8cadb44d806637fac8d4893c36d6dfcd764bf72dad268f90bdecbbd358987007':
         raise NotImplementedError('Unrecognized fare-histogram.csv')
     groups = [[], [], []]
     for row in csv.DictReader(io.StringIO(data.decode('utf-8-sig'))):
@@ -113,19 +126,20 @@ def integral(points, S, mult):
         return mult * (cash - 2 * cost * prob)
     return weighted_gain
 
-def evaluate(sp, d):
+def evaluate(sp, d, root):
     T = sp['periods']
     S = sp['cell_units_per_cent']
     a, b = sp['capacities']
-    root = os.environ.get('ORTOPIA_EMPIRICAL_DIR')
     groups = fares(root, sp)
     if set(d) == {'thresholds_cents'}:
         return check_thresholds(sp, d, groups)
     if 'policy' not in d or type(d['policy']) is not str or set(d) - {'policy', 'lower_expected_USD', 'upper_expected_USD', 'certified_max_policy_loss_USD', 'optimum_rounded_USD', 'always_accept_lower_USD', 'always_accept_upper_USD', 'certified_min_gain_over_always_accept_USD', 'global_optimality_proven', 'scope'}:
         raise NotImplementedError('Use a thresholds_cents policy or supply the raw opportunity cost table')
-    if not root or groups is None or (not (Path(root) / 'policy.i64').is_file()):
-        raise NotImplementedError('Supply the raw little-endian policy.i64 layers and fare-histogram.csv via --empirical-dir')
-    path = Path(root) / 'policy.i64'
+    if groups is None or not (root / 'policy.i64').is_file():
+        raise NotImplementedError('Supply the raw little-endian policy.i64 layers and fare-histogram.csv next to the submission or via --empirical-dir')
+    path = root / 'policy.i64'
+    if path.is_symlink():
+        raise ValueError('Expected a regular policy.i64 file')
     assert path.stat().st_size == (T + 1) * (a + 1) * (b + 1) * 8
     W = sp['survey_weights']
     rates = sp['expected_group_arrivals']

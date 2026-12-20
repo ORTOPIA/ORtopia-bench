@@ -132,12 +132,17 @@ def public(instance, solution, row, scratch):
         error = max(error, abs(n*x-j*den), abs(n*x-(j+1)*den))
         previous = x
     obj = (Q(str(d["wholesale_price"]))-Q(str(d["c"])))*Q(error,n*den)
-    if row.get("status")=="optimal":
-        require_public(2*error == den, "Claimed minimax error is not attained")
+    # Every constant approximating the two endpoints incurs at least half a band.
+    # A menu of midpoints attains that error. This argument is for the finite tariff only.
+    margin = Q(str(d["wholesale_price"])) - Q(str(d["c"]))
+    require_public(margin > 0, "Expected a positive margin")
+    optimal = 2 * error == den
     if "objective_value" in row:
         require_public(type(row["objective_value"]) in (int,float) and math.isclose(row["objective_value"],float(obj),abs_tol=1e-12,rel_tol=1e-12),
                        "Incorrect maximum commission error")
     if "objective_exact" in row:
         require_public(Q(row["objective_exact"])==obj,"Incorrect exact commission error")
     return dict(passed=True,feasible=True,objective_exact=str(obj),continuous_optimality_checked=False,
+                optimality_passed=optimal, claim_verified=optimal if row.get("status") == "optimal" else None,
+                optimality_scope="finite_instance", verified_optimum=float(margin / (2*n)),
                 verification_scope="Finite tariff monotonicity, participation and exact error at both endpoints of every band")

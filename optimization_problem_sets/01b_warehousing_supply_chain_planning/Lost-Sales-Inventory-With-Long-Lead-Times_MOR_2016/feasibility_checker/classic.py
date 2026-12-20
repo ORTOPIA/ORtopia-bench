@@ -44,10 +44,12 @@ def check(pid,instance,solution,scratch):
         return dict(passed=False,reason="Wrong case identifier")
     sys.path.insert(0, str(HERE / "archive"))
     import publication_check
+    if str(submitted.get('status','')).lower() in ('feasible','submitted','incumbent') and 'solver_metadata' not in submitted:
+        submitted.pop('status',None)
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
         small=case=='small_01'
-        if small: submitted['status']='optimal'
+        if small: submitted['status']='feasible'
         if not small: submitted['status']='feasible'
         if 'objective_value' in submitted: submitted.setdefault('objective', submitted['objective_value'])
         submitted.pop('objective_value',None)

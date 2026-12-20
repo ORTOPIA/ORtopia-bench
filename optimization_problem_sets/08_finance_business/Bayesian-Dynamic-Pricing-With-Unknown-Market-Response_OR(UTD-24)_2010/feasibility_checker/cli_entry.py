@@ -57,23 +57,6 @@ def check(pid, instance, solution, scratch):
     try:
         row, wrapped = _candidate(instance, solution)
         report = _verify(instance, solution, scratch, row, wrapped)
-        if (isinstance(report, dict) and report.get("passed") is False
-                and row.get("status") == "conflicting_printed_no_sale_dynamics"
-                and row.get("actions") is None):
-            # The native verifier independently checks the prior, positivity,
-            # the no-sale history and the two exact posterior means. It then
-            # deliberately raises because this diagnostic has no policy gap.
-            checks = report.get("checks", [])
-            if (len(checks) >= 2
-                    and checks[-2].get("check") == "verified drift-conflict witness"
-                    and checks[-1].get("error") ==
-                    "verified diagnostic supplies no objective enclosure or feasible-policy gap"):
-                return {"passed": None, "problem_id": pid, "category": "model_conflict",
-                        "certificate_verified": True, "feasibility_passed": None,
-                        "reason": "Two positive-weight Gamma components have different means. "
-                                  "The printed no-sale drifts disagree. No feasible-policy "
-                                  "value or optimality gap has been certified.",
-                        "checks": checks[:-1]}
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
         return {**report, "problem_id": pid}

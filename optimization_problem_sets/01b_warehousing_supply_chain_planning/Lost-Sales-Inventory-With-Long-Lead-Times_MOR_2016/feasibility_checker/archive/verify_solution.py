@@ -189,6 +189,12 @@ def check_rule(solution, T, b, bound, lower, checks):
                 value = bound.value(n, stock)
             require(min(qs) == value, f'Binary attainment failed at state {(t, inventory, receipt)}')
             chosen = actions[qs.index(value)]
+            if solution.get('status')=='feasible':
+                # The value column certifies the Bellman lower bound; the
+                # action column is replayed independently at its own cost.
+                row=solution['state_policy_and_bellman_table'][len(expected_rows)]
+                chosen=next((a for a in actions if row['order']==encode_fraction(b*a)),None)
+                require(chosen is not None,'Order outside the binary action domain')
             rule[t, inventory, receipt] = (chosen, value)
             ties += count * int(qs.count(value) > 1)
             values.append(value)
@@ -355,7 +361,7 @@ def verify(case, solution, checks):
     H = T + 1
     require(type(solution) is dict, 'Solution must be an object')
     same(solution.get('instance_id'), name, 'solution.instance_id')
-    same(solution.get('status'), 'optimal', 'solution.status')
+    require(solution.get('status') in ('feasible','optimal'),'solution.status')
     fields = set('instance_id status objective objective_exact exact_encoding inputs indices demand_process printed_initial operating_root optimality_certificate state_policy_and_bellman_table off_table_order dimensions backward_iteration_trace forward_replay_trace policy_tree scope'.split())
     if T == 2:
         fields.add('two_period_certificate')
@@ -364,10 +370,10 @@ def verify(case, solution, checks):
         lower=bound.opening_bound(T)
         rule,_,_=check_rule(solution,T,b,bound,lower,checks)
         _,_,_,edge_sum,leaf_sum,zero_policy=replay_paths(solution,T,b,h,c,rule,checks)
-        require(edge_sum==leaf_sum==lower<=zero_policy, 'Rule fails the Bellman bound')
-        same(solution['objective'],lower,'objective',True)
-        require(F(solution['objective_exact'])==lower,'Exact objective')
-        return
+        require(edge_sum==leaf_sum and lower<=min(edge_sum,zero_policy), 'Policy cost is inconsistent')
+        same(solution['objective'],edge_sum,'objective',True)
+        require(F(solution['objective_exact'])==edge_sum,'Exact objective')
+        return edge_sum,lower
     require(set(solution) == fields, 'Unexpected or missing solution fields')
     without_prose(solution, {'exact_encoding', 'scope'}, 'solution')
     same(solution['inputs'], {'T': T, 'L': 1, 'h': h, 'c': c, 'support': [F(0), b],
@@ -429,7 +435,11 @@ def verify_documents(instance, solution_doc):
         if type(case) is dict and type(case.get('instance_id')) is str:
             report['instance_id'] = case['instance_id']
         solution = read_json(solution_doc)
-        verify(case, solution, report['checks'])
+        result=verify(case, solution, report['checks'])
+        if result is not None:
+            cost,bound=result
+            report.update(feasibility_passed=True,optimality_passed=cost==bound,
+                          objective=float(cost),objective_exact=str(cost))
         report['passed'] = True
     except (OSError, ValueError, KeyError, TypeError, ArithmeticError, IndexError, RecursionError) as error:
         report['checks'].append({'error': str(error), 'error_type': type(error).__name__})

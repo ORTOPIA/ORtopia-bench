@@ -16,7 +16,25 @@ def check(pid, instance, solution, scratch):
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
     model = json.loads(instance.read_bytes(),parse_float=Dec)
     try:
-        value = evaluate(model, decisions)
+        # An explicit asset directory is authoritative. Otherwise read the
+        # decision attachments shipped next to this submission only.
+        root = Path(os.environ.get("ORTOPIA_EMPIRICAL_DIR") or solution.parent)
+        if "attachments_base64" in packet:
+            # Decode a full set of decision files for this registered case.
+            # Never fill missing parts from previously evaluated submissions.
+            from base64 import b64decode
+            required = {f"angles-{i:02}.i32.gz" for i in range(math.ceil(len(model["lines"]) / 128))}
+            required.add("post-adjustments.json.gz")
+            files = packet["attachments_base64"]
+            if not isinstance(files, dict) or set(files) != required:
+                raise ValueError("Missing or unexpected decision attachments")
+            root = scratch / "attachments"
+            root.mkdir()
+            for name in sorted(required):
+                if not isinstance(files[name], str):
+                    raise ValueError("Expected base64 text for " + name)
+                (root / name).write_bytes(b64decode(files[name], validate=True))
+        value = evaluate(model, decisions, root)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError("Nonfinite objective")
@@ -33,11 +51,8 @@ from decimal import Decimal as Dec, getcontext, ROUND_CEILING, ROUND_FLOOR
 import gzip, os
 import numpy as np
 
-def sample(name, limit):
-    root = os.environ.get('ORTOPIA_EMPIRICAL_DIR')
-    if not root:
-        raise NotImplementedError('Supply contingency decision shards via --empirical-dir')
-    path = Path(root) / name
+def sample(root, name, limit):
+    path = root / name
     if not path.is_file() or path.is_symlink():
         raise NotImplementedError('Missing contingency decision shard ' + name)
     if path.stat().st_size > 2 * limit + 1024:
@@ -51,7 +66,7 @@ def sample(name, limit):
     except (OSError, EOFError) as exc:
         raise ValueError('Malformed decision shard ' + name) from exc
 
-def evaluate(T, S):
+def evaluate(T, S, root):
     getcontext().prec = 75
     assert type(S) is dict
     assert set(S) <= {'base_angles_1e8_rad', 'pre_and_post_active_generation_MW', 'post_angle_delta_shards', 'rows_per_shard', 'scalar_format', 'reference_index', 'frequency_drop_hz', 'controller_deviations', 'bus_voltage_pu', 'voltage_magnitudes', 'shunts', 'reactive_policy', 'derived', 'post_adjustments', 'post_adjustments_units'}
@@ -142,7 +157,7 @@ def evaluate(T, S):
     unique_angles = set()
     assert S['post_adjustments'] == 'post-adjustments.json.gz'
     assert S['post_angle_delta_shards'] == [f'angles-{p:02}.i32.gz' for p in range(math.ceil(e / 128))]
-    adjustments = json.loads(sample('post-adjustments.json.gz', 32 * 1024 ** 2))
+    adjustments = json.loads(sample(root, 'post-adjustments.json.gz', 32 * 1024 ** 2))
     assert type(adjustments) is list and all((type(x) is list for x in adjustments))
     assert len(adjustments) == e
     fixed_v = np.array(vol, float)
@@ -153,7 +168,7 @@ def evaluate(T, S):
         start = 128 * part
         assert name == f'angles-{part:02}.i32.gz' and part < len(range(0, e, 128))
         length = min(128, e - start)
-        delta = np.frombuffer(sample(name, length * n * 4), dtype='<i4').reshape(length, n).cumsum(axis=1, dtype=np.int64)
+        delta = np.frombuffer(sample(root, name, length * n * 4), dtype='<i4').reshape(length, n).cumsum(axis=1, dtype=np.int64)
         assert np.all(delta[:, 0] == 0)
         for k, shift in ([(None, np.zeros(n, dtype=np.int64))] if part == 0 else []) + list(zip(range(start, start + length), delta)):
             case_vol = fixed_v.copy()

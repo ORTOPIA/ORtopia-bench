@@ -14,7 +14,8 @@ def check(pid, instance, solution, scratch):
         return {"passed": False, "category": "format_error", "reason": "Supply a nonempty decisions object or list"}
     if not __debug__:
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
-    model = json.loads(instance.read_bytes())
+    # The candidate and the model must use the same exact decimal arithmetic.
+    model = json.loads(instance.read_bytes(), parse_float=Fraction)
     try:
         value = evaluate(model, decisions)
         score = float(value)

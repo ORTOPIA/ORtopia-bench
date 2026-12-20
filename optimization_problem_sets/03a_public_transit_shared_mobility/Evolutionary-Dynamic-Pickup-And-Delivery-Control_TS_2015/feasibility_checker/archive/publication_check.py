@@ -67,8 +67,8 @@ def verify_taxi(case,res):
     actual=Q(num,G*4**(N-1))-6;bound=Q(min(root),G*4**(N-1))-6
     if 'objective_exact' in res and Q(res['objective_exact'])!=actual:raise ValueError('physical policy expected incremental cost')
     if 'objective_value' in res and abs(float(res['objective_value'])-float(actual))>1e-8:raise ValueError('reported scalar cost')
-    if res.get('status')=='OPTIMAL' and actual!=bound:raise ValueError('Bellman alternative improves the submitted policy')
-    return dict(passed=True,objective_exact=str(actual),bellman_lower_bound=str(bound),physical_policies_replayed=end-1)
+    if actual<bound:raise ArithmeticError('Policy beats its lower bound')
+    return dict(passed=True,feasibility_passed=True,optimality_passed=actual==bound,objective=float(actual),objective_exact=str(actual),bellman_lower_bound=str(bound),physical_policies_replayed=end-1)
 
 
 def check(instance_path, solution_path):
@@ -81,7 +81,11 @@ def check(instance_path, solution_path):
         data,size=read_document(instance)
         result,_=read_document(solution,integer_output=True)
         checks=[]
-        verify(data,result,size,checks)
+        cost=verify(data,result,size,checks)
+        if cost is not None:
+            actual,bound=cost
+            return dict(passed=True,feasibility_passed=True,optimality_passed=actual==bound,
+                        objective=float(actual),objective_exact=str(actual),checks=checks)
         return dict(passed=True,instance_id=data["instance_id"],checks=checks)
     except Exception as exc:
         return dict(passed=False,error=f"{type(exc).__name__}: {exc}")

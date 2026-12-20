@@ -33,8 +33,9 @@ def _read(path):
                       parse_constant=invalid, parse_float=finite)
 
 
-def _candidate(instance, solution):
-    raw = _read(solution)
+def _candidate(instance, solution, raw=None):
+    if raw is None:
+        raw = _read(solution)
     if type(raw) is not dict:
         raise ValueError("Expected a submission object")
     digest = hashlib.sha256(instance.read_bytes()).hexdigest()
@@ -140,20 +141,26 @@ def _policy(instance, submission, candidate, raw):
             "verification_scope":"Registered policy, mathematical value evaluation and referenced decision assets."}
 
 
-def check(pid, instance, solution, scratch):
+def check(pid, instance, solution, scratch, packet=None):
     import os
     if pid != PROBLEM_ID:
         raise ValueError("Wrong problem")
-    if os.getenv("ORTOPIA_STRICT") == "1" or os.getenv("ORTOPIA_OFFICIAL_DIR"):
-        result = _registered(pid, instance, solution, scratch)
-        if result.get("state") == "unsupported_policy":
-            return {**result, "passed": None, "reason": "Official evaluator does not cover this policy"}
-        return result
     sys.path.insert(0, str(SOLVER / "methods"))
     from policy_check import public_check, Unsupported
     try:
-        row, wrapped = _candidate(instance, solution)
+        row, wrapped = _candidate(instance, solution, packet)
+        # Check what was actually submitted even when a scoring directory is
+        # available. An alternative feasible policy need not match the reference.
         report = public_check(instance, solution, row, scratch)
+        if report.get("feasible") is True:
+            report["feasibility_passed"] = True
+        use_registered = os.getenv("ORTOPIA_OFFICIAL_DIR") or os.getenv("ORTOPIA_STRICT") == "1"
+        if (use_registered and report.get("state") == "evaluation_unavailable"
+                and set(DECISIONS) <= row.keys()):
+            # A full archived evaluation can be checked separately when supplied.
+            verified = _verify(instance, solution, scratch, row, wrapped)
+            if verified.get("state") != "unsupported_policy":
+                report = dict(verified, feasibility_passed=True)
         return {**report, "problem_id": pid}
     except Unsupported as exc:
         return dict(problem_id=pid, passed=None, feasible=None, check_completed=False,

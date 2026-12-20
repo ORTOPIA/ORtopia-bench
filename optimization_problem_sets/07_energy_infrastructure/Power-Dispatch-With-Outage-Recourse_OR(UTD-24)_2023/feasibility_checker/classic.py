@@ -150,9 +150,33 @@ def check(pid, instance, solution, scratch):
     elif data.get('dispatch_formulation') == 'single_bus_sparse_outage_grid_v1' and ('outage_dispatch' in candidate or 'states' in candidate or 'variables' in candidate or ('decision_values' in candidate)) and (not ctx['name_map']):
         report = load_module(solver.with_name('outage_grid.py')).outage_check(data, candidate)
     elif 'outages' in data:
-        generator = load_module(pr / 'generator.py', 'p0210_candidate_model')
-        if not callable(getattr(generator, 'solve_generated', None)):
-            generator = generator._load_component('generator.py', 'p0210_candidate_model_body')
+        # The published outage examples use a different model from the fixed
+        # three-generator example. Rebuild that model without calling a solver.
+        def contingency_model():
+            outage = data['outages']
+            responder = data['responder']
+            units = range(len(data['upper']))
+            model = gp.Model("single_bus_recourse")
+            base = model.addVars(units, ub=dict(enumerate(data['upper'])), name="base")
+            output = model.addVars(outage, units,
+                                   ub={(j,i): data['upper'][i] for j in outage for i in units},
+                                   name="contingency")
+            response = model.addVars(outage, lb=-gp.GRB.INFINITY, name="response")
+            shortage = model.addVars(outage, name="shortage")
+            model.addConstr(base.sum() == data['demand'])
+            for j in outage:
+                model.addConstr(output[j,j] == 0)
+                model.addConstr(output[j,responder] == base[responder] + response[j])
+                model.addConstr(output.sum(j, '*') + shortage[j] == data['demand'])
+                for i in units:
+                    if i not in (j, responder):
+                        model.addConstr(output[j,i] == base[i])
+            fuel = gp.quicksum(data['quadratic'][i]*base[i]*base[i] + data['linear'][i]*base[i]
+                               for i in units)
+            loss = gp.quicksum(data['shortage_quadratic']*shortage[j]*shortage[j] +
+                               data['shortage_linear']*shortage[j] for j in outage)
+            model.setObjective(fuel + loss/len(outage))
+            return model
         if not any((k in candidate for k in ('variables', 'decision_values', 'primal_values'))):
             n = len(data['upper'])
             if len(candidate['base']) != n or len(candidate['states']) != len(data['outages']):
@@ -169,7 +193,7 @@ def check(pid, instance, solution, scratch):
                 values[f'response[{j}]'] = state['delta']
                 values[f'shortage[{j}]'] = state['shortage']
             candidate = {'decision_values': values}
-        report = generic.audit_capture(ctx, lambda: generator.solve_generated(data), candidate)
+        report = generic.audit_capture(ctx, contingency_model, candidate)
     else:
         ctx['candidate'] = candidate
         if gp is None:

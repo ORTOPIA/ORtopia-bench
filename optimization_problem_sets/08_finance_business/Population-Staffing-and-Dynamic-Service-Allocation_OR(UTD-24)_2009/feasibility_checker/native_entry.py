@@ -1,4 +1,5 @@
 """Check IV-04 explicit dispatch certificates with the published replay engine."""
+
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,18 +10,26 @@ from types import FunctionType
 
 # The release omits the original search archives. Retain only the authenticated
 # source and baseline fingerprints and the prior elapsed time used in verify_case.
-_HISTORY = {'small_01': {'policy_sha256': '08faa5dc47b67b18bc27334510668cbcc3ff779da2cdb31504441778c7e37f20',
-              'verification_sha256': 'efd528fcee0b39abdb6eab7baa83cdcbad0fbdb865c939430cc95c7a100dae41',
-              'baseline_sha256': '6109404425546c6a5d1eba2171d56b656cd52ff06fb4ed64abb381cae0814528',
-              'seconds': 12.924017799993635},
- 'medium_01': {'policy_sha256': '67d1fb9a77b8b5b07fefc13445971956307771922ab6c760503663c788ab9221',
-               'verification_sha256': 'a37fa543013ab435c7c51a06ddaa76d625cbdef0425a437694d4c15c1e237302',
-               'baseline_sha256': '0099bf84a36e73082a2a86c6011be80a5398f0079f75710c4d87bf064ab4226e',
-               'seconds': 8.489016100013941},
- 'large_01': {'policy_sha256': '9a11505d67bcf69e465604d489eb749d2c7627627bc4e6a9569fd15eb0c2810b',
-              'verification_sha256': 'dbc4b39cd65bb177b50d0da3e0734d79a3a9fbc32929e7a2b07af02067f890c2',
-              'baseline_sha256': '195ad3fcbc9fdd238d927b56dc108901650d19eb4892773444c48bb77622bdf8',
-              'seconds': 1185.8143593028472}}
+_HISTORY = {
+    "small_01": {
+        "policy_sha256": "08faa5dc47b67b18bc27334510668cbcc3ff779da2cdb31504441778c7e37f20",
+        "verification_sha256": "efd528fcee0b39abdb6eab7baa83cdcbad0fbdb865c939430cc95c7a100dae41",
+        "baseline_sha256": "6109404425546c6a5d1eba2171d56b656cd52ff06fb4ed64abb381cae0814528",
+        "seconds": 12.924017799993635,
+    },
+    "medium_01": {
+        "policy_sha256": "67d1fb9a77b8b5b07fefc13445971956307771922ab6c760503663c788ab9221",
+        "verification_sha256": "a37fa543013ab435c7c51a06ddaa76d625cbdef0425a437694d4c15c1e237302",
+        "baseline_sha256": "0099bf84a36e73082a2a86c6011be80a5398f0079f75710c4d87bf064ab4226e",
+        "seconds": 8.489016100013941,
+    },
+    "large_01": {
+        "policy_sha256": "9a11505d67bcf69e465604d489eb749d2c7627627bc4e6a9569fd15eb0c2810b",
+        "verification_sha256": "dbc4b39cd65bb177b50d0da3e0734d79a3a9fbc32929e7a2b07af02067f890c2",
+        "baseline_sha256": "195ad3fcbc9fdd238d927b56dc108901650d19eb4892773444c48bb77622bdf8",
+        "seconds": 1185.8143593028472,
+    },
+}
 
 
 def _replay(engine, package, entry, root, instance):
@@ -35,12 +44,16 @@ def _replay(engine, package, entry, root, instance):
     policy = {key: baseline[key] for key in ("staffing", "priority")}
     bounds = submitted["source_bounds"]
     record = json.dumps([policy, bounds], sort_keys=True, separators=(",", ":"), allow_nan=False)
-    package.check(sha256(record.encode()).hexdigest() == frozen["baseline_sha256"],
-                  "Historical baseline or deterministic bounds mismatch")
+    package.check(
+        sha256(record.encode()).hexdigest() == frozen["baseline_sha256"],
+        "Historical baseline or deterministic bounds mismatch",
+    )
     historical = {
         "policy": policy,
-        "search": {"training_seeds": seed_sequence(instance, "training", 10),
-                   "selection_seeds": seed_sequence(instance, "selection", 24)},
+        "search": {
+            "training_seeds": seed_sequence(instance, "training", 10),
+            "selection_seeds": seed_sequence(instance, "selection", 24),
+        },
         "evaluation": {"seeds": seed_sequence(instance, "heldout", 384)},
     }
     records = {
@@ -62,7 +75,9 @@ def _replay(engine, package, entry, root, instance):
 
     # Give the original verifier a local view of the omitted reference files.
     # Candidate files always go through the original readers and byte hashes.
-    verify_case = FunctionType(engine.verify_case.__code__, dict(vars(engine), read=read, digest=digest))
+    verify_case = FunctionType(
+        engine.verify_case.__code__, dict(vars(engine), read=read, digest=digest)
+    )
     programs = {name: package.sha(package.ENGINE / name) for name in engine.PROGRAMS}
     return verify_case(root, source, entry, programs)
 
@@ -70,6 +85,7 @@ def _replay(engine, package, entry, root, instance):
 def check(pid, instance: Path, solution: Path, scratch: Path):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solver_code"))
     import package_io as package
+
     package.environment()
     import summarize_explicit as engine
 
@@ -77,11 +93,39 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
     fingerprint = package.sha(instance)
     entry = next((r for r in official["instances"] if r["sha256"] == fingerprint), None)
     if entry is None or entry["id"] not in _HISTORY:
-        return {"passed": None, "reason": "No authenticated historical baseline for this input. Use small_01, medium_01 or large_01."}
+        return {
+            "passed": None,
+            "reason": "No authenticated historical baseline for this input. Use small_01, medium_01 or large_01.",
+        }
     candidate = package.read(solution)
     if not isinstance(candidate, dict) or "heldout" not in candidate:
-        return {"passed": None, "category": "missing_certificate",
-                "reason": "IV-04 requires a complete explicit policy certificate; bounds alone cannot be checked"}
+        return {
+            "passed": None,
+            "category": "missing_certificate",
+            "reason": "IV-04 requires a complete explicit policy certificate; bounds alone cannot be checked",
+        }
+    # A single-file solver may carry the five binary/text attachments in its JSON.
+    # Reconstruct only the fixed release filenames inside the private scratch area.
+    if "attachments_base64" in candidate:
+        from base64 import b64decode
+        import binascii
+
+        payload = candidate.pop("attachments_base64")
+        required = {"policy.npz", "policy_meta.json", "dispatch_matrix.npz", "audit.json", "runtime.json"}
+        if not isinstance(payload, dict) or set(payload) != required:
+            return {"passed": False, "reason": "Expected the five IV-04 certificate attachments"}
+        bundled = scratch / "bundled"
+        bundled.mkdir()
+        try:
+            for name in sorted(required):
+                if not isinstance(payload[name], str):
+                    raise ValueError("Expected base64 text")
+                (bundled / name).write_bytes(b64decode(payload[name], validate=True))
+            solution = bundled / "solution.json"
+            data = json.dumps(candidate, ensure_ascii=False, allow_nan=False, indent=2).encode("utf-8")
+            (bundled / "solution.json").write_bytes(data)
+        except (binascii.Error, TypeError, ValueError) as exc:
+            return {"passed": False, "reason": f"Invalid IV-04 attachment: {exc}"}
     files = {name: solution.parent / name for name in engine.CASE_FILES}
     files.update({"instance.json": instance, "solution.json": solution})
     missing = [name for name, path in files.items() if not path.is_file()]
@@ -95,6 +139,15 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
     try:
         result = _replay(engine, package, entry, scratch, package.read(folder / "instance.json"))
     except (ValueError, KeyError, TypeError, IndexError, ArithmeticError, AssertionError) as error:
-        return {"passed": False, "reason": str(error)[:600]}
-    return {"passed": True, "verification": result}
-
+        return {
+            "passed": False,
+            "feasibility_passed": None,
+            "optimality_passed": None,
+            "reason": str(error)[:600],
+        }
+    return {
+        "passed": True,
+        "verification": result,
+        "feasibility_passed": True,
+        "optimality_passed": None,
+    }

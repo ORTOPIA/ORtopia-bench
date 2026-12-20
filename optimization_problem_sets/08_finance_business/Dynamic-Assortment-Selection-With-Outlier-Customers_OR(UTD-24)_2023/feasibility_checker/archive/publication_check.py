@@ -13,19 +13,25 @@ def check(instance_path,solution_path):
         policy=s['policy']
         chosen=policy['offers_all_periods_zero_based']
         if policy.get('uses_public_fields')!=['revenue_thousandths','K']:return False
-        if not isinstance(chosen,list) or len(chosen)!=k or any(type(j)!=int for j in chosen):return False
+        if not isinstance(chosen,list) or len(chosen)>k or any(type(j)!=int for j in chosen):return False
         S=tuple(sorted(chosen))
-        if S!=tuple(sorted(sorted(range(n),key=lambda j:(-r[j],j))[:k])):return False
+        if len(set(S)) != len(S) or any(j < 0 or j >= n for j in S):return False
         if not (0<k<n and d['T']>0 and len(r)==n and 0<=d['epsilon_hundredths']<=d['epsilon_upper_hundredths']<100):return False
-        # R(S) lies in [lower,upper] for every member of the utility box.
-        # At that revenue, every selected v_i(r_i-R) is positive, and exceeds
-        # each unselected term (the worst exchange gap is at lower).
-        # Hence no subset of size <= K can improve the fractional objective.
-        lo,hi=F(11,20),F(19,20)
-        pmin=min(r[j] for j in S);pmax=max(r[j] for j in S)
-        other=max(r[j] for j in range(n) if j not in S)
-        lower=pmin*k*lo/(1+k*lo);upper=pmax*k*hi/(1+k*hi)
-        if pmin<=upper or lo*(pmin-lower)<=hi*(other-lower):return False
-        return F(str(s['objective_value']))==0
+        # A constant offer is feasible independently of its regret. Only
+        # certify zero regret if the public interval bounds prove dominance.
+        certified = False
+        if len(S) == k:
+            lo,hi=F(11,20),F(19,20)
+            pmin=min(r[j] for j in S);pmax=max(r[j] for j in S)
+            other=max(r[j] for j in range(n) if j not in S)
+            lower=pmin*k*lo/(1+k*lo);upper=pmax*k*hi/(1+k*hi)
+            certified = pmin > upper and lo*(pmin-lower) > hi*(other-lower)
+        if certified:
+            return dict(passed=True, feasibility_passed=True, value=0, optimality_passed=True,
+                        optimality_checked=True, optimality_scope="uniform_dominance")
+        claim = any(s.get(key) is not None for key in ("objective", "objective_value", "value"))
+        return dict(passed=None if claim else True, feasibility_passed=True,
+                    objective_verified=False, optimality_passed=None,
+                    category="objective_unavailable", reason="Valid offer. Utilities are required to evaluate this policy.")
     except (AssertionError,KeyError,TypeError,ValueError,IndexError,ArithmeticError,OSError,AttributeError):
         return False

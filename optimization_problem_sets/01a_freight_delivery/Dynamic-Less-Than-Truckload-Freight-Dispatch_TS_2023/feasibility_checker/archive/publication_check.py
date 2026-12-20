@@ -53,15 +53,19 @@ def verify_calendar(data,res):
     for e,gain in enumerate(benefits):
         feasible=(ids&(1<<e))!=0;chosen=selected==e
         if (chosen&~feasible).any():raise ValueError('dispatch of absent freight')
-        if (daily[-1][feasible] < rewards[feasible]+gain+head-tol).any():raise ValueError('final dispatch inequality')
+        # Unchosen actions enter the optimal bound, not the physical dispatch.
         opt[feasible]=np.maximum(opt[feasible],rewards[feasible]+gain);selected_r[chosen]+=gain
-    if (daily[-1]<rewards+head-tol).any() or np.max(abs(daily[-1]-selected_r-head))>tol or not np.array_equal(selected_r,opt):raise ValueError('suboptimal or inconsistent inventory policy')
+    if np.max(abs(daily[-1]-selected_r-head))>tol:raise ValueError('inconsistent inventory policy')
     # Exact recurrence over the regenerative cycle, including the observed first arrival.
-    g=F(1,2);L=len(ids);prior=g**(T-1)*F(int(opt.sum()),L)/(1-g**T)
-    root=g**(T-1)*F(int(opt[1::2].sum()),L//2)+g**T*prior
+    g=F(1,2);L=len(ids)
+    def initial(reward):
+        prior=g**(T-1)*F(int(reward.sum()),L)/(1-g**T)
+        return g**(T-1)*F(int(reward[1::2].sum()),L//2)+g**T*prior
+    root=initial(selected_r)
+    optimum=initial(opt)
     if F(dec['exact_initial_value'])!=root or abs(float(root)-daily[0][1])>tol:raise ValueError('observed initial value differs')
     if 'objective_value' in res and (not math.isfinite(float(res['objective_value'])) or abs(float(root)-float(res['objective_value']))>tol):raise ValueError('reported objective differs')
-    return {'passed':True,'objective':float(root),'exact_initial_value':str(root),'states':len(vals),'bellman_rows':len(vals)+S*(L//2)}
+    return {'passed':True,'feasibility_passed':True,'optimality_passed':root==optimum,'objective':float(root),'exact_initial_value':str(root),'states':len(vals),'bellman_rows':len(vals)+S*(L//2)}
 
 
 def check(instance_path, solution_path):
@@ -81,19 +85,25 @@ def check(instance_path, solution_path):
             raise ValueError("Expected exactly one decision and value for every reachable state")
         gamma = Fraction(data["gamma"])
         if not 0 < gamma < 1: raise ValueError("Discount factor outside the contraction domain")
+        all_greedy=True
         for row in rows:
             st=state(row["day"],row["inventory"])
             choice=row["chosen_plan"]
             if type(choice) is not int or not 0 <= choice < len(supplied[st[0]]): raise ValueError("Invalid plan")
             selected=supplied[st[0]][choice]
             q={a:r+gamma*sum(p*values[s] for s,p in transitions.items()) for a,(r,transitions) in graph[st].items()}
-            if selected not in q or q[selected]!=values[st] or values[st]!=max(q.values()):
-                raise ValueError("Dispatch policy does not attain the Bellman maximum")
+            if selected not in q or q[selected]!=values[st]:
+                raise ValueError("Dispatch policy value is inconsistent with its selected transition")
+            all_greedy &= values[st]==max(q.values())
         root=state(0,data["initial_observed"])
         initial=values[root]
         if "exact_initial_value" in report["variables"] and Fraction(report["variables"]["exact_initial_value"]) != initial:
             raise ValueError("Incorrect exact initial value")
-        return {"passed":True,"exact_initial_value":str(initial),"states":len(graph)}
+        valid_report = "objective_value" not in report or abs(Fraction(report["objective_value"])-initial)<=Fraction(1,10**8)
+        # A non-greedy unreachable state need not lower the initial return.
+        return dict(passed=valid_report, feasibility_passed=True, optimality_passed=True if all_greedy else None,
+                    objective=float(initial), exact_initial_value=str(initial), states=len(graph),
+                    issues=[] if valid_report else ["Incorrect initial value"])
     if report["status"] != "OPTIMAL" or report["solver_metadata"]["raw_status"] != 2 or report["solver_metadata"]["instance_sha256"] != hashlib.sha256(inp.read_bytes()).hexdigest():
         raise ValueError("Expected a bound native optimum for this input")
     return {"passed": True, **verify(inp, sol)}

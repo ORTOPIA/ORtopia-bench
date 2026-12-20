@@ -25,7 +25,9 @@ def check(pid, instance, solution, scratch):
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
     return {"passed": True, "category": "verified", "scope": "empirical primal constraints",
-            "optimality_checked": False, "value": score}
+            "optimality_checked": False, "value": score,
+            "feasibility_passed": True,
+            "objective_kind": "policy_lower_bound", "objective_verified": False}
 
 
 from fractions import Fraction as F

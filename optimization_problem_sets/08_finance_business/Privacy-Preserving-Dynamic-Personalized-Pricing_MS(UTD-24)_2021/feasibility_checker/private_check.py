@@ -55,6 +55,7 @@ def check(d, a, sol, instance, scratch, fresh):
             return dict(passed=None, objective=None, category="judge_error",
                         reason="The private raw covariance release or fitted likelihood could not be certified.")
         return score(reward, "realized_path_revenue", objective_sense="max", mode=int(m.item()))
+    require(set(sol) == {f"depth_{i}" for i in range(6)}, "Expected exactly six elimination arrays")
     if "unknown_theta_ticks" in d:
         return None
     import private498_math as math

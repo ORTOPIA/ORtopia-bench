@@ -65,17 +65,18 @@ def check_deployment_ring(data,submission):
         high_ticks+=-(-top.numerator*scale//top.denominator)
     low,high=F(low_ticks,scale),F(high_ticks,scale)
     status=submission.get('status','feasible')
-    if status not in ('feasible','globally_optimal_charger_plan') or status=='globally_optimal_charger_plan' and not optimal:raise ValueError('suboptimal integer deployment')
+    if status not in ('feasible','globally_optimal_charger_plan'):raise ValueError('Unknown deployment status')
     if 'objective' in submission:
         a,b=map(F,(submission['objective']['lower'],submission['objective']['upper']))
         if not a<=low<=high<=b or b-a>F(1,10**12):raise ValueError('deployment objective enclosure')
-    return dict(passed=True,optimal_integer_plan=optimal,sites=n,reachable_OD_paths=n)
+    return dict(passed=True,feasibility_passed=True,optimality_passed=optimal,
+                verified_objective_interval=[str(low),str(high)],optimal_integer_plan=optimal,sites=n,reachable_OD_paths=n)
 def check(instance_path,solution_path):
     d=json.loads(Path(instance_path).read_bytes())
     s=json.loads(Path(solution_path).read_bytes())
     if d.get('layout')=='two_link_route_ring':return check_deployment_ring(d,s)
     n=len(d['directed_nodes'])
-    if (s['instance_id']!=d['metadata']['instance_id'] or s['status']!='globally_optimal_charger_plan'
+    if (s['instance_id']!=d['metadata']['instance_id'] or s['status'] not in ('feasible','globally_optimal_charger_plan')
             or d['classes']!=['EV','gasoline'] or any(node!=idx for idx,node in enumerate(d['directed_nodes']))
             or d['max_chargers']!=2 or len(d['paths'])!=n or any(path!=[j,(j+1)%n,(j+2)%n] for j,path in enumerate(d['paths']))
             or len(s['station_open'])!=n or any(u!=1 for u in s['station_open']) or len(s['chargers'])!=n):
@@ -98,6 +99,7 @@ def check(instance_path,solution_path):
             raise ValueError('Incorrect site chance or vehicle class flow')
     big=n>=250000
     lo=hi=0 if big else F(0)
+    optimal=True
     for k,u in enumerate(s['chargers']):
         assert type(u) is int and 1<=u<=2
         load=arrivals[k];rate=d['station_service_rates'][k];assert 0<load<rate
@@ -110,7 +112,7 @@ def check(instance_path,solution_path):
             pbusy=busy/(sum(offered**j/factorial(j) for j in range(count))+busy)
             sojourn.append(F(1,rate)+pbusy/(count*rate-load))
         opt=[(j+1)*d['charger_costs'][k]+d['value_of_time']*load*delay for j,delay in enumerate(sojourn)]
-        assert opt[u-1]==min(opt)
+        optimal &= opt[u-1]==min(opt)
         fee=F(3*d['free_flow_minutes'][k],20*d['link_capacities'][k]**4)
         t=d['free_flow_minutes'][k]+fee*flows[k]**4+6*fee*d['taylor_centers'][k]**2*flows[k]
         if s['link_times'][k]!=str(t) or s['station_cost_options'][k]!=list(map(str,opt)) or s['waits'][k]!=str(sojourn[u-1]):
@@ -134,4 +136,5 @@ def check(instance_path,solution_path):
     a,b=F(s['objective']['lower']),F(s['objective']['upper'])
     if not (a<=lo<=hi<=b and b-a<=F(1,10**12)):
         raise ValueError('Incorrect objective enclosure')
-    return {'passed':True,'optimal_integer_plan':True,'objective':s['objective']}
+    return dict(passed=True,feasibility_passed=True,optimality_passed=optimal,optimal_integer_plan=optimal,
+                verified_objective_interval=[str(F(lo*10**25//1,10**25)),str(F(-(-hi*10**25//1),10**25))])

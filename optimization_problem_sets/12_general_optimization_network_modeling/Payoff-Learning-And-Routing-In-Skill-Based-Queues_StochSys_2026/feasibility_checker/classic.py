@@ -36,26 +36,22 @@ def check(pid,instance,solution,scratch):
         copytree(HERE/'archive',target,dirs_exist_ok=True)
     sys.path.insert(0,str(target))
     import publication_check
-    if 'status' not in submitted:
-        submitted.setdefault('instance_id',case)
-        small=case=='small_01'
-        submitted['status']='optimal_long_run_rate'
-        if small:
-            import inspect54
-            proof=inspect54.independently(data)
-            policy=submitted['attaining_admissible_online_policy']
-            x=proof['optimal_flow']
-            n=data['I']
-            loads=[sum(x[j::n]) for j in range(n)]
-            queue=[str(sum(Fraction(x[i*n+j],data['mu'][j]-loads[j]) for j in range(n))) for i in range(n)]
-            trace=policy['time_40_sample']
-            if (policy['constraint_7_limit_by_type']!=queue or policy['true_payoffs_hidden_from_policy'] is not True
-                    or sum(trace['completions'])<=0 or trace['completed_learning_level']<2
-                    or any(v>k for v,k in zip(trace['payoff'],trace['completions'],strict=True))
-                    or any(not 0<=sum(trace['completions'][i*n:(i+1)*n])<=trace['arrivals'][i] for i in range(n))
-                    or any(not a-b==q>=0 for a,b,q in zip(trace['first_assignments'],trace['completions'],trace['in_system'],strict=True))):
-                return dict(passed=False,reason='Queue or admissibility evidence differs')
-            submitted.setdefault('limiting_route_flows',x)
+    if 'server_profile' not in data and 'attaining_admissible_online_policy' in submitted:
+        # Identify the submitted allocation using its queue limits or explicit flows.
+        # Do not substitute the maximizer when a flow vector is absent.
+        from empirical import verify
+        policy = submitted['attaining_admissible_online_policy']
+        trace = policy['time_40_sample']
+        if sum(trace['completions']) <= 0 or trace['completed_learning_level'] < 2:
+            return dict(passed=False, reason='Missing service or learning evidence')
+        try:
+            value, optimal = verify(data, submitted)
+        except NotImplementedError as exc:
+            return dict(passed=None, reason=str(exc))
+        except (AssertionError, KeyError, TypeError, ValueError, ArithmeticError):
+            return dict(passed=False, reason='Queue or admissibility evidence differs')
+        return dict(passed=True, feasibility_passed=True, value=float(value),
+                    optimality_checked=True, optimality_passed=optimal, optimality_scope='fluid_allocation')
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)

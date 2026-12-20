@@ -377,17 +377,18 @@ def replay_policy(case, solution, winning, baseline):
         costs = {j: p['cost'] for j, p in plans.items()}
         total = sum(costs.values())
         fields(record, {'h': i + 1, 'weight': weight, 'vehicle_costs': costs, 'fleet_cost': total}, f'policy type {i + 1}')
-        require(not weight or total == lower, 'Submitted branch policy misses its independent minimum')
+        require(not weight or total >= lower, 'Submitted branch beats its independent minimum')
         expected += weight * total
         branch_costs.append(total)
-    require(expected - baseline == value, 'Submitted common dispatch and recourse fail to attain the global bound')
+    require(expected - baseline >= value, 'Submitted policy beats its independent lower bound')
     return expected, branch_costs
 
 
 def verify_case(case, solution, checks):
     data, weights = case.data, case.weights
     baseline = sum(case.baseline.values())
-    fields(solution, {'status': 'optimal', 'objective': 'Final line of (15), expected terminal fleet cost less the known baseline.', 'probabilities': {'1': [1], '2': weights}, 'historical_counts': data['historical_counts'], 'alpha': case.alpha, 'baseline_costs': case.baseline, 'subtracted_baseline_sum': baseline, 'initial_pre_insertion_states': case.initial, 'score_columns': COLUMNS, 'formula_sources': data['formula_sources'], 'scale_provenance': data['scale_provenance']}, 'solution')
+    require(solution['status'] in ('optimal','feasible'), 'Unknown submission status')
+    fields(solution, {'objective': 'Final line of (15), expected terminal fleet cost less the known baseline.', 'probabilities': {'1': [1], '2': weights}, 'historical_counts': data['historical_counts'], 'alpha': case.alpha, 'baseline_costs': case.baseline, 'subtracted_baseline_sum': baseline, 'initial_pre_insertion_states': case.initial, 'score_columns': COLUMNS, 'formula_sources': data['formula_sources'], 'scale_provenance': data['scale_provenance']}, 'solution')
     fields(solution['clock_contract'], {'current_decision_clock': case.now, 'recorded_next_event_clock': case.recorded, 'legacy_recorded_next_event_field': 'execution.arrival_clock.predicted', 'tau': case.tau, 'forecast_insertion_clock': case.forecast, 'historical_interval_ids': case.bins, 'units': case.op['units'], 'rule': 'Each prediction and its pickup waiting reference start at its own physical route origin.'}, 'clock contract')
     checks.append(f'Current clock {case.now}, recorded observation {case.recorded}, tau {case.tau}, forecast {case.forecast}, forecast bin {case.bins["2"]}. OD counts {data["historical_counts"]} give weights {[str(w) for w in weights]}.')
     checks.append(f'F={case.fleet}, H={case.h}, old lengths={list(case.lengths.values())}, alpha={case.alpha}, baseline={baseline}, speeds={[str(case.speed[j]) for j in case.vehicles]} in {case.op["units"]["length"]}/minute. Checked {case.matrix_entries} matrix scalars, initial labeled routes, load and time aliases.')
@@ -444,8 +445,8 @@ def verify_case(case, solution, checks):
     require(len(current_keys) == a0 and k <= count_bound and min_separation is not None and min_separation > 0, 'Current coverage, record bound or forecast separation failed')
     best = min(item[0] for item in summaries)
     winners = [item for item in summaries if item[0] == best]
-    selected = next((w for w in winners if tuple(solution['apply_current_action']) == w[1]), None)
-    require(selected is not None, 'Applied dispatch misses the independent optimal value')
+    selected = next((w for w in summaries if tuple(solution['apply_current_action']) == w[1]), None)
+    require(selected is not None, 'Applied dispatch is not among the admissible actions')
     expected, branch_costs = replay_policy(case, solution, selected, baseline)
     attained = expected - baseline
     fields(solution, {'objective_value': attained, 'capacity': {'seats_by_vehicle': case.seats, 'largest_load_over_candidates': peak, 'overloaded_candidates': 0}}, 'optimum')
@@ -457,6 +458,8 @@ def verify_case(case, solution, checks):
     checks.append(f'M={f * (2 + h)}, current insertions={a0}, future insertions={future_total}, K={k}, no-completion bound={count_bound}, policies={policy_total}, fleet route rows={route_rows}. Historical draft K ceiling={draft_k}, measured excess={max(0, k - draft_k)}. No accepted PSO iteration schedule was supplied.')
     checks.append(f'Checked all {a0 * h} conditional branch minima by prefix DP and all ordered scores by labeled traversal. Peak load={peak}, seats={list(case.seats.values())}, minimum forecast-to-completion separation={min_separation} minute.')
     checks.append(f'Common dispatch={selected[1]}, terminal costs={[str(v) for v in branch_costs]}, expected terminal cost={expected}, global lower bound={best}, replayed upper bound={attained}, gap={attained - best}, optimal current actions={len(winners)}, optimal policies={sum(item[3] for item in winners)}.')
+
+    return attained,best
 
 
 def verify_line(data,sol):
@@ -503,8 +506,10 @@ def verify_line(data,sol):
                 totals[current]+=w*min(values)
     objectives=[Q(s,weight_total*unit) for s in totals]
     require([Q(v) for v in sol['current_assignment_expected_values']]==objectives,'Each possible first choice')
-    require(Q(sol['objective_value'])==Q(submitted,weight_total*unit)==min(objectives),'Optimal contingent plan and exact expected passenger cost')
-    return dict(passed=True,objective_exact=str(min(objectives)),physical_stop_transitions=4*(n*m+1),
+    actual=Q(submitted,weight_total*unit)
+    require(Q(sol['objective_value'])==actual>=min(objectives),'Incorrect expected passenger cost')
+    return dict(passed=True,feasibility_passed=True,optimality_passed=actual==min(objectives),
+                objective=float(actual),objective_exact=str(actual),physical_stop_transitions=4*(n*m+1),
                 observed_od_branches=n*m,both_initial_assignments_checked=True)
 
 
@@ -516,5 +521,6 @@ def check_pair(instance,solution_file):
     digest=hashlib.sha256(raw).hexdigest()
     fields(solution,{'instance_id':data['instance_id'],'tier':data['tier'],'input_sha256':digest},'solution identity')
     if data.get('source_family')=='two_stage_line_origin_destination':return verify_line(data,solution)
-    verify_case(Case(data),solution,checks)
-    return dict(passed=True,instance_id=data['instance_id'],checks=checks)
+    actual,lower=verify_case(Case(data),solution,checks)
+    return dict(passed=True,feasibility_passed=True,optimality_passed=actual==lower,
+                objective=float(actual),objective_exact=str(actual),instance_id=data['instance_id'],checks=checks)

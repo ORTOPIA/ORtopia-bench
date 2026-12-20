@@ -100,6 +100,215 @@ def arrays(instance, scratch, expected):
     return source
 
 
+# Only use senses documented for this particular tier. A paper may use
+# opposite directions on the empirical and synthetic data.
+PUBLISHED_SENSES = {'small': 'min', 'medium': 'min', 'large': 'min', 'real': 'min'}
+
+
+def _number(x):
+    """Read numeric values returned by mathematical verifiers, including rationals."""
+    from fractions import Fraction
+    import re
+    try:
+        if hasattr(x, "item") and getattr(x, "ndim", None) == 0:
+            x = x.item()
+        if type(x) is int:
+            return x
+        if type(x) is float:
+            return x if math.isfinite(x) else None
+        if isinstance(x, dict) and set(x) == {"numerator", "denominator"}:
+            n, d = x["numerator"], x["denominator"]
+            if type(n) is not int or type(d) is not int:
+                return None
+            q = Fraction(n, d)
+        elif isinstance(x, str) and len(x) <= 200:
+            if not re.fullmatch(r"[+-]?(?:\d+/[1-9]\d*|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d{1,3})?)", x.strip()):
+                return None
+            q = Fraction(x)
+        else:
+            return None
+        if q.denominator == 1:
+            return q.numerator
+        out = float(q)
+        return out if math.isfinite(out) else None
+    except (ValueError, ArithmeticError):
+        return None
+
+
+def _consistent(a, b):
+    if type(a) is type(b) is int:
+        return a == b
+    try:
+        return abs(a - b) <= 1e-3 and math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-6)
+    except OverflowError:
+        return False
+
+
+def validate_submission(packet, cases, tier, info, state):
+    """Check metadata, never using a submission to select the model or objective."""
+    labels = {str(info[key]) for key in ("id", "instance_id", "case", "case_id")
+              if type(info.get(key)) in (str, int)}
+    if tier:
+        labels.add(cases[tier][0])
+    for key in ("case", "case_id", "instance_id"):
+        if key in packet and labels and (type(packet[key]) not in (str, int)
+                                        or str(packet[key]) not in labels):
+            state["instance_matched"] = False
+            raise SubmissionError(f"Wrong {key} for the selected instance")
+    chosen = tier or info.get("scale") or info.get("tier")
+    for key in ("scale", "tier"):
+        if key in packet and chosen and packet[key] != chosen:
+            state["instance_matched"] = False
+            raise SubmissionError(f"Wrong {key} for the selected input")
+    state["instance_matched"] = True if tier else None
+    if "status" in packet:
+        status = packet["status"]
+        if isinstance(status, str):
+            status = status.lower()
+        allowed = {"optimal", "feasible", "reference", "candidate", "verified", "incumbent",
+                   "feasible_not_proven_optimal", "feasible_heuristic", "time_limit_feasible",
+                   "time_limit", "completed", "exact_optimal", "certified_global_interval",
+                   "analytic_global_optimum_certified", "analytic_fixed_band_profit_global_optimum"}
+        if not tier and state["problem_id"] == "P0491":
+            allowed.add("conflicting_printed_no_sale_dynamics")
+        if not tier and state["problem_id"] == "P0172":
+            allowed.update(("2", 2))
+        if type(status) not in (str, int) or status not in allowed:
+            raise SubmissionError("Invalid status for a submitted decision")
+    if packet.get("no_decisions") is True:
+        raise SubmissionError("Expected a decision, not a no_decisions record")
+    direction = PUBLISHED_SENSES.get(tier)
+    if not direction:
+        for key in ("objective_sense", "sense", "direction"):
+            if info.get(key) in ("min", "max", "pathwise_vector"):
+                direction = info[key]
+                break
+    declared = [packet[key] for key in ("sense", "objective_sense", "direction") if key in packet]
+    if declared and (declared[0] not in ("min", "max", "pathwise_vector")
+                     or any(v != declared[0] for v in declared)
+                     or (direction and declared[0] != direction)):
+        raise SubmissionError("Invalid or conflicting objective sense")
+    exact = _number(packet.get("objective_exact"))
+    if exact is not None:
+        for key in ("objective_value", "value", "objective"):
+            scalar = _number(packet.get(key))
+            if scalar is not None and not _consistent(scalar, exact):
+                raise SubmissionError("Conflicting objective_exact and " + key)
+    # Optional duplicate scalar fields must agree. Preserve non-scalar model payloads.
+    if "objective" in packet and ("objective_value" in packet or "value" in packet):
+        a = _number(packet["objective"])
+        b = _number(packet.get("objective_value", packet.get("value")))
+        if a is None or b is None or not _consistent(a, b):
+            raise SubmissionError("Conflicting objective fields")
+    return direction
+
+
+def measured_objective(report):
+    """Read only verifier-owned results. Do not walk arbitrary diagnostics or decisions."""
+    kind = str(report.get("objective_kind", "")).lower()
+    if (report.get("objective_verified") is False or report.get("objective_checked") is False
+            or "bound" in kind or report.get("bound_type") or report.get("model_conflict")
+            or report.get("check_completed") is False or report.get("official_replay") is False
+            or report.get("category") == "model_conflict"):
+        return None
+    for name in ("objective_recomputed", "recomputed_objective", "objective_original",
+                 "original_objective", "objective_exact", "exact_objective",
+                 "exact_policy_value", "objective", "value", "objective_value",
+                 "details.checks.objective_recomputed", "details.objective_recomputed",
+                 "details.recomputed_objective", "details.original_objective_recomputed",
+                 "details.details.objective_recomputed", "details.objective",
+                 "details.details.business_replay.objective_recomputed",
+                 "details.objective_forward_evaluation", "submitted_profit", "policy_reward"):
+        item = report
+        for part in name.split("."):
+            item = item.get(part) if isinstance(item, dict) else None
+        value = _number(item)
+        if value is not None:
+            return value
+    return None
+
+
+def separate_verdict(report, packet, direction, pid):
+    category = report.get("category") or report.get("state")
+    accepted = report["passed"]
+    detail = report.get("reason") or report.get("error") or ""
+    if "feasibility_passed" not in report:
+        if accepted is True:
+            report["feasibility_passed"] = True
+        elif accepted is False and (category in ("infeasible", "constraint_violation")
+                or detail in ("Feasibility checks failed", "A mathematical constraint failed",
+                              "constraint violation", "Generated constraints failed")
+                or str(detail).startswith(("Ramp-down limit exceeded", "Ramp-up limit exceeded"))):
+            report["feasibility_passed"] = False
+        else:
+            # Invalid encodings and incomplete checks do not prove infeasibility.
+            report["feasibility_passed"] = None
+    feasible = report["feasibility_passed"]
+    if direction:
+        report.setdefault("objective_sense", direction)
+    report["sense_verified"] = bool(direction) if direction else None
+    if isinstance(detail, str) and detail.startswith(("ModuleNotFoundError:", "ImportError:", "FileNotFoundError:")):
+        report.update(passed=None, feasibility_passed=None, optimality_passed=None,
+                      category="missing_dependency", check_completed=False, reason=detail)
+        return report
+    if accepted is False and str(detail).startswith(("Missing field ", "Invalid padding", "Invalid length",
+                                                    "Expected sense=", "Expected a finite numeric ")):
+        report["format_passed"] = False
+    if accepted is True and feasible is False:
+        report.update(passed=False, reason="Mathematical feasibility check failed")
+    if report.get("global_finite_optimality_proven") is True and feasible is True:
+        report.setdefault("optimality_passed", True)
+        report.setdefault("optimality_scope", "finite_instance")
+    if feasible is not True:
+        report["optimality_passed"] = None
+        return report
+    sub = report.get("details")
+    if isinstance(sub, dict) and sub.get("optimality_checked") is True and type(sub.get("optimality_passed")) is bool:
+        report.setdefault("optimality_passed", sub["optimality_passed"])
+    if str(packet.get("status", "")).lower() in ("optimal", "exact_optimal"):
+        report["optimality_claimed"] = True
+        report["claim_verified"] = report.get("optimality_passed")
+    score = measured_objective(report)
+    if score is not None:
+        report["verified_objective"] = score
+        report.setdefault("objective_verified", True)
+    else:
+        report.setdefault("objective_verified", None)
+    # Distinguish a conflicting optional score from the feasibility of the actual decision.
+    if report["passed"] is True:
+        for key in ("sense", "objective_sense", "direction"):
+            if key in packet and report.get("objective_sense") and packet[key] != report["objective_sense"]:
+                report.update(passed=False, format_passed=False, reason="Objective direction differs")
+        if score is not None:
+            for key in ("objective", "objective_value", "value"):
+                if key not in packet or (key == "objective_value" and isinstance(packet[key], (dict, list))):
+                    continue
+                if key == "objective_value" and packet[key] is None and pid == "P0523":
+                    continue
+                val = _number(packet[key])
+                if val is None or not _consistent(val, score):
+                    report.update(passed=False, objective_verified=False,
+                                  reason=f"Reported {key} differs from the recomputed objective")
+    if report.get("claim_verified") is not None and report["passed"] is False:
+        report["claim_verified"] = False
+    return report
+
+
+def finish_verdict(report):
+    reason = report.get("reason") or report.get("error")
+    category = report.get("category") or report.get("state")
+    if category in ("format_error", "malformed", "input_mismatch"):
+        report.setdefault("format_passed", False if category != "input_mismatch" else None)
+    report.setdefault("format_passed", True if report["passed"] is True else None)
+    if report.get("passed") is False and not reason and not report.get("issues"):
+        report["reason"] = reason = "Decision did not pass the model checks. See the checker details."
+    for key in ("feasibility_passed", "optimality_passed", "objective_verified"):
+        report.setdefault(key, None)
+    if reason and not report.get("issues") and report["passed"] is False:
+        report["issues"] = [str(reason)[:600]]
+    return report
+
+
 def invalid(message):
     return dict(passed=False, check_completed=False, category="format_error", reason=message)
 
@@ -214,6 +423,7 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
             if info.get("array_sha256", array_hash) != array_hash:
                 raise InputError("JSON binds a different data archive")
             arrays(instance, scratch, array_hash)
+            state["array_sha256"] = array_hash
     except (ValueError, TypeError, KeyError) as exc:
         raise InputError(str(exc)) from exc
     oracle = args.oracle_file
@@ -254,9 +464,12 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
     if pid=="P0310" and tier!="real" and "variables" in packet and (not isinstance(packet["variables"],dict) or not packet["variables"]):
         raise SubmissionError("P0310 requires a nonempty variable map")
     if packet.get("problem_id",pid) != pid:
+        state["instance_matched"] = False
         raise SubmissionError("Wrong submission problem")
     if packet.get("instance_sha256",fingerprint) != fingerprint:
+        state["instance_matched"] = False
         raise SubmissionError("Submission does not match the selected instance")
+    direction = validate_submission(packet, cases, tier, info, state)
     if args.certificate_file:
         if not Path(__file__).with_name("proof_link.py").is_file():
             raise InputError("This model takes a standalone candidate, not an external certificate")
@@ -277,7 +490,7 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
     if result["passed"] is None:
         result["check_completed"] = False
         result.setdefault("category",result.get("state","incomplete"))
-    return result
+    return separate_verdict(result, packet, direction, pid)
 
 
 def convert(value):
@@ -326,6 +539,7 @@ def main(root, pid, cases, registered, route):
     instance=(args.instance_file or root/cases[scale][1]).resolve()
     solution=args.solution.resolve() if args.solution else None
     state={"problem_id":pid,"strict":bool(args.strict or args.official_dir)}
+    state["instance_matched"] = None
     try:
         if not __debug__:
             raise RuntimeError("Enable Python assertions for mathematical verification")
@@ -337,7 +551,7 @@ def main(root, pid, cases, registered, route):
                     result=check(args,pid,cases,registered,route,instance,solution,Path(directory),state)
             finally:
                 os.chdir(previous)
-        text=json.dumps({**result,**state},allow_nan=False,default=convert)
+        text=json.dumps({**finish_verdict(result),**state},allow_nan=False,default=convert)
     except (Exception,SystemExit) as exc:
         reason=f"{type(exc).__name__}: {str(exc)[:620]}"
         if isinstance(exc,InputError):
@@ -348,7 +562,7 @@ def main(root, pid, cases, registered, route):
             result=incomplete(reason,"missing_artifact")
         else:
             result=incomplete(reason,"check_error")
-        text=json.dumps({**result,**state})
+        text=json.dumps({**finish_verdict(result),**state})
     if args.output:
         with args.output.open("x",encoding="utf8") as out:
             out.write(text+"\n")

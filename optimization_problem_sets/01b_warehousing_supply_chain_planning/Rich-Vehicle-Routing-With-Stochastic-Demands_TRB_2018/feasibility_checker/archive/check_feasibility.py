@@ -458,7 +458,7 @@ def verify(d, s, case, checks):
         inv_min, inv_table = inventory_table(d, detours, atoms, checks)
     lower = sum(r['minimum_rc'] for r in routes) + inv_min
     equal(s['instance_id'], case, 'solution instance_id')
-    equal(s['status'], 'OPTIMAL', 'status for the independently feasible original')
+    require(s['status'] in ('OPTIMAL','FEASIBLE'), 'Unknown submission status')
     actions = s['actions']
     equal(actions['chosen_visit_combination'], {i: [0, 1] for i in p}, 'chosen visit combination')
     days = actions['periods']
@@ -498,10 +498,11 @@ def verify(d, s, case, checks):
     upper = rc + profile['stock'] + profile['risk']
     components = {'RC': str(rc), 'ESOEDC': str(profile['stock']), 'ERFC': str(profile['risk'])}
     checks.append({'check': 'primal cost against exhaustive lower bound', 'components': components, 'feasible_upper': str(upper), 'exhaustive_lower': str(lower), 'gap': str(upper-lower), 'period_1_strict_exceedances': profile['hits'], 'period_1_equal_to_capacity': profile['ties'], 'prior_error_vectors': 2**len(p) if corridor else len(atoms), 'stockout_probabilities': profile['stock_probs'], 'depot_rows': links})
-    require(upper == lower, f'submitted feasible cost {upper} differs from optimum {lower}')
+    require(upper >= lower, 'Cost contradicts the exhaustive lower bound')
     if 'certificate' not in s:
-        require(type(s['objective_value']) in (int,Decimal) and float(s['objective_value'])==float(lower),'Incorrect reported objective')
-        return
+        require(type(s['objective_value']) in (int,Decimal) and float(s['objective_value'])==float(upper),'Incorrect reported objective')
+        return upper,lower
+    require(upper == lower, 'The claimed exact optimum certificate does not close the gap')
     equal(s['components_exact'], components, 'exact objective components')
     for key in ('objective_exact', 'lower_bound_exact', 'upper_bound_exact'):
         equal(s[key], str(lower), key)
@@ -533,7 +534,14 @@ def verify_documents(instance, solution_doc):
         checks.append({'check': 'published input identity', 'sha256': digest, 'bytes': len(raw)})
         with solution_doc.open('rb') as stream:
             solution = json.load(stream, object_pairs_hook=unique_object, parse_constant=nonfinite, parse_float=Decimal)
-        verify(d, solution, case, checks)
+        result=verify(d, solution, case, checks)
+        if result is not None:
+            upper,lower=result
+            report.update(feasibility_passed=True,optimality_passed=upper==lower,objective=float(upper),objective_exact=str(upper))
+        else:
+            proof=next(c for c in checks if 'feasible_upper' in c)
+            report.update(feasibility_passed=True,optimality_passed=True,
+                          objective=float(F(proof['feasible_upper'])),objective_exact=proof['feasible_upper'])
         report['passed'] = True
     except Exception as error:
         checks.append({'check': 'verification failure', 'type': type(error).__name__, 'error': str(error)})

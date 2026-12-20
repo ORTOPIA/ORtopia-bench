@@ -162,25 +162,124 @@ def check_derived(doc, generated, k, a, b, w, mean, variance, r):
             le(abs(number(d[field]) - exact), tolerance, field)
 
 
-def conflict(solution, a, b, w, active, checks, limits):
-    need(solution['status'] == 'conflicting_printed_no_sale_dynamics' and solution['actions'] is None, 'distinct active components preclude the claimed policy certificate')
-    c = solution['certificates']
-    keys(c, 'price sales exposure positive_weight_indices_zero_based conditional_component_means reason')
-    need(number(c['price']) == 0 and integer(c['sales']) == 0, 'drift witness must be a zero-price no-sale history')
-    u = number(c['exposure'])
-    need(u >= 0, 'negative exposure in drift witness')
-    indices = c['positive_weight_indices_zero_based']
-    need(type(indices) is list and len(indices) == 2, 'expected two witness components')
-    i, j = map(integer, indices)
-    need(i in active and j in active and i != j, 'invalid active witness indices')
-    means = [a[t] / (b[t] + u) for t in (i, j)]
-    values = c['conditional_component_means']
-    need(type(values) is list and len(values) == 2 and list(map(ratio, values)) == means and means[0] != means[1], 'no unequal conditional means at the reported exposure')
-    # At p=0 exposure equals physical time. Each active no-sale likelihood (b/(b+u))**a is positive.
-    # Different means cannot both equal the same posterior mean. The drift vectors at q=1 are opposites.
-    checks.append({'check': 'verified drift-conflict witness', 'exposure': str(u), 'active_prior_weights': [str(w[i]), str(w[j])], 'component_means': list(map(str, means)), 'mean_separation': str(abs(means[0] - means[1]))})
-    limits.append('The two printed drifts require adjudication for this input.')
-    raise ValueError('verified diagnostic supplies no objective enclosure or feasible-policy gap')
+def posterior_first_event(a, b, w, exposure):
+    """Update on silence and then on one observed sale, in rate units."""
+    import math
+    active = [j for j, weight in enumerate(w) if weight]
+    logp = {j: math.log(float(w[j])) - float(a[j])*math.log1p(float(exposure/b[j]))
+            for j in active}
+    offset = max(logp.values())
+    masses = [math.exp(logp[j]-offset) if j in logp else 0.0 for j in range(len(w))]
+    total = math.fsum(masses)
+    silent = [t/total for t in masses]
+    jump = [t*float(ai/(bi+exposure)) for t, ai, bi in zip(silent, a, b)]
+    mean = math.fsum(jump)
+    return silent, [t/mean for t in jump]
+
+
+def stock_value(blocks, a, b, w, alpha, r):
+    """Integrate over ONE latent rate for the entire sales process."""
+    import math
+    controls = [(n, p, math.exp(-max(p, 0.0)/r)) for n, p in blocks]
+    cap = math.fsum(n*abs(p) for n,p in blocks)
+    need(math.isfinite(cap), 'nonfinite revenue scale')
+
+    def conditional(rate):
+        # For n sales at p, E[exp(-alpha T_j)|lambda] = q**j.
+        # q/(1-q) = intensity/alpha. expm1 avoids subtracting near-equal values.
+        discount = 1.0
+        terms = []
+        for n, p, accept in controls:
+            ratio = (rate/alpha)*accept
+            if ratio == 0.0:
+                break
+            exponent = -n*math.log1p(1.0/ratio)
+            terms.append(discount*p*(ratio*(-math.expm1(exponent))))
+            discount *= math.exp(exponent)
+        return math.fsum(terms)
+
+    def component(shape, rate):
+        if shape >= 2**74:
+            # For log intensity y the derivative of each cumulative discount
+            # factor has magnitude <= s exp(-s) <= 1, s=sum_j (1-q_j).
+            # On |lambda/E(lambda)-1|<=1/2 the log displacement is at most
+            # 2*|lambda/E(lambda)-1|. Else Chebyshev bounds mass by 4/shape.
+            # Hence the absolute integration error <= cap*(2/sqrt(shape)+4/shape).
+            return conditional(shape/rate), cap*(2/math.sqrt(shape)+4/shape)
+        if not 2 <= shape <= 17:
+            raise NotImplementedError('Numerical policy value outside supported Gamma shapes')
+        # y=log(b*lambda), density exp(a*y-exp(y)-lgamma(a)).
+        # Both omitted tails have combined probability < 1e-23 for 2<=a<=17.
+        norm = math.lgamma(shape)
+        def quadrature(steps):
+            def term(i):
+                y = i/steps
+                u = math.exp(y)
+                return math.exp(shape*y-u-norm)*conditional(u/rate)
+            return math.fsum(term(i) for i in range(-30*steps, 6*steps+1))/steps
+        coarse = quadrature(32)
+        for steps in (64, 128, 256):
+            fine = quadrature(steps)
+            error = abs(fine-coarse)
+            if error <= 1e-10*max(1.0, abs(fine)):
+                return fine, error + cap*1e-23
+            coarse = fine
+        raise ArithmeticError('Gamma quadrature did not converge')
+
+    components = {}
+    for ai,bi,wi in zip(a,b,w):
+        if wi:
+            components[ai,bi] = components.get((ai,bi), Q(0))+wi
+    values = []
+    errors = []
+    for (ai,bi), weight in components.items():
+        value, error = component(float(ai), float(bi))
+        values.append(float(weight)*value)
+        errors.append(float(weight)*error)
+    return math.fsum(values), math.fsum(errors)
+
+
+def verify_blocks(doc, solution, x, alpha, r, a, b, w, checks, limits):
+    """A finite inventory partition specifies a policy on the whole posterior state space."""
+    import math
+    keys(solution, 'instance_id status actions certificates')
+    need(solution['status'] in ('feasible', 'candidate'), 'Expected a policy without an optimality claim')
+    need(solution['certificates'] == {}, 'The stock policy takes no certificate or claimed score')
+    actions = solution['actions']
+    keys(actions, 'type blocks at_zero_inventory')
+    need(actions['at_zero_inventory'] == '+infinity', 'The stockout quote must be +infinity')
+    blocks = actions['blocks']
+    need(type(blocks) is list and 0 < len(blocks) <= x, 'Missing stock blocks')
+    prices = []
+    for block in blocks:
+        keys(block, 'units price')
+        n, price = integer(block['units']), float(number(block['price']))
+        need(n > 0 and math.isfinite(price), 'Expected positive unit count and a finite price')
+        prices.append((n,price))
+    need(sum(n for n,price in prices) == x, 'Stock blocks must cover exactly the initial inventory')
+    checks.append(dict(check='measurable stock feedback, in sale order, with zero-stock stopping',
+                       units=x, blocks=len(blocks), above_initial_inventory='r'))
+    # The feedback has no dependence on calendar time, future demand or the
+    # latent rate. The conditional expectation below integrates out the full
+    # history. This first-event update is a diagnostic, not a sampled test.
+    u = min(bi/ai for ai,bi,wi in zip(a,b,w) if wi)
+    silent, sale = posterior_first_event(a,b,w,u)
+    checks.append(dict(check='Bayes update after no sale and after one sale',
+                       exposure=str(u), no_sale_weights=silent, sale_weights=sale))
+    result = dict(feasibility_passed=True, optimality_passed=None,
+                  objective_sense='max', policy_type=actions['type'])
+    try:
+        value, estimate = stock_value(prices, a,b,w,float(alpha),float(r))
+        if not math.isfinite(value):
+            raise ArithmeticError('Unrepresentable objective')
+    except (NotImplementedError, ArithmeticError) as exc:
+        limits.append('Feasibility verified; objective unavailable: '+str(exc))
+        result['objective_verified'] = False
+    else:
+        result.update(value=value, objective_verified=True, integration_error_estimate=estimate,
+                      objective_method='numerical expected discounted revenue under the full Gamma mixture')
+        limits.append('Numerical policy value; no global optimality certificate.')
+    return result
 
 
 def multiply(p, q):
@@ -430,11 +529,23 @@ def verify(doc, solution, case_id, checks, limits):
     keys(f, 'family r')
     r = number(f['r'])
     need(r > 0, 'reservation mean must be positive')
+    mixture = any((a[i], b[i]) != (a[first], b[first]) for i in active)
     check_derived(doc, case_id in CASES, k, a, b, w, mean, variance, r)
     checks.append({'check': 'exponential reservation law and recomputed derived data', 'reservation_mean': str(r), 'positive_price_hazard': str(1/r)})
-    if x > 0 and any((a[i], b[i]) != (a[first], b[first]) for i in active):
-        conflict(solution, a, b, w, active, checks, limits)
-    check_generated(doc, case_id, x, k, alpha, r, a, b, w, first, checks)
+    if not mixture:
+        check_generated(doc, case_id, x, k, alpha, r, a, b, w, first, checks)
+    elif case_id in CASES:
+        metadata = doc['metadata']
+        tier, index = CASES[case_id]
+        need(metadata['tier'] == tier and metadata['input_bookkeeping_metric'] == (x+1)*(1+3*k),
+             'Invalid generated case dimensions')
+        need((x,k) == {'small':(1+index,3),'medium':(31+4*index,5),'large':(1000000+101*(index-1),8)}[tier],
+             'Wrong inventory or mixture order')
+        need(alpha in (Q(1,4), Q(1,2), 1, 2) and r in (Q(1,2),1,2,4), 'Invalid generated rate or price')
+        need(all(t.denominator==1 and 2<=t<=17 for t in a) and len(set(a))==k, 'Unexpected generated shapes')
+    if x > 0 and isinstance(solution.get('actions'), dict) and solution['actions'].get('type') == 'stock_price_blocks':
+        return verify_blocks(doc, solution, x, alpha, r, a, b, w, checks, limits)
+    need(not mixture, 'Submit stock_price_blocks for a mixture of distinct Gamma components')
     if x == 0:
         need(solution['status'] == 'exact_stockout', 'missing exact stockout status')
         keys(solution['actions'], 'at_zero_inventory')
@@ -467,10 +578,17 @@ def main():
             import hashlib
             need(submitted['input_sha256'] == hashlib.sha256(args.instance.read_bytes()).hexdigest(),
                  'solution does not bind to the supplied instance bytes')
-        verify(doc, submitted, case_id, report['checks'], report['limitations'])
+        fields = verify(doc, submitted, case_id, report['checks'], report['limitations'])
+        if fields:
+            report.update(fields)
         report['passed'] = True
     except Exception as exc:
         report['checks'].append({'check': 'verification failure', 'error_type': type(exc).__name__, 'error': str(exc)})
+        report['reason'] = str(exc)
+        if str(exc) in ('The stockout quote must be +infinity', 'Stock blocks must cover exactly the initial inventory'):
+            report.update(category='constraint_violation', feasibility_passed=False)
+        elif isinstance(exc, (ValueError, TypeError, KeyError)):
+            report.update(category='format_error')
     with args.output.open('w', encoding='utf-8') as stream:
         json.dump(report, stream, ensure_ascii=False, allow_nan=False, indent=2)
         stream.write('\n')

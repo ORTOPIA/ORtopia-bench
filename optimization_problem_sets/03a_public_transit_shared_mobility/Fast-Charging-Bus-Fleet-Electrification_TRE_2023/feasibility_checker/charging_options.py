@@ -75,7 +75,7 @@ def options_input(d,explicit=False):
 
 def options_source():
     if "_load_component" in globals():return _load_component("solver_code/solver_repaired.py")
-    spec=importlib.util.spec_from_file_location("native_bus_electrification",Path(__file__).with_name("solver_repaired.py"))
+    spec=importlib.util.spec_from_file_location("native_bus_electrification",Path(__file__).resolve().parents[1] / "solver_code" / "solver_repaired.py")
     source=importlib.util.module_from_spec(spec);spec.loader.exec_module(source);return source
 
 

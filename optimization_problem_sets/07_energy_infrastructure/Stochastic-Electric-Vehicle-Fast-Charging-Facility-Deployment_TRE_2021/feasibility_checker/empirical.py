@@ -2,6 +2,10 @@
 import json
 import math
 
+class ConstraintViolation(ValueError):
+    pass
+
+
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
@@ -19,6 +23,8 @@ def check(pid, instance, solution, scratch):
         score = float(value)
         if not math.isfinite(score):
             raise ValueError('Nonfinite objective')
+    except ConstraintViolation as exc:
+        return {'passed': False, 'category': 'constraint_violation', 'reason': str(exc)[:300]}
     except NotImplementedError as exc:
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
@@ -30,6 +36,7 @@ from decimal import Decimal
 from fractions import Fraction as Q
 
 def close(a, b, tol=1e-07):
+    assert type(b) in (int, float)
     a = float(a)
     b = float(b)
     assert math.isfinite(a) and math.isfinite(b) and (abs(a - b) <= tol), (a, b, tol)
@@ -59,8 +66,13 @@ def check0493(x, dec):
         extra = x['extra_B_m']
         assert all((o['origin_m'] <= j1 < j2 <= o['destination_m'] for o in od))
         assert max((o['destination_m'] - o['origin_m'] + extra for o in od)) < P['gas_miles'] * 1000 * R(P['mi_in_km'])
-        mask = sum((y << k for k, y in enumerate(dec['x'])))
-        assert all((j in (0, 1) for j in dec['x'])) and all((type(v) == int and 0 <= v <= m * h for v, h in zip(dec['u'], dec['x'])))
+        # The station set is an upper-level decision, not input data.
+        # (6)-(10) constrain each station and its count independently.
+        assert isinstance(dec['x'], list) and len(dec['x']) == K
+        assert isinstance(dec['u'], list) and len(dec['u']) == K
+        assert all(type(h) is int and h in (0, 1) for h in dec['x'])
+        assert all(type(v) is int and 0 <= v <= m * h for v, h in zip(dec['u'], dec['x']))
+        mask = sum(h << k for k, h in enumerate(dec['x']))
 
         def predecessors(setting, i, b):
             o = od[i]
@@ -90,7 +102,7 @@ def check0493(x, dec):
             w = a ** n / math.factorial(n) * n / (n - a)
             return v1 * w / (u + w) * a / (n - a)
         lines = dec['scenarios']
-        assert len(lines) == T and mask == 33
+        assert isinstance(lines, list) and len(lines) == T
 
         def costs(L, t0, center, q, g):
             t = t0 * (1 + Decimal('.15') * (q ** 4 + 6 * center ** 2 * q) / cap ** 4)
@@ -122,38 +134,43 @@ def check0493(x, dec):
         invest = port * sum(dec['u']) + fixed * sum(dec['x'])
         close(invest, dec['investment_cost'])
         val = invest
-        roadA = Decimal(0)
-        counts = []
         for t, line in enumerate(lines):
             assert np.shape(line['y']) == np.shape(line['f']) == (52, 2, 2)
             z = [Decimal(0)] * K
-            B = Decimal(0)
+            B = gasB = Decimal(0)
             for i in range(N):
                 for cls, dem in enumerate((ev[t][i], rows[t][i] - ev[t][i])):
                     selected = line['y'][i][cls]
-                    assert selected in ([0, 1], [1, 0])
-                    assert selected[1] == (cls == 0 and predecessors(mask, i, 0) is None)
+                    assert all(type(v) is int and v in (0, 1) for v in selected)
+                    # One enabled path fixes the lower-level flow by conservation.
+                    # Either A or B may be enabled separately for each class.
+                    if selected == [1, 1]:
+                        raise NotImplementedError('Two enabled routes require a stochastic split-equilibrium check')
+                    assert sum(selected) == 1
                     for b in (0, 1):
                         f = line['f'][i][cls][b]
-                        close(selected[b] * dem, f, 1e-14)
-                        assert 0 <= f <= float(sum(rows[t])) * selected[b]
+                        if type(f) not in (int, float) or not math.isfinite(f):
+                            raise ValueError('Expected a finite numeric path flow')
+                        if not (0 <= f <= float(sum(rows[t])) * selected[b]) or abs(float(selected[b] * dem) - f) > 1e-14:
+                            raise ConstraintViolation(
+                                f'Path flow violates route availability or demand at scenario {t}, OD {i}, class {cls}, branch {b}')
                     if cls == 0:
                         v = predecessors(mask, i, selected[1])
                         assert v is not None
                         for k, w in enumerate(v):
                             z[k] += w * dem
-                        B += dem * selected[1]
+                    if cls == 1:
+                        gasB += dem * selected[1]
+                    B += dem * selected[1]
             assert len(line['queue']) == K
-            counts.append(z)
             qc = Decimal(0)
             for k, (w, n, q) in enumerate(zip(z, dec['u'], line['queue'])):
-                assert q['u'] == n and (w == 0 or w < n * mu)
+                assert type(q['u']) is int and q['u'] == n and (w == 0 or w < n * mu)
                 close(w, q['arrival_per_min'], 1e-13)
                 cost = v1 * w / mu + delay(w, n)
                 close(cost / v1 / w if w else 0, q['W_minutes'], 1e-11)
                 qc += cost
-            rc = road(t, B, Decimal(0))
-            roadA += road(t, Decimal(0), Decimal(0)) / T
+            rc = road(t, B, gasB)
             close(qc, line['queue_cost'], 1e-11)
             close(rc, line['travel_cost'], 1e-10)
             close(qc + rc, line['objective_value'], 1e-10)

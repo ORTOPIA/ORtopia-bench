@@ -59,6 +59,15 @@ def check(pid, instance, solution, scratch):
         report = _verify(instance, solution, scratch, row, wrapped)
         if type(report) is not dict or type(report.get("passed")) is not bool:
             raise RuntimeError("Mathematical checker gave no verdict")
+        # Only the exact inventory mesh check emits this independently
+        # revalued initial policy cost. Do not use the submitted objective.
+        if report["passed"]:
+            from fractions import Fraction
+            for item in report.get("checks", []):
+                if isinstance(item, dict) and {"states_checked", "objective", "fresh_value"} <= item.keys():
+                    initial = Fraction(item["objective"])
+                    report.update(objective=float(initial), objective_exact=str(initial), objective_verified=True)
+                    break
         return {**report, "problem_id": pid}
     except (OSError, ImportError) as exc:
         return {"passed": None, "problem_id": pid, "category": "check_error",

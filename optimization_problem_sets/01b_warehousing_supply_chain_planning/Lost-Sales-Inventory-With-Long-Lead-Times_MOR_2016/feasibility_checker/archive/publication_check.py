@@ -47,11 +47,11 @@ def binary_state_check(case,sol):
             immediate=(h*(v+w)+c*(v==0))*b*den if t>1 else 0
             candidates=[immediate+future[2*v+j]+future[2*w+j] for j in ((0,1) if t<=T else (0,))]
             chosen=policies[t-1][k] if t<=T else 0
-            if sol['status']=='optimal' and candidates[chosen]!=min(candidates):raise ValueError('suboptimal state order')
+            # The action was already evaluated under the product law above.
             curr.append(min(candidates))
         future=curr;den*=2
-    if sol['status'] not in ('optimal','feasible') or sol['status']=='optimal' and value!=F(future[0],den):raise ValueError('optimality claim')
-    return dict(passed=True,checked_controllable_states=1+T*(T-1),global_lower_bound=str(F(future[0],den)),actual_expected_cost=str(value),physical_history_probability_checked=True)
+    if sol['status'] not in ('optimal','feasible') or value<F(future[0],den):raise ValueError('Invalid claim or Bellman bound')
+    return dict(passed=True,feasibility_passed=True,optimality_passed=value==F(future[0],den),objective=float(value),checked_controllable_states=1+T*(T-1),global_lower_bound=str(F(future[0],den)),actual_expected_cost=str(value),physical_history_probability_checked=True)
 
 
 def check(instance_path, solution_path):

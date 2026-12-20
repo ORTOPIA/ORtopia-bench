@@ -42,13 +42,19 @@ def box(v, a=0, b=None):
         ck(v - b)
 
 def P0215(x, z):
-    plans = [x['programs'][m][k] for m, k in enumerate(z['plan_indices'])]
+    indices = z['plan_indices']
+    assert isinstance(indices, list) and len(indices) == len(x['programs'])
+    assert all(type(a) is int and 0 <= a < len(options)
+               for a, options in zip(indices, x['programs']))
+    plans = [x['programs'][m][k] for m, k in enumerate(indices)]
     assert len(plans) == len(x['programs'])
     o = -sum((p['value_cents'] for p in plans)) * x['T'] * f(x['beta2'])
     production = defaultdict(float)
     capacity = defaultdict(float)
     quality = defaultdict(float)
     for i, j, p, r, t, qty in z['flows']:
+        assert all(type(a) is int and a >= 0 for a in (i, j, p, r, t))
+        assert type(qty) in (int, float) and math.isfinite(qty)
         box(qty)
         s, g, d, *attrs = plans[i]['lots'][j]
         box(t, s, x['last_delivery'][s])

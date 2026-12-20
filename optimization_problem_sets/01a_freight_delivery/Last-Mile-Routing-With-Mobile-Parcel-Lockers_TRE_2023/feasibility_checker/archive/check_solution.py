@@ -5,7 +5,7 @@ from hashlib import sha256
 from itertools import combinations
 import json
 
-from route_milp import solve_milp
+# The primal replay does not require a MILP installation.
 
 
 def prove_locations(data, solution):
@@ -171,7 +171,7 @@ def check_ray(data,sol):
         distance_bound+=2*(b-a)*(crossings+bool(remainder))
     fixed,travel,_=data['weights']
     lower=fixed*min(data['fixed_cost'].values())+travel*price*distance_bound
-    assert value==lower and sol['total_travel_distance']==distance_bound
+    assert value>=lower and Q(parts['directed_travel'])==price*sol['total_travel_distance']
     # Reconstruct all active direct or depot-reload legs. Every other
     # corresponding temporal indicator is inactive by its binary antecedent.
     active={};times={}
@@ -195,7 +195,8 @@ def check_ray(data,sol):
                         leg=positions[i]+positions[j] if r else abs(positions[j]-positions[i])
                         assert times[j]>=times[i]+data['service_time'][str(i)]+leg
     return dict(passed=True,instance_id=data['instance_id'],source_direct_and_reload_variables=count,
-        time_implications_checked=count,minimum_sites=N,unweighted_components=parts,independent_lower_bound=str(lower),dp_optimum=str(value))
+        time_implications_checked=count,minimum_sites=N,unweighted_components=parts,independent_lower_bound=str(lower),
+        feasibility_passed=True,optimality_passed=value==lower,objective=float(value),objective_exact=str(value))
 
 
 def check(raw_input, raw_solution, time_limit):
@@ -204,14 +205,21 @@ def check(raw_input, raw_solution, time_limit):
         raise ValueError('Input belongs to a different mathematical model')
     sol=json.loads(raw_solution)
     assert data['instance_id']==sol['instance_id'] and sha256(raw_input).hexdigest()==sol['input_sha256']
-    assert sol['status']=='globally_optimal_approved_chronological_routes'
+    assert sol['status'] in ('globally_optimal_approved_chronological_routes','feasible')
     if data.get('source_family')=='capacitated_locker_ray':
         return check_ray(data,sol)
     derived,reps=prove_locations(data,sol)
     value,components=trace_cost(data,derived,sol)
-    independent=solve_milp(data,derived,time_limit)
-    assert abs(independent['primal']-float(value))<1e-5 and abs(independent['bound']-float(value))<1e-5
+    try:
+        from route_milp import solve_milp
+        independent=solve_milp(data,derived,time_limit)
+    except (ImportError,RuntimeError) as error:
+        return dict(passed=True,feasibility_passed=True,optimality_passed=None,
+                    objective=float(value),objective_exact=str(value),
+                    optimality_reason='Independent MILP unavailable: '+str(error)[:140])
+    assert abs(independent['primal']-independent['bound'])<1e-5 and float(value)>=independent['bound']-1e-5
     return dict(passed=True,instance_id=data['instance_id'],input_sha256=sha256(raw_input).hexdigest(),
                 solution_sha256=sha256(raw_solution).hexdigest(),minimum_sites=len(reps),
                 separated_customer_witness=reps,unweighted_components=components,
-                dp_optimum=str(value),independent_continuous_milp=independent)
+                 feasibility_passed=True,optimality_passed=abs(independent['primal']-float(value))<1e-5,
+                 objective=float(value),objective_exact=str(value),independent_continuous_milp=independent)

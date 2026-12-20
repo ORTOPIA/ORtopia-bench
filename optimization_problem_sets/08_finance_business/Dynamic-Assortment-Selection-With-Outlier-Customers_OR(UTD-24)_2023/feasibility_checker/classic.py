@@ -37,8 +37,7 @@ def check(pid,instance,solution,scratch):
     import publication_check
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
-        small=case=='small_03'
-        submitted['status']='optimal'
+        submitted['status']='feasible'
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)

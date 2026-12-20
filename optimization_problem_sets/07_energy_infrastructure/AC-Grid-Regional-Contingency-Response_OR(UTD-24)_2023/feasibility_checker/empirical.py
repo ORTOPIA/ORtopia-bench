@@ -16,7 +16,24 @@ def check(pid, instance, solution, scratch):
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
     model = json.loads(instance.read_bytes())
     try:
-        value = evaluate(model, decisions)
+        # An explicit asset directory is authoritative. Otherwise read the
+        # decision attachments shipped next to this submission only.
+        root = Path(os.environ.get("ORTOPIA_EMPIRICAL_DIR") or solution.parent)
+        if "attachments_base64" in packet:
+            # Decode a full set of decision files for this registered case.
+            # Never fill missing parts from previously evaluated submissions.
+            from base64 import b64decode
+            required = {f"states-{i:02}.i32.gz" for i in range(math.ceil(len(model["events"]) / 64))}
+            files = packet["attachments_base64"]
+            if not isinstance(files, dict) or set(files) != required:
+                raise ValueError("Missing or unexpected decision attachments")
+            root = scratch / "attachments"
+            root.mkdir()
+            for name in sorted(required):
+                if not isinstance(files[name], str):
+                    raise ValueError("Expected base64 text for " + name)
+                (root / name).write_bytes(b64decode(files[name], validate=True))
+        value = evaluate(model, decisions, root)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError("Nonfinite objective")
@@ -33,11 +50,8 @@ from decimal import Decimal as Dec, ROUND_CEILING, ROUND_FLOOR
 import gzip, os
 import numpy as np
 
-def sample(name, limit):
-    root = os.environ.get('ORTOPIA_EMPIRICAL_DIR')
-    if not root:
-        raise NotImplementedError('Supply contingency decision shards via --empirical-dir')
-    path = Path(root) / name
+def sample(root, name, limit):
+    path = root / name
     if not path.is_file() or path.is_symlink():
         raise NotImplementedError('Missing contingency decision shard ' + name)
     if path.stat().st_size > 2 * limit + 1024:
@@ -51,7 +65,7 @@ def sample(name, limit):
     except (OSError, EOFError) as exc:
         raise ValueError('Malformed decision shard ' + name) from exc
 
-def evaluate(T, S):
+def evaluate(T, S, root):
     assert type(S) is dict
     assert set(S) <= {'angle_base_i32', 'voltage_base_i32', 'units_real_MW', 'delta_microMW', 'angle_rad_quantum', 'voltage_quantum', 'state_chunks', 'lift'}
     for key in ('angle_rad_quantum', 'voltage_quantum'):
@@ -129,7 +143,7 @@ def evaluate(T, S):
     peak_angle = 0.0
     for start in range(0, K, 64):
         name = f'states-{start // 64:02}.i32.gz'
-        block = np.frombuffer(sample(name, min(64, K - start) * 8 * n), dtype='<i4').reshape(min(64, K - start), 2, n)
+        block = np.frombuffer(sample(root, name, min(64, K - start) * 8 * n), dtype='<i4').reshape(min(64, K - start), 2, n)
         cases = ([(-1, np.zeros((2, n), dtype=np.int32))] if start == 0 else []) + [(start + h, z) for h, z in enumerate(block)]
         for k, (da, dv) in cases:
             amps = v0 + dv
