@@ -14,17 +14,17 @@ python prepare.py P0543 small I001
 
 **目的**　一次取出带符号的题面、所选实例的全部数据和解的 JSON 格式模板。
 
-**输入**　[题号](generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用中文题面，英文版加 `--lang en`。
+**输入**　[题号](generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用英文题面，中文版加 `--lang zh`。
 
 **输出**　本例在 `inputs/` 下生成以下三个文件。将命令列出的全部文件一起发给大模型。
 
-- `problem.md` 是带符号的题面，本例还附有从随机种子还原数据的规则。
+- `problem.md` 是带符号的题面。
 - `instance.json` 是实例数据。若该实例还有其他文件，脚本会一并复制并保留子目录。
-- `solution_template.json` 规定解的字段和编码方式。脚本优先使用实例专用模板，否则使用题目根目录的模板。
+- `solution_template.json` 规定解的字段和编码方式。
 
 脚本按题号索引定位题目，从 `problem_description/with_symbols/` 读取题面，复制 `data_instances/small/I001/` 中的所有文件。其他实例请使用对应目录名。查看终端打印的实际路径。若 `inputs/` 已有不同内容，脚本会另存到按题号、规模、实例号和语言命名的目录，也可以用 `--out` 指定新目录。
 
-本例使用 `witness` 格式。脚本已内置专用模板和数据还原规则。若其他题目的模板要求填写 `instance_sha256`，提交时应按所选 `instance.json` 的原始字节计算该值。
+本例使用 `witness` 格式。若其他题目的模板要求填写 `instance_sha256`，提交时应按所选 `instance.json` 的原始字节计算该值。
 
 <details>
 <summary>P0543 small I001 的输出格式模板和数据说明</summary>

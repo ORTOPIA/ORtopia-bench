@@ -131,7 +131,7 @@ def matches(target, files):
                for name, src in files.items())
 
 
-def prepare(problem, tier, case, lang="zh", out=None):
+def prepare(problem, tier, case, lang="en", out=None):
     files = collect(problem, tier, case, lang)
     targets = [out] if out is not None else [
         ROOT / "inputs", ROOT / f"inputs-{problem}-{tier}-{case}-{lang}"
@@ -169,7 +169,7 @@ def main():
     parser.add_argument("problem", help="Problem ID, e.g. P0543")
     parser.add_argument("tier", choices=("small", "medium", "large", "real"))
     parser.add_argument("case", help="Instance directory name, e.g. I001")
-    parser.add_argument("--lang", choices=("zh", "en"), default="zh", help="Statement language (default: zh)")
+    parser.add_argument("--lang", choices=("en", "zh"), default="en", help="Statement language (default: en)")
     parser.add_argument("--out", type=Path, help="Output directory (default: inputs beside prepare.py)")
     args = parser.parse_args()
     try:

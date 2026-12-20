@@ -53,13 +53,13 @@ python prepare.py P0543 small I001
 
 **目的**　一次取出带符号的题面、所选实例的全部数据和解的 JSON 格式模板。
 
-**输入**　[题号](tools/generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用中文题面，英文版加 `--lang en`。
+**输入**　[题号](tools/generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用英文题面，中文版加 `--lang zh`。
 
 **输出**　本例在 `inputs/` 下生成以下三个文件。将命令列出的全部文件一起发给大模型。
 
-- `problem.md` 是带符号的题面，本例还附有从随机种子还原数据的规则。
+- `problem.md` 是带符号的题面。
 - `instance.json` 是实例数据。若该实例还有其他文件，脚本会一并复制并保留子目录。
-- `solution_template.json` 规定解的字段和编码方式。脚本优先使用实例专用模板，否则使用题目根目录的模板。
+- `solution_template.json` 规定解的字段和编码方式。
 
 **第 2 步　自行设计提示词和求解流程**
 
@@ -170,18 +170,18 @@ You complete steps 1–3. Once you submit the solver, we handle step 4.
 Run this command from the repository root. If you use a download package, first save [prepare.py](https://raw.githubusercontent.com/ORTOPIA/ORtopia-bench/main/prepare.py) in the extracted directory containing `tools/` and `optimization_problem_sets/`.
 
 ```bash
-python prepare.py P0543 small I001 --lang en
+python prepare.py P0543 small I001
 ```
 
 **Purpose**　Collect the symbolic problem statement, all data for the selected instance and the JSON solution template.
 
-**Inputs**　[Problem ID](tools/generators/problem_index.json) `P0543`, tier `small` and instance ID `I001`. Omit `--lang en` for Chinese.
+**Inputs**　[Problem ID](tools/generators/problem_index.json) `P0543`, tier `small` and instance ID `I001`. The statement is in English by default. Add `--lang zh` for Chinese.
 
 **Output**　This example creates three files in `inputs/`. Give the LLM every file listed by the command.
 
-- `problem.md` contains the symbolic statement and, for this example, instructions for reconstructing the data from the seed.
+- `problem.md` contains the symbolic statement.
 - `instance.json` contains the instance data. The script also copies any other files in the selected instance directory, preserving subdirectories.
-- `solution_template.json` specifies the fields and encoding of the solution. The script uses the instance-specific template when available and otherwise copies the template from the problem directory.
+- `solution_template.json` specifies the fields and encoding of the solution.
 
 **Step 2. Design your own prompts and workflow**
 

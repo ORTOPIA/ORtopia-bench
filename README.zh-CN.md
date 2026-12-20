@@ -50,13 +50,13 @@ python prepare.py P0543 small I001
 
 **目的**　一次取出带符号的题面、所选实例的全部数据和解的 JSON 格式模板。
 
-**输入**　[题号](tools/generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用中文题面，英文版加 `--lang en`。
+**输入**　[题号](tools/generators/problem_index.json) `P0543`、规模 `small`、实例号 `I001`。默认使用英文题面，中文版加 `--lang zh`。
 
 **输出**　本例在 `inputs/` 下生成以下三个文件。将命令列出的全部文件一起发给大模型。
 
-- `problem.md` 是带符号的题面，本例还附有从随机种子还原数据的规则。
+- `problem.md` 是带符号的题面。
 - `instance.json` 是实例数据。若该实例还有其他文件，脚本会一并复制并保留子目录。
-- `solution_template.json` 规定解的字段和编码方式。脚本优先使用实例专用模板，否则使用题目根目录的模板。
+- `solution_template.json` 规定解的字段和编码方式。
 
 **第 2 步　自行设计提示词和求解流程**
 

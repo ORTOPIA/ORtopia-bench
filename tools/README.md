@@ -9,22 +9,22 @@ This example uses problem `P0543`, tier `small`, case `I001`. You complete steps
 Run this command from the repository root. If you use a download package, first save [prepare.py](https://raw.githubusercontent.com/ORTOPIA/ORtopia-bench/main/prepare.py) in the extracted directory containing `tools/` and `optimization_problem_sets/`.
 
 ```bash
-python prepare.py P0543 small I001 --lang en
+python prepare.py P0543 small I001
 ```
 
 **Purpose**　Collect the symbolic problem statement, all data for the selected instance and the JSON solution template.
 
-**Inputs**　[Problem ID](generators/problem_index.json) `P0543`, tier `small` and instance ID `I001`. Omit `--lang en` for Chinese.
+**Inputs**　[Problem ID](generators/problem_index.json) `P0543`, tier `small` and instance ID `I001`. The statement is in English by default. Add `--lang zh` for Chinese.
 
 **Output**　This example creates three files in `inputs/`. Give the LLM every file listed by the command.
 
-- `problem.md` contains the symbolic statement and, for this example, instructions for reconstructing the data from the seed.
+- `problem.md` contains the symbolic statement.
 - `instance.json` contains the instance data. The script also copies any other files in the selected instance directory, preserving subdirectories.
-- `solution_template.json` specifies the fields and encoding of the solution. The script uses the instance-specific template when available and otherwise copies the template from the problem directory.
+- `solution_template.json` specifies the fields and encoding of the solution.
 
 The script looks up the problem ID, reads the statement from `problem_description/with_symbols/` and copies every file in `data_instances/small/I001/`. For another instance, use its directory name. Check the paths printed by the command. If `inputs/` already contains different files, the script uses a separate directory named after the problem, tier, instance and language. You can also choose a new directory with `--out`.
 
-This example uses the built-in `witness` template and seed reconstruction instructions. If another template requires `instance_sha256`, compute it from the original bytes of the selected `instance.json` when submitting the solution.
+This example uses the `witness` format. If another template requires `instance_sha256`, compute it from the original bytes of the selected `instance.json` when submitting the solution.
 
 <details>
 <summary>Solution format template and input details for P0543 small I001</summary>
