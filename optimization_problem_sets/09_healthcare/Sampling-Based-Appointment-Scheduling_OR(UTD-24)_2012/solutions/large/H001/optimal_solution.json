@@ -1,1 +1,16 @@
-{"instance_sha256":"0c9b4121ab650b30dcc823b690f1cd4246f1a38e7dfe0596ecc63871ab49b6e7","array_sha256":"036ddc4694d448dfc0ad3a65257d16a9c80026928c7c35fb06c68ff5205c9ba8","objective_sense":"min","status":"optimal","objective_value":350.9703441415966,"objective_interval":[350.97034414159657,350.9703441415966],"npz_base64":"UEsDBC0AAAAIAAAAIQBWm8AI//////////8QABQAYXBwb2ludG1lbnRzLm5weQEAEACIAwAAAAAAACsBAAAAAAAAnc4/S8NAHMbxuDp1cHC8QYhCkWym4hAQRARLQCoqiAltYtXaxqTWam2N/91dHPsSMjr2JXTsmJdwL8HK79vB1Vs+3HN3z/0+y5Vd93DO6Bg9sxYk1dhcV+ZGaJtFZYatuB37zZNWXAt+8y2/kQTTPKn7UTDdL5fWiitF1Vf/X/PGn7XgiEu4iiXcFNMdLIuOi3vkFdzHA86P6DkmR8NDXxyiUWWPTkAeit4peR3PRHUu5ji64H6D/JLeJu9a3JsZidYVc2KOXixmqHGYiG5bHKO6pgdHqDpihBrVDffR6nKOw1uxcMc8aPQ4xxzTe3r7zI3OgDnReqAPx7iYil38xsKjaGOEGWrcfuI9alTP/IdfqNF6oRdHqGf5q/iBGU7QfqMfM5ygRvXu/ABQSwECLQMtAAAACAAAACEAVpvACCsBAACIAwAAEAAAAAAAAAAAAAAAgAEAAAAAYXBwb2ludG1lbnRzLm5weVBLBQYAAAAAAQABAD4AAABtAQAAAAA="}
+{
+  "representation": {
+    "payload": "npz_base64",
+    "benchmark": {
+      "type": "optimal",
+      "sense": "min",
+      "lower_bound": 350.97034414159657,
+      "upper_bound": 350.9703441415966,
+      "evidence": {
+        "source": "solution.json",
+        "basis": "global_optimum_proved=true，proof_source=exact_zero_subgradient_of_convex_sample_cost，详见 exact_lower 与 exact_upper"
+      },
+      "note": "仅覆盖冻结样本的凸优化目标。"
+    }
+  },
+  "instance_sha256":"0c9b4121ab650b30dcc823b690f1cd4246f1a38e7dfe0596ecc63871ab49b6e7","array_sha256":"036ddc4694d448dfc0ad3a65257d16a9c80026928c7c35fb06c68ff5205c9ba8","objective_sense":"min","status":"optimal","objective_value":350.9703441415966,"objective_interval":[350.97034414159657,350.9703441415966],"npz_base64":"UEsDBC0AAAAIAAAAIQBWm8AI//////////8QABQAYXBwb2ludG1lbnRzLm5weQEAEACIAwAAAAAAACsBAAAAAAAAnc4/S8NAHMbxuDp1cHC8QYhCkWym4hAQRARLQCoqiAltYtXaxqTWam2N/91dHPsSMjr2JXTsmJdwL8HK79vB1Vs+3HN3z/0+y5Vd93DO6Bg9sxYk1dhcV+ZGaJtFZYatuB37zZNWXAt+8y2/kQTTPKn7UTDdL5fWiitF1Vf/X/PGn7XgiEu4iiXcFNMdLIuOi3vkFdzHA86P6DkmR8NDXxyiUWWPTkAeit4peR3PRHUu5ji64H6D/JLeJu9a3JsZidYVc2KOXixmqHGYiG5bHKO6pgdHqDpihBrVDffR6nKOw1uxcMc8aPQ4xxzTe3r7zI3OgDnReqAPx7iYil38xsKjaGOEGWrcfuI9alTP/IdfqNF6oRdHqGf5q/iBGU7QfqMfM5ygRvXu/ABQSwECLQMtAAAACAAAACEAVpvACCsBAACIAwAAEAAAAAAAAAAAAAAAgAEAAAAAYXBwb2ludG1lbnRzLm5weVBLBQYAAAAAAQABAD4AAABtAQAAAAA="}

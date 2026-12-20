@@ -1,1 +1,14 @@
-{"instance_sha256":"62b7d4fb381b9d7325165cf187060d098c60e367ca6cff40e91058c98ff8c736","sense":"max","lower_bound":-6.076559111650099,"upper_bound":-6.076559111650096}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "lower_bound": -6.076559111650099,
+    "upper_bound": -6.076559111650096,
+    "evidence": {
+      "source": "solution.json → objective_enclosure、continuous_certificate、profit_band_model，certificates.medium/P0474",
+      "basis": "全局利润上界及达到该界的方案有解析证明。",
+      "method": "Full registered tariff objective mathematical enclosure, with the continuous scheme and fixed-band scheme identified by scale."
+    },
+    "note": "只适用于登记的固定信号分段模型。"
+  },
+  "instance_sha256":"62b7d4fb381b9d7325165cf187060d098c60e367ca6cff40e91058c98ff8c736","sense":"max","lower_bound":-6.076559111650099,"upper_bound":-6.076559111650096}

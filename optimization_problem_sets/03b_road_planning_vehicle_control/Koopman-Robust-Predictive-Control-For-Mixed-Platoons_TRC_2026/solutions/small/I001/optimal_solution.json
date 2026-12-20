@@ -1,1 +1,12 @@
-{"instance_sha256":"634377dc8320d36e50bba66e2545c013496f4bf0e2845a971e9af11a0114757f","u":[3,0,0],"x":[[523,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[526,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[526,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"first_input":3,"objective_value":18}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 18,
+    "evidence": {
+      "source": "certificates.small/P0480",
+      "basis": "登记的全局界与可行目标一致（18.0）",
+      "method": "Printed indexed control objective, exhaustive exact stationarity lower; the document also labels a different alternate whole-control objective."
+    }
+  },
+  "instance_sha256":"634377dc8320d36e50bba66e2545c013496f4bf0e2845a971e9af11a0114757f","u":[3,0,0],"x":[[523,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[526,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[526,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"first_input":3,"objective_value":18}

@@ -1,1 +1,13 @@
-{"instance_sha256":"b188e4717376b243f956ccb85361acb2a57206ea43c1d170187f2c37c98d6620","variables":{"selector_encoding":"packed_offer_per_time_and_capacity","offers":"eJztzMENwzAMA0BA2X/nPls0dizLlEQCuQHuul5f9s6/c1qdOWfVqXNSnTvn1LJzSp09Z9Tpc0KdP+PrghleV8zoumQG1zUzti6aoXXVjKzLZmBdN+PqwhlWV86ounQG1bUzpi6eIXX1jKjLZ0BdP5/XDfNx3TGf1i3zYd0zn9VN81HdNZ/UbfNB3TfH68Y5XK/naN06B+veOVY3z6G6e47U7XOg7p/3a4J5u2aYd2uKebPmmPdqknmrZpl3app5o+aZ/TXR7K6ZZm9NNTtrrtlXk82umm321MHZUfPN65pwXtaM86qmnBc15/xck86PNev8VNPODzXvPK+J52nNPM9q6nlSc8/jmnwe1uzzqKafBzVqvtcC861WmP9ridkUZ1OcTXE2xdkUZ1OcTXE2xdkUZ1OcTXG2vNkUZ1Oc7QNqeZ8n"},"objective_value":80986.22581301467}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 80986.22581301467,
+    "evidence": {
+      "source": "certificates.medium/P0447",
+      "basis": "登记的全局界与可行目标一致（80986.22581301464）",
+      "method": "Exact Bellman resource-action maximum over all admissible actions."
+    },
+    "note": "公开显示值与登记证明值有约 3×10⁻¹¹ 的浮点差。"
+  },
+  "instance_sha256":"b188e4717376b243f956ccb85361acb2a57206ea43c1d170187f2c37c98d6620","variables":{"selector_encoding":"packed_offer_per_time_and_capacity","offers":"eJztzMENwzAMA0BA2X/nPls0dizLlEQCuQHuul5f9s6/c1qdOWfVqXNSnTvn1LJzSp09Z9Tpc0KdP+PrghleV8zoumQG1zUzti6aoXXVjKzLZmBdN+PqwhlWV86ounQG1bUzpi6eIXX1jKjLZ0BdP5/XDfNx3TGf1i3zYd0zn9VN81HdNZ/UbfNB3TfH68Y5XK/naN06B+veOVY3z6G6e47U7XOg7p/3a4J5u2aYd2uKebPmmPdqknmrZpl3app5o+aZ/TXR7K6ZZm9NNTtrrtlXk82umm321MHZUfPN65pwXtaM86qmnBc15/xck86PNev8VNPODzXvPK+J52nNPM9q6nlSc8/jmnwe1uzzqKafBzVqvtcC861WmP9ridkUZ1OcTXE2xdkUZ1OcTXE2xdkUZ1OcTXG2vNkUZ1Oc7QNqeZ8n"},"objective_value":80986.22581301467}

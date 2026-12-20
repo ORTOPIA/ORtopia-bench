@@ -1,1 +1,12 @@
-{"problem_id":"P0485","instance_id":"contract_milling_workload","instance_sha256":"7dcf20c2bb0824c1805eb6fc45260a722734945c4c2a30eb4debaa1d665755e2","decisions":{"policy":"psi(w)=V*(t/W)*tan(t*w/W)","root":"t is the unique positive root below pi/2 of 2*alpha*V*t*tan(t)=beta*W","normalized_root_approx":0.31675972048056467,"workload_width":0.3201964474167762}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": "1.158030604453",
+    "upper_bound": "1.158030604454",
+    "evidence": {
+      "source": "verification.json → exact_global_cost_interval",
+      "basis": "解析最优策略与全局成本区间"
+    }
+  },
+  "problem_id":"P0485","instance_id":"contract_milling_workload","instance_sha256":"7dcf20c2bb0824c1805eb6fc45260a722734945c4c2a30eb4debaa1d665755e2","decisions":{"policy":"psi(w)=V*(t/W)*tan(t*w/W)","root":"t is the unique positive root below pi/2 of 2*alpha*V*t*tan(t)=beta*W","normalized_root_approx":0.31675972048056467,"workload_width":0.3201964474167762}}

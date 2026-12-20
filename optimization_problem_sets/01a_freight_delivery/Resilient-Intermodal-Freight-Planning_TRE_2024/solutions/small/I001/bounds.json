@@ -1,1 +1,12 @@
-{"instance_sha256":"1a2fa370dd2508e5932b931c95ed8ac2c771ff0869be895d741146a051342a82","sense":"min","lower_bound":1087.434,"upper_bound":5539.96976875}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": 1087.434,
+    "upper_bound": 1090.462,
+    "evidence": {
+      "source": "solution.json → bound, objective_value",
+      "basis": "同一实例的全局下界与更新后的可行目标值。"
+    }
+  },
+  "instance_sha256":"1a2fa370dd2508e5932b931c95ed8ac2c771ff0869be895d741146a051342a82","sense":"min","lower_bound":1087.434,"upper_bound":1090.462}

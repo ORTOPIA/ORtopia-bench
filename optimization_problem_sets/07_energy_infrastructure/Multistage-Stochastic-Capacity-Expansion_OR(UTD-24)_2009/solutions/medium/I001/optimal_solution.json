@@ -1,1 +1,11 @@
-{"instance_sha256":"d25399ce1be1f27a5e15cdedc539a70574422be1ad3aa8087a1609df024c5200","objective_value":248.33203125,"variables":{"grant_bits_base64":"//e////c/3/+V4rU//+/3y9521sZ+p+bJ4x7yX76/xPmhOSFkyccIgUGZAA0BE7FYCQZI6b4E1d9VwtmUpNaiyAAAAAAkAACABEAIAgAEwACAQCAIOAEGAgBAAwAACIBgAoQAxYAAQgAAgAGSSAMAAkihEIgAAGGAAhEoBgIAgA=","selector_encoding":"all_granted"}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 248.33203125,
+    "evidence": {
+      "source": "reference.json → exact_optimum、exact_lower_bound、proof_file",
+      "basis": "精确 Bellman 下界等于最优值 63573/256"
+    }
+  },
+  "instance_sha256":"d25399ce1be1f27a5e15cdedc539a70574422be1ad3aa8087a1609df024c5200","objective_value":248.33203125,"variables":{"grant_bits_base64":"//e////c/3/+V4rU//+/3y9521sZ+p+bJ4x7yX76/xPmhOSFkyccIgUGZAA0BE7FYCQZI6b4E1d9VwtmUpNaiyAAAAAAkAACABEAIAgAEwACAQCAIOAEGAgBAAwAACIBgAoQAxYAAQgAAgAGSSAMAAkihEIgAAGGAAhEoBgIAgA=","selector_encoding":"all_granted"}}

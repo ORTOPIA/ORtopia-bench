@@ -1,1 +1,11 @@
-{"instance_sha256":"2b37d0e773fc4a185076051c6b81af35eebef7cfec1c2dfe2d7cc58881c52ec2","ring_policy":"{\"same_type\":\"pair_all\",\"cross_edges\":{\"encoding\":\"empty\"}}","objective_value":374100.0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 374100.0,
+    "evidence": {
+      "source": "proof.json → proof，certificates.medium/P0059",
+      "basis": "登记解析界或松弛界与可行目标一致（374100.0）"
+    }
+  },
+  "instance_sha256":"2b37d0e773fc4a185076051c6b81af35eebef7cfec1c2dfe2d7cc58881c52ec2","ring_policy":"{\"same_type\":\"pair_all\",\"cross_edges\":{\"encoding\":\"empty\"}}","objective_value":374100.0}

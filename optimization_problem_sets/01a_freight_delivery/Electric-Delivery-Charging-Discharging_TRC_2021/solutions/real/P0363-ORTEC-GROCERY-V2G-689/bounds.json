@@ -1,1 +1,13 @@
-{"problem_id":"P0363","instance_id":"P0363-ORTEC-GROCERY-V2G-689","instance_sha256":"5fe157136799da8a01b7ab576a14d0a9383b40e958cb09def7b73d2eb9309d5b","sense":"min","lower_bound":"212381516911/2310000000","upper_bound":"152631114871/1320000000"}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": "212381516911/2310000000",
+    "upper_bound": "152631114871/1320000000",
+    "display": "[≈91.94005061082251, ≈115.6296324780303]",
+    "evidence": {
+      "source": "manifest.json#verified_feasible_usd 和 manifest.json#global_lower_bound_usd",
+      "basis": "原始可行值及全局对侧界，未证最优。"
+    }
+  },
+  "problem_id":"P0363","instance_id":"P0363-ORTEC-GROCERY-V2G-689","instance_sha256":"5fe157136799da8a01b7ab576a14d0a9383b40e958cb09def7b73d2eb9309d5b","sense":"min","lower_bound":"212381516911/2310000000","upper_bound":"152631114871/1320000000"}

@@ -1,1 +1,15 @@
-{"problem_id":"P0458","instance_id":"uci_probing_20261208","instance_sha256":"5dcd46bd551ec4d626002480aa4bb753190dc4f60877481cca02c7159ce8ca41","decisions":{"optimal_online_rule":{"first":"inspect, accept iff gross reward >= continuation_pence","continuation_pence":"18809068/16475","last":"accept if capacity remains"}}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "405639708894/271425625",
+    "evidence": {
+      "source": "verification.json → best_online_expectation_pence，原题实证 README.md",
+      "basis": "原题给出两阶段支配证明。第一期先检查，收益达到续期价值时接受。最后一期有余量即接受。",
+      "derivation": [
+        "For the optimal online policy, let W be the unconditional mean reward of the second order line. At the last period it is optimal to fulfill any positive reward when capacity remains. Inspecting the first line and accepting exactly when its reward is at least W is feasible and dominates rejecting or accepting it unseen. Exact averaging verifies global online optimality over the specified information structure. Offline sees future public types in advance, giving an ex-ante expectation of £15.689702; its conditional value on the two held-out public types is £15.363636. Future subtypes remain hidden. The [independent verifier](verify.py) checks original primal and dual rows, two-stage decisions, full expectation, and count-conditional values on the realized path using an independent primal vertex enumeration."
+      ]
+    },
+    "note": "校准模型下在线最优期望收益，单位为便士。"
+  },
+  "problem_id":"P0458","instance_id":"uci_probing_20261208","instance_sha256":"5dcd46bd551ec4d626002480aa4bb753190dc4f60877481cca02c7159ce8ca41","decisions":{"optimal_online_rule":{"first":"inspect, accept iff gross reward >= continuation_pence","continuation_pence":"18809068/16475","last":"accept if capacity remains"}}}

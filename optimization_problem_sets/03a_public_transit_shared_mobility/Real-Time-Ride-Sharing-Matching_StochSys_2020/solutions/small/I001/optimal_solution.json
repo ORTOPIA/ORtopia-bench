@@ -1,1 +1,13 @@
-{"instance_sha256":"0fa556e90f1e094eb57423094d249c74a9b80665bb7dfdfd2e1b061df0b3a2a0","policy":{"recommend_if_available":{"p000_00":"d000","p000_01":"d000","p001_00":"d001","p001_01":"d001"},"if_empty":0}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "逐路径收益 = 1.586174097177079 × M₀ + 1.8079532289948463 × M₁",
+    "evidence": {
+      "source": "solution.json → positive_reward_by_zone、proof · proof.json → proof",
+      "basis": "按累计供需前缀证明所有路径同时达到匹配收益上界",
+      "method": "Work-conserving acceptance attains the prefix upper envelope on the common homogeneous reward process."
+    },
+    "note": "逐路径最优策略，无固定单一目标值。 M₀、M₁ 分别为 d000、d001 区的最优匹配数。各池最优匹配数等于累计合格需求减去所有时点累计需求超出累计供给的最大正差。每条路径单独比较。"
+  },
+  "instance_sha256":"0fa556e90f1e094eb57423094d249c74a9b80665bb7dfdfd2e1b061df0b3a2a0","policy":{"recommend_if_available":{"p000_00":"d000","p000_01":"d000","p001_00":"d001","p001_01":"d001"},"if_empty":0}}

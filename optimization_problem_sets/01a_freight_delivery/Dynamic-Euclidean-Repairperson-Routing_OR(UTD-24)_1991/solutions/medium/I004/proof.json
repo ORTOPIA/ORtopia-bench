@@ -1,1 +1,13 @@
-{"instance_sha256":"d54a6b15c0c9432f60f905f1def0814f54d7291871c3040e1a44b5d623fb675e","scope":"finite_instance","proof":"Once three arrivals are observed every service order is feasible. The six route scores exhaust all permutations; repeated locations are combined. Pre-dispatch waiting and mean service contribute the same amount regardless of order.","sense":"min","lower_bound":7.308200976785126,"upper_bound":7.308200976785126}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 7.308200976785126,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。"
+  },
+  "instance_sha256":"d54a6b15c0c9432f60f905f1def0814f54d7291871c3040e1a44b5d623fb675e","scope":"finite_instance","proof":"Once three arrivals are observed every service order is feasible. The six route scores exhaust all permutations; repeated locations are combined. Pre-dispatch waiting and mean service contribute the same amount regardless of order.","sense":"min","lower_bound":7.308200976785126,"upper_bound":7.308200976785126}

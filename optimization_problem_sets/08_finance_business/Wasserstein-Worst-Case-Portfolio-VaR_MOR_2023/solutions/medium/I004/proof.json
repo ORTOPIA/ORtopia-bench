@@ -1,1 +1,13 @@
-{"instance_sha256":"708b72478ab312fa8d028960976eac1b92584c6c5e71898c2549e1732d87f91a","scope":"finite_instance","proof":"Nonnegative per-atom excesses have lower epigraph bound q-y_i. Their least possible weighted sum is strictly increasing at the certified root. The root exhausts the transport budget. The separate Gaussian root uses the analytic truncated-normal first moment.","sense":"max","lower_bound":0.5260316968821752,"upper_bound":0.5260316968821752}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 0.5260316968821752,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。"
+  },
+  "instance_sha256":"708b72478ab312fa8d028960976eac1b92584c6c5e71898c2549e1732d87f91a","scope":"finite_instance","proof":"Nonnegative per-atom excesses have lower epigraph bound q-y_i. Their least possible weighted sum is strictly increasing at the certified root. The root exhausts the transport budget. The separate Gaussian root uses the analytic truncated-normal first moment.","sense":"max","lower_bound":0.5260316968821752,"upper_bound":0.5260316968821752}

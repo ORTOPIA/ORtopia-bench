@@ -1,1 +1,11 @@
-{"problem_id":"P0443","instance_id":"rhine_service_choice","instance_sha256":"dc2c53f651f5e88acc398a92397a5b2c7da00ca8b48031702c25bb06250464f5","decisions":{"schedule":[{"item":2,"s":1,"k":0,"f":35,"v":22,"x":[[1,6300],[16,6300]]},{"item":6,"s":3,"k":0,"f":1,"v":1,"x":[[3,100],[32,180]]},{"item":9,"s":4,"k":1,"f":2,"v":3,"x":[[4,600],[40,600]]},{"item":11,"s":5,"k":1,"f":13,"v":15,"x":[[5,3500],[48,3100]]}],"denominator":5760,"lift":"Unlisted schedules, vessels, frequencies and operator flows are zero. Each OD selects the first highest-utility competitor for residual demand. lambda=0. Set price=max(0,(bar+beta_frequency*all_serving_frequencies)/(-beta_cost)). Digits are the native service-frequency bits and products are bit times cargo. For each alternative yI=1 iff utility is strictly below zero, yII=1 iff its flow is positive."}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "122134625/72",
+    "evidence": {
+      "source": "verification.json → lower_eur",
+      "basis": "全局界经核实，欧元上下界一致"
+    }
+  },
+  "problem_id":"P0443","instance_id":"rhine_service_choice","instance_sha256":"dc2c53f651f5e88acc398a92397a5b2c7da00ca8b48031702c25bb06250464f5","decisions":{"schedule":[{"item":2,"s":1,"k":0,"f":35,"v":22,"x":[[1,6300],[16,6300]]},{"item":6,"s":3,"k":0,"f":1,"v":1,"x":[[3,100],[32,180]]},{"item":9,"s":4,"k":1,"f":2,"v":3,"x":[[4,600],[40,600]]},{"item":11,"s":5,"k":1,"f":13,"v":15,"x":[[5,3500],[48,3100]]}],"denominator":5760,"lift":"Unlisted schedules, vessels, frequencies and operator flows are zero. Each OD selects the first highest-utility competitor for residual demand. lambda=0. Set price=max(0,(bar+beta_frequency*all_serving_frequencies)/(-beta_cost)). Digits are the native service-frequency bits and products are bit times cargo. For each alternative yI=1 iff utility is strictly below zero, yII=1 iff its flow is positive."}}

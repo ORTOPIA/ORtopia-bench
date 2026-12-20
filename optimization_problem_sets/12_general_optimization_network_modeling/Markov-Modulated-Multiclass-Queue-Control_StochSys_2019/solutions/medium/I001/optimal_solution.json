@@ -1,1 +1,14 @@
-{"instance_sha256":"ec10c16fd761b2535409156e43185f2bb4a9331ceac84116bd6a7fc3327a09ef","variables":{"U":{"kind":"constant","u_exact":{"encoding":"u32_le_zlib","length":10021,"denominator":10021,"numerators":"eJztw0ENAAAMA6Grf9NTsR8krJqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvr2ADU2JyY="}}},"objective_interval":{"lower_bound":0.0010589396533196111,"upper_bound":0.0010589396533196116}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": 0.0010589396533196111,
+    "upper_bound": 0.0010589396533196116,
+    "evidence": {
+      "source": "solution.json → solver_metadata.analytic_certificate，certificates.medium/P0467",
+      "basis": "遍历控制的解析证明和高精度积分区间 [0.0010589396533196111, 0.0010589396533196116]",
+      "method": "Full ergodic verification and half-Gaussian moment formula, independently evaluated using Arb 256-bit directed intervals for 1F1/Gamma."
+    },
+    "note": "仅按证书区间比较，原文件的数值积分值有舍入误差。"
+  },
+  "instance_sha256":"ec10c16fd761b2535409156e43185f2bb4a9331ceac84116bd6a7fc3327a09ef","variables":{"U":{"kind":"constant","u_exact":{"encoding":"u32_le_zlib","length":10021,"denominator":10021,"numerators":"eJztw0ENAAAMA6Grf9NTsR8krJqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqvr2ADU2JyY="}}},"objective_interval":{"lower_bound":0.0010589396533196111,"upper_bound":0.0010589396533196116}}

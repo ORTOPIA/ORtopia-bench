@@ -1,1 +1,12 @@
-{"instance_sha256":"87fb30dbb14ef9219c0a4b3d887218067731f76202dc0833dff05c83b8ad88ee","ring_route_plan":"{\"shared\":{\"u8_zlib_base64\":\"eJztzgENAAAIAyD3/qGNcTchAQkAAJ9NOwActL68HFM=\"},\"dedicated_order\":2576}","objective_value":79437.0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 79437.0,
+    "evidence": {
+      "source": "certificates.medium/P0193",
+      "basis": "登记解析界或松弛界与可行目标一致（79437.0）",
+      "method": "Shared service costs at least the own-stop cost of each parcel. The single dedicated vehicle can replace at most one shared trip; its saving is at most the largest original dedicated discount. Dedicated service of that parcel and own shared service elsewhere attains the bound."
+    }
+  },
+  "instance_sha256":"87fb30dbb14ef9219c0a4b3d887218067731f76202dc0833dff05c83b8ad88ee","ring_route_plan":"{\"shared\":{\"u8_zlib_base64\":\"eJztzgENAAAIAyD3/qGNcTchAQkAAJ9NOwActL68HFM=\"},\"dedicated_order\":2576}","objective_value":79437.0}

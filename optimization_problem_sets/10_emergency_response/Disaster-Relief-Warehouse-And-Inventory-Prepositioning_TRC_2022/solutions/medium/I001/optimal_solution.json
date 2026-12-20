@@ -1,1 +1,12 @@
-{"instance_sha256":"488fa4fd77ca14c841c4905f6cd76944ffebfe4d8bae23c9fbd8c6183ecc9330","variables":{"o":1,"z":{"size":10021,"default":0,"exceptions":{"7473":7}},"alpha":{"size":10021,"default":0,"exceptions":{}},"phi":{"size":10021,"default":0,"exceptions":{}},"gamma":0,"lambda":4781130.502981186,"delta":7.0},"objective_value":2390587.251490593}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 2390587.251490593,
+    "evidence": {
+      "source": "certificates.medium/P0464",
+      "basis": "登记解析界或松弛界与可行目标一致（2390587.251490593）",
+      "method": "Source robust moment relaxation and exhaustive worst-atom separation."
+    }
+  },
+  "instance_sha256":"488fa4fd77ca14c841c4905f6cd76944ffebfe4d8bae23c9fbd8c6183ecc9330","variables":{"o":1,"z":{"size":10021,"default":0,"exceptions":{"7473":7}},"alpha":{"size":10021,"default":0,"exceptions":{}},"phi":{"size":10021,"default":0,"exceptions":{}},"gamma":0,"lambda":4781130.502981186,"delta":7.0},"objective_value":2390587.251490593}

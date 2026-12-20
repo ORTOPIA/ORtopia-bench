@@ -1,1 +1,12 @@
-{"instance_sha256":"62293ce10e66eb53fe1c3bfdc7a398c16505429dc5c6c830b013cd05f733c75c","variables":{"after_event":"Give agent i normalized weight w[(i-j) mod n] after the most recent event of agent j. w[0]=0; w[k]=1+(k*rotation_multiplier+rotation_salt) mod (n+1) for k>0.","initial_allocation":"1/n to every agent","n":118,"rotation_multiplier":14,"rotation_salt":91,"wage":0},"objective_value":11.725635593220339}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 11.725635593220339,
+    "evidence": {
+      "source": "certificates.medium/P0508",
+      "basis": "原始参考文件中的全局目标区间闭合（11.725635593220339）",
+      "method": "All adapted EIC contracts in (2.6). Nonnegative payments give the upper bound; constructed event-responsive allocations attain it with zero payments."
+    }
+  },
+  "instance_sha256":"62293ce10e66eb53fe1c3bfdc7a398c16505429dc5c6c830b013cd05f733c75c","variables":{"after_event":"Give agent i normalized weight w[(i-j) mod n] after the most recent event of agent j. w[0]=0; w[k]=1+(k*rotation_multiplier+rotation_salt) mod (n+1) for k>0.","initial_allocation":"1/n to every agent","n":118,"rotation_multiplier":14,"rotation_salt":91,"wage":0},"objective_value":11.725635593220339}

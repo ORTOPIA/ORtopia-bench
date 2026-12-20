@@ -1,1 +1,14 @@
-{"instance_sha256":"e9e76d4bd16189686ab11c1cf81911398fb75f567831ecf9c2a366e1d918ebd6","objective_sense":"min","status":"optimal","objective_value":7335.070313822726,"witness":{"H_seconds":[90,160],"direction_order":["cw","ccw"],"exact_objective":["135200016024380500355445654458771","18432000000000000000000000000"],"m":[4,1],"runs_exclusive_end_and_catalog_index":[[1000000,3]]},"objective_scope":"finite","objective_interval":[7335.070313822726,7335.070313822727]}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": 7335.070313822726,
+    "upper_bound": 7335.070313822727,
+    "scope": "finite",
+    "evidence": {
+      "source": "solution.json",
+      "basis": "claim=finite_optimal，proof、lower_bound 与 upper_bound 给出有限模型最优性依据"
+    },
+    "note": "仅适用于登记的有限模型。"
+  },
+  "instance_sha256":"e9e76d4bd16189686ab11c1cf81911398fb75f567831ecf9c2a366e1d918ebd6","objective_sense":"min","status":"optimal","objective_value":7335.070313822726,"witness":{"H_seconds":[90,160],"direction_order":["cw","ccw"],"exact_objective":["135200016024380500355445654458771","18432000000000000000000000000"],"m":[4,1],"runs_exclusive_end_and_catalog_index":[[1000000,3]]},"objective_scope":"finite","objective_interval":[7335.070313822726,7335.070313822727]}

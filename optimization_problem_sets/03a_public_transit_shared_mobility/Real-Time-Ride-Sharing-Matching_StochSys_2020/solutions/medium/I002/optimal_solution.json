@@ -1,1 +1,13 @@
-{"instance_sha256":"8e52f1aca29ca91c7536dcfc9da2994cb5e2f473a19ebb57359a2e3a2d167e1d","policy":{"driver_type":"d000","type_order":"passenger_index_ascending","when_stocked":"eJz7/38UjIJRMApGAQ0AAL2+We0=","when_empty":"eJxjYBgFo2AUjIJRQAMAAAVfAAE="}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "逐路径收益 = 3.3021271405862613 × M",
+    "evidence": {
+      "source": "instance.json → reward_per_match，solution.json → optimality_certificate · proof.json → proof",
+      "basis": "按累计供需前缀证明所有路径同时达到匹配收益上界",
+      "method": "Work-conserving acceptance attains the prefix upper envelope on the common homogeneous reward process."
+    },
+    "note": "逐路径最优策略，无固定单一目标值。 M 为共享池的最优匹配数。各池最优匹配数等于累计合格需求减去所有时点累计需求超出累计供给的最大正差。每条路径单独比较。"
+  },
+  "instance_sha256":"8e52f1aca29ca91c7536dcfc9da2994cb5e2f473a19ebb57359a2e3a2d167e1d","policy":{"driver_type":"d000","type_order":"passenger_index_ascending","when_stocked":"eJz7/38UjIJRMApGAQ0AAL2+We0=","when_empty":"eJxjYBgFo2AUjIJRQAMAAAVfAAE="}}

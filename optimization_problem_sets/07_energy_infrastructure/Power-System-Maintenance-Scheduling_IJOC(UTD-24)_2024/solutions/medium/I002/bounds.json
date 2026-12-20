@@ -1,1 +1,12 @@
-{"instance_sha256":"9fa423d139615c8e80494e58665cbb04bb7239d596e287c9924c5e0af8fffffe","sense":"min","lower_bound":22290.20056329042,"upper_bound":22290.200563959206}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": 22290.20056329042,
+    "upper_bound": 22290.200563959206,
+    "evidence": {
+      "source": "lower_bound, upper_bound",
+      "basis": "所选实例的目标区间，按上下界比较。"
+    }
+  },
+  "instance_sha256":"9fa423d139615c8e80494e58665cbb04bb7239d596e287c9924c5e0af8fffffe","sense":"min","lower_bound":22290.20056329042,"upper_bound":22290.200563959206}

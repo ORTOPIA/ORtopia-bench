@@ -1,1 +1,14 @@
-{"instance_sha256":"5eb02e780d46a6c2a6ba2f30560007df3798f69640faec39f95a93ff73b29be4","objective_sense":"min","status":"optimal","objective_value":2.1733879167786654,"witness":{"all_reachable_actions_certified":true,"evaluation":"The attained expectation is the fixed-policy recursion using the stored integer edge weights divided by each row total and the stored rational discount. This expectation is approximated by root_grid_units times initial_discount divided by value_scale. Use zero continuation beyond the last date.","exact_lower":[5311031098487551,2443664592732160],"exact_upper":[5311031098520319,2443664592732160],"initial_base":"B2","initial_pending_return_tick":3,"policy":"Build one cache with reconstruct_policy. At a hospital completion pass the elapsed grid date, the other units' sorted phase codes, the zero-based hospital index and waiting code to policy_base. An empty queue is -1, and an occupied queue uses 2*zone+priority with urgent priority 1. At other events take the empty action. Phase codes in order are bases, returns ordered by hospital then base, zone scene phases, zone late approaches, hospital transfers, and the initial approach.","root_grid_units":5974163215415,"value_abs_error":6.7046844516749864e-12,"value_scale":2199023255552},"objective_scope":"finite","objective_interval":[2.17338791677196,2.1733879167853707]}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": 2.17338791677196,
+    "upper_bound": 2.1733879167853707,
+    "scope": "finite",
+    "evidence": {
+      "source": "solution.json",
+      "basis": "claim=finite_optimal，proof、lower_bound 与 upper_bound 给出有限模型最优性依据"
+    },
+    "note": "仅适用于登记的有限模型。"
+  },
+  "instance_sha256":"5eb02e780d46a6c2a6ba2f30560007df3798f69640faec39f95a93ff73b29be4","objective_sense":"min","status":"optimal","objective_value":2.1733879167786654,"witness":{"all_reachable_actions_certified":true,"evaluation":"The attained expectation is the fixed-policy recursion using the stored integer edge weights divided by each row total and the stored rational discount. This expectation is approximated by root_grid_units times initial_discount divided by value_scale. Use zero continuation beyond the last date.","exact_lower":[5311031098487551,2443664592732160],"exact_upper":[5311031098520319,2443664592732160],"initial_base":"B2","initial_pending_return_tick":3,"policy":"Build one cache with reconstruct_policy. At a hospital completion pass the elapsed grid date, the other units' sorted phase codes, the zero-based hospital index and waiting code to policy_base. An empty queue is -1, and an occupied queue uses 2*zone+priority with urgent priority 1. At other events take the empty action. Phase codes in order are bases, returns ordered by hospital then base, zone scene phases, zone late approaches, hospital transfers, and the initial approach.","root_grid_units":5974163215415,"value_abs_error":6.7046844516749864e-12,"value_scale":2199023255552},"objective_scope":"finite","objective_interval":[2.17338791677196,2.1733879167853707]}

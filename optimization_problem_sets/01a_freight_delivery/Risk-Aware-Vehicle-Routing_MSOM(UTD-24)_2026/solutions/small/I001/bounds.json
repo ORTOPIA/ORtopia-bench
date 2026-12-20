@@ -1,1 +1,12 @@
-{"instance_sha256":"21acb59103cc085c4d2fceb5b5a4cce2b53f18322b768bad779b647f65bb0705","sense":"min","lower_bound":5.1223914431608275,"upper_bound":5.122391443160996}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": 5.1223914431608275,
+    "upper_bound": 5.122391443160996,
+    "evidence": {
+      "source": "certificates.small/P0084.reason",
+      "basis": "按原登记的有理数枚举区间比较。"
+    }
+  },
+  "instance_sha256":"21acb59103cc085c4d2fceb5b5a4cce2b53f18322b768bad779b647f65bb0705","sense":"min","lower_bound":5.1223914431608275,"upper_bound":5.122391443160996}

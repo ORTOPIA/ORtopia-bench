@@ -1,1 +1,13 @@
-{"instance_sha256":"3f5be855df9c11be6a0c5eaf8addf7e30ba60d38c57222eb320d5c78d620de04","scope":"finite_instance","proof":"Bellman induction compares both admissible drift vectors before revealing the next cubature increment. The feed-forward Skorokhod projection is triangular. The final-stage continuation is one holding charge. Integer scaling makes all comparisons exact.","sense":"min","lower_bound":12.111154845109127,"upper_bound":12.111154845109127}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 12.111154845109127,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。"
+  },
+  "instance_sha256":"3f5be855df9c11be6a0c5eaf8addf7e30ba60d38c57222eb320d5c78d620de04","scope":"finite_instance","proof":"Bellman induction compares both admissible drift vectors before revealing the next cubature increment. The feed-forward Skorokhod projection is triangular. The final-stage continuation is one holding charge. Integer scaling makes all comparisons exact.","sense":"min","lower_bound":12.111154845109127,"upper_bound":12.111154845109127}

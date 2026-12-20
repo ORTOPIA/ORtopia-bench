@@ -1,1 +1,13 @@
-{"instance_sha256":"d28ce85bee8de11449456f00e6916df11eeea7dae60f1f966b8b9b191cad773f","sense":"max","lower_bound":0.14052734374999998,"upper_bound":0.14052734375}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "1439/10240",
+    "evidence": {
+      "source": "solution.json → variables.finite_exact_lower、finite_exact_upper，certificates.small/P0465",
+      "basis": "有限时域的精确有理数上下界相等。最优值 1439/10240。",
+      "method": "Finite Eq.2 nonanticipating retailer policy, finite terminal purchase correction. Numerical QP and exact lower/upper agree on the full registered robust profit."
+    },
+    "note": "只用于式 (2) 有限时域模型，区别于平稳平均值。"
+  },
+  "instance_sha256":"d28ce85bee8de11449456f00e6916df11eeea7dae60f1f966b8b9b191cad773f","sense":"max","lower_bound":"1439/10240","upper_bound":0.14052734375}

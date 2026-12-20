@@ -1,1 +1,13 @@
-{"problem_id":"P0063","instance_id":"I012","instance_sha256":"6359303ca04b67fb0c833126975e852179e2d192b48b27dfc94751c8fab6468e","sense":"min","lower_bound":"1113080449113943665","upper_bound":"1177126987873009770"}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": "1113080449113943665",
+    "upper_bound": "1177126987873009770",
+    "evidence": {
+      "source": "lower_bound, upper_bound",
+      "basis": "所选实例的目标区间，按上下界比较。"
+    },
+    "note": "原始值为整数刻度。除以 5×10¹² 后，费用区间为 [≈222616.08982278872, ≈235425.39757460196]。"
+  },
+  "problem_id":"P0063","instance_id":"I012","instance_sha256":"6359303ca04b67fb0c833126975e852179e2d192b48b27dfc94751c8fab6468e","sense":"min","lower_bound":"1113080449113943665","upper_bound":"1177126987873009770"}

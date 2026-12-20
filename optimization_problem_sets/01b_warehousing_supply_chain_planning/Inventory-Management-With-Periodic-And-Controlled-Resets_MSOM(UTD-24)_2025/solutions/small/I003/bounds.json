@@ -1,1 +1,13 @@
-{"instance_sha256":"66cf1b0171f872d287a68a4828c7b46563fe06fc3cdddc4ac2ccef720faae887","sense":"min","lower_bound":231.63311091911606,"upper_bound":231.6331109191161}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "144689719095/624650416",
+    "evidence": {
+      "source": "solution.json → initial_bounds、certificate，certificates.small/P0489",
+      "basis": "再生 Bellman 逐库存、逐行动核验，初始成本精确上下界相等。最优值 144689719095/624650416。",
+      "method": "All ages, inventory rows and actions in the source regeneration Bellman system; exact rational initial cost."
+    },
+    "note": "完整折扣期，给定的有限有理数需求分布。"
+  },
+  "instance_sha256":"66cf1b0171f872d287a68a4828c7b46563fe06fc3cdddc4ac2ccef720faae887","sense":"min","lower_bound":"144689719095/624650416","upper_bound":"144689719095/624650416"}

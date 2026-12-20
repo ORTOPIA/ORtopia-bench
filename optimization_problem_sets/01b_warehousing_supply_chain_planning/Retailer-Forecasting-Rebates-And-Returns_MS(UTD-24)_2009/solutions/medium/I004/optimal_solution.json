@@ -1,1 +1,12 @@
-{"instance_sha256":"9be71562a050c780c5245fbe47571e837ae662d349625859c0ae0529bfc73c79","selected_regime":"N","actions":{"N":{"q":"10435","r":"0","t":"125290"}},"objective_value":83550.0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 83550.0,
+    "evidence": {
+      "source": "certificates.medium/P0471",
+      "basis": "登记解析界或松弛界与可行目标一致（83550.0）",
+      "method": "Upper for both available regimes by exact rational integration and original surplus maximization."
+    }
+  },
+  "instance_sha256":"9be71562a050c780c5245fbe47571e837ae662d349625859c0ae0529bfc73c79","selected_regime":"N","actions":{"N":{"q":"10435","r":"0","t":"125290"}},"objective_value":83550.0}

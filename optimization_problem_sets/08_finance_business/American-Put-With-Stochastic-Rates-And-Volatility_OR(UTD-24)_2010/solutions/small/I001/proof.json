@@ -1,1 +1,13 @@
-{"instance_sha256":"704d70037af0640ce4dfebae909bbb8b14a71daf03d414979f3414a863146d14","scope":"finite_instance","proof":"Backward induction applies the date's discounted stock weights and two regime transitions before taking the better of exercise and waiting. All finite-kernel arithmetic and action comparisons are exact.","sense":"max","lower_bound":3.5598868179193,"upper_bound":3.5598868179193}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 3.5598868179193,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。"
+  },
+  "instance_sha256":"704d70037af0640ce4dfebae909bbb8b14a71daf03d414979f3414a863146d14","scope":"finite_instance","proof":"Backward induction applies the date's discounted stock weights and two regime transitions before taking the better of exercise and waiting. All finite-kernel arithmetic and action comparisons are exact.","sense":"max","lower_bound":3.5598868179193,"upper_bound":3.5598868179193}

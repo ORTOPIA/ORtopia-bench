@@ -1,1 +1,12 @@
-{"instance_sha256":"41047b042985121451c094996d94eda0410b364c92ebcd297f35e5ca567537be","collection_vector":"eJybqWCpolTRMueAo4Gz+kMWntaJBgJ8SR45HZwPFYVV2l1Y+icIW3CkvVCZ07DQQIjtkCNPJ6+hok1K05MJHQ8Ei5jYD/LMbRE2EHE75GDRocjIQE0wo1Y6v1z+Xe/fH3afk6rfnH+903b/8fJ7fvduVldszn/89t3hvRvl76fH5fT/rbTd/vz7j3O3T1pX8+d/y91zt3aH+bfHv890v91ov/75tz9y9yuFg5SiTmnckCg4UPqg9VAAQ1OAt0b7qhlzNmwMM3BhYeM40arNqDXBh+OEiMTkhDymxQ2NU5iLVUTu6EhWdCgwuHG4XZgh0pUsKOWbcNBAxcgpSJPDU4eDTSxZgKchQ8B+tVvCGoEuDyYJFqdG122Ny7VZFhzRimHLVBQ5dtCEYdbMRxZuCpxLRFkaWhnTtj0MOsHsz8S2iOFOB4t0oZRJsyYjAwsLC3uDIAcDWwPLDIYGAwGGA44cnSwMCjYuTAwNHA2MDExMjQw8DQICAm4NDBIMDIYMSg3NPgwcQoIcTG4PFBoaJxkwsDEAZdgEFFQ82BoZBBRZEgQOXHDgYHBmYOFhYeBgEEpiYnBgOKnIcFDhCQNXg4QSJxtQtqXBQcCZwZmDg4NBQZOBIaNBgIHBwIGpgYWhdSKDAJMTB1XjdBSMglEw8sCD/6NgFIyCkQaYAWFJkJk=","objective_value":86776.0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 86776.0,
+    "evidence": {
+      "source": "certificates.medium/P0094",
+      "basis": "登记解析界或松弛界与可行目标一致（86776.0）",
+      "method": "Start with all singletons. Only neighboring early customers can be paired. In each three-stop early neighborhood the two pairs overlap, so at most the larger physical distance saving can be taken. The whole-fleet schedule attains the sum of these savings."
+    }
+  },
+  "instance_sha256":"41047b042985121451c094996d94eda0410b364c92ebcd297f35e5ca567537be","collection_vector":"eJybqWCpolTRMueAo4Gz+kMWntaJBgJ8SR45HZwPFYVV2l1Y+icIW3CkvVCZ07DQQIjtkCNPJ6+hok1K05MJHQ8Ei5jYD/LMbRE2EHE75GDRocjIQE0wo1Y6v1z+Xe/fH3afk6rfnH+903b/8fJ7fvduVldszn/89t3hvRvl76fH5fT/rbTd/vz7j3O3T1pX8+d/y91zt3aH+bfHv890v91ov/75tz9y9yuFg5SiTmnckCg4UPqg9VAAQ1OAt0b7qhlzNmwMM3BhYeM40arNqDXBh+OEiMTkhDymxQ2NU5iLVUTu6EhWdCgwuHG4XZgh0pUsKOWbcNBAxcgpSJPDU4eDTSxZgKchQ8B+tVvCGoEuDyYJFqdG122Ny7VZFhzRimHLVBQ5dtCEYdbMRxZuCpxLRFkaWhnTtj0MOsHsz8S2iOFOB4t0oZRJsyYjAwsLC3uDIAcDWwPLDIYGAwGGA44cnSwMCjYuTAwNHA2MDExMjQw8DQICAm4NDBIMDIYMSg3NPgwcQoIcTG4PFBoaJxkwsDEAZdgEFFQ82BoZBBRZEgQOXHDgYHBmYOFhYeBgEEpiYnBgOKnIcFDhCQNXg4QSJxtQtqXBQcCZwZmDg4NBQZOBIaNBgIHBwIGpgYWhdSKDAJMTB1XjdBSMglEw8sCD/6NgFIyCkQaYAWFJkJk=","objective_value":86776.0}

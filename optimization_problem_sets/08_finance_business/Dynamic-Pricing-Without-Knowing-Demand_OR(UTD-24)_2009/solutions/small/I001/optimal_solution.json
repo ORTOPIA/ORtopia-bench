@@ -1,1 +1,13 @@
-{"instance_sha256":"21279343e7b328b63d87991a0ebb22bc0573e52a323a7dd5f48da3d8318a7ff7","objective_value":0.2944747697071173,"variables":{"policy_tree":[1,[1,[0,[0,null,null],[0,null,null]],[0,[0,null,null],null]],[1,[1,[0,null,null],null],null]]},"scope":"finite_instance"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 0.2944747697071173,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "reference.json → finite_certificate.exact_minimax_regret、attained_regret_exact_rational",
+      "basis": "精确最小最大遗憾与可行方案的有理数值相等"
+    },
+    "note": "仅限给定有限实例。原连续模型另有区间。"
+  },
+  "instance_sha256":"21279343e7b328b63d87991a0ebb22bc0573e52a323a7dd5f48da3d8318a7ff7","objective_value":0.2944747697071173,"variables":{"policy_tree":[1,[1,[0,[0,null,null],[0,null,null]],[0,[0,null,null],null]],[1,[1,[0,null,null],null],null]]},"scope":"finite_instance"}

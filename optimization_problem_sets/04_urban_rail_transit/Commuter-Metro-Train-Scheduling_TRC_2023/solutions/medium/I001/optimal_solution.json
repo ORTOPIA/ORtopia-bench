@@ -1,1 +1,12 @@
-{"instance_sha256":"0c0b40f97fbea29f5818c4c84edec8e9af3d23a4bf6392af5c50cd96a88cc6c0","decision_values":{"encoding":"three_phase_train_calendar_v1","origin_departure":{"encoding":"f64le_zlib_base64","shape":[44],"data":"eJxjYEACG0ocIHQLhOboh/KnQOg7M6Hi8yG01CKo/BII7bYcqm4lhC5aA1W/HkKf3wDVtwlCp26G6t8CoX9vhZqzHUJP3AE1byeEVt/tgOzcoeBeABi8OjU="},"through":{"encoding":"f64le_zlib_base64","shape":[44],"data":"eJxjYEAGH+wZRvlU5QMAR5kaCw=="},"acceleration_seconds":{"encoding":"f64le_zlib_base64","shape":[44,9],"data":"eJztxTENAAAIA7CJQgD+VS1o4G2fJmc2tm3btv28yGyzcQ=="},"braking_seconds":{"encoding":"f64le_zlib_base64","shape":[44,9],"data":"eJztxTENAAAIA7CJQgD+VS1o4G2fJmc2tm3btv28yGyzcQ=="},"station_speed":{"encoding":"f64le_zlib_base64","shape":[44,10],"data":"eJztwQENAAAAwqD3T20ON6AAAAB4MA3AAAE="}},"objective_value":242682.0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 242682.0,
+    "evidence": {
+      "source": "certificates.medium/P0154",
+      "basis": "登记解析界或松弛界与可行目标一致（242682.0）",
+      "method": "Integrate the original speed trajectory to bound maximum speed by distance over running time. Apply the active safety branch to each adjacent pair, then sum the earliest possible arrival of every train.    full_model"
+    }
+  },
+  "instance_sha256":"0c0b40f97fbea29f5818c4c84edec8e9af3d23a4bf6392af5c50cd96a88cc6c0","decision_values":{"encoding":"three_phase_train_calendar_v1","origin_departure":{"encoding":"f64le_zlib_base64","shape":[44],"data":"eJxjYEACG0ocIHQLhOboh/KnQOg7M6Hi8yG01CKo/BII7bYcqm4lhC5aA1W/HkKf3wDVtwlCp26G6t8CoX9vhZqzHUJP3AE1byeEVt/tgOzcoeBeABi8OjU="},"through":{"encoding":"f64le_zlib_base64","shape":[44],"data":"eJxjYEAGH+wZRvlU5QMAR5kaCw=="},"acceleration_seconds":{"encoding":"f64le_zlib_base64","shape":[44,9],"data":"eJztxTENAAAIA7CJQgD+VS1o4G2fJmc2tm3btv28yGyzcQ=="},"braking_seconds":{"encoding":"f64le_zlib_base64","shape":[44,9],"data":"eJztxTENAAAIA7CJQgD+VS1o4G2fJmc2tm3btv28yGyzcQ=="},"station_speed":{"encoding":"f64le_zlib_base64","shape":[44,10],"data":"eJztwQENAAAAwqD3T20ON6AAAAB4MA3AAAE="}},"objective_value":242682.0}

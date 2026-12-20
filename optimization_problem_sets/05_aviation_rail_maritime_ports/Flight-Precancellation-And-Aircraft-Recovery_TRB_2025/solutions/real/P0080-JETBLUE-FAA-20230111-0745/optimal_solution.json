@@ -1,1 +1,11 @@
-{"problem_id":"P0080","instance_id":"P0080-JETBLUE-FAA-20230111-0745","instance_sha256":"f15ac18dd302ba7ba35b06031800fe2942aa668b71acea2780f9a68616e55e17","decisions":{"advance_cancelled":["B62040"],"policy":{"028":{"recourse":425,"operated":["B61755","B61854","B62041"],"routes":{"N184JB":{"legs":[["B61854",60]],"mask":2,"end":"BOS","cost":60},"N197JB":{"legs":[["B62041",60]],"mask":8,"end":"CLE","cost":75},"N284JB":{"legs":[["B61755",0]],"mask":1,"end":"DCA","cost":15}}},"040":{"recourse":200,"operated":["B61755","B61854","B62041","B62431","B6532"],"routes":{"N184JB":{"legs":[["B61854",30],["B61755",0]],"mask":3,"end":"DCA","cost":30},"N197JB":{"legs":[["B62431",60],["B6532",45]],"mask":48,"end":"BOS","cost":105},"N284JB":{"legs":[["B62041",30]],"mask":8,"end":"CLE","cost":30}}}}}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "805/2",
+    "evidence": {
+      "source": "manifest.json#objective_exact",
+      "basis": "manifest.json 的 objective_exact 与 global_bound_exact 相等。"
+    }
+  },
+  "problem_id":"P0080","instance_id":"P0080-JETBLUE-FAA-20230111-0745","instance_sha256":"f15ac18dd302ba7ba35b06031800fe2942aa668b71acea2780f9a68616e55e17","decisions":{"advance_cancelled":["B62040"],"policy":{"028":{"recourse":425,"operated":["B61755","B61854","B62041"],"routes":{"N184JB":{"legs":[["B61854",60]],"mask":2,"end":"BOS","cost":60},"N197JB":{"legs":[["B62041",60]],"mask":8,"end":"CLE","cost":75},"N284JB":{"legs":[["B61755",0]],"mask":1,"end":"DCA","cost":15}}},"040":{"recourse":200,"operated":["B61755","B61854","B62041","B62431","B6532"],"routes":{"N184JB":{"legs":[["B61854",30],["B61755",0]],"mask":3,"end":"DCA","cost":30},"N197JB":{"legs":[["B62431",60],["B6532",45]],"mask":48,"end":"BOS","cost":105},"N284JB":{"legs":[["B62041",30]],"mask":8,"end":"CLE","cost":30}}}}}}

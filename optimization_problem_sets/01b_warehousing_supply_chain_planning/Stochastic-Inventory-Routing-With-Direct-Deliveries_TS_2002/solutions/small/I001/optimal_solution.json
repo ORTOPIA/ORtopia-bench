@@ -1,1 +1,13 @@
-{"instance_sha256":"f6fb0b0f821eeedbf1fb0e7997c943a32929c414bf51d0003a76f576ed71ab5d","inventory_states":[[0,0],[0,3],[2,0],[2,3]],"final_policy":[{"state_id":0,"visit_counts":[[0,1],[1,1]],"deliveries":[[0,2],[1,2]]},{"state_id":1,"visit_counts":[[0,1],[0,0]],"deliveries":[[0,2],[0,0]]},{"state_id":2,"visit_counts":[[0,0],[0,2]],"deliveries":[[0,0],[0,3]]},{"state_id":3,"visit_counts":[[0,0],[0,0]],"deliveries":[[0,0],[0,0]]}],"objective_value":28.0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 28.0,
+    "evidence": {
+      "source": "certificates.small/P0492",
+      "basis": "原目标的全局界与可行目标一致（28.0）",
+      "method": "True discounted system reward; every admissible action has zero successor on the registered instance, and all integral vehicle splits and within-profile delivery vertices are checked."
+    },
+    "note": "从零库存出发的真实折扣奖励。"
+  },
+  "instance_sha256":"f6fb0b0f821eeedbf1fb0e7997c943a32929c414bf51d0003a76f576ed71ab5d","inventory_states":[[0,0],[0,3],[2,0],[2,3]],"final_policy":[{"state_id":0,"visit_counts":[[0,1],[1,1]],"deliveries":[[0,2],[1,2]]},{"state_id":1,"visit_counts":[[0,1],[0,0]],"deliveries":[[0,2],[0,0]]},{"state_id":2,"visit_counts":[[0,0],[0,2]],"deliveries":[[0,0],[0,3]]},{"state_id":3,"visit_counts":[[0,0],[0,0]],"deliveries":[[0,0],[0,0]]}],"objective_value":28.0}

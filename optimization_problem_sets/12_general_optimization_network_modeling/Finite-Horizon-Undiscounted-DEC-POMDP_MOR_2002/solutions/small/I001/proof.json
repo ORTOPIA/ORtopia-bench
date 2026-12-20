@@ -1,1 +1,12 @@
-{"instance_sha256":"c17cd3147b281d7f7afeb1cd245735b56d96b97df3d2c231f751b9975de61db3","scope":"original_instance","proof":"Evaluate the two local policies exactly. If their return equals the optimum of the controller pooling both observations, the local policies are globally optimal. Conditional reset makes the pooled posterior depend only on the preceding joint action and observation.","sense":"max","lower_bound":13.430965296924114,"upper_bound":13.430965296924114}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 13.430965296924114,
+    "scope": "original_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    }
+  },
+  "instance_sha256":"c17cd3147b281d7f7afeb1cd245735b56d96b97df3d2c231f751b9975de61db3","scope":"original_instance","proof":"Evaluate the two local policies exactly. If their return equals the optimum of the controller pooling both observations, the local policies are globally optimal. Conditional reset makes the pooled posterior depend only on the preceding joint action and observation.","sense":"max","lower_bound":13.430965296924114,"upper_bound":13.430965296924114}

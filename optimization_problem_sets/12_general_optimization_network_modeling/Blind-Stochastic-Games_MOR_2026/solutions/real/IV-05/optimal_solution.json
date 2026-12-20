@@ -1,1 +1,11 @@
-{"problem_id":"P0538","instance_id":"IV-05","instance_sha256":"8b5a031a90aec5d0e574925453d7b5b9619f8e8ec495c416a8a992eb08e4fd67","decisions":{"action":0,"policy":"Always predict low","stationary":["1/2","1/2"],"strict_threshold_decision":false}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "1/2",
+    "evidence": {
+      "source": "verification.json → objective",
+      "basis": "原档 optimality_proven，目标与界相等"
+    }
+  },
+  "problem_id":"P0538","instance_id":"IV-05","instance_sha256":"8b5a031a90aec5d0e574925453d7b5b9619f8e8ec495c416a8a992eb08e4fd67","decisions":{"action":0,"policy":"Always predict low","stationary":["1/2","1/2"],"strict_threshold_decision":false}}

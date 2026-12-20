@@ -1,1 +1,16 @@
-{"instance_sha256":"660681b33a3a0e556faa1e8ff519b0083b9c65cd93c47f685ac92c0403be7a56","days":[{"day":1,"measured_mean":["8","6","9","5"],"strategic":{"feasible":true,"objective":"1749/2","actions":[5,6,4,7],"joint_mass":"1","crew_profile":[0,0,0,0,1,1,1,1,0,0,0,0,0],"dp_layer_sizes":[13,97,407,1065]},"after_measurement":["39/4","10","41/4","35/4","9","37/4","43/4","11","45/4","31/4","8","33/4"]},{"day":2,"measured_mean":["10","9","11","8"],"strategic":{"feasible":true,"objective":"1863/2","actions":[5,6,4,7],"joint_mass":"1","crew_profile":[0,0,0,0,1,1,1,1,0,0,0,0,0],"dp_layer_sizes":[13,93,404,1045]},"after_measurement":["47/4","12","49/4","47/4","12","49/4","51/4","13","53/4","43/4","11","45/4"]}]}
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": [
+      "1749/2",
+      "1863/2"
+    ],
+    "display": "第1天 (1749/2)，第2天 (1863/2)",
+    "evidence": {
+      "source": "days[].strategic.objective · reference_solution.json",
+      "basis": "同版模型的参考目标值。"
+    },
+    "note": "原记录只执行了战略层，两天分别比较。"
+  },
+  "instance_sha256":"660681b33a3a0e556faa1e8ff519b0083b9c65cd93c47f685ac92c0403be7a56","days":[{"day":1,"measured_mean":["8","6","9","5"],"strategic":{"feasible":true,"objective":"1749/2","actions":[5,6,4,7],"joint_mass":"1","crew_profile":[0,0,0,0,1,1,1,1,0,0,0,0,0],"dp_layer_sizes":[13,97,407,1065]},"after_measurement":["39/4","10","41/4","35/4","9","37/4","43/4","11","45/4","31/4","8","33/4"]},{"day":2,"measured_mean":["10","9","11","8"],"strategic":{"feasible":true,"objective":"1863/2","actions":[5,6,4,7],"joint_mass":"1","crew_profile":[0,0,0,0,1,1,1,1,0,0,0,0,0],"dp_layer_sizes":[13,93,404,1045]},"after_measurement":["47/4","12","49/4","47/4","12","49/4","51/4","13","53/4","43/4","11","45/4"]}]}

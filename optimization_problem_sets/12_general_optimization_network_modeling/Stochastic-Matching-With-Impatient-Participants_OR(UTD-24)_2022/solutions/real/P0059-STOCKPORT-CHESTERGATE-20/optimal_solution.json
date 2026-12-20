@@ -1,1 +1,14 @@
-{"problem_id":"P0059","instance_id":"P0059-STOCKPORT-CHESTERGATE-20","instance_sha256":"ffc78787d1891ab2eaf8af601579e1395f09c1bd8b679964f5f66fa3776657ff","decisions":{"policy":"At every event match min(taxis,parties) cross-type pairs, no same-type pairs.","signed_state":"taxis minus parties","cutoff_per_side":128}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "lower_bound": "6613136498001/1000000000000",
+    "upper_bound": "3306568249001/500000000000",
+    "display": "[≈6.613136498001, ≈6.613136498002]",
+    "evidence": {
+      "source": "verification.json → verified_interval",
+      "basis": "平稳流量平衡证书与匹配策略最优性证明"
+    },
+    "note": "校准后的匹配模型，每小时。"
+  },
+  "problem_id":"P0059","instance_id":"P0059-STOCKPORT-CHESTERGATE-20","instance_sha256":"ffc78787d1891ab2eaf8af601579e1395f09c1bd8b679964f5f66fa3776657ff","decisions":{"policy":"At every event match min(taxis,parties) cross-type pairs, no same-type pairs.","signed_state":"taxis minus parties","cutoff_per_side":128}}

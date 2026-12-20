@@ -1,1 +1,13 @@
-{"instance_sha256":"6e8026501864e8d4bdd7e8e5cbcadcdd3ae3471b7a548673cdcf38477e65f8ec","scope":"finite_instance","proof":"Conditional on continuing, the active-state posterior depends just on last action and signal. Vanishing costs in the closed state make the lost survival factor multiplicative. Exact backward induction solves all observable histories. The separate stationary Bellman solution has uniqueness by strict contraction.","sense":"min","lower_bound":1.754552528333951,"upper_bound":1.754552528333951}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 1.754552528333951,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。"
+  },
+  "instance_sha256":"6e8026501864e8d4bdd7e8e5cbcadcdd3ae3471b7a548673cdcf38477e65f8ec","scope":"finite_instance","proof":"Conditional on continuing, the active-state posterior depends just on last action and signal. Vanishing costs in the closed state make the lost survival factor multiplicative. Exact backward induction solves all observable histories. The separate stationary Bellman solution has uniqueness by strict contraction.","sense":"min","lower_bound":1.754552528333951,"upper_bound":1.754552528333951}

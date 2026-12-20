@@ -1,1 +1,12 @@
-{"instance_sha256":"ee2f9a9211fecd72cc865bc5382d33c678755af56da8b460e69c8e49b2aad17b","array_sha256":"6712db18e5d96883866f6c7d51d64c9368dbd4b31fcfe5fa628f361420bb4b6d","objective_sense":"min","lower_bound":1.5737203003664035,"upper_bound":2.1258597285486758}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": 1.5737203003664035,
+    "upper_bound": 2.1258597285486758,
+    "evidence": {
+      "source": "lower_bound, upper_bound",
+      "basis": "所选实例的目标区间，按上下界比较。"
+    }
+  },
+  "instance_sha256":"ee2f9a9211fecd72cc865bc5382d33c678755af56da8b460e69c8e49b2aad17b","array_sha256":"6712db18e5d96883866f6c7d51d64c9368dbd4b31fcfe5fa628f361420bb4b6d","objective_sense":"min","lower_bound":1.5737203003664035,"upper_bound":2.1258597285486758}

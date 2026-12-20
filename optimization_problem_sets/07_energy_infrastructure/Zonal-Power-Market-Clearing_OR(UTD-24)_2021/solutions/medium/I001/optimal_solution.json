@@ -1,1 +1,12 @@
-{"instance_sha256":"c079c4c99ee3ed659dd6b684289d720ac618137770cd0a8a0b0d79e7dc598211","paired_market_decisions":{"v":{"constant":1.0},"w":{"constant":1.0},"x":{"constant":0.0},"y":{"constant":0.0},"p":[6.0,-6.0],"varsigma":{"constant":0.0},"tau":{"constant":0.0},"nu":{"constant":0.0},"sigma_c":{"constant":0.0},"sigma_r":{"constant":0.0},"rho":[12.0,36.0],"pi":{"constant":0.0},"phi":{"constant":-36.0},"gamma":[24.0,0.0]},"objective_value":717864.0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 717864.0,
+    "evidence": {
+      "source": "certificates.medium/P0209",
+      "basis": "登记解析界或松弛界与可行目标一致（717864.0）",
+      "method": "Supply-bid ceilings total exactly the market demand. Zonal injections must balance, so each MWh saved by declining a bid requires one MWh of curtailment at a price at least as high as every bid, and all reserve shortage costs are nonnegative. The accepted full supply achieves its cost lower bound."
+    }
+  },
+  "instance_sha256":"c079c4c99ee3ed659dd6b684289d720ac618137770cd0a8a0b0d79e7dc598211","paired_market_decisions":{"v":{"constant":1.0},"w":{"constant":1.0},"x":{"constant":0.0},"y":{"constant":0.0},"p":[6.0,-6.0],"varsigma":{"constant":0.0},"tau":{"constant":0.0},"nu":{"constant":0.0},"sigma_c":{"constant":0.0},"sigma_r":{"constant":0.0},"rho":[12.0,36.0],"pi":{"constant":0.0},"phi":{"constant":-36.0},"gamma":[24.0,0.0]},"objective_value":717864.0}

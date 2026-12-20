@@ -1,1 +1,13 @@
-{"instance_sha256":"5b0ce4a0138541f9536d4d4cd74341aadbf650e06b8209b331277215f7e6202c","array_sha256":"6f739c983137ddfee3fa81c0dfaf0f91530a609c1513d02cfcc50f4fef3e2da8","objective_sense":"min","lower_bound":19280.1,"upper_bound":null}
+{
+  "benchmark": {
+    "type": "lower_bound",
+    "sense": "min",
+    "lower_bound": 19280.1,
+    "upper_bound": null,
+    "evidence": {
+      "source": "lower_bound",
+      "basis": "同一输入和数据数组的全局下界中取较强的 19280.1。"
+    },
+    "note": "未保存同版可行目标或上界。"
+  },
+  "instance_sha256":"5b0ce4a0138541f9536d4d4cd74341aadbf650e06b8209b331277215f7e6202c","array_sha256":"6f739c983137ddfee3fa81c0dfaf0f91530a609c1513d02cfcc50f4fef3e2da8","objective_sense":"min","lower_bound":19280.1,"upper_bound":null}

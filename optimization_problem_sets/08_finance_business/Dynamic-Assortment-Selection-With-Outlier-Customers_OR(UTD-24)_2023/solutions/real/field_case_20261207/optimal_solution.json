@@ -1,1 +1,14 @@
-{"problem_id":"P0469","instance_id":"field_case_20261207","instance_sha256":"b08dcdd69b06e2274ec4634b1e89c7e6dab3f7883dc1827f6569830893de6c19","decisions":{"fixed_offer":"CH"}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "0",
+    "evidence": {
+      "source": "solution.json → value，原题实证 README.md",
+      "basis": "枚举两种单品和空报价，最优固定报价使遗憾值达到下界 0。",
+      "derivation": [
+        "Policy and certificate. Capacity is one offer; the horizon is the count in the evaluation window; the known contamination cap is 10%. Choose the training-best singleton once, then use it every period independently of later purchases. Enumerate both test-environment singleton rewards r_i v_i/(1+v_i) and the empty assortment. The TOTE regret of the policy is the horizon times the difference from the best. Outliers can change observed purchases but cannot change the fixed offer, so this evaluation covers any allowed outlier schedule. Zero regret, when attained, is an exact instance-specific result and carries no uniform learning guarantee."
+      ]
+    }
+  },
+  "problem_id":"P0469","instance_id":"field_case_20261207","instance_sha256":"b08dcdd69b06e2274ec4634b1e89c7e6dab3f7883dc1827f6569830893de6c19","decisions":{"fixed_offer":"CH"}}

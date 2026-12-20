@@ -1,1 +1,14 @@
-{"instance_sha256":"a88cb915c0bc27c529cda75b6a270c07a9976c1baeea911fe9a5d62523d4ab93","sense":"max","lower_bound":0.2612922920826874,"upper_bound":0.26129229208268745}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "lower_bound": 0.2612922920826874,
+    "upper_bound": 0.26129229208268745,
+    "evidence": {
+      "source": "solution.json → exact_solution.optimality、retailer_profit_enclosure，certificates.medium/P0456",
+      "basis": "Sturm 隔离唯一导数根，以内层矩接触条件证明全局最优。",
+      "method": "Original equation-(21) interval isolated by Sturm derivative roots; exact inner moment contacts and binding retailer surplus enclose the global objective."
+    },
+    "note": "精确解为隐式代数解，数值近似解的显示值不作精确基准。"
+  },
+  "instance_sha256":"a88cb915c0bc27c529cda75b6a270c07a9976c1baeea911fe9a5d62523d4ab93","sense":"max","lower_bound":0.2612922920826874,"upper_bound":0.26129229208268745}

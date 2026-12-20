@@ -1,1 +1,11 @@
-{"problem_id":"P0163","instance_id":"P0163-MAHER-MONROE-20190719-BYD-IMPORT","instance_sha256":"7b36e51835a1566189920ec8202fe4e1ca3641d4d701aae4baba83d0d97b47d2","decisions":{"plans":{"BYD8TT":{"vehicle":"BYD8TT","trips":[{"trip":0,"path":["Monroe","Maher"],"departure_period":0,"arrival_period":50,"job":null},{"trip":1,"path":["Maher","Monroe"],"departure_period":75,"arrival_period":124,"job":"MHR-20190719-import_1"}],"events":[{"kind":"travel","from":"Monroe","to":"Maher","start":0,"end":51,"trip":0,"loaded":false,"energy_before":122.7,"energy_after":40.757},{"kind":"charge","node":"Maher","start":51,"end":75,"trip":0,"energy_before":40.757,"energy_after":88.757},{"kind":"travel","from":"Maher","to":"Monroe","start":75,"end":125,"trip":1,"loaded":true,"energy_before":88.757,"energy_after":1.711}],"unused":false}}}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "416419/7500",
+    "evidence": {
+      "source": "independent-verification.json → objective_exact",
+      "basis": "global_lower_bound 与 global_upper_bound 相等"
+    }
+  },
+  "problem_id":"P0163","instance_id":"P0163-MAHER-MONROE-20190719-BYD-IMPORT","instance_sha256":"7b36e51835a1566189920ec8202fe4e1ca3641d4d701aae4baba83d0d97b47d2","decisions":{"plans":{"BYD8TT":{"vehicle":"BYD8TT","trips":[{"trip":0,"path":["Monroe","Maher"],"departure_period":0,"arrival_period":50,"job":null},{"trip":1,"path":["Maher","Monroe"],"departure_period":75,"arrival_period":124,"job":"MHR-20190719-import_1"}],"events":[{"kind":"travel","from":"Monroe","to":"Maher","start":0,"end":51,"trip":0,"loaded":false,"energy_before":122.7,"energy_after":40.757},{"kind":"charge","node":"Maher","start":51,"end":75,"trip":0,"energy_before":40.757,"energy_after":88.757},{"kind":"travel","from":"Maher","to":"Monroe","start":75,"end":125,"trip":1,"loaded":true,"energy_before":88.757,"energy_after":1.711}],"unused":false}}}}

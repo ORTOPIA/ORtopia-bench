@@ -1,1 +1,19 @@
-{"instance_sha256":"b464698dfacba6e343708e65944ff36b3a010c4e7c89e2cbe766c99c77c6c178","objective_sense":"max","lower_bound":{"0":1483.811,"1":1686.566578529209},"upper_bound":{"0":1608.88,"1":1799.875}}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "max",
+    "lower_bound": {
+      "0": 1483.811,
+      "1": 1686.566578529209
+    },
+    "upper_bound": {
+      "0": 1608.88,
+      "1": 1799.875
+    },
+    "display": "0 [1483.811, 1608.88]，1 [1686.566578529209, 1799.875]",
+    "evidence": {
+      "source": "lower_bound, upper_bound",
+      "basis": "按各分量的上下界比较。"
+    }
+  },
+  "instance_sha256":"b464698dfacba6e343708e65944ff36b3a010c4e7c89e2cbe766c99c77c6c178","objective_sense":"max","lower_bound":{"0":1483.811,"1":1686.566578529209},"upper_bound":{"0":1608.88,"1":1799.875}}

@@ -1,1 +1,12 @@
-{"problem_id":"P0473","instance_id":"P0473-R2-MASS-LINK","instance_sha256":"4fdfcc068c840768d39dd735e42eb26ea7e8762d6d5d180b627718d568e10619","sense":"min","lower_bound":38821710.31506544,"upper_bound":38855292.11324358}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": "38821710.31506544",
+    "upper_bound": "38855292.11324358",
+    "evidence": {
+      "source": "bounds.csv P0473 下界、上界",
+      "basis": "market-interval-cut，双侧界。证书 bound-1e5d13b74ddc.json。"
+    }
+  },
+  "problem_id":"P0473","instance_id":"P0473-R2-MASS-LINK","instance_sha256":"4fdfcc068c840768d39dd735e42eb26ea7e8762d6d5d180b627718d568e10619","sense":"min","lower_bound":38821710.31506544,"upper_bound":38855292.11324358}

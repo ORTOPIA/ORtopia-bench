@@ -1,1 +1,12 @@
-{"instance_sha256":"9312e57198daa2452f5ab3ef1775087e761270b07725f234e3fcbbabb83d9be5","actions":{"kind":"stationary_feedback","select":"loss if W_loss(x)>=W_gain(x), gain otherwise","formula":"p=price_unit*(intercept+slope*x), x=r/price_unit","rules":{"loss":{"intercept":"1/2","slope":"0"},"gain":{"intercept":"1/4","slope":"1/4"}},"first_price":"35/2"},"objective_value":"9570312500"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "9570312500",
+    "evidence": {
+      "source": "certificates.small/P0499",
+      "basis": "解析证明给出全局目标区间（9570312500.0）",
+      "method": "Global Bellman supersolution and attaining price rule over every continuous branch pair."
+    }
+  },
+  "instance_sha256":"9312e57198daa2452f5ab3ef1775087e761270b07725f234e3fcbbabb83d9be5","actions":{"kind":"stationary_feedback","select":"loss if W_loss(x)>=W_gain(x), gain otherwise","formula":"p=price_unit*(intercept+slope*x), x=r/price_unit","rules":{"loss":{"intercept":"1/2","slope":"0"},"gain":{"intercept":"1/4","slope":"1/4"}},"first_price":"35/2"},"objective_value":"9570312500"}

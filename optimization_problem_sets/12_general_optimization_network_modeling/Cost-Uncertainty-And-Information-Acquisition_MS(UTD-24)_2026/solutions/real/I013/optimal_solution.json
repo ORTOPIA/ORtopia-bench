@@ -1,1 +1,12 @@
-{"problem_id":"P0044","instance_id":"I013","instance_sha256":"16a24250baeef7569ba5a24834dbb7129a87a0541eb52bc698260d57cf2e0ac0","decisions":{"action_names":["LightGBM_r192_BAG_L1","NeuralNetFastAI_r33_BAG_L1"],"actions":[580,386],"alpha":"209707059550100/323020587559259","g":"1687140775041717/11305720564574065","objective":"18630953045156132522831/370465851459962961920","probe":386,"probe_name":"NeuralNetFastAI_r33_BAG_L1","theta":["1392928804262920814609/52923693065708994560","1110056426914460852571/46308231432495370240"]}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "18630953045156132522831/370465851459962961920",
+    "display": "≈50.2906083562998",
+    "evidence": {
+      "source": "proof.json · hard17 原档 bound",
+      "basis": "仿射策略达到端点证明给出的下界"
+    }
+  },
+  "problem_id":"P0044","instance_id":"I013","instance_sha256":"16a24250baeef7569ba5a24834dbb7129a87a0541eb52bc698260d57cf2e0ac0","decisions":{"action_names":["LightGBM_r192_BAG_L1","NeuralNetFastAI_r33_BAG_L1"],"actions":[580,386],"alpha":"209707059550100/323020587559259","g":"1687140775041717/11305720564574065","objective":"18630953045156132522831/370465851459962961920","probe":386,"probe_name":"NeuralNetFastAI_r33_BAG_L1","theta":["1392928804262920814609/52923693065708994560","1110056426914460852571/46308231432495370240"]}}

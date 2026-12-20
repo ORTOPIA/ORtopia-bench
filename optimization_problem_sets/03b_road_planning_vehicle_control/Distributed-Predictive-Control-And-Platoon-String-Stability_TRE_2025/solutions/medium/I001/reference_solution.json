@@ -1,1 +1,16 @@
-{"instance_sha256":"936e776705f0560e11f6d21341f8d7ca21b4ffe36faf3c0ba22536deff408318","nominal_controls":{"repeat":0,"count":925},"realized_control":"K applied to the current measured-minus-nominal state at every sample"}
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": {
+      "windows": 925,
+      "value_per_window": 0
+    },
+    "display": "925 个窗口的目标值均为 0",
+    "evidence": {
+      "source": "objective_per_window、steps · reference_solution.json",
+      "basis": "同版模型的参考目标值。"
+    },
+    "note": "按窗口比较，原模型无全时域合并目标。"
+  },
+  "instance_sha256":"936e776705f0560e11f6d21341f8d7ca21b4ffe36faf3c0ba22536deff408318","nominal_controls":{"repeat":0,"count":925},"realized_control":"K applied to the current measured-minus-nominal state at every sample"}

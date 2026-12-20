@@ -1,1 +1,12 @@
-{"problem_id":"P0435","instance_id":"I011","instance_sha256":"efa06b8b809e746fb25b4f0a275c6b43deb93d97d5940d6b1558a7ff91e3dc22","sense":"max","lower_bound":18,"upper_bound":999}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "max",
+    "lower_bound": 18,
+    "upper_bound": 999,
+    "evidence": {
+      "source": "lower_bound, upper_bound",
+      "basis": "所选实例的目标区间，按上下界比较。"
+    }
+  },
+  "problem_id":"P0435","instance_id":"I011","instance_sha256":"efa06b8b809e746fb25b4f0a275c6b43deb93d97d5940d6b1558a7ff91e3dc22","sense":"max","lower_bound":18,"upper_bound":999}

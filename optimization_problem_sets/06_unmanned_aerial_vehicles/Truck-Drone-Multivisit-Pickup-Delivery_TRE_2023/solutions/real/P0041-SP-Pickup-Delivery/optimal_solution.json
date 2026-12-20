@@ -1,1 +1,11 @@
-{"problem_id":"P0041","instance_id":"P0041-SP-Pickup-Delivery","instance_sha256":"fe32c737ec6f25d95707230c7b020f19cf31d7754aae5b539d63da7220ef13ad","decisions":{"plans":[[[[3],[]],[[3],[2]],[[4],[]],[[5,10],[7,12,11]],[[14],[]],[[13],[]],[[6],[]],[[9],[]],[[1],[]],[[0],[]]],[[[8],[]],[[0],[]]]]}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "12594436937/50000000",
+    "evidence": {
+      "source": "manifest.json#verified_lower, verified_upper",
+      "basis": "manifest.json 的 verified_lower 与 verified_upper 精确相等。"
+    }
+  },
+  "problem_id":"P0041","instance_id":"P0041-SP-Pickup-Delivery","instance_sha256":"fe32c737ec6f25d95707230c7b020f19cf31d7754aae5b539d63da7220ef13ad","decisions":{"plans":[[[[3],[]],[[3],[2]],[[4],[]],[[5,10],[7,12,11]],[[14],[]],[[13],[]],[[6],[]],[[9],[]],[[1],[]],[[0],[]]],[[[8],[]],[[0],[]]]]}}

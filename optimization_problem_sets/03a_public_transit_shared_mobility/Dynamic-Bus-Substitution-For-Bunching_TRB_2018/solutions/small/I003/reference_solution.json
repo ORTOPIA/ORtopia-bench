@@ -1,1 +1,12 @@
-{"instance_sha256":"58e2a3b1023360cf008489c18109c5869d193ef90340ef8f51cd7b69bbb7237e","variables":{"action_encoding":"-1 do nothing, 0 or 1 replace that operating service using the single available standby","fitted_policy":{"availability":[-0.12144580662323705],"early":[-0.009140055957733283,-0.010048849999984774],"late":[0.014463137845671839,0.0146171506706824],"forecasts":4,"forecast_seed":2641793},"kind":"paper_adp"},"objective_value":161.4439823487198}
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 161.4439823487198,
+    "evidence": {
+      "source": "objective_value",
+      "basis": "同版模型的参考目标值。"
+    },
+    "note": "只在登记的评估时域内用作参考。"
+  },
+  "instance_sha256":"58e2a3b1023360cf008489c18109c5869d193ef90340ef8f51cd7b69bbb7237e","variables":{"action_encoding":"-1 do nothing, 0 or 1 replace that operating service using the single available standby","fitted_policy":{"availability":[-0.12144580662323705],"early":[-0.009140055957733283,-0.010048849999984774],"late":[0.014463137845671839,0.0146171506706824],"forecasts":4,"forecast_seed":2641793},"kind":"paper_adp"},"objective_value":161.4439823487198}

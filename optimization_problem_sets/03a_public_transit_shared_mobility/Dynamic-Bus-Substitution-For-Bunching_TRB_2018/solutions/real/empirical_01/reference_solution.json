@@ -1,1 +1,12 @@
-{"problem_id":"P0502","instance_id":"empirical_01","instance_sha256":"e9adc5caa7f3293f82829c84f9e3d6e514a02fdb1f5461607734be3d74202c76","decisions":{"decision_rule":"At each epoch dispatch an available and reachable standby to the bus with largest absolute schedule deviation strictly exceeding threshold (seconds); ties by lowest rank. Null threshold always idles.","threshold_seconds":0.0}}
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 403609.541004857,
+    "evidence": {
+      "source": "verify.json → scalar_mean",
+      "basis": "同版模型的参考目标值。"
+    },
+    "note": "保留样本均值。"
+  },
+  "problem_id":"P0502","instance_id":"empirical_01","instance_sha256":"e9adc5caa7f3293f82829c84f9e3d6e514a02fdb1f5461607734be3d74202c76","decisions":{"decision_rule":"At each epoch dispatch an available and reachable standby to the bus with largest absolute schedule deviation strictly exceeding threshold (seconds); ties by lowest rank. Null threshold always idles.","threshold_seconds":0.0}}

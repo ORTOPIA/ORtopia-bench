@@ -1,1 +1,12 @@
-{"problem_id":"P0009","instance_id":"P0009-REAL45-R3","instance_sha256":"56e598ebfc94e83a6461af7bce68bd727b3f2eebf3d6fa83aab000b0e13faee9","sense":"min","lower_bound":83969.46350109836,"upper_bound":84208.883622}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": "83969.46350109836",
+    "upper_bound": "84208.883622",
+    "evidence": {
+      "source": "result.json#lower, upper, optimality_reported, raw_opposite_bound",
+      "basis": "原档给出全局界和可行值，未证最优。"
+    }
+  },
+  "problem_id":"P0009","instance_id":"P0009-REAL45-R3","instance_sha256":"56e598ebfc94e83a6461af7bce68bd727b3f2eebf3d6fa83aab000b0e13faee9","sense":"min","lower_bound":83969.46350109836,"upper_bound":84208.883622}

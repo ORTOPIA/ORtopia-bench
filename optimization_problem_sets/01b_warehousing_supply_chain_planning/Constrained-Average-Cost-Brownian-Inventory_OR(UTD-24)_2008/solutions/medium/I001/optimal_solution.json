@@ -1,1 +1,15 @@
-{"instance_sha256":"b31e31be26a87496c639ec1fe08c278a5479058c9ef5fd5c2f9321a3d73c1c71","objective_value":null,"variables":{"q":"16098829409536113/11500000000000000","Q":"433097942058483423/230000000000000000","S":"38100754486912107/10000000000000000","grid_index":{"i":20,"j":21,"k":22}},"scope":"instance_grid"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": "1705071680130259911/500000000000000000",
+    "upper_bound": "34101433602605198221/10000000000000000000",
+    "display": "[3.410143360260519822, 3.4101433602605198221]",
+    "scope": "instance_grid",
+    "evidence": {
+      "source": "reference.json → grid_optimum_interval",
+      "basis": "网格最优策略及成本区间 [3.410143360260519822, 3.4101433602605198221]"
+    },
+    "note": "仅限给定实例的网格模型。"
+  },
+  "instance_sha256":"b31e31be26a87496c639ec1fe08c278a5479058c9ef5fd5c2f9321a3d73c1c71","objective_value":null,"variables":{"q":"16098829409536113/11500000000000000","Q":"433097942058483423/230000000000000000","S":"38100754486912107/10000000000000000","grid_index":{"i":20,"j":21,"k":22}},"scope":"instance_grid"}

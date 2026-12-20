@@ -1,1 +1,12 @@
-{"problem_id":"P0496","instance_id":"barcelona_stay_capacity","instance_sha256":"48960a164211a507772d143be2d42588d11a3c534bf22cf6e123e9d06258ce64","decisions":{"equilibrium":"symmetric pooling PBE","price_1_by_type":{"one":"179/216","two_or_more":"179/216"},"sold_price_beliefs":{"less_than_pool":"179/432","equal_to_pool":"179/216","greater_than_pool":"179/216"},"continuation":{"179/216":{"posterior":"179/216","support_endpoints":["179/216","1"],"winner_if_stock":{"numerator":["-179/216","1"],"denominator":["0","37/216"],"atom_at_1":"0"},"nonseller":{"numerator":["-179/216","1"],"denominator":["0","1"],"atom_at_1":"179/216"}},"179/432":{"posterior":"179/432","support_endpoints":["179/432","1"],"winner_if_stock":{"numerator":["-179/432","1"],"denominator":["0","253/432"],"atom_at_1":"0"},"nonseller":{"numerator":["-179/432","1"],"denominator":["0","1"],"atom_at_1":"179/432"}}},"after_no_sale":{"both_prices":"0","both_in_stock":true}}}
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "max",
+    "value": "83951/93312",
+    "evidence": {
+      "source": "solution.json → ex_ante_profit_per_firm",
+      "basis": "均衡下的最大单边偏离收益为 0"
+    },
+    "note": "单家企业事前期望利润，均衡条件下。"
+  },
+  "problem_id":"P0496","instance_id":"barcelona_stay_capacity","instance_sha256":"48960a164211a507772d143be2d42588d11a3c534bf22cf6e123e9d06258ce64","decisions":{"equilibrium":"symmetric pooling PBE","price_1_by_type":{"one":"179/216","two_or_more":"179/216"},"sold_price_beliefs":{"less_than_pool":"179/432","equal_to_pool":"179/216","greater_than_pool":"179/216"},"continuation":{"179/216":{"posterior":"179/216","support_endpoints":["179/216","1"],"winner_if_stock":{"numerator":["-179/216","1"],"denominator":["0","37/216"],"atom_at_1":"0"},"nonseller":{"numerator":["-179/216","1"],"denominator":["0","1"],"atom_at_1":"179/216"}},"179/432":{"posterior":"179/432","support_endpoints":["179/432","1"],"winner_if_stock":{"numerator":["-179/432","1"],"denominator":["0","253/432"],"atom_at_1":"0"},"nonseller":{"numerator":["-179/432","1"],"denominator":["0","1"],"atom_at_1":"179/432"}}},"after_no_sale":{"both_prices":"0","both_in_stock":true}}}

@@ -1,1 +1,13 @@
-{"instance_sha256":"2d340a315426494f4be071011150b84377cdcf493b46e59acdaddf0f56cbf2ea","scope":"finite_instance","proof":"The truncated empirical critical quantile satisfies the one-sided convex subgradient conditions. The separate test-law expected cost evaluates this fixed order.","sense":"min","lower_bound":47.58980698550831,"upper_bound":47.58980698550831}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 47.58980698550831,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。"
+  },
+  "instance_sha256":"2d340a315426494f4be071011150b84377cdcf493b46e59acdaddf0f56cbf2ea","scope":"finite_instance","proof":"The truncated empirical critical quantile satisfies the one-sided convex subgradient conditions. The separate test-law expected cost evaluates this fixed order.","sense":"min","lower_bound":47.58980698550831,"upper_bound":47.58980698550831}

@@ -1,1 +1,12 @@
-{"problem_id":"P0006","instance_id":"P0006-Mediterranean-Harvest","instance_sha256":"a8356c6ccc246abbb554cc4cb61bc0483ae48cb24b54a7c0ec0dc07bc526bae4","decisions":{"plan":[[2,[1789309.0,2144859.2023615805]],[3,[251760.0,2598896.0]],[2,[94320.0,504000.0]],[0,[3380.0,84010.0]],[2,[645742.0,442300.0]],[1,[114446.0,631160.0]],[3,[342530.0,3120.0]],[3,[62400.0,79865.0]],[3,[34410.0,39719.79763841949]]]}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "143269174422843038754073/32850810608",
+    "display": "≈4361206672566.959",
+    "evidence": {
+      "source": "manifest.json#verified_lower, verified_upper",
+      "basis": "manifest.json 的 verified_lower 与 verified_upper 精确相等。"
+    }
+  },
+  "problem_id":"P0006","instance_id":"P0006-Mediterranean-Harvest","instance_sha256":"a8356c6ccc246abbb554cc4cb61bc0483ae48cb24b54a7c0ec0dc07bc526bae4","decisions":{"plan":[[2,[1789309.0,2144859.2023615805]],[3,[251760.0,2598896.0]],[2,[94320.0,504000.0]],[0,[3380.0,84010.0]],[2,[645742.0,442300.0]],[1,[114446.0,631160.0]],[3,[342530.0,3120.0]],[3,[62400.0,79865.0]],[3,[34410.0,39719.79763841949]]]}}

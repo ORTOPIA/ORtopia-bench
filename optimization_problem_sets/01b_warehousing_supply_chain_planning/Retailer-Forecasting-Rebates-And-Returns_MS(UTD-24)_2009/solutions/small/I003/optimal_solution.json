@@ -1,1 +1,12 @@
-{"instance_sha256":"f41145745851070628ce075b401853749f40f5a79992c411c7b546f18a031925","selected_regime":"N","actions":{"N":{"q":17,"r":0,"t":"38205/256"}},"objective_value":"29501/256"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "29501/256",
+    "evidence": {
+      "source": "certificates.small/P0471",
+      "basis": "登记的全局界与可行目标一致（115.23828125）",
+      "method": "Exact exhaustive upper for each of two information regimes; best admissible global objective is bounded by their maximum."
+    }
+  },
+  "instance_sha256":"f41145745851070628ce075b401853749f40f5a79992c411c7b546f18a031925","selected_regime":"N","actions":{"N":{"q":17,"r":0,"t":"38205/256"}},"objective_value":"29501/256"}

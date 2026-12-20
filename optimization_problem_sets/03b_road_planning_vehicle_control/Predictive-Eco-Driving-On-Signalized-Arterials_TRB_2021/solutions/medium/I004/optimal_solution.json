@@ -1,1 +1,14 @@
-{"instance_sha256":"e4a613d84aeb29a51391398c007ffdca1d90f2a56dc98e420c99cb5c6b3da9ab","variables":{"encoding":"constant_acceleration_runs","u":[[3753,"-1/256"]]},"objective_value":64351953562.245285}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": "64351953562.245285256717323818520526401698589324951171875",
+    "upper_bound": "64351953562.2452852567706571562666795216500759124755859375",
+    "evidence": {
+      "source": "solution.json → objective_bounds，certificates.medium/P0477",
+      "basis": "全局目标的解析区间 [64351953562.245285256717323818520526401698589324951171875, 64351953562.2452852567706571562666795216500759124755859375]",
+      "method": "Full-horizon support functions and convex first-order lower bound."
+    },
+    "note": "原分数或高精度端点不同，按区间比较。"
+  },
+  "instance_sha256":"e4a613d84aeb29a51391398c007ffdca1d90f2a56dc98e420c99cb5c6b3da9ab","variables":{"encoding":"constant_acceleration_runs","u":[[3753,"-1/256"]]},"objective_value":64351953562.245285}

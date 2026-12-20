@@ -1,1 +1,14 @@
-{"instance_sha256":"fe357ee40fd7a5c0241f2929456c6bf50adf86bc062d823ba87dc7f502cf533b","sense":"max","lower_bound":4733.910741084061,"upper_bound":4733.910741084062}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "lower_bound": 4733.910741084061,
+    "upper_bound": 4733.910741084062,
+    "evidence": {
+      "source": "solution.json → optimality_scope、policy_action_index，certificates.small/P0115",
+      "basis": "108 个状态、23328 个动作的完整 Bellman 递推和逐状态有理数最优性核验。",
+      "method": "Full backward Bellman over 108 clock states and all 23,328 actions, followed by exact rational original policy optimality checks at every state. The minuscule last-decimal difference between supplied initial mass and one is included in the interval."
+    },
+    "note": "仅限登记的含时钟状态 MDP。初始概率总量的末位差异已计入区间。"
+  },
+  "instance_sha256":"fe357ee40fd7a5c0241f2929456c6bf50adf86bc062d823ba87dc7f502cf533b","sense":"max","lower_bound":4733.910741084061,"upper_bound":4733.910741084062}

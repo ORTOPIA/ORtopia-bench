@@ -1,1 +1,13 @@
-{"instance_sha256":"93e3214d8a40767eb19fbb8b5ee558cb4f06ad9d91119ca4c4fcfc0a896cf8b4","sense":"min","lower_bound":29.963754646840147,"upper_bound":29.96375464684015}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "32241/1076",
+    "evidence": {
+      "source": "solution.json → certificate.global_lower_bound、attained_policy_value，certificates.small/P0483",
+      "basis": "全部分支按可行的首轮派车枚举，最小期望值与给定方案精确相等。最优值 32241/1076。",
+      "method": "Original finite branches checked over all OD realizations and physical stop transitions. The minimum over every first dispatch attains the global lower bound."
+    },
+    "note": "仅限给定的需求及有限分支集合。"
+  },
+  "instance_sha256":"93e3214d8a40767eb19fbb8b5ee558cb4f06ad9d91119ca4c4fcfc0a896cf8b4","sense":"min","lower_bound":"32241/1076","upper_bound":"32241/1076"}

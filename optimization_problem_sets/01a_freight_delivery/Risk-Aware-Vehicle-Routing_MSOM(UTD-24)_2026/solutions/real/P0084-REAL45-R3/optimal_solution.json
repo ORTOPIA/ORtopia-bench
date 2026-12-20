@@ -1,1 +1,11 @@
-{"problem_id":"P0084","instance_id":"P0084-REAL45-R3","instance_sha256":"478328424bae1e68625c6f47052ccb42516102c85eeab167501ee18d0889f603","decisions":{"routes":[[18,8],[13,12],[15,17],[1],[2],[3],[4],[5],[6],[7],[9],[10],[11],[14],[16]]}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "56647/64",
+    "evidence": {
+      "source": "best.json#checks.total_positive_excess / denominator 和 proof",
+      "basis": "原算法或求解器报告最优，原始全局界与可行值闭合。"
+    }
+  },
+  "problem_id":"P0084","instance_id":"P0084-REAL45-R3","instance_sha256":"478328424bae1e68625c6f47052ccb42516102c85eeab167501ee18d0889f603","decisions":{"routes":[[18,8],[13,12],[15,17],[1],[2],[3],[4],[5],[6],[7],[9],[10],[11],[14],[16]]}}

@@ -1,1 +1,14 @@
-{"problem_id":"P0465","instance_id":"P0465-MarkVend-Analytic-Feedback","instance_sha256":"25b50e2f58b6fabe87c2370a02baed9678d30b16435f329cf7c928318b10ddea","sense":"max","lower_bound":"935551847340729/6656000000000","upper_bound":"3274431465716559/23296000000000"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "lower_bound": "935551847340729/6656000000000",
+    "upper_bound": "3274431465716559/23296000000000",
+    "display": "[≈140.55766937210473, ≈140.55766937313527]",
+    "evidence": {
+      "source": "independent.json#objective.certified_enclosure",
+      "basis": "independent.json 的 globally_closed 为真，objective.analytic_gap 为零。"
+    },
+    "note": "只覆盖冻结校准模型的解析极限，目标为 52 期平均利润。有限精度未闭合。"
+  },
+  "problem_id":"P0465","instance_id":"P0465-MarkVend-Analytic-Feedback","instance_sha256":"25b50e2f58b6fabe87c2370a02baed9678d30b16435f329cf7c928318b10ddea","sense":"max","lower_bound":"935551847340729/6656000000000","upper_bound":"3274431465716559/23296000000000"}

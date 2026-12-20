@@ -1,1 +1,13 @@
-{"problem_id":"P0177","instance_id":"I014","instance_sha256":"4aa1a3bc5b8d4dd63ac970c4eb7fd344608ed644e0e679a176e40aca2b0f37b2","decisions":{"operations":[{"start":0,"end":1,"truck_internal":[],"robot":[]},{"start":1,"end":6,"truck_internal":[5,9,8,2,10,13,4,3,12,11],"robot":[7]},{"start":6,"end":0,"truck_internal":[],"robot":[]}]}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": "42596774525608657845303785099096620403/8239728901483491109728570834944000",
+    "upper_bound": "511161294307303894143645421189159445681/98876746817801893316742850019328000",
+    "evidence": {
+      "source": "verification.json → exact_rational_enclosure",
+      "basis": "exact-proof.json 的有理数包围区间"
+    },
+    "note": "原始有理数区间，单位为秒。"
+  },
+  "problem_id":"P0177","instance_id":"I014","instance_sha256":"4aa1a3bc5b8d4dd63ac970c4eb7fd344608ed644e0e679a176e40aca2b0f37b2","decisions":{"operations":[{"start":0,"end":1,"truck_internal":[],"robot":[]},{"start":1,"end":6,"truck_internal":[5,9,8,2,10,13,4,3,12,11],"robot":[7]},{"start":6,"end":0,"truck_internal":[],"robot":[]}]}}

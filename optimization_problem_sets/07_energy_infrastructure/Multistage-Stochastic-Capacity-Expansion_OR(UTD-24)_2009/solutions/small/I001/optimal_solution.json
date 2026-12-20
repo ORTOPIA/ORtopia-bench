@@ -1,1 +1,11 @@
-{"instance_sha256":"68ca1a6445b6c42b1b2ff7c75d49c4f97529841ff3584a04138db62c836fe509","objective_value":76.625,"variables":{"grant_bits_base64":"u8wgEg==","selector_encoding":"all_granted"}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 76.625,
+    "evidence": {
+      "source": "reference.json → exact_optimum、exact_lower_bound、proof_file",
+      "basis": "精确 Bellman 下界等于最优值 613/8"
+    }
+  },
+  "instance_sha256":"68ca1a6445b6c42b1b2ff7c75d49c4f97529841ff3584a04138db62c836fe509","objective_value":76.625,"variables":{"grant_bits_base64":"u8wgEg==","selector_encoding":"all_granted"}}

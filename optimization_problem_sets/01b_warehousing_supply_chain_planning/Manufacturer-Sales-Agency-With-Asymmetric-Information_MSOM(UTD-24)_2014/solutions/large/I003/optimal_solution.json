@@ -1,1 +1,13 @@
-{"instance_sha256":"1b5e68fc1d04d6ba8f12c3638ee91edd801e809d1ca363d8b8f8e488101c650f","objective_sense":"min","status":"optimal","objective_value":2.4991352991864817e-06,"actions":{"format":"affine_scaled_numerators","bands":1000346,"first":1,"step":2,"denominator":2000692,"inactive_commission":0,"rent_constant":0,"type_coordinate":"positive_part_raw_marginal_commission_over_margin","rent_rule":"integral_of_posted_commission","salary_rule":"source_envelope"},"objective_exact":"5/2000692","objective_scope":"minimize_maximum_absolute_commission_implementation_error"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "5/2000692",
+    "scope": "minimize_maximum_absolute_commission_implementation_error",
+    "evidence": {
+      "source": "solution.json",
+      "basis": "solved_status=optimal，solver_metadata.global_optimality_proven=true，optimality_certificate.terminal_bound_equality_proven=true，精确值 5/2000692"
+    },
+    "note": "目标是固定分档下最大绝对佣金实施误差的最小值，和原经济目标的遗憾值分开。"
+  },
+  "instance_sha256":"1b5e68fc1d04d6ba8f12c3638ee91edd801e809d1ca363d8b8f8e488101c650f","objective_sense":"min","status":"optimal","objective_value":2.4991352991864817e-06,"actions":{"format":"affine_scaled_numerators","bands":1000346,"first":1,"step":2,"denominator":2000692,"inactive_commission":0,"rent_constant":0,"type_coordinate":"positive_part_raw_marginal_commission_over_margin","rent_rule":"integral_of_posted_commission","salary_rule":"source_envelope"},"objective_exact":"5/2000692","objective_scope":"minimize_maximum_absolute_commission_implementation_error"}

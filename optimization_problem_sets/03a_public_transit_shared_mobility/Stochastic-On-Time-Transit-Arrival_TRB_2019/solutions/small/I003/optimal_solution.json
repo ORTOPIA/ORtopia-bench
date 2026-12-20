@@ -1,1 +1,12 @@
-{"instance_sha256":"c41624ad26f468a65e4c05242098f0da602817dc82b550fc63076e165abae259","variables":{"policy_bits_by_layer":["eJxjAAAAAQAB","eJxjAAAAAQAB","eJxjZAACAAAKAAI=","eJxjZ/hh/OB/MsOH/x/qGQAsFQbT","eJyzb+A/wPyA4QOzBAMDABsSA30=","eJxjrvlwkJ/RhgEADaACfQ==","eJxL5jFgAwACGgCm"]},"objective_value":0.46296189865097404}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 0.46296189865097404,
+    "evidence": {
+      "source": "certificates.small/P0503",
+      "basis": "原始参考文件中的全局目标区间闭合（0.46296189865097404）",
+      "method": "continuous_on_time_probability"
+    }
+  },
+  "instance_sha256":"c41624ad26f468a65e4c05242098f0da602817dc82b550fc63076e165abae259","variables":{"policy_bits_by_layer":["eJxjAAAAAQAB","eJxjAAAAAQAB","eJxjZAACAAAKAAI=","eJxjZ/hh/OB/MsOH/x/qGQAsFQbT","eJyzb+A/wPyA4QOzBAMDABsSA30=","eJxjrvlwkJ/RhgEADaACfQ==","eJxL5jFgAwACGgCm"]},"objective_value":0.46296189865097404}

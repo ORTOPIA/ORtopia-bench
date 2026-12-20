@@ -1,1 +1,13 @@
-{"instance_sha256":"104d6d2f62f08285129905f6dc465e3e8783c7b5beb89f23117df5b4c1a99bcc","scope":"finite_instance","proof":"On each side of 1/2, the ordered derivatives fill columns nearest 1/2 first. For a fixed mass split only two columns can be partial. Their quadratic terms cancel, so an endpoint split is optimal; equal-sized columns and integer high-row demand make every endpoint integral. The selected interval contains the least increments.","sense":"min","lower_bound":31630.27194033309,"upper_bound":31630.27194033309}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 31630.27194033309,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。"
+  },
+  "instance_sha256":"104d6d2f62f08285129905f6dc465e3e8783c7b5beb89f23117df5b4c1a99bcc","scope":"finite_instance","proof":"On each side of 1/2, the ordered derivatives fill columns nearest 1/2 first. For a fixed mass split only two columns can be partial. Their quadratic terms cancel, so an endpoint split is optimal; equal-sized columns and integer high-row demand make every endpoint integral. The selected interval contains the least increments.","sense":"min","lower_bound":31630.27194033309,"upper_bound":31630.27194033309}

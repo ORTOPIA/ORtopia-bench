@@ -1,1 +1,12 @@
-{"instance_sha256":"06bbaac3a4929f71d1f3529a37e62ccb312f6b7f946e13bf200ecebff59c7c23","scope":"original_instance","proof":"Every mode maps the coupled polytope into itself, since maximal incoming capacity times contraction is at most the smallest capacity and the total falls. The empty word requires P. Sorting marginal returns under the total resource row gives primal-dual equality.","sense":"min","lower_bound":-3629246,"upper_bound":-3629246}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": -3629246,
+    "scope": "original_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    }
+  },
+  "instance_sha256":"06bbaac3a4929f71d1f3529a37e62ccb312f6b7f946e13bf200ecebff59c7c23","scope":"original_instance","proof":"Every mode maps the coupled polytope into itself, since maximal incoming capacity times contraction is at most the smallest capacity and the total falls. The empty word requires P. Sorting marginal returns under the total resource row gives primal-dual equality.","sense":"min","lower_bound":-3629246,"upper_bound":-3629246}

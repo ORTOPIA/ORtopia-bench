@@ -1,1 +1,12 @@
-{"instance_sha256":"cb35aa7cc33a68b2a3dfdf37fc6018716aa7cebfc8635a888a9173f1fa970de2","actions":{"r":"7333/8820","p":"21/2","q":"2207/4410"},"objective_value":"7333/17640"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "7333/17640",
+    "evidence": {
+      "source": "certificates.small/P0473",
+      "basis": "登记解析界或松弛界与可行目标一致（0.41570294784580497）",
+      "method": "Global supplier response and full adoption dual bound for the government objective."
+    }
+  },
+  "instance_sha256":"cb35aa7cc33a68b2a3dfdf37fc6018716aa7cebfc8635a888a9173f1fa970de2","actions":{"r":"7333/8820","p":"21/2","q":"2207/4410"},"objective_value":"7333/17640"}

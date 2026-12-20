@@ -1,1 +1,13 @@
-{"instance_sha256":"b0bff8da4a37e1f88e516ad492d0cc646a4d04d063f1f526f11f486f071ac18e","actions":{"adaptive_price":1.0,"adaptive_customers":7,"maximizing_interval":[1.0,1.0]},"exploratory_offers":{"stream":"independent_uniform_01","length":67108864},"adaptive_offers":[1.0,1.0,1.0,1.0,1.0,1.0,1.0]}
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 16777661.124767985,
+    "display": "期望遗憾 16777661.124767985，期望在线收入 16777664.62550379，已知参数基准 33555325.750271775",
+    "evidence": {
+      "source": "expected_regret、expected_online_revenue、known_parameter_optimum · reference_solution.json",
+      "basis": "同版模型的参考目标值。"
+    },
+    "note": "原策略的评估值。已知参数基准用于衡量遗憾。"
+  },
+  "instance_sha256":"b0bff8da4a37e1f88e516ad492d0cc646a4d04d063f1f526f11f486f071ac18e","actions":{"adaptive_price":1.0,"adaptive_customers":7,"maximizing_interval":[1.0,1.0]},"exploratory_offers":{"stream":"independent_uniform_01","length":67108864},"adaptive_offers":[1.0,1.0,1.0,1.0,1.0,1.0,1.0]}

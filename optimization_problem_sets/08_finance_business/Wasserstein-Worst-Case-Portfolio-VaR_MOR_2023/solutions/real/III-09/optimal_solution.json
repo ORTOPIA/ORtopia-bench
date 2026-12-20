@@ -1,1 +1,13 @@
-{"problem_id":"P0533","instance_id":"III-09","instance_sha256":"5e60f2f36667ec796b891c0a49e68def934a7f74e890a06f2f58441d103cd782","decisions":{"loss_mean":0.00010269887399268768,"loss_sd":0.0008899925915687682,"optimal_law":"In loss units transport every y in [a,q) to q and leave the rest unchanged, where q solves integral_a^q (q-y) phi_m,sigma(y)dy=theta. Return law is its reflection. Strict quantile convention is used."}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "lower_bound": 0.0039384671,
+    "upper_bound": 0.0039384672,
+    "evidence": {
+      "source": "verification.json → VaR_bracket",
+      "basis": "最坏情形 VaR 上确界的端点运输成本证书"
+    },
+    "note": "最坏情形 VaR 上确界。"
+  },
+  "problem_id":"P0533","instance_id":"III-09","instance_sha256":"5e60f2f36667ec796b891c0a49e68def934a7f74e890a06f2f58441d103cd782","decisions":{"loss_mean":0.00010269887399268768,"loss_sd":0.0008899925915687682,"optimal_law":"In loss units transport every y in [a,q) to q and leave the rest unchanged, where q solves integral_a^q (q-y) phi_m,sigma(y)dy=theta. Return law is its reflection. Strict quantile convention is used."}}

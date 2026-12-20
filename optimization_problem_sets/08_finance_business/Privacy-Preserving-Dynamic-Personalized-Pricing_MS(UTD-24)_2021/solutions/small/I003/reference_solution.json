@@ -1,1 +1,13 @@
-{"instance_sha256":"c4b49f1a825b50bd8269e6ecd017d430bc5552c4498a5ebd4920437b3d88787e","actions":[0.8191221680279552,0.025101173711215785,0.03855475081653825,0.6659823026839571,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"actions_replication_id":1,"price_selection":"largest element of the computed capped-score argmax"}
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 1.266498324911174,
+    "display": "期望遗憾 1.266498324911174，期望在线收入 13.5823120599184，已知参数基准 14.848810384829575",
+    "evidence": {
+      "source": "expected_regret、expected_online_revenue、known_parameter_benchmark · reference_solution.json",
+      "basis": "同版模型的参考目标值。"
+    },
+    "note": "原策略的评估值。已知参数基准用于衡量遗憾。"
+  },
+  "instance_sha256":"c4b49f1a825b50bd8269e6ecd017d430bc5552c4498a5ebd4920437b3d88787e","actions":[0.8191221680279552,0.025101173711215785,0.03855475081653825,0.6659823026839571,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0],"actions_replication_id":1,"price_selection":"largest element of the computed capped-score argmax"}

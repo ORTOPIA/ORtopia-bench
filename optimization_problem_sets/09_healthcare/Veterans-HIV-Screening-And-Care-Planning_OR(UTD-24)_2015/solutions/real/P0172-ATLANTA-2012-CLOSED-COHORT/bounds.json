@@ -1,1 +1,13 @@
-{"problem_id":"P0172","instance_id":"P0172-ATLANTA-2012-CLOSED-COHORT","instance_sha256":"004944fa9459045394cd8caac776c9e83ada4448cabc1cfaab514ca5217ed587","sense":"max","lower_bound":"230679593019601/200000000","upper_bound":"1153439410779/1000000"}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "max",
+    "lower_bound": "230679593019601/200000000",
+    "upper_bound": "1153439410779/1000000",
+    "display": "[≈1153397.965098005, 1153439410779/1000000]",
+    "evidence": {
+      "source": "manifest.json#objective 和 manifest.json#valid_global_upper_bound",
+      "basis": "原始可行值及全局对侧界，未证最优。"
+    }
+  },
+  "problem_id":"P0172","instance_id":"P0172-ATLANTA-2012-CLOSED-COHORT","instance_sha256":"004944fa9459045394cd8caac776c9e83ada4448cabc1cfaab514ca5217ed587","sense":"max","lower_bound":"230679593019601/200000000","upper_bound":"1153439410779/1000000"}

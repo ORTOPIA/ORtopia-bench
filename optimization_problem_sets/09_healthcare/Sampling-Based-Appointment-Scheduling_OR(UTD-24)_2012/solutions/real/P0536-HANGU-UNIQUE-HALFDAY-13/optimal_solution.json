@@ -1,1 +1,12 @@
-{"problem_id":"P0536","instance_id":"P0536-HANGU-UNIQUE-HALFDAY-13","instance_sha256":"7cef757274d19d5e811498e6515c5ffc0e9310e6f5d39a6b42840ce7dcdadd5b","decisions":{"appointments_seconds":[0,888,1909,3008,4084,5107,6187,7231,8331,9295,10298,11277,12149,12963]}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "284796/59",
+    "evidence": {
+      "source": "solution.json#total_s，原数除以 295",
+      "basis": "verification.json 的 empirical_global_optimum 为真。"
+    },
+    "note": "按 295 个实证半日样本求平均秒数，不外推至总体。"
+  },
+  "problem_id":"P0536","instance_id":"P0536-HANGU-UNIQUE-HALFDAY-13","instance_sha256":"7cef757274d19d5e811498e6515c5ffc0e9310e6f5d39a6b42840ce7dcdadd5b","decisions":{"appointments_seconds":[0,888,1909,3008,4084,5107,6187,7231,8331,9295,10298,11277,12149,12963]}}

@@ -1,1 +1,12 @@
-{"instance_sha256":"4b4ddc46b526e5e6a907c89a118e97c513fa1c9b741b9d4e5ba74c2397732358","policy":{"uses_public_fields":["revenue_thousandths","K"],"offers_all_periods_zero_based":[0]},"objective_value":0}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 0,
+    "evidence": {
+      "source": "certificates.medium/P0469",
+      "basis": "登记解析界或松弛界与可行目标一致（0.0）",
+      "method": "TOTE regret is nonnegative for every policy; the registered policy has exact zero regret."
+    }
+  },
+  "instance_sha256":"4b4ddc46b526e5e6a907c89a118e97c513fa1c9b741b9d4e5ba74c2397732358","policy":{"uses_public_fields":["revenue_thousandths","K"],"offers_all_periods_zero_based":[0]},"objective_value":0}

@@ -1,1 +1,14 @@
-{"problem_id":"P0445","instance_id":"field_case_20261207","instance_sha256":"0cab9268db7664893f16b4184fc30104cf72e9aede71c6a0c36f1439ebbae558","decisions":{"initial_price":5.4202255915648605}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 25.98062536086756,
+    "evidence": {
+      "source": "solution.json → value，原题实证 README.md",
+      "basis": "原题证明价格驻点在完整价格域取得最大值。以截断指数多项式验证 Bellman 方程和边界条件。",
+      "derivation": [
+        "Solution and certificate. With n units and s weeks left let Z_n(s)=Σ_{j=0}^n (ms)^j/j!. The full-domain value is V_n=P log Z_n. Post p=P+V_n−V_{n−1} until stockout. Maximizing λ(p)(p−ΔV) over the whole price interval gives that unique stationary maximum, and Z'_n=m Z_{n−1} verifies the Bellman equation, with Z_0=Z_n(0)=1. The exponential family is a calibrated scenario. The optimality claim concerns this family and the archived inventory and horizon."
+      ]
+    }
+  },
+  "problem_id":"P0445","instance_id":"field_case_20261207","instance_sha256":"0cab9268db7664893f16b4184fc30104cf72e9aede71c6a0c36f1439ebbae558","decisions":{"initial_price":5.4202255915648605}}

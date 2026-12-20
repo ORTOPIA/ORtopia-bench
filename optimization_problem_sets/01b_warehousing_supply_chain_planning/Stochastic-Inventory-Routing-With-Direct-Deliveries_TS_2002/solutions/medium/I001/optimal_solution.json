@@ -1,1 +1,13 @@
-{"instance_sha256":"d7f652947a7f3a9c37eba7b4713b01fdf44be92b9262c62b697873c7497f2b84","policy_format":"uint8[state,customer,(visits0,visits1,delivery0,delivery1)]","fleet_policy":"eJzFlQmOgzAQBO3k/3/eCGzo6akh6ygHUcRRbsptkGjtsfV23/5j6+22/ZuwiY/rwA7et9/dbptyP/dJLtxvP0iMfHPoN33YT/bui0OiT5n7zirQ74M+c3W/SL5zaPbNU/IpW/VV/RIvmA083pngGwzX01jwCUvP78M+8xxMM56bQ8kXTzn3iq/qF6fPueQL8zHfsTbQT1jyGVv1YT/qX7CUG+foE1bl0Jfnll/WRwhzWhBf8jYXh9k55r3fI2P//j68yfdKv/2wo28y8ilb9VX94q04l3yyT76xx37Cks/Yqg/76b7wlf32444+YVUOfcIwN0KY84I891vJ3EnrKSw9P2M+HWervnQ/Y5Wv7LfvO/qEVTn0CcPcCF28F1G4+nw9S/2MVTmajjLMjdDFumXhSv+c7egTVubq+Tz7PsGCCnuWvdj+AAT7BS0=","objective_value":"-47"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "-47",
+    "evidence": {
+      "source": "certificates.medium/P0492",
+      "basis": "原目标的全局界与可行目标一致（-47.0）",
+      "method": "True discounted system reward; every admissible action has zero successor on the registered instance, and all integral vehicle splits and within-profile delivery vertices are checked."
+    },
+    "note": "从零库存出发的真实折扣奖励。"
+  },
+  "instance_sha256":"d7f652947a7f3a9c37eba7b4713b01fdf44be92b9262c62b697873c7497f2b84","policy_format":"uint8[state,customer,(visits0,visits1,delivery0,delivery1)]","fleet_policy":"eJzFlQmOgzAQBO3k/3/eCGzo6akh6ygHUcRRbsptkGjtsfV23/5j6+22/ZuwiY/rwA7et9/dbptyP/dJLtxvP0iMfHPoN33YT/bui0OiT5n7zirQ74M+c3W/SL5zaPbNU/IpW/VV/RIvmA083pngGwzX01jwCUvP78M+8xxMM56bQ8kXTzn3iq/qF6fPueQL8zHfsTbQT1jyGVv1YT/qX7CUG+foE1bl0Jfnll/WRwhzWhBf8jYXh9k55r3fI2P//j68yfdKv/2wo28y8ilb9VX94q04l3yyT76xx37Cks/Yqg/76b7wlf32444+YVUOfcIwN0KY84I891vJ3EnrKSw9P2M+HWervnQ/Y5Wv7LfvO/qEVTn0CcPcCF28F1G4+nw9S/2MVTmajjLMjdDFumXhSv+c7egTVubq+Tz7PsGCCnuWvdj+AAT7BS0=","objective_value":"-47"}

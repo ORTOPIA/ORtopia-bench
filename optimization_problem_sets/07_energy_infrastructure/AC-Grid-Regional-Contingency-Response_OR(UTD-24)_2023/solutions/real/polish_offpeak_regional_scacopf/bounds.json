@@ -1,1 +1,12 @@
-{"problem_id":"P0439","instance_id":"polish_offpeak_regional_scacopf","instance_sha256":"eb4b86b5224d817b8919c2b1475f570c9046417a3baaa87f57d58751e951de7a","sense":"min","lower_bound":1353023,"upper_bound":1867818}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": 1353023,
+    "upper_bound": 1867818,
+    "evidence": {
+      "source": "lower_bound, upper_bound",
+      "basis": "所选实例的目标区间，按上下界比较。"
+    }
+  },
+  "problem_id":"P0439","instance_id":"polish_offpeak_regional_scacopf","instance_sha256":"eb4b86b5224d817b8919c2b1475f570c9046417a3baaa87f57d58751e951de7a","sense":"min","lower_bound":1353023,"upper_bound":1867818}

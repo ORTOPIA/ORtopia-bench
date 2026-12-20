@@ -1,1 +1,12 @@
-{"problem_id":"P0440","instance_id":"P0440-real-contract-network-v2","instance_sha256":"0842eefe60e753d9d472d8bda6c4c442e0d56d4df182f717a2ef935a4afbfd14","sense":"max","lower_bound":5413601.033412555,"upper_bound":5512629.966354}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "max",
+    "lower_bound": "5413601.033412555",
+    "upper_bound": "5512629.966354",
+    "evidence": {
+      "source": "bounds.csv P0440 下界、上界",
+      "basis": "credit-haircut-48-digit-exp，双侧界。证书 bound-91758e346a70.json。"
+    }
+  },
+  "problem_id":"P0440","instance_id":"P0440-real-contract-network-v2","instance_sha256":"0842eefe60e753d9d472d8bda6c4c442e0d56d4df182f717a2ef935a4afbfd14","sense":"max","lower_bound":5413601.033412555,"upper_bound":5512629.966354}

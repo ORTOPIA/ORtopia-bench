@@ -1,1 +1,12 @@
-{"problem_id":"P0524","instance_id":"IV-04","instance_sha256":"63a5a7a001d53f5ea3b0beecb845e2b17dfd1ae030e9776fa0afeaa428691533","decisions":{"staff":7,"policy":"Serve min(population, staffing) at all times."}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": "13.80220582669210559024480818308555623940255193920511719541241910",
+    "upper_bound": "13.80296935899320518054029363130392290041943834565571787682955428",
+    "evidence": {
+      "source": "verification.json → objective_enclosure",
+      "basis": "增减席位节约额与单位成本给出最优配置及目标包围区间"
+    }
+  },
+  "problem_id":"P0524","instance_id":"IV-04","instance_sha256":"63a5a7a001d53f5ea3b0beecb845e2b17dfd1ae030e9776fa0afeaa428691533","decisions":{"staff":7,"policy":"Serve min(population, staffing) at all times."}}

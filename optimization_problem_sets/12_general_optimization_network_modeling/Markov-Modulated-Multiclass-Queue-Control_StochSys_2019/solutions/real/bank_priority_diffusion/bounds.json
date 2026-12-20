@@ -1,1 +1,12 @@
-{"problem_id":"P0467","instance_id":"bank_priority_diffusion","instance_sha256":"95e446b4cbed7c6cb94ae6272ac5c344cd6eb97d24e63118fef881f92bc629ef","sense":"min","lower_bound":1.991115151,"upper_bound":1.991115167}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": 1.991115151,
+    "upper_bound": 1.991115167,
+    "evidence": {
+      "source": "lower_bound, upper_bound",
+      "basis": "所选实例的目标区间，按上下界比较。"
+    }
+  },
+  "problem_id":"P0467","instance_id":"bank_priority_diffusion","instance_sha256":"95e446b4cbed7c6cb94ae6272ac5c344cd6eb97d24e63118fef881f92bc629ef","sense":"min","lower_bound":1.991115151,"upper_bound":1.991115167}

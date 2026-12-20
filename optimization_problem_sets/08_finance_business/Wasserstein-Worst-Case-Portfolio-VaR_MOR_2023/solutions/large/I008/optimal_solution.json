@@ -1,1 +1,13 @@
-{"instance_sha256":"aab37f4196aef6bff14701c820f176a497e8e467534970a07449498fc3df83b1","objective_sense":"max","status":"optimal","objective_value":0.47558595383997326,"witness":{"active_atoms":617655,"excess_rule":"max(0,q-y_i)","gaussian_equation_41_numerical_root":0.4755859538399577,"threshold_exact":"144667850949447587/304188653557514240"},"objective_scope":"finite"}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 0.47558595383997326,
+    "scope": "finite",
+    "evidence": {
+      "source": "solution.json",
+      "basis": "claim=finite_optimal，proof、lower_bound 与 upper_bound 给出有限模型最优性依据"
+    },
+    "note": "按登记的有限原子模型判定，另列的高斯方程数值根不参与。"
+  },
+  "instance_sha256":"aab37f4196aef6bff14701c820f176a497e8e467534970a07449498fc3df83b1","objective_sense":"max","status":"optimal","objective_value":0.47558595383997326,"witness":{"active_atoms":617655,"excess_rule":"max(0,q-y_i)","gaussian_equation_41_numerical_root":0.4755859538399577,"threshold_exact":"144667850949447587/304188653557514240"},"objective_scope":"finite"}

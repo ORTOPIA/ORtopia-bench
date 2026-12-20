@@ -1,1 +1,12 @@
-{"instance_sha256":"d75ebe744233b198515960cdc30a8be58a883da748f71352375b2c235afe5baa","solution":{"n":5.091058925208383,"omega":1.364341670033593,"beta":0.6170803952070156},"objective_value":58.640798410001345}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 58.640798410001345,
+    "evidence": {
+      "source": "certificates.small/P0039",
+      "basis": "原模型全局界与可行目标一致（58.640798410001345）",
+      "method": "Exact elimination and scalar maximization/minimization certified in the archived original solver and verified by substitution on all original rows."
+    }
+  },
+  "instance_sha256":"d75ebe744233b198515960cdc30a8be58a883da748f71352375b2c235afe5baa","solution":{"n":5.091058925208383,"omega":1.364341670033593,"beta":0.6170803952070156},"objective_value":58.640798410001345}

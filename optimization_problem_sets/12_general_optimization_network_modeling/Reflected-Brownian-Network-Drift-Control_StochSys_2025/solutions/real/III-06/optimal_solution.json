@@ -1,1 +1,12 @@
-{"problem_id":"P0530","instance_id":"III-06","instance_sha256":"25d8c7ab25005753bdf7199aba854dbbfdc3ba5b2ca9df2f418e1b405ff43354","decisions":{"exact_symbols":"g=sqrt(2r/A); k=2r/(sqrt(b^2+2Ar)+b); H=h/r; m=k/g; K=H/(H-c); t=(K+sqrt(K^2-1+m^2))/(1+m); s=log(t)/g; V(0)=A(H-c)(g*sinh(g*s)+k*cosh(g*s))/(2r).","policy":{"at_or_above_threshold":"55185/717991","below_threshold":"0","meaning":"admit the optional thin stream at small workloads, shut it off above threshold; both actions have equal HJB cost at the threshold","threshold_condition":"cosh(g*s)+(k/g)*sinh(g*s)=H/(H-c)"},"threshold":"2.602651529183806070233865737273438766100459825859572841267588020"}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "88.71455174195227325405757233594286718310177772110060277728770829830637366996425319896",
+    "display": "≈88.7145517419522732540575723359428",
+    "evidence": {
+      "source": "verification.json → optimal_value_recomputed",
+      "basis": "解析导数证书和独立重算的最优值"
+    }
+  },
+  "problem_id":"P0530","instance_id":"III-06","instance_sha256":"25d8c7ab25005753bdf7199aba854dbbfdc3ba5b2ca9df2f418e1b405ff43354","decisions":{"exact_symbols":"g=sqrt(2r/A); k=2r/(sqrt(b^2+2Ar)+b); H=h/r; m=k/g; K=H/(H-c); t=(K+sqrt(K^2-1+m^2))/(1+m); s=log(t)/g; V(0)=A(H-c)(g*sinh(g*s)+k*cosh(g*s))/(2r).","policy":{"at_or_above_threshold":"55185/717991","below_threshold":"0","meaning":"admit the optional thin stream at small workloads, shut it off above threshold; both actions have equal HJB cost at the threshold","threshold_condition":"cosh(g*s)+(k/g)*sinh(g*s)=H/(H-c)"},"threshold":"2.602651529183806070233865737273438766100459825859572841267588020"}}

@@ -1,1 +1,11 @@
-{"problem_id":"P0474","instance_id":"empirical_01","instance_sha256":"63989f63b841c7aee77ad8affaa8b4fa1d0812c4007c7efdc9177a846b303dbf","decisions":{"policy":"L=0. For every real psi with z=(psi-theta)/sd, alpha=max(0,w-c-A*(1-Phi(z))/(k*phi(z))). Salary follows the envelope in README.","A":5.940003842696855,"posterior_weight":0.4957942758919471,"raw_threshold":31.9217589094201,"signal_sd":11.980783424759455,"standardized_threshold":0.5213981997630106}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 6.2381782111491,
+    "evidence": {
+      "source": "verification.json → checks.principal_objective",
+      "basis": "解析证明校准模型下佣金策略全局最优，期望利润为数值积分"
+    }
+  },
+  "problem_id":"P0474","instance_id":"empirical_01","instance_sha256":"63989f63b841c7aee77ad8affaa8b4fa1d0812c4007c7efdc9177a846b303dbf","decisions":{"policy":"L=0. For every real psi with z=(psi-theta)/sd, alpha=max(0,w-c-A*(1-Phi(z))/(k*phi(z))). Salary follows the envelope in README.","A":5.940003842696855,"posterior_weight":0.4957942758919471,"raw_threshold":31.9217589094201,"signal_sd":11.980783424759455,"standardized_threshold":0.5213981997630106}}

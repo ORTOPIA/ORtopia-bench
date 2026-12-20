@@ -1,1 +1,14 @@
-{"instance_sha256":"1cf189f72053a21cfefba620622b01169396d769b1c28bc4a28fd2d243d88b3e","scope":"finite_instance","proof":"Exact integer backward induction minimizes over every feasible action at every reachable review state with zero terminal value. Forward propagation of the selected adapted policy satisfies the occupation flow equalities and attains the same exact rational cost. The reported interval encloses the optimum of this finite model.","sense":"min","lower_bound":12.365538148872293,"upper_bound":12.365538148872297}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": 12.365538148872293,
+    "upper_bound": 12.365538148872297,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。保留证明区间 [12.365538148872293, 12.365538148872297]。"
+  },
+  "instance_sha256":"1cf189f72053a21cfefba620622b01169396d769b1c28bc4a28fd2d243d88b3e","scope":"finite_instance","proof":"Exact integer backward induction minimizes over every feasible action at every reachable review state with zero terminal value. Forward propagation of the selected adapted policy satisfies the occupation flow equalities and attains the same exact rational cost. The reported interval encloses the optimum of this finite model.","sense":"min","lower_bound":12.365538148872293,"upper_bound":12.365538148872297}

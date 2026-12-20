@@ -1,1 +1,11 @@
-{"problem_id":"P0431","instance_id":"P0431-Hangu-three-class-busy-hour","instance_sha256":"80b310e9408df634a11335e97e240c7c545d2c26a241d7e2c736938c1dca5098","decisions":{"order":[0,1,0,2,2],"slots":[0,698,1142,2341,3095]}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": "5286/5",
+    "evidence": {
+      "source": "solution.json#best.0，原数除以 35",
+      "basis": "solution.json 的 status 为 optimal，verification.json 给出相同尾部目标。"
+    }
+  },
+  "problem_id":"P0431","instance_id":"P0431-Hangu-three-class-busy-hour","instance_sha256":"80b310e9408df634a11335e97e240c7c545d2c26a241d7e2c736938c1dca5098","decisions":{"order":[0,1,0,2,2],"slots":[0,698,1142,2341,3095]}}

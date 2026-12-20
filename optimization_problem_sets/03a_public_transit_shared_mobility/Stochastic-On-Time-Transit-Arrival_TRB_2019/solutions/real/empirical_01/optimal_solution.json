@@ -1,1 +1,12 @@
-{"problem_id":"P0503","instance_id":"empirical_01","instance_sha256":"9482297de042c10d78ef56167847033cbb699426826584e164e23ce73b7158ce","decisions":{"always_board_first":"109719738809/246007505835","deadline_seconds":600,"globally_optimal_policy":true,"only_line":{"71":"1805723/7635420","73":"102021/343672"},"policy":"At the first observed arrival i at elapsed time t, board iff H_j(t) F_i(T-t) >= integral from t to T of f_j(s) F_j(T-s) ds. When only one line remains, board it upon arrival. Alight at the common destination. Ties: board."}}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": "109719738809/246007505835",
+    "display": "≈0.44600159022217095",
+    "evidence": {
+      "source": "verification.json → lower",
+      "basis": "分段积分得到重合上下界"
+    }
+  },
+  "problem_id":"P0503","instance_id":"empirical_01","instance_sha256":"9482297de042c10d78ef56167847033cbb699426826584e164e23ce73b7158ce","decisions":{"always_board_first":"109719738809/246007505835","deadline_seconds":600,"globally_optimal_policy":true,"only_line":{"71":"1805723/7635420","73":"102021/343672"},"policy":"At the first observed arrival i at elapsed time t, board iff H_j(t) F_i(T-t) >= integral from t to T of f_j(s) F_j(T-s) ds. When only one line remains, board it upon arrival. Alight at the common destination. Ties: board."}}

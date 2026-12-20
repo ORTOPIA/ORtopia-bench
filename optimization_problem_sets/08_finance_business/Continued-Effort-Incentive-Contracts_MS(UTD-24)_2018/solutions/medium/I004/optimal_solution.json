@@ -1,1 +1,12 @@
-{"instance_sha256":"cb79920479b2dc99f9e05643814e2c221a60ecbf3e03e657c3c75d2d3da0a165","variables":{"optimal_initial_promise":0.6043256491361355,"rule":"With beta=c/(mu-mu_low) and cap=(mu*beta-c)/r, the promise at elapsed time t without success is cap+(w0-cap)*exp(r*t). Stop high effort at zero. At a success pay pre-event promise+beta-cap and continue from cap under the original continuation rule."},"objective_value":30.902645292386552}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "value": 30.902645292386552,
+    "evidence": {
+      "source": "certificates.medium/P0513",
+      "basis": "原始参考文件中的全局目标区间闭合（30.902645292386552）",
+      "method": "Global optimum by Theorem 1 for the generated equal-discount, beta >= cap branch."
+    }
+  },
+  "instance_sha256":"cb79920479b2dc99f9e05643814e2c221a60ecbf3e03e657c3c75d2d3da0a165","variables":{"optimal_initial_promise":0.6043256491361355,"rule":"With beta=c/(mu-mu_low) and cap=(mu*beta-c)/r, the promise at elapsed time t without success is cap+(w0-cap)*exp(r*t). Stop high effort at zero. At a success pay pre-event promise+beta-cap and continue from cap under the original continuation rule."},"objective_value":30.902645292386552}

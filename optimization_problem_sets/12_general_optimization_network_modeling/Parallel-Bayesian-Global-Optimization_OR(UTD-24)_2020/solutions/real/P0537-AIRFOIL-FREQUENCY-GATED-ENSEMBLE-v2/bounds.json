@@ -1,1 +1,12 @@
-{"problem_id":"P0537","instance_id":"P0537-AIRFOIL-FREQUENCY-GATED-ENSEMBLE-v2","instance_sha256":"099db268e85918288713f6cb1fbe221788472ffa571f71487afe5c906f452fd0","sense":"min","lower_bound":1.8982783126580065,"upper_bound":2.790542305415889}
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": "1.8982783126580065",
+    "upper_bound": "2.790542305415889",
+    "evidence": {
+      "source": "bounds.csv P0537 下界、上界",
+      "basis": "fenchel-grid-LB，双侧界。证书 bound-73244fe47d26.json。"
+    }
+  },
+  "problem_id":"P0537","instance_id":"P0537-AIRFOIL-FREQUENCY-GATED-ENSEMBLE-v2","instance_sha256":"099db268e85918288713f6cb1fbe221788472ffa571f71487afe5c906f452fd0","sense":"min","lower_bound":1.8982783126580065,"upper_bound":2.790542305415889}

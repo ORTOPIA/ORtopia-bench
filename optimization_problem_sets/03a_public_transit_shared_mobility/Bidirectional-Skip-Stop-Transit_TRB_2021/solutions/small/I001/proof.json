@@ -1,1 +1,14 @@
-{"instance_sha256":"f73e97d954683db1e8add34dadba1cb52fc01a92a420aeb57fc07a4e334f3ecc","scope":"finite_instance","proof":"All directional line-count and dispatch-menu combinations are enumerated. For a fixed combination the strip capacities cut each local mode to an exact integer interval inside each anchor span. Between interval endpoints the feasible set is fixed. Pairwise affine inequalities determine consecutive local minimizers and integer arithmetic sums their costs. The reported policy attains the smallest exact rational objective in the interpolated, quantized menu model. Ties use the catalog order. An all-stop mode is feasible at each strip because menu ceilings use the maximum baseline anchor load. The floating bounds enclose the exact attained value.","sense":"min","lower_bound":3171.736014614281,"upper_bound":3171.7360146142814}
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "lower_bound": 3171.736014614281,
+    "upper_bound": 3171.7360146142814,
+    "scope": "finite_instance",
+    "evidence": {
+      "source": "proof, lower_bound, upper_bound",
+      "basis": "原始证明及最优见证通过该实例的专用核验"
+    },
+    "note": "仅限给定有限实例。保留证明区间 [3171.736014614281, 3171.7360146142814]。"
+  },
+  "instance_sha256":"f73e97d954683db1e8add34dadba1cb52fc01a92a420aeb57fc07a4e334f3ecc","scope":"finite_instance","proof":"All directional line-count and dispatch-menu combinations are enumerated. For a fixed combination the strip capacities cut each local mode to an exact integer interval inside each anchor span. Between interval endpoints the feasible set is fixed. Pairwise affine inequalities determine consecutive local minimizers and integer arithmetic sums their costs. The reported policy attains the smallest exact rational objective in the interpolated, quantized menu model. Ties use the catalog order. An all-stop mode is feasible at each strip because menu ceilings use the maximum baseline anchor load. The floating bounds enclose the exact attained value.","sense":"min","lower_bound":3171.736014614281,"upper_bound":3171.7360146142814}
