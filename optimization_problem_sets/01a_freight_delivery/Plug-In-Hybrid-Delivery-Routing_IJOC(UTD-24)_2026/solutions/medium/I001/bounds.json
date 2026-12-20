@@ -1,12 +1,13 @@
 {
   "benchmark": {
-    "type": "bounds",
+    "type": "optimal",
     "sense": "min",
-    "lower_bound": 50.03027328307667,
-    "upper_bound": 50.030273283076674,
+    "lower_bound": "50.03027328307667340966631979600120571421",
+    "upper_bound": "50.03027328307667340966631979600120571422",
     "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
-    }
+      "source": "solution.json",
+      "basis": "已核实全局最优值区间。"
+    },
+    "note": "按当前实例中的同址客户与实际欧氏距离计算。"
   },
   "instance_sha256":"5c17d8ec9bd6f921be3d959e45c0b621a720e32bd4afcb45465a21e9f4bf2785","sense":"min","lower_bound":50.03027328307667,"upper_bound":50.030273283076674}

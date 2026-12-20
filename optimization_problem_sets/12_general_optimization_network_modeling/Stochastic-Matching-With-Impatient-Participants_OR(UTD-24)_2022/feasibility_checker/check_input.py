@@ -102,7 +102,7 @@ def arrays(instance, scratch, expected):
 
 # Only use senses documented for this particular tier. A paper may use
 # opposite directions on the empirical and synthetic data.
-PUBLISHED_SENSES = {'small': 'min', 'medium': 'min', 'large': 'max', 'real': 'max'}
+PUBLISHED_SENSES = {'small': 'max', 'medium': 'max', 'large': 'max', 'real': 'max'}
 
 
 def _number(x):

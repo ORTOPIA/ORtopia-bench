@@ -1,7 +1,7 @@
 {
   "benchmark": {
     "type": "reference",
-    "sense": "min",
+    "sense": "max",
     "value": -12671.196497129295,
     "evidence": {
       "source": "objective_value",

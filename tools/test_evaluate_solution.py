@@ -45,7 +45,8 @@ class EvaluationTests(unittest.TestCase):
         instance = self.work / "instance.json"
         instance.write_bytes(b"{}")
         reference = self.work / "optimal_solution.json"
-        report = {"passed": True, "objective": -9}
+        report = {"passed": True, "feasibility_passed": True,
+                  "objective_verified": True, "verified_objective": -9}
         def compare():
             return evaluator.compare(instance, reference, report)
         self.assertIsNone(compare()["gap"])
@@ -60,10 +61,96 @@ class EvaluationTests(unittest.TestCase):
         ref["objective_value"] = 0
         reference.write_text(json.dumps(ref), encoding="utf8")
         self.assertIsNone(compare()["gap"])
-        report["objective"] = 0
+        report["verified_objective"] = 0
         self.assertEqual(compare()["gap"], 0)
         instance.write_bytes(b'{"input": 2}')
         self.assertIsNone(compare()["gap"])
+
+    def benchmark(self, name, meta, **extra):
+        instance = self.work / "instance.json"
+        instance.write_bytes(b"{}")
+        ref = dict(instance_sha256=evaluator.digest(instance), **extra)
+        if meta is not None:
+            ref["benchmark"] = meta
+        (self.work / name).write_text(json.dumps(ref), encoding="utf8")
+
+    def score(self, value, **changes):
+        report = dict(passed=True, instance_matched=True, feasibility_passed=True,
+                      objective_verified=True, verified_objective=value)
+        report.update(changes)
+        return evaluator.compare(self.work / "instance.json", self.work / "optimal_solution.json", report)
+
+    def test_optimum_in_bounds_file(self):
+        self.benchmark("bounds.json", dict(type="optimal", sense="min", value="15/2"),
+                       lower_bound=7, upper_bound=8)
+        score = self.score(9, optimality_passed=True)
+        self.assertEqual((score["optimum"], score["gap"]), (7.5, 0.2))
+        self.assertFalse(score["optimality_passed"])
+        self.assertTrue(score["feasibility_passed"])
+
+    def test_proof_and_nested_metadata(self):
+        self.benchmark("optimal_solution.json", None, objective_value=99)
+        self.benchmark("proof.json", dict(type="optimal", sense="max", value=100))
+        self.assertAlmostEqual(self.score(90)["gap"], 0.1)
+        (self.work / "proof.json").unlink()
+        self.benchmark("optimal_solution.json", None, representation={
+            "benchmark": dict(type="optimal", sense="max", value=100)})
+        self.assertAlmostEqual(self.score(90)["gap"], 0.1)
+
+    def test_single_gap_for_intervals(self):
+        for direction, objective, target in [("min", -6, -10), ("max", -12, -8)]:
+            with self.subTest(direction=direction):
+                self.benchmark("optimal_solution.json", dict(
+                    type="optimal", sense=direction, lower_bound="-10", upper_bound="-8"),
+                    objective_value=-9)
+                result = self.score(objective, absolute_gap="1/10")
+                self.assertEqual(result["gap"], abs(objective-target) / abs(target))
+                self.assertIsNone(result["optimality_passed"])
+                self.assertIsNone(result["optimum"])
+                self.assertEqual(result["reference_value"], target)
+                self.assertFalse(any(token in key for key in result
+                                     for token in ("endpoint", "bound", "lower", "upper")))
+
+    def test_numeric_reference_is_not_an_optimality_proof(self):
+        for kind in ["reference", "bounds"]:
+            self.benchmark("reference_solution.json", dict(
+                type=kind, sense="max", value=10, lower_bound=10, upper_bound=10))
+            result = self.score(10)
+            self.assertEqual(result["gap"], 0)
+            self.assertIsNone(result["optimality_passed"])
+            self.assertIsNone(result["optimum"])
+            self.assertEqual(self.score(9, verified_optimum=12)["gap"], 0.25)
+
+    def test_unverified_or_mismatched_scores(self):
+        self.benchmark("bounds.json", dict(type="optimal", sense="max", value=100,
+                                           scope="finite_instance"))
+        for changes in (dict(instance_matched=False), dict(objective_verified=False),
+                        dict(feasibility_passed=False), dict(check_completed=False),
+                        dict(objective_sense="min"), dict(scope="another_model"),
+                        dict(instance_sha256="different"), dict(bound_type="upper_bound")):
+            with self.subTest(changes=changes):
+                self.assertIsNone(self.score(90, **changes)["gap"])
+        self.benchmark("bounds.json", dict(type="optimal", sense="max", value=100),
+                       array_sha256="abc")
+        self.assertEqual(self.score(90, array_sha256="def")["gap_reason"], "reference_array_mismatch")
+
+    def test_high_precision_and_zero(self):
+        large = 10**300
+        self.benchmark("bounds.json", dict(type="optimal", sense="min",
+                                          value=f"{large+1}/{large}"))
+        score = self.score(1, objective_exact=f"{large+2}/{large}")
+        self.assertGreater(score["gap"], 0)
+        self.assertFalse(score["optimality_passed"])
+        self.benchmark("bounds.json", dict(type="optimal", sense="max", value=0))
+        self.assertEqual(self.score(0)["gap"], 0)
+        self.assertIsNone(self.score(-1)["gap"])
+
+    def test_no_assumed_scalar(self):
+        self.benchmark("bounds.json", dict(type="optimal", sense="min", value="path-dependent"))
+        self.assertIsNone(self.score(1)["gap"])
+        self.assertIsNone(self.score(1, optimality_passed=True, optimality_checked=True)["gap"])
+        self.benchmark("bounds.json", dict(type="optimal", sense="min", lower_bound=10, upper_bound=9))
+        self.assertIsNone(self.score(10)["gap"])
 
 
 if __name__ == "__main__":

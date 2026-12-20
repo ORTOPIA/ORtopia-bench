@@ -72,7 +72,7 @@ def exact_scalar(value):
         n, d = value["numerator"], value["denominator"]
         if type(n) is type(d) is int and d:
             return Fraction(n, d)
-    if isinstance(value, str) and len(value) <= 200:
+    if isinstance(value, str) and len(value) <= 8192:
         value = value.strip()
         if re.fullmatch(r"[+-]?(?:\d+/[1-9]\d*|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d{1,3})?)", value):
             return Fraction(value)
@@ -86,128 +86,179 @@ def scalar_json(q):
 
 
 def measure(report):
-    if (report.get("feasibility_passed") is not True or report.get("objective_verified") is not True
-            and report.get("verified_objective") is None
-            or report.get("official_replay") is False or report.get("check_completed") is False
-            or report.get("bound_type") or "bound" in str(report.get("objective_kind", "")).lower()):
+    """Use the checker's verified scalar, never a value from the submitted JSON."""
+    if (report.get("feasibility_passed") is not True or report.get("instance_matched") is False
+            or report.get("objective_verified") is False or report.get("official_replay") is False
+            or report.get("check_completed") is False or report.get("bound_type")
+            or "bound" in str(report.get("objective_kind", "")).lower()):
+        return None
+    if (report.get("objective_verified") is not True and report.get("verified_objective") is None
+            and report.get("global_optimum_verified") is not True):
         return None
     for name in ("objective_exact", "exact_objective", "exact_feasible_objective",
-                 "exact_policy_value", "verified_objective"):
+                 "exact_policy_value", "verified_objective", "objective", "objective_value", "value"):
         value = exact_scalar(report.get(name))
         if value is not None:
             return value
     return None
 
 
-def registered_score(instance, reference, report, recheck):
-    """Never infer optimality from a filename alone or from a candidate's declared bounds."""
-    if not reference.is_file():
-        return None, "missing_optimum"
-    ref = json.loads(reference.read_bytes())
-    fingerprint = report["instance_sha256"] if report.get("line_endings_restored") else digest(instance)
-    if ref.get("instance_sha256") != fingerprint:
-        return None, "reference_input_mismatch"
-    if ref.get("array_sha256"):
-        archive = instance.with_name("data.npz")
-        verified = report.get("array_sha256")
-        if verified is None and archive.is_file():
-            verified = digest(archive)
-        if ref["array_sha256"] != verified:
-            return None, "reference_array_mismatch"
-    if ref.get("status", "optimal") != "optimal":
-        return None, "not_an_optimal_reference"
-    if report.get("objective_sense") and ref.get("objective_sense") not in (None, report["objective_sense"]):
-        return None, "objective_sense_mismatch"
+def load_reference(instance, reference, report):
+    """Read the registered case, including metadata stored separately from its decisions."""
+    folder = reference.parent
+    path = next((p for p in (reference, folder / "bounds.json", folder / "reference_solution.json")
+                 if p.is_file()), None)
+    proof = folder / "proof.json"
+    if path is None and not proof.is_file():
+        return None, None, None
+    fingerprint = digest(instance)
+    if report.get("line_endings_restored"):
+        fingerprint = report["instance_sha256"]
+    if report.get("instance_sha256", fingerprint) != fingerprint:
+        raise ValueError("reference_input_mismatch")
+
+    def read(path):
+        record = json.loads(path.read_bytes())
+        if record.get("instance_sha256") != fingerprint:
+            raise ValueError("reference_input_mismatch")
+        if record.get("array_sha256"):
+            archive = instance.with_name("data.npz")
+            actual = report.get("array_sha256")
+            if actual is None and archive.is_file():
+                actual = digest(archive)
+            if actual != record["array_sha256"]:
+                raise ValueError("reference_array_mismatch")
+        return record
+
+    ref = read(path) if path else {}
+    meta = ref.get("benchmark")
+    if meta is None and isinstance(ref.get("representation"), dict):
+        meta = ref["representation"].get("benchmark")
+    if meta is None and proof.is_file():
+        meta = read(proof).get("benchmark")
+    if meta is not None and not isinstance(meta, dict):
+        raise ValueError("invalid_benchmark")
+    return path, ref, meta
+
+
+def registered_score(instance, reference, report, recheck=None):
+    """Return one comparison value, its status, the objective sense and the model scope."""
+    path, ref, meta = load_reference(instance, reference, report)
+    direction = report.get("objective_sense")
+    if ref is None:
+        return None, "missing_optimum", direction, None
+    data = meta if meta is not None else ref
+    sense = data.get("sense") or ref.get("objective_sense")
+    if sense and direction and sense != direction:
+        raise ValueError("objective_sense_mismatch")
+    direction = sense or direction
+    scope = data.get("scope") or ref.get("objective_scope") or ref.get("scope")
+    candidate_scope = report.get("objective_scope") or report.get("scope")
+    if scope and candidate_scope and candidate_scope != scope:
+        raise ValueError("objective_scope_mismatch")
+
+    if meta is not None:
+        kind = meta.get("type")
+        if kind not in ("optimal", "bounds", "reference"):
+            raise ValueError("invalid_benchmark")
+        if kind == "optimal" and "value" in meta:
+            raw = meta["value"]
+            source = "registered_rounded_optimum" if type(raw) is float else "registered_optimum"
+            return exact_scalar(raw), source, direction, scope
+        if kind == "reference":
+            return exact_scalar(meta.get("value")), "reference", direction, scope
+        lo = exact_scalar(meta.get("lower_bound"))
+        hi = exact_scalar(meta.get("upper_bound"))
+        if lo is not None and hi is not None and lo > hi:
+            raise ValueError("invalid_reference_interval")
+        if kind == "optimal" and lo is not None and lo == hi:
+            return lo, "registered_optimum", direction, scope
+        if direction not in ("min", "max"):
+            return None, "no_scalar_reference", direction, scope
+        # A bound supplies the gap denominator, never a proof about the candidate.
+        return (lo if direction == "min" else hi), "reference", direction, scope
+
+    # Compatibility with earlier downloads that predate benchmark metadata.
+    if path != reference or ref.get("status", "optimal") != "optimal":
+        return None, "not_an_optimal_reference", direction, scope
     optimum = exact_scalar(ref.get("objective_exact"))
+    source = "registered_optimum"
     if optimum is None:
         optimum = exact_scalar(ref.get("objective_value"))
-    if optimum is None and "decisions" in ref:
-        # Empirical archives often contain decisions only. Re-evaluate the archived
-        # decision under the same protocol; a failed or partial reference cannot score.
+        if type(ref.get("objective_value")) is float:
+            source = "registered_rounded_optimum"
+    if optimum is None and "decisions" in ref and recheck is not None:
         other = recheck(reference)
-        if (other.get("passed") is not True or other.get("instance_sha256") != fingerprint
-                or other.get("optimality_passed") is False
-                or other.get("scope") != report.get("scope")
+        if (other.get("passed") is not True or other.get("instance_sha256") != ref["instance_sha256"]
+                or other.get("optimality_passed") is False or other.get("scope") != report.get("scope")
                 or other.get("objective_kind") != report.get("objective_kind")):
-            return None, "reference_not_verified"
+            raise ValueError("reference_not_verified")
         optimum = exact_scalar(other.get("verified_optimum"))
-        if optimum is not None:
-            return optimum, "rechecked_registered_certificate"
-        optimum = measure(other)
-        if optimum is not None:
-            if other.get("optimality_passed") is True:
-                return optimum, "rechecked_registered_certificate"
-            return optimum, "unproven_reference"
-    if optimum is None:
-        return None, "missing_scalar_optimum"
-    if type(ref.get("objective_value")) is float and exact_scalar(ref.get("objective_exact")) is None:
-        return optimum, "registered_rounded_optimum"
-    return optimum, "registered_optimum"
+        if optimum is None:
+            optimum = measure(other)
+            if other.get("optimality_passed") is not True:
+                return optimum, "reference", direction, scope
+        source = "rechecked_registered_certificate"
+    return optimum, source, direction, scope
 
 
-def compare(instance, reference, report, recheck):
+def compare(instance, reference, report, recheck=None):
     score = {key: report.get(key) for key in (
         "format_passed", "instance_matched", "feasibility_passed", "objective_verified",
         "optimality_passed", "claim_verified")}
     score.update(objective=None, optimum=None, gap=None)
-    if score["feasibility_passed"] is not True:
+    if score["feasibility_passed"] is not True or score["instance_matched"] is False:
         return dict(score, optimality_passed=None, gap_reason="no_verified_feasible_decision")
     value = measure(report)
     if value is None:
         return dict(score, gap_reason="no_verified_scalar_objective")
     score["objective"] = scalar_json(value)
-    if report.get("absolute_gap") is not None and exact_scalar(report["absolute_gap"]) not in (None, 0):
-        return dict(score, gap_reason="certificate_has_residual_gap")
-    optimum = exact_scalar(report.get("verified_optimum"))
-    if optimum is None and report.get("optimal") is True:
-        optimum = exact_scalar(report.get("original_optimum"))
-    source = "independent_checker"
-    if optimum is None and score["optimality_passed"] is True:
-        optimum = value
-    if optimum is None:
-        try:
-            optimum, source = registered_score(instance, reference, report, recheck)
-        except (OSError, TypeError, ValueError, ArithmeticError, subprocess.SubprocessError):
-            return dict(score, gap_reason="reference_check_incomplete")
-        if optimum is None:
-            return dict(score, gap_reason=source)
-    if source == "unproven_reference":
-        return dict(score, reference_value=scalar_json(optimum),
-                    reference_source="rechecked_registered_decision",
-                    gap_reason="reference_not_proven_optimal")
-    direction = report.get("objective_sense")
-    # Keep exact decisions exact. Only allow roundoff for real-valued comparisons.
-    equal = value == optimum
-    if not equal and (source == "registered_rounded_optimum" or
-                      type(report.get("verified_optimum")) is float):
-        equal = (value.denominator != 1 or optimum.denominator != 1) and float(value) == float(optimum)
-    if not equal and not any(report.get(k) is not None for k in
-                              ("objective_exact", "exact_objective", "exact_policy_value")):
-        if value.denominator != 1 or optimum.denominator != 1:
-            # Bound absolute drift too, so large objective magnitudes cannot hide whole units.
-            equal = (optimum != 0 and value != 0 and abs(value - optimum) <= 1e-3
-                     and math.isclose(value, optimum, abs_tol=1e-12, rel_tol=1e-11))
-    if not equal and ((direction == "min" and value < optimum)
-                      or (direction == "max" and value > optimum)):
-        return dict(score, gap_reason="better_than_registered_optimum")
-    if score["optimality_passed"] is False and equal:
-        return dict(score, gap_reason="independent_optimality_check_failed")
-    score.update(optimum=scalar_json(optimum), optimality_passed=equal, optimality_source=source)
-    if source in ("registered_optimum", "registered_rounded_optimum"):
-        ref = json.loads(reference.read_bytes())
-        scope = ref.get("scope", ref.get("objective_scope"))
+    try:
+        target, source, direction, scope = registered_score(instance, reference, report, recheck)
+    except (OSError, TypeError, ValueError, ArithmeticError, subprocess.SubprocessError) as exc:
+        reason = str(exc) if type(exc) is ValueError else "reference_check_incomplete"
+        return dict(score, gap_reason=reason)
+    certified = exact_scalar(report.get("verified_optimum"))
+    if certified is None and report.get("optimal") is True:
+        certified = exact_scalar(report.get("original_optimum"))
+    if certified is not None and (target is None or source == "reference"):
+        target, source = certified, "independent_checker"
+        scope = report.get("objective_scope")
+    if target is None:
+        reason = "missing_optimum" if source == "missing_optimum" else "no_scalar_reference"
+        return dict(score, gap_reason=reason)
+
+    if source == "reference":
+        score["reference_value"] = scalar_json(target)
+    else:
+        score["optimum"] = scalar_json(target)
+        equal = value == target
+        if not equal and (value.denominator != 1 or target.denominator != 1):
+            if source == "registered_rounded_optimum" or type(report.get("verified_optimum")) is float:
+                equal = float(value) == float(target)
+            if not equal and not any(report.get(k) is not None for k in
+                                     ("objective_exact", "exact_objective", "exact_feasible_objective",
+                                      "exact_policy_value")):
+                equal = (target != 0 and value != 0 and abs(value - target) <= 1e-3
+                         and math.isclose(value, target, abs_tol=1e-12, rel_tol=1e-11))
+        if not equal and ((direction == "min" and value < target)
+                          or (direction == "max" and value > target)):
+            return dict(score, gap_reason="better_than_registered_optimum")
+        if score["optimality_passed"] is not False:
+            score.update(optimality_passed=equal, optimality_source=source)
+            if report.get("optimality_claimed") and report.get("passed") is True:
+                score["claim_verified"] = equal
+        if equal and value != target:
+            score["equal_within_tolerance"] = True
         if scope is not None:
             score["reference_scope"] = scope
-    if report.get("optimality_claimed") and report["passed"] is True:
-        score["claim_verified"] = equal
-    if value == optimum:
+
+    if value == target:
         score["gap"] = 0.0
-    elif optimum:
-        score["gap"] = float(abs(value - optimum) / abs(optimum))
-        if equal:
-            score["equal_within_tolerance"] = True
+    elif target:
+        score["gap"] = float(abs(value - target) / abs(target))
     else:
-        score["gap_reason"] = "zero_optimum"
+        score["gap_reason"] = "zero_optimum" if source != "reference" else "zero_reference"
     return score
 
 

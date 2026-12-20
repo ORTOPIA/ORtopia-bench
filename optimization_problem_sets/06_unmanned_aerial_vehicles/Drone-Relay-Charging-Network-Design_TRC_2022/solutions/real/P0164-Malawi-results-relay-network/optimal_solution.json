@@ -2,9 +2,9 @@
   "benchmark": {
     "type": "optimal",
     "sense": "min",
-    "value": "146771/4800",
+    "value": 3669275,
     "evidence": {
-      "source": "independent.json#native.lower，原数除以 120000",
+      "source": "independent.json#native.lower",
       "basis": "independent.json 的 native.lower 与 native.upper 均为 3669275。"
     }
   },

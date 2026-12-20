@@ -2,9 +2,9 @@
   "benchmark": {
     "type": "optimal",
     "sense": "min",
-    "value": "9409408.8648270976893284706645089237",
+    "value": "4018262886643531705894703/4270473251156112",
     "evidence": {
-      "source": "verification.json → lower_usd",
+      "source": "verification.json → lower_usd（换算为美分）",
       "basis": "仿射证书，全局上下界相等"
     }
   },

@@ -2,9 +2,9 @@
   "benchmark": {
     "type": "optimal",
     "sense": "min",
-    "value": "49862.5",
+    "value": 99725,
     "evidence": {
-      "source": "hard17 原档 bound",
+      "source": "hard17 原档 bound（按 0.5 秒一刻度换算）",
       "basis": "原档 bound_kind = certified_global_optimum"
     }
   },

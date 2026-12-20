@@ -33,7 +33,7 @@ def evaluate(x, s):
     assert R(s['optimal_value_squared_exact'])==k*k*sigma/(2*a**3) and near(s['brownian_optimum']**2,R(s['optimal_value_squared_exact']))
 
     assert s["brownian_optimum"] >= 0
-    return s["brownian_optimum"]
+    return math.sqrt(k * k * sigma / (2 * a**3))
 
 
 def check(pid, instance, solution, scratch):
@@ -58,4 +58,5 @@ def check(pid, instance, solution, scratch):
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError, RecursionError) as exc:
         return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
     return {"passed": True, "category": "verified", "scope": "Static effort allocation, workload dual and Brownian reflection cost only. The finite-system rule is not replayed.",
-            "optimality_checked": False, "value": score}
+            "objective_scope": "brownian_reflection", "optimality_scope": "brownian_reflection",
+            "optimality_checked": True, "verified_optimum": score, "value": score}

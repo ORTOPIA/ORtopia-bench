@@ -36,4 +36,4 @@ def verify(c, s):
     k = 2 * rate / (math.sqrt(b * b + 2 * a * rate) + b)
     H = h / rate
     assert abs(H + (cost - H) * math.cosh(g * t) + (H - cost) * k / g * math.sinh(-g * t)) <= 1e-07
-    return a * ((cost - H) * g * math.sinh(g * t) + (H - cost) * k * math.cosh(g * t)) / (2 * rate)
+    return a * (H - cost) * (g * math.sinh(g * t) + k * math.cosh(g * t)) / (2 * rate)

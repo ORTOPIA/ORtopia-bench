@@ -1,12 +1,11 @@
 {
   "benchmark": {
-    "type": "bounds",
+    "type": "optimal",
     "sense": "min",
-    "lower_bound": 5.1223914431608275,
-    "upper_bound": 5.122391443160996,
+    "value": "64029893039512461435759/12500000000000000000000",
     "evidence": {
-      "source": "certificates.small/P0084.reason",
-      "basis": "按原登记的有理数枚举区间比较。"
+      "source": "early-small-P0084-exact-enumeration.json#best_exact",
+      "basis": "已核实全局最优值。"
     }
   },
-  "instance_sha256":"21acb59103cc085c4d2fceb5b5a4cce2b53f18322b768bad779b647f65bb0705","sense":"min","lower_bound":5.1223914431608275,"upper_bound":5.122391443160996}
+  "instance_sha256":"21acb59103cc085c4d2fceb5b5a4cce2b53f18322b768bad779b647f65bb0705","sense":"min","lower_bound":5.122391443160996,"upper_bound":5.122391443160997}

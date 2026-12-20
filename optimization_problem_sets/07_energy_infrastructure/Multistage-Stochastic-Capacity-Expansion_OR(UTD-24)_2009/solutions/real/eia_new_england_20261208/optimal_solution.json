@@ -2,9 +2,9 @@
   "benchmark": {
     "type": "optimal",
     "sense": "min",
-    "value": "87818235521/110",
+    "value": "878182355210/11",
     "evidence": {
-      "source": "verification.json → optimal_expected_USD",
+      "source": "verification.json → optimal_expected_USD（换算为美分）",
       "basis": "原档载明 global_optimality_proven=true"
     }
   },
