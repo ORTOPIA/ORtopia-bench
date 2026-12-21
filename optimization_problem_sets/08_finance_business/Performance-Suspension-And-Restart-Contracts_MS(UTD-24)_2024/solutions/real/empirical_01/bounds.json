@@ -2,11 +2,11 @@
   "benchmark": {
     "type": "bounds",
     "sense": "max",
-    "lower_bound": 20286.299999999996,
-    "upper_bound": 25120.0,
+    "lower_bound": 20558,
+    "upper_bound": 20569.3,
     "evidence": {
       "source": "lower_bound, upper_bound",
       "basis": "所选实例的目标区间，按上下界比较。"
     }
   },
-  "problem_id":"P0512","instance_id":"empirical_01","instance_sha256":"fad36b1adb0558f2a760e1bdac0f072693073d4b73c65fce5bf2097c30b62647","sense":"max","lower_bound":20286.299999999996,"upper_bound":25120.0}
+  "problem_id":"P0512","instance_id":"empirical_01","instance_sha256":"fad36b1adb0558f2a760e1bdac0f072693073d4b73c65fce5bf2097c30b62647","sense":"max","lower_bound":20558,"upper_bound":20569.3}

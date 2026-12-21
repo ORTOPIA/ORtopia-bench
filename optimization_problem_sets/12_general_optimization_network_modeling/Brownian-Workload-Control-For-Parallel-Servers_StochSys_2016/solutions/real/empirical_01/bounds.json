@@ -2,12 +2,12 @@
   "benchmark": {
     "type": "bounds",
     "sense": "min",
-    "lower_bound": 0,
-    "upper_bound": "13093316760480000/184029316848559",
-    "display": "[0, ≈71.14799416038002]",
+    "lower_bound": 0.06748,
+    "upper_bound": "46.08738",
+    "display": "[0.06748, 46.08738]",
     "evidence": {
       "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
+      "basis": "有限队列的上下界。布朗模型的目标值由检查器独立核算。"
     }
   },
-  "problem_id":"P0506","instance_id":"empirical_01","instance_sha256":"da824f7d2edfa11a4543efb60ccce280e138bc8facb77165fe57b9175445051b","sense":"min","lower_bound":0,"upper_bound":"13093316760480000/184029316848559"}
+  "problem_id":"P0506","instance_id":"empirical_01","instance_sha256":"da824f7d2edfa11a4543efb60ccce280e138bc8facb77165fe57b9175445051b","sense":"min","lower_bound":0.06748,"upper_bound":"46.08738"}

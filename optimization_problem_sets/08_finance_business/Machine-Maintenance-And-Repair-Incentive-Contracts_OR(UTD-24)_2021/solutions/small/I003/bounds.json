@@ -3,17 +3,17 @@
     "type": "bounds",
     "sense": "max",
     "lower_bound": {
-      "up": 30.541681748457393,
-      "down": 30.38492742277113
+      "up": 42.52636334746202,
+      "down": 42.39069082901296
     },
     "upper_bound": {
-      "up": 67.0,
-      "down": 67.0
+      "up": 42.88914997933943,
+      "down": 42.7529800413229
     },
-    "display": "up [30.541681748457393, 67.0]，down [30.38492742277113, 67.0]",
+    "display": "up [42.52636334746202, 42.88914997933943]，down [42.39069082901296, 42.7529800413229]",
     "evidence": {
       "source": "components",
       "basis": "按各分量的上下界比较。"
     }
   },
-  "instance_sha256":"d6c990626a371eaebb6ac008cf071b27eba1e024824214bf032fc3fd237bc1ce","sense":"max","components":{"up":{"lower_bound":30.541681748457393,"upper_bound":67.0},"down":{"lower_bound":30.38492742277113,"upper_bound":67.0}}}
+  "instance_sha256":"d6c990626a371eaebb6ac008cf071b27eba1e024824214bf032fc3fd237bc1ce","sense":"max","components":{"up":{"lower_bound":42.52636334746202,"upper_bound":42.88914997933943},"down":{"lower_bound":42.39069082901296,"upper_bound":42.7529800413229}}}

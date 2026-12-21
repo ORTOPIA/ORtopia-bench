@@ -2,11 +2,11 @@
   "benchmark": {
     "type": "bounds",
     "sense": "max",
-    "lower_bound": "18155.626651087834",
+    "lower_bound": "18253.13834710527",
     "upper_bound": "21979.866",
     "evidence": {
-      "source": "bounds.csv P0456 下界、上界",
-      "basis": "share-max-closure，双侧界。证书 bound-340542ad46dd.json。"
+      "source": "lower_bound, upper_bound",
+      "basis": "保留原上界，下界由同一实例的可行目标值复算得到。"
     }
   },
-  "problem_id":"P0456","instance_id":"P0456-real-contract-network-v2","instance_sha256":"c0e4f384c217ff487dcf3b11e683b819ce692110accfaac5aeb8dceb8296228f","sense":"max","lower_bound":18155.626651087834,"upper_bound":21979.866}
+  "problem_id":"P0456","instance_id":"P0456-real-contract-network-v2","instance_sha256":"c0e4f384c217ff487dcf3b11e683b819ce692110accfaac5aeb8dceb8296228f","sense":"max","lower_bound":18253.13834710527,"upper_bound":21979.866}

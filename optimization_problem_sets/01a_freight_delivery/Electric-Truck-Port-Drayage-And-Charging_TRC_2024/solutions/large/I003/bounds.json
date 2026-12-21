@@ -3,10 +3,10 @@
     "type": "bounds",
     "sense": "min",
     "lower_bound": 35718.35038999999,
-    "upper_bound": 35750.716849451645,
+    "upper_bound": 35731.56829511466,
     "evidence": {
       "source": "lower_bound, upper_bound",
       "basis": "所选实例的目标区间，按上下界比较。"
     }
   },
-  "instance_sha256":"6e1e02f5260126192776bc232bb16be5ff636bdd537a395fe90f4b21bf65acf4","objective_sense":"min","lower_bound":35718.35038999999,"upper_bound":35750.716849451645}
+  "instance_sha256":"6e1e02f5260126192776bc232bb16be5ff636bdd537a395fe90f4b21bf65acf4","objective_sense":"min","lower_bound":35718.35038999999,"upper_bound":35731.56829511466}
