@@ -7,12 +7,118 @@
   },
   "instance_sha256": "681c19e60d47809db0b2a57a2c107f30b33c5c5766c653cbe9e6746bd2029d6e",
   "instructions": {
-    "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
+    "en": "Return schema_version, problem_id, instance_sha256 and decisions only. Keep the version and problem ID. Recompute instance_sha256 from the exact bytes of the selected instance.json.",
     "native_decisions": {
-      "en": "Fill the native fields for the complete solution. Empty arrays or objects denote structures sized from the selected input.",
-      "zh": "填写本题的完整决策。数组或对象的长度、实体编号等取自当前实例。"
+      "en": "For inputs with model_data, replace the toy IDs and values below. Include every vehicle in routes, using [] for idle vehicles. Keep visits and events in execution order. Number docks from 1. Use orders[].id for order_id and assignments keys. Pick up and deliver each lot once on the same vehicle, preserving LIFO across visits. dispatch_period and both visit indices are zero-based integers. pickup_seconds is the pickup visit's service start. completion_seconds is the delivery visit's service end. Report each parent's latest lot completion and the full numeric objective.",
+      "zh": "输入含 model_data 时，按下方示例组织 decisions，替换全部示例编号和数值。routes 列出所有车辆，闲置车辆填 []。访问和事件均按执行顺序排列，dock 从 1 编号。order_id 和 assignments 的键均用批次编号 orders[].id。每批由同一辆车取送各一次，跨站保持后进先出。dispatch_period 和两个访问下标都是从 0 开始的整数。pickup_seconds 取装货访问的服务开始时刻，completion_seconds 取卸货访问的服务结束时刻。填写每个母订单最晚的批次完成时刻和完整的目标函数数值。",
+      "decisions_example": {
+        "routes": {
+          "V": [
+            {
+              "location": "A",
+              "arrival_seconds": 550,
+              "start_seconds": 600,
+              "end_seconds": 620,
+              "dock": 1,
+              "events": [
+                {
+                  "type": "pickup",
+                  "order_id": "L1"
+                },
+                {
+                  "type": "pickup",
+                  "order_id": "L2"
+                }
+              ]
+            },
+            {
+              "location": "B",
+              "arrival_seconds": 650,
+              "start_seconds": 650,
+              "end_seconds": 665,
+              "dock": 1,
+              "events": [
+                {
+                  "type": "delivery",
+                  "order_id": "L2"
+                }
+              ]
+            },
+            {
+              "location": "C",
+              "arrival_seconds": 700,
+              "start_seconds": 700,
+              "end_seconds": 715,
+              "dock": 1,
+              "events": [
+                {
+                  "type": "delivery",
+                  "order_id": "L1"
+                }
+              ]
+            }
+          ],
+          "W": []
+        },
+        "assignments": {
+          "L1": {
+            "parent_id": "P1",
+            "vehicle_id": "V",
+            "dispatch_period": 1,
+            "pickup_visit_index": 0,
+            "delivery_visit_index": 2,
+            "pickup_seconds": 600,
+            "completion_seconds": 715
+          },
+          "L2": {
+            "parent_id": "P2",
+            "vehicle_id": "V",
+            "dispatch_period": 1,
+            "pickup_visit_index": 0,
+            "delivery_visit_index": 1,
+            "pickup_seconds": 600,
+            "completion_seconds": 665
+          }
+        },
+        "parent_completion_seconds": {
+          "P1": 715,
+          "P2": 665
+        },
+        "objective_value": 5.0
+      }
     },
-    "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
+    "zh": "仅输出 schema_version、problem_id、instance_sha256 和 decisions。保留版本和题号，用所选 instance.json 的原始字节重新计算 SHA-256 并填入 instance_sha256。",
+    "real": {
+      "en": "For the real case with distances_metres, replace decisions with an object containing used. List each active vehicle once. Use zero-based vehicle and site indices and integer start times in seconds. For orders[i], use i+1 for pickup and -(i+1) for delivery. Concatenate events in visit order to form line.",
+      "zh": "含 distances_metres 的 real 实例将整个 decisions 替换为含 used 的对象。每辆出动车辆列一次，车辆和站点下标从 0 开始，start 为整数秒。对 orders[i]，取货记为 i+1，交货记为 -(i+1)。按访问顺序拼接 events 得到 line。",
+      "decisions_example": {
+        "used": [
+          {
+            "vehicle": 0,
+            "line": [
+              1,
+              -1
+            ],
+            "visits": [
+              {
+                "site": 0,
+                "start": 600,
+                "events": [
+                  1
+                ]
+              },
+              {
+                "site": 1,
+                "start": 900,
+                "events": [
+                  -1
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
   },
   "problem_id": "P0278",
   "schema_version": "benchmark.template.v1",

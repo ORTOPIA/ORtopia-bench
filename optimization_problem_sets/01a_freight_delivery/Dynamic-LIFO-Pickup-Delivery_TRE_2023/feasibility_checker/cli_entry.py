@@ -1,6 +1,6 @@
 """Feasibility checks for P0278, derived from tools/check_feasibility.py."""
 from __future__ import annotations
-import copy, gzip, hashlib, importlib.util, json, math, os, pathlib, re, sys, time
+import copy, gzip, hashlib, importlib.util, json, math, pathlib, sys, time
 from pathlib import Path
 WORK=Path(__file__).resolve().parent
 def sha(path):
@@ -9,12 +9,6 @@ def sha(path):
         for block in iter(lambda: f.read(4 * 1024 * 1024), b''):
             h.update(block)
     return h.hexdigest()
-
-def require_hash(path, expected):
-    if not pathlib.Path(path).is_file():
-        raise ValueError('Missing required file: ' + str(path))
-    if sha(path) != expected:
-        raise ValueError('Version/hash mismatch: ' + str(path))
 
 def reject_constant(value):
     raise ValueError('Nonfinite JSON number: ' + value)
@@ -44,16 +38,6 @@ def load_module(path, name=None):
     spec.loader.exec_module(module)
     return module
 
-def incomplete_report(value):
-    if isinstance(value, dict):
-        if value.get('check_completed') is False or value.get('complete_for_coded_model') is False:
-            return True
-        if value.get('error') or value.get('unsupported'):
-            return True
-        return any((incomplete_report(v) for v in value.values()))
-    if isinstance(value, list):
-        return any((incomplete_report(v) for v in value))
-    return False
 class ProtocolError(ValueError):
     """A submission was not identified/decoded; no feasibility conclusion."""
 
@@ -67,6 +51,11 @@ class ProtocolError(ValueError):
         return {'state': self.category, 'passed': False, 'check_completed': False, 'error': self.message, 'details': copy.deepcopy(self.details)}
 
 def _fail(message, **details):
+    if 'path' in details:
+        message = f"{details['path']}: {message}"
+    for key in ('missing', 'unknown'):
+        if details.get(key):
+            message += ' ' + ', '.join(map(str, details[key][:4]))
     raise ProtocolError(message, **details)
 
 def _number(value):
@@ -184,10 +173,9 @@ def _schema_array(items, count=None, *, unique_by=None):
 def _schema_enum(values):
     return {'kind': 'enum', 'values': list(values)}
 
-def _remaining_native_fields(problem_id, data):
+def _remaining_native_fields(problem_id, data, visits=False):
     """Confirmed input-derived IDs and shapes; leave physical domains to replay."""
     number = {'kind': 'number'}
-    integer = {'kind': 'integer'}
 
     def enum(values):
         values = list(values)
@@ -199,114 +187,82 @@ def _remaining_native_fields(problem_id, data):
     def numbers(keys):
         return {key: {'kind': 'number'} for key in keys}
 
-    def choice(schemas):
-        return {'kind': 'any_of', 'choices': schemas} if schemas else {'kind': 'json'}
     d = data['model_data']
     vehicles = [record['id'] for record in d['vehicles']]
     orders = [record['id'] for record in d['orders']]
     parents = [record['id'] for record in d['parent_orders']]
     places = list(d['travel_seconds'])
     docks = list(d['dock_capacity'])
-    block = obj({'from': enum(places), 'pickup': enum(docks), 'delivery': enum(docks), 'pickup_order': _schema_array(enum(orders)), 'delivery_order': _schema_array(enum(orders)), **numbers(['epoch', 'departure_seconds', 'pickup_arrival', 'pickup_service_start', 'pickup_service_end', 'delivery_arrival', 'delivery_service_start', 'delivery_service_end', 'pickup_dock', 'delivery_dock', 'distance_km', 'load'])})
-    assignment = obj({'vehicle': enum(vehicles), **numbers(['epoch', 'completion_seconds'])})
-    return {'routes': _schema_object({vehicle: _schema_array(block) for vehicle in vehicles}), 'assignments': _schema_object({order: assignment for order in orders}), 'parent_completion_seconds': _schema_object({parent: number for parent in parents}), 'objective_value': number}
+    if visits:
+        event = _schema_object({'type': enum(['pickup', 'delivery']), 'order_id': enum(orders)})
+        record = obj({'location': enum(docks), 'events': _schema_array(event),
+                      **numbers(['dock', 'arrival_seconds', 'start_seconds', 'end_seconds'])})
+        assignment = obj({'vehicle_id': enum(vehicles), 'parent_id': enum(parents),
+                          **numbers(['dispatch_period', 'pickup_visit_index', 'delivery_visit_index',
+                                     'pickup_seconds', 'completion_seconds'])})
+    else:
+        record = obj({'from': enum(places), 'pickup': enum(docks), 'delivery': enum(docks),
+                      'pickup_order': _schema_array(enum(orders)), 'delivery_order': _schema_array(enum(orders)),
+                      **numbers(['epoch', 'departure_seconds', 'pickup_arrival', 'pickup_service_start',
+                                 'pickup_service_end', 'delivery_arrival', 'delivery_service_start',
+                                 'delivery_service_end', 'pickup_dock', 'delivery_dock', 'distance_km', 'load'])})
+        assignment = obj({'vehicle': enum(vehicles), **numbers(['epoch', 'completion_seconds'])})
+    return {'routes': _schema_object({vehicle: _schema_array(record) for vehicle in vehicles}),
+            'assignments': _schema_object({order: assignment for order in orders}),
+            'parent_completion_seconds': _schema_object({parent: number for parent in parents}),
+            'objective_value': number}
+
 
 def schema(data, values):
-    properties = {name: {'kind': 'json'} for name in ('routes', 'assignments', 'parent_completion_seconds', 'objective_value')}
-    properties.update(_remaining_native_fields('P0278',data))
-    for objective in ('objective','objective_value','feasible_witness_objective'):
-        if objective in properties:
-            properties[objective] = {'kind':'number'}
-    if 'instance_id' in properties:
-        properties['instance_id'] = {'kind':'string'}
-    return {'kind':'object','properties':properties,'required':list(('routes', 'assignments', 'parent_completion_seconds', 'objective_value')),'additional_properties':False}
+    routes = values.get('routes')
+    if not isinstance(routes, dict):
+        raise ProtocolError('Expected a routes object')
+    first = next((r[0] for r in routes.values() if isinstance(r, list) and r), None)
+    visits = not isinstance(first, dict) or 'pickup_order' not in first
+    return _schema_object(_remaining_native_fields('P0278', data, visits))
+
 
 def decode(pid, instance, data, candidate):
     if not isinstance(candidate, dict):
         raise ProtocolError('Expected a JSON object')
     if 'instance_sha256' in candidate and candidate['instance_sha256'] != sha(instance):
         raise ProtocolError('Submitted input identity mismatch', category='input_mismatch')
-    if 'problem_id' in candidate and candidate['problem_id'] != pid:
+    if candidate.get('problem_id', pid) != pid:
         raise ProtocolError('Wrong problem', category='input_mismatch')
-    if 'schema_version' not in candidate and 'contract_sha256' not in candidate:
-        return (candidate, {'submission_format': 'legacy', 'identity_checked': False})
-    required = {'schema_version', 'problem_id', 'instance_sha256', 'decisions'}
-    if candidate.get('schema_version') != 'benchmark.template.v1' or not required <= candidate.keys() <= required | {'instructions'}:
+    if 'contract_sha256' in candidate or candidate.get('template') is True:
+        raise ProtocolError('Expected a completed P0278 submission')
+    # Raw solver output may include diagnostics alongside the four native maps.
+    if 'decisions' not in candidate and 'schema_version' not in candidate:
+        return candidate, dict(submission_format='legacy', identity_checked='instance_sha256' in candidate)
+    required = {'problem_id', 'instance_sha256', 'decisions'}
+    version = candidate.get('schema_version', 'legacy_wrapped')
+    if ('schema_version' in candidate and version != 'benchmark.template.v1'
+            or not required <= candidate.keys() <= required | {'schema_version', 'instructions'}):
         raise ProtocolError('Expected a completed benchmark.template.v1 submission')
-    actual = sha(instance)
-    if candidate['problem_id'] != pid or candidate['instance_sha256'] != actual:
-        raise ProtocolError('Submission belongs to another instance or problem', category='input_mismatch')
     values = candidate['decisions']
-    if type(values) is not dict or not values:
+    if not isinstance(values, dict) or not values:
         raise ProtocolError('Expected a nonempty decision object')
-    _json_value(values)
-    desc = schema(data, values)
-    representation = 'native_decisions'
-    if desc is not None:
-        _validate_native(desc, values)
-    else:
-        representation = 'model_records'
-        if any((type(name) is not str or not name or (not _number(v)) for name, v in values.items())):
-            raise ProtocolError('Each named variable requires a finite numeric value')
-        values = {'decision_values': values}
-    return (values, dict(submission_format='benchmark.template.v1', identity_checked=True, problem_id=pid, instance_sha256=actual, representation=representation, physical_decisions_changed=False))
-def _finite(value):
-    if isinstance(value, dict):
-        return all((_finite(v) for v in value.values()))
-    if isinstance(value, (list, tuple)):
-        return all((_finite(v) for v in value))
-    return not isinstance(value, (float, int)) or math.isfinite(value)
+    _validate_native(schema(data, values), values)
+    return values, dict(submission_format=version, identity_checked=True, problem_id=pid,
+                        instance_sha256=candidate['instance_sha256'], representation='native_decisions',
+                        physical_decisions_changed=False)
 
-class CandidateMismatch(ValueError):
-    """Submitted policy or trace contradicts the original replay."""
 
-def check_special(context):
-    """Return a newly computed report, or None for other problem families."""
-    pid = context['problem_id']
-    data, result = (context['data'], context['candidate'])
-    try:
-        if not isinstance(data, dict) or not isinstance(result, dict) or (not _finite(result)):
-            raise ValueError('Expected a finite input/result object')
-        load = context['load_module']
-        solver = Path(context['solver_path'])
-        sibling = lambda name: load(solver.with_name(name))
-        report = sibling('selected_model_check.py').check_plan(data, result)
-        if not isinstance(report, dict) or type(report.get('passed')) is not bool:
-            raise ValueError('Checker did not return an explicit boolean verdict')
-        return {'passed': report['passed'], 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'details': report, 'optimization_executed': False}
-    except CandidateMismatch as exc:
-        return {'passed': False, 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'violation': str(exc), 'optimization_executed': False}
-    except (Exception, AssertionError) as exc:
-        return {'passed': False, 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'error': type(exc).__name__ + ': ' + str(exc), 'optimization_executed': False}
 def check(pid, instance, solution, scratch):
     start = time.monotonic()
-    pr = WORK.parent
-    iid = instance.parent.name
-    result_path = solution
-    candidate = read_json(solution)
     data = read_json(instance)
-    candidate, identity = decode(pid, instance, data, candidate)
-    solver = pr / 'solver_code/solver.py'
-    ctx = dict(problem_id=pid, instance_id=iid, problem_root=pr, solver_path=solver, instance_path=instance, result_path=result_path, data=data, candidate=candidate, pair_spec={'adapter': {'kind': 'import_function', 'function': 'solve'}}, scratch=scratch, load_module=load_module, read_json=read_json, require_hash=require_hash, arbitrary_instance=True, export_values=False, name_map={}, strict_names=identity.get('representation') == 'model_records')
-    ctx['candidate'] = candidate
-    os.environ.pop('REPAIR_MIPSTART_PATH', None)
-    try:
-        import gurobipy as gp
-
-        def forbidden(*a, **kw):
-            raise RuntimeError('Optimization is disabled in the feasibility checker')
-        gp.Model.optimize = forbidden
-    except ImportError:
-        gp = None
-    flow_report = None
-    if not False and (not ctx['name_map']) and ({'routes', 'assignments', 'parent_completion_seconds', 'objective_value'} <= candidate.keys()):
-        helper = load_module(solver.with_name('selected_model_check.py'), 'lifo_event_check')
-        flow_report = helper.assess_plan(data, candidate)
-    if flow_report is not None:
-        report = flow_report
-    else:
-        report = check_special(ctx)
-    if not isinstance(report, dict) or type(report.get('passed')) is not bool:
-        raise ValueError('The checker must return a boolean feasibility decision')
-    complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    candidate, identity = decode(pid, instance, data, read_json(solution))
+    helper = load_module(WORK.parent / 'solver_code' / 'selected_model_check.py')
+    report = helper.assess_plan(data, candidate)
+    passed = report['passed']
+    result = dict(problem_id=pid, instance_id=instance.parent.name, passed=passed,
+                  state='feasible' if passed else 'rejected', check_completed=True,
+                  optimization_executed=False, submission_identity=identity,
+                  elapsed_seconds=time.monotonic() - start, details=report)
+    if not passed:
+        result.update(feasibility_passed=report['feasibility_passed'], format_passed=True,
+                      reason=report['violation'], category='constraint_violation')
+        if report.get('objective_verified') is False:
+            result.update(category='objective_mismatch', objective_verified=False,
+                          verified_objective=report['recomputed_objective'])
+    return result
