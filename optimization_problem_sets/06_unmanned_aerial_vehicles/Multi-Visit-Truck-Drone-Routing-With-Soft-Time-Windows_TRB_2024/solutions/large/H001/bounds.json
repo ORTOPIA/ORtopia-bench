@@ -1,12 +1,16 @@
 {
   "benchmark": {
-    "type": "bounds",
+    "type": "optimal",
     "sense": "min",
-    "lower_bound": 1900.27294921875,
-    "upper_bound": 3562.2120361328125,
+    "value": 2963.9678955078125,
     "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
+      "source": "value",
+      "basis": "完整模型的求解器最优值。"
     }
   },
-  "instance_sha256":"b0d335c487559cdd1658215bd009828d9fed0ca8c64e3d9248994e149f98f355","array_sha256":"ec2f954fddf35c745d9cb564ba83471f53d9116864b8e4f35075a035cc862b1b","objective_sense":"min","lower_bound":1900.27294921875,"upper_bound":3562.2120361328125}
+  "instance_sha256": "b0d335c487559cdd1658215bd009828d9fed0ca8c64e3d9248994e149f98f355",
+  "array_sha256": "ec2f954fddf35c745d9cb564ba83471f53d9116864b8e4f35075a035cc862b1b",
+  "objective_sense": "min",
+  "lower_bound": 2963.9678955078125,
+  "upper_bound": 2963.9678955078125
+}

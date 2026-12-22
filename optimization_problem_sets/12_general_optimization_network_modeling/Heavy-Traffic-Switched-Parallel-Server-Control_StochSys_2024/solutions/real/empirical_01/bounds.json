@@ -1,13 +1,19 @@
 {
   "benchmark": {
-    "type": "bounds",
+    "type": "optimal",
     "sense": "min",
-    "lower_bound": "20.52644443",
-    "upper_bound": 22.91254632,
-    "display": "[20.52644443, 22.91254632]",
+    "lower_bound": "102632222167200399/5000000000000000",
+    "upper_bound": "205264444334400799/10000000000000000",
+    "display": "[102632222167200399/5000000000000000, 205264444334400799/10000000000000000]",
     "evidence": {
       "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
+      "basis": "全局最优值的数值包围区间。"
     }
   },
-  "problem_id":"P0505","instance_id":"empirical_01","instance_sha256":"4ddd4dc98b914bc46570b7868a2092f4c4b6c58042d6bf2f3fb0b3bac3bd355d","sense":"min","lower_bound":"20.52644443","upper_bound":22.91254632}
+  "problem_id": "P0505",
+  "instance_id": "empirical_01",
+  "instance_sha256": "4ddd4dc98b914bc46570b7868a2092f4c4b6c58042d6bf2f3fb0b3bac3bd355d",
+  "sense": "min",
+  "lower_bound": "102632222167200399/5000000000000000",
+  "upper_bound": "205264444334400799/10000000000000000"
+}

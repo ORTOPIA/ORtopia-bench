@@ -3,17 +3,27 @@
     "type": "bounds",
     "sense": "max",
     "lower_bound": {
-      "up": 33.321789111825396,
-      "down": 33.321761397002106
+      "up": 47.138619439115175,
+      "down": 47.13859522366052
     },
     "upper_bound": {
-      "up": 74.0,
-      "down": 74.0
+      "up": 47.1387031282298,
+      "down": 47.13867891279266
     },
-    "display": "up [33.321789111825396, 74.0]，down [33.321761397002106, 74.0]",
+    "display": "up [47.138619439115175, 47.1387031282298]，down [47.13859522366052, 47.13867891279266]",
     "evidence": {
       "source": "lower_bound, upper_bound",
-      "basis": "按各分量的上下界比较。"
+      "basis": "按起始状态分别核算上下界。"
     }
   },
-  "instance_sha256":"e82a3c5c5abecd2cfe546e0b6c8a0a4b7b5c498f787b080ad49bcf501cab7150","objective_sense":"max","lower_bound":{"up":33.321789111825396,"down":33.321761397002106},"upper_bound":{"up":74.0,"down":74.0}}
+  "instance_sha256": "e82a3c5c5abecd2cfe546e0b6c8a0a4b7b5c498f787b080ad49bcf501cab7150",
+  "objective_sense": "max",
+  "lower_bound": {
+    "up": 47.138619439115175,
+    "down": 47.13859522366052
+  },
+  "upper_bound": {
+    "up": 47.1387031282298,
+    "down": 47.13867891279266
+  }
+}

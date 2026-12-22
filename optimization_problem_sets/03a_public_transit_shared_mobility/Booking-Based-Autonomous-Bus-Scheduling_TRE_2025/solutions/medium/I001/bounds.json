@@ -2,11 +2,17 @@
   "benchmark": {
     "type": "bounds",
     "sense": "min",
-    "lower_bound": -0.2,
-    "upper_bound": 0.5501730019493171,
+    "lower_bound": 0.5501730019493168,
+    "upper_bound": "225791/410400",
     "evidence": {
       "source": "lower_bound, upper_bound",
       "basis": "所选实例的目标区间，按上下界比较。"
-    }
+    },
+    "objective_scale": 14364000,
+    "note": "按原始时间刻度和权重将浮点复算值还原到目标值网格，消除累计舍入误差。"
   },
-  "instance_sha256":"13d612be6f880836f777333cb25711ffb7f66f46e2a4f632c2ea2d4defd37d4d","sense":"min","lower_bound":-0.2,"upper_bound":0.5501730019493171}
+  "instance_sha256": "13d612be6f880836f777333cb25711ffb7f66f46e2a4f632c2ea2d4defd37d4d",
+  "sense": "min",
+  "lower_bound": 0.5501730019493168,
+  "upper_bound": "225791/410400"
+}

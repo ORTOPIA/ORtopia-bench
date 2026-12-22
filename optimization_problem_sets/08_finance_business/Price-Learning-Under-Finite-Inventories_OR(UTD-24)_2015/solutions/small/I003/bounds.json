@@ -2,11 +2,15 @@
   "benchmark": {
     "type": "bounds",
     "sense": "max",
-    "lower_bound": 4.297325134623782,
+    "lower_bound": 4.466028170750587,
     "upper_bound": 4.468842516651966,
     "evidence": {
       "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
+      "basis": "事前承诺策略给出收益下界，已知参数下的最优收益给出上界。"
     }
   },
-  "instance_sha256":"7521537ec316c1d366d5fbc762a53ec7410566607c17d93980c6e0ae119cba66","sense":"max","lower_bound":4.297325134623782,"upper_bound":4.468842516651966}
+  "instance_sha256": "7521537ec316c1d366d5fbc762a53ec7410566607c17d93980c6e0ae119cba66",
+  "sense": "max",
+  "lower_bound": 4.466028170750587,
+  "upper_bound": 4.468842516651966
+}
