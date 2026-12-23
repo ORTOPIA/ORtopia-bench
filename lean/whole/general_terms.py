@@ -311,6 +311,7 @@ BASIC_TYPES = {
     "Int": "Int",
     "Rat": "ℚ",
     "Real": "ℝ",
+    "Complex": "Complex",
     "NNReal": "NNReal",
     "EReal": "EReal",
     "ENNReal": "ENNReal",
@@ -378,6 +379,8 @@ UNARY = {
     "log": "Real.log",
     "sin": "Real.sin",
     "cos": "Real.cos",
+    "complexRe": "Complex.re",
+    "complexIm": "Complex.im",
     "realToNNReal": "Real.toNNReal",
     "ennrealOfReal": "ENNReal.ofReal",
     "ennrealToReal": "ENNReal.toReal",
@@ -397,6 +400,7 @@ FIXED_CALLS = {
     "foldl": ("List.foldl", 3),
     "powNat": ("HPow.hPow", 2),
     "rpow": ("Real.rpow", 2),
+    "complexMk": ("Complex.mk", 2),
     "integrable": ("MeasureTheory.Integrable", 2),
     "measureMap": ("MeasureTheory.Measure.map", 2),
     "pair": ("Prod.mk", 2),
@@ -430,6 +434,7 @@ ATOMS = {
     "erealTop": "⊤ : EReal",
 }
 BASIC_BOREL = "Mathlib.MeasureTheory.Constructions.BorelSpace.Real"
+COMPLEX_BASIC = "Mathlib.Data.Complex.Basic"
 REAL_TOPOLOGY = (
     "Mathlib.Topology.Instances.Real",
     "Mathlib.Topology.Instances.NNReal",
@@ -439,6 +444,10 @@ REAL_TOPOLOGY = (
 IMPORTS = {
     "rat": "Mathlib.Data.Real.Basic",
     "Real": "Mathlib.Data.Real.Basic",
+    "Complex": COMPLEX_BASIC,
+    "complexRe": COMPLEX_BASIC,
+    "complexIm": COMPLEX_BASIC,
+    "complexMk": COMPLEX_BASIC,
     "Rat": "Mathlib.Data.Rat.Defs",
     "ENNReal": "Mathlib.Data.ENNReal.Basic",
     "NNReal": "Mathlib.Data.Real.NNReal",

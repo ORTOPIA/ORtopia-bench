@@ -240,6 +240,46 @@ abbrev Plan : Parameter → Type
                 self.assertNotIn("plan_cases", public)
                 self.assertNotIn("WholeReference.Extra.hidden", public["fields"])
 
+    def test_complex_operators_have_fixed_arity_and_imports(self):
+        c = ast.Compiler(self.public, {})
+        for op, expr, expected in (
+            ("Complex", "Complex", "(Complex)"),
+            ("complexMk", ["complexMk", 1, 2], "(Complex.mk (1) (2))"),
+            ("complexRe", ["complexRe", ["var", "z"]], "(Complex.re z)"),
+            ("complexIm", ["complexIm", ["var", "z"]], "(Complex.im z)"),
+        ):
+            with self.subTest(op=op):
+                c.imports.clear()
+                compile_term = c.typ if op == "Complex" else c.expr
+                self.assertEqual(compile_term(expr, {"z": "z"}, set()), expected)
+                self.assertEqual(c.imports, {"Mathlib.Data.Complex.Basic"})
+        for bad in (["complexRe"], ["complexIm", 1, 2], ["complexMk", 1], ["complexMk", 1, 2, 3]):
+            with self.subTest(bad=bad), self.assertRaises(ast.Invalid):
+                c.expr(bad, {}, set())
+
+    @unittest.skipUnless(os.environ.get("LEAN_BIN"), "requires Lean 4.8 and compiled mathlib")
+    def test_complex_construction_and_projections_reduce(self):
+        c = ast.Compiler(self.public, {})
+        ty = c.typ("Complex", {}, set())
+
+        def expr(t):
+            return c.expr(t, {"x": "x", "y": "y", "z": "z"}, set())
+
+        pair = ["complexMk", ["var", "x"], ["var", "y"]]
+        re = expr(["complexRe", pair])
+        im = expr(["complexIm", pair])
+        z = ["var", "z"]
+        both = expr(["complexMk", ["complexRe", z], ["complexIm", z]])
+        source = "\n".join("import " + m for m in sorted(c.imports)) + f"""
+set_option autoImplicit false
+example (x y : ℝ) : {re} = x := rfl
+example (x y : ℝ) : {im} = y := rfl
+example (z : {ty}) : {both} = z := rfl
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            lean = basis.with_mathlib(os.environ["LEAN_BIN"])
+            basis.rows.run_lean(lean, Path(tmp), ["--stdin"], source)
+
     def test_measurable_space_requires_matching_public_fields(self):
         for pid, owner, carrier, events in (
             ("P0019", "WholeReference", "Sample", "sigma"),
