@@ -1,0 +1,15 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 0.33179173517,
+    "evidence": {
+      "source": "policy_regret_upper_bound",
+      "basis": "同一实证实例上已核验可行定价策略的遗憾上界。"
+    }
+  },
+  "problem_id": "P0522",
+  "instance_id": "field_case_20261207",
+  "instance_sha256": "0c92aed241277520b29d653e42f0343f9c9bf0e661c6d489ca1e6d884205b122",
+  "sense": "min"
+}
