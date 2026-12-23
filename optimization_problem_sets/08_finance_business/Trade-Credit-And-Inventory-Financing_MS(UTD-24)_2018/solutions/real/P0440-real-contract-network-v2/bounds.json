@@ -3,10 +3,10 @@
     "type": "bounds",
     "sense": "max",
     "lower_bound": "5422613.018026081",
-    "upper_bound": "5512629.966354",
+    "upper_bound": "5475631.600475982",
     "evidence": {
       "source": "lower_bound, upper_bound",
-      "basis": "保留原上界，下界由同一实例的可行目标值复算得到。"
+      "basis": "所选实例的目标区间，按上下界比较。"
     }
   },
-  "problem_id":"P0440","instance_id":"P0440-real-contract-network-v2","instance_sha256":"0842eefe60e753d9d472d8bda6c4c442e0d56d4df182f717a2ef935a4afbfd14","sense":"max","lower_bound":5422613.018026081,"upper_bound":5512629.966354}
+  "problem_id":"P0440","instance_id":"P0440-real-contract-network-v2","instance_sha256":"0842eefe60e753d9d472d8bda6c4c442e0d56d4df182f717a2ef935a4afbfd14","sense":"max","lower_bound":5422613.018026081,"upper_bound":5475631.600475982}
