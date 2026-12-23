@@ -32,6 +32,10 @@ structure Input (p : Parameter) where
   pathCost : (r : L p) → Path r → ℝ
   bigM : (r : L p) → Path r → ℝ
   fare : ℝ
+  -- Independent directed membership tables. All true recovers the paper's
+  -- full Cartesian index sets, including their diagonal entries.
+  hubAllowed : H p → H p → Bool
+  arcAllowed : N p → N p → Bool
 structure Plan (p : Parameter) where
   opened : H p → H p → Bool
   hubUsed : Trip p → H p → H p → Bool
@@ -44,8 +48,15 @@ private def bit (b : Bool) : ℝ := if b then 1 else 0
 
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
-  accepts := fun d => Function.Injective d.hubNode
+  accepts := fun d =>
+    Function.Injective d.hubNode ∧
+    (∀ h k, d.fixed h k = true → d.hubAllowed h k = true) ∧
+    (∀ r a h k, d.pathHub r a h k = true → d.hubAllowed h k = true)
   feasible := fun d x =>
+    -- Keep dense plan coordinates with a unique zero extension on missing arcs.
+    -- hubUsed is already bounded by opened below. Optional links need not open.
+    (∀ h k, x.opened h k = true → d.hubAllowed h k = true) ∧
+    (∀ r i j, x.arcUsed r i j = true → d.arcAllowed i j = true) ∧
     (∀ h, (∑ k, bit (x.opened h k)) = ∑ k, bit (x.opened k h)) ∧
     (∀ h k, d.fixed h k = true → x.opened h k = true) ∧
     (∀ r, x.cost r = (∑ h, ∑ k, d.hubCost r h k * bit (x.hubUsed r h k)) +

@@ -196,6 +196,25 @@ def _field_aliases(pid, fields):
                 matches[0]["aliases"] = list(dict.fromkeys([*matches[0]["aliases"], *aliases]))
 
 
+# Encoding conventions supplement existing field labels without changing their bindings.
+INPUT_CONVENTIONS = {
+    "P0027": (
+        "hubAllowed 和 arcAllowed 分别标记允许开通的有向枢纽线路和存在的普通有向弧，均先起点后终点。"
+        "两表全真（含对角线）表示旧版完整网络。"
+        "fixed 只标记必开线路，pathHub 和 fixed 仅能引用允许开通的线路。"
+        "不存在的线路或弧对应的开通及使用标志均为假，费用不表示可用性。"
+    ),
+    "P0518": (
+        "Hist 可取可见历史与本期独立私有随机数的乘积。"
+        "openingInfo 在挂牌前提供当期情境、过往反馈和该随机数，同一期所有商品共享一次抽取以允许联合随机报价。"
+        "menu 对每个扩展历史给出整份合法报价，确定性策略可以忽略随机数。"
+        "expect 按该菜单诱导的联合律对私有随机性和市场随机性一并积分。"
+        "相同可见历史的条件报价分布不得随真实环境变化。"
+        "独立性与可测性由共享概率模型约定。"
+    ),
+}
+
+
 def contract(pid, folder):
     """Expose coordinate declarations only, including imported public record shapes."""
     if basis.pilot.has_reference(pid):
@@ -245,6 +264,10 @@ def contract(pid, folder):
     _field_aliases(pid, result["fields"])
     result["observation"] = observation.describe(pid, result, folder)
     meanings.annotate(pid, result["fields"])
+    # Publish only participant-facing coordinate conventions, never proof artifacts.
+    encoding = INPUT_CONVENTIONS.get(pid)
+    if encoding:
+        result["input_conventions"] = encoding
     return result
 
 
@@ -383,7 +406,11 @@ IMPORTS = {
     "exp": "Mathlib.Analysis.SpecialFunctions.Exp",
     "integral": "Mathlib.MeasureTheory.Integral.Bochner",
     "lintegral": "Mathlib.MeasureTheory.Integral.Lebesgue",
-    "tsum": "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+    # Operand types can be inferred from public fields. Their instances must
+    # not depend on incidental imports in a particular problem's reference.
+    "sSup": ("Mathlib.Data.Real.Archimedean", "Mathlib.Data.Nat.Lattice"),
+    "sInf": ("Mathlib.Data.Real.Archimedean", "Mathlib.Data.Nat.Lattice"),
+    "tsum": ("Mathlib.Topology.Algebra.InfiniteSum.Basic", "Mathlib.Topology.Instances.Real"),
     "sum": "Mathlib.Algebra.BigOperators.Fin",
     "prod": "Mathlib.Algebra.BigOperators.Fin",
     "sumIn": "Mathlib.Algebra.BigOperators.Fin",
@@ -453,17 +480,19 @@ class Compiler:
         if self.nodes > 20000 or depth > 95:
             raise Invalid("Whole-model AST exceeds the expression limit")
 
+    def require_imports(self, op):
+        modules = IMPORTS.get(op, ())
+        self.imports.update((modules,) if isinstance(modules, str) else modules)
+
     def typ(self, t, env, roots, depth=0):
         self.visit(depth)
         if isinstance(t, str) and t in BASIC_TYPES:
-            if t in IMPORTS:
-                self.imports.add(IMPORTS[t])
+            self.require_imports(t)
             return "(" + BASIC_TYPES[t] + ")"
         if not isinstance(t, list) or not t or not isinstance(t[0], str):
             raise Invalid("Expected a public type AST")
         op, *args = t
-        if op in IMPORTS:
-            self.imports.add(IMPORTS[op])
+        self.require_imports(op)
 
         def ty(a):
             return self.typ(a, env, roots, depth + 1)
@@ -568,8 +597,7 @@ class Compiler:
         def call(code, parts):
             return "(" + " ".join([code, *parts]) + ")"
 
-        if op in IMPORTS:
-            self.imports.add(IMPORTS[op])
+        self.require_imports(op)
         # Records are described field by field. A bare scalar, function or
         # tuple projection has no named field, so require its own description.
         if self.annotations is not None and not field_base:

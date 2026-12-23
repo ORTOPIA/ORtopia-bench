@@ -482,6 +482,8 @@
     "WholeReference.Input.pathCost": "路径费用",
     "WholeReference.Input.bigM": "备选路径放宽常数",
     "WholeReference.Input.fare": "票价",
+    "WholeReference.Input.hubAllowed": "有向枢纽线路是否允许开通",
+    "WholeReference.Input.arcAllowed": "普通有向网络弧是否存在",
     "WholeReference.Plan.opened": "枢纽间线路是否开通",
     "WholeReference.Plan.hubUsed": "出行是否使用枢纽间线路",
     "WholeReference.Plan.arcUsed": "出行是否使用该弧",

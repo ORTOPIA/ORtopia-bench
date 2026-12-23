@@ -473,12 +473,13 @@ def render(doc, spec):
             )
         support = """private abbrev param : Parameter := ⟨1,1,1,0,fun _=>0,fun _=>0⟩
 private def sourceInput : Input param := ⟨fun _=>0,fun _=>0,fun _=>0,fun _ _=>false,
-  fun _ _=>0,fun _ _ _=>0,fun _ _ _=>0,fun _=>1,fun _ _ _ _=>false,fun _ _=>0,fun _ _=>0,0⟩
+  fun _ _=>0,fun _ _ _=>0,fun _ _ _=>0,fun _=>1,fun _ _ _ _=>false,fun _ _=>0,fun _ _=>0,0,
+  fun _ _ => true,fun _ _ => true⟩
 """
         claim = """(model param).accepts sourceInput ∧ ∀ (d : Input param) (x : Plan param), ¬ (model param).feasible d x"""
-        prf = """  refine ⟨fun _ _ _=>Subsingleton.elim _ _,?_⟩
+        prf = """  refine ⟨⟨fun _ _ _ => Subsingleton.elim _ _, fun _ _ _ => rfl, fun _ _ _ _ _ => rfl⟩, ?_⟩
   intro d x hx
-  have flow:=hx.2.2.2.1 (Sum.inl 0) 0
+  have flow:=hx.2.2.2.2.2.1 (Sum.inl 0) 0
   have org : d.origin (.inl 0)=(0:N param) := Subsingleton.elim _ _
   have hub : d.hubNode 0=(0:N param) := Subsingleton.elim _ _
   simp [Fin.sum_univ_one,org,hub] at flow"""

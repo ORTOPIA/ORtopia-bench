@@ -277,8 +277,6 @@ def _one(pid, work, compiler, interface, compiled):
         options = ("set_option linter.unnecessarySeqFocus false\n"
                    "set_option linter.unreachableTactic false\n") + options
     header += "\n" + options
-    if any(m.startswith("Mathlib.Algebra.BigOperators") for m in imports):
-        header += "open scoped BigOperators\n"
     header += (f"abbrev GParam := {param}\nabbrev GInput := {inp}\nabbrev GPlan := {plan}\n"
                f"abbrev GValue (p : GParam) := {val}\n")
     # Dependency/setup errors belong to the judge, even if a submission happens
@@ -289,7 +287,9 @@ def _one(pid, work, compiler, interface, compiled):
         support_file.write_text(support, encoding="utf8")
         basis.rows.run_lean(compiler, work, ["-o", "InputContract.olean", support_file.name])
     source = "import InputContract\n" + options
-    if any(m.startswith("Mathlib.Algebra.BigOperators") for m in imports):
+    # Only the finite sum/product binders emit ∑ or ∏. List.sum uses
+    # ordinary function application and its module does not define the scope.
+    if "Mathlib.Algebra.BigOperators.Fin" in imports:
         source += "open scoped BigOperators\n"
     source += _model(compiled) + "end\n"
     (work / "Submission.lean").write_text(source, encoding="utf8")
