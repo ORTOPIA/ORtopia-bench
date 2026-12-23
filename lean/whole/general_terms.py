@@ -311,6 +311,8 @@ BASIC_TYPES = {
     "Int": "Int",
     "Rat": "ℚ",
     "Real": "ℝ",
+    "NNReal": "NNReal",
+    "EReal": "EReal",
     "ENNReal": "ENNReal",
     "Bool": "Bool",
     "Prop": "Prop",
@@ -373,6 +375,16 @@ UNARY = {
     "sqrtTotal": "Real.sqrt",
     "sqrtAbs": "Real.sqrt",
     "exp": "Real.exp",
+    "log": "Real.log",
+    "sin": "Real.sin",
+    "cos": "Real.cos",
+    "realToNNReal": "Real.toNNReal",
+    "ennrealOfReal": "ENNReal.ofReal",
+    "ennrealToReal": "ENNReal.toReal",
+    "measurable": "Measurable",
+    "continuous": "Continuous",
+    "dirac": "MeasureTheory.Measure.dirac",
+    "isProbabilityMeasure": "MeasureTheory.IsProbabilityMeasure",
     "setOf": "setOf",
     "decide": "decide",
 }
@@ -384,6 +396,9 @@ FIXED_CALLS = {
     "image": ("Finset.image", 2),
     "foldl": ("List.foldl", 3),
     "powNat": ("HPow.hPow", 2),
+    "rpow": ("Real.rpow", 2),
+    "integrable": ("MeasureTheory.Integrable", 2),
+    "measureMap": ("MeasureTheory.Measure.map", 2),
     "pair": ("Prod.mk", 2),
     "sumLeft": ("Sum.inl", 1),
     "sumRight": ("Sum.inr", 1),
@@ -411,12 +426,41 @@ ATOMS = {
     "univ": "Finset.univ",
     "pi": "Real.pi",
     "volume": "MeasureTheory.volume",
+    "ennrealTop": "⊤ : ENNReal",
+    "erealTop": "⊤ : EReal",
 }
+BASIC_BOREL = "Mathlib.MeasureTheory.Constructions.BorelSpace.Real"
+REAL_TOPOLOGY = (
+    "Mathlib.Topology.Instances.Real",
+    "Mathlib.Topology.Instances.NNReal",
+    "Mathlib.Topology.Instances.ENNReal",
+    "Mathlib.Topology.Instances.EReal",
+)
 IMPORTS = {
     "rat": "Mathlib.Data.Real.Basic",
     "Real": "Mathlib.Data.Real.Basic",
     "Rat": "Mathlib.Data.Rat.Defs",
     "ENNReal": "Mathlib.Data.ENNReal.Basic",
+    "NNReal": "Mathlib.Data.Real.NNReal",
+    "EReal": "Mathlib.Data.Real.EReal",
+    "realToNNReal": "Mathlib.Data.Real.NNReal",
+    "ennrealOfReal": "Mathlib.Data.ENNReal.Real",
+    "ennrealToReal": "Mathlib.Data.ENNReal.Real",
+    "ennrealTop": "Mathlib.Data.ENNReal.Basic",
+    "erealTop": "Mathlib.Data.Real.EReal",
+    "log": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "sin": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "cos": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "rpow": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "continuous": REAL_TOPOLOGY,
+    "tendstoAtTop": (*REAL_TOPOLOGY, "Mathlib.Order.Filter.AtTopBot"),
+    "measurable": BASIC_BOREL,
+    "integrable": (BASIC_BOREL, "Mathlib.MeasureTheory.Function.L1Space"),
+    "measureMap": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.MeasureSpace"),
+    "dirac": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.Dirac"),
+    "isProbabilityMeasure": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.Typeclasses"),
+    "measureReal": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.MeasureSpace", "Mathlib.Data.ENNReal.Real"),
+    "withMeasurableSpace": "Mathlib.MeasureTheory.MeasurableSpace.Defs",
     "Measure": "Mathlib.MeasureTheory.Measure.MeasureSpaceDef",
     "volume": "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
     "Set": "Mathlib.Data.Set.Basic",
@@ -518,6 +562,33 @@ class Compiler:
         modules = IMPORTS.get(op, ())
         self.imports.update((modules,) if isinstance(modules, str) else modules)
 
+    def _measurable_scope(self, args, ty, val, body):
+        # A single local instance taken directly from the same public parameter
+        # as its carrier. Do not accept arbitrary participant instance terms.
+        domain, instance, inner = args
+        if not (
+            isinstance(domain, list) and len(domain) == 3
+            and domain[:2] == ["typeField", ["parameter"]]
+            and isinstance(instance, list) and len(instance) == 3
+            and instance[:2] == ["field", ["parameter"]]
+        ):
+            raise Invalid("Expected public parameter fields for the carrier and its measurable space")
+        carrier, measure = ty(domain), val(instance)
+
+        def descriptor(term):
+            key = term[2]
+            return self.public["fields"][self.mapping.get(key, key)]
+
+        base, space = descriptor(domain), descriptor(instance)
+        if not (
+            base["owner"] == space["owner"]
+            and base["owner"].rsplit(".", 1)[-1] == "Parameter"
+            and base["type"] == "Type"
+            and space["type"].split() == ["MeasurableSpace", base["name"]]
+        ):
+            raise Invalid("The measurable space must be declared for this public carrier")
+        return f"(letI : MeasurableSpace {carrier} := {measure}; {body(inner)})"
+
     def typ(self, t, env, roots, depth=0):
         self.visit(depth)
         if isinstance(t, str) and t in BASIC_TYPES:
@@ -538,6 +609,8 @@ class Compiler:
             return "(Fin " + val(args[0]) + ")"
         if op == "Measure" and len(args) == 1:
             return "(MeasureTheory.Measure " + ty(args[0]) + ")"
+        if op == "withMeasurableSpace" and len(args) == 3:
+            return self._measurable_scope(args, ty, val, ty)
         if op in ("Set", "Finset", "List", "Multiset", "Option") and len(args) == 1:
             return "(" + op + " " + ty(args[0]) + ")"
         if op in ("arrow", "pairType", "sumType") and len(args) == 2:
@@ -674,6 +747,13 @@ class Compiler:
             )
         if op == "app" and 2 <= len(args) <= 32:
             return call(val(args[0]), map(val, args[1:]))
+        if op == "withMeasurableSpace" and len(args) == 3:
+            return self._measurable_scope(args, ty, val, val)
+        if op == "measureReal" and len(args) == 2:
+            # Mathlib 4.8 uses (μ s).toReal for the real-valued measure.
+            return call("ENNReal.toReal", [call(val(args[0]), [val(args[1])])])
+        if op == "tendstoAtTop" and len(args) == 2:
+            return call("Filter.Tendsto", [val(args[0]), "Filter.atTop", call("nhds", [val(args[1])])])
         if (
             op == "rat"
             and len(args) == 2

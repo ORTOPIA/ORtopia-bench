@@ -240,6 +240,77 @@ abbrev Plan : Parameter → Type
                 self.assertNotIn("plan_cases", public)
                 self.assertNotIn("WholeReference.Extra.hidden", public["fields"])
 
+    def test_measurable_space_requires_matching_public_fields(self):
+        for pid, owner, carrier, events in (
+            ("P0019", "WholeReference", "Sample", "sigma"),
+            ("P0455", "WholeReference", "Outcome", "allEvents"),
+            ("P0467", "BrownianQueue", "Outcome", "events"),
+            ("P0485", "WorkloadDiffusionScopes", "Sample", "sigma"),
+        ):
+            public = ast.contract(pid, self.folders[pid])
+            names = {"Ω": f"{owner}.Parameter.{carrier}", "σ": f"{owner}.Parameter.{events}"}
+            c = ast.Compiler(public, names)
+            domain = ["typeField", ["parameter"], "Ω"]
+            space = ["field", ["parameter"], "σ"]
+            scope = ["withMeasurableSpace", domain, space]
+            self.assertIn("letI : MeasurableSpace", c.typ([*scope, ["Measure", domain]], {}, {"parameter"}))
+            self.assertIn(names["σ"], c.expr([*scope, ["true"]], {}, {"parameter"}))
+            with self.assertRaises(ast.Invalid):
+                c.expr([*scope, ["true"]], {}, set())
+            for bad in (
+                ["withMeasurableSpace", "Real", space, ["true"]],
+                ["withMeasurableSpace", domain, ["field", ["input"], "σ"], ["true"]],
+                ["withMeasurableSpace", domain, ["field", ["parameter"], "Ω"], ["true"]],
+                ["withMeasurableSpace", domain, ["var", "injected"], ["true"]],
+                ["integrable", ["lambda", "x", "Real", ["var", "x"]]],
+                ["tendstoAtTop", 1], ["measureReal", 1], ["erealTop", 1],
+            ):
+                with self.subTest(pid=pid, bad=bad), self.assertRaises(ast.Invalid):
+                    c.expr(bad, {}, {"input", "parameter"})
+
+    @unittest.skipUnless(os.environ.get("LEAN_BIN"), "requires Lean 4.8 and compiled mathlib")
+    def test_analysis_and_probability_operators_compile(self):
+        c = ast.Compiler(ast.contract("P0467", self.folders["P0467"]), {})
+        one = ["as", "Real", 1]
+        ident = ["lambda", "x", "Real", ["var", "x"]]
+        mu = ["dirac", one]
+        domain = ["typeField", ["parameter"], "BrownianQueue.Parameter.Outcome"]
+        events = ["field", ["parameter"], "BrownianQueue.Parameter.events"]
+        scope = ["withMeasurableSpace", domain, events]
+        cases = [
+            ("NNReal", ["realToNNReal", one]),
+            ("ENNReal", ["ennrealTop"]),
+            ("EReal", ["erealTop"]),
+            ("Real", ["ennrealToReal", ["ennrealOfReal", one]]),
+            ("Real", ["rpow", ["log", one], one]),
+            ("Real", ["sin", ["cos", one]]),
+            ("Prop", ["continuous", ident]),
+            ("Prop", ["measurable", ident]),
+            ("Prop", ["integrable", ident, mu]),
+            ("Prop", ["isProbabilityMeasure", ["measureMap", ident, mu]]),
+            ("Real", ["measureReal", mu, ["setOf", ["lambda", "x", "Real", ["true"]]]]),
+            ("Prop", ["tendstoAtTop", ident, one]),
+            ("Prop", [*scope, ["measurable", ["lambda", "s", domain, one]]]),
+            ([*scope, ["arrow", ["Measure", domain], "Prop"]],
+             [*scope, ["lambda", "m", ["Measure", domain], ["isProbabilityMeasure", ["var", "m"]]]]),
+        ]
+        checks = []
+        for typ, expr in cases:
+            ty = c.typ(typ, {}, {"parameter"})
+            term = c.expr(expr, {}, {"parameter"})
+            checks.append(f"example (p : BrownianQueue.Parameter) : {ty} := {term}")
+        source = "\n".join("import " + m for m in sorted(c.imports)) + """
+set_option autoImplicit false
+set_option linter.unusedVariables false
+noncomputable section
+structure BrownianQueue.Parameter where
+  Outcome : Type
+  events : MeasurableSpace Outcome
+""" + "\n".join(checks) + "\nend\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            lean = basis.with_mathlib(os.environ["LEAN_BIN"])
+            basis.rows.run_lean(lean, Path(tmp), ["--stdin"], source)
+
     def test_parameter_only_sense_and_auxiliary_types(self):
         p = ast.contract("P0448", self.folders["P0448"])
         c = ast.Compiler(p, {})
