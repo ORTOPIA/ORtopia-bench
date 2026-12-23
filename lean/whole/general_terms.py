@@ -80,6 +80,15 @@ def _declarations(path, result):
                 # Only type/coordinate information is public. Definitions of gold
                 # predicates, value functions, witnesses and theorems are skipped.
                 if kind == "abbrev":
+                    if (
+                        full == result["roots"]["plan"].split()[0]
+                        and re.fullmatch(r"\s*:\s*(?:Parameter|Bool)\s*→\s*Type\s*", tail)
+                    ):
+                        # A dependent plan can be declared by equations instead of :=.
+                        # Parse only a closed list of record names, never equation bodies.
+                        result["_bool_plan"] = {}
+                        owner = (full, "bool_plan")
+                        continue
                     if ":=" in tail and name[0].isupper() and "." not in name:
                         result["type_notation"][full] = tail.strip()
                         owner = (full, kind)
@@ -94,6 +103,22 @@ def _declarations(path, result):
                 if kind == "structure" and (m := re.search(rf"\bextends\s+({IDENT_PATH})", tail)):
                     field = "to" + m[1].split(".")[-1]
                     _field(result, full, field, m[1], inherited=True)
+        elif owner and owner[1] == "bool_plan":
+            branch = re.fullmatch(
+                rf"\s*\|\s*(true|false)\s*=>\s*({IDENT_PATH}(?:\s*×\s*{IDENT_PATH})*)\s*",
+                line,
+            )
+            cases = result["_bool_plan"]
+            if not branch or branch[1] in cases:
+                # Do not infer a partial layout from an unrecognized declaration.
+                result.pop("_bool_plan")
+                owner = None
+                continue
+            namespace = owner[0].rsplit(".", 1)[0]
+            cases[branch[1]] = [
+                name if "." in name else namespace + "." + name
+                for name in re.split(r"\s*×\s*", branch[2])
+            ]
         elif owner and owner[1] == "abbrev":
             result["type_notation"][owner[0]] += " " + line.strip()
         elif owner and len(line) - len(line.lstrip()) == 2:
@@ -155,6 +180,15 @@ def _public_shapes(result):
 
     for root in result["roots"].values():
         dependencies(root)
+    cases = result.pop("_bool_plan", {})
+    if (
+        set(cases) == {"true", "false"}
+        and result["type_notation"].get(result["roots"]["parameter"]) == ":= Bool"
+        and all(record in result["structures"] for records in cases.values() for record in records)
+    ):
+        for records in cases.values():
+            queue.extend(records)
+        result["plan_cases"] = cases
     if "Contract.Decision" in types:
         queue.append("Contract.Decision")
     while queue:
@@ -623,6 +657,21 @@ class Compiler:
             return env[name]
         if op == "field" and len(args) == 2:
             return self.field(self.expr(args[0], env, roots, depth + 1, field_base=True), args[1])
+        if op == "boolPlanCases" and len(args) == 6:
+            if not self.public.get("plan_cases") or "raw" not in roots:
+                raise Invalid("Expected a public Bool-indexed plan in a decision expression")
+            result_type, plan, left_key, left_expr, right_key, right_expr = args
+            target, param, subject = ty(result_type), val(["parameter"]), val(plan)
+            left, left_env = self.bind(left_key, env)
+            no = self.expr(left_expr, left_env, roots, depth + 1)
+            right, right_env = self.bind(right_key, env)
+            yes = self.expr(right_expr, right_env, roots, depth + 1)
+            # An ordinary if cannot narrow GPlan p to the selected record type.
+            # Both handlers are elaborated at their own concrete plan type.
+            return (
+                f"(Bool.casesOn (motive := fun flag => GPlan flag → {target}) {param} "
+                f"(fun {left} => {no}) (fun {right} => {yes}) {subject})"
+            )
         if op == "app" and 2 <= len(args) <= 32:
             return call(val(args[0]), map(val, args[1:]))
         if (

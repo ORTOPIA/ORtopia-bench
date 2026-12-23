@@ -125,6 +125,19 @@ def _pilot(pid, public, layout):
 
 def describe(pid, public, folder):
     declared = public["roots"]["plan"]
+    if "plan_cases" in public:
+        cases = []
+        for value in ("false", "true"):
+            records = public["plan_cases"][value]
+            positions = _positions(len(records))
+            cases.append({
+                "parameter": value == "true",
+                "components": [
+                    {"path": pos, "record": rec, "coordinates": public["structures"][rec]["members"]}
+                    for pos, rec in zip(positions, records, strict=True)
+                ],
+            })
+        return {"type": declared, "kind": "boolPlanCases", "cases": cases}
     name = declared.split()[0]
     aliases = public["type_notation"]
     chain = []

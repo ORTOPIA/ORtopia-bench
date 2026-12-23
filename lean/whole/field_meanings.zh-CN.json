@@ -4698,6 +4698,9 @@
     "WholeReference.Plan.waiting": "等待时间"
   },
   "P0471": {
+    "WholeReference.Contract.amount": "订货数量",
+    "WholeReference.Contract.rebate": "单位销售返利",
+    "WholeReference.Contract.transfer": "合同固定转移支付",
     "WholeReference.Market.retail": "零售价格",
     "WholeReference.Market.cost": "单位生产成本",
     "WholeReference.Market.forecastingCost": "预测费用",

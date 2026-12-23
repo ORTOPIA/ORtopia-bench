@@ -140,6 +140,106 @@ class WholeModelTerms(unittest.TestCase):
             bad_input["formulas"][0]["expr"] = ["raw"]
             ast.compile_model(bad_input, self.public)
 
+    def test_bool_indexed_plan_coordinates(self):
+        public = ast.contract("P0471", self.folders["P0471"])
+        view = public["observation"]
+        self.assertEqual(view["kind"], "boolPlanCases")
+        one, two = view["cases"]
+        self.assertIs(one["parameter"], False)
+        self.assertIs(two["parameter"], True)
+        self.assertEqual([part["path"] for part in one["components"]], [[]])
+        self.assertEqual([part["path"] for part in two["components"]], [["fst"], ["snd"]])
+        keys = ["WholeReference.Contract." + k for k in ("amount", "rebate", "transfer")]
+        for component in [*one["components"], *two["components"]]:
+            self.assertEqual(component["record"], "WholeReference.Contract")
+            self.assertEqual(component["coordinates"], keys)
+        item = {
+            "version": "whole-model-1", "sense": "max", "observe": ["raw"],
+            "axes": {"a": "单份合同", "b": "双份合同"},
+            "roots": {"parameter": "合同比较类别", "raw": "完整方案"},
+            "bindings": {name: {"meaning": public["fields"][key]["meaning"]}
+                         for name, key in zip(("x", "y", "z"), keys, strict=True)},
+            "formulas": [{
+                "kind": "objective", "meaning": "字段投影接口样例",
+                "expr": [
+                    "boolPlanCases", "Real", ["raw"],
+                    "a", ["field", ["var", "a"], "x"],
+                    "b", ["add", ["field", ["fst", ["var", "b"]], "y"],
+                          ["field", ["snd", ["var", "b"]], "z"]],
+                ],
+            }],
+        }
+        term = ast.compile_model(item, public)
+        self.assertEqual(term["observe"], "x")
+        for needle in ["Bool.casesOn", "Prod.fst", "Prod.snd", *keys]:
+            self.assertIn(needle, term["value"])
+        for root in ("raw", "parameter"):
+            malformed = copy.deepcopy(item)
+            del malformed["roots"][root]
+            with self.assertRaises(ast.Invalid):
+                ast.compile_model(malformed, public)
+        # A binder in the first branch must not be usable in the other one.
+        malformed = copy.deepcopy(item)
+        malformed["formulas"][0]["expr"][-1] = ["var", "a"]
+        with self.assertRaisesRegex(ast.Invalid, "Unbound"):
+            ast.compile_model(malformed, public)
+        probe = item["formulas"][0]["expr"]
+        with self.assertRaises(ast.Invalid):
+            ast.Compiler(self.public, {}).expr(probe, {}, set(ast.ROOTS))
+        with self.assertRaises(ast.Invalid):
+            ast.Compiler(public, {}).expr(probe, {}, {"input", "parameter"})
+
+    @unittest.skipUnless(os.environ.get("LEAN_BIN"), "requires Lean")
+    def test_bool_plan_projection_elaborates_and_reduces(self):
+        public = ast.contract("P0471", self.folders["P0471"])
+        c = ast.Compiler(public, {})
+        term = c.expr(
+            ["boolPlanCases", "Nat", ["raw"],
+             "one", ["field", ["var", "one"], "WholeReference.Contract.amount"],
+             "two", ["field", ["snd", ["var", "two"]], "WholeReference.Contract.transfer"]],
+            {}, set(ast.ROOTS),
+        )
+        # A small coordinate-only fixture tests both reductions without mathlib.
+        source = f"""namespace WholeReference
+structure Contract where
+  amount : Nat
+  rebate : Nat
+  transfer : Nat
+abbrev Plan : Bool → Type
+  | true => Contract × Contract
+  | false => Contract
+end WholeReference
+abbrev GPlan := WholeReference.Plan
+def readCoordinate (p : Bool) (x : GPlan p) : Nat := {term}
+example : readCoordinate false ⟨1,2,3⟩ = 1 := rfl
+example : readCoordinate true (⟨1,2,3⟩, ⟨4,5,6⟩) = 6 := rfl
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            basis.rows.run_lean(os.environ["LEAN_BIN"], Path(tmp), ["--stdin"], source)
+
+    def test_incomplete_or_nonrecord_cases_do_not_publish_fields(self):
+        header = """namespace WholeReference
+abbrev Parameter := Bool
+structure Extra where
+  hidden : Nat
+abbrev Plan : Parameter → Type
+  | false => Extra
+"""
+        for tail in ("", "  | true => privateRule 2", "  | true => Unknown",
+                     "  | false => Extra\n  | true => Extra"):
+            with self.subTest(tail=tail), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "WholeReference.lean"
+                path.write_text(header + tail + "\nend WholeReference\n", encoding="utf8")
+                public = {
+                    "roots": {"plan": "WholeReference.Plan p", "parameter": "WholeReference.Parameter"},
+                    "type_notation": {}, "fields": {}, "structures": {}, "variants": {},
+                    "constructors": {},
+                }
+                ast._declarations(path, public)
+                ast._public_shapes(public)
+                self.assertNotIn("plan_cases", public)
+                self.assertNotIn("WholeReference.Extra.hidden", public["fields"])
+
     def test_parameter_only_sense_and_auxiliary_types(self):
         p = ast.contract("P0448", self.folders["P0448"])
         c = ast.Compiler(p, {})
