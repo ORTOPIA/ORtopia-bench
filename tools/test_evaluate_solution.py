@@ -112,14 +112,26 @@ class EvaluationTests(unittest.TestCase):
                                      for token in ("endpoint", "bound", "lower", "upper")))
 
     def test_numeric_reference_is_not_an_optimality_proof(self):
-        for kind in ["reference", "bounds"]:
-            self.benchmark("reference_solution.json", dict(
-                type=kind, sense="max", value=10, lower_bound=9, upper_bound=10))
-            result = self.score(10)
-            self.assertEqual(result["gap"], 0)
-            self.assertIsNone(result["optimality_passed"])
-            self.assertIsNone(result["optimum"])
-            self.assertEqual(self.score(9, verified_optimum=12)["gap"], 0.25)
+        self.benchmark("reference_solution.json", dict(
+            type="reference", sense="max", value=10, lower_bound=9, upper_bound=10))
+        result = self.score(10)
+        self.assertEqual(result["gap"], 0)
+        self.assertTrue(result["reference_passed"])
+        self.assertIsNone(result["optimality_passed"])
+        self.assertIsNone(result["optimum"])
+        self.assertFalse(self.score(9)["reference_passed"])
+        self.assertEqual(self.score(9, verified_optimum=12)["gap"], 0.25)
+
+    def test_reference_value_uses_objective_direction(self):
+        for sense, equal, better, worse in [
+                ("min", 10, 9, 11), ("max", 10, 11, 9)]:
+            with self.subTest(sense=sense):
+                self.benchmark("reference_solution.json", dict(
+                    type="reference", sense=sense, value=10))
+                self.assertTrue(self.score(equal)["reference_passed"])
+                self.assertTrue(self.score(better)["reference_passed"])
+                self.assertFalse(self.score(worse)["reference_passed"])
+                self.assertIsNone(self.score(equal)["optimality_passed"])
 
     def test_narrow_bounds(self):
         for sense, lo, hi, target, better, worse in [

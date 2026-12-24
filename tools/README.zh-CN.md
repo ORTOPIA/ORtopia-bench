@@ -86,7 +86,7 @@ d = r.integers(-4, 6, (g, w), dtype=np.int64)
 python tools/evaluate_solution.py P0543 small I001 --solver my_solver.py --solution answer.json
 ```
 
-评测脚本运行提交的代码，将新生成的解保存到 `answer.json`，调用题内检查器验证可行性并复算目标值，最后计算相对差距（Gap）。
+评测脚本运行提交的代码，将新生成的解保存到 `answer.json`，调用题内检查器验证可行性并复算目标值，最后计算相对差距（Gap）。实例登记为参考值时，只有可行解的目标值等于或优于参考值，`reference_passed` 才为 `true`。这个字段表示相对参考值的达标情况，不表示已经证明全局最优。
 
 ## 本地试跑示例（可选）
 

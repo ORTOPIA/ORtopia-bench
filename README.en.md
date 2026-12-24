@@ -70,7 +70,7 @@ Save the final solver as one Python file, `my_solver.py`, using the [replay inte
 
 **Step 4. We replay and evaluate your code**
 
-We run your solver on the original instance data. The problem’s checker verifies feasibility and recomputes the objective. We then calculate the relative optimality gap (Gap). [See a worked example and the evaluation command](tools/README.md)
+We run your solver on the original instance data. The problem’s checker verifies feasibility and recomputes the objective. We then calculate the relative gap (Gap). For instances registered with a reference value, `reference_passed` is true only when the feasible objective equals or improves on that reference in the problem’s objective direction. [See a worked example and the evaluation command](tools/README.md)
 
 ## Downloads
 

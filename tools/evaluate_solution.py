@@ -246,6 +246,15 @@ def improves(value, threshold, direction):
     return value > threshold if direction == "max" else value < threshold
 
 
+def meets_reference(value, reference, direction):
+    """Return whether a feasible objective meets or improves a reference value."""
+    if direction == "max":
+        return value >= reference
+    if direction == "min":
+        return value <= reference
+    return None
+
+
 def structured_score(score, report, meta, target, direction, *, narrow=False):
     """Handle verified policies, vectors, estimates and enclosures separately."""
     if not meta or report.get("passed") is not True or report.get("check_completed") is False:
@@ -286,7 +295,13 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
         gaps = [relative_distance(x, y) for x, y in component_pairs(components, targets)]
         if None in gaps:
             return dict(score, gap_reason="zero_component_reference")
-        return dict(score, gap=max(gaps), gap_kind="max_component")
+        score.update(gap=max(gaps), gap_kind="max_component")
+        if meta.get("type") == "reference":
+            score["reference_passed"] = all(
+                meets_reference(x, y, direction)
+                for x, y in component_pairs(components, targets)
+            )
+        return score
     if target is None:
         return None
     if narrow:
@@ -337,10 +352,15 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
         else:
             result = hi if direction == "min" else lo if direction == "max" else None
             if result is None or meta.get("type") == "reference":
+                if result is None:
+                    return dict(score, gap_reason="incomparable_policy_interval")
+                score["reference_passed"] = meets_reference(result, target, direction)
                 return dict(score, gap_reason="incomparable_policy_interval")
         score.update(gap_kind="conservative")
     score["reference_value"] = scalar_json(target)
     score["gap"] = relative_distance(result, target)
+    if meta.get("type") == "reference":
+        score["reference_passed"] = meets_reference(result, target, direction)
     if score["gap"] is None:
         score.update(gap_reason="zero_reference", absolute_gap=scalar_json(abs(result - target)))
     return score
@@ -410,6 +430,8 @@ def compare(instance, reference, report, recheck=None):
 
     if source == "reference":
         score["reference_value"] = scalar_json(target)
+        if meta and meta.get("type") == "reference":
+            score["reference_passed"] = meets_reference(value, target, direction)
     else:
         score["optimum"] = scalar_json(target)
         equal = value == target

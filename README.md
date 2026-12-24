@@ -73,7 +73,7 @@ python prepare.py P0543 small I001
 
 **第 4 步　我们回放并评测**
 
-我们在指定实例上运行你提交的程序，调用题内检查器验证解的可行性、复算目标值，再计算相对差距（Gap）。[查看完整示例和评测命令](tools/README.zh-CN.md)
+我们在指定实例上运行你提交的程序，调用题内检查器验证解的可行性、复算目标值，再计算相对差距（Gap）。登记为参考值的实例还会给出 `reference_passed`，只有可行解目标值等于或优于参考值才算参考解达标。[查看完整示例和评测命令](tools/README.zh-CN.md)
 
 ## 分级下载
 
@@ -197,7 +197,7 @@ Save the final solver as one Python file, `my_solver.py`, using the [replay inte
 
 **Step 4. We replay and evaluate your code**
 
-We run your solver on the original instance data. The problem’s checker verifies feasibility and recomputes the objective. We then calculate the relative optimality gap (Gap). [See a worked example and the evaluation command](tools/README.md)
+We run your solver on the original instance data. The problem’s checker verifies feasibility and recomputes the objective. We then calculate the relative gap (Gap). For instances registered with a reference value, `reference_passed` is true only when the feasible objective equals or improves on that reference in the problem’s objective direction. [See a worked example and the evaluation command](tools/README.md)
 
 ## Downloads
 
