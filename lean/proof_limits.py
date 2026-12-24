@@ -8,6 +8,17 @@ from time import monotonic
 LEAN_OPTIONS = ("-DmaxHeartbeats=0", "-DsynthInstance.maxHeartbeats=0")
 PROOF_SECONDS = 3600
 _deadline = ContextVar("ortopia_proof_deadline", default=None)
+_phase = ContextVar("ortopia_proof_phase", default=None)
+
+
+def mark_phase(name):
+    """Only trusted phase names, never a formula, a proof term or a verdict."""
+    if _deadline.get() is not None:
+        _phase.set(name)
+
+
+def current_phase():
+    return _phase.get()
 
 
 @contextmanager
@@ -18,10 +29,13 @@ def proof_window():
     if outer is not None:
         end = min(end, outer)
     token = _deadline.set(end)
+    phase = _phase.set("setup") if outer is None else None
     try:
         yield
     finally:
         _deadline.reset(token)
+        if phase is not None:
+            _phase.reset(phase)
 
 
 def expired():

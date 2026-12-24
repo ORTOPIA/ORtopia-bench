@@ -129,6 +129,19 @@ class NativeASTTests(unittest.TestCase):
         self.assertEqual(result["arithmetic_domain"]["status"], "proved")
         self.assertGreater(result["arithmetic_domain"]["checks"], 0)
 
+    def test_assortment_terminal_successor(self):
+        doc = assortment_sample()
+        row = next(r for r in doc["formulas"] if r["meaning"] == "非末端后继分段份额不能超过当前开启量")
+        step = row["expr"]
+        while step[0] in ("all", "allIn"):
+            step = step[-1]
+        # Keep adjacency, but incorrectly require the bound at the final piece too.
+        self.assertEqual((step[0], step[-1][0]), ("implies", "implies"))
+        step[-1] = step[-1][-1]
+        with patch.dict(os.environ, {"RCO_COUNTEREXAMPLE_BUDGET": "3"}):
+            result = submit.evaluate("P0095", encoded(doc), os.environ["LEAN_BIN"])
+        assert_graph(self, result, "different")
+
     def test_portfolio_feasible_range(self):
         doc=portfolio_sample()
         result=submit.evaluate("P0074",encoded(doc),os.environ["LEAN_BIN"])

@@ -102,7 +102,16 @@ end AssortScore
         return (f"⟨fun _ _ => false,{c},fun _ _ => 1,fun _ _ _ => 0,fun _ _ => 0,fun _ => 0,fun _ => 0,"
                 "fun _ _ => 0,fun _ => 0,fun _ _ => 0,fun _ _ => 0,fun _ => 1⟩")
     raw="(⟨fun _ => true,fun _ _ => false,1,fun _ => 1,fun _ _ => 0,fun _ _ => 0,fun _ _ _ => 0⟩ : Raw ⟨1,1,1,fun _ => 1⟩)"
-    return profile(AXES,fields,rows,("WholeReference.model","AssortScore.den"),((dims,data("(-1)"),raw),(dims,data("1"),raw)),
+    # With one piece the adjacency implications are vacuous. Two pieces
+    # exercise the final successor. Its contribution is observable in the
+    # objective even though segment variables themselves are private.
+    two = "(⟨1,1,1,fun _ => 2⟩ : Parameter)"
+    terminal = ("⟨fun _ _ => false,1,fun _ _ => 0,fun _ _ k => (k.val : ℝ),fun _ _ => 0,"
+                "fun _ => 1,fun _ => 0,fun _ _ => 0,fun _ => 0,fun _ _ => 1,fun _ _ => 0,fun _ => 1⟩")
+    last = ("(⟨fun _ => true,fun _ _ => false,1,fun _ => 1,fun _ _ => 0,"
+            "fun _ k => (k.val : ℝ),fun _ _ k => (k.val : ℝ)⟩ : Raw ⟨1,1,1,fun _ => 2⟩)")
+    witnesses = ((dims,data("(-1)"),raw), (dims,data("1"),raw), (two,terminal,last))
+    return profile(AXES,fields,rows,("WholeReference.model","AssortScore.den"),witnesses,
                    supporting_lemmas=lemmas,cover_proofs={"input":inputs,"constraint":cover},witness_simp=("div_one",))
 
 

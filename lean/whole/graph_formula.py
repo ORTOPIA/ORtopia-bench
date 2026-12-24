@@ -73,12 +73,29 @@ def _result(base, status, stage="lean", **extra):
                 lean={"reformulation":reform}, **extra)
 
 
+class _CertificateError(Exception):
+    pass
+
+
 def _check(lean, work, text, base):
+    try:
+        return _replay(lean, work, text, base)
+    except ValueError as exc:
+        raise _CertificateError(str(exc)) from exc
+
+
+def _replay(lean, work, text, base):
+    proof_limits.mark_phase("graph-modules")
     graph = Path(__file__).with_name("PlanGraph.lean")
     basis.compile_module(lean, work, graph)
+    transfer = graph.with_name("GraphTransfer.lean")
+    basis.compile_module(lean, work, transfer)
+    base["transfer_sha256"] = sha256(transfer.read_bytes()).hexdigest()
     base["criterion_sha256"] = sha256(graph.read_bytes()).hexdigest()
-    src = "import PlanGraph\n" + text + "\n#print axioms whole\n#reduce whole.status\n"
+    src = "import PlanGraph\nimport GraphTransfer\n" + text + "\n#print axioms whole\n#reduce whole.status\n"
+    proof_limits.mark_phase("formula-graph-proof")
     output = basis.rows.run_lean(lean, work, ["--stdin"], src)
+    proof_limits.mark_phase("certificate-audit")
     basis.rows.audit(output, ["whole"])
     statuses = [s.removeprefix("Pilot.").removeprefix("Status.") for s in output.splitlines()
                 if s.startswith(("Status.", "Pilot.Status."))]
@@ -114,7 +131,7 @@ def _pilot_probes(pid, unfold):
                          "private def twins : Data two := ⟨fun _ _ => 1, fun _ => 1⟩",
                          "private def both : Decision two := ⟨fun _ => 1⟩"]
         conclude = f"simp only [{unfold}, two, twins, both, Pilot.binary] <;> decide"
-        branches += ["  | apply Finding.different", "    intro h",
+        branches += ["  | ortopia_try 450000 =>", "    apply Finding.different", "    intro h",
                      "    refine PlanGraph.candOnly (a := goldModel two) (b := userModel two) twins both ?_ ?_ ?_ (h two)",
                      f"    · solve | {conclude}", f"    · solve | {conclude}",
                      "    · rintro ⟨y, hy, hp, _⟩",
@@ -124,7 +141,7 @@ def _pilot_probes(pid, unfold):
         defs = f"{unfold}, {d}, {x}, Probe.d, Probe.x, Probe.p, Pilot.binary"
         simple = f"simp only [{defs}] <;> decide"
         for way in ("PlanGraph.refOnly", "PlanGraph.candOnly"):
-            steps = ["  | apply Finding.different","    intro h",
+            steps = ["  | ortopia_try 450000 =>", "    apply Finding.different", "    intro h",
                      f"    refine {way} (a := goldModel Probe.p) (b := userModel Probe.p) {d} {x} ?_ ?_ ?_ (h Probe.p)",
                      f"    · solve | {simple}", f"    · solve | {simple}",
                      "    · rintro ⟨y, hy, hp, hv⟩"]
@@ -157,22 +174,28 @@ private abbrev userModel (p : Parameter) := asModel p (Candidate.model p)
     text += f"""
 def whole : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) := by
   first
-  | apply Finding.different
+  | ortopia_try 50000 =>
+    apply Finding.different
     intro h
     have bad := (h Probe.p).1
     contradiction
-  | apply Finding.equivalent
+  | ortopia_try 1000000 =>
+    apply Finding.equivalent
     intro p
     apply samePlan
     · rfl
     · intro d x hd
       first
       | rfl
+      | ortopia_try 150000 => (constructor <;> intro h <;> ortopia_from h)
       | solve
         | simp only [{defs}] at hd ⊢
           constructor <;> revert hd <;> simp only [and_imp] <;> intros
           all_goals repeat' (first | assumption | apply And.intro)
-      | solve | simp [{defs}, and_assoc, and_comm, and_left_comm]
+      | ortopia_try 150000 =>
+        simp only [{defs}]
+        constructor <;> intro h <;> ortopia_from h
+      | ortopia_try 12000 => (simp [{defs}, and_assoc, and_comm, and_left_comm])
     · intro d x hd hx
       first
       | rfl
@@ -185,7 +208,8 @@ def whole : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) :=
 """
     cheap = f"simp only [{unfold}, Probe.d, Probe.x, Probe.p, Pilot.binary] <;> decide"
     if pid in ("P0029", "P0433"):
-        text += f"""  | apply Finding.different
+        text += f"""  | ortopia_try 450000 =>
+    apply Finding.different
     intro h
     refine PlanGraph.candOnly (a := goldModel Probe.p) (b := userModel Probe.p) Probe.d Probe.x ?_ ?_ ?_ (h Probe.p)
     · solve | {cheap}
@@ -194,7 +218,8 @@ def whole : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) :=
       exact Probe.absent _ ⟨by {cheap}, z⟩
 """
     if pid == "P0432":
-        text += f"""  | apply Finding.different
+        text += f"""  | ortopia_try 450000 =>
+    apply Finding.different
     intro h
     refine PlanGraph.refOnly (a := goldModel Probe.p) (b := userModel Probe.p) Probe.d Probe.x Probe.valid ?_ ?_ (h Probe.p)
     · solve | {cheap}
@@ -209,7 +234,8 @@ def whole : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) :=
       all_goals simp only [{unfold}, Probe.d, Probe.x, Probe.lift, Pilot.binary] <;> decide
 """
     if pid == "P0411":
-        text += f"""  | apply Finding.different
+        text += f"""  | ortopia_try 450000 =>
+    apply Finding.different
     intro h
     obtain ⟨y,hy,hp,hv⟩ := ((h Probe.p).2 Probe.d Probe.fullAttains.1 _ _).mp Probe.fullAttains.2
     have ey : y = Probe.full := Probe.eq_of_plan y hp
@@ -226,6 +252,7 @@ def whole : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) :=
 
 
 def _pilot(pid, doc, base, lean):
+    proof_limits.mark_phase("pilot-setup")
     fields, expr = judge.align(pid, doc, base["mapping"], whole_only=True)
     rows = doc["formulas"]
     aggregate = {field: ["true"] for field in judge.grade.ROWS[pid]}
@@ -291,15 +318,20 @@ set_option linter.unnecessarySeqFocus false
 noncomputable section""", _COMMON, """
 private abbrev goldModel := gradingModel
 private abbrev userModel := submitted
+
+private theorem graphIndicator01 (P : Prop) [Decidable P] :
+    ((if P then (1 : ℝ) else 0) = 0 ∨ (if P then (1 : ℝ) else 0) = 1) := by
+  by_cases h : P <;> simp [h]
 """, _SAME, """
 def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) := by
   classical
   first"""]
     if profile.witnesses:
         p = profile.witnesses[0][0]
-        src.extend(["  | apply Finding.different", "    intro h",
+        src.extend(["  | ortopia_try 50000 =>", "    apply Finding.different", "    intro h",
                     f"    have bad := (h ({p})).1", "    contradiction"])
-    src.extend(["  | apply Finding.equivalent", "    intro p", "    apply samePlan", "    · rfl"])
+    src.extend(["  | ortopia_try 2000000 =>", "    apply Finding.equivalent",
+                "    intro p", "    apply samePlan", "    · rfl"])
     tags = list(profile.rows.values())
     gold_defs = [f"gold{i}" for i in range(len(tags))]
     sub_defs = [f"sub{i}" for i in range(len(rows))]
@@ -309,15 +341,26 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
         args = "d x hd hx" if isobj else "d x hd"
         names = [f"actual_{key}", *[f"sub{i}" for i,r in enumerate(rows) if r["kind"]==key],
                  *[f"gold{i}" for i,r in enumerate(tags) if r[0]==key]]
-        laws = ["and_assoc","and_comm","and_left_comm","and_self","true_and","and_true"]
+        laws = ["and_self", "true_and", "and_true"]
         shared = ", ".join([*names, *laws])
         expanded = ", ".join([*names, *profile.unfold, *laws, *profile.row_simp])
         src.extend([f"    · intro {args}", f"      change _ {eq} actual_{key} p d x",
                     f"      rw [cover_{key} p d x]", "      all_goals first",
-                    "        | rfl", f"        | solve | simp only [{shared}]",
-                    f"        | solve | simp only [{expanded}]",
-                    f"        | solve | norm_num [{expanded}]",
-                    f"        | solve | simp only [{expanded}]; ring"])
+                    "        | rfl"])
+        transfer = "constructor <;> intro h <;> ortopia_from h"
+        if not isobj:
+            src.append(f"        | ortopia_try 180000 => ({transfer})")
+        # Normalize arithmetic inside each predicate, never AC-sort the
+        # conjunction of all constraints. Each direction requires a proof.
+        algebra = "sub_eq_add_neg, add_assoc, add_left_comm, add_comm, zero_add, add_zero, mul_one, one_mul"
+        normalized = f"{shared}, graphIndicator01, ge_iff_le, {algebra}"
+        finish = "ring" if isobj else transfer
+        src += [f"        | ortopia_try 80000 => (simp only [{shared}])",
+                f"        | ortopia_try 450000 => (simp only [{normalized}] <;> ({finish}))",
+                f"        | ortopia_try 200000 => (simp only [{expanded}] <;> ({finish}))",
+                f"        | ortopia_try 200000 => (norm_num [{expanded}])"]
+        if not isobj:
+            src.append(f"        | ortopia_try 12000 => (simp only [{shared}, and_assoc, and_comm, and_left_comm])")
         scoped = ", ".join([*gold_defs, *sub_defs, "actual_constraint", "actual_objective",
                             *profile.unfold, "and_true", "true_and", "and_self"])
         src += ["        | change (gradingModel p).accepts d at hd",
@@ -343,7 +386,7 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
     for point in profile.witnesses:
         p,d,x = [f"({term})" for term in point]
         for lemma in ("PlanGraph.refOnly", "PlanGraph.candOnly"):
-            src += ["  | apply Finding.different", "    intro h",
+            src += ["  | ortopia_try 450000 =>", "    apply Finding.different", "    intro h",
                     f"    refine {lemma} (a := goldModel {p}) (b := userModel {p}) {d} {x} ?_ ?_ ?_ (h {p})",
                     f"    · solve | simp only [{defs}] <;> norm_num [{norms}]",
                     f"    · solve | simp only [{defs}] <;> norm_num [{norms}]",
@@ -352,6 +395,15 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
                     "      first",
                     f"      | solve | simp only [{defs}] at hv <;> norm_num [{norms}] at hv",
                     f"      | solve | simp only [{defs}] at hy <;> norm_num [{norms}] at hy",
+                    # For a projected plan, feasibility or value alone may be
+                    # attainable. Exclude their conjunction for every lift.
+                    "      | ortopia_try 180000 =>",
+                    f"        simp only [{defs}] at hy hv",
+                    f"        norm_num [{norms}] at hy hv",
+                    "        revert hy",
+                    "        simp only [and_imp]",
+                    "        intros",
+                    "        linarith",
                     f"      | simp only [{defs}] at hy",
                     f"        norm_num [{norms}] at hy",
                     "        repeat' (have pieces : _ ∧ _ := hy; clear hy; obtain ⟨item,hy⟩ := pieces)",
@@ -395,7 +447,9 @@ def _native(pid, doc, base, lean):
             raise RuntimeError("Lean 4.8.0 required")
         for file in ["lean_equivalence/ModelJudge.lean", "Reformulation.lean", "evaluation/Pilot.lean"]:
             basis.compile_module(lean, work, basis.LEAN / file)
+        proof_limits.mark_phase("reference")
         compiler = basis.native_runner(pid, lean, folder, work)
+        proof_limits.mark_phase("predicates")
         source = proofs.build_predicates(profile, doc, terms)
         base["normalized_sha256"] = sha256(source.encode()).hexdigest()
         proofs.module(compiler, work, "Predicates", source)
@@ -403,6 +457,7 @@ def _native(pid, doc, base, lean):
                  *(f"embedding{i}" for i,s in enumerate(profile.symbols.values()) if s[3].startswith("embedding:"))]
         stamps = "import Predicates\n" + "\n".join("#print axioms " + n for n in names)
         basis.rows.audit(basis.rows.run_lean(compiler, work, ["--stdin"], stamps), names)
+        proof_limits.mark_phase("arithmetic-domain")
         for start in range(0, len(guards), 12):
             block = guards[start:start+12]
             module = "GraphArithmetic" + str(start)
@@ -424,6 +479,7 @@ def evaluate(pid, raw, lean):
         result = _evaluate(pid, raw, lean)
         if proof_limits.expired() or result.get("stage") == "referee-timeout":
             result = dict(problem=pid, stage="referee-timeout", whole="not-graded",
+                          timeout_phase=proof_limits.current_phase(),
                           strict_result="not-graded", reason="Lean 证明搜索超时。")
         return dict(result, criterion="lean-plan-1", scope="reference-only",
                     proof_timeout_seconds=proof_limits.PROOF_SECONDS)
@@ -447,5 +503,8 @@ def _evaluate(pid, raw, lean):
         return _result(base, "unknown", "invalid-submission", reason=str(exc))
     except TimeoutExpired:
         return _result(base, "unknown", "referee-timeout", reason="Lean 证明搜索超时。")
+    except _CertificateError as exc:
+        stage = "certificate-audit-error" if proof_limits.current_phase() == "certificate-audit" else "certificate-replay-error"
+        return dict(base, stage=stage, whole="not-graded", strict_result="not-graded", reason=str(exc)[:900])
     except (OSError, RuntimeError, ValueError, TypeError, KeyError, IndexError) as exc:
         return _result(base, "unknown", reason=str(exc)[:900])

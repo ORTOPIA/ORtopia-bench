@@ -114,6 +114,7 @@ def dispatch(pid, raw, lean=None, *, validate_only=False):
                 "problem", "submission_sha256", "reference_sha256", "statement_sha256",
                 "mode", "criterion", "scope", "contract_url") if key in result}
             result.update(stage="referee-timeout", whole="not-graded", strict_result="not-graded",
+                          timeout_phase=proof_limits.current_phase(),
                           reason=f"Lean verification reached the {proof_limits.PROOF_SECONDS} second time limit.")
         result["proof_timeout_seconds"] = proof_limits.PROOF_SECONDS
         return result
