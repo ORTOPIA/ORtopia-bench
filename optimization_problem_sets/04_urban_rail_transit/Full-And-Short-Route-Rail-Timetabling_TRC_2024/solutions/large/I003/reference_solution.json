@@ -1,12 +1,11 @@
 {
   "benchmark": {
-    "type": "bounds",
+    "type": "reference",
     "sense": "min",
-    "lower_bound": 83.175747,
-    "upper_bound": 368.41878597706636,
-    "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "同一实例的全局下界与可行目标值。"
-    }
+    "value": 368.41878597706636
   },
-  "instance_sha256":"24207467f4bd8c18d9e58c035afdee4aa6ea2fc566564b4db324f37e64db9369","objective_sense":"min","status":"bounds","objective_value":368.41878597706636}
+  "problem_id": "P0158",
+  "instance_id": "I003",
+  "instance_sha256": "24207467f4bd8c18d9e58c035afdee4aa6ea2fc566564b4db324f37e64db9369",
+  "sense": "min"
+}

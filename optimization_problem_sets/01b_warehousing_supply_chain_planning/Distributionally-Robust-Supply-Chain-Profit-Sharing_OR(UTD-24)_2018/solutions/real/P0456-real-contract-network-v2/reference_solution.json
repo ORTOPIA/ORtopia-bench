@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "max",
+    "value": 18253.13834710527
+  },
+  "problem_id": "P0456",
+  "instance_id": "P0456-real-contract-network-v2",
+  "instance_sha256": "c0e4f384c217ff487dcf3b11e683b819ce692110accfaac5aeb8dceb8296228f",
+  "sense": "max"
+}

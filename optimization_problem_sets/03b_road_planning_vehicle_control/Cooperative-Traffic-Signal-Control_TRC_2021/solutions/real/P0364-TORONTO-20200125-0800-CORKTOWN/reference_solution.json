@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 1.9236111111111112
+  },
+  "problem_id": "P0364",
+  "instance_id": "P0364-TORONTO-20200125-0800-CORKTOWN",
+  "instance_sha256": "f4c039f76c0fed417f178dce4946e3b52fc39a4d2328d173ba8719d8e239430d",
+  "sense": "min"
+}

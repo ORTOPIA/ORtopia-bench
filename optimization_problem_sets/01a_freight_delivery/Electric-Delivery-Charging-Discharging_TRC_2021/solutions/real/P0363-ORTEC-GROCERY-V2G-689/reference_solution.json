@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 115.61350290183981
+  },
+  "problem_id": "P0363",
+  "instance_id": "P0363-ORTEC-GROCERY-V2G-689",
+  "instance_sha256": "5fe157136799da8a01b7ab576a14d0a9383b40e958cb09def7b73d2eb9309d5b",
+  "sense": "min"
+}

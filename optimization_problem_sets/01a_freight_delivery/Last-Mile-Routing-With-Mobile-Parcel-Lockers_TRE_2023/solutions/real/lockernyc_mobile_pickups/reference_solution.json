@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 2818
+  },
+  "problem_id": "P0494",
+  "instance_id": "lockernyc_mobile_pickups",
+  "instance_sha256": "e6ee715b97c6576e5dd7617c2ee7b64ab95563adbeab02798a49efc2219bf9ad",
+  "sense": "min"
+}

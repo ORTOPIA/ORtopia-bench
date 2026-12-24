@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 949.8178861007012
+  },
+  "problem_id": "P0497",
+  "instance_id": "portugal_sensor_waste",
+  "instance_sha256": "e484234f37dbb47561b4df77e060a588ffc76a30c393dbd8ccc1cab4da62cd7f",
+  "sense": "min"
+}

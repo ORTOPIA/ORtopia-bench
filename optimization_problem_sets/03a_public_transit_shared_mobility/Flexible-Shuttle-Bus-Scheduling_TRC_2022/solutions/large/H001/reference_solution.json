@@ -1,0 +1,12 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 37411.1101065291
+  },
+  "problem_id": "P0270",
+  "instance_id": "H001",
+  "instance_sha256": "6e934cd333c7686a2d9fd96570a8af97cca9b4840ce21c95bb6070194adfcb78",
+  "array_sha256": "a3a17c8f63632693b728deb9b29a2f40b94ad40523fcbf53a37e04c435058bb1",
+  "sense": "min"
+}

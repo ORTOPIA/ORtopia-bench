@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 19005.857827908738
+  },
+  "problem_id": "P0092",
+  "instance_id": "P0092-I-TFL-VICTORIA-OXFORDCIRCUS-20231002",
+  "instance_sha256": "250643595fa7f2a6690edf5f462f428a07f34bf67700f4b63510057fbeaf08f1",
+  "sense": "min"
+}

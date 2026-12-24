@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 675677.206043158
+  },
+  "problem_id": "P0438",
+  "instance_id": "polish_winter_line_scopf",
+  "instance_sha256": "0144184b083c608a2d6f16f2d4ac723b200e8f8c5a43fb81d5964ba5a29ec19e",
+  "sense": "min"
+}

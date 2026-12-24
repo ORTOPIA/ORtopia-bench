@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 6.970194113511214
+  },
+  "problem_id": "P0526",
+  "instance_id": "P0526-R2-PGH-EMS-MDP",
+  "instance_sha256": "a084e9d37048c3642b5ba1d297d4db413c64493f314075559aedd65d95885361",
+  "sense": "min"
+}

@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "max",
+    "value": 22475350.884928633
+  },
+  "problem_id": "P0184",
+  "instance_id": "P0184-DFF-NORTHLAKE-399W",
+  "instance_sha256": "51f31be21997fc793769c0c594ebf5713161c78d095e27212eb9bfb3f2047d32",
+  "sense": "max"
+}

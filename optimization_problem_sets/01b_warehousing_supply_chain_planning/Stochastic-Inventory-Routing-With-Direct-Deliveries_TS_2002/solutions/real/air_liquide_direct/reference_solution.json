@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "max",
+    "value": -20916.561583000002
+  },
+  "problem_id": "P0492",
+  "instance_id": "air_liquide_direct",
+  "instance_sha256": "69f57e822aec156d4e62597c8f0b8c4f52331010a1d5ccd8bc037266d7f1dd5a",
+  "sense": "max"
+}

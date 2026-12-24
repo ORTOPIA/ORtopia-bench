@@ -1,0 +1,11 @@
+{
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 440680
+  },
+  "problem_id": "P0462",
+  "instance_id": "ortec_grocery_20261208",
+  "instance_sha256": "eaf2a406550ef1327b46604e6bebac9fc3a790c3c5c2c49fbcaaf69fd0d2dbf6",
+  "sense": "min"
+}
