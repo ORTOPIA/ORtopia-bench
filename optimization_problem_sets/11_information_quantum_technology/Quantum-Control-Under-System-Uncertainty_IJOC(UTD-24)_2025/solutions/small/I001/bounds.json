@@ -1,0 +1,15 @@
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": -0.08805230782365442,
+    "upper_bound": -0.08805230782365402,
+    "objective_tolerance_ulps": 4
+  },
+  "problem_id": "P0056",
+  "instance_id": "I001",
+  "instance_sha256": "61e9cf2b37fa6e1edfe7080192bc68573354424e5e320b6b79bdc7a53e18a8d2",
+  "sense": "min",
+  "lower_bound": -0.08805230782365442,
+  "upper_bound": -0.08805230782365402
+}

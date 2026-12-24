@@ -242,6 +242,19 @@ def narrow_bounds(meta, direction):
                for lo, hi in pairs)
 
 
+def within_float_roundoff(report, meta, target):
+    """Only registered cases can allow a few units of float roundoff on replay."""
+    ulps = meta.get("objective_tolerance_ulps")
+    result = report.get("verified_objective")
+    if type(ulps) is not int or ulps <= 0 or type(result) is not float:
+        return False
+    if any(report.get(k) is not None for k in
+           ("objective_exact", "exact_objective", "exact_feasible_objective", "exact_policy_value")):
+        return False
+    threshold = float(target)
+    return abs(result - threshold) <= ulps * math.ulp(threshold)
+
+
 def improves(value, threshold, direction):
     return value > threshold if direction == "max" else value < threshold
 
@@ -401,6 +414,8 @@ def compare(instance, reference, report, recheck=None):
                                          "exact_policy_value"))):
                         value = round(value * scale) / exact_scalar(scale)
                         score["objective"] = scalar_json(value)
+                    if value != limit and within_float_roundoff(report, meta, limit):
+                        return dict(score, bound_passed=False, equal_within_tolerance=True)
                     return dict(score, bound_passed=improves(value, limit, direction))
             extra = structured_score(score, report, meta, threshold, direction, narrow=True)
             if extra is not None:
@@ -435,7 +450,13 @@ def compare(instance, reference, report, recheck=None):
     else:
         score["optimum"] = scalar_json(target)
         equal = value == target
-        if not equal and (value.denominator != 1 or target.denominator != 1):
+        if not equal and meta and "objective_tolerance_ulps" in meta:
+            equal = within_float_roundoff(report, meta, target)
+            if equal:
+                # Keep the raw objective in the report, but score a numerical tie as zero gap.
+                score["equal_within_tolerance"] = True
+                value = target
+        elif not equal and (value.denominator != 1 or target.denominator != 1):
             if source == "registered_rounded_optimum" or type(report.get("verified_optimum")) is float:
                 equal = float(value) == float(target)
             if not equal and not any(report.get(k) is not None for k in
