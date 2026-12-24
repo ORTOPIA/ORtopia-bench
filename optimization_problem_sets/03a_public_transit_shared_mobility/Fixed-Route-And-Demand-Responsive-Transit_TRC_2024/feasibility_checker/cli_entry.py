@@ -217,12 +217,14 @@ def _route_native_fields(problem_id, data):
     train_ids = d['train_order_ids']
     timetable = _schema_tuple([obj({'id': enum([train_id]), 'arrival': _schema_array(number, stations), 'departure': _schema_array(number, stations)}) for train_id in train_ids])
     drt = obj({'origin': enum(range(stations)), 'destination': enum(range(stations)), **numbers(['departure', 'duration', 'formation', 'passengers'])})
+    # A train may use a constant formation or a formation for each station.
+    formation = choice([number, _schema_array(number, stations)])
     scenario_schemas = []
     for scenario in d['scenarios']:
         passenger_ids = [passenger['id'] for passenger in scenario['passengers']]
         assignment = obj({'passenger': enum(passenger_ids), 'mode': enum(['FLS', 'DRT']), 'service': integer, **numbers(['wait', 'ride'])})
         inventory = obj({'station': enum(range(1, stations - 1)), 'events': _schema_array(_schema_tuple([number, number]))})
-        scenario_schemas.append(obj({'scenario': enum([scenario['id']]), 'drt': _schema_array(drt), 'formations': _schema_array(number, len(train_ids)), 'assignments': _schema_array(assignment, len(passenger_ids), unique_by='passenger'), 'loads': _schema_array(_schema_array(number, max(0, stations - 1)), len(train_ids)), 'inventory': _schema_array(inventory, max(0, stations - 2), unique_by='station'), **numbers(['passenger_cost', 'operator_cost', 'objective'])}))
+        scenario_schemas.append(obj({'scenario': enum([scenario['id']]), 'drt': _schema_array(drt), 'formations': _schema_array(formation, len(train_ids)), 'assignments': _schema_array(assignment, len(passenger_ids), unique_by='passenger'), 'loads': _schema_array(_schema_array(number, max(0, stations - 1)), len(train_ids)), 'inventory': _schema_array(inventory, max(0, stations - 2), unique_by='station'), **numbers(['passenger_cost', 'operator_cost', 'objective'])}))
     return {'timetable': timetable, 'scenario_solutions': _schema_array(choice(scenario_schemas), len(d['scenarios']), unique_by='scenario'), 'objective': number}
 
 def schema(data, values):

@@ -61,12 +61,18 @@ def check_solution(data,result):
     upper=max(d['baseline_arrivals'][i]+d['shift_bounds'][i][1]+(S-1)*(d['dwells'][i]+d['running_time'])+d['dwells'][i] for i in range(len(tt)))
     latest_request=max((p['arrival'] for s in d['scenarios'] for p in s['passengers']),default=1)
     upper=max(upper,latest_request+1+(S-1)*d['running_time'])
+    # The timetable encodes a stop by the train's prescribed dwell.
+    # Only intermediate stations may be passed with zero dwell.
+    stops = [[False] * S for _ in tt]
     for i,t in enumerate(tt):
         check(len(t['arrival'])==S and len(t['departure'])==S,'full station times')
         shift=t['arrival'][0]-d['baseline_arrivals'][i];check(d['shift_bounds'][i][0]-tol<=shift<=d['shift_bounds'][i][1]+tol,'first-station shift')
         for u in range(S):
             a,b=t['arrival'][u],t['departure'][u];check(integer(a) and integer(b) and 1<=a<=b<=upper,'integer grid and nonnegative dwell')
-            eq(b-a,d['dwells'][i],'all-stop dwell (y=1)')
+            dwell = b - a
+            stops[i][u] = abs(dwell - d['dwells'][i]) <= tol
+            check(stops[i][u] or (0 < u < S - 1 and abs(dwell) <= tol),
+                  'prescribed dwell or skipped intermediate station')
             if u:eq(a,t['departure'][u-1]+d['running_time'],'running dynamics')
             if i:check(b-tt[i-1]['departure'][u]>=d['headway']-tol,'headway')
     # e,z,g,h are uniquely reconstructed indicator arrays from these checked
@@ -91,7 +97,8 @@ def check_solution(data,result):
         for pid,p in groups.items():
             a=assign[pid];u,v,at,n=p['origin'],p['destination'],p['arrival'],p['size'];opts=[]
             for i,t in enumerate(tt):
-                if t['departure'][u]>=at:opts.append((t['departure'][u],'FLS',i,t['arrival'][v]-t['departure'][u]))
+                if stops[i][u] and stops[i][v] and t['departure'][u] >= at:
+                    opts.append((t['departure'][u], 'FLS', i, t['arrival'][v] - t['departure'][u]))
             for i,q in enumerate(drt):
                 if q['origin']==u and q['destination']==v and q['departure']>=at:opts.append((q['departure'],'DRT',i,q['duration']))
             check(bool(opts),'available service')
