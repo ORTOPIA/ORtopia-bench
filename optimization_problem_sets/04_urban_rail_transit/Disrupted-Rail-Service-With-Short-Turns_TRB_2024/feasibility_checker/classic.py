@@ -165,4 +165,8 @@ def check(pid, instance, solution, scratch):
     if not isinstance(report, dict) or type(report.get('passed')) is not bool:
         raise ValueError('The checker must return a boolean feasibility decision')
     complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    verdict = dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    details = report.get('details')
+    if complete and not report['passed'] and isinstance(details, dict) and details.get('category') == 'constraint_violation':
+        verdict.update(category='constraint_violation', reason=details['errors'][0])
+    return verdict

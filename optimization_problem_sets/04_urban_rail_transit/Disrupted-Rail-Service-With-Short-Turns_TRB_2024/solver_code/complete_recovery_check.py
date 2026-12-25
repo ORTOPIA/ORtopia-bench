@@ -2,12 +2,15 @@
 import math,heapq
 import numpy as np
 
+class InitialOrderViolation(ValueError):
+    """The submitted timetable violates the initial service sequence."""
+
 def check_complete(d,jobs,res,baseline,evaluate,legacy_validate,tol=1e-5):
     checks=0
-    def req(ok,msg):
+    def req(ok,msg,error=ValueError):
         nonlocal checks
         checks+=1
-        if not ok:raise ValueError(msg)
+        if not ok:raise error(msg)
     def equal(a,b,msg):
         aa=np.asarray(a,dtype=float);bb=np.asarray(b,dtype=float)
         req(aa.shape==bb.shape and bool(np.all(np.isfinite(aa))) and bool(np.all(np.isfinite(bb))) and bool(np.all(np.abs(aa-bb)<=tol)),msg)
@@ -18,8 +21,13 @@ def check_complete(d,jobs,res,baseline,evaluate,legacy_validate,tol=1e-5):
         for r in [0,1]:
             kp=z['initial_disrupted_counts'][r];bars=z['initial_earliest_turn_s'][r]
             req(len(bars)==kp,'All initial disrupted availability values')
-            partial=sorted((j for j in jobs if j['agent']==r and j['phase']=='partial'),key=lambda j:j['initial_index'])
-            req([j['initial_index'] for j in partial]==list(range(kp)),'Every initial disrupted service exactly once')
+            # Service index k follows the control-station departure time in each direction.
+            services=sorted((j for j in jobs if j['agent']==r),key=lambda j:j['eta'])
+            req(len(services)>=kp and all((j['phase']=='partial')==(k<kp) for k,j in enumerate(services)),
+                f'Direction {r}: the first {kp} departures must be the initial disrupted services', InitialOrderViolation)
+            partial=services[:kp]
+            req([j['initial_index'] for j in partial]==list(range(kp)),
+                f'Direction {r}: initial disrupted services must depart exactly once in index order', InitialOrderViolation)
             for index in range(kp,z['fleet_by_side'][r]):
                 heapq.heappush(fleets[r],(T-z['depot_initial_stagger_s'][r][index-kp],f'{r}-{index}'))
             for j in partial:
@@ -77,4 +85,7 @@ def check_complete(d,jobs,res,baseline,evaluate,legacy_validate,tol=1e-5):
         equal(res['remaining_onboard'],0,'No passenger discarded at final service')
         return {'passed':True,'all_tex_groups_checked':True,'coverage_checks':checks,'all_service_events':len(events),'all_initial_physical_vehicles':sum(z['fleet_by_side']),
                 'business_replay':business,'tolerance':tol,'scope':'Complete routes, initial/FIFO physical vehicle chains, every event and OD vector, independently regenerated normal reference and recovered terminal queues plus full source-formula business replay'}
+    except InitialOrderViolation as exc:
+        return {'passed':False,'category':'constraint_violation','all_tex_groups_checked':False,
+                'coverage_checks':checks,'errors':[str(exc)]}
     except (KeyError,ValueError,TypeError,IndexError,OverflowError) as exc:return {'passed':False,'all_tex_groups_checked':False,'coverage_checks':checks,'errors':[str(exc)]}
