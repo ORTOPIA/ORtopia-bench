@@ -1,8 +1,8 @@
 {
   "benchmark": {
-    "type": "reference",
+    "type": "optimal",
     "sense": "min",
-    "value": 19005.857827908738
+    "value": 18883.66946004201
   },
   "problem_id": "P0092",
   "instance_id": "P0092-I-TFL-VICTORIA-OXFORDCIRCUS-20231002",
