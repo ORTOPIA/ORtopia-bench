@@ -48,10 +48,14 @@ def _result(q, *, maximize=False, kind='feasible_value'):
     return dict(passed=True, objective=f, objective_kind=kind, objective_sense='max' if maximize else 'min')
 
 def _feeder(d, a, sol):
-    from feeder481 import evaluate, schedule
+    from feeder481 import evaluate, evaluate_scenarios, schedule
+    timetable, opps = schedule(d, a)
+    if 'control_policy' not in sol and d.get('case') == 'H001':
+        _fields(sol, 'charging capacitor offer cut shift pv', 'chains bus current')
+        value = evaluate_scenarios(d, a, timetable, opps, sol)
+        return dict(_result(value), objective_exact=str(value))
     p = _json_policy(sol, 'control_policy')
     _fields(p, 'charging price_weight shift_fraction pv_percent solar_export_allowance offer_bias shift_bias capacitor')
-    _, opps = schedule(d, a)
     charging = p['charging']
     _check(type(charging) is list and len(charging) == len(opps), 'Wrong charging fleet')
     for row, alloc in zip(opps, charging):

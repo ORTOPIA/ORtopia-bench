@@ -95,11 +95,15 @@ def follower(d,a,policy,selection=slice(None)):
     # NS term in (33), and cannot improve the dual-certified cut value.
     return cut,shift,offer[:,g,:],int(np.count_nonzero(cut)),int(np.count_nonzero(shift!=cut))
 
-def network(d,a,p,q):
+def network(d,a,p,q,current=None):
     # All branch flows and voltages remain exact integers in their own
     # dyadic units. Only return a trajectory after checking each cone and row.
     b=d['nodes'];r=a['r'].astype('i8')[None,:,None];x=a['x'].astype('i8')[None,:,None]
-    shape=p.shape;current=np.zeros(shape,'i8');floor=d['voltage_min_ticks']*(V//U);ceil=d['voltage_max_ticks']*(V//U)
+    fixed = current is not None
+    shape = p.shape
+    if not fixed:
+        current = np.zeros(shape, 'i8')
+    floor=d['voltage_min_ticks']*(V//U);ceil=d['voltage_max_ticks']*(V//U)
     for k in range(30):
         P=np.flip(np.cumsum(np.flip(p*Z+r*current,axis=1),axis=1),axis=1)
         Q=np.flip(np.cumsum(np.flip(q*Z+x*current,axis=1),axis=1),axis=1)
@@ -115,6 +119,8 @@ def network(d,a,p,q):
                 or np.any(sending-receiving!=drop) or np.any(sending*current<P*P+Q*Q)):
                 raise ValueError('Original feeder balance, voltage or cone fails')
             return int(receiving.min()),int(receiving.max()),int(current.max()),int(np.count_nonzero(current)),k+1
+        if fixed:
+            return None
         current=np.maximum(current,needed)
     return None
 
@@ -140,3 +146,68 @@ def evaluate(d,a,opps,policy,selection=slice(None)):
     if cert is None:return None
     total=int(np.sum(a['price'][selection,None,:]*p+offer*cut))
     return Fraction(total,len(p)*U),cert,ncut,moved
+
+
+def _decision(sol, name, shape, upper=None):
+    arr = np.asarray(sol[name])
+    if arr.shape != shape or arr.dtype.kind not in 'iu':
+        raise ValueError(f'{name} must be an integer array of shape {shape}')
+    if int(arr.min()) < 0 or (upper is not None and int(arr.max()) > upper):
+        raise ValueError(f'{name} is outside its domain')
+    # For H001 the fixed dimensions, impedances and loads keep all int64
+    # products safe at this scale. Larger prices or currents are evaluated
+    # using Python integers, never a wrapping conversion from uint64.
+    return arr.astype(object if int(arr.max()) > 1_000_000 else np.int64, copy=False)
+
+
+def evaluate_scenarios(d, a, timetable, opps, sol):
+    """Replay full H001 recourse with common charging and capacitors."""
+    w, n, t = d['scenarios'], d['nodes'], d['periods']
+    shape = (w, n, t)
+    chains = np.asarray(timetable['chains'])
+    if 'chains' in sol and not np.array_equal(_decision(sol, 'chains', chains.shape), chains):
+        raise ValueError('Unexpected trip chains for the fixed minimum fleet')
+    charge = _decision(sol, 'charging', chains.shape + (t,), d['per_charger_capacity'])
+    sparse_charge = [[[(int(h), int(slot[h])) for h in np.flatnonzero(slot)]
+                      for slot in row] for row in charge]
+    bus = check_charging(d, a, opps, sparse_charge)
+    if 'bus' in sol and not np.array_equal(_decision(sol, 'bus', (n, t)), bus):
+        raise ValueError('Bus load does not match common charging decisions')
+    capacitors = _decision(sol, 'capacitor', (n, t), 256)
+    pv = _decision(sol, 'pv', shape, int(a['pv'].max()))
+    if np.any(pv > a['pv']):
+        raise ValueError('PV exceeds available power')
+    offer = _decision(sol, 'offer', (w, d['aggregators'], t))
+    cut = _decision(sol, 'cut', shape, int(a['base'].max()) // 2)
+    shift = _decision(sol, 'shift', shape, int(a['base'].max()) // 2)
+    base = a['base'].astype(np.int64)
+    if d['unserved_compensation'] <= 0 or np.any(base % 2) or np.any(base.sum(axis=1) % 4):
+        raise ValueError('Unexpected response domain for H001')
+    cap, day = base // 2, base.sum(axis=1) // 4
+    total = cut.sum(axis=2)
+    if np.any(cut > cap) or np.any(shift > cap) or np.any(total > day):
+        raise ValueError('Hourly or daily response limit exceeded')
+    # Matching all cuts by shifts is always possible (shift = cut) and
+    # any shortage is strictly penalized in the lower-level objective.
+    if not np.array_equal(total, shift.sum(axis=2)):
+        raise ValueError('The response leaves a shortage or shifts more than the cuts')
+
+    # One common price per aggregator, scenario and period. For each
+    # customer the unused marginal value gives a dual certificate, including
+    # ties. It does not prescribe which optimal cut or shift the leader uses.
+    paid = offer[:, a['supplier'], :]
+    profit = paid - a['compensation']
+    theta = np.maximum(0, np.where(cut < cap, profit, 0).max(axis=2))
+    primal = (profit * cut).sum(axis=2)
+    dual = theta * day + (cap * np.maximum(0, profit - theta[:, :, None])).sum(axis=2)
+    if not np.array_equal(primal, dual):
+        raise ValueError('A follower response is not optimal for the submitted prices')
+
+    p = base + bus + shift - cut - pv
+    q = np.broadcast_to(a['reactive'] - capacitors, shape)
+    current = _decision(sol, 'current', shape) if 'current' in sol else None
+    if network(d, a, p, q, current) is None:
+        raise ValueError('Unverified feeder balances, voltages or current cones')
+    market = (a['price'][:, None, :] * p).sum()
+    payments = (paid * cut).sum()
+    return Fraction(int(market) + int(payments), w * U)

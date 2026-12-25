@@ -68,6 +68,9 @@ def public_check(instance, solution, row, scratch):
     v = row.get("variables")
     need(isinstance(v, dict) and v and any(x is not None for x in v.values()), "Missing decisions")
     support(not (row.keys() & {"actions", "decisions", "decision_values", "policy"}), "Multiple policy representations")
+    if v.get("kind") == "anticipating_joint_fifo_v1":
+        from joint_fifo import check
+        return check(instance, row)
     scope, value, objective = evaluate(d, v, instance, solution, scratch)
     submitted = row.get("reference_evaluation")
     claim = row.get("objective_value")
@@ -118,6 +121,9 @@ def public_check(instance, solution, row, scratch):
 def evaluate(d, v, instance, solution, scratch):
     check_fields(v, {"kind"}, {"rule"})
     support(v["kind"] == "ancestor_priority_fifo", "Expected the nonanticipating maximal-support FIFO rule")
+    if v.get("rule") is not None:
+        from independent import ANCESTOR
+        need(v["rule"] == ANCESTOR, "Conflicting ancestor FIFO rule")
     p = d["base_instance"]["parameters"]
     n, m, a = p["resource_count"], p["job_type_count"], p["incidence"]
     need(len(a) == n and all(len(row) == m and set(row) <= {0,1} for row in a), "Invalid network incidence")

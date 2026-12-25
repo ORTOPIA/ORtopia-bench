@@ -248,6 +248,9 @@ def _format(pid, report):
         if not math.isfinite(objective):
             return failed(False, 'rejected', 'Nonfinite objective')
     output = dict(passed=True, objective=objective, category='verified')
+    # Only forward the verified rational computed from the scenario decisions.
+    if 'objective_exact' in report:
+        output['objective_exact'] = report['objective_exact']
     for k in ('objective_kind', 'objective_sense', 'verification_scope', 'bound_type', 'minimum_leaf_reward', 'maximum_leaf_reward', 'mean_leaf_reward_diagnostic', 'candidate_gain_lower', 'max_violation'):
         value = report.get(k)
         if isinstance(value, str) and len(value) < 128:
