@@ -117,6 +117,22 @@ def compile_fields(pid, doc):
         changes.append((a, b, term))
     for a, b, term in sorted(changes, reverse=True):
         source = source[:a] + term + source[b:]
+    if pid == "P0507":
+        # PlanGraph compares one direction on the entire disjoint union.
+        # The pinned reference's combine helper fixes that direction to min.
+        # Keep the unedited template byte-identical, but never discard an edit.
+        if data["diffusion"]["sense"] != data["queue"]["sense"]:
+            raise ValueError("The diffusion and queue components must share one optimization direction")
+        if "diffusion.sense" in edited:
+            call = "WholeReference.combine p (submittedDiffusion p) (Queue.candidate p.nClass)"
+            if source.count(call) != 1:
+                raise ValueError("Unexpected combined model layout")
+            combined = (
+                "(show ModelJudge.Model (WholeReference.Input p) (WholeReference.Plan p) "
+                "(WholeReference.Value p) from\n    {"
+                + call + " with sense := (submittedDiffusion p).sense})"
+            )
+            source = source.replace(call, combined)
     needs_parser = any(not k.endswith(".sense") for k in edited)
     if needs_parser:
         source = "import MathField\n" + source

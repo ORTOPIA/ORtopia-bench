@@ -60,31 +60,46 @@ def schema_for(pid, interface):
     return encoding_schema(pid)
 
 
-def evaluate_one(pid, source, lean, validate_only, interface="default"):
+def _error(pid, exc):
+    return {
+        "problem": pid, "stage": "evaluator-error", "whole": "not-graded",
+        "reason": str(exc)[:1600],
+    }
+
+
+def evaluate_bytes(pid, raw, lean, validate_only=False, interface="default"):
+    """Check an immutable snapshot. Never reopen the submission during a proof."""
+    from unified import automatic
     actual = selected_interface(pid, interface)
     try:
-        with source.open("rb") as f:
-            raw = f.read(128001)
         if actual == "r20":
             from unified import r20
-
             result = r20.check(pid, raw, lean, validate_only)
         elif validate_only:
             result = judge.validate_submission(pid, raw)
         else:
             result = judge.evaluate(pid, raw, lean)
-    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-        result = {
-            "problem": pid,
-            "stage": "evaluator-error",
-            "whole": "not-graded",
-            "reason": str(exc)[:1600],
-        }
-    return dict(result, requested_interface=interface, interface=actual)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, RecursionError) as exc:
+        result = _error(pid, exc)
+    receipt = dict(result, requested_interface=interface, interface=actual)
+    return automatic.attach(receipt, pid, raw)
+
+
+def evaluate_one(pid, source, lean, validate_only, interface="default"):
+    try:
+        with source.open("rb") as f:
+            raw = f.read(128001)
+    except OSError as exc:
+        from unified import automatic
+        receipt = dict(_error(pid, exc), requested_interface=interface,
+                       interface=selected_interface(pid, interface))
+        return automatic.attach(receipt, pid, b"")
+    return evaluate_bytes(pid, raw, lean, validate_only, interface)
 
 
 def batch_report(receipts, missing, interface="default"):
-    errors = [r["problem"] for r in receipts if r["stage"] in ERROR_STAGES]
+    errors = [r["problem"] for r in receipts if r["stage"] in ERROR_STAGES
+              or r.get("automatic_check", {}).get("verdict") == "error"]
     return {
         "interface": interface,
         "interface_counts": dict(Counter(r["interface"] for r in receipts)),
@@ -94,6 +109,29 @@ def batch_report(receipts, missing, interface="default"):
             "revised": "mixed",
         }[interface],
         "submitted": len(receipts),
+        "automatic_counts": dict(Counter(
+            r.get("automatic_check", {}).get("verdict", "not-run") for r in receipts
+        )),
+        "recovery_counts": dict(Counter(
+            r["automatic_check"]["recovery_scope"] for r in receipts
+            if r.get("automatic_check", {}).get("reason") == "full-recovery-proved"
+        )),
+        "mathematical_pass_counts": dict(Counter(
+            r["automatic_check"]["mathematical_check"]["scope"] for r in receipts
+            if r.get("automatic_check", {}).get("reason") == "reference-mathematics-proved"
+        )),
+        "reformulation_counts": dict(Counter(
+            r["automatic_check"]["reformulation"]["scope"] for r in receipts
+            if r.get("automatic_check", {}).get("reason") == "valid-reformulation-proved"
+        )),
+        "same_input_refutation_counts": dict(Counter(
+            r["automatic_check"]["criterion"] for r in receipts
+            if r.get("automatic_check", {}).get("reason") == "same-input-counterexample"
+        )),
+        "scoped_match_counts": dict(Counter(
+            r["automatic_check"]["scoped_match"]["scope"] for r in receipts
+            if r.get("automatic_check", {}).get("scoped_match")
+        )),
         "whole_counts": dict(Counter(r["whole"] for r in receipts)),
         "business_counts": dict(Counter(r.get("business_status", "not-graded") for r in receipts)),
         "contract_counts": dict(Counter(r.get("contract_status", "not-graded") for r in receipts)),
@@ -122,7 +160,13 @@ def write_receipt(path, result):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="automatic_check.verdict checks the submitted public decisions and their exact values, "
+               "including full recovery and certified mathematical operators. "
+               "public_graph_verdict keeps the direct comparison. "
+               "A scoped_match alone does not pass. See auto_check.py --help for incoming files.",
+    )
     parser.add_argument("problem", nargs="?", help="Problem ID, e.g. P0450")
     parser.add_argument("model", nargs="?", type=Path, help="UTF-8 JSON model")
     mode = parser.add_mutually_exclusive_group()
@@ -392,6 +436,7 @@ def main():
             parser.error(f"Cannot publish batch receipt ({exc})")
         result = batch_report(receipts, missing, args.interface) if args.batch else receipts[0]
         failed = any(r["stage"] in ERROR_STAGES or r.get("manuscript_status") == "source-audit-error"
+                     or r["automatic_check"]["verdict"] == "error"
                      for r in receipts)
     data = json_bytes(result, compact=args.example)
     if args.out:

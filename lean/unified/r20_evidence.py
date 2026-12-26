@@ -88,12 +88,14 @@ def _check(pid, label, compiler, work):
                 compiler, out, ["-Dlinter.unusedVariables=false", "-o", name[:-5] + ".olean", name]
             )
             library.audit(log, targets)
+            if pid == "P0174":
+                basis.rows.audit(log, targets)
             hashes[name] = late._hash(src)
             logs[name] = late._hash(log.encode())
             proofs.extend(targets)
         if proof_limits.expired():
             raise subprocess.TimeoutExpired("lean", proof_limits.PROOF_SECONDS)
-        return dict(
+        fixed = dict(
             scope="r20-reference-only",
             theorem="R20Probe.checked",
             theorems=proofs,
@@ -102,6 +104,96 @@ def _check(pid, label, compiler, work):
             compiled_submission_sha256=late._hash((work / "Submission.lean").read_bytes()),
             reference_sha256=late._hash((work / "WholeReference.lean").read_bytes()),
         )
+        if pid == "P0190":
+            from . import traffic36
+            traffic36.verify(compiler, out, fixed)
+        if pid == "P0174":
+            # Current.olean imports the operational transfer for this exact
+            # submission. Use it only while the fresh proof workspace exists.
+            recovery = _recover174(compiler, out, fixed)
+            if recovery:
+                fixed["recovery_proof"] = recovery
+        return fixed
+
+
+_RECOVERY = "351c286c406e54aa6e3d4e7f2a4bd9fdc055d03146a479525c53ecc8748be301"
+_RECOVERY_TARGETS = tuple("Recovery174." + name for name in (
+    "observation", "unchanged", "roundTrip", "restoreFeasible", "graph"
+))
+
+
+def _recover174(compiler, out, fixed):
+    """Prove full coverage with auxiliary completions, preserving every live output."""
+    phase = proof_limits.current_phase()
+    try:
+        remaining = proof_limits.timeout_seconds()
+        if remaining < 10:
+            return None
+        with proof_limits.attempt_window(min(120, remaining - 5)):
+            proof_limits.mark_phase("r20-auxiliary-completion")
+            src = late._read(late._BASE / "r20_probes/recovery174.lean", _RECOVERY)
+            log = basis.rows.run_lean(compiler, out, ["--stdin"], src.decode())
+            library.audit(log, _RECOVERY_TARGETS)
+            basis.rows.audit(log, _RECOVERY_TARGETS)
+            if proof_limits.expired():
+                return None
+            return dict(
+                status="equivalent", scope="auxiliary-completion", route="interpreted-graph",
+                criterion="PlanGraph.Equivalent", audited=True, applies_to_submission=True,
+                certifies_manuscript=False, theorem=_RECOVERY_TARGETS[-1], input="identity",
+                theorems=[*fixed["theorems"], *_RECOVERY_TARGETS],
+                module_sha256={**fixed["module_sha256"], "Recovery174.lean": _RECOVERY},
+                log_sha256={**fixed["audit_sha256"], "Recovery174.lean": late._hash(log.encode())},
+                compiled_submission_sha256=fixed["compiled_submission_sha256"],
+                reference_sha256=fixed["reference_sha256"],
+                claim="PlanGraph.Equivalent (WholeReference.model p) (Recovery174.completed p)",
+                auxiliary_fields=[
+                    "robotArrival at origin", "pickerArrival at origin",
+                    "robotPath terminal rank", "pickerPath terminal rank", "queue terminal rank",
+                ],
+                interpretation=(
+                    "Each submitted output is preserved. Vary only nonnegative origin clocks "
+                    "and terminal ranks satisfying the original incoming order inequalities. "
+                    "These completions cover every reference plan at its exact objective value."
+                ),
+                limitation="One submitted output may have several valid auxiliary completions.",
+            )
+    except (ValueError, OSError, RuntimeError, KeyError, subprocess.TimeoutExpired):
+        return None
+    finally:
+        proof_limits.mark_phase(phase)
+
+
+_ORIGIN = "6fc9cfc0a7702274586b703093f125dc18eb230429ceabe4b45bb6e8505341f2"
+_ORIGIN_TARGETS = ("Origin174.standard", "Origin174.notSubmitted", "Origin174.different")
+
+
+def _origin_refutation(work, compiler):
+    """The public graph retains the artificial origin clock even after a decoder succeeds."""
+    if not work or proof_limits.expired():
+        return None
+    phase = proof_limits.current_phase()
+    try:
+        with proof_limits.attempt_window(150):
+            proof_limits.mark_phase("r20-origin-clock")
+            source = late._read(late._BASE / "r20_probes/origin174.lean", _ORIGIN)
+            log = basis.rows.run_lean(compiler, work, ["--stdin"], source.decode())
+            library.audit(log, _ORIGIN_TARGETS)
+            basis.rows.audit(log, _ORIGIN_TARGETS)
+            if proof_limits.expired():
+                return None
+            return dict(
+                scope="r20-reference-only", criterion="PlanGraph.Equivalent", status="different",
+                theorem=_ORIGIN_TARGETS[-1], theorems=list(_ORIGIN_TARGETS),
+                source_sha256=late._hash(source), log_sha256=late._hash(log.encode()),
+                compiled_submission_sha256=late._hash((work / "Submission.lean").read_bytes()),
+                reference_sha256=late._hash((work / "WholeReference.lean").read_bytes()),
+                boundary="The public reference allows a nonzero arrival at the artificial origin.",
+            )
+    except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired):
+        return None
+    finally:
+        proof_limits.mark_phase(phase)
 
 
 def verify(pid, work, compiler, receipt):
@@ -111,9 +203,21 @@ def verify(pid, work, compiler, receipt):
     try:
         with proof_limits.attempt_window(300):
             fixed = _check(pid, label, compiler, work)
-    except (ValueError, OSError, KeyError, subprocess.TimeoutExpired) as exc:
+    except (ValueError, OSError, RuntimeError, KeyError, subprocess.TimeoutExpired) as exc:
         # Failed proofs never refute a submission. Keep other routes available.
         receipt["r20_witness_attempt"] = type(exc).__name__
+        fixed = None
+    strict = _origin_refutation(work, compiler) if pid == "P0174" else None
+    if strict:
+        receipt["strict_check"] = strict
+    if fixed is None:
+        if strict:
+            receipt.update(
+                stage="lean", proof_route="r20-current-witness", whole="different",
+                business_status="counterexample-needs-review",
+                effective_check={"fixed": strict}, certificate="refutation-of-whole-equivalence",
+            )
+            return True
         return False
     criterion, certificate = _CRITERIA[status]
     if pid == "P0480":
@@ -128,8 +232,10 @@ def verify(pid, work, compiler, receipt):
     whole = "equivalent" if status == "equivalent" else "different"
     if status == "operational":
         # Projecting out dummy-node fields does not prove raw graph equality.
-        whole, status = "unknown", "equivalent"
+        whole, status = ("different" if strict else "unknown"), "equivalent"
         fixed["auxiliary_fields"] = ["artificial end-node order", "artificial origin arrival"]
+        if "recovery_proof" in fixed:
+            receipt["recovery_proof"] = fixed.pop("recovery_proof")
     fixed.update(status=status, criterion=criterion)
     receipt.update(
         stage="lean", proof_route="r20-current-witness",

@@ -236,7 +236,11 @@ def specialize(pid, compiler, work, proof, base):
     try:
         with proof_limits.attempt_window(125):
             proof_limits.mark_phase("r10-real")
-            src = real.proof(pid)
+            from . import real36
+            complete = pid in real36.supported() and "normalized_sha256" in base
+            src = real36.source(pid) if complete else real.proof(pid)
+            if complete:
+                names.extend(real36.TARGETS)
             (work / "R8.lean").write_text(proof, encoding="utf8")
             log = basis.rows.run_lean(compiler, work, ["-o", "R8.olean", "R8.lean"])
             basis.rows.audit(log, ["whole", "onUsualArithmetic"])
@@ -261,6 +265,8 @@ def specialize(pid, compiler, work, proof, base):
             candidate_proof_sha256=_digest(proof),
             log_sha256=_digest(out),
         )
+        if complete:
+            evidence.update(real36.binding(pid, work, base))
         base["real_specialization"] = evidence
         if not base.get("effective_check"):
             base["business_status"] = evidence["status"]

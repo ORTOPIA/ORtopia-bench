@@ -36,6 +36,10 @@ class FieldTests(unittest.TestCase):
                         row = alternate["models"][part]
                         if field == "sense":
                             row[field] = "max" if fields[field] == "min" else "min"
+                            if pid == "P0507":
+                                with self.assertRaisesRegex(ValueError, "share one optimization direction"):
+                                    structured20.compile_fields(pid, alternate)
+                                continue
                         else:
                             row[field] = "(" + fields[field] + ")"
                         model = structured20.compile_fields(pid, alternate)

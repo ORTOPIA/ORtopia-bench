@@ -352,7 +352,17 @@ def _check_identity(pid, work, compiler, options, transfer):
     """Keep the identity-graph proof independent of a successful plan decoder."""
     from unified import separate30
 
-    if transfer.get("whole") != "unknown" or transfer.get("scope") != "plan-decoder":
+    if transfer.get("whole") != "unknown":
+        return
+    fixed = transfer.get("effective_check", {}).get("fixed", {})
+    strict = fixed.pop("identity_graph", None)
+    if (strict and strict["status"] == "different"
+            and strict["compiled_submission_sha256"] == fixed["compiled_submission_sha256"]
+            and strict["reference_sha256"] == fixed["reference_sha256"]):
+        transfer.update(whole="different", strict_check=strict,
+                        certificate="refutation-of-whole-equivalence")
+        return
+    if transfer.get("scope") != "plan-decoder":
         return
     phase = proof_limits.current_phase()
     try:
@@ -434,6 +444,11 @@ def _one(pid, work, compiler, interface, compiled):
     receipt = _prove_current(pid, work, compiler, interface, compiled, options)
     if receipt.get("stage") == "lean":
         from unified import semantic32
+        if module == "WholeReference" and rules == {"fixed": "WholeReference.model p"}:
+            receipt["lean_binding"] = {
+                "compiled_submission_sha256": sha256((work / "Submission.lean").read_bytes()).hexdigest(),
+                "reference_sha256": sha256((work / "WholeReference.lean").read_bytes()).hexdigest(),
+            }
         interpreted = semantic32.check_ready(pid, work, compiler, interface)
         if interpreted is not None:
             receipt["semantic_check"] = interpreted
@@ -450,7 +465,8 @@ def _prove_current(pid, work, compiler, interface, compiled, options):
         witness = real31_extra.check_ready(pid, work, compiler)
         if witness:
             return witness
-    for driver in (scoped31, arrival31, r20_evidence, replacement31, gap31, clock59, observables31):
+    from unified import separation37
+    for driver in (separation37, scoped31, arrival31, r20_evidence, replacement31, gap31, clock59, observables31):
         transfer = driver.check_ready(pid, work, compiler, interface)
         if transfer:
             _check_identity(pid, work, compiler, options, transfer)
@@ -459,6 +475,11 @@ def _prove_current(pid, work, compiler, interface, compiled, options):
     direct = live.check_ready(pid, work, compiler, interface)
     if direct and direct["whole"] == "equivalent":
         return direct
+    if not direct and module == "WholeReference" and list(rules) == ["fixed"]:
+        from unified import strict34
+        witness = strict34.standalone(pid, work, compiler)
+        if witness:
+            return witness
     score = None
     if module == "WholeReference":
         from unified import objective

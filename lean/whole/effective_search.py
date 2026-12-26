@@ -4,6 +4,7 @@ A criterion that compares thresholds rather than individual raw lifts accepts
 a tight epigraph and handles equivalent min/max sign conventions. The reverse
 implication is proved separately for models with a single value per plan.
 """
+from hashlib import sha256
 from pathlib import Path
 import re
 import subprocess
@@ -107,6 +108,29 @@ def _replay(compiler, work, text, names):
 _SPECIAL = {"P0154", "P0448", "P0475", "P0495", "P0539"}
 
 
+SIGNED_PIN = "88f6ac33a6439ae9692e8e898f6d6935e6e10f22fed0de8c64ddec50baef1614"
+SIGNED_TARGETS = ("SignedColumns.roundTrip", "SignedColumns.value", "SignedColumns.recover")
+
+
+def _signed_recovery(compiler, work, source, names):
+    # Certify reversible sign conversion for ALL feasible values. The weaker
+    # threshold theorem is retained separately if this stronger replay fails.
+    gate = (HERE / "SignedColumns.lean").read_text(encoding="utf8")
+    if sha256(gate.encode()).hexdigest() != SIGNED_PIN:
+        raise ValueError("Changed objective recovery theorem")
+    combined = source + "\n" + gate
+    log = _replay(compiler, work, combined, [*names, *SIGNED_TARGETS])
+    if proof_limits.expired():
+        return None
+    return dict(status="equivalent", criterion="decoded-plan-and-value",
+                scope="reversible-objective-sign", input="identity",
+                theorems=list(SIGNED_TARGETS), source_sha256=SIGNED_PIN,
+                gate_sha256=sha256(combined.encode()).hexdigest(),
+                audit_sha256=sha256(log.encode()).hexdigest(),
+                compiled_submission_sha256=sha256((work / "Submission.lean").read_bytes()).hexdigest(),
+                reference_sha256=sha256((work / "WholeReference.lean").read_bytes()).hexdigest())
+
+
 def _special(pid, compiler, work, prefix, gold):
     if pid not in _CONDITIONS and pid not in _SPECIAL:
         return None
@@ -122,8 +146,26 @@ def _special(pid, compiler, work, prefix, gold):
     if pid == "P0448":
         text = (HERE / "Transfers.lean").read_text(encoding="utf8") + text
         names = ["Effective.recover", "Effective.thresholds", "effective"]
-    _replay(compiler, work, prefix + GOLD + gold + "\n" + text, names)
+    source = prefix + GOLD + gold + "\n" + text
     result = {"proof": file.name, "theorems": names}
+    recovery = None
+    if pid == "P0448" and gold == "WholeReference.model p":
+        try:
+            recovery = _signed_recovery(compiler, work, source, names)
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            pass
+    from unified import reform38
+    checked = (reform38.attempt(pid, source, names, compiler, work)
+               if gold == "WholeReference.model p" else None)
+    if recovery:
+        result["recovery_proof"] = recovery
+    elif checked:
+        _, _, proof = checked
+        result["reformulation_proof"] = proof
+        for key in ("compiled_submission_sha256", "reference_sha256", "gate_sha256", "audit_sha256"):
+            result[key] = proof[key]
+    else:
+        _replay(compiler, work, source, names)
     if pid == "P0448":
         result.update(status="equivalent", scope="all-reference-instances",
                       decoder="Columns.decode", method="two-way-no-worse",

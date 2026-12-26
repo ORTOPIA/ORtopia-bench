@@ -3,10 +3,55 @@
 Each proof is elaborated in the current submission's Lean environment. The
 unrestricted case must also type-check at the exact whole-graph statement.
 """
+from hashlib import sha256
 from pathlib import Path
 import json
+
 HERE = Path(__file__).with_name("reformulation")
 REPLAY_FIRST = False
+
+# Pin the precise auxiliary coordinates and their independent side conditions.
+# These fragments are appended to the current proof, never imported as results.
+COMPLETIONS = {
+    "P0023": ("Completion23", "61d87efb3579465d2cf4ff8401cd8540b1ea0732d3b324b06febd8c6731658ef"),
+    "P0470": ("Completion470", "4c6bd979acdb93cf36cea740b5e4d6210e2af8ab7b0a5304603ca58c1c621a8e"),
+}
+
+
+def completion_gate(pid):
+    module, pin = COMPLETIONS[pid]
+    code = (HERE / (module + ".lean")).read_text(encoding="utf8")
+    if sha256(code.encode()).hexdigest() != pin:
+        raise ValueError("Auxiliary decoder proof source changed")
+    return code, [module + ".total", module + ".recover"]
+
+
+def completion_evidence(pid, work, log):
+    """Require both extension of every submitted solution and graph equality."""
+    from whole import basis
+    module, pin = COMPLETIONS[pid]
+    names = [module + ".total", module + ".recover"]
+    basis.rows.audit(log, names)
+    return dict(
+        status="equivalent", criterion="decoded-plan-and-value", input="identity",
+        scope="auxiliary-completion", theorems=names, gate_sha256=pin,
+        audit_sha256=sha256(log.encode()).hexdigest(),
+        compiled_submission_sha256=sha256((work / "Submission.lean").read_bytes()).hexdigest(),
+        reference_sha256=sha256((work / "WholeReference.lean").read_bytes()).hexdigest(),
+    )
+
+
+def replay_completion(pid, compiler, work, text, names):
+    """A failed extension must not erase an independently valid projection."""
+    from whole.effective_search import _replay
+    try:
+        gate, extra = completion_gate(pid)
+        combined = text + "\n" + gate
+        output = _replay(compiler, work, combined, [*names, *extra])
+        proof = completion_evidence(pid, work, output)
+    except (OSError, ValueError):
+        return text, _replay(compiler, work, text, names), None
+    return combined, output, proof
 
 
 def prove(pid, compiler, work, prefix, gold, compiled, *, exact_only=False):
@@ -48,11 +93,17 @@ theorem reviewedSense (p : GParam) : (gold p).sense = (submitted p).sense := by
 #print axioms reviewedSense
 """
         names.append("reviewedSense")
-    _replay(compiler, work, text, names)
+    recovery = None
+    if decoded:
+        _, _, recovery = replay_completion(pid, compiler, work, text, names)
+    else:
+        _replay(compiler, work, text, names)
     # These conditional theorems decode the observation supplied by the
     # current model. Report the transformation along with its hypotheses.
     decoder = {"P0082": "Trace82.output", "P0506": "RegularVersion.output"}.get(pid)
     result = {**spec, "theorems": names, "proof": name}
+    if recovery:
+        result["recovery_proof"] = recovery
     if decoder:
         result["decoder"] = decoder
     return result

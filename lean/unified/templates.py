@@ -141,7 +141,7 @@ def _try(route, work, compiler, seen, *, transfer=None):
                     continue
                 from . import gap31
 
-                checked = gap31.check(transfer, mods, exports, compiler, root)
+                checked = gap31.check(transfer, mods, exports, compiler, root, models=work)
                 if checked:
                     checked.update(
                         status=checked.get("status", "unknown" if checked["business_status"] == "equivalent" else "different"),
@@ -149,6 +149,10 @@ def _try(route, work, compiler, seen, *, transfer=None):
                         compiled_submission_sha256=digest((work / "Submission.lean").read_bytes()),
                         reference_sha256=digest((work / checked.get("reference", "WholeReference.lean")).read_bytes()),
                     )
+                    from . import strict34
+                    strict = strict34.check_ready(transfer, root, compiler, checked)
+                    if strict:
+                        checked["identity_graph"] = strict
                 return checked
             # A proof with a changed business interpretation may still be
             # valuable, but must never replace a theorem about the live models.

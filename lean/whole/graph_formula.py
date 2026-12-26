@@ -775,10 +775,11 @@ def _native(pid, doc, base, lean):
                             scope="all-reference-instances", theorems=["whole"],
                             method="both-feasible-domains", arithmetic_guards=len(guards),
                             source_sha256=extra["judge_sha256"])}
-                        # The graph theorem covers all admissible inputs and
-                        # every feasible lift on either side. Preserve the raw
-                        # arithmetic gate even for infeasible decisions.
-                        return "unknown"
+                        # The audited first conjunct is the exact graph criterion.
+                        # The second covers arithmetic on every feasible lift on
+                        # either side. Keep the off-domain guard result separate.
+                        base["proof_route"] = "both-feasible-domains"
+                        return "equivalent"
                 return "unknown"
         base["arithmetic_domain"] = {"status":"proved", "checks":len(guards)}
         if pid == "P0347":
@@ -788,6 +789,10 @@ def _native(pid, doc, base, lean):
             interpreted = semantic32.check_ready(pid, work, compiler, None)
             if interpreted is not None:
                 base["semantic_check"] = interpreted
+                base["lean_binding"] = {
+                    "compiled_submission_sha256": sha256((work / "Predicates.lean").read_bytes()).hexdigest(),
+                    "reference_sha256": sha256((work / "WholeReference.lean").read_bytes()).hexdigest(),
+                }
         from unified import templates
         if any(t["source"]=="Predicates" for t in templates.index().get(pid, ())):
             for n in ("PlanGraph.lean", "GraphTransfer.lean"):

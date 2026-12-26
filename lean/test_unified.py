@@ -133,8 +133,15 @@ class UnifiedChecks(unittest.TestCase):
             r20.kernel, "_proof_result", return_value=("unknown", None, None)
         ), patch.object(
             pipeline, "prove", return_value=(mock, [])
-        ) as tried:
-            r20._verify("P0473", {}, {}, None, Path("."), receipt)
+        ) as tried, tempfile.TemporaryDirectory() as folder:
+            work = Path(folder)
+            (work / "Submission.lean").write_bytes(b"typed current model")
+            (work / "WholeReference.lean").write_bytes(b"alternate reference")
+            r20._verify("P0473", {}, {}, None, work, receipt)
+        self.assertEqual(receipt["lean_binding"], {
+            "compiled_submission_sha256": sha256(b"typed current model").hexdigest(),
+            "reference_sha256": sha256(b"alternate reference").hexdigest(),
+        })
         self.assertEqual(tried.call_args.kwargs["interface"], "r20")
         self.assertEqual(receipt["scope"], "r20-reference-only")
         self.assertEqual(receipt["business_status"], "separated-cost")

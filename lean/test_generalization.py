@@ -144,18 +144,26 @@ class GeneralizationTests(unittest.TestCase):
         with patch.object(Path, "read_bytes", guard(paths)), patch.object(
             Path, "read_text", guard(texts)
         ):
-            for kind, strict, business in [
-                ("score", "equivalent", "equivalent"),
-                ("epigraph", "different", "equivalent"),
-                ("shifted", "different", "separated-cost"),
+            # A separated cost refutes equality of the exact public values.
+            # The business layer also asks whether every reformulation is ruled out.
+            for kind, strict, contract, business in [
+                ("score", "equivalent", "equivalent", "equivalent"),
+                ("epigraph", "different", "equivalent", "equivalent"),
+                ("shifted", "different", "separated-cost", "counterexample-needs-review"),
             ]:
                 with self.subTest(kind=kind):
                     raw = submitted_cost(kind)
-                    res = evaluate.judge.evaluate("P0450", raw, LEAN)
+                    res = evaluate.evaluate_bytes("P0450", raw, LEAN)
                     self.assertEqual(res["stage"], "lean", res)
                     self.assertEqual(res["submission_sha256"], sha256(raw).hexdigest())
                     self.assertEqual(res["whole"], strict, res)
+                    self.assertEqual(res["contract_status"], contract, res)
                     self.assertEqual(res["business_status"], business, res)
+                    if kind == "shifted":
+                        self.assertEqual(res["automatic_check"]["verdict"], "fail", res)
+                        self.assertNotIn("recovery_scope", res["automatic_check"])
+                    if kind == "score":
+                        self.assertEqual(res["automatic_check"]["verdict"], "pass", res)
 
 
 if __name__ == "__main__":

@@ -44,7 +44,7 @@ def classify(receipt):
     check = receipt.get("semantic_check", {})
     fixed = receipt.get("effective_check", {}).get("fixed", {})
     reasons = []
-    if receipt.get("example_based") and not receipt.get("edited_fields"):
+    if receipt.get("example_based") and not receipt.get("scored_edited_fields", receipt.get("edited_fields")):
         reasons.append("unmodified-public-example")
     if receipt.get("proof_route") == "reference-separation":
         reasons.append("abstract-reference-witness")

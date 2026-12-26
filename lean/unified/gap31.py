@@ -240,12 +240,20 @@ end
     return status, scope, code
 
 
-def check(pid, modules, exports, compiler, work):
+def check(pid, modules, exports, compiler, work, *, models=None):
+    from . import recovery35, reform38
+
     gate = gate_for(pid, modules, exports)
     if gate is None:
         return
     status, scope, code = gate
-    log = basis.rows.run_lean(compiler, work, ["--stdin"], code)
+    proved = reform38.attempt(pid, code, ["ortopiaTransfer"], compiler, work, models=models)
+    if proved:
+        code, log, reform = proved
+        extra = {"reformulation_proof": reform}
+    else:
+        code, log, recovery = recovery35.check(pid, scope, code, compiler, work)
+        extra = {"recovery_proof": recovery} if recovery else {}
     if scope == "positive-time-policy-separation":
         names = ["FirstSale31.checked", "FirstSale31.revenue", "FirstSale31.mismatch"]
         basis.rows.audit(log, names)
@@ -259,7 +267,7 @@ def check(pid, modules, exports, compiler, work):
         basis.rows.audit(log, names)
         return dict(status="different", business_status=status, scope=scope, theorems=names,
                     gate_sha256=sha256(code.encode()).hexdigest(),
-                    audit_sha256=sha256(log.encode()).hexdigest())
+                    audit_sha256=sha256(log.encode()).hexdigest(), **extra)
     if scope == "complete-route-graph":
         names = ["Tour31.verified"]
         basis.rows.audit(log, names)
@@ -276,7 +284,7 @@ def check(pid, modules, exports, compiler, work):
     basis.rows.audit(log, ["ortopiaTransfer"])
     return dict(business_status=status, scope=scope, theorems=["ortopiaTransfer"],
                 gate_sha256=sha256(code.encode()).hexdigest(),
-                audit_sha256=sha256(log.encode()).hexdigest())
+                audit_sha256=sha256(log.encode()).hexdigest(), **extra)
 
 def candidate_scopes(pid, routes):
     """Show potential proof attempts without calling Lean or assigning results."""
@@ -338,10 +346,17 @@ def check_ready(pid, work, compiler, interface):
                     certificate = "refutation-of-whole-equivalence"
                 else:
                     certificate = "current-reformulation"
-                return dict(problem=pid, stage="lean", whole=evidence["status"],
-                            proof_route="decision-transfer", business_status=result,
-                            scope=evidence["scope"], effective_check={"fixed": evidence},
-                            certificate=certificate)
+                receipt = dict(problem=pid, stage="lean", whole=evidence["status"],
+                               proof_route="decision-transfer", business_status=result,
+                               scope=evidence["scope"], effective_check={"fixed": evidence},
+                               certificate=certificate)
+                recovery = evidence.pop("recovery_proof", None)
+                if recovery and result == "equivalent":
+                    receipt["recovery_proof"] = dict(
+                        recovery, compiled_submission_sha256=evidence["compiled_submission_sha256"],
+                        reference_sha256=evidence["reference_sha256"],
+                    )
+                return receipt
             except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired):
                 continue
     return None

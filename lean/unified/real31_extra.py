@@ -5,7 +5,7 @@ from hashlib import sha256
 import subprocess
 
 import proof_limits
-from whole import basis
+from whole import basis, reviewed_proofs
 from . import r10
 
 ROOT = Path(__file__).resolve().with_name("real31_extra")
@@ -214,8 +214,16 @@ def check_ready(pid, work, compiler):
             if not isinstance(compiler, basis.rows.LeanWithImports):
                 compiler = basis.with_mathlib(compiler)
             src, names = source(pid)
-            out = basis.rows.run_lean(compiler, work, ["--stdin"], src)
-            basis.rows.audit(out, names)
+            from . import reform38
+            recovery = reform = None
+            checked = reform38.attempt(pid, src, names, compiler, work)
+            if checked:
+                src, out, reform = checked
+            elif pid == "P0470":
+                src, out, recovery = reviewed_proofs.replay_completion(pid, compiler, work, src, names)
+            else:
+                out = basis.rows.run_lean(compiler, work, ["--stdin"], src)
+                basis.rows.audit(out, names)
             if proof_limits.expired():
                 return None
             submission = sha256((work / "Submission.lean").read_bytes()).hexdigest()
@@ -239,12 +247,16 @@ def check_ready(pid, work, compiler):
         audit_sha256=sha256(out.encode()).hexdigest(),
     )
     effective = dict(evidence)
+    if reform:
+        effective.update(reformulation_proof=reform, gate_sha256=reform["gate_sha256"])
     if status == "equivalent":
         evidence = dict(evidence, status="different", theorems=["graph31"])
         criterion = "thresholds-and-optimal-plans"
         if pid == "P0470":
             criterion = "projected-graph-and-exact-attainable-costs"
             effective.update(projection="Fleet31.project")
+            if recovery:
+                effective["recovery_proof"] = recovery
         elif pid == "P0489":
             criterion = "almost-sure-state-and-action-recovery-and-exact-attainable-costs"
         effective.update(criterion=criterion, theorems=["threshold31"])

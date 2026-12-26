@@ -215,7 +215,40 @@ def _chain(pid):
     return chain
 
 
-def _gate(pid, raw):
+# These are encodings, never a list of outcomes. The codomain may differ
+# (for instance, an isolated extra airport), but the full reference input
+# domain, the reported decisions and the objective are fixed by this goal.
+_ENCODINGS = {
+    "P0058": ("p", "fill", "strip", "result p"),
+    "P0080": ("(FlightBridge.extended p)", "FlightBridge.enc", "FlightBridge.down",
+              "(result p).1"),
+    "P0172": ("p", "signed", "(fun _ x => x)",
+              "⟨senses32 p, fun d hd => ((result p).2 d hd).2.2⟩"),
+}
+
+
+def _encoded_graph(pid):
+    param, encode, decode, proof = _ENCODINGS[pid]
+    return f"""
+def publicRecovery35 {{I J P Q V : Type}}
+    (ref : _root_.ModelJudge.Model I P V)
+    (candidate : _root_.ModelJudge.Model J Q V)
+    (encode : I → J) (decode : I → Q → P) : Prop :=
+  ref.sense = candidate.sense ∧
+  ∀ d, ref.accepts d → ∀ plan value,
+    _root_.PlanGraph.Reachable ref d plan value ↔
+      ∃ y : candidate.Raw (encode d), candidate.feasible (encode d) y ∧
+        decode d (candidate.observe (encode d) y) = plan ∧
+        candidate.value (encode d) y = value
+
+theorem recovered35 (p : _root_.WholeReference.Parameter) :
+    publicRecovery35 (_root_.WholeReference.model p) (_root_.submitted {param})
+      {encode} {decode} := {proof}
+#print axioms R15.recovered35
+"""
+
+
+def _base_gate(pid, raw):
     """In the trusted declaration's scope, project and recheck graph equality.
 
     Do not conclude equality from a condition, one direction, or a theorem
@@ -270,12 +303,35 @@ theorem observed32 (u : _root_.WholeReference.Parameter) (d : _root_.WholeRefere
 #print axioms R15.observed32
 """
         names.append("R15.observed32")
+    if _SCOPE[pid] == "lossless-decoder":
+        gate += _encoded_graph(pid)
+        names.append("R15.recovered35")
     source = text.replace("\nend R15", gate + "\nend R15")
     # Show the literal counterexample alongside the interpreted theorem.
     for name in {"P0114": ["PositiveSlot32"], "P0159": ["valid", "serves", "noSubmission"]}.get(pid, ()):
         source += "\n#print axioms " + name + "\n"
         names.append(name)
     return source.encode(), signature, names
+
+
+def _gate(pid, raw):
+    body, claim, names = _base_gate(pid, raw)
+    if _SCOPE[pid] == "standard-interpretation":
+        from . import standard36
+        body, names = standard36.extend(pid, body, names)
+    elif _SCOPE[pid] == "domain-restricted":
+        from . import domain36
+        body, extra = domain36.augment(pid, body)
+        names = [*names, *extra]
+    return body, claim, names
+
+
+PREDICATE_ALIASES = b"""import Predicates
+abbrev GParam := WholeReference.Parameter
+abbrev GInput := WholeReference.Input
+abbrev GPlan := WholeReference.Plan
+abbrev GValue (p : GParam) := WholeReference.Value p
+"""
 
 
 def _check(pid, work, compiler, root):
@@ -301,23 +357,31 @@ def _check(pid, work, compiler, root):
         for path in (graph, graph.with_name("GraphTransfer.lean")):
             if not (root / (path.stem + ".olean")).exists():
                 basis.compile_module(compiler, root, path)
-        aliases = b"""import Predicates
-abbrev GParam := WholeReference.Parameter
-abbrev GInput := WholeReference.Input
-abbrev GPlan := WholeReference.Plan
-abbrev GValue (p : GParam) := WholeReference.Value p
-"""
-        chain = {"Submission": aliases, **chain}
+        chain = {"Submission": PREDICATE_ALIASES, **chain}
     else:
         raise ValueError("Missing current compiled model")
     sources, logs = {}, {}
+    weaker = False
     for name, src in chain.items():
         proof_limits.mark_phase("semantic-" + name)
         filename = name + ".lean"
-        (root / filename).write_bytes(src)
-        log = basis.rows.run_lean(compiler, root, [
-            "-Dlinter.unusedVariables=false", "-o", name + ".olean", filename,
-        ])
+        def prove(code):
+            (root / filename).write_bytes(code)
+            return basis.rows.run_lean(compiler, root, [
+                "-Dlinter.unusedVariables=false", "-o", name + ".olean", filename,
+            ])
+
+        try:
+            log = prove(src)
+        except (ValueError, RuntimeError):
+            if name != "Repair" or proof_limits.expired():
+                raise
+            original, claim, required = _base_gate(pid, raw)
+            if original == src:
+                raise
+            # A failed strengthening cannot erase a valid restricted theorem.
+            src, names, weaker = original, required, True
+            log = prove(src)
         if "sorryAx" in log or "declaration uses 'sorry'" in log:
             raise ValueError("Incomplete interpretation proof")
         if name == "Repair":
@@ -328,16 +392,24 @@ abbrev GValue (p : GParam) := WholeReference.Value p
         return None
     scope = _SCOPE[pid]
     current = scope not in _LOCAL
-    return dict(
+    check = dict(
         status="equivalent" if current else "local-lemma",
         scope=scope, applies_to_submission=current, certifies_manuscript=False,
         criterion="PlanGraph.Equivalent" if current else "local",
         claim=claim, limitation=_LIMITS[scope], interpretation=_MEANING.get(pid),
+        **({"extension_status": "unproved"} if weaker else {}),
+        **({"recovery_claim": _encoded_graph(pid).strip()} if pid in _ENCODINGS else {}),
         theorems=names, route="interpreted-graph", audited=True,
         compiled_submission_sha256=templates.digest(model.read_bytes()),
         reference_sha256=templates.digest((work / "WholeReference.lean").read_bytes()),
         template_sha256=templates.digest(raw), module_sha256=sources, log_sha256=logs,
     )
+    if current and not weaker and scope == "domain-restricted":
+        from . import separation37
+        proof = separation37.prove(pid, compiler, root, check)
+        if proof:
+            check["separation_proof"] = proof
+    return check
 
 
 def check_ready(pid, work, compiler, interface):

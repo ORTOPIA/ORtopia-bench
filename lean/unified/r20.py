@@ -173,6 +173,10 @@ def _has_aliases(source, contract_source):
 def _verify(pid, refs, model, lean, work, receipt):
     compiler, opts, source = _build(pid, refs, model, lean, work)
     receipt["compiled_submission_sha256"] = late._hash(source.encode())
+    receipt["lean_binding"] = dict(
+        compiled_submission_sha256=late._hash((work / "Submission.lean").read_bytes()),
+        reference_sha256=late._hash((work / "WholeReference.lean").read_bytes()),
+    )
     from . import live, r20_evidence, revised32
     semantic = revised32.check_ready(pid, work, compiler)
     if semantic is not None:
@@ -196,7 +200,16 @@ def _verify(pid, refs, model, lean, work, receipt):
     aliases = ""
     if "structured_source" in model:
         contract_source = (work / "InputContract.lean").read_text(encoding="utf8")
-        if not _has_aliases(source, contract_source):
+        if pid == "P0507":
+            # The template's global aliases describe the diffusion component.
+            # Both proof searches below compare the combined model instead.
+            aliases = (
+                'local notation "GInput" => WholeReference.Input\n'
+                'local notation "GPlan" => WholeReference.Plan\n'
+                'local notation "GValue" => WholeReference.Value\n'
+            )
+            opts += aliases
+        elif not _has_aliases(source, contract_source):
             aliases = live.model_header(contract)
             opts += aliases
     if (work / "Submission.olean").is_file():
@@ -340,11 +353,19 @@ def _dispatch(pid, raw, lean, validate_only):
                            edited_fields=model["edited_fields"],
                            contract_sha256=model["contract_sha256"],
                            scope="r20-reference-only")
-            if pid == "P0478":
-                receipt["scored_component"] = "primary"
         else:
             model = terms.compile_model(doc, public)
             receipt.update(input_version="whole-model-1", example_based=False)
+        if pid == "P0478":
+            receipt.update(scored_component="primary", scored_components=["primary"],
+                           unscored_components=["general"])
+        elif pid == "P0507":
+            receipt.update(scored_components=["diffusion", "queue"], unscored_components=[])
+        if receipt["example_based"] and "scored_components" in receipt:
+            receipt["scored_edited_fields"] = [
+                field for field in model["edited_fields"]
+                if field.split(".", 1)[0] in receipt["scored_components"]
+            ]
     except (ValueError, UnicodeError, TypeError, RecursionError, KeyError) as exc:
         return dict(receipt, stage="invalid-submission", whole="not-graded", reason=str(exc)[:500])
     if validate_only:

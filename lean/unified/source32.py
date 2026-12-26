@@ -83,7 +83,7 @@ def attach(receipt, source, model):
         "source_rational_inputs": sorted(rational),
         "source_sense": paper.get("sense"),
         "encoded_sense": current.get("sense"),
-        "unmodified_example": bool(receipt.get("example_based") and not receipt.get("edited_fields")),
+        "unmodified_example": bool(receipt.get("example_based") and not receipt.get("scored_edited_fields", receipt.get("edited_fields"))),
         "limitation": "Identifiers, axes and domains are diagnostics. This does not certify a translation.",
     }
     receipt["manuscript_status"] = "same-document" if same else "translation-not-certified"

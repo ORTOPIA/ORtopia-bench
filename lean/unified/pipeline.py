@@ -131,6 +131,12 @@ def capabilities(pid=None):
     )
 
     from . import gap31, observables31, real31_extra, r20_evidence, scoped31, semantic32, revised32
+    from . import recovery35, domain36, real36, standard36, separation37, reform38
+    from whole import reviewed_proofs
+    math_routes = {p: "numeric-domain" for p in real36.supported()}
+    math_routes.update({p: "standard-operators" for p in standard36.supported()})
+    math_routes.update({p: "domain-transfer" for p in domain36.supported()})
+    math_routes["P0190"] = "r20-same-input-separation"
 
     derived = adapt30.catalog()
     direct = direct30.routes()
@@ -184,8 +190,24 @@ def capabilities(pid=None):
             attempts.append("real-graph")
         if key in observables31.TESTS:
             attempts.append("observable-projection")
+        recovery = set()
+        for probe in attempts:
+            route = recovery35.strategy(key, "vehicle-permutation" if probe == "vehicle" else probe)
+            if route:
+                recovery.add(route[1])
+        if key in semantic32._ENCODINGS:
+            recovery.add("lossless-decoder")
+        if key in reviewed_proofs.COMPLETIONS:
+            recovery.add("auxiliary-completion")
+        if key == "P0448":
+            recovery.add("reversible-objective-sign")
         a = {
             "current_probes": sorted(set(attempts)),
+            "mathematical_probe": math_routes.get(key),
+            "reformulation_probe": reform38.obligation(key) if key in reform38.supported() else None,
+            "same_input_separation_probe": key in separation37.supported() or key == "P0190",
+            "full_recovery_probes": sorted(recovery),
+            "r20_full_recovery_probes": ["auxiliary-completion"] if key == "P0174" else [],
             "interpreted_graph_probe": key in semantic32.supported(),
             "r20_interpreted_graph_probe": key in revised32._GATES,
             "r20_current_probe": key in r20_evidence._ROUTES,
@@ -257,6 +279,7 @@ def capabilities(pid=None):
         "fresh_separation_problems": len(set(separate30.CASES) | set(rail30.CASES)),
         "extra_transfer_problems": len(extras30.routes()),
         "live_transfer_problems": len(ids),
+        "mathematical_probes": len(math_routes),
         "proof_required": True,
         "timeout_seconds": proof_limits.PROOF_SECONDS,
         "default_problems": len(ids),
