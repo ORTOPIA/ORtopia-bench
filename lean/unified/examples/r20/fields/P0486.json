@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0486",
+  "interface": "r20",
+  "contract_sha256": "2edd287495a52fe7c7948d003a334c00d10c1433109419b101c20c7273844341",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Feedback",
+      "accepts": "legal",
+      "feasible": "admissible",
+      "observe": "fun _ x => x.post",
+      "value": "fun d x =>\r\n    ((∫⁻ w, ENNReal.ofReal (ledger d x w) ∂d.law) : EReal) -\r\n    ((∫⁻ w, ENNReal.ofReal (-ledger d x w) ∂d.law) : EReal)",
+      "sense": "max"
+    }
+  }
+}

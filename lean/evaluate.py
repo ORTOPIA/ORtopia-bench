@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "evaluation/meaning_pilot"))
@@ -42,30 +43,56 @@ def encoding_schema(pid):
     return judge.public_contract(pid)["coordinates"]
 
 
+def selected_interface(pid, requested):
+    """Resolve a mixed run by problem ID only, before opening the submission."""
+    if requested == "revised":
+        from unified import r20
+
+        return "r20" if pid in r20.supported() else "default"
+    return requested
+
+
+def schema_for(pid, interface):
+    if selected_interface(pid, interface) == "r20":
+        from unified import r20
+
+        return r20.schema(pid)
+    return encoding_schema(pid)
+
+
 def evaluate_one(pid, source, lean, validate_only, interface="default"):
+    actual = selected_interface(pid, interface)
     try:
         with source.open("rb") as f:
             raw = f.read(128001)
-        if interface == "r20":
+        if actual == "r20":
             from unified import r20
 
-            return r20.check(pid, raw, lean, validate_only)
-        if validate_only:
-            return judge.validate_submission(pid, raw)
-        return judge.evaluate(pid, raw, lean)
+            result = r20.check(pid, raw, lean, validate_only)
+        elif validate_only:
+            result = judge.validate_submission(pid, raw)
+        else:
+            result = judge.evaluate(pid, raw, lean)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
-        return {
+        result = {
             "problem": pid,
             "stage": "evaluator-error",
             "whole": "not-graded",
             "reason": str(exc)[:1600],
         }
+    return dict(result, requested_interface=interface, interface=actual)
 
 
-def batch_report(receipts, missing):
+def batch_report(receipts, missing, interface="default"):
     errors = [r["problem"] for r in receipts if r["stage"] in ERROR_STAGES]
     return {
-        "criterion": "lean-plan-1",
+        "interface": interface,
+        "interface_counts": dict(Counter(r["interface"] for r in receipts)),
+        "criterion": {
+            "default": "lean-plan-1",
+            "r20": "r20-plan-graph",
+            "revised": "mixed",
+        }[interface],
         "submitted": len(receipts),
         "whole_counts": dict(Counter(r["whole"] for r in receipts)),
         "business_counts": dict(Counter(r.get("business_status", "not-graded") for r in receipts)),
@@ -74,6 +101,22 @@ def batch_report(receipts, missing):
         "missing": missing,
         "results": receipts,
     }
+
+
+def json_bytes(value, *, compact=False):
+    options = {"separators": (",", ":")} if compact else {"indent": 2}
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, **options) + "\n").encode()
+
+
+def write_receipt(path, result):
+    """Publish a complete file without replacing an existing name, even in a race."""
+    tmp = tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.stem}-", delete=False)
+    try:
+        with tmp:
+            tmp.write(json_bytes(result))
+        os.link(tmp.name, path)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
 
 
 def main():
@@ -89,6 +132,13 @@ def main():
     )
     mode.add_argument(
         "--export-schemas", type=Path, metavar="DIR", help="Export all encoding schemas separately"
+    )
+    mode.add_argument(
+        "--example", action="store_true", help="Export a worked JSON example with --interface r20"
+    )
+    mode.add_argument(
+        "--export-examples", type=Path, metavar="DIR",
+        help="Export all 40 R20 examples to a new directory with --interface r20",
     )
     mode.add_argument(
         "--export-all", type=Path, metavar="DIR", help="Export all inputs to a new directory"
@@ -121,6 +171,10 @@ def main():
         "--require-all", action="store_true", help="Reject an incomplete --batch before grading"
     )
     parser.add_argument(
+        "--receipts", type=Path, metavar="DIR",
+        help="Save each completed batch receipt to DIR/Pxxxx.json without overwriting files",
+    )
+    parser.add_argument(
         "--jobs", type=int, help="Concurrent workers for batches and verification (default 1)"
     )
     parser.add_argument(
@@ -139,26 +193,24 @@ def main():
     )
     parser.add_argument(
         "--interface",
-        choices=("default", "r20"),
+        choices=("default", "r20", "revised"),
         default="default",
-        help="Use the explicit R20 contract on its registered subset",
+        help="default uses the original 250 contracts. r20 selects 40 alternate contracts. "
+        "revised uses those 40 contracts and the other 210 original contracts.",
     )
     args = parser.parse_args()
-    if args.interface == "r20" and (
+    if args.receipts and not args.batch:
+        parser.error("--receipts requires --batch")
+    if (args.example or args.export_examples) and args.interface != "r20":
+        parser.error("--example and --export-examples require --interface r20")
+    if args.interface != "default" and (
         args.replay_proofs
         or args.audit_library
         or args.capabilities
         or args.verify_routes
         or args.verify_adaptations
     ):
-        parser.error(
-            "Select --interface r20 only for contract operations or current model checking"
-        )
-    schema_for = encoding_schema
-    if args.interface == "r20":
-        from unified import r20
-
-        schema_for = r20.schema
+        parser.error("Proof-library and verification operations require --interface default")
     if args.audit_library or args.capabilities or args.verify_routes or args.verify_adaptations:
         if args.model or args.validate_only or args.replay_proofs or args.require_all or args.lang:
             parser.error("Library operations do not accept a model or scoring options")
@@ -204,11 +256,14 @@ def main():
         reviewed_proofs.REPLAY_FIRST = True
     folders = judge.problem_folders()
     if args.interface == "r20":
+        from unified import r20
+
         folders = {pid: folders[pid] for pid in r20.supported()}
-    catalogue = args.list or args.batch or args.export_all or args.export_schemas
+    export_dir = args.export_all or args.export_schemas or args.export_examples
+    catalogue = args.list or args.batch or export_dir
     if catalogue and args.problem:
         parser.error("Do not combine catalogue operations with a positional problem ID")
-    if (args.input or args.list or args.export_all or args.schema or args.export_schemas) and (
+    if (args.input or args.list or export_dir or args.schema or args.example) and (
         args.model or args.validate_only
     ):
         parser.error("Use --validate-only with a model or --batch")
@@ -222,34 +277,40 @@ def main():
         parser.error(
             "Expected a registered whole-model problem ID. See --list or lean/README.md for coverage."
         )
+    if args.example or args.export_examples:
+        from unified import structured20
+
     if args.list:
         result = sorted(folders)
         failed = False
-    elif args.export_all or args.export_schemas:
-        directory = args.export_all or args.export_schemas
+    elif export_dir:
+        directory = export_dir
         if args.out:
             parser.error("Bulk export writes one JSON file per problem. Omit --out")
         lang = args.lang or "en"
         try:
             directory.mkdir(parents=True, exist_ok=False)
             for pid in sorted(folders):
-                bundle = (
-                    schema_for(pid)
-                    if args.export_schemas
-                    else input_bundle(pid, folders[pid], lang)
-                )
+                if args.export_examples:
+                    bundle = structured20.example(pid)
+                elif args.export_schemas:
+                    bundle = schema_for(pid, args.interface)
+                else:
+                    bundle = input_bundle(pid, folders[pid], lang)
                 dest = directory / f"{pid}.json"
-                with dest.open("x", encoding="utf8") as f:
-                    json.dump(bundle, f, ensure_ascii=False, indent=2, allow_nan=False)
-                    f.write("\n")
+                with dest.open("xb") as f:
+                    f.write(json_bytes(bundle, compact=bool(args.export_examples)))
         except OSError as exc:
             parser.error(f"Use a new writable directory for bulk export ({exc})")
         result = {"exported": len(folders), "directory": str(directory)}
         if args.export_all:
             result["language"] = lang
         failed = False
+    elif args.example:
+        result = structured20.example(args.problem)
+        failed = False
     elif args.schema:
-        result = schema_for(args.problem)
+        result = schema_for(args.problem, args.interface)
         failed = False
     elif args.input:
         result = input_bundle(args.problem, folders[args.problem], args.lang or "en")
@@ -272,28 +333,40 @@ def main():
             pairs = [(args.problem, args.model)]
         else:
             parser.error("Supply a model JSON, --input, --list or --batch")
-        if args.out and any(args.out.resolve() == p.resolve() for _, p in pairs):
+        if args.out and any(
+            args.out.resolve() == p.resolve()
+            or (args.out.exists() and p.exists() and args.out.samefile(p))
+            for _, p in pairs
+        ):
             parser.error("The output file must differ from the submission")
-        if args.batch and args.jobs and args.jobs > 1:
-            with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-                receipts = list(
-                    pool.map(
-                        lambda pair: evaluate_one(
-                            *pair, args.lean, args.validate_only, args.interface
-                        ),
-                        pairs,
-                    )
-                )
-        else:
-            receipts = [
-                evaluate_one(pid, path, args.lean, args.validate_only, args.interface)
-                for pid, path in pairs
-            ]
-        result = batch_report(receipts, missing) if args.batch else receipts[0]
-        if args.interface == "r20" and args.batch:
-            result.update(interface="r20", criterion="r20-plan-graph")
+        if args.receipts:
+            try:
+                args.receipts.mkdir(parents=True, exist_ok=True)
+                for pid, _ in pairs:
+                    path = args.receipts / f"{pid}.json"
+                    if os.path.lexists(path) or (args.out and args.out.resolve() == path.resolve()):
+                        parser.error(f"Receipt path already in use: {path}")
+            except OSError as exc:
+                parser.error(f"Cannot prepare --receipts directory ({exc})")
+
+        def grade(pair):
+            pid, path = pair
+            result = evaluate_one(pid, path, args.lean, args.validate_only, args.interface)
+            if args.receipts:
+                write_receipt(args.receipts / f"{pid}.json", result)
+            return result
+
+        try:
+            if args.batch and args.jobs and args.jobs > 1:
+                with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                    receipts = list(pool.map(grade, pairs))
+            else:
+                receipts = list(map(grade, pairs))
+        except OSError as exc:
+            parser.error(f"Cannot publish batch receipt ({exc})")
+        result = batch_report(receipts, missing, args.interface) if args.batch else receipts[0]
         failed = any(r["stage"] in ERROR_STAGES for r in receipts)
-    data = (json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode()
+    data = json_bytes(result, compact=args.example)
     if args.out:
         args.out.write_bytes(data)
     else:

@@ -2,6 +2,8 @@
 
 **English** · [简体中文](README.zh-CN.md) · [AST format](whole/WHOLE_AST.md) · [Problem-specific scope](whole/readiness.json)
 
+See the [R20 guide](EXTENDED.md) for extended references, editable examples and mixed 250-problem batches.
+
 Use [evaluate.py](evaluate.py) to check whether a proposed formulation preserves the reference model. The [problem index](whole/PROBLEMS.md) links to each problem’s `WholeBasis.lean`, where `criterion` uses [`PlanGraph.Equivalent`](whole/PlanGraph.lean).
 
 Read `business_status` and batch `business_counts` for reformulation checks. See the [guide](R30.md) for the scope of each certificate. A conditional result requires checking the hypotheses in `effective_check.fixed.condition`. A separation at fixed coordinates leaves open a change of representation.

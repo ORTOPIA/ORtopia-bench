@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0474",
+  "interface": "r20",
+  "contract_sha256": "23797385fb7d19c50c3685fee68ff56e52f9f8c2a0146c8e0a619622e05f70c7",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Menu × ℝ",
+      "accepts": "fun d => 0 < d.cost ∧ d.cost < d.wholesale ∧ d.wholesale < d.retail ∧\r\n    0 < d.marketVariance ∧ 0 < d.signalVariance ∧ 0 < d.efficiency",
+      "feasible": "fun d x =>\r\n    cdf x.2 = (d.retail-d.wholesale)/d.retail ∧\r\n    (∀ y, 0 ≤ x.1.commission y ∧ Integrable x.1.commission (volume.restrict (Set.Iic y)) ∧\r\n      0 ≤ x.1.constant + share d * ∫ u in Set.Iic y, x.1.commission u) ∧\r\n    SignedIntegral.pos volume (candidateG d x.1.commission) ≠ ⊤",
+      "observe": "fun _ x => x.1",
+      "value": "fun d x =>\r\n    (((d.wholesale-d.cost)*(x.2 / Real.sqrt (totalPrecision d) + d.marketMean) - x.1.constant : ℝ) : EReal)\r\n      + SignedIntegral.integral volume (candidateG d x.1.commission)",
+      "sense": "max"
+    }
+  }
+}

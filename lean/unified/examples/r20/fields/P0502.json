@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0502",
+  "interface": "r20",
+  "contract_sha256": "dfae99e414fe7aaf34d6c7123bd8e2755973a10df843d347624571d64bb3aa08",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "valid",
+      "feasible": "fun d π =>\r\n    letI := d.ms\r\n    ∀ᵐ ω ∂d.law, ∀ n : Nat, let s := candidateFlow d π ω n; eligible d (n*d.delta) s (π (n*d.delta) s)",
+      "observe": "fun _ π => π",
+      "value": "fun d π =>\r\n    letI := d.ms\r\n    total (fun t => if Integrable (submittedStep d π t) d.law\r\n      then some (∫ ω, submittedStep d π t ω ∂d.law) else none)",
+      "sense": "min"
+    }
+  }
+}

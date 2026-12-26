@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0494",
+  "interface": "r20",
+  "contract_sha256": "62a7cd9810b045663ea718264cac1370aff218d1111ebfb0bd78916cd2716dbb",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "domain",
+      "feasible": "fun d x => allRadii d ∧ selected d x.locations ∧ runs d x",
+      "observe": "fun _ x => x",
+      "value": "expense",
+      "sense": "min"
+    }
+  }
+}

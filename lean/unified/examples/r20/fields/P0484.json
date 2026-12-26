@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0484",
+  "interface": "r20",
+  "contract_sha256": "568b92636d182f64de2543fe1ad02bf9c8f7cc08a5eea9d5abef36b22af6b031",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Decision p",
+      "accepts": "domain",
+      "feasible": "fun d x => (∀ h v, states d x h v) ∧\r\n    ∀ h k, history d h = history d k →\r\n      x.vehicle h=x.vehicle k ∧ x.pickRank h=x.pickRank k ∧ x.dropRank h=x.dropRank k",
+      "observe": "fun _ x => x.toPlan",
+      "value": "fun d x => ∑ h, d.probability h *\r\n    ((match d.parent h with\r\n      | none => 0\r\n      | some a => difference d x a) +\r\n     if d.depth h = p.extraDepth then difference d x h else 0)",
+      "sense": "min"
+    }
+  }
+}

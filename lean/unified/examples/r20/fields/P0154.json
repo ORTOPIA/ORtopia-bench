@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0154",
+  "interface": "r20",
+  "contract_sha256": "b9f1e816795df9e5e0060cd84286b11aa5f811d8a46f3f633d4ab34a78572938",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => GPlan p",
+      "accepts": "fun _ => True",
+      "feasible": "fun d x => (∀ k s, Manuscript.leg d x k s) ∧\r\n    (∀ k, x.speed k 0 = 0 ∧ x.speed k (Fin.last (p.extraLegs k+1)) = 0) ∧\r\n    Manuscript.sequenceOk d x ∧\r\n    (∀ i j r s u, d.checkPair i j r s u = true → Manuscript.check d x i j r s u)",
+      "observe": "fun _ x => x",
+      "value": "fun _ x => ∑ k, (x.enter k (Fin.last (p.extraLegs k+1)) : ℝ)",
+      "sense": "min"
+    }
+  }
+}

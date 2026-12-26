@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0493",
+  "interface": "r20",
+  "contract_sha256": "a462391fa2f2ed628d8e74148862e34cefb8df789bc287ae9e330f358b53a30c",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Decision p",
+      "accepts": "domain",
+      "feasible": "fun d x => design d x.toPlan ∧ routes d x.toPlan x.flow ∧\r\n    (∀ f, routes d x.toPlan f → deterministic d x.flow ≤ deterministic d f) ∧\r\n    backward d x ∧ stable d x",
+      "observe": "fun _ x => x.toPlan",
+      "value": "expense",
+      "sense": "min"
+    }
+  }
+}

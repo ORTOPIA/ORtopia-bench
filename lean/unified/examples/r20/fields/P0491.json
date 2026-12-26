@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0491",
+  "interface": "r20",
+  "contract_sha256": "f90550867153fd6eeb196220bf91846a25ac40df0dbcfc067fd6a890412cd7e7",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => PosteriorRule p × Realization p",
+      "accepts": "valuationLaw",
+      "feasible": "fun d x => admissible d x.2 ∧\r\n    Measurable (fun z : Nat × (Fin p.components → ℝ × ℝ × ℝ) => x.1 z.1 z.2) ∧\r\n    (∀ i b, 0 ≤ b → (x.2.price i b : EReal) = quote d x.1 i.val b)",
+      "observe": "fun _ x i exposure => x.2.price i exposure.val",
+      "value": "fun d x => (expectedPart d x.2 1 : EReal) - (expectedPart d x.2 (-1) : EReal)",
+      "sense": "max"
+    }
+  }
+}

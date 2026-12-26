@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0483",
+  "interface": "r20",
+  "contract_sha256": "24f5eb3e6860a0603977a1d6ac68a638fcaac904c27697365c627c914a1c422f",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "domain",
+      "feasible": "fun d a => admissible d.initial d.observed a.current ∧\r\n    ∀ h, admissible (nextFleet true d a.current) (d.forecast h) (a.next h)",
+      "observe": "fun _ a => a",
+      "value": "fun d a =>\r\n    (∑ h, ((d.count h:ℝ)/(∑ j, (d.count j:ℝ))) *\r\n      fullCost d (nextFleet true d a.current) (d.forecast h) (a.next h) (d.clock+d.forecastInterval)) -\r\n    ∑ v, d.oldCost v",
+      "sense": "min"
+    }
+  }
+}

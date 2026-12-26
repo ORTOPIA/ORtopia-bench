@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0466",
+  "interface": "r20",
+  "contract_sha256": "a306f3a7cb81a9973c199ad8fb579f65464d216c2593b32a95ececd3a79a2696",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => (ℝ → ℝ) × (ℝ → ℝ)",
+      "accepts": "legal",
+      "feasible": "fun d x =>\r\n    x.1 d.duration = 0 ∧ Measurable (fun t => if 0 ≤ t then x.2 t else 0) ∧\r\n    (∀ t : ℝ, 0 ≤ t → 0 ≤ x.2 t ∧ x.2 t ≤ 1) ∧\r\n    ∀ s t : ℝ, 0 ≤ s → s ≤ t → x.1 t - x.1 s = ∫ v in Icc s t, x.2 v",
+      "observe": "fun _ x t => if 0 ≤ t then x.1 t else 0",
+      "value": "fun d x => candidateIntegral d d.duration x.1 x.2 (best d p)",
+      "sense": "max"
+    }
+  }
+}

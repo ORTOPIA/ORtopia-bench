@@ -2,6 +2,8 @@
 
 [English](README.md) · **简体中文** · [AST 格式](whole/WHOLE_AST.md) · [逐题检查范围](whole/readiness.json)
 
+扩展参考模型、可编辑示例和 250 题混合接口的用法见 [R20 指南](EXTENDED.zh-CN.md)。
+
 使用 [evaluate.py](evaluate.py) 检查数学模型是否为参考模型的有效重构。从[逐题索引](whole/PROBLEMS.md)打开对应的 `WholeBasis.lean`，即可查看基于 [`PlanGraph.Equivalent`](whole/PlanGraph.lean) 的 `criterion`。
 
 R30 通用版的有效重构结果见 `business_status` 和批量的 `business_counts`。请先阅读[判定范围与运行说明](R30.md)。

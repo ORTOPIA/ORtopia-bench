@@ -1,0 +1,24 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0478",
+  "interface": "r20",
+  "contract_sha256": "7ed7e6292e2afca57dcc84dcde2e842209774439c361c378180b45b7e60dfb56",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "fun d => p.control ≤ p.prediction ∧ (∀ c, 0 ≤ d.slow c ∧ 0 ≤ d.fast c ∧ d.slow c+d.fast c=1) ∧\r\n    (∀ c, ∃ u, d.component u=c) ∧ (∀ u, d.trackMin ≤ d.position u ∧ d.position u ≤ d.trackMax) ∧\r\n    p.extraTariffs ≤ p.extraSlots ∧ ∀ j : RenewalMaintenance.Tariff p, d.boundary j.castSucc<d.boundary j.succ",
+      "feasible": "fun d => Benchmark.run d p.days d.initial",
+      "observe": "fun _ a => a",
+      "value": "fun d => Benchmark.scores d d.initial",
+      "sense": "min"
+    },
+    "general": {
+      "Raw": "fun _ => List (Stage q)",
+      "accepts": "legalData",
+      "feasible": "fun d => checkDays d q.grid.days d.initial",
+      "observe": "fun _ x => x",
+      "value": "fun d => results d 0 d.initial",
+      "sense": "min"
+    }
+  }
+}

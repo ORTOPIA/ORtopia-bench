@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0495",
+  "interface": "r20",
+  "contract_sha256": "8c82df9c612d3360f33e3678de3fddc3a9adca20da1e96051b67be05f7cb5d61",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "fun d => Candidate.settings d.gamma d.beta",
+      "feasible": "fun d x => ∀ a b, Candidate.replay d a b (TransitReplay.initial d) (x a b)",
+      "observe": "fun _ x => x",
+      "value": "fun _ _ => ()",
+      "sense": "min"
+    }
+  }
+}

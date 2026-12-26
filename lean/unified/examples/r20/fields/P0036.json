@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0036",
+  "interface": "r20",
+  "contract_sha256": "69b0d440e17fcc4bc24dd2b49014c8e592be1605038baf86db1e63e118454078",
+  "models": {
+    "primary": {
+      "Raw": "fun d => (GPlan p)",
+      "accepts": "fun _ => True",
+      "feasible": "fun d x =>\r\n    0 ≤ x.reserve ∧ (∀ j, 0 ≤ x.margin j ∧ x.adjustment j ≤ 0) ∧\r\n    (∀ r, (∑ a, d.resource r a * x.purchase a) ≤ d.capacity r) ∧\r\n    (∀ j a, x.selectedPart j a + x.otherPart j a = x.purchase a) ∧\r\n    (∀ j, let z : ℝ := if x.keep j then 1 else 0\r\n          (∀ r, (∑ a, d.resource r a * x.selectedPart j a) ≤ z*d.capacity r ∧\r\n                (∑ a, d.resource r a * x.otherPart j a) ≤ (1-z)*d.capacity r) ∧\r\n          (∑ a, d.cost a*x.selectedPart j a) + d.lowerBound*(1-z) ≤ x.epigraph ∧\r\n          (∑ a, d.cost a*x.otherPart j a) + d.lowerBound*z ≤ x.epigraph ∧\r\n          x.adjustment j + x.reserve ≤ x.margin j) ∧\r\n    d.radius*d.dualNorm (d.response 0 x.purchase)-d.risk*x.reserve ≤\r\n      (∑ j, x.adjustment j) / ((p.otherSamples+1 : Nat) : ℝ) ∧\r\n    (∀ i j,\r\n       let a := if x.keep j then d.response i (x.selectedPart j) else d.responseAtZero i (x.selectedPart j)\r\n       let b := if x.keep j then d.limit i (x.selectedPart j) else d.limitAtZero i (x.selectedPart j)\r\n       (∑ c, a c * d.sample j c) + x.margin j ≤ b) ∧\r\n    (∑ j, if x.keep j then (1 : ℝ) else 0) ≥ ((p.otherSamples+1 : Nat) : ℝ) -\r\n      ((p.otherSamples+1 : Nat) : ℝ)*d.risk + (if 0 < d.radius then 1 else 0)",
+      "observe": "fun d x => x",
+      "value": "fun d x => (WholeReference.Plan.epigraph x)",
+      "sense": "min"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0082",
+  "interface": "r20",
+  "contract_sha256": "49fcdfaa44400aba04ef6c3a719893db508c2c0391aaa4ebf1796881d225cc0b",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "fun d => IsProbabilityMeasure d.law ∧ d.law d.support = 1 ∧ p.info 0 = 1 ∧\r\n    (∀ t, p.integers t ≤ p.decision t) ∧ (∀ ω ∈ d.support, ∀ i, ω 0 i = 1) ∧\r\n    WholeReference.measurableData d ∧\r\n    (∀ t, (∀ᵐ ω ∂d.law, IsCompact (localSet d t ω)) ∧ Integrable (fun ω => Metric.diam (localSet d t ω)) d.law) ∧\r\n    ∀ ω ∈ d.support, ∀ t (y : (s : T p) → D p s),\r\n      (∀ u, u < t → stage d ω y u (y u)) → ∃ v, stage d ω y t v",
+      "feasible": "fun d x =>\r\n    (∀ t, (∀ ω ∈ d.support, ∀ ω' ∈ d.support, past t ω = past t ω' →\r\n      x.action t (past t ω) = x.action t (past t ω')) ∧\r\n      ∀ i, Measurable (fun ω : Path p => x.action t (past t ω) i)) ∧\r\n    (∀ᵐ ω ∂d.law, ∀ t,\r\n      (∀ i : Fin (p.decision t), i.val < p.integers t → ∃ z : Int, x.action t (past t ω) i = (z : ℝ)) ∧\r\n      (∀ r, d.minimum t (past t ω) r ≤ ∑ i, d.resourceMatrix t (past t ω) r i * x.action t (past t ω) i) ∧\r\n      ∀ r, (∑ i, d.stateMatrix t (past t ω) r i * x.action t (past t ω) i) +\r\n        (∑ s : T p, if s.val+1 = t.val then (∑ i, d.previousMatrix t s (past t ω) r i * x.action s (past s ω) i) else 0) =\r\n        d.rhs t (past t ω) r) ∧ SignedIntegral.defined d.law (candidateCost d x)",
+      "observe": "fun _ x => ⟨fun t ω => x.action t (past t ω)⟩",
+      "value": "fun d x => SignedIntegral.integral d.law (candidateCost d x)",
+      "sense": "min"
+    }
+  }
+}

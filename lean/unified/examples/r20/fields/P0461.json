@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0461",
+  "interface": "r20",
+  "contract_sha256": "0d020674324630115b80ca73bb8d03aaa34258fac4d3a55b1ebf4b2e833b7e92",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "fun _ => True",
+      "feasible": "fun d π =>\r\n    @Measurable (State p) (Schedule p) d.stateSpace d.actionSpace π ∧ common d π ∧\r\n    (∀ᵐ ω ∂d.law, ∀ k, k ≤ (d.history ω).length + 1 →\r\n      let s := stage d π ω k\r\n      physical d s ∧ ∃ w, Manuscript.plan d s (π s) w (0 < k ∧ k < (d.history ω).length + 1)) ∧\r\n    Integrable (Manuscript.total d π) d.law",
+      "observe": "fun _ π => π",
+      "value": "fun d π => ∫ ω, Manuscript.total d π ω ∂d.law",
+      "sense": "min"
+    }
+  }
+}

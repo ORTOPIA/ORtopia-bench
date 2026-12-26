@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0473",
+  "interface": "r20",
+  "contract_sha256": "0cad639f000232b0aaeab04d7ab8ab118c472d22d13469e26974928e910d62eb",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => ℝ × ℝ × ℝ",
+      "accepts": "fun d => 0 ≤ d.cost ∧ d.cost ∈ d.netDomain ∧ d.nominal d.cost < d.target ∧\r\n    (∀ z ∈ d.netDomain, 0 < d.nominal z) ∧ StrictAntiOn d.nominal d.netDomain ∧\r\n    DifferentiableOn ℝ d.nominal d.netDomain ∧\r\n    DifferentiableOn ℝ (derivWithin d.nominal d.netDomain) d.netDomain ∧\r\n    IsProbabilityMeasure d.noise ∧ Integrable (fun e : ℝ => e) d.noise ∧ (∫ e : ℝ, e ∂d.noise) = 0",
+      "feasible": "fun d t =>\r\n    let r := t.1\r\n    let p := t.2.1\r\n    let q := t.2.2\r\n    let A := fun h k : ℝ => 0 ≤ h ∧ 0 ≤ k ∧ h-r ∈ d.netDomain ∧ ∀ᵐ e ∂d.noise, 0 ≤ d.nominal (h-r)+e\r\n    let S := fun h k : ℝ => ∫ e, min k (d.nominal (h-r)+e) ∂d.noise\r\n    0 ≤ r ∧ A p q ∧ (∀ h k, A h k → p*S p q-d.cost*q ≥ h*S h k-d.cost*k) ∧ S p q ≥ d.target",
+      "observe": "fun _ t => ⟨t.1,t.2.1,t.2.2⟩",
+      "value": "fun d t => t.1 * ∫ e, min t.2.2 (d.nominal (t.2.1-t.1)+e) ∂d.noise",
+      "sense": "min"
+    }
+  }
+}

@@ -125,6 +125,16 @@ def _build(pid, refs, model, lean, work):
         "set_option linter.unnecessarySeqFocus false\n"
         "set_option linter.unreachableTactic false\n" + kernel.OPTIONS
     )
+    if "structured_source" in model:
+        from . import structured20
+        proof_limits.mark_phase("r20-input-contract")
+        _compile(compiler, work, "InputContract.lean", structured20.input_contract(pid))
+        if model["math_parser"]:
+            _compile(compiler, work, "MathField.lean", structured20.MATH.read_bytes())
+        source = model["structured_source"]
+        proof_limits.mark_phase("r20-submission")
+        _compile(compiler, work, "Submission.lean", source.encode())
+        return compiler, opts, source
     imports = model.get("imports", ())
     deps = dict.fromkeys(["WholeReference", "Pilot", "Reformulation", *imports])
     contract = "".join("import " + n + "\n" for n in deps) + opts
@@ -156,6 +166,11 @@ def _verify(pid, refs, model, lean, work, receipt):
     compiler, opts, source = _build(pid, refs, model, lean, work)
     receipt["compiled_submission_sha256"] = late._hash(source.encode())
     from . import live
+    if "structured_source" in model or pid == "P0452":
+        from . import structured20
+        proof_limits.mark_phase("r20-current-fields")
+        if structured20.replay(pid, work, compiler, receipt):
+            return
 
     contract = (
         "WholeReference",
@@ -165,8 +180,13 @@ def _verify(pid, refs, model, lean, work, receipt):
         "WholeReference.Value p",
         {"fixed": "WholeReference.model p"},
     )
+    aliases = ""
+    if ("structured_source" in model and "abbrev GParam" not in source
+            and "abbrev GParam" not in (work / "InputContract.lean").read_text(encoding="utf8")):
+        aliases = live.model_header(contract)
+        opts += aliases
     if (work / "Submission.olean").is_file():
-        proof = live.check_ready(pid, work, compiler, contract)
+        proof = live.check_ready(pid, work, compiler, contract, aliases=aliases)
         if proof is not None:
             for name in (
                 "whole",
@@ -180,7 +200,7 @@ def _verify(pid, refs, model, lean, work, receipt):
             receipt["stage"] = "lean"
             return
     proof_limits.mark_phase("r20-plan-graph")
-    aim = "import PlanGraph\nimport GraphTransfer\nimport Submission\n" + opts
+    aim = "import PlanGraph\nimport GraphTransfer\nimport Pilot\nimport Submission\n" + opts
     aim += kernel._find(
         pid, "WholeReference.model p", ["WholeReference.model"], mathlib=True, extended=False
     )
@@ -297,7 +317,19 @@ def _dispatch(pid, raw, lean, validate_only):
         receipt["reference_modules"] = public["reference_modules"]
         if pid == "P0462":
             receipt["allocation_rule"] = "divisible"
-        model = terms.compile_model(judge.unpack(raw), public)
+        from . import structured20
+        doc = judge.unpack(raw)
+        if isinstance(doc, dict) and doc.get("version") == structured20.VERSION:
+            model = structured20.compile_fields(pid, doc)
+            receipt.update(input_version=structured20.VERSION, example_based=True,
+                           edited_fields=model["edited_fields"],
+                           contract_sha256=model["contract_sha256"],
+                           scope="r20-reference-only")
+            if pid == "P0478":
+                receipt["scored_component"] = "primary"
+        else:
+            model = terms.compile_model(doc, public)
+            receipt.update(input_version="whole-model-1", example_based=False)
     except (ValueError, UnicodeError, TypeError, RecursionError, KeyError) as exc:
         return dict(receipt, stage="invalid-submission", whole="not-graded", reason=str(exc)[:500])
     if validate_only:

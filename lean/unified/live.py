@@ -118,7 +118,7 @@ def {name} : Pilot.Finding (∀ p, PlanGraph.Equivalent ({g} p) ({candidate} p))
     )
 
 
-def check_ready(pid, work, compiler, interface):
+def check_ready(pid, work, compiler, interface, *, aliases=""):
     """Both graph directions or a typed refutation for every reference variant."""
     if proof_limits.expired():
         return None
@@ -126,7 +126,7 @@ def check_ready(pid, work, compiler, interface):
     header = (
         "import Submission\n"
         + imports(module, isinstance(compiler, basis.rows.LeanWithImports))
-        + kernel.OPTIONS
+        + kernel.OPTIONS + aliases
     )
     names = ["compareLive" + str(i) for i in range(len(rules))]
     text = (

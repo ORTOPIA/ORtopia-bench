@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0459",
+  "interface": "r20",
+  "contract_sha256": "f4382dff9493034ec09122e8cd2390c1c2df87d3a6c72bf39746933fe30b0d50",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "fun _ => True",
+      "feasible": "fun d π =>\r\n    (∀ k, @Measurable (State p) (Action p) d.stateSpace d.actionSpace (π k)) ∧\r\n    (∀ ω k, active d π ω k → Manuscript.qualifies d π ω k) ∧\r\n    (∀ᵐ ω ∂d.law, ∃ k : Nat, (trace d π ω k).terminal = true) ∧ Measurable (Manuscript.revenue d π)",
+      "observe": "fun _ π => π",
+      "value": "fun d π => ∫⁻ ω, Manuscript.revenue d π ω ∂d.law",
+      "sense": "max"
+    }
+  }
+}

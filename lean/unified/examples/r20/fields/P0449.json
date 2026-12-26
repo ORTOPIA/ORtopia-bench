@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0449",
+  "interface": "r20",
+  "contract_sha256": "187306c2c719b3cbf1078b78e0019d7546b9cb6ee86cfd9388f0a83812c8637e",
+  "models": {
+    "primary": {
+      "Raw": "fun d => match d with\r\n    | .inl _ => Decision p\r\n    | .inr _ => Rule p",
+      "accepts": "fun _ => True",
+      "feasible": "fun d => match d with\r\n    | .inl z => candidatePhysical z.state z.demand\r\n    | .inr z => fun π => follows z π p.periods 0 z.initial",
+      "observe": "fun d => match d with\r\n    | .inl _ => fun x => .inl x\r\n    | .inr _ => fun π => .inr (fun t s v => (π.act t s v).send)",
+      "value": "fun d => match d with\r\n    | .inl z => candidateScore z.data z.period\r\n    | .inr z => fun π => ↑(costToGo z π p.periods 0 z.initial)",
+      "sense": "min"
+    }
+  }
+}

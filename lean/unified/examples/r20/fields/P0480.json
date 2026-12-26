@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0480",
+  "interface": "r20",
+  "contract_sha256": "086c78e03208aeb5044d0234405a7a7c87c8bc9e1eadeca9973eb25338133567",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "domain",
+      "feasible": "fun d x => ∀ t, -d.commandLimit ≤ x.command t ∧ x.command t ≤ d.commandLimit ∧\r\n    ∀ i, ∃ a ∈ projected d x t, ∃ b ∈ projected d x t,\r\n      (∀ y ∈ projected d x t, a i ≤ y i ∧ y i ≤ b i) ∧ checkBox d x t i (a i) (b i)",
+      "observe": "fun _ x => x",
+      "value": "objective",
+      "sense": "min"
+    }
+  }
+}

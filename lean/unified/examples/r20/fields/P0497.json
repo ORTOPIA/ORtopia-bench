@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0497",
+  "interface": "r20",
+  "contract_sha256": "4a0a31be370fa4f3cb6bf1ae8e1cb58ed0d78647ae56970a3d1be8228143410b",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Plan p",
+      "accepts": "domain",
+      "feasible": "feasible",
+      "observe": "fun _ x => x",
+      "value": "fun d x => planned d x + failure d x +\r\n    ∑ i ∈ d.bins, ∑ t : Clock p,\r\n      (d.overflowFee i + (if ∃ u ∈ x.chosen i, u.val = t.val then 0 else d.emergency i)) * fromLast d x i t",
+      "sense": "min"
+    }
+  }
+}

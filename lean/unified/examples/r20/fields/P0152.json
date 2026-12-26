@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0152",
+  "interface": "r20",
+  "contract_sha256": "e0b747fd5177c245f5256c0b89f49af4f1b8b3120403b65c65f604015a9a3a54",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Decision p",
+      "accepts": "fun _ => True",
+      "feasible": "fun d x =>\r\n    (∀ q, 0 ≤ x.order q ∧ (∑ k, ∑ i : Fin (p.trips k), bit (x.assignment k i.succ q)) = 1) ∧\r\n    (∀ k, Manuscript.first d x k ∧ soc d k (x.terminal k) ∧\r\n      d.battery k * x.terminal k = d.battery k * x.arrSOC k (Fin.last (p.trips k)) +\r\n        d.rate k * x.charge k (Fin.last (p.trips k))) ∧\r\n    (∀ k i, Manuscript.charging d x k i) ∧ (∀ k a, Manuscript.oneTrip d x k a)",
+      "observe": "fun _ x => x.toPlan",
+      "value": "fun d x => ∑ k, (d.vehicleCost k * bit (x.vehicle k) + ∑ i : Fin (p.trips k),\r\n    (d.tripCost k*bit (x.dispatch k i.succ) +\r\n      d.cost 0*(∑ q, d.people q*|x.time k i.succ (.inr q)-d.due q*bit (x.assignment k i.succ q)|) +\r\n      d.cost 1*Manuscript.minutes d x k i.succ + d.cost 2*x.charge k i.succ))",
+      "sense": "min"
+    }
+  }
+}

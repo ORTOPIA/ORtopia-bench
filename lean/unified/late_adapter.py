@@ -65,7 +65,20 @@ def supported():
     return frozenset(routes())
 
 
-def _try(pid, label, digest, work, compiler, seen):
+_CARE_SEPARATION = """
+namespace UnifiedLate
+open CareSeparation
+theorem separated :
+    (WholeReference.model par).accepts dX ∧
+    (∃ y, (WholeReference.model par).feasible dX y) ∧
+    ¬(∃ y, (_root_.submitted par).feasible dX y) :=
+  CareSeparation.mismatchseparation
+#print axioms separated
+end UnifiedLate
+"""
+
+
+def _try(pid, label, digest, work, compiler, seen, *, current_r20=False):
     root = _BASE / "late" / label / pid
     plan = json.loads(_read(root / "plan.json", digest))
     if plan["problem"] != pid or plan["round"] != label or plan["inputs"] != ["Submission.lean"]:
@@ -78,6 +91,10 @@ def _try(pid, label, digest, work, compiler, seen):
         return None, {"round": label, "status": "duplicate-proof"}
     seen.add(signature)
     bridge = label == "r20" and plan["criterion"] in ("strict", "graph")
+    separation = (current_r20 and label == "r20" and not bridge and
+                  "CareSeparation.mismatchseparation" in plan["targets"].get("CheckSubmission.lean", []))
+    if separation:
+        files["Compare.lean"] += _CARE_SEPARATION.encode()
     if bridge:
         if "Compare.lean" not in files:
             raise ValueError("Missing comparison theorem")
@@ -106,6 +123,8 @@ def _try(pid, label, digest, work, compiler, seen):
                 compiler, out, ["-Dlinter.unusedVariables=false", "-o", name[:-5] + ".olean", name]
             )
             targets = list(plan["targets"].get(name, ()))
+            if name == "Compare.lean" and separation:
+                targets.append("UnifiedLate.separated")
             if name == "Compare.lean" and bridge:
                 targets.append("UnifiedLate.checked")
             basis.rows.audit(log, targets)
@@ -123,6 +142,12 @@ def _try(pid, label, digest, work, compiler, seen):
         "compiled_submission_sha256": _hash((work / "Submission.lean").read_bytes()),
         "reference_sha256": _hash((work / "WholeReference.lean").read_bytes()),
     }
+    if separation:
+        fixed.update(scope="r20-reference-only", status="separated-feasibility",
+                     theorem="UnifiedLate.separated", criterion="feasible-existence")
+        return dict(problem=pid, stage="lean", whole="different",
+                    business_status="separated-feasibility", effective_check={"fixed": fixed},
+                    certificate="current-feasibility-separation"), None
     if not bridge:
         fixed.update(status="theorems-only", note=plan["note"])
         return None, fixed

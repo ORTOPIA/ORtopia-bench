@@ -1,0 +1,16 @@
+{
+  "version": "r20-fields-1",
+  "problem": "P0462",
+  "interface": "r20",
+  "contract_sha256": "6f3ee6ce48264db6f18d815de4d1a70de7c3d7d7165d3ee842e3f437881ed5ab",
+  "models": {
+    "primary": {
+      "Raw": "fun _ => Evaluation n",
+      "accepts": "fun d => accepts d ∧\r\n    (∃ D : Finset Nat, ∃ w : Nat → Nat, D.Nonempty ∧ (∀ i ∈ D, 0 < w i) ∧\r\n      ∀ i, d.mass i = if i ∈ D then (w i : ℝ) / (∑ j in D, (w j : ℝ)) else 0) ∧\r\n    ∀ r : Route n, r ≠ [] → r.Nodup → d.capacity ∈ d.states r 1 ∧\r\n      ∀ i, 0 < i → i < r.length → ∀ q ∈ d.states r i, ∀ k, 0 < d.mass k → boundsOK d r i q (k+1)",
+      "feasible": "fun d x =>\r\n    (∀ r : Route n, r ≠ [] → r.Nodup →\r\n      (∀ q ∈ d.states r r.length, x.v r r.length q =\r\n        ∑' k : Nat, d.mass k * (min q (k+1:Nat) / (k+1:Nat))) ∧\r\n      ∀ i, 0 < i → i < r.length → ∀ q ∈ d.states r i,\r\n        (∀ k, 0 < d.mass k →\r\n          IsGreatest (Set.image (fun a : ℝ => min (a / (k+1:Nat)) (x.v r (i+1) (q-a)))\r\n             (d.offers r i q (k+1))) (x.H r i q (k+1))) ∧\r\n        Summable (fun k : Nat => |d.mass k * x.H r i q (k+1)|) ∧\r\n        x.v r i q = ∑' k : Nat, d.mass k * x.H r i q (k+1)) ∧\r\n    (∀ r ∈ x.selected, r ≠ [] ∧ r.Nodup ∧ d.target ≤ x.v r 1 d.capacity) ∧\r\n    ∀ j : Customer n, (x.selected.filter fun r => j ∈ r).card = 1",
+      "observe": "fun _ x => x.selected",
+      "value": "fun d x => ∑ r in x.selected, travel d none r",
+      "sense": "min"
+    }
+  }
+}
