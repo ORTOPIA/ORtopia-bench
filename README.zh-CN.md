@@ -12,7 +12,7 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ### 1. 用 Lean 检查数学模型
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.1/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.2/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
 
 Lean 按 [`PlanGraph.Equivalent`](lean/whole/PlanGraph.lean) 判断重构是否有效。两个模型的优化方向必须一致。在参考模型的数学条件下，从任一模型选取一个可行解，都能在另一模型中找到公开方案和目标值完全相同的可行解。无需逐条对齐公式或证明输入域一致。每份模型的验证时限为 3600 秒。
 
