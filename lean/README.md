@@ -2,10 +2,6 @@
 
 **English** · [简体中文](README.zh-CN.md) · [AST format](whole/WHOLE_AST.md) · [Problem-specific scope](whole/readiness.json)
 
-Read [how to interpret a counterexample and check a transcription](R32.md#scope-of-the-proof) before grading a manuscript.
-
-See [proofs and counterexamples](R31.md#proofs-and-counterexamples) for the new proof routes, the scope of each counterexample and the distinction between real and abstract arithmetic.
-
 See the [R20 guide](EXTENDED.md) for extended references, editable examples and mixed 250-problem batches.
 
 Use [evaluate.py](evaluate.py) to check whether a proposed formulation preserves the reference model. The [problem index](whole/PROBLEMS.md) links to each problem’s `WholeBasis.lean`, where `criterion` uses [`PlanGraph.Equivalent`](whole/PlanGraph.lean).

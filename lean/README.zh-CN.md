@@ -2,10 +2,6 @@
 
 [English](README.md) · **简体中文** · [AST 格式](whole/WHOLE_AST.md) · [逐题检查范围](whole/readiness.json)
 
-给原稿计分前，请先查看[如何区分接口差异、有效反例与转写偏差](R32.md)。
-
-新增的反例搜索、实数域证明和分规则判定见[通用接口中的证明和反例搜索](R31.md)。
-
 扩展参考模型、可编辑示例和 250 题混合接口的用法见 [R20 指南](EXTENDED.zh-CN.md)。
 
 使用 [evaluate.py](evaluate.py) 检查数学模型是否为参考模型的有效重构。从[逐题索引](whole/PROBLEMS.md)打开对应的 `WholeBasis.lean`，即可查看基于 [`PlanGraph.Equivalent`](whole/PlanGraph.lean) 的 `criterion`。
