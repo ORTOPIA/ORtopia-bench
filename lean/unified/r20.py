@@ -162,6 +162,14 @@ end
     return compiler, opts, source
 
 
+def _has_aliases(source, contract_source):
+    # An InputContract compiled only for a later comparison is invisible to
+    # probes importing Submission. P0082 and P0474 have this layout.
+    return "abbrev GParam" in source or (
+        "import InputContract" in source.splitlines() and "abbrev GParam" in contract_source
+    )
+
+
 def _verify(pid, refs, model, lean, work, receipt):
     compiler, opts, source = _build(pid, refs, model, lean, work)
     receipt["compiled_submission_sha256"] = late._hash(source.encode())
@@ -181,10 +189,11 @@ def _verify(pid, refs, model, lean, work, receipt):
         {"fixed": "WholeReference.model p"},
     )
     aliases = ""
-    if ("structured_source" in model and "abbrev GParam" not in source
-            and "abbrev GParam" not in (work / "InputContract.lean").read_text(encoding="utf8")):
-        aliases = live.model_header(contract)
-        opts += aliases
+    if "structured_source" in model:
+        contract_source = (work / "InputContract.lean").read_text(encoding="utf8")
+        if not _has_aliases(source, contract_source):
+            aliases = live.model_header(contract)
+            opts += aliases
     if (work / "Submission.olean").is_file():
         proof = live.check_ready(pid, work, compiler, contract, aliases=aliases)
         if proof is not None:

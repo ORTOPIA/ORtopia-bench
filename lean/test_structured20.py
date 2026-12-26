@@ -43,6 +43,12 @@ class FieldTests(unittest.TestCase):
                         self.assertNotEqual(model["structured_source"], source)
         self.assertEqual(components, 42)
 
+    def test_imported_aliases(self):
+        for pid in ("P0082", "P0474", "P0036", "P0167"):
+            source = structured20.compile_fields(pid, structured20.example(pid))["structured_source"]
+            contract = structured20.input_contract(pid).decode()
+            self.assertEqual(r20._has_aliases(source, contract), pid in ("P0036", "P0167"))
+
     def test_fail_closed(self):
         pid = "P0473"
         doc = structured20.example(pid)
