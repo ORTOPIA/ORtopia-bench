@@ -96,6 +96,8 @@ def batch_report(receipts, missing, interface="default"):
         "submitted": len(receipts),
         "whole_counts": dict(Counter(r["whole"] for r in receipts)),
         "business_counts": dict(Counter(r.get("business_status", "not-graded") for r in receipts)),
+        "contract_counts": dict(Counter(r.get("contract_status", "not-graded") for r in receipts)),
+        "manuscript_counts": dict(Counter(r.get("manuscript_status", "not-graded") for r in receipts)),
         "stage_counts": dict(Counter(r["stage"] for r in receipts)),
         "evaluator_errors": errors,
         "missing": missing,
@@ -183,6 +185,10 @@ def main():
     parser.add_argument(
         "--validate-only", action="store_true", help="Check the input format without running Lean"
     )
+    parser.add_argument(
+        "--original", type=Path, metavar="JSON_OR_DIR",
+        help="Audit transcription metadata alongside a single model or a directory of Pxxxx.json originals.",
+    )
     parser.add_argument("--lean", default=os.getenv("LEAN_BIN") or shutil.which("lean"))
     parser.add_argument("--out", type=Path, help="Write a JSON receipt instead of printing it")
     parser.add_argument(
@@ -211,6 +217,8 @@ def main():
         or args.verify_adaptations
     ):
         parser.error("Proof-library and verification operations require --interface default")
+    if args.original and not (args.model or args.batch):
+        parser.error("--original requires a model or --batch")
     if args.audit_library or args.capabilities or args.verify_routes or args.verify_adaptations:
         if args.model or args.validate_only or args.replay_proofs or args.require_all or args.lang:
             parser.error("Library operations do not accept a model or scoring options")
@@ -333,6 +341,18 @@ def main():
             pairs = [(args.problem, args.model)]
         else:
             parser.error("Supply a model JSON, --input, --list or --batch")
+        originals = {}
+        if args.original:
+            if args.batch and not args.original.is_dir():
+                parser.error("A batch requires a directory of originals")
+            for pid, path in pairs:
+                f = args.original / (pid + ".json") if args.batch else args.original
+                if not f.is_file() or f.stat().st_size > 2_000_000:
+                    parser.error(f"{pid}: expected an original JSON file of at most 2 MB")
+                if args.out and (args.out.resolve() == f.resolve()
+                                 or (args.out.exists() and args.out.samefile(f))):
+                    parser.error("The output file must differ from the original")
+                originals[pid] = f
         if args.out and any(
             args.out.resolve() == p.resolve()
             or (args.out.exists() and p.exists() and args.out.samefile(p))
@@ -352,6 +372,12 @@ def main():
         def grade(pair):
             pid, path = pair
             result = evaluate_one(pid, path, args.lean, args.validate_only, args.interface)
+            if originals and result.get("submission_sha256"):
+                from unified import source32
+                try:
+                    source32.attach(result, originals[pid].read_bytes(), path.read_bytes())
+                except (OSError, ValueError, RecursionError) as exc:
+                    result.update(manuscript_status="source-audit-error", source_error=str(exc)[:500])
             if args.receipts:
                 write_receipt(args.receipts / f"{pid}.json", result)
             return result
@@ -365,7 +391,8 @@ def main():
         except OSError as exc:
             parser.error(f"Cannot publish batch receipt ({exc})")
         result = batch_report(receipts, missing, args.interface) if args.batch else receipts[0]
-        failed = any(r["stage"] in ERROR_STAGES for r in receipts)
+        failed = any(r["stage"] in ERROR_STAGES or r.get("manuscript_status") == "source-audit-error"
+                     for r in receipts)
     data = json_bytes(result, compact=args.example)
     if args.out:
         args.out.write_bytes(data)

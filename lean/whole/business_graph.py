@@ -221,7 +221,7 @@ def classify(result):
             "equivalent-under-interpretation", "counterexample-needs-review", "equivalent-real",
             "conditional-equivalence", "different-at-fixed-coordinates", "separated-observable",
             "separated-feasibility", "separated-cost", "equilibrium-recovered",
-            "forward-transfer", "partial-lemma", "separated-constraint"):
+            "forward-transfer", "partial-lemma", "separated-constraint", "convention-dependent"):
         return
     if strict == "equivalent" or result.get("business_status") == "equivalent":
         result["business_status"] = "equivalent"

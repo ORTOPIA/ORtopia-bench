@@ -173,7 +173,12 @@ def _has_aliases(source, contract_source):
 def _verify(pid, refs, model, lean, work, receipt):
     compiler, opts, source = _build(pid, refs, model, lean, work)
     receipt["compiled_submission_sha256"] = late._hash(source.encode())
-    from . import live
+    from . import live, r20_evidence, revised32
+    semantic = revised32.check_ready(pid, work, compiler)
+    if semantic is not None:
+        receipt["semantic_check"] = semantic
+    if r20_evidence.verify(pid, work, compiler, receipt):
+        return
     if "structured_source" in model or pid == "P0452":
         from . import structured20
         proof_limits.mark_phase("r20-current-fields")
@@ -303,7 +308,8 @@ def check(pid, raw, lean, validate_only=False):
             "different": "not-passed",
             "unknown": "unknown",
         }.get(result["whole"], "not-graded")
-        return result
+        from . import verdict32
+        return verdict32.classify(result)
 
 
 def _dispatch(pid, raw, lean, validate_only):

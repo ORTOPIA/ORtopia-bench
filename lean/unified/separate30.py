@@ -47,7 +47,7 @@ theorem liveSeparation : ¬ (∀ p : _root_.WholeReference.Parameter,
     return text + "".join("#print axioms " + n + "\n" for n in names), names
 
 
-def check_ready(pid, work, compiler):
+def check_ready(pid, work, compiler, *, projection=None):
     if pid not in CASES or proof_limits.expired():
         return None
     try:
@@ -56,6 +56,9 @@ def check_ready(pid, work, compiler):
             if not isinstance(compiler, basis.rows.LeanWithImports):
                 compiler = basis.with_mathlib(compiler)
             text, names = source(pid)
+            if projection:
+                text += projection
+                names.append("Trial" + pid + ".observableGap")
             out = basis.rows.run_lean(compiler, work, ["--stdin"], text)
             basis.rows.audit(out, names)
             if proof_limits.expired():
@@ -77,6 +80,16 @@ def check_ready(pid, work, compiler):
         source_sha256=sha256(text.encode()).hexdigest(),
         audit_sha256=sha256(out.encode()).hexdigest(),
     )
+    business = "counterexample-needs-review"
+    if projection:
+        from . import observables31
+        side, metric, *_ = observables31.TESTS[pid]
+        evidence["observable"] = metric
+        evidence["attainable_by"] = side
+        if pid in {"P0059", "P0455"}:
+            evidence["limitation"] = "Pointwise only. The witness is outside the support of the process."
+        else:
+            business = "separated-observable"
     return dict(
         problem=pid,
         stage="lean",
@@ -85,7 +98,7 @@ def check_ready(pid, work, compiler):
         criterion="lean-plan-1",
         scope="reference-only",
         proof_route="live-separation",
-        business_status="counterexample-needs-review",
+        business_status=business,
         certificate="refutation-of-whole-equivalence",
         strict_check=evidence,
         effective_check={"fixed": evidence},

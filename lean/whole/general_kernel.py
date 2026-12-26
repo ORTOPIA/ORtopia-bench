@@ -177,7 +177,11 @@ def _find(pid, gold, extra_defs, unfold=(), *, mathlib=False, extended=True, hel
     extra = "".join(", " + name for name in unfold)
     outcomes = (_outcome_probe(pid, defs, extra, "gold", "submitted", "refOnly")
                 + _outcome_probe(pid, defs, extra, "submitted", "gold", "candOnly"))
-    _, helpers, alternatives = transfer_extensions.alternatives(pid) if extended else ((), "", "")
+    deps, helpers, alternatives = transfer_extensions.alternatives(pid) if extended else ((), "", "")
+    # A contract over Nat can reuse a problem ID without importing Mathlib.
+    # Its search must not emit the real-valued auxiliary lemmas.
+    if not mathlib and any(name.startswith("Mathlib") for name in deps):
+        helpers = alternatives = ""
     probes, boundary = boundary_probes.alternatives(pid) if extended else ("", "")
     normalize = graph_arithmetic.alternatives(pid, defs, helpers_to_open) if extended and mathlib else ""
     if normalize:
@@ -344,6 +348,48 @@ def _proof_result(compiler, work, source, samples=0):
         return "unknown", None, "certificate-audit-error: " + str(error)[:600]
 
 
+def _check_identity(pid, work, compiler, options, transfer):
+    """Keep the identity-graph proof independent of a successful plan decoder."""
+    from unified import separate30
+
+    if transfer.get("whole") != "unknown" or transfer.get("scope") != "plan-decoder":
+        return
+    phase = proof_limits.current_phase()
+    try:
+        with proof_limits.attempt_window(100):
+            found = separate30.check_ready(pid, work, compiler)
+            if found:
+                strict = found["strict_check"]
+            else:
+                numeric = isinstance(compiler, basis.rows.LeanWithImports)
+                source = (work / "WholeReference.lean").read_text(encoding="utf8")
+                imports, _, _ = transfer_extensions.alternatives(pid)
+                if not numeric:
+                    imports = tuple(name for name in imports if not name.startswith("Mathlib"))
+                if numeric:
+                    imports = (*imports, *graph_arithmetic.IMPORTS)
+                code = "".join("import " + name + "\n" for name in dict.fromkeys(imports))
+                code += "import PlanGraph\nimport GraphTransfer\nimport Submission\n" + options
+                code += _find(pid, "WholeReference.model p", ["WholeReference.model"],
+                              mathlib=numeric, helpers_to_open=graph_arithmetic.helpers(source))
+                status, _, issue = _proof_result(compiler, work, code)
+                if issue or status not in ("different", "equivalent"):
+                    return
+                strict = dict(status=status, route="identity-graph", criterion="PlanGraph.Equivalent",
+                              theorems=["finding"], source_sha256=sha256(code.encode()).hexdigest(),
+                              compiled_submission_sha256=sha256((work / "Submission.lean").read_bytes()).hexdigest(),
+                              reference_sha256=sha256((work / "WholeReference.lean").read_bytes()).hexdigest())
+            if proof_limits.expired():
+                return
+            transfer.update(whole=strict["status"], strict_check=strict,
+                            certificate=("universal-whole-equivalence" if strict["status"] == "equivalent"
+                                         else "refutation-of-whole-equivalence"))
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired):
+        return
+    finally:
+        proof_limits.mark_phase(phase)
+
+
 def _one(pid, work, compiler, interface, compiled):
     module, param, inp, plan, val, rules = interface
     imports = compiled.get("imports", ())
@@ -385,8 +431,30 @@ def _one(pid, work, compiler, interface, compiled):
             return {"problem": pid, "stage": "referee-resource-limit", "whole": "not-graded",
                     "reason": str(error)[:1000]}
         return {"problem": pid, "stage": "validation", "whole": "invalid-submission", "reason": str(error)}
+    receipt = _prove_current(pid, work, compiler, interface, compiled, options)
+    if receipt.get("stage") == "lean":
+        from unified import semantic32
+        interpreted = semantic32.check_ready(pid, work, compiler, interface)
+        if interpreted is not None:
+            receipt["semantic_check"] = interpreted
+    return receipt
+
+
+def _prove_current(pid, work, compiler, interface, compiled, options):
+    module, param, inp, plan, val, rules = interface
+    imports = compiled.get("imports", ())
     # Only try additional theorems after type-checking this exact submission.
-    from unified import live, pipeline
+    from unified import (arrival31, clock59, gap31, live, observables31, pipeline,
+                         r20_evidence, real31_extra, replacement31, scoped31)
+    if module == "WholeReference" and list(rules) == ["fixed"]:
+        witness = real31_extra.check_ready(pid, work, compiler)
+        if witness:
+            return witness
+    for driver in (scoped31, arrival31, r20_evidence, replacement31, gap31, clock59, observables31):
+        transfer = driver.check_ready(pid, work, compiler, interface)
+        if transfer:
+            _check_identity(pid, work, compiler, options, transfer)
+            return transfer
     # A graph refutation does not preclude a valid business decoder.
     direct = live.check_ready(pid, work, compiler, interface)
     if direct and direct["whole"] == "equivalent":
@@ -434,6 +502,8 @@ def _one(pid, work, compiler, interface, compiled):
         proof = _find(pid, gold, defs, unfold, mathlib=mathlib, helpers_to_open=helpers_to_open)
         proof_limits.mark_phase("whole-graph-proof")
         imports, _, _ = transfer_extensions.alternatives(pid)
+        if not mathlib:
+            imports = tuple(name for name in imports if not name.startswith("Mathlib"))
         if mathlib:
             imports = (*imports, *graph_arithmetic.IMPORTS)
         extensions = "".join("import " + name + "\n" for name in dict.fromkeys(imports))

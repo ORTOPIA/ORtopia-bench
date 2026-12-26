@@ -112,7 +112,8 @@ def _special(pid, compiler, work, prefix, gold):
         return None
     file = HERE / (pid + ".lean")
     text = file.read_text(encoding="utf8")
-    names = {"P0495": ["ActualTrip.businessDifference"],
+    names = {"P0475": ["effective", "Equilibrium31.solutions", "Equilibrium31.bestResponses"],
+             "P0495": ["ActualTrip.businessDifference"],
              "P0154": ["separatedTime"],
              "P0525": ["Refuel.business", "Refuel.deterministic"]}.get(pid, ["effective"])
     if pid == "P0154":
@@ -135,8 +136,10 @@ def _special(pid, compiler, work, prefix, gold):
                       decoder="SignalHistory.output",
                       detail="保留所有本地合法信号历史的动作，只补齐超出字母表的无效动作。")
     elif pid == "P0475":
-        result.update(status="equilibrium-recovered", decoder="WholeReference.profit",
-                      detail="可行均衡集合和方案相同，厂商利润可由方案恢复。提交的目标向量恒为零，未证明保留额外的利润排序。")
+        result.update(status="equivalent", decoder="WholeReference.profit",
+                      criterion="all-joint-equilibria-and-individual-profits",
+                      scope="all-reference-instances",
+                      detail="提交最优方案恰为全部联合均衡，各厂商均无获利偏离。可从公开方案恢复每家利润。原题没有按利润再次筛选均衡。")
     elif pid == "P0495":
         result.update(status="separated-observable", observable="passenger-completion",
                       detail="在同一合法输入下，提交允许报告乘客完成行程。参考模型的任一可行轨迹均无法产生该完成记录。")

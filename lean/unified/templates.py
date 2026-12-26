@@ -65,7 +65,7 @@ def ortopiaBound : Pilot.Finding ("""
     )
 
 
-def _try(route, work, compiler, seen):
+def _try(route, work, compiler, seen, *, transfer=None):
     if not isinstance(compiler, basis.rows.LeanWithImports):
         compiler = basis.with_mathlib(compiler)
     with tempfile.TemporaryDirectory(prefix="ortopia-proof-") as tmp:
@@ -81,6 +81,7 @@ def _try(route, work, compiler, seen):
                 shutil.copyfile(p, root / p.name)
         mods = []
         candidates = []
+        exports = set()
         # An exported theorem may be namespaced. Include only identifiers
         # occurring in the trusted modules. Lean checks both polarities.
         for module, oid in route["modules"].items():
@@ -134,6 +135,21 @@ def _try(route, work, compiler, seen):
                 r"(?m)^'([a-zA-Z0-9_'.]+)' (?:depends on axioms:|does not depend on any axioms)",
                 log,
             )
+            if transfer:
+                exports.update(targets)
+                if len(mods) < len(route["modules"]):
+                    continue
+                from . import gap31
+
+                checked = gap31.check(transfer, mods, exports, compiler, root)
+                if checked:
+                    checked.update(
+                        status=checked.get("status", "unknown" if checked["business_status"] == "equivalent" else "different"),
+                        modules=dict(route["modules"]), rounds=route["origins"],
+                        compiled_submission_sha256=digest((work / "Submission.lean").read_bytes()),
+                        reference_sha256=digest((work / checked.get("reference", "WholeReference.lean")).read_bytes()),
+                    )
+                return checked
             # A proof with a changed business interpretation may still be
             # valuable, but must never replace a theorem about the live models.
             for n in targets:

@@ -71,7 +71,8 @@ class SearchTests(unittest.TestCase):
         model = dict(raw_type="Nat", feasible="True", observe="x", value="x", sense="min")
         for problem in ("recursion-depth", "attempt-timeout"):
             outcomes = [("unknown", None, problem), ("different", None, None)]
-            with tempfile.TemporaryDirectory() as path, patch.object(kernel.basis.rows, "run_lean"), \
+            with proof_limits.proof_window(), tempfile.TemporaryDirectory() as path, \
+                    patch.object(kernel.basis.rows, "run_lean", return_value=""), \
                     patch.object(kernel, "_proof_result", side_effect=outcomes) as run:
                 work = Path(path)
                 (work / "WholeReference.lean").write_text("", encoding="utf8")
@@ -88,8 +89,9 @@ class SearchTests(unittest.TestCase):
         model = dict(raw_type="Nat", feasible="True", observe="x", value="x", sense="min")
         outcomes = [("unknown", None, None), ("unknown", None, "proof-search-error: bad trial"),
                     ("unknown", (1, 0, None), None), ("different", (1, 1, 0), None)]
-        with tempfile.TemporaryDirectory() as path, patch.object(kernel, "get_budget", return_value=4), \
-                patch.object(kernel.basis.rows, "run_lean"), \
+        with proof_limits.proof_window(), tempfile.TemporaryDirectory() as path, \
+                patch.object(kernel, "get_budget", return_value=4), \
+                patch.object(kernel.basis.rows, "run_lean", return_value=""), \
                 patch.object(kernel, "_proof_result", side_effect=outcomes) as run:
             work = Path(path)
             (work / "WholeReference.lean").write_text("", encoding="utf8")

@@ -128,9 +128,21 @@ def _replay(lean, work, text, base):
             base["effective_check"] = {"fixed": dict(
                 status=base["business_status"], theorems=["revenueTest"],
                 detail="参考允许的两段输入中，参考可取得收益 1，提交模型所有可行方案的收益均不超过 1/2。")}
+    if "def robotDeliveryGap :" in text:
+        basis.rows.audit(output, ["robotDeliveryGap"])
+        if '"robot-cost-gap"' in output.splitlines():
+            base["business_status"] = "separated-cost"
+            base["effective_check"] = {"fixed": dict(
+                status="separated-cost", theorems=["robotDeliveryGap"],
+                scope="public-distance-matrix", sense="min",
+                candidate_value=8, reference_lower_bound=9,
+                witness={"parcels": 2, "zones": 1, "robots": 1,
+                         "distance": [[2,1],[1,2]], "distance_limit": 1},
+                detail="对角距离为 2 的完整矩阵满足公开输入定义。若将对角距离限定为零，该证书不适用。")}
     if "def onUsualArithmetic :" in text:
         basis.rows.audit(output, ["onUsualArithmetic"])
-        if '"arithmetic-certified"' in output.splitlines():
+        if ('"arithmetic-certified"' in output.splitlines() and
+                not {"Status.equivalent", "Pilot.Status.equivalent"}.intersection(output.splitlines())):
             base["arithmetic_certificate"] = dict(
                 claim=CLAIM, status="conditional-equivalence",
                 hypotheses=formula19.law_names(base["problem"]))
@@ -263,6 +275,8 @@ def whole : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) :=
       exact Probe.absent _ ⟨by {cheap}, z⟩
 """
     if pid == "P0432":
+        from unified.real31 import collapse
+        text += collapse(unfold)
         text += f"""  | ortopia_try 450000 =>
     apply Finding.different
     intro h
@@ -325,14 +339,26 @@ theorem verifiedPilot : ∀ p, PlanGraph.Equivalent
 """
                     output=basis.rows.run_lean(compiler,work,["--stdin"],bound)
                     basis.rows.audit(output,["verifiedPilot"])
+                base["judge_sha256"] = sha256(bound.encode()).hexdigest()
+                base["judge_log_sha256"] = sha256(output.encode()).hexdigest()
                 base.update(proof_route="checked-pilot", effective_check={"fixed":{
                     "status":"equivalent", "theorems":["verifiedPilot"],
                     "source_sha256":sha256(bound.encode()).hexdigest()}})
                 return "equivalent"
             except (ValueError,TimeoutExpired):
                 pass
-        return _check(compiler, work, _pilot_text(pid, aligned), base,
-                      original=lambda: _pilot_text(pid, aligned, supplemental=False))
+        verdict = _check(compiler, work, _pilot_text(pid, aligned), base,
+                         original=lambda: _pilot_text(pid, aligned, supplemental=False))
+        from unified.real31 import inspect_domains
+        inspect_domains(pid, compiler, work, aligned, verdict, base)
+        # The operator dictionary is part of the strict quantifier over p.
+        # Keep a real-arithmetic certificate independent of this refutation.
+        operator = base.get("nonarithmetic_counterexample", {})
+        if verdict == "unknown" and operator.get("status") == "different":
+            base["strict_check"] = operator
+            base["certificate"] = "refutation-of-whole-equivalence"
+            return "different"
+        return verdict
     with TemporaryDirectory(prefix="graph-pilot-") as tmp:
         path = Path(tmp) / "candidate.json"
         path.write_bytes(data)
@@ -501,6 +527,9 @@ private theorem graphIndicator01 (P : Prop) [Decidable P] :
 def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) := by
   classical
   first"""]
+    if supplemental and pid == "P0353":
+        from unified import rail_gap31
+        src.append(rail_gap31.branch(profile, rows))
     if profile.witnesses:
         p = profile.witnesses[0][0]
         src.extend(["  | ortopia_try 50000 =>", "    apply Finding.different", "    intro h",
@@ -553,6 +582,10 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
         finite_laws = ("graphCell, graphForallCell, graphForallIndex, graphForallTrue, "
                        "eq_self, neg_mul, graphIndicator01, ge_iff_le, forall_and, imp_and")
         src.append(f"        | ortopia_try 620000 => (simp only [{expanded}, {finite_laws}, {algebra}] <;> ({finish}))")
+        if isobj:
+            # A constant branch can hide a polynomial identity. Normalize the
+            # condition before ring, after all branch-specific guards passed.
+            src.append(f"        | ortopia_try 300000 => (norm_num [{expanded}] <;> ring)")
         if not isobj:
             # Keep index order immaterial: apply quantified facts to the
             # target's local coordinates rather than permuting binder trees.
@@ -627,6 +660,8 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
         src += ["  onCoordinates"]
     if supplemental and pid == "P0347":
         src.append(formula19.diagonal())
+        from . import real31
+        src.append(real31.robot_cost(sub_defs))
     if supplemental and pid == "P0353" and not profile.coordinate_certificate:
         src.append((Path(__file__).parent / "reformulation" / "TrainPair.lean").read_text(encoding="utf8"))
         # Repeat the terminal-station witness with all value obligations
@@ -723,7 +758,8 @@ def _native(pid, doc, base, lean):
                 if pid == "P0039":
                     prefix = _native_text(profile, rows, pid).split("def onCoordinates :", 1)[0]
                     extra = {}
-                    feasible = prefix + formula19.drone_feasible(profile, rows, guards)
+                    from . import real31
+                    feasible = prefix + real31.drone(profile, rows, guards)
                     try:
                         verdict = _check(compiler, work, feasible, extra)
                     except _CertificateError:
@@ -733,8 +769,25 @@ def _native(pid, doc, base, lean):
                     if verdict == "equivalent":
                         base["feasible_domain_certificate"] = dict(
                             claim=CLAIM, status="equivalent", checks=len(guards), **extra)
+                        base["business_status"] = "equivalent"
+                        base["effective_check"] = {"fixed": dict(
+                            status="equivalent", criterion=CLAIM,
+                            scope="all-reference-instances", theorems=["whole"],
+                            method="both-feasible-domains", arithmetic_guards=len(guards),
+                            source_sha256=extra["judge_sha256"])}
+                        # The graph theorem covers all admissible inputs and
+                        # every feasible lift on either side. Preserve the raw
+                        # arithmetic gate even for infeasible decisions.
+                        return "unknown"
                 return "unknown"
         base["arithmetic_domain"] = {"status":"proved", "checks":len(guards)}
+        if pid == "P0347":
+            from unified import semantic32
+            for name in ("PlanGraph.lean", "GraphTransfer.lean"):
+                basis.compile_module(compiler, work, Path(__file__).with_name(name))
+            interpreted = semantic32.check_ready(pid, work, compiler, None)
+            if interpreted is not None:
+                base["semantic_check"] = interpreted
         from unified import templates
         if any(t["source"]=="Predicates" for t in templates.index().get(pid, ())):
             for n in ("PlanGraph.lean", "GraphTransfer.lean"):
@@ -744,7 +797,9 @@ def _native(pid, doc, base, lean):
             if notes:
                 base["additional_proofs"] = notes
             if receipt is not None:
-                base.update(receipt)
+                check = receipt["effective_check"]["fixed"]
+                base.update(receipt, judge_sha256=check["gate_sha256"],
+                            judge_log_sha256=check["audit_sha256"])
                 return receipt["whole"]
         return _check(compiler, work, _native_text(profile, rows, pid), base,
                       original=lambda: _native_text(profile, rows, pid, supplemental=False))

@@ -80,5 +80,59 @@ theorem effective (p : GParam) (d : GInput p) (x : GPlan p) :
     (submitted p).value d x = (fun _ => (0:ℝ)) :=
   ⟨MakerDeviation.sameMarket d x,rfl,rfl,rfl⟩
 
+namespace Equilibrium31
+open WholeReference
+variable {p : GParam}
+
+/-- The equilibrium requirement compares individual unilateral deviations.
+    There is no objective ranking distinct equilibria in the coupled MPEC. -/
+def joint (d : GInput p) (x : GPlan p) : Prop :=
+  feasibleBlock d x ∧
+  ∀ i y, feasibleBlock d y →
+    (∀ k, k ≠ i → ∀ g, x.production k g = y.production k g) →
+    profit d y i ≤ profit d x i
+
+def solves (d : GInput p) (x : GPlan p) : Prop :=
+  (submitted p).feasible d x ∧
+    ∀ y, (submitted p).feasible d y →
+      ∀ i, (submitted p).value d x i ≤ (submitted p).value d y i
+
+/-- Quantify over all solutions, observations and every manufacturer's profit.
+    For an unknown formulation the obligation that all its feasible points
+    minimize its own objective must be proved again. -/
+theorem solutions (p : GParam) :
+    (gold p).sense = .max ∧ (submitted p).sense = .min ∧
+    ∀ d : GInput p, (gold p).accepts d → ∀ z : GPlan p, ∀ v : GValue p,
+      (PlanGraph.Reachable (gold p) d z v ↔
+        ∃ x, solves d x ∧ (submitted p).observe d x = z ∧
+          profit d ((submitted p).observe d x) = v ∧ joint d z) := by
+  refine ⟨rfl, rfl, ?_⟩
+  intro d hd z v
+  constructor
+  · rintro ⟨x, hx, hp, hv⟩
+    have he := effective p d x
+    change x = z at hp
+    subst z
+    refine ⟨x, ⟨he.1.mp hx, ?_⟩, he.2.1.symm, he.2.2.1.symm.trans hv, hx⟩
+    intro y _ i
+    rw [he.2.2.2, (effective p d y).2.2.2]
+  · rintro ⟨x, h, hp, hv, _⟩
+    have he := effective p d x
+    exact ⟨x, he.1.mpr h.1, he.2.1.trans hp, he.2.2.1.trans hv⟩
+
+theorem bestResponses (p : GParam) (d : GInput p) :
+    ∀ x : GPlan p, solves d x ↔ joint d ((submitted p).observe d x) := by
+  intro x
+  constructor
+  · intro h
+    exact (effective p d x).1.mpr h.1
+  · intro h
+    refine ⟨(effective p d x).1.mp h, ?_⟩
+    intro y _ i
+    rw [(effective p d x).2.2.2, (effective p d y).2.2.2]
+
+end Equilibrium31
 end
 #print axioms effective
+#print axioms Equilibrium31.solutions
+#print axioms Equilibrium31.bestResponses

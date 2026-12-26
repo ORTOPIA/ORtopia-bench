@@ -13,6 +13,10 @@ def prove(pid, work, compiler, module, *, interface="default"):
     # Semantic lifts use a pinned interpretation of the default contract.
     # They must never silently replace an explicitly selected R20 definition.
     if interface == "default":
+        if pid == "P0491":
+            from . import r20_evidence
+
+            notes.extend(r20_evidence.diagnostics_default(pid, work, compiler))
         try:
             with proof_limits.attempt_window(900):
                 semantic = r9.check_ready(pid, work, compiler)
@@ -126,6 +130,8 @@ def capabilities(pid=None):
         typed30,
     )
 
+    from . import gap31, observables31, real31_extra, r20_evidence, scoped31, semantic32, revised32
+
     derived = adapt30.catalog()
     direct = direct30.routes()
     raw_bridges = rebind30.routes()
@@ -159,8 +165,30 @@ def capabilities(pid=None):
     r20ids = r20.supported()
     existing = {"P0431": "whole.business_graph.boundedness", "P0353": "whole.graph_formula"}
     result = {}
+    analytic = {
+        "P0039": "feasible-domain-graph", "P0059": "positive-time-dispatch",
+        "P0347": "delivery-threshold", "P0353": "train-objective",
+        "P0432": "binary-flag-transfer",
+        "P0475": "joint-equilibrium", "P0491": "marked-arrival-renewal",
+        "P0494": "indexed-route-transfer", "P0502": "replacement-counterexample",
+    }
     for key in ids:
+        attempts = gap31.candidate_scopes(key, routes.get(key, [])) if not pid or pid == key else []
+        if key in analytic:
+            attempts.append(analytic[key])
+        if key in scoped31._TRIGGERS:
+            attempts.append("reference-separation")
+        if key in real31_extra.EXTRA:
+            attempts.append("threshold-witness")
+        if key in dims:
+            attempts.append("real-graph")
+        if key in observables31.TESTS:
+            attempts.append("observable-projection")
         a = {
+            "current_probes": sorted(set(attempts)),
+            "interpreted_graph_probe": key in semantic32.supported(),
+            "r20_interpreted_graph_probe": key in revised32._GATES,
+            "r20_current_probe": key in r20_evidence._ROUTES,
             "default": True,
             "derived_rounds": sorted(derived.get(key, {})),
             "derived_lemmas": sum(map(len, derived.get(key, {}).values())),

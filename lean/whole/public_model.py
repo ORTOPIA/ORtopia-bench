@@ -126,6 +126,8 @@ def _dispatch_plan(pid, raw, lean, *, validate_only=False):
     if not validate_only:
         from whole import business_graph
         business_graph.classify(result)
+        from unified import verdict32
+        verdict32.classify(result)
     result.setdefault("scope", "reference-only")
     result.update(criterion="lean-plan-1",
                   strict_result={"equivalent": "correct", "different": "not-passed",
