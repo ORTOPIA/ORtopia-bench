@@ -1,0 +1,22 @@
+{
+  "round": "r23",
+  "problem": "P0510",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search510.noGain",
+      "Search510.profitCap",
+      "Search510.obstruction",
+      "Search510.nilResponse",
+      "Search510.primitiveValues"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "b4620c79447258ecb554878e735a254b952b28dd6e2c73e469c354c94411d966"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "round": "r27",
+  "problem": "P0047",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Cycles47.feasible",
+      "Cycles47.impossible",
+      "Cycles47.separation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "0ad4d3955248f495726c31ec105a316edd3a0abf24417b638f36715b8436d41a"
+  }
+}

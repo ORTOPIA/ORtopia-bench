@@ -1,0 +1,27 @@
+{
+  "round": "r23",
+  "problem": "P0496",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search496.inside",
+      "Search496.second",
+      "Search496.all_prices",
+      "R23Pooling.support",
+      "R23Pooling.inverse",
+      "R23Pooling.atom",
+      "R23Pooling.attained",
+      "R23Pooling.strategic",
+      "R23Pooling.mixed",
+      "R23Pooling.noBuyer"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "3da2ee6773b6f77e0a17473fc37b4e0d2ba1cb8b2eb4c82e019f2070df23318b"
+  }
+}

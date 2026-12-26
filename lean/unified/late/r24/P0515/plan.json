@@ -1,0 +1,32 @@
+{
+  "round": "r24",
+  "problem": "P0515",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search515.balance",
+      "Search515.allSeasons",
+      "Search515.uncappedMean",
+      "Search515.stockout",
+      "Search515.receiptSum",
+      "Search515.roll",
+      "Search515.cashflow",
+      "Search515.EveryPolicy.inventory",
+      "Search515.EveryPolicy.billing",
+      "Search515.EveryPolicy.sameInformation",
+      "Search515.EveryPolicy.everySeason",
+      "Search515.EveryPolicy.stockRange",
+      "Search515.EveryPolicy.validPosts",
+      "Search515.EveryPolicy.centered",
+      "Search515.EveryPolicy.fullPolicies"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "54bcdc47712b38f659335050a018ce994bcfa182bb80166637fdf009ca7f7338"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0189",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "PairAudit.exactGaps",
+      "PairAudit.spread"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "dad829dd87a49963305e2faf8256f214ca213bbcc2b27db212f51f9b2c5d1fc5"
+  }
+}

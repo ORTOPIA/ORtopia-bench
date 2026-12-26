@@ -1,0 +1,23 @@
+{
+  "round": "r22",
+  "problem": "P0446",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "previous",
+      "implement",
+      "argmax",
+      "FareAudit.integrate",
+      "FareAudit.exactLoss",
+      "FareAudit.noUniformPolicy"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "015f6d92014d86cb724f40c08e40d6b8dc909229e37a55cd1c5d7a9fd2d10e6f"
+  }
+}

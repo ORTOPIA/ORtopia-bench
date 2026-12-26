@@ -1,0 +1,26 @@
+{
+  "round": "r21",
+  "problem": "P0497",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "PlanGraph.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "InitialOverflow.witness"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "179f45bc3e438d5f6099c98fa315e42131fd0f775e2d5c2c7830f9e828ea54af",
+    "Submission.lean": "794578f452595e70f89949410c969ff86630c53f063d0480d41611b004d2f6b4",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Search.lean": "f8a83ae51d0c43313d9f87b9583e8bc99128d1b9a9d79e0f2f0c99b28493f43a"
+  }
+}

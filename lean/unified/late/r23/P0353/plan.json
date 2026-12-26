@@ -1,0 +1,19 @@
+{
+  "round": "r23",
+  "problem": "P0353",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "TrainScope.gap",
+      "FreightRows.scopeLoss"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "d97cc31d4e596847df8240308179809b79f8ee16f2ae7ed62e5efe0b9f0f3bc8"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "round": "r26",
+  "problem": "P0455",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Hedge.zeroCapital",
+      "exchange",
+      "Funding.producer",
+      "Funding.limitExactly",
+      "ResponseLoss.unique",
+      "ResponseLoss.eliminateHedge",
+      "ResponseLoss.exactRetailBest",
+      "ResponseLoss.zeroDate",
+      "Funding.leaderOptima",
+      "Funding.upperProfits",
+      "Hedge.replicateEveryLeaf"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "ad32baddd7ab5b02eddc6547f61191c0cc6a5f2e4ff41f5798aa5f0d76d48124"
+  }
+}

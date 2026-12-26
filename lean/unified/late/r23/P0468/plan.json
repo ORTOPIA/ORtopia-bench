@@ -1,0 +1,23 @@
+{
+  "round": "r23",
+  "problem": "P0468",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search468.static",
+      "Search468.pointwise",
+      "Search468.transient",
+      "R23Routing.unpack",
+      "R23Routing.dualBound",
+      "R23Routing.limitFlow"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "11afc18a6db88e900186ed1a2183e276965be34ea5dbbbcfd6c503f4a5568300"
+  }
+}

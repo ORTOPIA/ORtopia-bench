@@ -1,0 +1,25 @@
+{
+  "round": "r23",
+  "problem": "P0513",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search513.firstUnit",
+      "Search513.distinct",
+      "Search513.aggregate",
+      "Search513.benchmark",
+      "Search513.cashPublic",
+      "Search513.cashPaid",
+      "Search513.cashAgent",
+      "Search513.cashMain"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "a08569ccfbcdebee89672e2efd1f7de715a50a508519a09a7b4cd78e75e29ac3"
+  }
+}

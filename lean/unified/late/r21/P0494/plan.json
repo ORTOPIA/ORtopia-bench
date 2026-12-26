@@ -1,0 +1,29 @@
+{
+  "round": "r21",
+  "problem": "P0494",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "PlanGraph.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search494.businessFailure",
+      "Search494.failure"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "11e09e8f6d9e21e26a4f93f9d889fd3f9222c48736d8d0e213a742f15f5b3702",
+    "Submission.lean": "5889c31128490839e4ee4c1d5de0e990b07a7d96310a1144087ed8d451840f9b",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Search.lean": "6d35fe418d173103445770216e8cd22c9c2e98270c7de92bd66f9111e082c7e1"
+  }
+}

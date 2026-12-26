@@ -1,0 +1,25 @@
+{
+  "round": "r23",
+  "problem": "P0505",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search505.positive_histories",
+      "Search505.safe_paths",
+      "Search505.safe_causal",
+      "Search505.same_cost",
+      "Search505.adaptedSafe",
+      "Search505.idleMonotone",
+      "Search505.capacitySafe",
+      "Search505.seedValue"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "1af8eae7da22e6911b945e1424a7c64dff7d8a517213083964cf325870589aeb"
+  }
+}

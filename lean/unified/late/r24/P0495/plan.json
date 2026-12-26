@@ -1,0 +1,49 @@
+{
+  "round": "r24",
+  "problem": "P0495",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search495.rates",
+      "Search495.noDispatch",
+      "Search495.noFrozenContinuation",
+      "Search495.discharge",
+      "Search495.Repair.allFrozenImpossible",
+      "Search495.Repair.infeasible",
+      "Search495.Repair.sameElsewhere",
+      "Search495.Repair.issued",
+      "Search495.Repair.service",
+      "Search495.Repair.restored",
+      "R23Rebalance.conservation",
+      "R23Rebalance.idleNeeded",
+      "R23Rebalance.noFleet",
+      "R23Rebalance.terminal",
+      "Rail24.finish",
+      "Rail24.emitted",
+      "Rail24.assignedOK",
+      "Rail24.nextOK",
+      "Rail24.completeBridge",
+      "Rail24.allPlans",
+      "Rail24.known",
+      "Rail24.information",
+      "Rail24.updateDomain",
+      "Rail24.selecting"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "7f09d3c855c7b506196eda4d8ac7933b6e4486a9bcf676b82686ca12e8d0384c",
+    "Submission.lean": "8cbcd2660d7007f31d350480299d533ad0cb4033c9eae37db7370c13430182d3",
+    "Search.lean": "0a9c5e99bdfeb11130bfc078226627e774b67d2e946181c0c22d357a036c34e0"
+  }
+}

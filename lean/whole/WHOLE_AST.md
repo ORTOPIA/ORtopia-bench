@@ -80,3 +80,10 @@
 常用类型包括 `"Parameter"`、`"Input"`、`"Plan"`、`"Value"`、`"Nat"`、`"Int"`、`"Rat"`、`"Real"`、`"Prop"`、`"Bool"`、`"Unit"`。组合类型包括 `["Fin", 上界表达式]`、`["arrow", 定义域, 值域]`、`["pairType", A, B]`、`["sumType", A, B]`，以及 `["List" 或 "Option" 或 "Finset" 或 "Set" 或 "Multiset", 元素类型]`。依赖函数用 `["piType", 局部名, 参数类型, 返回类型]`，子类型用 `["subtype", 局部名, 基类型, 谓词主体]`，公开命名类型用 `["coordType", 本题类型全名, 参数表达式…]`。完整算子白名单位于 [general_terms.py](general_terms.py)。
 
 接口会拒绝未知运算、超出作用域的变量和 Lean 类型错误。
+
+
+### P0495 的事件记录
+
+原始决策类型为 `"Plan"`，每条历史的第一项为初始快照时，可将 `["recordedDispatch", ["input"], ["raw"]]` 写作第一条约束。同时将 `observe` 设为 `["dispatchOutput", ["raw"]]`。这两个算子配套使用，不接受用户 Lean 源码。仍须提供其余模型约束和目标。
+
+`recordedDispatch` 从给定初始世界开始，检查每一步的时钟、车辆移动、进出站、步行完成、调车和终止条件。事件及转移基于公开的 TransitReplay 原语。其余提交约束仍逐条检查。`dispatchOutput` 仅移除各历史最前面的初始快照，保留其后事件顺序。只有原模型确实包含相应派单与转移机制时才应使用此表示。

@@ -1,0 +1,31 @@
+{
+  "round": "r26",
+  "problem": "P0524",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search524.slack",
+      "Search524.cheaper",
+      "Search524.removeZ",
+      "Search524.initialZero",
+      "Search524.noActivity",
+      "Search524.everyStaff",
+      "Search524.policies",
+      "Search524.pushPay",
+      "Search524.allCosts",
+      "Search524.staffing",
+      "Search524.countBounds26",
+      "Search524.finite26",
+      "Search524.operated26",
+      "Search524.twoLevels26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "c4a47ce2be296f0a1fe4bd728310ab56a6f0fd9d9275a48d6fd1ccea54b22ff1"
+  }
+}

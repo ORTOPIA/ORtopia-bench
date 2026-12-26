@@ -1,0 +1,295 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import PlanGraph
+import GraphTransfer
+import Submission
+set_option linter.unnecessarySeqFocus false
+set_option linter.unreachableTactic false
+set_option autoImplicit false
+set_option linter.unusedVariables false
+noncomputable section
+open Classical
+attribute [local instance] Classical.propDecidable
+set_option maxRecDepth 6400
+def gold (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) := WholeReference.model p
+open WholeReference MeasureTheory
+open scoped BigOperators
+open private WholeReference.consumed WholeReference.admissible WholeReference.remaining WholeReference.changed
+  WholeReference.before WholeReference.after WholeReference.history WholeReference.epoch WholeReference.rate
+  WholeReference.totalRate WholeReference.gain WholeReference.rules WholeReference.average from WholeReference
+set_option maxHeartbeats 1300000
+set_option maxRecDepth 12000
+variable {p : GParam} {n : ℕ}
+abbrev Past (p : GParam) (n : ℕ) := Fin n → Step p
+abbrev View (p : GParam) (n : ℕ) := Past p n × Event p
+abbrev DiscretePast (p : GParam) (n : ℕ) := Fin n → (I p × Bool) × Action p
+abbrev Record (p : GParam) (n : ℕ) := (Fin n → ℝ) × DiscretePast p n × (Fin n → Count p)
+abbrev Current (p : GParam) (n : ℕ) := Record p n × ℝ × (I p × Bool) × Count p
+def tags (h : Past p n) : DiscretePast p n := fun i => ((h i).1.2,(h i).2)
+def people (h : DiscretePast p n) : ℕ → Count p
+  | 0 => fun _ => 0
+  | j+1 => if hj : j < n then
+      WholeReference.remaining (WholeReference.changed (people h j) (h ⟨j,hj⟩).1) (h ⟨j,hj⟩).2
+    else people h j
+def clock (h : Past p n) (k : ℕ) := ∑ i : Fin n, if i.val < k then (h i).1.1 else 0
+def prior (t : Fin n → ℝ) (k : ℕ) := if h : 0 < k ∧ k ≤ n then t ⟨k-1, by omega⟩ else 0
+def packed (h : Past p n) : Record p n :=
+  (fun i => clock h (i.val+1),tags h,fun i => WholeReference.changed (people (tags h) i.val) (h i).1.2)
+def unpacked (u : Record p n) : Past p n :=
+  fun i => ((u.1 i-prior u.1 i.val,(u.2.1 i).1),(u.2.1 i).2)
+def encode (h : View p n) : Current p n :=
+  (packed h.1, clock h.1 n + h.2.1, h.2.2, WholeReference.changed (people (tags h.1) n) h.2.2)
+def decode (u : Current p n) : View p n :=
+  (unpacked u.1,u.2.1-prior u.1.1 n,u.2.2.1)
+
+theorem oldClock (h : Past p n) (k : ℕ) (hk : k ≤ n) :
+    prior (packed h).1 k = clock h k := by
+  cases k with
+  | zero => simp [prior,clock]
+  | succ k => simp [prior,packed,hk]
+theorem nextClock (h : Past p n) (i : Fin n) :
+    clock h (i.val+1) = clock h i.val + (h i).1.1 := by
+  have q : (h i).1.1 = ∑ j : Fin n, if j = i then (h j).1.1 else 0 := by simp
+  unfold clock
+  rw [q, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases e : j = i
+  · subst j; simp
+  have ne : j.val ≠ i.val := fun k => e (Fin.ext k)
+  simp [e,show j.val < i.val + 1 ↔ j.val < i.val by omega]
+@[simp] theorem pastLeft (h : Past p n) : unpacked (packed h) = h := by
+  funext i
+  simp [unpacked,oldClock h _ (le_of_lt i.isLt),show (packed h).1 i = clock h (i.val+1) from rfl,nextClock,tags,show (packed h).2.1 = tags h from rfl]
+@[simp] theorem viewLeft (h : View p n) : decode (encode h) = h := by
+  simp [decode,encode,oldClock]
+
+theorem peopleHistory (ω : Path p) (n k : ℕ) (hk : k ≤ n) :
+    people (tags (WholeReference.history ω n)) k = WholeReference.after ω k := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [people, dif_pos (by omega), ih (by omega),WholeReference.after]
+    rfl
+def viewAt (ω : Path p) (n : ℕ) : View p n := (WholeReference.history ω n,(ω n).1)
+@[simp] theorem realCount (ω : Path p) (n : ℕ) :
+    (encode (viewAt ω n)).2.2.2 = WholeReference.before ω n := by
+  simp [encode,viewAt,peopleHistory,WholeReference.before]
+theorem realClock (ω : Path p) (n : ℕ) :
+    (encode (viewAt ω n)).2.1 = WholeReference.epoch ω n := by
+  simp [encode,viewAt,clock,WholeReference.epoch,WholeReference.history,Finset.sum_range_succ]
+  exact Fin.sum_univ_eq_sum_range (fun k => (ω k).1.1) n
+
+theorem tags_meas : Measurable (@tags p n) :=
+  measurable_pi_iff.mpr fun i => (measurable_pi_apply i).fst.snd.prod_mk (measurable_pi_apply i).snd
+theorem clock_meas (k : ℕ) : Measurable (fun h : Past p n => clock h k) := by
+  unfold clock
+  apply Finset.measurable_sum
+  intro i _
+  by_cases e : i.val < k
+  · simp only [e,if_true]; exact (measurable_pi_apply i).fst.fst
+  · simp only [e,if_false]; exact measurable_const
+
+theorem prior_meas (k : ℕ) : Measurable (fun t : Fin n → ℝ => prior t k) := by
+  unfold prior
+  by_cases e : 0 < k ∧ k ≤ n
+  · simp only [dif_pos e]; exact measurable_pi_apply _
+  · simp only [dif_neg e]; exact measurable_const
+theorem packed_meas : Measurable (@packed p n) := by
+  have m : Measurable (fun q : DiscretePast p n => fun i : Fin n =>
+      WholeReference.changed (people q i.val) (q i).1) := measurable_of_countable _
+  exact (measurable_pi_iff.mpr fun i : Fin n => clock_meas (i.val+1)).prod_mk (tags_meas.prod_mk (m.comp tags_meas))
+theorem unpacked_meas : Measurable (@unpacked p n) := by
+  apply measurable_pi_iff.mpr
+  intro i
+  have m : Measurable (fun u : Record p n => u.2.1 i) := (measurable_pi_apply i).comp measurable_snd.fst
+  exact ((((measurable_pi_apply i).comp measurable_fst).sub ((prior_meas i.val).comp measurable_fst)).prod_mk m.fst).prod_mk m.snd
+theorem encode_meas : Measurable (@encode p n) := by
+  have m : Measurable (fun q : DiscretePast p n × (I p × Bool) =>
+      WholeReference.changed (people q.1 n) q.2) := measurable_of_countable _
+  exact (packed_meas.comp measurable_fst).prod_mk
+    (((clock_meas n |>.comp measurable_fst).add measurable_snd.fst).prod_mk
+      (measurable_snd.snd.prod_mk (m.comp ((tags_meas.comp measurable_fst).prod_mk measurable_snd.snd))))
+theorem decode_meas : Measurable (@decode p n) :=
+  (unpacked_meas.comp measurable_fst).prod_mk
+    ((measurable_snd.fst.sub ((prior_meas n).comp measurable_fst.fst)).prod_mk measurable_snd.snd.fst)
+
+
+def supported (v : Count p) (m : Action p → ℝ) : Prop :=
+  (∀ a, 0 ≤ m a ∧ (0 < m a → WholeReference.admissible v a)) ∧ Summable m ∧ ∑' a, m a = 1
+def zeroMass (p : GParam) : Action p → ℝ := fun a => if a = 0 then 1 else 0
+theorem zeroSupport (v : Count p) : supported v (zeroMass p) := by
+  refine ⟨?_,?_,?_⟩
+  · intro a
+    by_cases e : a = 0
+    · subst a; simp [zeroMass,WholeReference.admissible,WholeReference.consumed]
+    · simp [zeroMass,e]
+  · apply summable_of_ne_finset_zero (s := {0})
+    intros a h; simp [zeroMass,show a ≠ 0 by simpa using h]
+  · simp [zeroMass]
+structure PaperRun (p : GParam) where
+  policy : (n : ℕ) → Current p n → Action p → ℝ
+  law : Measure (Path p)
+def compress (r : PaperRun p) : Run p := ⟨⟨fun n h e => r.policy n (encode (h,e))⟩, r.law⟩
+def consistent (u : Current p n) := (encode (decode u)).2.2.2 = u.2.2.2
+def expand (r : Run p) : PaperRun p :=
+  ⟨fun n u a => if consistent u then r.policy.probability n (decode u).1 (decode u).2 a else zeroMass p a, r.law⟩
+@[simp] theorem policyLeft (r : Run p) (h : View p n) :
+    (expand r).policy n (encode h) = r.policy.probability n h.1 h.2 := by
+  funext a; simp [expand,consistent]
+@[simp] theorem runLeft (r : Run p) : compress (expand r) = r := by
+  cases r with
+  | mk b m =>
+    cases b with
+    | mk f =>
+      have h : (compress (expand (Run.mk (Plan.mk f) m))).policy.probability = f := by
+        funext n a e; exact policyLeft _ (a,e)
+      exact congrArg (fun q => Run.mk (Plan.mk q) m) h
+def fillHistory (h : View p n) : Path p :=
+  fun i => if e : i < n then h.1 ⟨i,e⟩ else (h.2,0)
+theorem fillHistoryView (h : View p n) : viewAt (fillHistory h) n = h := by
+  apply Prod.ext
+  · funext i
+    exact dif_pos i.isLt
+  · simp [viewAt,fillHistory]
+def rawRules (d : GInput p) (r : PaperRun p) : Prop :=
+  IsProbabilityMeasure r.law ∧
+  (∀ n a, Measurable (fun h : Current p n => r.policy n h a)) ∧
+  (∀ n (h : Current p n), supported h.2.2.2 (r.policy n h)) ∧
+  (∀ᵐ ω ∂r.law, (∀ n, 0 < (ω n).1.1 ∧ WholeReference.admissible (encode (viewAt ω n)).2.2.2 (ω n).2) ∧
+     ∀ t : ℝ, ∃ n, t < (encode (viewAt ω n)).2.1) ∧
+  (∀ n (H : Set (Record p n)), MeasurableSet H → ∀ z : ℝ, 0 ≤ z → ∀ tag : I p × Bool,
+    (r.law {ω | packed (WholeReference.history ω n) ∈ H ∧ z < (ω n).1.1 ∧ (ω n).1.2 = tag}).toReal =
+    ∫ ω in {ω | packed (WholeReference.history ω n) ∈ H}, Real.exp (-(WholeReference.totalRate d (WholeReference.after ω n))*z) *
+      WholeReference.rate d (WholeReference.after ω n) tag / WholeReference.totalRate d (WholeReference.after ω n) ∂r.law) ∧
+  (∀ n (H : Set (Current p n)), MeasurableSet H → ∀ a : Action p,
+    (r.law {ω | encode (viewAt ω n) ∈ H ∧ (ω n).2 = a}).toReal =
+    ∫ ω in {ω | encode (viewAt ω n) ∈ H}, r.policy n (encode (viewAt ω n)) a ∂r.law)
+
+
+theorem coherentMeas : MeasurableSet {u : Current p n | consistent u} := by
+  let s : Set (Count p × Count p) := {x | x.1 = x.2}
+  have hs : MeasurableSet s := (Set.to_countable s).measurableSet
+  exact (((encode_meas.comp decode_meas).snd.snd.snd).prod_mk measurable_snd.snd.snd) hs
+
+theorem forward (d : GInput p) (r : Run p) (h : WholeReference.rules d r) : rawRules d (expand r) := by
+  rcases h with ⟨pr,mb,sa,ae,ev,ac⟩
+  refine ⟨pr,?_,?_,?_,?_,?_⟩
+  · intro n a
+    exact Measurable.ite coherentMeas ((mb n a).comp decode_meas) measurable_const
+  · intro n u
+    by_cases e : consistent u
+    · have co := sa n (fillHistory (decode u))
+      have ax : supported (WholeReference.before (fillHistory (decode u)) n)
+        (r.policy.probability n (viewAt (fillHistory (decode u)) n).1 (viewAt (fillHistory (decode u)) n).2) := co
+      rw [← realCount,fillHistoryView,show (encode (decode u)).2.2.2 = u.2.2.2 from e] at ax
+      simpa only [expand,e,if_true] using ax
+    · simpa only [expand,e,if_false] using zeroSupport u.2.2.2
+  · simp only [realCount,realClock]; exact ae
+  · intro n H hm z hz b
+    exact ev n (packed ⁻¹' H) (packed_meas hm) z hz b
+  · intro n H hm a
+    simp only [policyLeft]
+    exact ac n (encode ⁻¹' H) (encode_meas hm) a
+theorem backward (d : GInput p) (r : PaperRun p) (h : rawRules d r) : WholeReference.rules d (compress r) := by
+  rcases h with ⟨pr,mb,sa,ae,ev,ac⟩
+  refine ⟨pr,?_,?_,?_,?_,?_⟩
+  · intro n a; exact (mb n a).comp encode_meas
+  · intro n ω
+    have hs := sa n (encode (viewAt ω n))
+    rw [realCount] at hs
+    exact hs
+  · simp only [realCount,realClock] at ae; exact ae
+  · intro n H hm z hz b
+    have he := ev n (unpacked ⁻¹' H) (unpacked_meas hm) z hz b
+    simp only [Set.mem_preimage,pastLeft] at he
+    exact he
+  · intro n H hm a
+    have he := ac n (decode ⁻¹' H) (decode_meas hm) a
+    simp only [Set.mem_preimage,viewLeft] at he
+    exact he
+
+
+theorem noEmptyDeparture (d : GInput p) (r : Run p) (h : WholeReference.rules d r) :
+    ∀ᵐ ω ∂r.law, ∀ n (i : I p), (ω n).1.2 = (i,false) → 1 ≤ WholeReference.after ω n i := by
+  haveI : IsProbabilityMeasure r.law := h.1
+  apply ae_all_iff.mpr
+  intro n
+  apply ae_all_iff.mpr
+  intro i
+  let H := {h : Past p n | people (tags h) n i = 0}
+  have hm : MeasurableSet H := tags_meas (Set.to_countable {q : DiscretePast p n | people q n i = 0}).measurableSet
+  have obs : Measurable (fun ω : Path p => WholeReference.history ω n) := measurable_pi_iff.mpr fun j => measurable_pi_apply j.val
+  have ev := h.2.2.2.2.1 n H hm 0 le_rfl (i,false)
+  have z : (r.law {ω | WholeReference.history ω n ∈ H ∧ 0 < (ω n).1.1 ∧ (ω n).1.2 = (i,false)}).toReal = 0 := by
+    rw [ev]
+    suffices (∫ ω in {ω | WholeReference.history ω n ∈ H}, Real.exp (-(WholeReference.totalRate d (WholeReference.after ω n))*0) *
+      WholeReference.rate d (WholeReference.after ω n) (i,false) / WholeReference.totalRate d (WholeReference.after ω n) ∂r.law) =
+      ∫ _ω in {ω | WholeReference.history ω n ∈ H}, (0:ℝ) ∂r.law by simpa using this
+    apply integral_congr_ae
+    filter_upwards [ae_restrict_mem (obs hm)] with ω hw
+    have hi : people (tags (WholeReference.history ω n)) n i = 0 := hw
+    rw [peopleHistory ω n n le_rfl] at hi
+    simp [WholeReference.rate,hi]
+  have hn := ((ENNReal.toReal_eq_zero_iff _).mp z).resolve_right (measure_ne_top _ _)
+  filter_upwards [ae_iff.mpr (show r.law {ω | ¬¬(WholeReference.history ω n ∈ H ∧ 0 < (ω n).1.1 ∧ (ω n).1.2 = (i,false))} = 0 by simpa using hn), h.2.2.2.1] with ω hw good
+  intro tag
+  by_contra bad
+  apply hw
+  refine ⟨?_,(good.1 n).1,tag⟩
+  change people (tags (WholeReference.history ω n)) n i = 0
+  rw [peopleHistory ω n n le_rfl]
+  omega
+
+
+def rawAverage (d : GInput p) (r : PaperRun p) (t : ℝ) :=
+  (1/t) * ∫ ω, ∑' n : ℕ,
+      if 0 < (encode (viewAt ω n)).2.1 ∧ (encode (viewAt ω n)).2.1 ≤ t
+        then WholeReference.gain d (ω n).2 else 0 ∂r.law
+def raw (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) where
+  Raw := fun _ => PaperRun p
+  accepts := (gold p).accepts
+  feasible := rawRules
+  observe := fun _ x => (compress x).policy
+  value := fun d x => sSup {v : ℝ | ∀ ε : ℝ, 0 < ε → ∃ t₀ : ℝ, ∀ t : ℝ, t₀ ≤ t → v-ε ≤ rawAverage d x t}
+  sense := .max
+
+theorem exactGain (d : GInput p) (x : PaperRun p) :
+    (raw p).value d x = (gold p).value d (compress x) := by
+  have avg : rawAverage d x = WholeReference.average d (compress x) := by
+    funext t
+    simp only [rawAverage,realClock,WholeReference.average,one_mul,div_eq_mul_inv]
+    exact mul_comm (t⁻¹ : ℝ) _
+  change sSup {v : ℝ | ∀ ε : ℝ, 0 < ε → ∃ t₀ : ℝ, ∀ t : ℝ, t₀ ≤ t → v-ε ≤ rawAverage d x t} = _
+  rw [avg]; rfl
+
+theorem fullClaim (p : GParam) : PlanGraph.Equivalent (gold p) (raw p) := by
+  apply PlanGraph.equivalentOfTransfers
+  · rfl
+  · intro d hd x h
+    refine ⟨expand x,forward d x h,?_,?_⟩
+    · exact congrArg Run.policy (runLeft x)
+    · exact (exactGain d (expand x)).trans (congrArg ((gold p).value d) (runLeft x))
+  · intro d hd x h
+    exact ⟨compress x,backward d x h,rfl,(exactGain d x).symm⟩
+end
+#print axioms encode_meas
+#print axioms decode_meas
+#print axioms forward
+#print axioms backward
+#print axioms exactGain
+#print axioms fullClaim
+#print axioms noEmptyDeparture
+
+#check fullClaim
+
+#check encode_meas
+#check decode_meas
+#check forward
+#check backward
+#check exactGain
+#check fullClaim
+#check noEmptyDeparture

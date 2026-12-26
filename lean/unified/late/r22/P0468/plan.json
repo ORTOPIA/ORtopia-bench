@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0468",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search468.static",
+      "Search468.pointwise",
+      "Search468.transient"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "1258868a5b4b934bd619b17f29902668ec58a332d5e15503ab1a6f964e0f3876"
+  }
+}

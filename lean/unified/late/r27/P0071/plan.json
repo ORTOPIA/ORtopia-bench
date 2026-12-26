@@ -1,0 +1,20 @@
+{
+  "round": "r27",
+  "problem": "P0071",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Reentry71.submitted",
+      "Reentry71.incompatible",
+      "Reentry71.separation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "96a8c4288da70519e0113cfeea505c97e8b268eb133d617d2d02d6b2304f051c"
+  }
+}

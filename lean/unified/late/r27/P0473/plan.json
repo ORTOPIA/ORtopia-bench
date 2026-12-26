@@ -1,0 +1,23 @@
+{
+  "round": "r27",
+  "problem": "P0473",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit473.posY",
+      "Audit473.decreasing",
+      "Audit473.junction",
+      "Audit473.curvature",
+      "Audit473.expected_sales",
+      "Audit473.witness"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "37802b8c77db12285b1082e3ed1f92bd7f6de3082ea418a3351fd28eda1eec57"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "round": "r26",
+  "problem": "P0513",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search513.firstUnit",
+      "Search513.distinct",
+      "Search513.aggregate",
+      "Search513.benchmark",
+      "Search513.cashPublic",
+      "Search513.cashPaid",
+      "Search513.cashAgent",
+      "Search513.cashMain",
+      "Search513.General.flowMeasurable",
+      "Search513.General.expand",
+      "Search513.General.paymentLaw",
+      "Search513.General.allDeviations",
+      "Search513.General.cashSets",
+      "Search513.Representation.atZero",
+      "Search513.Representation.noProgress",
+      "Search513.Representation.zeroFlow",
+      "Search513.Representation.sameBook",
+      "Search513.Representation.canonical",
+      "Search513.Representation.paymentMeasure",
+      "Search513.Representation.sameEconomics",
+      "Search513.Whole.ledger",
+      "Search513.Whole.transfer",
+      "Search513.Whole.feasible",
+      "Search513.Whole.frozen",
+      "Search513.Whole.excludes",
+      "Search513.Whole.separated"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "68fc4b6d3c114b94f6a5aa8545a74c0d5b81b9045807a89d3790693260d25ac8"
+  }
+}

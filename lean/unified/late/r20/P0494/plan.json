@@ -1,0 +1,36 @@
+{
+  "round": "r20",
+  "problem": "P0494",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "hasTwoVisits",
+      "otherLockerMatters"
+    ],
+    "CheckSubmission.lean": [
+      "candidateToReference"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "local",
+  "note": "仅核验指定局部命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "11e09e8f6d9e21e26a4f93f9d889fd3f9222c48736d8d0e213a742f15f5b3702",
+    "Submission.lean": "5889c31128490839e4ee4c1d5de0e990b07a7d96310a1144087ed8d451840f9b",
+    "InterfaceTest.lean": "210110ad8a6f5c7ea5116e02742d33d77e6f0ddff152762d7946bb3dfed924f8",
+    "CheckSubmission.lean": "5c2ae761c253381734684bc576d6551b5ad8930baedf0667a45b0e29f9360c0f",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "a7efe8d61803b11ebaccfb01c5cd604e83f5428c870a5e16fadd762bbf5e2c84"
+  }
+}

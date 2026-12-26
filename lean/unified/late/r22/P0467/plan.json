@@ -1,0 +1,22 @@
+{
+  "round": "r22",
+  "problem": "P0467",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search467.fair_ok",
+      "Search467.idle",
+      "Search467.neutral",
+      "Search467.minimum",
+      "Search467.horizon"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "3e3a029bdc92c1335a06a0f0a3c32f77453ab83bc6d5f35613ee9d0336111af4"
+  }
+}

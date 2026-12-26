@@ -1,0 +1,42 @@
+{
+  "round": "r24",
+  "problem": "P0092",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Rail.loads",
+      "Rail.separation",
+      "Rail.costWitness",
+      "ODEvents.eventCapacity",
+      "Rail.referenceRun",
+      "Rail.adjacent",
+      "Rail.fifoAfter",
+      "Rail.entryConflict",
+      "Rail.atClosure",
+      "Rail.closeAtLast",
+      "Rail.inputGeometry",
+      "Rail.fullDeparture",
+      "Rail.jointRecovery",
+      "Rail.activeTurns",
+      "Archived92.positions",
+      "Archived92.headways",
+      "Archived92.carried",
+      "Archived92.area",
+      "Archived92.exactCost",
+      "Archived92.accepted",
+      "Archived92.impossible",
+      "Archived92.separation",
+      "Archived92.recorded",
+      "Archived92.excludesEveryEncoding",
+      "Archived92.noReformulation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "c9079bdada46aea804b774d25aafd12c2d47a65420d5f5654aa45a66027d57ae"
+  }
+}

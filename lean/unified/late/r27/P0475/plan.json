@@ -1,0 +1,19 @@
+{
+  "round": "r27",
+  "problem": "P0475",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit475.positive_definite",
+      "Audit475.separation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "6502d19b0dddbc36cedffd62863c04aafba43d5deb9d6b0f37475e41fdfa0c9e"
+  }
+}

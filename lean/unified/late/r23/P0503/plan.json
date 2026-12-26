@@ -1,0 +1,26 @@
+{
+  "round": "r23",
+  "problem": "P0503",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search503.deadline",
+      "Search503.reach_bound",
+      "Search503.domination",
+      "Search503.attainable",
+      "Search503.RealTime.below",
+      "Search503.RealTime.order",
+      "Search503.RealTime.zeroAfter",
+      "Search503.RealTime.realize",
+      "Search503.RealTime.realTimeBest"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "dd21bbed26023155e85bd8eb6ed123c54e286180e21085b261ba3a977bb515ca"
+  }
+}

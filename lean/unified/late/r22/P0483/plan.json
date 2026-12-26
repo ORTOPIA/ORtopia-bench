@@ -1,0 +1,35 @@
+{
+  "round": "r22",
+  "problem": "P0483",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "PlanGraph.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search483.allRef",
+      "Search483.candidateBest",
+      "Search483.businessFailure",
+      "Search483.failure",
+      "Fleet483.vehicleSeparation",
+      "Search483.Boundary.sameAdvance",
+      "Search483.Boundary.normalized",
+      "Search483.Boundary.outsideCompletion"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "bf18ec2e613cce212abd8ab9df549fbe798db332188b5d004fd634b8fe0abaf6",
+    "Submission.lean": "d1aa299a3be3591429f52c0296bbdff496b1111f0024649624718aedc0b81d72",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Search.lean": "3021acf42191e7dbd359ba86ce282240ea5f140fb451bea7c757635782e57e5c"
+  }
+}

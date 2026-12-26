@@ -1,0 +1,23 @@
+{
+  "round": "r23",
+  "problem": "P0540",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit540.undiscounted",
+      "Audit540.policyValue",
+      "Audit540.hidden",
+      "Audit540.allPolicies",
+      "Audit540.universal",
+      "Audit540.usesPrefix"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "a20b969739aa819ea72d3d6bd79df6f947ac238bea495bf6315d263de29228f0"
+  }
+}

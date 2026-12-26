@@ -1,0 +1,255 @@
+{
+  "P0495": {
+    "file": "P0495Trace.lean",
+    "status": "forward-transfer",
+    "trace": true,
+    "detail": "去掉首条初始快照后，每条提交可行记录都能回放成参考的合法轨迹。反向覆盖待证。"
+  },
+  "P0513": {
+    "status": "equivalent",
+    "exact": true,
+    "file": "review_P0513.lean"
+  },
+  "P0500": {
+    "status": "conditional-equivalence",
+    "condition": "每个分区的平均人数为正整数，距离公式分母非零，使用题目要求的定义域。",
+    "file": "review_P0500.lean"
+  },
+  "P0509": {
+    "status": "conditional-equivalence",
+    "condition": "Waiting.Laws 中严格前缀的累计净流、等待阈值和长期平均极限的约定。",
+    "file": "review_P0509.lean"
+  },
+  "P0516": {
+    "status": "conditional-equivalence",
+    "condition": "库存由历史得到，遵循初始条件和状态递推。冲击外生且期望满足有限线性及几乎处处相等。对可达历史比较策略。",
+    "file": "review_P0516.lean"
+  },
+  "P0058": {
+    "status": "conditional-equivalence",
+    "condition": "每个组每日都有配额项。余量只在后期定义。",
+    "file": "review_P0058.lean"
+  },
+  "P0514": {
+    "status": "conditional-equivalence",
+    "condition": "按实际销售推进观测历史，库存等于原库存加发货减销售，满概率事件向上封闭。",
+    "file": "review_P0514.lean"
+  },
+  "P0027": {
+    "status": "conditional-equivalence",
+    "condition": "每个行程的起点与终点不同。",
+    "file": "review_P0027.lean"
+  },
+  "P0505": {
+    "status": "conditional-equivalence",
+    "condition": "Slots.Laws 要求原始 Lipschitz 时钟可由导数重建，逐点正质量的极限仅覆盖离散情形。",
+    "file": "review_P0505.lean"
+  },
+  "P0506": {
+    "status": "conditional-equivalence",
+    "condition": "RegularVersion.Laws 要求存在正则版本，且可在零测事件上补全。",
+    "file": "review_P0506.lean"
+  },
+  "P0511": {
+    "status": "conditional-equivalence",
+    "condition": "支付非负、折现流与终止值单调、零流为零，停时前后可拆分常数年金。",
+    "file": "review_P0511.lean"
+  },
+  "P0515": {
+    "status": "conditional-equivalence",
+    "condition": "定价取决于时间和库存，路径库存按实际需求逐期递推，必然事件满概率。",
+    "file": "review_P0515.lean"
+  },
+  "P0519": {
+    "status": "conditional-equivalence",
+    "condition": "订单库存按状态递推，满概率事件向上封闭并对可数交封闭。",
+    "file": "review_P0519.lean"
+  },
+  "P0524": {
+    "status": "conditional-equivalence",
+    "condition": "单个泊松时钟从零开始，联合事件满足满概率运算法则。",
+    "file": "review_P0524.lean"
+  },
+  "P0525": {
+    "status": "conditional-equivalence",
+    "condition": "使用相同初态条件下的联合路径分布，满概率事件在蕴含下封闭。不涉及接口外的策略依赖核。",
+    "file": "review_P0525.lean"
+  },
+  "P0526": {
+    "status": "conditional-equivalence",
+    "condition": "折扣为零且事件时间为正时折现因子为零。正折扣分支无需这个条件。",
+    "file": "review_P0526.lean"
+  },
+  "P0527": {
+    "status": "conditional-equivalence",
+    "condition": "附加原题的期望行驶时间极限存在条件，按等分折线路程上确界计算。可见事件对可数并和零测修正封闭。",
+    "file": "review_P0527.lean"
+  },
+  "P0528": {
+    "status": "conditional-equivalence",
+    "condition": "累计量连续可加，可积矩形区域上可交换积分次序。",
+    "file": "review_P0528.lean"
+  },
+  "P0530": {
+    "status": "conditional-equivalence",
+    "condition": "布朗运动路径右连续，满足反射条件、可测反馈及积分连续性。",
+    "file": "review_P0530.lean"
+  },
+  "P0531": {
+    "status": "conditional-equivalence",
+    "condition": "持有成本的时间积分忽略零时刻单点。",
+    "file": "review_P0531.lean"
+  },
+  "P0533": {
+    "status": "conditional-equivalence",
+    "condition": "边际截断积分和有界测度满足相应积分法则，验证联合截断矩的上界。",
+    "file": "review_P0533.lean"
+  },
+  "P0534": {
+    "status": "conditional-equivalence",
+    "condition": "滤过对补集、并集封闭，随时间单调。",
+    "file": "review_P0534.lean"
+  },
+  "P0023": {
+    "status": "equivalent",
+    "decoder": "Visits.normalize",
+    "detail": "双向证明。仅将未启用的等待时间辅助量归零，保留全部业务决策及目标。",
+    "file": "review_P0023.lean"
+  },
+  "P0034": {
+    "status": "equivalent",
+    "exact": true,
+    "file": "review_P0034.lean"
+  },
+  "P0047": {
+    "status": "forward-transfer",
+    "detail": "按原稿恢复反向行时索引。提交可行解满足参考的全部约束，观察与目标相同。反向仍需排除零需求、零行时的子环。",
+    "file": "review_P0047.lean"
+  },
+  "P0048": {
+    "status": "partial-lemma",
+    "detail": "证明对全部输入与方案总费用一致，无向边可单向存储并无损复原，费用不变。未核验全部割约束。",
+    "file": "review_P0048.lean"
+  },
+  "P0051": {
+    "status": "equivalent",
+    "exact": true,
+    "file": "review_P0051.lean"
+  },
+  "P0055": {
+    "status": "equivalent",
+    "exact": true,
+    "file": "review_P0055.lean"
+  },
+  "P0082": {
+    "status": "conditional-equivalence",
+    "condition": "支撑集满测度，指示积分与概率一对应，标量历史函数可作可测限制和延拓。保留支撑集内所有路径行动。",
+    "file": "review_P0082.lean"
+  },
+  "P0174": {
+    "status": "partial-lemma",
+    "detail": "虚拟起点可置零，终点上确界取到最大值。",
+    "file": "review_P0174.lean"
+  },
+  "P0177": {
+    "status": "forward-transfer",
+    "detail": "所有提交可行方案在参考模型中都可行，保留观察及费用。反向需构造删去重复操作的方案。",
+    "additional": [
+      "forward177"
+    ],
+    "file": "review_P0177.lean"
+  },
+  "P0504": {
+    "status": "forward-transfer",
+    "detail": "在 Queue.Laws 下，任一提交可行方案均满足参考可行性且目标值相等。逆向须处理空队列禁服务。",
+    "condition": "仅积分非负时间，队列空闲指示右侧局部常数且符合积分增长判据。",
+    "file": "review_P0504.lean"
+  },
+  "P0151": {
+    "status": "equivalent",
+    "exact": true,
+    "file": "review_P0151.lean"
+  },
+  "P0507": {
+    "status": "equivalent",
+    "exact": true,
+    "file": "review_P0507.lean"
+  },
+  "P0532": {
+    "status": "equivalent",
+    "exact": true,
+    "file": "review_P0532.lean"
+  },
+  "P0057": {
+    "status": "separated-feasibility",
+    "detail": "初始停机，断点为 1 和 2，燃料上限为零。参考允许沿首段延伸到 0，提交不能插值。",
+    "file": "review_P0057.lean"
+  },
+  "P0013": {
+    "status": "conditional-equivalence",
+    "condition": "储能下限非负，证明全部可行域、观察方案及目标相同。",
+    "additional": [
+      "commonStorage"
+    ],
+    "detail": "参考允许下限为 −1 的输入，此时参考最优利润 1，提交最优利润 0。",
+    "file": "review_P0013.lean"
+  },
+  "P0517": {
+    "status": "conditional-equivalence",
+    "condition": "策略保留全部报价历史。历史仅用过去，连续均匀抽样在依赖过去的阈值上无原子，满概率封闭，期望保有限和且尊重几乎处处相等。",
+    "file": "review_P0517.lean"
+  },
+  "P0490": {
+    "status": "conditional-equivalence",
+    "condition": "在公开的 L=1、两点需求族上，CDF 可测蕴含概率核可测。首期按全零库存解码，仅对非法库存补零点质量。",
+    "file": "review_P0490.lean"
+  },
+  "P0028": {
+    "status": "conditional-equivalence",
+    "condition": "每批时间价值和各路径零等待时的广义费用非负。提交到参考的转移不需要这两个前提。",
+    "file": "review_P0028.lean"
+  },
+  "P0092": {
+    "status": "partial-lemma",
+    "detail": "证明正常全程车的始发限制。示例始发 50 秒、进入封闭段 365 秒、解堵 100 秒，未构造整套可行车队时刻表。",
+    "file": "review_P0092.lean"
+  },
+  "P0154": {
+    "status": "forward-transfer",
+    "detail": "去掉无效坐标的顺序标记，提交的运动、排序、接续、制动约束均满足原式且费用保持。未证明逆向。",
+    "condition": "所有列车边界时刻的差值绝对值不超过 M。",
+    "additional": [
+      "forwardRail"
+    ],
+    "file": "review_P0154.lean"
+  },
+  "P0496": {
+    "status": "partial-lemma",
+    "detail": "证明首期点质量、贝叶斯一致性、降价偏离条件和参考回报表达式，未核验全部续局。",
+    "file": "review_P0496.lean"
+  },
+  "P0529": {
+    "status": "partial-lemma",
+    "detail": "证明周期取模保持需求、双向峰值取得和容量上界、三角窗定义域，未覆盖全部八项成本。",
+    "file": "review_P0529.lean"
+  },
+  "P0080": {
+    "status": "separated-cost",
+    "additional": [
+      "sameAirCost",
+      "emptyAir"
+    ],
+    "detail": "飞机就绪时刻 2 晚于时域终点 1，超出原稿的输入前提。参考最低成本 1，提交 0。所有相同方案计费一致，差异在空路线的可用性。",
+    "file": "review_P0080.lean"
+  },
+  "P0502": {
+    "status": "partial-lemma",
+    "detail": "已证明在一个合法输入上，同一首步调派方案在两边均可行，公开决策相同。未比较跨期约束和目标。",
+    "file": "review_P0502.lean"
+  },
+  "P0512": {
+    "status": "separated-observable",
+    "detail": "公开摘要时钟和到达补偿法则下，开工事件的跳前与跳后状态让同一契约只在一侧可行。未构造完整的连续时间泊松过程。",
+    "file": "review_P0512.lean"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "round": "r24",
+  "problem": "P0510",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search510.noGain",
+      "Search510.profitCap",
+      "Search510.obstruction",
+      "Search510.nilResponse",
+      "Search510.primitiveValues",
+      "Search510.Menus.preference",
+      "Search510.Menus.trueReports",
+      "Search510.Menus.oneOffer",
+      "Search510.Menus.bothMarkets",
+      "Search510.Negative.scaleUpper",
+      "Search510.Negative.unitPV",
+      "Search510.Negative.finiteConstant",
+      "Search510.Negative.constantPV",
+      "Search510.Negative.unitCap",
+      "Search510.Negative.doubleRent",
+      "Search510.Negative.screenCeiling",
+      "Search510.Negative.singleCeiling",
+      "Search510.Negative.pensionU",
+      "Search510.Negative.pensionPi",
+      "Search510.Negative.pensionOk",
+      "Search510.Negative.exactRegimes",
+      "Search510.Negative.impossibleCertificate",
+      "Search510.Negative.retirementOk",
+      "Search510.Negative.offUpper",
+      "Search510.Negative.separationIfMandatory",
+      "Search510.Negative.unchangedIfRetirementsRemain",
+      "Search510.Negative.actualHits",
+      "Search510.Negative.actualHitOptima",
+      "Search510.Negative.unorderedAtCritical",
+      "Search510.Negative.globalConflict",
+      "Search510.Negative.publicRule",
+      "Search510.Negative.allDates",
+      "Search510.Negative.stationaryDynamics",
+      "Search510.Negative.perpetualCredibility"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "4764216d914b000e6bbcf4b4eef436cb62cd23a0e2713ba03674d81514b86701"
+  }
+}

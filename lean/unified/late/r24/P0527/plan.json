@@ -1,0 +1,30 @@
+{
+  "round": "r24",
+  "problem": "P0527",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search527.serviceTime",
+      "Search527.ambiguity",
+      "Search527.fromObservations",
+      "Search527.sameHistory",
+      "Search527.exclusive",
+      "Search527.limitRewrite",
+      "Search527.orderQueue",
+      "Search527.allPredecessors",
+      "Search527.unitMotion",
+      "Search527.process",
+      "Search527.runEquivalence",
+      "Search527.allDecisions",
+      "Search527.allValues"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "8104184cbf769c79bb32e532e54f684c62227ae73889c7dbfe90705cdc5f28d3"
+  }
+}

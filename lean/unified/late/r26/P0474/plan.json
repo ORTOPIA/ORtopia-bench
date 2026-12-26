@@ -1,0 +1,46 @@
+{
+  "round": "r26",
+  "problem": "P0474",
+  "modules": [
+    "SignedIntegral.lean",
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "CheckSubmission.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "CheckSubmission.lean": [
+      "densityIdentity",
+      "sameProfit"
+    ],
+    "Search.lean": [
+      "MenuAudit.pointTest",
+      "MenuAudit.negativeInfinity",
+      "R23Contract.strict",
+      "R23Contract.threshold",
+      "R23Contract.netEq",
+      "R23Contract.allContracts",
+      "R23Contract.boundary",
+      "R23Contract.effortGap",
+      "Menu26.tailNonneg",
+      "Menu26.pointwise",
+      "Menu26.envelopeIntegrable",
+      "Menu26.printedIff",
+      "Menu26.entireMenu"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "SignedIntegral.lean": "3145e4ba947e9ff4ecfa5fba3bb24be8c0a5ca6cb7ab33a780adaf38240a261d",
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "0b2b5f3b25ea337dc57d3d736e1f26294a93d4b30e291b01f43af4adc8211954",
+    "Submission.lean": "dbc318ecc09cf9a80d2ee06dd0534a6d3ad709ce4c70e5d79abd8491e916aedd",
+    "CheckSubmission.lean": "87414eb8fedcaa25e0a34b7ffc32566d7d9262c6960ffd9b7614584f58f5ff73",
+    "Search.lean": "736b419eda763b4b91b9506c852fceec820f0f95dd1c5e412159725e46183793"
+  }
+}

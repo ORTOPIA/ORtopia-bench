@@ -1,0 +1,32 @@
+{
+  "round": "r26",
+  "problem": "P0441",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Subsidy.closureBoundary",
+      "Subsidy.noUniformEncoding",
+      "Subsidy.noFullSale",
+      "GeneralSubsidy.objective",
+      "GeneralSubsidy.noOverpay",
+      "GeneralSubsidy.inverseTail",
+      "GeneralSubsidy.leastQuantity",
+      "Sponsor26.sameControls",
+      "Sponsor26.sponsor",
+      "Sponsor26.bestMean",
+      "Sponsor26.fullPrice",
+      "Sponsor26.contPay",
+      "Sponsor26.coincide",
+      "Sponsor26.responseExists",
+      "Sponsor26.allSubsidies"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "b27b811901a2b11ee628120419e4eb33ffb4a68bc90eb531d508a452e69035e5"
+  }
+}

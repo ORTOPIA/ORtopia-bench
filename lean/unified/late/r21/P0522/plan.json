@@ -1,0 +1,29 @@
+{
+  "round": "r21",
+  "problem": "P0522",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "InterfaceTest.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "allUpperBounds",
+      "leastIsOriginal"
+    ],
+    "Search.lean": [
+      "RegretAudit.noLossFromClipping",
+      "RegretAudit.ambiguity"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "96998887747e9ce2e6dd178c09ac7c60e29a7fcfaece5bfa274a893e1a4492a0",
+    "InterfaceTest.lean": "932192582db8b0fb4e89da6b32152eded3250c63a9c86ce744387ab24e5c81a8",
+    "Search.lean": "652276ac8b2056828535eead420e92294d64b3d9ad5cba04a94a0ce462a9da93"
+  }
+}

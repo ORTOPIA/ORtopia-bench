@@ -123,7 +123,11 @@ def dispatch(pid, raw, lean=None, *, validate_only=False):
 def _dispatch_plan(pid, raw, lean, *, validate_only=False):
     """Use the same proof search for every submission, including resubmissions."""
     result = _dispatch(pid, raw, lean, validate_only=validate_only)
-    result.update(criterion="lean-plan-1", scope="reference-only",
+    if not validate_only:
+        from whole import business_graph
+        business_graph.classify(result)
+    result.setdefault("scope", "reference-only")
+    result.update(criterion="lean-plan-1",
                   strict_result={"equivalent": "correct", "different": "not-passed",
                                  "unknown": "unknown"}.get(result["whole"], "not-graded"))
     return result

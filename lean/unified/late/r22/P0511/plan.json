@@ -1,0 +1,21 @@
+{
+  "round": "r22",
+  "problem": "P0511",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search511.stopsNow",
+      "Search511.globalIC",
+      "Search511.settlement",
+      "Search511.noLocalAtZero"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "006a866c5cfa7ae2a9e8d1841dfdd288f8f3632aafc7f1196eb7d528d2455482"
+  }
+}

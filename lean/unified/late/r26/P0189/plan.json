@@ -1,0 +1,23 @@
+{
+  "round": "r26",
+  "problem": "P0189",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "PairAudit.exactGaps",
+      "PairAudit.spread",
+      "Carrier.exactDispatch",
+      "Depot26.dataOK",
+      "Depot26.planOK",
+      "Depot26.depotSeparation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "d188a5010e98afe46f32cac63f134aa96c16fb117bb5bd7759b52012074f29bc"
+  }
+}

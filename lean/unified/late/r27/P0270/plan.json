@@ -1,0 +1,18 @@
+{
+  "round": "r27",
+  "problem": "P0270",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "P0270Audit.commonSpeedChangesOptimum"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "ae7a1cef725bd0dc13a7a0d097353d948df73216e6359b50544d751740a9fa1a"
+  }
+}

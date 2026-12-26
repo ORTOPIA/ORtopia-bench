@@ -1,0 +1,24 @@
+{
+  "round": "r23",
+  "problem": "P0537",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit537.bothRules",
+      "Audit537.trace",
+      "Audit537.output",
+      "Audit537.first",
+      "Audit537.uniqueRecords",
+      "Audit537.sameBest",
+      "Audit537.charged"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "049849aa53dc655364aa4aa37b3bd4c4e4e68fda2ef99d4a4dc7454a4dfec68c"
+  }
+}

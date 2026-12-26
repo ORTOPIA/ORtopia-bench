@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0496",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search496.inside",
+      "Search496.second",
+      "Search496.all_prices"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "874d74a711079900a72625754d7ee49533270e9cb7139ec7c0e72478e34c916b"
+  }
+}

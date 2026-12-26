@@ -1,0 +1,28 @@
+{
+  "round": "r26",
+  "problem": "P0533",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit533.allCouplings",
+      "Audit533.risk",
+      "Audit533.audit",
+      "Audit533.domination",
+      "Audit533.normContinuous",
+      "Audit533.shiftOrigin",
+      "Audit533.everyLaw",
+      "Audit533.worstRisk",
+      "Audit533.finiteFromTransport",
+      "Audit533.budgetGraph",
+      "Audit533.portfolioGraph"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "cbb0f93b698a733d4dcfb6c1f3ead1ad41ad0233861b173982f9a34b20114b15"
+  }
+}

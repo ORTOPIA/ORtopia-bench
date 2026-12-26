@@ -1,0 +1,35 @@
+{
+  "round": "r20",
+  "problem": "P0480",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "sharedNoise"
+    ],
+    "CheckSubmission.lean": [
+      "insideEnvelope"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "local",
+  "note": "仅核验指定局部命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "60e2b36048e64cb8b82c47a9ddc1c59709a6196707062941898b69045c5cd33f",
+    "Submission.lean": "4d224823474a383f6a32844fd91980139a7c7ba3d18065d5cd3fe89255c0455b",
+    "InterfaceTest.lean": "c1b8656a447f268926263070dcc3f2f5f6c8f03838fb928c49c3310cba43bacb",
+    "CheckSubmission.lean": "21b5e525745469c4c7760f0da214d61304b82d497c67fd55ce9111451ab8c22e",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "a7efe8d61803b11ebaccfb01c5cd604e83f5428c870a5e16fadd762bbf5e2c84"
+  }
+}

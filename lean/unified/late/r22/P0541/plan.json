@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0541",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit541.utilityMeas",
+      "Audit541.mix",
+      "Audit541.infPolicies"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "69cd3c1020911eeabf256038ac69d51461ceeaf5cee5aa86ea500d160ab37131"
+  }
+}

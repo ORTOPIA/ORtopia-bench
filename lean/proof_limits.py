@@ -43,6 +43,21 @@ def expired():
     return end is not None and monotonic() >= end
 
 
+@contextmanager
+def attempt_window(seconds):
+    """Bound one search process without extending the submission deadline."""
+    outer = _deadline.get()
+    if outer is None:
+        # Standalone diagnostics retain any already configured shorter limit.
+        seconds = min(seconds, timeout_seconds())
+    end = monotonic() + seconds
+    token = _deadline.set(min(end, outer) if outer is not None else end)
+    try:
+        yield
+    finally:
+        _deadline.reset(token)
+
+
 def timeout_seconds(override=None):
     """Inside the public evaluator all Lean invocations share the same deadline."""
     end = _deadline.get()

@@ -1,0 +1,21 @@
+{
+  "round": "r22",
+  "problem": "P0505",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search505.positive_histories",
+      "Search505.safe_paths",
+      "Search505.safe_causal",
+      "Search505.same_cost"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "8297af10267556c2966cfbe758751892e67be08434b9038d82ebc3b7b63da10a"
+  }
+}

@@ -1,0 +1,680 @@
+{
+  "P0019": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0047": {
+    "bound": 20,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0059": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0071": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0081": {
+    "bound": 10,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0092": {
+    "bound": 15,
+    "fields": {
+      "earliest": 0,
+      "left": 8,
+      "ninitial": 0,
+      "rate": 0,
+      "right": 9,
+      "start": 0,
+      "total": 1
+    },
+    "rounds": [
+      "r22",
+      "r23",
+      "r24"
+    ]
+  },
+  "P0104": {
+    "bound": 10,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0123": {
+    "bound": 11,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0165": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r26"
+    ]
+  },
+  "P0177": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r26"
+    ]
+  },
+  "P0189": {
+    "bound": 3,
+    "fields": {
+      "activationcost": 1,
+      "capacity": 1,
+      "drivingcost": 1,
+      "flyingcost": 1,
+      "waitingcost": 1
+    },
+    "rounds": [
+      "r22",
+      "r23",
+      "r26"
+    ]
+  },
+  "P0215": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0270": {
+    "bound": 10,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0353": {
+    "bound": 10,
+    "fields": {
+      "cap": 1,
+      "carcap": 0,
+      "cars": 0,
+      "demand": 1,
+      "distance": 0,
+      "due": 7,
+      "fee": 0,
+      "handling": 0,
+      "linkcap": 2,
+      "m": 10,
+      "openfee": 0,
+      "plan": 0,
+      "price": 1,
+      "rate": 0,
+      "ready": 5,
+      "reject": 0,
+      "reservefee": 0,
+      "routedist": 0,
+      "runtime": 0,
+      "speed": 0,
+      "stationcap": 2,
+      "stop": 0,
+      "waitrate": 0
+    },
+    "rounds": [
+      "r22",
+      "r23",
+      "r24"
+    ]
+  },
+  "P0440": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r22"
+    ]
+  },
+  "P0441": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r26"
+    ]
+  },
+  "P0444": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r27",
+      "r28"
+    ]
+  },
+  "P0446": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22"
+    ]
+  },
+  "P0447": {
+    "bound": 2,
+    "fields": {
+      "fare": 1,
+      "l": 1,
+      "top": 1
+    },
+    "rounds": [
+      "r28"
+    ]
+  },
+  "P0455": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0456": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r28"
+    ]
+  },
+  "P0458": {
+    "bound": 5,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0460": {
+    "bound": 5,
+    "fields": {},
+    "rounds": [
+      "r22"
+    ]
+  },
+  "P0461": {
+    "bound": 5,
+    "fields": {},
+    "rounds": [
+      "r28"
+    ]
+  },
+  "P0462": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r27",
+      "r28"
+    ]
+  },
+  "P0463": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0464": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0465": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r22"
+    ]
+  },
+  "P0467": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0468": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0473": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0475": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0478": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r20"
+    ]
+  },
+  "P0480": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r21",
+      "r22"
+    ]
+  },
+  "P0483": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r20"
+    ]
+  },
+  "P0485": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22"
+    ]
+  },
+  "P0486": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r21",
+      "r22"
+    ]
+  },
+  "P0487": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r28"
+    ]
+  },
+  "P0490": {
+    "bound": 10,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r25"
+    ]
+  },
+  "P0495": {
+    "bound": 3,
+    "fields": {
+      "beta": 1,
+      "flowcost": 0,
+      "gamma": 1,
+      "gap": 1,
+      "k": 1,
+      "radius": 2,
+      "region": 0,
+      "seats": 1,
+      "theta": 1,
+      "waiting": 0,
+      "warmup": 2
+    },
+    "rounds": [
+      "r20",
+      "r21"
+    ]
+  },
+  "P0496": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0497": {
+    "bound": 3,
+    "fields": {
+      "activate": 1,
+      "capacity": 3,
+      "detour": 3,
+      "early": 0,
+      "emergency": 1,
+      "fraction": 1,
+      "hours": 8,
+      "late": 8,
+      "lower": 3,
+      "maximum": 3,
+      "mean": 1,
+      "mileage": 1,
+      "minimum": 3,
+      "overflowfee": 1,
+      "service": 0,
+      "size": 2,
+      "time": 1,
+      "upper": 3,
+      "wage": 1
+    },
+    "rounds": [
+      "r21"
+    ]
+  },
+  "P0500": {
+    "bound": 5,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0502": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r27"
+    ]
+  },
+  "P0503": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0504": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0505": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r25"
+    ]
+  },
+  "P0506": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22"
+    ]
+  },
+  "P0509": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0510": {
+    "bound": 5,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r25"
+    ]
+  },
+  "P0511": {
+    "bound": 2,
+    "fields": {
+      "cost": 1,
+      "h": 0,
+      "n": 0,
+      "prior": 0,
+      "r": 1,
+      "w": 0
+    },
+    "rounds": [
+      "r22",
+      "r23"
+    ]
+  },
+  "P0513": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0515": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0516": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r21"
+    ]
+  },
+  "P0518": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0519": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0522": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r21",
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0523": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0524": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0525": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0526": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0527": {
+    "bound": 3,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0528": {
+    "bound": 4,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r25"
+    ]
+  },
+  "P0530": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0531": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0533": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r26"
+    ]
+  },
+  "P0537": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0540": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0541": {
+    "bound": 2,
+    "fields": {},
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  }
+}

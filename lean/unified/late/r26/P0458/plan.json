@@ -1,0 +1,32 @@
+{
+  "round": "r26",
+  "problem": "P0458",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Probe.half",
+      "Probe.planning",
+      "Probe.toGold",
+      "Probe.fromGold",
+      "effective",
+      "R14",
+      "Continuation.offPath",
+      "WholePolicy.expandAll",
+      "ArrivalLaw.predicted",
+      "ArrivalLaw.informed",
+      "WholePolicy.combined",
+      "WholePolicy.oneOnlinePolicy",
+      "ArrivalLaw.expectedExecution",
+      "ArrivalLaw.allTies",
+      "ArrivalLaw.diagnosticSplit"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "29e24a18eb716ee3ffdc108b19bbad735a8f22237e3d20372a84c41744948b58"
+  }
+}

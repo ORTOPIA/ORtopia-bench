@@ -1,0 +1,4 @@
+# The proof loader verifies the original bytes of indexed assets.
+*.lean -text
+*.json -text
+*.py text eol=lf

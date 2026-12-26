@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0509",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search509.samePred",
+      "Search509.quote",
+      "Search509.zeroRate"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "b1ee8a711f67278a54c6fd1f7e6f344ac07852aa8431e2fcfb34c2ae2d1c43c4"
+  }
+}

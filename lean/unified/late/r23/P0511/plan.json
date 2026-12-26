@@ -1,0 +1,39 @@
+{
+  "round": "r23",
+  "problem": "P0511",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search511.stopsNow",
+      "Search511.globalIC",
+      "Search511.settlement",
+      "Search511.noLocalAtZero",
+      "Search511.actualRates",
+      "Search511.entryPrice",
+      "Search511.nonnegStop",
+      "Search511.grossCap",
+      "Search511.localCap",
+      "Search511.strictSeparation",
+      "Search511.lawAtTermination",
+      "Search511.residualZero",
+      "Search511.zeroPromises",
+      "Search511.immediateFinite",
+      "Search511.stoppedWitness",
+      "Search511.integrableSeparation",
+      "Search511.observedStoppedLaw",
+      "Search511.globalCap",
+      "Search511.primitiveOptimum",
+      "Search511.submissionStart",
+      "Search511.submissionCap",
+      "Search511.completeAtStop"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "713ac43507d2c359370b7cfdf677c1a275da8d01980e1698e6e29dfd37cb1d83"
+  }
+}

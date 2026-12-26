@@ -1,0 +1,41 @@
+{
+  "round": "r23",
+  "problem": "P0486",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "CheckSubmission.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "CheckSubmission.lean": [
+      "sameExpectedRevenue"
+    ],
+    "Search.lean": [
+      "Observability.noSalesOnlyImplementation",
+      "Observability.bothWindows",
+      "R23Ledger.oneVisit",
+      "R23Ledger.history_valid",
+      "R23Ledger.cashBound",
+      "R23Ledger.profit_bound",
+      "R23Ledger.tail_safe",
+      "R23Ledger.marks",
+      "R23Ledger.positive_finite",
+      "R23Ledger.quoted",
+      "R23Ledger.defined_payoff"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "38e5880f65930101c54c4d01965592fdec76cfc0747fcd536a92904adc4c4a42",
+    "Submission.lean": "86d4c5f8345ca403cffb40718e080ad7d06d452ab885a483cc1d4372cebe9299",
+    "CheckSubmission.lean": "2ed20fc7f1f612af7e0b225339d09aeaa264a3fff6d2b09dd1383d65207591a0",
+    "Search.lean": "1902188883a8deac651a6b5d649a1f3a7a6a21ddf1e0a2e1a77233e8b58d6f80"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0177",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "optimumMap",
+      "effective"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "52adcaadfc7612bc6d2d8afe78fc4212bf66115ea04e7aed158e4bb80508ac9d"
+  }
+}

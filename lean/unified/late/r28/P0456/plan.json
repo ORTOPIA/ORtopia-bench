@@ -1,0 +1,23 @@
+{
+  "round": "r28",
+  "problem": "P0456",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "R28Price.capNonneg",
+      "R28Price.supplierGraph",
+      "R28Price.allShares",
+      "R28Price.priceRange",
+      "R28Price.allPoints",
+      "R28Price.contracts"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "436039ed98bf60b56760a4e80e96db7e8690d9a7e9ed180ce1cbfb0e0d0c6d59"
+  }
+}

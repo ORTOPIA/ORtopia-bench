@@ -1,0 +1,34 @@
+{
+  "round": "r21",
+  "problem": "P0493",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "PlanGraph.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "RingExample.strictTime",
+      "RingExample.legal",
+      "RingExample.minTime",
+      "RingExample.detVal",
+      "RingExample.counterexample",
+      "RingExample.exactBills",
+      "RingExample.optima"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "6bd304048298f4fefed2328fdc19abe5eeefc09294c67a7790b620d6f66bb278",
+    "Submission.lean": "ea62cf506d31194a97a9f6a0775d43abe0a1f42b910460814db6476c5d8b6dd1",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Search.lean": "3bdb0af029104e60fee131e9740f9ed3b4e557d220425487a36da8373729b999"
+  }
+}

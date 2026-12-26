@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -33,16 +34,52 @@ class SearchTests(unittest.TestCase):
         self.assertIsNone(proof_limits.current_phase())
 
     def test_every_trial_requires_an_independent_audit(self):
-        first = "'Trial0.finding' does not depend on any axioms\nPilot.Status.unknown\ntrue\n"
-        second = "'Trial1.finding' does not depend on any axioms\nPilot.Status.different\nfalse\n"
+        first = ("'Trial0.finding' does not depend on any axioms\n"
+                 "'Trial0.admitted' does not depend on any axioms\nPilot.Status.unknown\ntrue\nfalse\n")
+        second = ("'Trial1.finding' does not depend on any axioms\n"
+                  "'Trial1.admitted' does not depend on any axioms\nPilot.Status.different\ntrue\ntrue\n")
         with patch.object(kernel.basis.rows, "run_lean", return_value=first + second):
-            self.assertEqual(kernel._proof_result(None, None, "", 2), ("different", (1, 1), None))
+            self.assertEqual(kernel._proof_result(None, None, "", 2), ("different", (2, 1, 1), None))
         for bad in (second.replace("Trial1", "Trial0"), second.replace("different", "equivalent"),
+                    second.replace("true\ntrue", "true"), second.replace("true\ntrue", "false\ntrue"),
+                    second.replace("Trial1.admitted", "Trial1.extra"),
                     second.replace("does not depend on any axioms", "depends on axioms: [sorryAx]")):
             with patch.object(kernel.basis.rows, "run_lean", return_value=first + bad):
                 status, _, issue = kernel._proof_result(None, None, "", 2)
             self.assertEqual(status, "unknown")
             self.assertTrue(issue.startswith("certificate-audit-error:"))
+
+    def test_local_timeout_does_not_reset_global_deadline(self):
+        now = [0]
+        with patch.object(proof_limits, "monotonic", side_effect=lambda: now[0]):
+            with proof_limits.proof_window():
+                with proof_limits.attempt_window(60):
+                    now[0] = 59
+                    self.assertEqual(proof_limits.timeout_seconds(), 1)
+                    with proof_limits.attempt_window(600):
+                        self.assertEqual(proof_limits.timeout_seconds(), 1)
+                        now[0] = 60
+                        with self.assertRaises(subprocess.TimeoutExpired):
+                            proof_limits.timeout_seconds()
+                self.assertEqual(proof_limits.timeout_seconds(), 3540)
+                now[0] = 3599
+                with proof_limits.attempt_window(600):
+                    self.assertEqual(proof_limits.timeout_seconds(), 1)
+
+    def test_retry_only_accepts_a_new_certificate(self):
+        interface = ("WholeReference", "Nat", "Nat", "Nat", "Nat", {"fixed": "reference p"})
+        model = dict(raw_type="Nat", feasible="True", observe="x", value="x", sense="min")
+        for problem in ("recursion-depth", "attempt-timeout"):
+            outcomes = [("unknown", None, problem), ("different", None, None)]
+            with tempfile.TemporaryDirectory() as path, patch.object(kernel.basis.rows, "run_lean"), \
+                    patch.object(kernel, "_proof_result", side_effect=outcomes) as run:
+                work = Path(path)
+                (work / "WholeReference.lean").write_text("", encoding="utf8")
+                result = kernel._one("P0450", work, None, interface, model)
+            self.assertIn("maxRecDepth", run.call_args_list[1].args[2])
+            self.assertEqual(result["whole"], "different")
+            self.assertEqual(result["additional_counterexamples"]["rules"]["fixed"]["fast_search_issue"],
+                             problem)
 
     def test_failed_batch_is_replayed_individually(self):
         # Reject the entire failed process. Only an independently verified
@@ -50,7 +87,7 @@ class SearchTests(unittest.TestCase):
         interface = ("WholeReference", "Nat", "Nat", "Nat", "Nat", {"fixed": "reference p"})
         model = dict(raw_type="Nat", feasible="True", observe="x", value="x", sense="min")
         outcomes = [("unknown", None, None), ("unknown", None, "proof-search-error: bad trial"),
-                    ("unknown", (1, None), None), ("different", (1, 0), None)]
+                    ("unknown", (1, 0, None), None), ("different", (1, 1, 0), None)]
         with tempfile.TemporaryDirectory() as path, patch.object(kernel, "get_budget", return_value=4), \
                 patch.object(kernel.basis.rows, "run_lean"), \
                 patch.object(kernel, "_proof_result", side_effect=outcomes) as run:
@@ -148,7 +185,7 @@ def submitted (_ : Nat) : ModelJudge.Model Nat Nat Nat where
         trials = "".join(kernel._sample_source(*args, seed, i)
                          for i, seed in enumerate(list(kernel._seeds())[:4]))
         self.assertEqual(kernel._proof_result(LEAN, compiler, prefix + trials + "end\n", 4),
-                         ("unknown", (4, None), None))
+                         ("unknown", (4, 4, None), None))
         # Only a fully admitted input can refute inclusion. In this pair
         # the first trial is excluded by the reference, the second is valid.
         negative = prefix.replace("accepts := fun _ => True", "accepts := fun d => d = 1")
@@ -158,4 +195,4 @@ def submitted (_ : Nat) : ModelJudge.Model Nat Nat Nat where
                              for line in negative.splitlines()) + "\n"
         probes = "".join(kernel._sample_source(*args, (1, i, 1), i) for i in range(2))
         self.assertEqual(kernel._proof_result(LEAN, compiler, negative + probes + "end\n", 2),
-                         ("different", (2, 1), None))
+                         ("different", (2, 1, 1), None))

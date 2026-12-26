@@ -1,0 +1,210 @@
+{
+  "P0490": {
+    "proof": "450426aaef2caebe0a9075591f6291f1a3e2fafc7235af98271ecdbafeefa8b0",
+    "statement": "(p : GParam) : PlanGraph.Equivalent (reference p) (candidate p)",
+    "audit": [
+      "emptyStart",
+      "Pipeline.independent",
+      "Pipeline.acceptsAt",
+      "Pipeline.diracValues",
+      "Pipeline.allLaws",
+      "specialRoot",
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "SelectedModel.lean": "37272ef24263612654d49fddbabd0ea7932bcf59765ae3e23c33b272a3399020",
+      "paper": "852c59df3d70f5c7d3c1faaf4cadaf14334605d236f2388c47ccbfda98da0c04",
+      "reference": "5a9789cfe98922552220566d765a4f1c7ced89f00b5efeee14c0a0183bf6eb02",
+      "statement": "1e0c9fd12af5adc616097efaa14746a36f5f3d35ea07e372e12e26b3f659b939"
+    },
+    "scope": "在途库存按可测订货核比较，覆盖合法提前期、期数、需求和非负初始库存联合律。逐随机种子轨迹不作为比较对象。"
+  },
+  "P0505": {
+    "proof": "044a264714cc25e34e5f56524f7afdbf929403c374d2cf0e72aaf51774189970",
+    "statement": ": ¬ PlanGraph.Equivalent (gold Slots.Counter.par) (submitted Slots.Counter.par)",
+    "audit": [
+      "Slots.Physical.agree",
+      "Slots.Physical.physical",
+      "Slots.Physical.strictGap",
+      "Slots.Counter.accepts",
+      "Slots.Counter.witness",
+      "Slots.Counter.publicGap",
+      "Slots.Law.paths",
+      "Slots.Law.joint",
+      "Slots.Law.costs",
+      "Slots.Law.completed",
+      "Slots.Law.boundary",
+      "Slots.Law.baseline",
+      "effective",
+      "completedLaws",
+      "Slots.rawGap",
+      "Slots.cutoffGap"
+    ],
+    "args": "",
+    "reference": {
+      "paper": "d64b5e1fe375cdc01cc7c05185e0eadc1b08d260bf5e2d0d94d1fd69c58625e6",
+      "reference": "6a3bf7348626cc3b091329f8c8e3c9359480760baf54e39254cc0f2e64469694",
+      "statement": "df16046a6848d78cdc1e1a97f24834ee9585b7493eb6d0f4c26a915f34ca0c19"
+    },
+    "scope": "最小观测历史下逐路径要求人数非负。补全零测集、按几乎处处相同控制比较是另一语义。公开有限接口的反例不能直接推到所有非退化更新过程。"
+  },
+  "P0506": {
+    "proof": "9a8c45272d8f9be37b3b89c87d8b5f816a74dfcc7df4f25c20652ae7d9bc3693",
+    "statement": "(p : GParam) [MeasurableSpace p.Omega] : PlanGraph.Equivalent\n    (interpret p (gold (enlarged p)))\n    (interpret p (output (enlarged p) (completeSpace p)))",
+    "audit": [
+      "RegularVersion.observable",
+      "RegularVersion.independence",
+      "RegularVersion.martingaleTest",
+      "RegularVersion.faithful",
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "496251514e27d0eb0b2340d98a49a95743df70673991c0fd4e0e267637c2b931",
+      "reference": "dc5f11e4b8189e50c1b696ed52842973c82a45f8c87a68840f971c6ba69ab8f5",
+      "statement": "1c3298c592b544e9a3137ee0c6fc0f3251dba1442887acab3b59526caa6695dc"
+    },
+    "scope": "原题允许选择滤过概率空间。零测增广后保留原空间编号和几乎处处相同的累计控制，保持成本、增量独立关系及鞅测试等式。固定未完备空间逐样本同一性不在此结论内。"
+  },
+  "P0514": {
+    "proof": "32351927319399f6b1fb0070cc7d1f6927f13c0b388d761ebf3301ccaa5a60fb",
+    "statement": "(p : GParam) [MeasurableSpace p.Omega] : PlanGraph.Equivalent\n    (interpret p (gold p)) (interpret p (submitted p))",
+    "audit": [
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "60efbcc76891eaae39b1cd9f35bead12f462e6c69d33d5436432bdfc30c5453d",
+      "reference": "40b556c42512d03591859baa461650eb65882ae4d9a30f73458b9267e61740d9",
+      "statement": "294c02ea68f2885309d1bd03fb5a9c6d57b8bcb9c35387e49a5cabdf02478c8b"
+    },
+    "scope": "按发货、截尾销量及可无损读取的历史日志还原库存，证明递推和仓库发货规则的对应。"
+  },
+  "P0519": {
+    "proof": "3df39fe42b04facf48034e708ef0e416c1f51b3b9719547324297f9b7441e010",
+    "statement": "(p : GParam) [MeasurableSpace p.Omega] : PlanGraph.Equivalent\n    (interpret p (gold p)) (interpret p (submitted p))",
+    "audit": [
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "d20baea694a87518b0da9e1ffe2e1cf0d1566bdd4a6f3fe78c19abf77b40e627",
+      "reference": "7ca6858b189bc25cb864e92a773dcf8d4a8ca96931eab8b3e56bad2fa3d2449a",
+      "statement": "daff0aee770b9b57cecb494b5fa4373def60710d1012bc261d9b290e77b01be6"
+    },
+    "scope": "接受任意非负延迟订单流，用状态转移生成库存。目标库存策略仍由双方约束各自判断。"
+  },
+  "P0524": {
+    "proof": "c016e9d17d34418e3a584aa723a2cc3d48d5020ae5a4de347a132837ec31f8e6",
+    "statement": "(p : GParam) [MeasurableSpace p.World] : PlanGraph.Equivalent\n    (interpret p (gold p)) (interpret p (submitted p))",
+    "audit": [
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "eabdcd92c69561a5d8bb418ab42814737581791875b48e049252f46889177b72",
+      "reference": "6fdb4baf7b8a16c5e64dec9777313afc9af5df2d8ab658c26ba1f8ba6b8afe46",
+      "statement": "d9785743ffb2c9f700666ea53dc632a6a49443f326956e6b235aa009154fdbd4"
+    },
+    "scope": "用从零起算的计数增量、勒贝格时间积分和概率一事件，保留独立泊松时钟等共同原语。"
+  },
+  "P0527": {
+    "proof": "ab59b7b2d86c5680d49afb815c71123cfd96661a3bfbcef82a678cdd897c76a8",
+    "statement": "(p : GParam) [MeasurableSpace p.World] :\n    PlanGraph.Equivalent (reference p) (proposal p)",
+    "audit": [
+      "Grid.speedLength",
+      "Grid.travelTime",
+      "Grid.euclidean",
+      "Repairman.arc",
+      "Repairman.driveArc",
+      "Repairman.objective",
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "797c8257c2d0aea659dc70ab1cca7456fb77f6c7a0b02016bdc3b73f96bbe3f2",
+      "reference": "c7c76f578b76357e27c931ab524f634fff0b9a5941b56d15ae0b3f437813bbf3",
+      "statement": "f4aba85cc737aace05c77ec2efc34046b55ad735bc7c4331e37fa756fb74eece"
+    },
+    "scope": "以服务次序、开工时刻和轨迹为公开决策。平均行驶时间有有限极限，期望系统时间允许趋于正无穷。按位移界、路径弧长和速度模积分解释行驶时间。"
+  },
+  "P0528": {
+    "proof": "f1a48637b265ea6a9e073cff32f95c1dc5e8fdddf0cea68ee3abb9aee79be98e",
+    "statement": "(p : GParam) : PlanGraph.Equivalent (paper p) (answer p)",
+    "audit": [
+      "Feeder.publicScope",
+      "Feeder.inputs",
+      "Feeder.referenceFormula",
+      "Feeder.submittedFormula",
+      "Feeder.zeroTimesInfinity",
+      "Feeder.positiveTimesInfinity",
+      "Feeder.laborOrder",
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "1549b70bb9d9d81c6d4db05f06f8d764ea185e214d2a8ed6fd01c065905439d6",
+      "reference": "9411ee850da79478e4bf85ebf9f559e9f5e28b8f423946f0c2273acfc44f6939",
+      "statement": "6d0d5b416a70bd1c49efcd51b38b3000d129a33314215edfea98228be4372560"
+    },
+    "scope": "在乘积测度与连续流量下比较费用和物理约束。费用可取正无穷，积分外零乘无穷按未定义处理。"
+  },
+  "P0530": {
+    "proof": "fef03e04313737fa94b51ed764b905a46f439282e8af5f52eaf5f60d1af51c67",
+    "statement": "(p : GParam) [MeasurableSpace p.World] : PlanGraph.Equivalent\n    (Reflected.interpret p (gold p)) (Reflected.interpret p (submitted p))",
+    "audit": [
+      "Reflected.existsMeasure",
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "37c38256e8541cc82391394f371f35a5bdd5cf04971660015ed97a7b82660717",
+      "reference": "6253265145fbb55bb5276ea98fa35d4369629bb55210bf2971ff2e646e423935",
+      "statement": "30b11e3e0fc2928a6f2b0053958cdf8e5bcbd3c3a982ae3d3f3743f2e2dbc725"
+    },
+    "scope": "状态与调节过程满足适应性。反馈可测有界，反射边界按 Stieltjes 测度解释，包括无限质量下的零值判断。"
+  },
+  "P0531": {
+    "proof": "224b44168c1d895e0aa438e909efdb9b86872faf48f6db3433647a24ecc40efe",
+    "statement": "(p : GParam) : PlanGraph.Equivalent\n    (interpreted (gold p)) (interpreted (submitted p))",
+    "audit": [
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "695576322459bb0d0c62f112448f258692c5fe2f0ed9d1690a41ddb66d681db1",
+      "reference": "a7649b72d9a372c4583cf6020bc6b91dddf459abc36a5d0df2699bbb2650f8ec",
+      "statement": "4e67c7dfe1c1680de80ad21d32e57772521a4db9c7d034ee29fa685590dbcda7"
+    },
+    "scope": "普通持有成本的时间积分不受零时单点影响，保留两向调整在零时发生的跳跃收费。调整积分、驱动过程和期望仍为共享算子。"
+  },
+  "P0533": {
+    "proof": "0f8eb506aa40461c9dd3867ff0c1adce4f294c7b64ad6efb4b1bae94a13f37b3",
+    "statement": "(p : GParam) : PlanGraph.Equivalent\n    (Moments.interpreted (gold p)) (Moments.interpreted (submitted p))",
+    "audit": [
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "03cad594e741fc034964f1e2f6df91fa4e2015fb99b4fc58fa562b2fd811681e",
+      "reference": "55f7b6716373b43b17c9273308f715a0fa163373543e8cda7decf0a36cabd1b7",
+      "statement": "b93ad955ad15128eb256dc0ea27b6a22c52a7c8c9a99976f94a7cfa577a31df1"
+    },
+    "scope": "从有限一阶矩及真实边缘分布推出联合矩约束，不限制分布没有原子。沿用参考模型的耦合表示，未另证最优运输的一般存在定理。"
+  },
+  "P0534": {
+    "proof": "422cc7c6b32ae23a3e76163b602621ef4c067b752c0b13de99be19584e4f906a",
+    "statement": "(p : GParam) : PlanGraph.Equivalent\n    (interpreted (gold p)) (interpreted (submitted p))",
+    "audit": [
+      "effective"
+    ],
+    "args": "p",
+    "reference": {
+      "paper": "3ed525a5289cd9eb2f80642b1bb3c9ddb2324dae0d99107ea260eeaf5788d62d",
+      "reference": "c2db11cbdcd84909f53696ed380be74e9293a588ee50adf2f420404930c8bef9",
+      "statement": "4e4126933f63d541e8722e090f041b5b98f9c2daf960f065052b6ea332713251"
+    },
+    "scope": "从价格、方差、短率的历史生成自然滤过，推导取补、并集及信息递增，核对给定网格联合律下的行权决策和收益。"
+  }
+}

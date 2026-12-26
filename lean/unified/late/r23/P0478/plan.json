@@ -1,0 +1,34 @@
+{
+  "round": "r23",
+  "problem": "P0478",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "PlanGraph.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "RailWitness.terminationOnly",
+      "RailWitness.zeroDenominator",
+      "R23Rail.dynamics",
+      "R23Rail.scenario_test",
+      "R23Rail.all_scores",
+      "R23Rail.run",
+      "R23Rail.full_schedule"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "f5eb51812176fa5be820bab2a8230ea21501a0ddc1c6351230ef8ad76e9f1ecd",
+    "Submission.lean": "3622a6d48b5469ca9c66f41e6fe3b6b3397ae2213ac3e7e241c127cd782cb330",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Search.lean": "43b602460410a20fadba9a85b3aa734f0280b2bda04573abec6477498b061e66"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "round": "r26",
+  "problem": "P0468",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search468.static",
+      "Search468.pointwise",
+      "Search468.transient",
+      "R23Routing.unpack",
+      "R23Routing.dualBound",
+      "R23Routing.limitFlow",
+      "R23Routing.asymptoticBound",
+      "R23Routing.byCompletion",
+      "R23Routing.wholeReturn",
+      "ServiceGraph.noOverlap",
+      "ServiceGraph.countExactly",
+      "ServiceGraph.completedBy",
+      "ServiceGraph.onlyOnce",
+      "ServiceGraph.noExplosion",
+      "ServiceGraph.lineBudget",
+      "ServiceGraph.emptyStart",
+      "ServiceGraph.traceRows",
+      "ServiceGraph.traceMeans",
+      "ServiceGraph.policyGraph",
+      "ServiceGraph.immediate",
+      "ServiceGraph.identicalOperations",
+      "ServiceGraph.adaptiveGraph",
+      "ServiceGraph.revealed",
+      "ServiceGraph.ratio",
+      "ServiceGraph.eachIndex",
+      "ServiceGraph.uniformRate"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "1113a193b25340780d61f17ea632731e4bf8ceae8246af70dc6a405379690bc2"
+  }
+}

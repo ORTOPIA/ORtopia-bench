@@ -1,0 +1,24 @@
+{
+  "round": "r24",
+  "problem": "P0059",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "survival",
+      "jointTail",
+      "noGap",
+      "Calendar.almostSureCensus",
+      "Calendar.escape",
+      "Calendar.finiteEarnings",
+      "Calendar.sameStream"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "6d2ddab95260cf30b4567cae0514f37c1553ad401cb22faf9981bf17b8c66179"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0019",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "recoverUniform",
+      "pointwiseRule"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "f1934b6df98e0f75ab6b36871ddc87449c5ac11841ab2796c69f5cfcdd59a30c"
+  }
+}

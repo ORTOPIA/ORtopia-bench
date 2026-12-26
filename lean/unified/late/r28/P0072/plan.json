@@ -1,0 +1,37 @@
+{
+  "round": "r28",
+  "problem": "P0072",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "InputContract.lean",
+    "Submission.lean",
+    "Rows.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit72.allowedToIndicator",
+      "Audit72.indicatorToPrinted",
+      "Audit72.decisionGraph",
+      "Audit72.bestSchedules",
+      "Audit72.exactDifference",
+      "Audit72.witnessInvalid",
+      "Audit72.slackAtNeeded",
+      "Audit72.bestUnderOperational"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "f6793feb7c7db056bba1f5da888fdcc08a9022e3ec0da753339c3db9b0063715",
+    "WholeReference.lean": "262658109c112e8ffb92186d342cc05fca6010a8c269d0f9ef23ee973132f2a4",
+    "InputContract.lean": "f6cb0d3fa296f489247fd77f2425b35bacb72d5c9a7ed4f806cae276c554bfcd",
+    "Submission.lean": "20824f2003d2d0352bfe73797e7229caaaa464256f13c013d7951febddcb6bb3",
+    "Rows.lean": "6da71629a74a9c3bdf9481a2c6aade4e2f2aa4d92b72e1ac4ea56844832e41ec",
+    "Search.lean": "afc2f1d946079f917311b3b0d775194ef6f82b83c9d0248e8de669d1c158c390"
+  }
+}

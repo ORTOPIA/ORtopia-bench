@@ -1,0 +1,32 @@
+{
+  "round": "r21",
+  "problem": "P0483",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "PlanGraph.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search483.allRef",
+      "Search483.candidateBest",
+      "Search483.businessFailure",
+      "Search483.failure",
+      "Fleet483.vehicleSeparation"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "bf18ec2e613cce212abd8ab9df549fbe798db332188b5d004fd634b8fe0abaf6",
+    "Submission.lean": "d1aa299a3be3591429f52c0296bbdff496b1111f0024649624718aedc0b81d72",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Search.lean": "5ea13b7d2e22bb21727fdd955c6e67b2100ba4c6568356738b91e0de3985c464"
+  }
+}

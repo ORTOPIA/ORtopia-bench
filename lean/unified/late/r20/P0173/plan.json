@@ -1,0 +1,43 @@
+{
+  "round": "r20",
+  "problem": "P0173",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "PlanGraph.lean",
+    "GraphTransfer.lean",
+    "CheckSubmission.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "CheckSubmission.lean": [
+      "gate",
+      "off",
+      "before",
+      "cost",
+      "same",
+      "fullClaim",
+      "R20Graph"
+    ],
+    "Compare.lean": [
+      "Replay.checked"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "graph",
+  "note": "在参考输入域上核验公开决策和目标值的双向对应。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "e33bff003e78743182dd52491ab618ff7d71a3d7edb828c9dc189f3533d93d29",
+    "Submission.lean": "a66cddec86c5a56855d0e92632b016487089f6e513c163619cee0b68112e1623",
+    "InterfaceTest.lean": "dfc4183e159e8749fa3ed088aa2341c4b1c2c2d1d058d81b137f37748ae4b77e",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "GraphTransfer.lean": "8d21e05fa809ebd62d121942539bf94d7d0382fd362474f7c1a45141272b0737",
+    "CheckSubmission.lean": "c9b2123adaddb4f44379c4d9657c26cba5844b586c7c03a99adf0958b4903437",
+    "Compare.lean": "914bb0ed1109d151c30631a235df3110b61edc6a0ada270de6a33ea9ac6a6d92"
+  }
+}

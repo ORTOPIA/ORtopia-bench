@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0530",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit530.fractions",
+      "Audit530.trajectory"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "24d297161b327dc7d05ad3c0b46c9a7f588270cae5782b719f75df319fa69459"
+  }
+}

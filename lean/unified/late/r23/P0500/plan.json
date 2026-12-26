@@ -1,0 +1,24 @@
+{
+  "round": "r23",
+  "problem": "P0500",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search500.beta11",
+      "Search500.beta21",
+      "Search500.one",
+      "Search500.steady",
+      "Search500.Full.rankBridge",
+      "Search500.Full.batchBridge",
+      "Search500.Full.trajectoryBridge"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "239e97ff14aabdc6266fdf558add83dfac43facffa3b34171b3a9281e755bf7b"
+  }
+}

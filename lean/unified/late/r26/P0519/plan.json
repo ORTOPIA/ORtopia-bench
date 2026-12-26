@@ -1,0 +1,36 @@
+{
+  "round": "r26",
+  "problem": "P0519",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search519.forecast",
+      "Search519.arrivalForecast",
+      "Search519.sameRate",
+      "Search519.support",
+      "Search519.stockCongr",
+      "Search519.determined",
+      "Search519.uniqueRate",
+      "Search519.comparison",
+      "Search519.sameProjection",
+      "Search519.sameForecast",
+      "Search519.eliminate",
+      "Search519.allRules",
+      "Search519.bothInfima",
+      "Search519.finiteMean",
+      "Search519.targetFinite",
+      "Search519.padReview",
+      "Search519.observedNN",
+      "Search519.finiteToFull",
+      "Search519.allFinite"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "d599055b30c1d72c80342c0d5d8f4b9012aa7fe8d5aed49f95f2d97ae0aa92b9"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "round": "r26",
+  "problem": "P0537",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit537.bothRules",
+      "Audit537.trace",
+      "Audit537.output",
+      "Audit537.first",
+      "Audit537.uniqueRecords",
+      "Audit537.sameBest",
+      "Audit537.charged",
+      "Audit537.forceStop",
+      "Audit537.safeRun",
+      "Audit537.exactStop",
+      "Audit537.trueHistory",
+      "Audit537.entireExperiment",
+      "Audit537.legalOutput",
+      "Audit537.graph26",
+      "Audit537.outer26",
+      "Audit537.observations26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "2e0ce30b3605aa9d1921545b8fc5e19e362ca671262c305b1bbe1ba52d61dac8"
+  }
+}

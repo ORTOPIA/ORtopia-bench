@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0527",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search527.serviceTime",
+      "Search527.ambiguity"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "e4d0d3b3c4dafad685e7fe54401e6729d51b49113c53afaff99ce4f8fb8e3ce7"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "round": "r22",
+  "problem": "P0465",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search465.quoteValue",
+      "Search465.opposing",
+      "Search465.noOrdering",
+      "Search465.controls",
+      "Search465.oracle",
+      "Search465.pair",
+      "Search465.incompatible",
+      "Search465.separation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "d713c529ca8ebc0dff8e0d37bc58d3de7d9af8a5770e89bd00d5cc1fafbb1326"
+  }
+}

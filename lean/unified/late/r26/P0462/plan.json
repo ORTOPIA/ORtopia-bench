@@ -1,0 +1,37 @@
+{
+  "round": "r26",
+  "problem": "P0462",
+  "modules": [
+    "ModelJudge.lean",
+    "AllocationVariants.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "AllocationWitness.optimalGap",
+      "RecursiveDelivery.agreed",
+      "RecursiveDelivery.planCertificate",
+      "DemandLaw.normalize",
+      "DemandLaw.singletonDemand",
+      "RecursiveDelivery.reconstruct",
+      "RecursiveDelivery.exactRoutePlans",
+      "RecursiveDelivery.supports",
+      "RecursiveDelivery.inferOperations",
+      "RecursiveDelivery.allRoutes"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "AllocationVariants.lean": "35f398fdd9eaae02c4c629d72319e27d0d916344564da31a7c1c40348f8a1d73",
+    "WholeReference.lean": "2d85ecfbfc04127fdd100970c408b442d67f0aa46204809762304c7964ca3a76",
+    "Submission.lean": "6982669c75a8fc22d18c3a8d5883a5350b40ab3bbe70577b7673a030f5219434",
+    "Search.lean": "38d1907b9e0bb4a2484075cd60de52956fbfffc84e2709b1232ced223a04e68e"
+  }
+}

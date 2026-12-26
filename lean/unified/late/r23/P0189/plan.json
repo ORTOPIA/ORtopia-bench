@@ -1,0 +1,20 @@
+{
+  "round": "r23",
+  "problem": "P0189",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "PairAudit.exactGaps",
+      "PairAudit.spread",
+      "Carrier.exactDispatch"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "e6780da76ed9dd608ece0c14a0bdb8f54001203053fa77585e3d4c671ff3ebbc"
+  }
+}

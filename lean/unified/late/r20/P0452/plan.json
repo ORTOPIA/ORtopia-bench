@@ -1,0 +1,50 @@
+{
+  "round": "r20",
+  "problem": "P0452",
+  "modules": [
+    "ModelJudge.lean",
+    "SelectedModel.lean",
+    "WholeReference.lean",
+    "InputContract.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "PlanGraph.lean",
+    "GraphTransfer.lean",
+    "CheckSubmission.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "zeroAndOne"
+    ],
+    "CheckSubmission.lean": [
+      "effective",
+      "Care.strong",
+      "Care.frozen",
+      "CareModes.result",
+      "CareSeparation.mismatch",
+      "CareSeparation.mismatchseparation"
+    ],
+    "Compare.lean": [
+      "Replay.unbranchedMismatch",
+      "Replay.checked"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "adapted",
+  "note": "核验带显式坐标变换的模型。还须确认变换与参考题意一致。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "SelectedModel.lean": "64fb6256f30bc778e2691be2a9e74ee18dc6b45271e82881cac68517dffd3cf4",
+    "WholeReference.lean": "a29a79e5bdb5775b80eb4e34c5403bac93cc38841835385034f506018e65003d",
+    "InputContract.lean": "edffabc7c9d55ae600bbcbba730030f72484736745b808b11a5435b7e5c3c2d5",
+    "Submission.lean": "420602b17c1511d6b56dea80b88348c021a2bf32d8fe2080406dcfdb15bd52ba",
+    "InterfaceTest.lean": "1348711097ee1f13c1326e8a947d0b18b82d4dee7cdb5404fd7b9611a1927a9c",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "GraphTransfer.lean": "8d21e05fa809ebd62d121942539bf94d7d0382fd362474f7c1a45141272b0737",
+    "CheckSubmission.lean": "3b6cefc8e43d0fa95ba4ba88bc28ab20b8eb70a97e09f8d184198e94ba369950",
+    "Compare.lean": "c493fb3a6f9cf1c285cc21894c8cd7fa4a60ad21bc46c0e1caa730ad172c6837"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "round": "r22",
+  "problem": "P0165",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "R15.exactInvestment"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "4bec27f334285ad3b8baf17948d7de5d752f5324f7276fc7e5317b425b3e92fa"
+  }
+}

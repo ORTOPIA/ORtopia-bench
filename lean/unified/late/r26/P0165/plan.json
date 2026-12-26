@@ -1,0 +1,22 @@
+{
+  "round": "r26",
+  "problem": "P0165",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "R15.exactInvestment",
+      "R23Grid.netInvestment",
+      "Mesh26.polygon",
+      "Mesh26.uniqueEncoding",
+      "Mesh26.allMeshes"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "43c5404c3f94a89ae963d4b3e5b00e7f5c429bbe02a9b46a1a5d3b711875dbf5"
+  }
+}

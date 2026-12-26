@@ -1,0 +1,30 @@
+{
+  "round": "r24",
+  "problem": "P0509",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search509.samePred",
+      "Search509.quote",
+      "Search509.zeroRate",
+      "Search509.admission",
+      "Search509.fullAtLimit",
+      "Search509.pays",
+      "Search509.revenueBridge",
+      "Search509.bestBridge",
+      "Search509.sameDuration",
+      "Search509.dynamicsExchange",
+      "Search509.registry",
+      "Search509.allPrices",
+      "Search509.systemOptimum"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "8273c755a5fb071b204a521c462d6f4cebf207a318df7368db66ed8f4db30f92"
+  }
+}

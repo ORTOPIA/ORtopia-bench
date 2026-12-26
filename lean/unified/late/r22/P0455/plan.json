@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0455",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Hedge.zeroCapital",
+      "exchange"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "255880be2491dc27b1547c17d32d49d4fa8c57d89e4852eb353e4780f9054cd6"
+  }
+}

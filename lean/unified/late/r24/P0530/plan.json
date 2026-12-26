@@ -1,0 +1,27 @@
+{
+  "round": "r24",
+  "problem": "P0530",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit530.fractions",
+      "Audit530.trajectory",
+      "Audit530.clipLegal",
+      "Audit530.lawTransfer",
+      "Audit530.noExtraActions",
+      "Audit530.regulator",
+      "Audit530.minimal",
+      "Audit530.inverse",
+      "Audit530.forward",
+      "Audit530.allFeedback"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "66bea347cd2b68380f0a622f0c6a7d7634c0998c3d513f2e33df12620cbfb325"
+  }
+}

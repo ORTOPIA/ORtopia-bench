@@ -1,0 +1,27 @@
+{
+  "round": "r24",
+  "problem": "P0524",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search524.slack",
+      "Search524.cheaper",
+      "Search524.removeZ",
+      "Search524.initialZero",
+      "Search524.noActivity",
+      "Search524.everyStaff",
+      "Search524.policies",
+      "Search524.pushPay",
+      "Search524.allCosts",
+      "Search524.staffing"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "3a502d0651f81faf43699d0a96bf67c99c00ac66d72b7e6108a14ddb8d14fda8"
+  }
+}

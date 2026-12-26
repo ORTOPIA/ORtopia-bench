@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0518",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search518.adaptive",
+      "Search518.realized",
+      "Search518.feedback"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "af710d9dcf4878fc035982998a96d13d013aa89259d7fab78138766c2825a639"
+  }
+}

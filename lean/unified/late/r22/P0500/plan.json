@@ -1,0 +1,21 @@
+{
+  "round": "r22",
+  "problem": "P0500",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search500.beta11",
+      "Search500.beta21",
+      "Search500.one",
+      "Search500.steady"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "a0add1f8cfad282b7770b1b5c958345f7ccb4009b181742a4b480997bed8eb23"
+  }
+}

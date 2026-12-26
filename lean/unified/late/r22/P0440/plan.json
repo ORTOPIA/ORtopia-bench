@@ -1,0 +1,23 @@
+{
+  "round": "r22",
+  "problem": "P0440",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Trade.ifr",
+      "Trade.retail",
+      "Trade.profitSeparation",
+      "Trade.noUniformEncoding",
+      "Trade.survival",
+      "Trade.sales"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "e4f59e40e817ef9b7f856167eaa006d6b6ba1e237210260f24f6ad509eca3451"
+  }
+}

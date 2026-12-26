@@ -1,0 +1,37 @@
+{
+  "round": "r20",
+  "problem": "P0174",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "PlanGraph.lean",
+    "GraphTransfer.lean",
+    "CheckSubmission.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "CheckSubmission.lean": [
+      "R20.graph"
+    ],
+    "Compare.lean": [
+      "Replay.checked"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "adapted",
+  "note": "核验带显式坐标变换的模型。还须确认变换与参考题意一致。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "ac6f08e416031b1ee1df2da67549d2ae898cdceb08b35ecefee79e9e6d5fb543",
+    "Submission.lean": "2e9a23721a75169d8907d9529d4d5af130c62a478c673966e4efa0920fa61221",
+    "InterfaceTest.lean": "6d730145db047d7a5283611ee082aeabb15656c7dc2c7d316f16ab499c3f6e65",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "GraphTransfer.lean": "8d21e05fa809ebd62d121942539bf94d7d0382fd362474f7c1a45141272b0737",
+    "CheckSubmission.lean": "db7bdbbc30f458a9aae7cd59e158d7c07fbcbee67f7e179f3bd98e0f3f5941b3",
+    "Compare.lean": "8967d663822e5d221fba3640a3abe436cc401b07966e3515f56152554cda88ff"
+  }
+}

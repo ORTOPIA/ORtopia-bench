@@ -1,0 +1,42 @@
+{
+  "round": "r20",
+  "problem": "P0502",
+  "modules": [
+    "ModelJudge.lean",
+    "Bellman.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "unitCostDiverges"
+    ],
+    "CheckSubmission.lean": [
+      "trajectory",
+      "allTimes",
+      "allPolicies"
+    ],
+    "Compare.lean": [
+      "Replay.checked"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "strict",
+  "note": "核验完整模型的输入、方案、方向与目标值对应关系。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "Bellman.lean": "520bad24df45bede45e4dd76a5a0d7a0f090c5d958b32e800195cc61bf832040",
+    "WholeReference.lean": "7acf4dc3fccb37a6dcb28b7b493437a7f3cf4725a5a35f43882449ba5bc93052",
+    "Submission.lean": "144eb0c68934aa75221bcea8aad9ad9104e89002d239a3ca129215e154f630a1",
+    "InterfaceTest.lean": "1aebcf4d83c9f42c177a2abd9295420e02c3086d15b08d7664d4af0564f4eefc",
+    "CheckSubmission.lean": "8f6ba05a0f387d4d8f5ac93e4d1867a956cb6a41daf84b74e0c9fb2e0ab34c2c",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "bdd31fa882d045c8e58857d5d09c252de6cecde95296bd59390c1bb4eafcae98"
+  }
+}

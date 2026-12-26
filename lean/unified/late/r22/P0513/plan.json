@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0513",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search513.firstUnit",
+      "Search513.distinct",
+      "Search513.aggregate"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "874c536dc70306268ce57a931a46f07485504899dd2341ef9b6e231e5d57a621"
+  }
+}

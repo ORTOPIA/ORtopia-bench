@@ -1,0 +1,19 @@
+{
+  "round": "r27",
+  "problem": "P0215",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "P0215Audit.changedOptimum",
+      "P0215Audit.reversedOptimum"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "813d68d1fc4324ad372dfdc0d5592c90eb993ae096890128cdc1bd35caa752f3"
+  }
+}

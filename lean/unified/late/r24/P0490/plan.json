@@ -1,0 +1,33 @@
+{
+  "round": "r24",
+  "problem": "P0490",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search490.allowed",
+      "Search490.separate",
+      "Search490.expected_gap",
+      "R23Inventory.exclusive",
+      "R23Inventory.delayed",
+      "R23Inventory.arrival",
+      "R23Inventory.nonanticipating",
+      "R23Inventory.graph_iff",
+      "R23Inventory.same_bill",
+      "Inventory24.meas",
+      "Inventory24.legal_path",
+      "Inventory24.preserve",
+      "Inventory24.optimum",
+      "Split490.measurable_record",
+      "Split490.information",
+      "Split490.independentSlots"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "6937ae5a2f5c06e186354e8c35590f11e6bd1edd4fd125768db54271d19e008d"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "round": "r26",
+  "problem": "P0467",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search467.fair_ok",
+      "Search467.idle",
+      "Search467.neutral",
+      "Search467.minimum",
+      "Search467.horizon",
+      "R23Queues.centered",
+      "R23Queues.singleRegime",
+      "R23Queues.equal_rates",
+      "QueuePolicy.policyValues",
+      "QueuePolicy.noChoiceOfState",
+      "QueuePolicy.sameInfimum",
+      "QueuePolicy.covariance",
+      "QueuePolicy.serviceProduct",
+      "QueuePolicy.allRegimes",
+      "QueuePolicy.allPolicies"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "0b61769cbdd0842c770c1d3ffb9e4b051bfea28849f6011a85d83d3b7faa5c0c"
+  }
+}

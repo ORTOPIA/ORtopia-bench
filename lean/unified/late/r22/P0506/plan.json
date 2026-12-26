@@ -1,0 +1,29 @@
+{
+  "round": "r22",
+  "problem": "P0506",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search506.finite_network_gap",
+      "Search506.projections",
+      "Search506.fast",
+      "Search506.slow",
+      "Search506.forced",
+      "Search506.slow_count",
+      "Search506.separate",
+      "Search506.standardized",
+      "Search506.bracket",
+      "Search506.first_arrival",
+      "Search506.first_service",
+      "Search506.two_point_gap"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "320e8875e6aceaa8009e649619a6f84ae8ddd1c9d5909bd3611e8da74810f2a8"
+  }
+}

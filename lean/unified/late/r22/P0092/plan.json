@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0092",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Rail.loads",
+      "Rail.separation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "42caf930c38c8f13a1ee12c6d6a293b54054b60930c6ddf2532035c693e7f4d9"
+  }
+}

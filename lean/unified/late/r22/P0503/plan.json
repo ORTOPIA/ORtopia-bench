@@ -1,0 +1,21 @@
+{
+  "round": "r22",
+  "problem": "P0503",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search503.deadline",
+      "Search503.reach_bound",
+      "Search503.domination",
+      "Search503.attainable"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "dea3d8de988d8ab013afc1d0d0c21ab8ceed01415d69468098305495a46a2ca3"
+  }
+}

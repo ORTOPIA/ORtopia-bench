@@ -1,0 +1,50 @@
+{
+  "round": "r20",
+  "problem": "P0163",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "InputContract.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "PlanGraph.lean",
+    "GraphTransfer.lean",
+    "CheckSubmission.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "CheckSubmission.lean": [
+      "rawRoundTrip",
+      "routeCut",
+      "telescope",
+      "scheduled",
+      "count",
+      "attained",
+      "maxOk",
+      "labor",
+      "bill",
+      "same",
+      "cost",
+      "fullClaim"
+    ],
+    "Compare.lean": [
+      "Replay.checked"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "graph",
+  "note": "在参考输入域上核验公开决策和目标值的双向对应。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "f48290fa92e640550ceb6702e656d2a6e7edff700a2ae87affe2d754e61dc843",
+    "InputContract.lean": "f6cb0d3fa296f489247fd77f2425b35bacb72d5c9a7ed4f806cae276c554bfcd",
+    "Submission.lean": "9e77a38313ae8c95d5d208c66403b13b2437959a288ca5602d86487e520249e0",
+    "InterfaceTest.lean": "c3b95819da70b216179ae3e28b9bc838c3b0de1655d2c9e8765c3f5e1cb98e22",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "GraphTransfer.lean": "8d21e05fa809ebd62d121942539bf94d7d0382fd362474f7c1a45141272b0737",
+    "CheckSubmission.lean": "5448b96d4eab17631d7db3d4bff0737b2930eba01ad3aebdc9bf8ee205074c3e",
+    "Compare.lean": "8253783a30c7e9f9f72e7d80de62a5ef5b4dd275c2000184591851186b0f5793"
+  }
+}

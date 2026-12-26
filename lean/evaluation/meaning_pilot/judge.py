@@ -280,14 +280,17 @@ def supported_problems():
 def problem_status(pid, folder):
     from whole import basis
     status = basis.readiness(pid, folder, shorthand_problems())
+    # A syntactically valid shorthand needs a registered symbol-to-model
+    # compiler for this problem. The whole-model registry already checks this.
     accepted = list(status["submission_formats"])
-    if status["whole_model_grading"] and "formula-meaning-1" not in accepted:
-        accepted.append("formula-meaning-1")
     return dict(status, accepted_input_formats=accepted, criterion="lean-plan-1", scope="reference-only",
                 input_precheck_scored=False)
 
 
 def validate_shorthand(pid, raw):
+    if pid not in shorthand_problems():
+        return {"stage": "invalid-submission", "problem": pid,
+                "reason": "本题没有简写公式的坐标映射，请使用 whole-model-1。"}
     if pid not in grade.ROWS:
         from whole import submit
         return submit.validate(pid, raw)

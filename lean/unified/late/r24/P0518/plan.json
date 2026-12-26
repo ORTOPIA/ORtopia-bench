@@ -1,0 +1,28 @@
+{
+  "round": "r24",
+  "problem": "P0518",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search518.adaptive",
+      "Search518.realized",
+      "Search518.feedback",
+      "Search518.partition",
+      "Search518.addCash",
+      "Search518.fullPath",
+      "Search518.expectedTotal",
+      "Search518.lawExt",
+      "Search518.sameRevenue",
+      "Search518.environments",
+      "Search518.fixedEnvironment"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "4c227f343b6afea00e0b68bca96aa63b1ab13d88fbc7b6178710a4cb9d5bfa11"
+  }
+}

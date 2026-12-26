@@ -1,0 +1,21 @@
+{
+  "round": "r22",
+  "problem": "P0523",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search523.unique",
+      "Search523.pathCost",
+      "Search523.nonzeroBranch",
+      "Search523.zeroBranch"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "fc15f00015258c776cba7dbf8e2cae701126939c72beedbe71dc5b7ee6b099b4"
+  }
+}

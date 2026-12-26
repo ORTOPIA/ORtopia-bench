@@ -1,0 +1,35 @@
+{
+  "round": "r20",
+  "problem": "P0478",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "noFastOffset"
+    ],
+    "CheckSubmission.lean": [
+      "scenarioCosts",
+      "generalReset",
+      "stateEq"
+    ]
+  },
+  "inputs": [],
+  "criterion": "local",
+  "note": "仅核验指定局部命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "f5eb51812176fa5be820bab2a8230ea21501a0ddc1c6351230ef8ad76e9f1ecd",
+    "Submission.lean": "3622a6d48b5469ca9c66f41e6fe3b6b3397ae2213ac3e7e241c127cd782cb330",
+    "InterfaceTest.lean": "40b0f50ca95b3bbbecd5b80e5ac1368acc1f28cd63060152c07b59f21745e21a",
+    "CheckSubmission.lean": "74c67dd01f1ba02a8db40bb93a30a15ee96bc0ad98bf8f017f3eceebaaf301dc",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "5f1d2ecc9115d82d73fbae390372eaeb8f6d97a555a248e2ead285a97f966e79"
+  }
+}

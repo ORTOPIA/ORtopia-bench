@@ -1,0 +1,24 @@
+{
+  "round": "r23",
+  "problem": "P0515",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search515.balance",
+      "Search515.allSeasons",
+      "Search515.uncappedMean",
+      "Search515.stockout",
+      "Search515.receiptSum",
+      "Search515.roll",
+      "Search515.cashflow"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "8786741e5b6fe3cbf933d3d975f74c7f115c30d40ac583053363d3c3b65bf235"
+  }
+}

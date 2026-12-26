@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0441",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Subsidy.closureBoundary",
+      "Subsidy.noUniformEncoding",
+      "Subsidy.noFullSale"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "06bbdcce3c1c448c0ff744d576494437216b18ef411cf937ec927457075304c5"
+  }
+}

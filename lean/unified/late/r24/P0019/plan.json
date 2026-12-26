@@ -1,0 +1,23 @@
+{
+  "round": "r24",
+  "problem": "P0019",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "recoverUniform",
+      "pointwiseRule",
+      "JointRecommendation.acceptsTape",
+      "JointRecommendation.commonOptimum",
+      "JointRecommendation.commonHistory",
+      "JointRecommendation.fullStream"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "322f43833f0142b00137ebfd752cd226ffd45054733ecb23de80001239b7f040"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "P0019": {
+    "names": [
+      "ViaP0019.recoverUniform",
+      "ViaP0019.pointwiseRule",
+      "ViaP0019.JointRecommendation.acceptsTape",
+      "ViaP0019.JointRecommendation.commonOptimum",
+      "ViaP0019.JointRecommendation.commonHistory",
+      "ViaP0019.JointRecommendation.fullStream",
+      "ViaP0019.JointRecommendation.exactEpoch",
+      "ViaP0019.JointRecommendation.allRecommendations",
+      "ViaP0019.original",
+      "ViaP0019.transport",
+      "ViaP0019.throughPaper"
+    ],
+    "sha256": "caaa9f50eb50114319e107bb0ad5568e49c22efd58b1a821f21ad992911069c1",
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0059": {
+    "names": [
+      "ViaP0059.survival",
+      "ViaP0059.jointTail",
+      "ViaP0059.noGap",
+      "ViaP0059.Calendar.almostSureCensus",
+      "ViaP0059.Calendar.escape",
+      "ViaP0059.Calendar.finiteEarnings",
+      "ViaP0059.Calendar.sameStream",
+      "ViaP0059.Calendar.independentSilence",
+      "ViaP0059.Calendar.fullCalendar",
+      "ViaP0059.original",
+      "ViaP0059.transport",
+      "ViaP0059.throughPaper"
+    ],
+    "sha256": "244090e005ff374eef203146e027bfd7db5b5ea140f9ec909c3a3803d7ae90a5",
+    "rounds": [
+      "r22",
+      "r23",
+      "r24",
+      "r26"
+    ]
+  },
+  "P0165": {
+    "names": [
+      "ViaP0165.R15.exactInvestment",
+      "ViaP0165.R23Grid.netInvestment",
+      "ViaP0165.Mesh26.polygon",
+      "ViaP0165.Mesh26.uniqueEncoding",
+      "ViaP0165.Mesh26.allMeshes",
+      "ViaP0165.original",
+      "ViaP0165.transport",
+      "ViaP0165.throughPaper"
+    ],
+    "sha256": "10d534aada059629e5c797a35eb9d4bb922d4666cc71def7738a96cce9243f7e",
+    "rounds": [
+      "r22",
+      "r23",
+      "r26"
+    ]
+  }
+}

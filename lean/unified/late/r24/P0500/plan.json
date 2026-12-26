@@ -1,0 +1,28 @@
+{
+  "round": "r24",
+  "problem": "P0500",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search500.beta11",
+      "Search500.beta21",
+      "Search500.one",
+      "Search500.steady",
+      "Search500.Full.rankBridge",
+      "Search500.Full.batchBridge",
+      "Search500.Full.trajectoryBridge",
+      "Search500.Full.constantStock",
+      "Search500.Full.control_graph",
+      "Search500.Full.stockIntegral",
+      "Search500.Full.all_controls"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "1c5e0e91fa38a6af0dd49c3add1b000ee4e42043c6a01e82c06f446de77fe65d"
+  }
+}

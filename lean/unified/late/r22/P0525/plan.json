@@ -1,0 +1,22 @@
+{
+  "round": "r22",
+  "problem": "P0525",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search525.marginals",
+      "Search525.invariant",
+      "Search525.allStates",
+      "Search525.approach",
+      "Search525.unattained"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "c992c57d5855952f226ef9eb0e31d65a80581ae4e47a2e9ce680a746413f5096"
+  }
+}

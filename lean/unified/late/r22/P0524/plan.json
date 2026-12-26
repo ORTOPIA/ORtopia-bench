@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0524",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search524.slack",
+      "Search524.cheaper"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "3a5f71d5782fd4664e5db0eaebf8826ee7acd5fada84d5a4d31b3302d748108d"
+  }
+}

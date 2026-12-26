@@ -1,0 +1,25 @@
+{
+  "round": "r23",
+  "problem": "P0467",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search467.fair_ok",
+      "Search467.idle",
+      "Search467.neutral",
+      "Search467.minimum",
+      "Search467.horizon",
+      "R23Queues.centered",
+      "R23Queues.singleRegime",
+      "R23Queues.equal_rates"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "c2381b0c25ab1cd1cb0c9890138d9b144e355b8c2c74330ee07c3e1bb9c8a0f9"
+  }
+}

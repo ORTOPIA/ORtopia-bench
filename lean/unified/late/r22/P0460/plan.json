@@ -1,0 +1,28 @@
+{
+  "round": "r22",
+  "problem": "P0460",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Freight.gain_eq",
+      "Freight.rows",
+      "Freight.solution",
+      "Freight.dominates",
+      "effective",
+      "optimalOperational",
+      "Manifest.universalUpper",
+      "Manifest.fivePallets",
+      "FiveManifests.full",
+      "FiveManifests.unique",
+      "FiveManifests.dispatchLoss"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "d5bcf3972c5fcde3982c96553e770fafd28e2f2a18e93f7dc94d8328748e3fff"
+  }
+}

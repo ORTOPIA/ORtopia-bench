@@ -1,0 +1,26 @@
+{
+  "round": "r23",
+  "problem": "P0528",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit528.zeroDivergent",
+      "Audit528.defined",
+      "Audit528.graph",
+      "Audit528.minimumCost",
+      "Audit528.edge",
+      "Audit528.outside",
+      "Audit528.twoTariffs",
+      "Audit528.extendsSame",
+      "Audit528.completeDesignGraph"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "4c56f23692a76b2c570607a4dcbb5c5af2a86f6f74ee6c1e7614119cd4b9ecf3"
+  }
+}

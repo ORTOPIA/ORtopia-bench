@@ -1,0 +1,19 @@
+{
+  "round": "r22",
+  "problem": "P0463",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search463.bounds",
+      "Search463.sensitivity"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "74f348de9a5fabe5551ffd868dbf96ed070bffce2c60467bb29f77285a573296"
+  }
+}

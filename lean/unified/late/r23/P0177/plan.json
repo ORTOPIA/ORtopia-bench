@@ -1,0 +1,20 @@
+{
+  "round": "r23",
+  "problem": "P0177",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "optimumMap",
+      "effective",
+      "ArbitraryCoordinates.allDimensions"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "1f2bd3b33e80cbba849c09e467d923f15ee568db5048961c9017a51dc634e1cd"
+  }
+}

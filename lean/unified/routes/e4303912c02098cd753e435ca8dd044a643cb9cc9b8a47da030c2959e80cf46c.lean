@@ -1,0 +1,18 @@
+import Proof
+import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.BigOperators.Fin
+set_option autoImplicit false
+noncomputable section
+namespace R17
+open WholeReference
+-- Domain test only. An admissible input to the old comparator need
+-- not be a valid interpretation of the original problem's primitives.
+abbrev p : Parameter := ⟨1, Unit, ℝ⟩
+def d : Input p := ⟨fun _ => 0,fun _ => 1,fun _ => 0,fun _ => 1,
+    fun _ => 1,fun _ => 1,0,1,fun _ => True,fun _ _ _ _ _ _ => 0,fun _ => 0,fun _ => 0⟩
+theorem result : (model p).accepts d ∧ (d.expect (fun _ => 1) = 0) := by
+  norm_num [model,p,d,Fin.sum_univ_one,Fin.forall_fin_one,Fin.exists_fin_one]
+#print axioms R17.result
+#check R17.result
+end R17
+end

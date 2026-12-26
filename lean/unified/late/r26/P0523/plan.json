@@ -1,0 +1,39 @@
+{
+  "round": "r26",
+  "problem": "P0523",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search523.unique",
+      "Search523.pathCost",
+      "Search523.nonzeroBranch",
+      "Search523.zeroBranch",
+      "Search523.jumpBounds",
+      "Search523.noExplosion",
+      "Search523.finiteInventory",
+      "Search523.sign",
+      "Search523.allBands",
+      "Search523.values39",
+      "Search523.postInterior",
+      "Search523.actualReset",
+      "Search523.between",
+      "Search523.inventorySafe",
+      "Search523.simultaneousSafety",
+      "Search523.observable",
+      "Search523.controlsAndValues",
+      "Search523.bothCriteria",
+      "Search523.constrainedOptima",
+      "Search523.averageGraph26",
+      "Search523.optimum26",
+      "Search523.closed26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "4b54bb553c6735be1817e1032f4ae42dcebc97e92f4425c363149a0ab102926a"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "round": "r21",
+  "problem": "P0516",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "BenchmarkWitness.curveRange",
+      "BenchmarkWitness.implementable",
+      "BenchmarkWitness.firstAction",
+      "BenchmarkWitness.analyticInputs",
+      "BenchmarkWitness.dataChecks",
+      "BenchmarkWitness.counter",
+      "BenchmarkWitness.noManuscriptBenchmark"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "c1b8cdceb7846da736320b4f0a0f6ed7b0262aae70e4d2d24d858da71c9d391b"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "round": "r24",
+  "problem": "P0463",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search463.bounds",
+      "Search463.sensitivity",
+      "TreeAudit.exactBound",
+      "TreeAudit.supplyBoundary",
+      "TreeAudit.binaryPlan",
+      "TreeAudit.oneStop",
+      "TreeAudit.weightedPass",
+      "TreeAudit.demandMass",
+      "TreeAudit.boundary",
+      "TreeAudit.customerIndex",
+      "TreeAudit.catalogueExact",
+      "TreeAudit.completeMaster"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "dc823a2c0b799dcc14a4adf7a75c34a31e40073d0abac72633d763684d921661"
+  }
+}

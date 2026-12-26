@@ -1,0 +1,26 @@
+{
+  "round": "r28",
+  "problem": "P0487",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit487.allRules",
+      "Audit487.actual",
+      "Audit487.account",
+      "Audit487.everyPath",
+      "Audit487.backup",
+      "Audit487.finalPeriod",
+      "Audit487.reward",
+      "Audit487.optimum",
+      "Audit487.omission"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "ff555f707b6034685d6cbb32cb500f360eeca2153c20327bde029fe9cc173e38"
+  }
+}

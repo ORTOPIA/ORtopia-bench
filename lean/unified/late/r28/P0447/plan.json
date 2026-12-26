@@ -1,0 +1,28 @@
+{
+  "round": "r28",
+  "problem": "P0447",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "R28Fare.retained",
+      "R28Fare.empty",
+      "R28Fare.enumeration",
+      "R28Fare.corner",
+      "R28Fare.endpoints",
+      "R28Fare.expectation",
+      "R28Fare.step",
+      "R28Fare.bounds",
+      "R28Fare.allSchedules",
+      "R28Fare.uniqueIncome",
+      "R28Fare.missingCornerMatters"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "dab51e28257c555140beaa24015d6ce7bb8a575d1ed6a8375b8a3fdd4effe527"
+  }
+}

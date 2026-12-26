@@ -1,0 +1,29 @@
+{
+  "round": "r22",
+  "problem": "P0485",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search485.derivatives",
+      "Search485.regularity",
+      "Search485.decreasing",
+      "Search485.separation",
+      "Search485.manuscript_calibration",
+      "Search485.pinned",
+      "Search485.line_curvature",
+      "Search485.inverse_regular",
+      "Search485.prices",
+      "Search485.ordered",
+      "Search485.constant_value",
+      "Search485.no_repricing"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "fcf2bc83bab6794d3bdcd65fcc22b9cf9bc372016040f73575de18482b372866"
+  }
+}

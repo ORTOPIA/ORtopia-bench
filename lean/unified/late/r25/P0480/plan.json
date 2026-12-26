@@ -1,0 +1,41 @@
+{
+  "round": "r25",
+  "problem": "P0480",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "BoxStudy.bothCover",
+      "BoxStudy.tight",
+      "BoxStudy.looseBoundary",
+      "R23Projection.inBox",
+      "R23Projection.endpoints",
+      "R23Projection.allStages",
+      "R23Projection.generated",
+      "Envelope24.boxBounds",
+      "Envelope24.encloses",
+      "Envelope24.objective_preserving",
+      "Initial480.recursionBase",
+      "Initial480.exactImage",
+      "Initial480.retainedCoordinates",
+      "Initial480.consistentIff",
+      "Initial480.uniqueConsistent",
+      "Initial480.physicalRowsAlone"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "60e2b36048e64cb8b82c47a9ddc1c59709a6196707062941898b69045c5cd33f",
+    "Submission.lean": "4d224823474a383f6a32844fd91980139a7c7ba3d18065d5cd3fe89255c0455b",
+    "Search.lean": "75b1eebeff9e03f3dc7bb0e2f7cfdec0439c017479636c6f62ea276b852ce336"
+  }
+}

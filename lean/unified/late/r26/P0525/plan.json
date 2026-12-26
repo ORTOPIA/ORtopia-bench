@@ -1,0 +1,35 @@
+{
+  "round": "r26",
+  "problem": "P0525",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search525.marginals",
+      "Search525.invariant",
+      "Search525.allStates",
+      "Search525.approach",
+      "Search525.unattained",
+      "Search525.nonempty",
+      "Search525.unrestricted",
+      "Search525.allCosts",
+      "Search525.optimalChoices",
+      "Search525.everyVoyage",
+      "Search525.actionEquivalence",
+      "Search525.reachable",
+      "Search525.sameDomain",
+      "Search525.fullGraph",
+      "Search525.allPorts",
+      "Search525.lower26",
+      "Search525.allStateApproach26",
+      "Search525.noPolicyMin26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "766152c8fff243ec6dc3b2de114e87ef8a57246809673d3b2cd22a8f5ef7fbeb"
+  }
+}

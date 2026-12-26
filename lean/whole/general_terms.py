@@ -463,7 +463,9 @@ IMPORTS = {
     "rpow": "Mathlib.Analysis.SpecialFunctions.Pow.Real",
     "continuous": REAL_TOPOLOGY,
     "tendstoAtTop": (*REAL_TOPOLOGY, "Mathlib.Order.Filter.AtTopBot"),
-    "measurable": BASIC_BOREL,
+    # A measurable map may take values in a space of measures, as in
+    # randomized strategies. Import its measurable-space instance.
+    "measurable": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.GiryMonad"),
     "integrable": (BASIC_BOREL, "Mathlib.MeasureTheory.Function.L1Space"),
     "measureMap": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.MeasureSpace"),
     "dirac": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.Dirac"),
@@ -522,6 +524,7 @@ class Compiler:
         self.mapping = {}
         self.imports = set()
         self.nodes = 0
+        self.nonempty_indices = set()
         fields = public["fields"]
         if not isinstance(bindings, dict) or len(bindings) > 512:
             raise Invalid("bindings must be an object of local field names")
@@ -696,6 +699,30 @@ class Compiler:
             )
         raise Invalid("Expected min, max, or a parameter-dependent sense conditional")
 
+    def _zero_bound(self, fn, env):
+        # Only a typed local vector, possibly projected from a pair. Restrict
+        # the length to a public parameter field, never a participant term.
+        path = []
+        while isinstance(fn, list) and len(fn) == 2 and fn[0] in ("fst", "snd"):
+            path.append(1 if fn[0] == "fst" else 2)
+            fn = fn[1]
+        if not (isinstance(fn, list) and len(fn) == 2 and fn[0] == "var" and isinstance(fn[1], str)):
+            return None
+        ty = env.get(("binder", env.get(fn[1])))
+        for n in reversed(path):
+            if not (isinstance(ty, list) and len(ty) == 3 and ty[0] == "pairType"):
+                return None
+            ty = ty[n]
+        if not (isinstance(ty, list) and len(ty) == 3 and ty[0] == "arrow" and ty[2] == "Real"):
+            return None
+        index = ty[1]
+        if not (isinstance(index, list) and len(index) == 2 and index[0] == "Fin"):
+            return None
+        bound = index[1]
+        if isinstance(bound, list) and len(bound) == 3 and bound[:2] == ["field", ["parameter"]]:
+            return self.field("p", bound[2])
+        return None
+
     def expr(self, t, env, roots, depth=0, *, field_base=False):
         self.visit(depth)
         if type(t) is int and abs(t) <= 10**12:
@@ -739,6 +766,16 @@ class Compiler:
             return env[name]
         if op == "field" and len(args) == 2:
             return self.field(self.expr(args[0], env, roots, depth + 1, field_base=True), args[1])
+        if op == "aeForall" and self.public.get("interface") == "r20" and len(args) == 4:
+            # Bound variables and all expressions use the closed AST compiler.
+            # Public contracts are supplied by the checker, never the submission.
+            self.imports.update((BASIC_BOREL, "Mathlib.MeasureTheory.Measure.MeasureSpace"))
+            n, scoped = self.bind(args[0], env)
+            domain = ty(args[1])
+            scoped[("binder", n)] = args[1]
+            measure = val(args[2])
+            predicate = self.expr(args[3], scoped, roots, depth + 1)
+            return f"(Filter.Eventually (fun {n} : {domain} => {predicate}) (MeasureTheory.ae {measure}))"
         if op == "boolPlanCases" and len(args) == 6:
             if not self.public.get("plan_cases") or "raw" not in roots:
                 raise Invalid("Expected a public Bool-indexed plan in a decision expression")
@@ -755,6 +792,12 @@ class Compiler:
                 f"(fun {left} => {no}) (fun {right} => {yes}) {subject})"
             )
         if op == "app" and 2 <= len(args) <= 32:
+            if len(args) == 2 and type(args[1]) is int and args[1] == 0 and "raw" in roots:
+                bound = self._zero_bound(args[0], env)
+                if bound is not None:
+                    self.nonempty_indices.add(bound)
+                    fn = val(args[0])
+                    return f"(if idxProof : 0 < {bound} then {fn} ⟨0,idxProof⟩ else (0 : ℝ))"
             return call(val(args[0]), map(val, args[1:]))
         if op == "withMeasurableSpace" and len(args) == 3:
             return self._measurable_scope(args, ty, val, val)
@@ -872,6 +915,7 @@ class Compiler:
                 raise Invalid("Wrong binder arity for " + op)
             n, new = self.bind(args[0], env)
             dom = ty(args[1])
+            new[('binder', n)] = args[1]
             body = self.expr(args[-1], new, roots, depth + 1)
             if finite:
                 sign = "∑" if op == "sumIn" else "∏"
@@ -988,14 +1032,28 @@ def compile_model(doc, public):
         raise Invalid("Unexpected or missing whole-model fields")
     c = Compiler(public, doc["bindings"], annotations=annotations)
     roots = set(ROOTS)
+    # An optional, closed history operator for a trace that includes its
+    # initial snapshot. It can only add obligations to the submitted rows.
+    history = False
+    body = doc["feasible"]
+    if (public["problem"] == "P0495" and isinstance(body, list) and len(body) >= 3
+            and body[0] == "and" and body[1] == ["recordedDispatch", ["input"], ["raw"]]):
+        history = True
+        body = body[2] if len(body) == 3 else ["and", *body[2:]]
+        if doc.get("observe", ["raw"]) != ["dispatchOutput", ["raw"]] or doc.get("raw_type") != "Plan":
+            raise Invalid("A recorded dispatch requires Plan and dispatchOutput")
+    elif public["problem"] == "P0495" and doc.get("observe") == ["dispatchOutput", ["raw"]]:
+        raise Invalid("Missing recordedDispatch trace")
     return {
+        **({"dispatch_trace": True} if history else {}),
         "accepts": c.expr(doc["accepts"], {}, {"parameter", "input"}),
-        "feasible": c.expr(doc["feasible"], {}, roots),
-        "observe": c.expr(doc.get("observe", ["raw"]), {}, roots),
+        "feasible": ("RecordedDispatch.valid d x ∧ " if history else "") + c.expr(body, {}, roots),
+        "observe": "RecordedDispatch.output x" if history else c.expr(doc.get("observe", ["raw"]), {}, roots),
         "value": c.expr(doc["value"], {}, roots),
         "sense": doc["sense"],
         "sense_term": c.sense(doc["sense"]),
         "raw_type": c.typ(doc.get("raw_type", "Plan"), {}, {"parameter", "input"}),
         "imports": tuple(sorted(c.imports)),
         "mapping": c.mapping,
+        **({"nonempty_indices": sorted(c.nonempty_indices)} if c.nonempty_indices else {}),
     }

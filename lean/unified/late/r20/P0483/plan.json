@@ -1,0 +1,33 @@
+{
+  "round": "r20",
+  "problem": "P0483",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "sameSiteOperation"
+    ],
+    "CheckSubmission.lean": [
+      "commonBranchPrice"
+    ]
+  },
+  "inputs": [],
+  "criterion": "local",
+  "note": "仅核验指定局部命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "bf18ec2e613cce212abd8ab9df549fbe798db332188b5d004fd634b8fe0abaf6",
+    "Submission.lean": "d1aa299a3be3591429f52c0296bbdff496b1111f0024649624718aedc0b81d72",
+    "InterfaceTest.lean": "160fabe252a9db86f19b0bc7f468a7f40b2a3be20248b792cac4b8664a387261",
+    "CheckSubmission.lean": "8082f58ad52917b20a2bfa70d6b8974550bd3b6f7e08c81bdd4356ebd44d0a31",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "a7efe8d61803b11ebaccfb01c5cd604e83f5428c870a5e16fadd762bbf5e2c84"
+  }
+}

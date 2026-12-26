@@ -1,0 +1,31 @@
+{
+  "round": "r26",
+  "problem": "P0530",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit530.fractions",
+      "Audit530.trajectory",
+      "Audit530.clipLegal",
+      "Audit530.lawTransfer",
+      "Audit530.noExtraActions",
+      "Audit530.regulator",
+      "Audit530.minimal",
+      "Audit530.inverse",
+      "Audit530.forward",
+      "Audit530.allFeedback",
+      "Audit530.weakGraph26",
+      "Audit530.wellPosed26",
+      "Audit530.exactProblem26",
+      "Audit530.minimizers26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "90bc0e9e9712616c362d74e6727912aefd73c8316b8b7a4df92d0b681015bc74"
+  }
+}

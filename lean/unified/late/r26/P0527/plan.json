@@ -1,0 +1,35 @@
+{
+  "round": "r26",
+  "problem": "P0527",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search527.serviceTime",
+      "Search527.ambiguity",
+      "Search527.fromObservations",
+      "Search527.sameHistory",
+      "Search527.exclusive",
+      "Search527.limitRewrite",
+      "Search527.orderQueue",
+      "Search527.allPredecessors",
+      "Search527.unitMotion",
+      "Search527.process",
+      "Search527.runEquivalence",
+      "Search527.allDecisions",
+      "Search527.allValues",
+      "Search527.observed26",
+      "Search527.marg26",
+      "Search527.iid26",
+      "Search527.violatesProduct26",
+      "Search527.service26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "eef899ff2591d1efad7e0b944f9c23639a197090bb50070fa1624e3c40bcee88"
+  }
+}

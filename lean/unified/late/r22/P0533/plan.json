@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0533",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit533.allCouplings",
+      "Audit533.risk",
+      "Audit533.audit"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "e333ee6fcdc713efaa5a5a1f57a3d5dd75274f3af557e4fc1f06fc26d244ac47"
+  }
+}

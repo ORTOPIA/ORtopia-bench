@@ -1,0 +1,34 @@
+{
+  "link": "f471eb9b23b55170e5f883a80f6131436ac337d5e1b17cf9fbafdbd580e3018f",
+  "cases": {
+    "P0464": {
+      "rounds": [
+        "r27"
+      ],
+      "sha256": "f356f8c11a64fb1a2f2bb50224065b204359dcd5c0ff2e7534fc3e83a3a6e331",
+      "targets": [
+        "liftProducts",
+        "productZero",
+        "noExtraFlow",
+        "rowGold",
+        "scoreGold",
+        "Boundary.attained",
+        "Boundary.ref10_opt"
+      ]
+    },
+    "P0516": {
+      "rounds": [
+        "r21"
+      ],
+      "sha256": "78fe8b28b964c1f50f03f8d8a4d734452852dd0e655577fbdb9226445164c5ee",
+      "targets": [
+        "leftover",
+        "shortfall",
+        "feasibleTarget",
+        "affineEnvelope",
+        "rowGold",
+        "scoreGold"
+      ]
+    }
+  }
+}

@@ -4,11 +4,43 @@
 
 Use [evaluate.py](evaluate.py) to check whether a proposed formulation preserves the reference model. The [problem index](whole/PROBLEMS.md) links to each problem’s `WholeBasis.lean`, where `criterion` uses [`PlanGraph.Equivalent`](whole/PlanGraph.lean).
 
-The optimization directions must agree. For any input satisfying the reference assumptions, take a feasible solution of either model. The other model must have a feasible solution with the same public plan and exactly the same objective value. This includes suboptimal solutions. Auxiliary variables may differ. The check requires neither matching input domains nor a formula-by-formula correspondence. See `reference_scope` in the [problem registry](whole/readiness.json) for problem-specific assumptions.
+Read `business_status` and batch `business_counts` for reformulation checks. See the [guide](R30.md) for the scope of each certificate. A conditional result requires checking the hypotheses in `effective_check.fixed.condition`. A separation at fixed coordinates leaves open a change of representation.
+
+Under the strict `whole` criterion the optimization directions must agree. For any input satisfying the reference assumptions, take a feasible solution of either model. The other model must have a feasible solution with the same public plan and exactly the same objective value. This includes suboptimal solutions. Auxiliary variables may differ. The check requires neither matching input domains nor a formula-by-formula correspondence. See `reference_scope` in the [problem registry](whole/readiness.json) for problem-specific assumptions.
+
+## Additional proof methods
+
+The default interface covers 250 problems. Use `--capabilities` to inspect the methods available for each problem. The checker compiles the submitted model before attempting a proof. An unsuccessful proof search leaves the question open. A graph difference can still permit an alternative representation. A result of `equivalent-under-interpretation` applies only to the declared interpretation, and `equivalent-real` applies to real arithmetic.
+
+Forty problems have an alternative R20 reference. Select it explicitly for both schema export and evaluation. The checker never switches the reference automatically. Each submission has an independent 3,600-second budget shared across proof methods.
+
+```bash
+python3 lean/evaluate.py P0473 --capabilities
+python3 lean/evaluate.py --interface r20 P0473 --schema
+python3 lean/evaluate.py --interface r20 P0473 lean/unified/examples/r20/P0473.json
+python3 lean/evaluate.py --batch ./submissions --require-all --jobs 16 --out results.json
+```
+
+Use `python3 lean/evaluate.py --audit-library all --jobs 16` to recompile 256 groups of specialized lemmas over 98 problems. This operation supplies no submission verdict. Of these groups, 73 can attempt to import the current submission. Of those, 24 have a whole-model equivalence obligation and 49 provide specialized evidence. The other 183 use fixed mathematical definitions across 69 problems. R30 maps the 14 multi-module groups to seven current model interfaces. For the remaining 169 groups it rebuilds 1,611 source statements across rounds. Some are repeated across versions. It derives usable equalities, implications, bounds and witnesses. For 75 entries Lean also accepts replacing one fixed operation with an arbitrary parameter without adding a new hypothesis. A fixed example retains its original scope. No old verdict is used to evaluate a new submission.
+
+Use `python3 lean/evaluate.py --verify-adaptations --jobs 16 --out adapted.json` for the supplemental controls. The 183 source groups produce 176 separate runs after consolidating the multi-module cases. For each standalone group, a synthetic guard tests proof dependencies, a second control duplicates private decisions with a linking equality and a third negates the guard. Failure to reuse a theorem does not imply that a formulation is invalid. The control receipt always reports `submission_verdict=false`. The grader reads the supplied expressions directly and can return `unknown`. See the [P0500 and P0503 JSON tests](test_adapt30.py) and [rule catalog](unified/derived30.json).
+
+## Check the default interfaces
+
+All 250 problems accept `whole-model-1`. The common comparison tries transfers in both directions and checks the optimization sense. It treats 239 WholeReference contracts, 10 older Reference contracts and both allocation rules of P0462 separately. To run the built-in controls, use either command below.
+
+```bash
+python3 lean/evaluate.py --verify-routes --jobs 16 --out controls.json
+python3 lean/evaluate.py P0462 --verify-routes
+```
+
+For each rule the positive control adds a private objective coordinate tied to the original value. The negative control reverses the optimization direction. Lean checks each result using the same graph comparison as the submission path. An independent control on 69 problems adds a true conjunct to feasibility. It runs the recovered strategies in isolation and records 70 branch-specific results under `strategies`. The receipt has `scope=contract-controls-only` and `submission_verdict=false`. Use the regular evaluation commands for your own models. Search can return `unknown` even after all controls pass.
+
+The [objective tests](test_generalization.py) illustrate the difference between the strict graph and effective reformulation. In P0450 a declared cost equal to the actual cost preserves the strict graph. An upper bound on cost can change the graph while preserving optimal decisions. Forcing the cost to increase by one allows a cost separation proof.
 
 ## Set up the environment
 
-[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.1/ORtopia-Lean.zip) or use the current repository. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. Use Python 3.10 or later, Lean 4.8.0 and compiled mathlib v4.8.0. On Windows, use WSL and keep the files in the Linux filesystem.
+Use the files in this bundle. Run all commands from the directory containing `lean/`, `tools/` and `optimization_problem_sets/`. Use Python 3.10 or later, Lean 4.8.0 and compiled mathlib v4.8.0. On Windows, use WSL and keep the files in the Linux filesystem.
 
 If Lean and mathlib are already installed, set `LEAN_BIN` to the absolute path of the Lean executable and `RCO_MATHLIB_ROOT` to the mathlib directory containing `lean-toolchain` and `.lake/build/lib`. Otherwise, install [elan](https://github.com/leanprover/elan) and Git, then run these Bash commands.
 
@@ -91,7 +123,7 @@ Each submission has its own 3600-second verification limit, including in a batch
 | `whole` | Meaning |
 | --- | --- |
 | `equivalent` | Lean proved equivalence. Count this model as verified. |
-| `different` | Lean proved the models differ. |
+| `different` | Lean proved a difference under the strict criterion. Read `business_status` for reformulation checks. |
 | `unknown` | The proof search was inconclusive. |
 | `convention-dependent` | Read `variants` for the result under each convention. |
 | `not-graded` | Check `stage` and `reason`. A timeout sets `stage` to `referee-timeout`. |

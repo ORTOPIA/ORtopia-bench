@@ -1,0 +1,30 @@
+{
+  "round": "r24",
+  "problem": "P0541",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit541.utilityMeas",
+      "Audit541.mix",
+      "Audit541.infPolicies",
+      "Audit541.accumulated",
+      "Audit541.series",
+      "Audit541.pathBounds",
+      "Audit541.expectedBounds",
+      "Audit541.observationIso",
+      "Audit541.allHistories",
+      "Audit541.pathContract",
+      "Audit541.infiniteCost",
+      "Audit541.allPolicies",
+      "Audit541.attainable"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "e5d3d5ef28140778f7a1e8d3032c2e7253419969cf8bf96d50f7e432e3529bf9"
+  }
+}

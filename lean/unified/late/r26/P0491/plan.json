@@ -1,0 +1,43 @@
+{
+  "round": "r26",
+  "problem": "P0491",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "PlanGraph.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "PosteriorTrap.sharedTrap",
+      "Invert491.reads",
+      "Invert491.restored",
+      "R23Posterior.normalized",
+      "R23Posterior.inventory",
+      "R23Posterior.empty",
+      "R23Posterior.soldOut",
+      "R23Posterior.invisible",
+      "R23Posterior.sameSalesRules",
+      "Prior26.validLaw",
+      "Prior26.admissiblePrice",
+      "Prior26.rowConflict",
+      "Prior26.noSale",
+      "Prior26.actualDrift",
+      "Prior26.separation",
+      "Prior26.entireInterval"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "0d2a55ff0e4da9e16c368819747b9f572de913bd37ad771ce970f4af375b4837",
+    "Submission.lean": "92f0a3510ba161d76a9efc31f858eedd4e2392fac56a1a3e54938af5e47ce8fe",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Search.lean": "d3164fec7ea0e1dcd25311a3a496d02c1cc991c8cce1fe370ffccdc9c920f8f9"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "round": "r28",
+  "problem": "P0462",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "R28Route.fractionalAllowed",
+      "R28Route.integralAllowed",
+      "R28Route.onlyHalf",
+      "R28Route.routeTest",
+      "R28Route.sameCovers",
+      "R28Route.optimum_cases",
+      "R28Route.separation",
+      "R28Route.noUniqueGraph"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "92317cf5c91df940687fbf7d056b60139b506a454e40dbce31da75b608359042"
+  }
+}

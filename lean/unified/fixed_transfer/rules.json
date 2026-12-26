@@ -1,0 +1,6580 @@
+{
+ "P0019": [
+  {
+   "plan_sha256": "0f8b69bc450e69791d0085e04001b78c6d0732d600d1d3ddc9241d7a99fedc0b",
+   "round": "r22",
+   "rules": [
+    "Function.Injective",
+    "Function.comp_def",
+    "Set.mem_preimage",
+    "and_assoc",
+    "and_comm",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "recoverUniform",
+    "pointwiseRule"
+   ]
+  },
+  {
+   "plan_sha256": "d7659aeeed4bd1f1a00f09f3cb64266630d19aa22dd47418279685b0a37379b4",
+   "round": "r23",
+   "rules": [
+    "Function.Injective",
+    "Function.comp_def",
+    "Set.mem_preimage",
+    "and_assoc",
+    "and_comm",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "recoverUniform",
+    "pointwiseRule",
+    "JointRecommendation.acceptsTape",
+    "JointRecommendation.commonOptimum"
+   ]
+  },
+  {
+   "plan_sha256": "5adf0702d0bc2272d16ef74b51374c7455214bb3650d3732d9296b2f28bf1f58",
+   "round": "r24",
+   "rules": [
+    "Function.Injective",
+    "Function.comp_def",
+    "Set.mem_preimage",
+    "and_assoc",
+    "and_comm",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "recoverUniform",
+    "pointwiseRule",
+    "JointRecommendation.acceptsTape",
+    "JointRecommendation.commonOptimum",
+    "JointRecommendation.commonHistory",
+    "JointRecommendation.fullStream"
+   ]
+  },
+  {
+   "plan_sha256": "cc3e9e0fd0a8849c841bb344e1a03af36f42446c458c0e9f3865f814c8ffba22",
+   "round": "r26",
+   "rules": [
+    "Function.Injective",
+    "Function.comp_def",
+    "Set.mem_preimage",
+    "and_assoc",
+    "and_comm",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "recoverUniform",
+    "pointwiseRule",
+    "JointRecommendation.acceptsTape",
+    "JointRecommendation.commonOptimum",
+    "JointRecommendation.commonHistory",
+    "JointRecommendation.fullStream",
+    "JointRecommendation.exactEpoch",
+    "JointRecommendation.allRecommendations"
+   ]
+  }
+ ],
+ "P0047": [
+  {
+   "plan_sha256": "37cc3e3f2e011577d120b92f0afe6c32871ee06e4ab5244c7a0b4e41cb2ab3ad",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rw"
+   ],
+   "targets": [
+    "Cycles47.feasible",
+    "Cycles47.impossible",
+    "Cycles47.separation"
+   ]
+  }
+ ],
+ "P0059": [
+  {
+   "plan_sha256": "753c827c5a3c622b710f522be2d5cb5821655ba6c6802d025685caa192374638",
+   "round": "r22",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Finset.sum_const",
+    "Finset.sum_range_succ",
+    "Set.mem_preimage",
+    "mul_comm",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "survival",
+    "jointTail",
+    "noGap"
+   ]
+  },
+  {
+   "plan_sha256": "a1a39667725d6606e536434b5db2f78fa5ab5dfe4a6006d5e5a5fcc38fce9a81",
+   "round": "r23",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Finset.sum_const",
+    "Finset.sum_range_succ",
+    "Set.mem_preimage",
+    "mul_comm",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "survival",
+    "jointTail",
+    "noGap",
+    "Calendar.almostSureCensus"
+   ]
+  },
+  {
+   "plan_sha256": "4e32c161e4d8d7983e5c3a21eb46f0a9086b36ef5ee5ee7e86f48500313efba8",
+   "round": "r24",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.sum_add_distrib",
+    "Finset.sum_const",
+    "Finset.sum_range_succ",
+    "Set.mem_preimage",
+    "if_neg",
+    "mul_comm",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "survival",
+    "jointTail",
+    "noGap",
+    "Calendar.almostSureCensus",
+    "Calendar.escape",
+    "Calendar.finiteEarnings",
+    "Calendar.sameStream"
+   ]
+  },
+  {
+   "plan_sha256": "c472fa455ec769104f197e7f0c4ff7f600fcfa1d5c87283cb0dfd06d30538f82",
+   "round": "r26",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.sum_add_distrib",
+    "Finset.sum_const",
+    "Finset.sum_range_succ",
+    "Set.mem_preimage",
+    "if_neg",
+    "mul_comm",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "survival",
+    "jointTail",
+    "noGap",
+    "Calendar.almostSureCensus",
+    "Calendar.escape",
+    "Calendar.finiteEarnings",
+    "Calendar.sameStream",
+    "Calendar.independentSilence",
+    "Calendar.fullCalendar"
+   ]
+  }
+ ],
+ "P0071": [
+  {
+   "plan_sha256": "c8b6ab53cdaf105f20b56e5e4fd410fdbe0619d698941b042bafc009371d6375",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "constructor",
+    "decide",
+    "omega",
+    "simp"
+   ],
+   "targets": [
+    "Reentry71.submitted",
+    "Reentry71.incompatible",
+    "Reentry71.separation"
+   ]
+  }
+ ],
+ "P0081": [
+  {
+   "plan_sha256": "596311edcb00919873515586fb47e7eb97a7cbad8ff12c6f379d986d78b064de",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "dsimp",
+    "linarith",
+    "norm_num",
+    "rcases"
+   ],
+   "targets": [
+    "Delivery81.separation"
+   ]
+  }
+ ],
+ "P0092": [
+  {
+   "plan_sha256": "3635ff077acce5bf6ceb0ff341bb75681b2cd69b07a1027667a49bddfd85d230",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "linarith",
+    "norm_num",
+    "omega",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Rail.loads",
+    "Rail.separation"
+   ]
+  },
+  {
+   "plan_sha256": "90373a7a6718aca9a0ed3a2761a6e5fc2373e7c464a8f7db1283be9dda161d5c",
+   "round": "r23",
+   "rules": [
+    "Fin.ext_iff",
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "if_neg"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Rail.loads",
+    "Rail.separation",
+    "Rail.costWitness",
+    "ODEvents.eventCapacity"
+   ]
+  },
+  {
+   "plan_sha256": "e9b7c11a90e7ae9e22719cf0ad367283fb13cfdbedaa716f9b9266cd3f6c0b7e",
+   "round": "r24",
+   "rules": [
+    "Fin.ext_iff",
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Function.Injective",
+    "if_neg",
+    "mul_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Rail.loads",
+    "Rail.separation",
+    "Rail.costWitness",
+    "ODEvents.eventCapacity",
+    "Rail.referenceRun",
+    "Rail.adjacent",
+    "Rail.fifoAfter",
+    "Rail.entryConflict",
+    "Rail.atClosure",
+    "Rail.closeAtLast",
+    "Rail.inputGeometry",
+    "Rail.fullDeparture",
+    "Rail.jointRecovery",
+    "Rail.activeTurns",
+    "Archived92.positions",
+    "Archived92.headways",
+    "Archived92.carried",
+    "Archived92.area",
+    "Archived92.exactCost",
+    "Archived92.accepted",
+    "Archived92.impossible",
+    "Archived92.separation",
+    "Archived92.recorded",
+    "Archived92.excludesEveryEncoding",
+    "Archived92.noReformulation"
+   ]
+  }
+ ],
+ "P0104": [
+  {
+   "plan_sha256": "4a016510eff0266b2a8824d101efe7aae7b7d9ac03d47d927c61f01a4238a302",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "constructor",
+    "linarith",
+    "norm_num"
+   ],
+   "targets": [
+    "Availability104.separation"
+   ]
+  }
+ ],
+ "P0123": [
+  {
+   "plan_sha256": "b38dfdea3013d1000d047e9d59b8ee22821fdfedc06a212e186d0f88ed9b49bb",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "constructor",
+    "linarith",
+    "norm_num",
+    "rcases",
+    "simp",
+    "split_ifs"
+   ],
+   "targets": [
+    "P0123Audit.generalTimetableMismatch"
+   ]
+  }
+ ],
+ "P0165": [
+  {
+   "plan_sha256": "f112ac14e27b578ae4e45527cd72bbe30a7b3620aac6721bf6e4d952bc4a46a4",
+   "round": "r22",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Nat.cast_one",
+    "add_comm",
+    "add_mul",
+    "if_neg",
+    "if_pos",
+    "le_refl",
+    "mul_one",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "R15.exactInvestment"
+   ]
+  },
+  {
+   "plan_sha256": "fa8e4a26811648b7bd34ba377c01112081c5ec8940e20a7f5ee2883befbe34b3",
+   "round": "r23",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Nat.cast_one",
+    "add_comm",
+    "add_mul",
+    "if_neg",
+    "if_pos",
+    "le_refl",
+    "mul_one",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "R15.exactInvestment",
+    "R23Grid.netInvestment"
+   ]
+  },
+  {
+   "plan_sha256": "c447878bda3239774c7acb98fe0af0289849923dda54340fe847085b4d624db6",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Nat.cast_one",
+    "add_comm",
+    "add_mul",
+    "if_neg",
+    "if_pos",
+    "le_refl",
+    "mul_one",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "R15.exactInvestment",
+    "R23Grid.netInvestment",
+    "Mesh26.polygon",
+    "Mesh26.uniqueEncoding",
+    "Mesh26.allMeshes"
+   ]
+  }
+ ],
+ "P0177": [
+  {
+   "plan_sha256": "315033b9bff66636ec3f968b68f6caa22968c685106e1945923373527ba3ea2e",
+   "round": "r22",
+   "rules": [
+    "Finset.mem_filter",
+    "List.filter_append",
+    "List.length_append",
+    "Nat.cast_le",
+    "if_neg",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa"
+   ],
+   "targets": [
+    "optimumMap",
+    "effective"
+   ]
+  },
+  {
+   "plan_sha256": "6d497340fc7153c37fe194d655b87c2ff725a8f91f3249d3a07ccce6dcd41866",
+   "round": "r23",
+   "rules": [
+    "Finset.mem_filter",
+    "List.filter_append",
+    "List.length_append",
+    "Nat.cast_le",
+    "add_comm",
+    "if_neg",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa"
+   ],
+   "targets": [
+    "optimumMap",
+    "effective",
+    "ArbitraryCoordinates.allDimensions"
+   ]
+  },
+  {
+   "direct_sha256": "15cc632f59b430d03666b9f4ce801e8dd3ce568b01c386e64a82e788a2264052",
+   "plan_sha256": "92ba5dcc57f91d4c35be91f1ef927507103c43c058de00a4980dd9dbed202f5c",
+   "round": "r26",
+   "rules": [
+    "Finset.mem_filter",
+    "List.filter_append",
+    "List.length_append",
+    "Nat.cast_le",
+    "add_comm",
+    "if_neg",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa"
+   ],
+   "targets": [
+    "optimumMap",
+    "effective",
+    "ArbitraryCoordinates.allDimensions",
+    "ArbitraryCoordinates.carryOptimal",
+    "ArbitraryCoordinates.optimumGraph"
+   ]
+  }
+ ],
+ "P0189": [
+  {
+   "plan_sha256": "5c0ae08086954c1e58d9a7f7c80d42f0f1c4b7f32974cbfa38e7e2ce94b03563",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "rcases",
+    "rfl",
+    "simp"
+   ],
+   "targets": [
+    "PairAudit.exactGaps",
+    "PairAudit.spread"
+   ]
+  },
+  {
+   "plan_sha256": "97cd83c6ea8df052e769826e618b653fc09e615327106d0b0059410c8c298afb",
+   "round": "r23",
+   "rules": [
+    "Fin.ext_iff",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.sum_comm",
+    "Nat.cast_add",
+    "and_assoc",
+    "mul_assoc"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "contradiction",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "PairAudit.exactGaps",
+    "PairAudit.spread",
+    "Carrier.exactDispatch"
+   ]
+  },
+  {
+   "direct_sha256": "dd0ef481cb281a6a52ec9c24778140d59acedeadf17afb0081ac0aabb3ec83b7",
+   "plan_sha256": "428ce098e17c4f5f687084c1cf108cb0ff4675b5b169a2167bd110952d0a5926",
+   "round": "r26",
+   "rules": [
+    "Fin.ext_iff",
+    "Fin.sum_univ_one",
+    "Fin.sum_univ_succ",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.sum_comm",
+    "Nat.cast_add",
+    "and_assoc",
+    "mul_assoc"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "contradiction",
+    "decide",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "fin_cases",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "PairAudit.exactGaps",
+    "PairAudit.spread",
+    "Carrier.exactDispatch",
+    "Depot26.dataOK",
+    "Depot26.planOK",
+    "Depot26.depotSeparation"
+   ]
+  }
+ ],
+ "P0215": [
+  {
+   "plan_sha256": "d9a45c301541e40708c8fae567084e532ddba0ca039fe8fac06887ecbcecd92a",
+   "round": "r27",
+   "rules": [
+    "add_comm"
+   ],
+   "tactics": [
+    "cases",
+    "exact",
+    "linarith",
+    "norm_num",
+    "rcases",
+    "rfl",
+    "simp"
+   ],
+   "targets": [
+    "P0215Audit.changedOptimum",
+    "P0215Audit.reversedOptimum"
+   ]
+  }
+ ],
+ "P0270": [
+  {
+   "plan_sha256": "7b92dbd5c3ebb39343622d0453520f561345ff36b42a27b8e26442fdbfb111c7",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "constructor",
+    "exact",
+    "linarith",
+    "norm_num"
+   ],
+   "targets": [
+    "P0270Audit.commonSpeedChangesOptimum"
+   ]
+  }
+ ],
+ "P0353": [
+  {
+   "plan_sha256": "3559c8b01d52506318c8dba732bb7135d3a833a304e2d36bd24fed298489d6f7",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "cases",
+    "decide",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "rw"
+   ],
+   "targets": [
+    "TrainScope.gap"
+   ]
+  },
+  {
+   "plan_sha256": "85072a1733ffe9673d286b6e93f536f6da8626713d795fe2599999d74e3fb37c",
+   "round": "r23",
+   "rules": [],
+   "tactics": [
+    "cases",
+    "decide",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "TrainScope.gap",
+    "FreightRows.scopeLoss"
+   ]
+  },
+  {
+   "plan_sha256": "05000f98b6062d75fb3d953a31f2253488515c48bab3256dbad3cf790e4632c3",
+   "round": "r24",
+   "rules": [],
+   "tactics": [
+    "cases",
+    "decide",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "TrainScope.gap",
+    "FreightRows.scopeLoss",
+    "FreightRows.Demo.completeConflict"
+   ]
+  }
+ ],
+ "P0440": [
+  {
+   "plan_sha256": "b3f1963bcdc08b300ce1db90e7366b4dd25681219a08f89ec0dcc0e363b4c938",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Trade.ifr",
+    "Trade.retail",
+    "Trade.profitSeparation",
+    "Trade.noUniformEncoding",
+    "Trade.survival",
+    "Trade.sales"
+   ]
+  }
+ ],
+ "P0441": [
+  {
+   "plan_sha256": "72d7304cbf305f366d1c86aea354ccb3bdeacbb50426ecb3ad08305a15052e20",
+   "round": "r22",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "positivity",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Subsidy.closureBoundary",
+    "Subsidy.noUniformEncoding",
+    "Subsidy.noFullSale"
+   ]
+  },
+  {
+   "plan_sha256": "c18ea34fc4523936324e159b83dd10a6d7f31abf763a69524b22fb6f41961551",
+   "round": "r23",
+   "rules": [
+    "if_neg",
+    "if_pos",
+    "le_refl",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Subsidy.closureBoundary",
+    "Subsidy.noUniformEncoding",
+    "Subsidy.noFullSale",
+    "GeneralSubsidy.objective",
+    "GeneralSubsidy.noOverpay",
+    "GeneralSubsidy.inverseTail",
+    "GeneralSubsidy.leastQuantity"
+   ]
+  },
+  {
+   "plan_sha256": "efcb83bf00d4ad6ac5286eae7aa3ea5fc8ac7678047dd33d69620d21a403d511",
+   "round": "r26",
+   "rules": [
+    "if_neg",
+    "if_pos",
+    "le_refl",
+    "mul_comm",
+    "sub_self",
+    "zero_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "field_simp",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Subsidy.closureBoundary",
+    "Subsidy.noUniformEncoding",
+    "Subsidy.noFullSale",
+    "GeneralSubsidy.objective",
+    "GeneralSubsidy.noOverpay",
+    "GeneralSubsidy.inverseTail",
+    "GeneralSubsidy.leastQuantity",
+    "Sponsor26.sameControls",
+    "Sponsor26.sponsor",
+    "Sponsor26.bestMean",
+    "Sponsor26.fullPrice",
+    "Sponsor26.contPay",
+    "Sponsor26.coincide",
+    "Sponsor26.responseExists",
+    "Sponsor26.allSubsidies"
+   ]
+  }
+ ],
+ "P0444": [
+  {
+   "plan_sha256": "cd7c0baf00fc6e96cf6706a264a8d3e7c1355a7e485d0f996ac55dfc3a437c68",
+   "round": "r27",
+   "rules": [
+    "le_refl"
+   ],
+   "tactics": [
+    "cases",
+    "decide",
+    "exact",
+    "obtain",
+    "rfl"
+   ],
+   "targets": [
+    "Audit444.conditional_plan"
+   ]
+  },
+  {
+   "plan_sha256": "b51c7de1d9d1ef5ca30534169a70f2277819419af50c49fd90ba7312e2159fa1",
+   "round": "r28",
+   "rules": [
+    "Nat.cast_zero"
+   ],
+   "tactics": [
+    "constructor",
+    "decide",
+    "exact",
+    "exact_mod_cast",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "R28Fleet.probability",
+    "R28Fleet.honestInitial",
+    "R28Fleet.admissible",
+    "R28Fleet.noOtherImprovement",
+    "R28Fleet.massCast",
+    "R28Fleet.exactTie",
+    "R28Fleet.lostOptimalDecision"
+   ]
+  }
+ ],
+ "P0446": [
+  {
+   "direct_sha256": "06aba75eead4c78a05d6bbc1dfd79ef2b95411879feec0cbfd7a0d359565786e",
+   "plan_sha256": "a8cf5f3ea74df19797697397339f4be4bc2e404813c310a75c65609460214870",
+   "round": "r22",
+   "rules": [
+    "Finset.mem_filter",
+    "Finset.mem_univ",
+    "Finset.sum_add_distrib",
+    "Nat.cast_zero",
+    "Set.mem_preimage",
+    "add_zero",
+    "and_self",
+    "if_neg",
+    "if_pos",
+    "not_false_eq_true",
+    "true_and",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa",
+    "tauto"
+   ],
+   "targets": [
+    "previous",
+    "implement",
+    "argmax",
+    "FareAudit.integrate",
+    "FareAudit.exactLoss",
+    "FareAudit.noUniformPolicy"
+   ]
+  }
+ ],
+ "P0447": [
+  {
+   "plan_sha256": "84e598324ad983adc9b86e2c3288487616c5cf268444e862c7a18d8f75282729",
+   "round": "r28",
+   "rules": [
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_mul",
+    "Function.Injective",
+    "add_comm",
+    "and_comm",
+    "mul_comm",
+    "mul_left_comm",
+    "mul_zero"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "R28Fare.retained",
+    "R28Fare.empty",
+    "R28Fare.enumeration",
+    "R28Fare.corner",
+    "R28Fare.endpoints",
+    "R28Fare.expectation",
+    "R28Fare.step",
+    "R28Fare.bounds",
+    "R28Fare.allSchedules",
+    "R28Fare.uniqueIncome",
+    "R28Fare.missingCornerMatters"
+   ]
+  }
+ ],
+ "P0455": [
+  {
+   "plan_sha256": "90897178a1a1c3e301518bb28559dc35ebacbbcb21a68dc4047c0a35146e911a",
+   "round": "r22",
+   "rules": [
+    "add_assoc",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Hedge.zeroCapital",
+    "exchange"
+   ]
+  },
+  {
+   "plan_sha256": "a3e98245d8d459022fdbea701021206252430712edb944102e65431d35a53837",
+   "round": "r23",
+   "rules": [
+    "add_assoc",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_comm",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Hedge.zeroCapital",
+    "exchange",
+    "Funding.producer",
+    "Funding.limitExactly",
+    "ResponseLoss.unique"
+   ]
+  },
+  {
+   "plan_sha256": "ad36d4b8efcdeb998dc55bae915e0821c5edcda56c8495254977fb171dde7f76",
+   "round": "r24",
+   "rules": [
+    "add_assoc",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_comm",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Hedge.zeroCapital",
+    "exchange",
+    "Funding.producer",
+    "Funding.limitExactly",
+    "ResponseLoss.unique",
+    "ResponseLoss.eliminateHedge",
+    "ResponseLoss.exactRetailBest",
+    "ResponseLoss.zeroDate"
+   ]
+  },
+  {
+   "direct_sha256": "3c5cbcc58f521c6727f5bbf5450d1894391ad3b4c927d3c914c4d76883a794d2",
+   "plan_sha256": "dc5fbfb3e90966c3eace6f066b554ba476d7689abf90a26be674f34e19948843",
+   "round": "r26",
+   "rules": [
+    "add_assoc",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_comm",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Hedge.zeroCapital",
+    "exchange",
+    "Funding.producer",
+    "Funding.limitExactly",
+    "ResponseLoss.unique",
+    "ResponseLoss.eliminateHedge",
+    "ResponseLoss.exactRetailBest",
+    "ResponseLoss.zeroDate",
+    "Funding.leaderOptima",
+    "Funding.upperProfits",
+    "Hedge.replicateEveryLeaf"
+   ]
+  }
+ ],
+ "P0456": [
+  {
+   "plan_sha256": "215a724c1e098fd61fe22e852650774bad579fed5634f0d4a490975ef4518bb0",
+   "round": "r28",
+   "rules": [
+    "add_mul",
+    "mul_comm",
+    "zero_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "linarith",
+    "norm_num",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "R28Price.capNonneg",
+    "R28Price.supplierGraph",
+    "R28Price.allShares",
+    "R28Price.priceRange",
+    "R28Price.allPoints",
+    "R28Price.contracts"
+   ]
+  }
+ ],
+ "P0458": [
+  {
+   "plan_sha256": "dbf08a343a8961219825c05dd190a9a21359f74abc4a0118fb28363ca360a0a7",
+   "round": "r22",
+   "rules": [
+    "Fin.sum_univ_succ",
+    "Finset.mem_univ",
+    "Finset.sum_add_distrib",
+    "Finset.sum_mul",
+    "Nat.cast_one",
+    "add_comm",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_add",
+    "mul_assoc",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "funext",
+    "induction",
+    "linarith",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Probe.half",
+    "Probe.planning",
+    "Probe.toGold",
+    "Probe.fromGold",
+    "effective",
+    "R14",
+    "Continuation.offPath"
+   ]
+  },
+  {
+   "plan_sha256": "aaef9fe5a42c249ecdcf767b91a205cc7c1d28bd8c56b046ad88611c2a88f6c1",
+   "round": "r23",
+   "rules": [
+    "Fin.sum_univ_succ",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_mul",
+    "Nat.cast_one",
+    "add_comm",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_add",
+    "mul_assoc",
+    "mul_one",
+    "mul_zero",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Probe.half",
+    "Probe.planning",
+    "Probe.toGold",
+    "Probe.fromGold",
+    "effective",
+    "R14",
+    "Continuation.offPath",
+    "WholePolicy.expandAll",
+    "ArrivalLaw.predicted",
+    "ArrivalLaw.informed"
+   ]
+  },
+  {
+   "plan_sha256": "942e4e861963298595272516c2eaaf8311a8055739b066ccd900548f165eb0a3",
+   "round": "r24",
+   "rules": [
+    "Fin.sum_univ_succ",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_mul",
+    "Nat.cast_one",
+    "add_comm",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_add",
+    "mul_assoc",
+    "mul_one",
+    "mul_zero",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Probe.half",
+    "Probe.planning",
+    "Probe.toGold",
+    "Probe.fromGold",
+    "effective",
+    "R14",
+    "Continuation.offPath",
+    "WholePolicy.expandAll",
+    "ArrivalLaw.predicted",
+    "ArrivalLaw.informed",
+    "WholePolicy.combined",
+    "WholePolicy.oneOnlinePolicy"
+   ]
+  },
+  {
+   "direct_sha256": "f56d4491c63d288c74288368a3ed5f8ce54376cb408ed71b03513a493901a543",
+   "plan_sha256": "baa3263d35fae3b61b56968c96ecb2e3518c77ffe595bcf0e7d8685215a09a11",
+   "round": "r26",
+   "rules": [
+    "Fin.sum_univ_succ",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_mul",
+    "Nat.cast_one",
+    "add_comm",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_add",
+    "mul_assoc",
+    "mul_one",
+    "mul_zero",
+    "one_mul",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Probe.half",
+    "Probe.planning",
+    "Probe.toGold",
+    "Probe.fromGold",
+    "effective",
+    "R14",
+    "Continuation.offPath",
+    "WholePolicy.expandAll",
+    "ArrivalLaw.predicted",
+    "ArrivalLaw.informed",
+    "WholePolicy.combined",
+    "WholePolicy.oneOnlinePolicy",
+    "ArrivalLaw.expectedExecution",
+    "ArrivalLaw.allTies",
+    "ArrivalLaw.diagnosticSplit"
+   ]
+  }
+ ],
+ "P0460": [
+  {
+   "direct_sha256": "d38b916776bbecf573bc53194f1c38fbe3e6d8ce5a50d535ba7d72a7ab5b668c",
+   "plan_sha256": "81105298959d8a31be0345a80b89a71ab4bb6e2e845b12ea8074c4cbab7da427",
+   "round": "r22",
+   "rules": [
+    "Fin.sum_univ_succ",
+    "Finset.mem_filter",
+    "Finset.mem_univ",
+    "Finset.mul_sum",
+    "Finset.sum_comm",
+    "Finset.sum_mul",
+    "Finset.sum_sub_distrib",
+    "Function.Injective",
+    "Nat.cast_add",
+    "Nat.cast_le",
+    "Nat.cast_one",
+    "Nat.cast_zero",
+    "add_comm",
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "not_false_eq_true",
+    "one_mul",
+    "true_and",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Freight.gain_eq",
+    "Freight.rows",
+    "Freight.solution",
+    "Freight.dominates",
+    "effective",
+    "optimalOperational",
+    "Manifest.universalUpper",
+    "Manifest.fivePallets",
+    "FiveManifests.full",
+    "FiveManifests.unique",
+    "FiveManifests.dispatchLoss"
+   ]
+  }
+ ],
+ "P0461": [
+  {
+   "plan_sha256": "9ed106129cdd93c5ce72ccaea9b742931a46e0d44055358ca244c19eb0a357d8",
+   "round": "r28",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "linarith",
+    "norm_num",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Kitchen461.singleUse",
+    "Kitchen461.allSlots",
+    "Kitchen461.timing",
+    "Kitchen461.locked",
+    "Kitchen461.lawful",
+    "Kitchen461.separation",
+    "Kitchen461.delayGap",
+    "Kitchen461.sharedArc",
+    "Kitchen461.fleet",
+    "Kitchen461.Carry.totalsOK",
+    "Kitchen461.Carry.slotOK",
+    "Kitchen461.Carry.orderedOK",
+    "Kitchen461.Carry.rowsOK",
+    "Kitchen461.Carry.overlap"
+   ]
+  }
+ ],
+ "P0462": [
+  {
+   "plan_sha256": "9fdd58cad6905286f0b6ce3cf9a3297189b28b5394bdeb2aaed834da36d58dd9",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "norm_num",
+    "omega",
+    "rcases",
+    "rfl"
+   ],
+   "targets": [
+    "Audit462.scope_difference"
+   ]
+  },
+  {
+   "plan_sha256": "6ca4b8ab8f2c6440f28506ee27e6a51f58b132a6c399e167eaecf6eca62631f6",
+   "round": "r28",
+   "rules": [
+    "div_one"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "norm_num",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "R28Route.fractionalAllowed",
+    "R28Route.integralAllowed",
+    "R28Route.onlyHalf",
+    "R28Route.routeTest",
+    "R28Route.sameCovers",
+    "R28Route.optimum_cases",
+    "R28Route.separation",
+    "R28Route.noUniqueGraph"
+   ]
+  }
+ ],
+ "P0463": [
+  {
+   "plan_sha256": "e6b1ea265c38c5a0cb1093e720ac21979430ee91f8dd5f441c260f930c814b58",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "cases",
+    "decide",
+    "omega",
+    "rfl",
+    "simp"
+   ],
+   "targets": [
+    "Search463.bounds",
+    "Search463.sensitivity"
+   ]
+  },
+  {
+   "plan_sha256": "35b56d366e4b6e793e9fae07c30f69769a04b35d44c58bf757dc143a1dcac6f8",
+   "round": "r23",
+   "rules": [
+    "Finset.mem_filter",
+    "Finset.sum_const",
+    "Function.Injective",
+    "mul_one",
+    "or_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "linarith",
+    "obtain",
+    "omega",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search463.bounds",
+    "Search463.sensitivity",
+    "TreeAudit.exactBound",
+    "TreeAudit.supplyBoundary",
+    "TreeAudit.binaryPlan",
+    "TreeAudit.oneStop",
+    "TreeAudit.weightedPass",
+    "TreeAudit.demandMass",
+    "TreeAudit.boundary",
+    "TreeAudit.customerIndex"
+   ]
+  },
+  {
+   "plan_sha256": "904fd4078c9837623e43f7c6cb38df78dfdd96af6efae78e681d269835a3ce70",
+   "round": "r24",
+   "rules": [
+    "Finset.mem_filter",
+    "Finset.mem_univ",
+    "Finset.sum_const",
+    "Function.Injective",
+    "mul_one",
+    "or_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "induction",
+    "linarith",
+    "obtain",
+    "omega",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa"
+   ],
+   "targets": [
+    "Search463.bounds",
+    "Search463.sensitivity",
+    "TreeAudit.exactBound",
+    "TreeAudit.supplyBoundary",
+    "TreeAudit.binaryPlan",
+    "TreeAudit.oneStop",
+    "TreeAudit.weightedPass",
+    "TreeAudit.demandMass",
+    "TreeAudit.boundary",
+    "TreeAudit.customerIndex",
+    "TreeAudit.catalogueExact",
+    "TreeAudit.completeMaster"
+   ]
+  },
+  {
+   "plan_sha256": "ea3fd7ae4023a72dcf08f2495c009f25da5a82afdc408e8122c9e38609a5545e",
+   "round": "r26",
+   "rules": [
+    "Finset.mem_filter",
+    "Finset.mem_univ",
+    "Finset.sum_const",
+    "Function.Injective",
+    "mul_one",
+    "not_false_eq_true",
+    "or_comm",
+    "true_and"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "induction",
+    "linarith",
+    "obtain",
+    "omega",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa"
+   ],
+   "targets": [
+    "Search463.bounds",
+    "Search463.sensitivity",
+    "TreeAudit.exactBound",
+    "TreeAudit.supplyBoundary",
+    "TreeAudit.binaryPlan",
+    "TreeAudit.oneStop",
+    "TreeAudit.weightedPass",
+    "TreeAudit.demandMass",
+    "TreeAudit.boundary",
+    "TreeAudit.customerIndex",
+    "TreeAudit.catalogueExact",
+    "TreeAudit.completeMaster",
+    "TreeAudit.exactSearch",
+    "TreeAudit.empiricalAverage",
+    "TreeAudit.dataMoments",
+    "TreeAudit.everyMaster"
+   ]
+  }
+ ],
+ "P0464": [
+  {
+   "plan_sha256": "3261b1e2b65bfb1ac53f036674e7a7e580c914671910906101d4d6f475d5983c",
+   "round": "r27",
+   "rules": [
+    "add_zero",
+    "mul_zero",
+    "zero_mul"
+   ],
+   "tactics": [
+    "exact",
+    "linarith",
+    "norm_num",
+    "simp"
+   ],
+   "targets": [
+    "Audit464.ref10_opt",
+    "Audit464.ref10_vs_original"
+   ]
+  }
+ ],
+ "P0465": [
+  {
+   "plan_sha256": "26de45693b090a4b6c993c17aadb2cb7098fe749e00e34eb749a5db88e1322e1",
+   "round": "r22",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "exact",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw"
+   ],
+   "targets": [
+    "Search465.quoteValue",
+    "Search465.opposing",
+    "Search465.noOrdering",
+    "Search465.controls",
+    "Search465.oracle",
+    "Search465.pair",
+    "Search465.incompatible",
+    "Search465.separation"
+   ]
+  }
+ ],
+ "P0467": [
+  {
+   "plan_sha256": "5c7e63adf04cfee4d4ac49f51799acfd0a0c7f716de3f17df8b14c59ec734ad5",
+   "round": "r22",
+   "rules": [
+    "Finset.mul_sum",
+    "Finset.sum_sub_distrib"
+   ],
+   "tactics": [
+    "exact",
+    "exact_mod_cast",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "ring",
+    "simp"
+   ],
+   "targets": [
+    "Search467.fair_ok",
+    "Search467.idle",
+    "Search467.neutral",
+    "Search467.minimum",
+    "Search467.horizon"
+   ]
+  },
+  {
+   "plan_sha256": "41ff529fb6fcc2c5bdb7af6ee7c6d40dd406c376577f089e20f77240de4288e6",
+   "round": "r23",
+   "rules": [
+    "Fin.sum_univ_one",
+    "Finset.mul_sum",
+    "Finset.sum_sub_distrib",
+    "one_mul",
+    "sub_self"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "rcases",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search467.fair_ok",
+    "Search467.idle",
+    "Search467.neutral",
+    "Search467.minimum",
+    "Search467.horizon",
+    "R23Queues.centered",
+    "R23Queues.singleRegime",
+    "R23Queues.equal_rates"
+   ]
+  },
+  {
+   "plan_sha256": "3908cd780b7e1dc6fcddff8a3981ca13bf0d751994662c345693ce174ee85e5a",
+   "round": "r24",
+   "rules": [
+    "Fin.sum_univ_one",
+    "Finset.mul_sum",
+    "Finset.sum_sub_distrib",
+    "one_mul",
+    "sub_self"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search467.fair_ok",
+    "Search467.idle",
+    "Search467.neutral",
+    "Search467.minimum",
+    "Search467.horizon",
+    "R23Queues.centered",
+    "R23Queues.singleRegime",
+    "R23Queues.equal_rates",
+    "QueuePolicy.policyValues",
+    "QueuePolicy.noChoiceOfState",
+    "QueuePolicy.sameInfimum"
+   ]
+  },
+  {
+   "plan_sha256": "32b9165673011e604cf820a2197e03e96c79c756f37dd37894c9b49c7d513c32",
+   "round": "r26",
+   "rules": [
+    "Fin.sum_univ_one",
+    "Finset.mul_sum",
+    "Finset.sum_comm",
+    "Finset.sum_mul",
+    "Finset.sum_sub_distrib",
+    "mul_comm",
+    "one_mul",
+    "sub_self"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search467.fair_ok",
+    "Search467.idle",
+    "Search467.neutral",
+    "Search467.minimum",
+    "Search467.horizon",
+    "R23Queues.centered",
+    "R23Queues.singleRegime",
+    "R23Queues.equal_rates",
+    "QueuePolicy.policyValues",
+    "QueuePolicy.noChoiceOfState",
+    "QueuePolicy.sameInfimum",
+    "QueuePolicy.covariance",
+    "QueuePolicy.serviceProduct",
+    "QueuePolicy.allRegimes",
+    "QueuePolicy.allPolicies"
+   ]
+  }
+ ],
+ "P0468": [
+  {
+   "plan_sha256": "f03debe4629a0072bb372d1bc45c9de5be275bdd94248e0ec296730edafd7c0c",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rw"
+   ],
+   "targets": [
+    "Search468.static",
+    "Search468.pointwise",
+    "Search468.transient"
+   ]
+  },
+  {
+   "plan_sha256": "e962b965b6587ecb3c50d72086a4160b38bf44eadfc70f6a03b229cbb1acc6df",
+   "round": "r23",
+   "rules": [
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_sub_distrib",
+    "add_mul",
+    "mul_comm"
+   ],
+   "tactics": [
+    "congr",
+    "dsimp",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search468.static",
+    "Search468.pointwise",
+    "Search468.transient",
+    "R23Routing.unpack",
+    "R23Routing.dualBound",
+    "R23Routing.limitFlow"
+   ]
+  },
+  {
+   "plan_sha256": "51cd41241e172d9df636c465bc93b9253691d58230030cc3ba60b0cf383372c5",
+   "round": "r24",
+   "rules": [
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_sub_distrib",
+    "Function.Injective",
+    "Set.mem_setOf_eq",
+    "add_mul",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search468.static",
+    "Search468.pointwise",
+    "Search468.transient",
+    "R23Routing.unpack",
+    "R23Routing.dualBound",
+    "R23Routing.limitFlow",
+    "R23Routing.asymptoticBound",
+    "R23Routing.byCompletion",
+    "R23Routing.wholeReturn",
+    "ServiceGraph.noOverlap",
+    "ServiceGraph.countExactly",
+    "ServiceGraph.completedBy",
+    "ServiceGraph.onlyOnce",
+    "ServiceGraph.noExplosion",
+    "ServiceGraph.lineBudget",
+    "ServiceGraph.emptyStart",
+    "ServiceGraph.traceRows",
+    "ServiceGraph.traceMeans",
+    "ServiceGraph.policyGraph",
+    "ServiceGraph.immediate",
+    "ServiceGraph.identicalOperations",
+    "ServiceGraph.adaptiveGraph",
+    "ServiceGraph.revealed",
+    "ServiceGraph.ratio"
+   ]
+  },
+  {
+   "plan_sha256": "6b5a2f38a3ff2ad4a5235023d01c063b0fbef126c5753bce03a9378a485768fc",
+   "round": "r26",
+   "rules": [
+    "Finset.mul_sum",
+    "Finset.sum_add_distrib",
+    "Finset.sum_comm",
+    "Finset.sum_sub_distrib",
+    "Function.Injective",
+    "Set.mem_setOf_eq",
+    "add_mul",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "decide",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search468.static",
+    "Search468.pointwise",
+    "Search468.transient",
+    "R23Routing.unpack",
+    "R23Routing.dualBound",
+    "R23Routing.limitFlow",
+    "R23Routing.asymptoticBound",
+    "R23Routing.byCompletion",
+    "R23Routing.wholeReturn",
+    "ServiceGraph.noOverlap",
+    "ServiceGraph.countExactly",
+    "ServiceGraph.completedBy",
+    "ServiceGraph.onlyOnce",
+    "ServiceGraph.noExplosion",
+    "ServiceGraph.lineBudget",
+    "ServiceGraph.emptyStart",
+    "ServiceGraph.traceRows",
+    "ServiceGraph.traceMeans",
+    "ServiceGraph.policyGraph",
+    "ServiceGraph.immediate",
+    "ServiceGraph.identicalOperations",
+    "ServiceGraph.adaptiveGraph",
+    "ServiceGraph.revealed",
+    "ServiceGraph.ratio",
+    "ServiceGraph.eachIndex",
+    "ServiceGraph.uniformRate"
+   ]
+  }
+ ],
+ "P0473": [
+  {
+   "plan_sha256": "435c6c7e5c2a8b4ebded75c572bdcd6855f52bd644ea99468ccfdc925875ffcc",
+   "round": "r27",
+   "rules": [
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "exact",
+    "field_simp",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "rcases",
+    "ring",
+    "rw",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit473.posY",
+    "Audit473.decreasing",
+    "Audit473.junction",
+    "Audit473.curvature",
+    "Audit473.expected_sales",
+    "Audit473.witness"
+   ]
+  }
+ ],
+ "P0475": [
+  {
+   "plan_sha256": "ad68970818cbb51c4b0550ba7c432721be33f47999ff9c65d6b0e7d21ca9e307",
+   "round": "r27",
+   "rules": [],
+   "tactics": [
+    "constructor",
+    "exact",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "rcases",
+    "rw"
+   ],
+   "targets": [
+    "Audit475.positive_definite",
+    "Audit475.separation"
+   ]
+  }
+ ],
+ "P0478": [
+  {
+   "plan_sha256": "7ed7e6292e2afca57dcc84dcde2e842209774439c361c378180b45b7e60dfb56",
+   "round": "r20",
+   "rules": [
+    "Finset.sum_add_distrib"
+   ],
+   "tactics": [
+    "cases",
+    "induction",
+    "rfl",
+    "simp"
+   ],
+   "targets": [
+    "noFastOffset",
+    "scenarioCosts",
+    "generalReset",
+    "stateEq"
+   ]
+  }
+ ],
+ "P0480": [
+  {
+   "plan_sha256": "33bfaee5289e2ecabcd6f00048e6446a053fdbf6670c9ad6b3cc9bfdf1583b7a",
+   "round": "r21",
+   "rules": [
+    "Fin.sum_univ_one",
+    "Fin.sum_univ_succ"
+   ],
+   "tactics": [
+    "constructor",
+    "dsimp",
+    "exact",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "BoxStudy.bothCover",
+    "BoxStudy.tight",
+    "BoxStudy.looseBoundary"
+   ]
+  },
+  {
+   "plan_sha256": "1e6877ec137387a8ef3deefac9b8eebd4b30864ab3ae2147d455b70028d7c960",
+   "round": "r22",
+   "rules": [
+    "Fin.sum_univ_one",
+    "Fin.sum_univ_succ"
+   ],
+   "tactics": [
+    "constructor",
+    "dsimp",
+    "exact",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "BoxStudy.bothCover",
+    "BoxStudy.tight",
+    "BoxStudy.looseBoundary"
+   ]
+  }
+ ],
+ "P0483": [
+  {
+   "plan_sha256": "24f5eb3e6860a0603977a1d6ac68a638fcaac904c27697365c627c914a1c422f",
+   "round": "r20",
+   "rules": [
+    "Finset.sum_mul",
+    "Finset.sum_sub_distrib",
+    "one_mul"
+   ],
+   "tactics": [
+    "abel",
+    "rw",
+    "simp",
+    "simp_rw"
+   ],
+   "targets": [
+    "sameSiteOperation",
+    "commonBranchPrice"
+   ]
+  }
+ ],
+ "P0485": [
+  {
+   "plan_sha256": "645c30223af1abada38862fc3d2e7a366bb9b2fd5631e43ca43ada35e9c754ad",
+   "round": "r22",
+   "rules": [
+    "mul_one"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "field_simp",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search485.derivatives",
+    "Search485.regularity",
+    "Search485.decreasing",
+    "Search485.separation",
+    "Search485.manuscript_calibration",
+    "Search485.pinned",
+    "Search485.line_curvature",
+    "Search485.inverse_regular",
+    "Search485.prices",
+    "Search485.ordered",
+    "Search485.constant_value",
+    "Search485.no_repricing"
+   ]
+  }
+ ],
+ "P0486": [
+  {
+   "plan_sha256": "8159beb4327a0fa15d40cafc6b87ced5ea112bcb95deff9410eb1ee1532845df",
+   "round": "r21",
+   "rules": [
+    "if_neg",
+    "le_refl"
+   ],
+   "tactics": [
+    "by_cases",
+    "exact",
+    "linarith",
+    "norm_num",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "sameExpectedRevenue",
+    "Observability.noSalesOnlyImplementation",
+    "Observability.bothWindows"
+   ]
+  },
+  {
+   "plan_sha256": "0585f95a262a0f1a15288395c6e417f8c43b26ed242074ddc0f122c41a9638b9",
+   "round": "r22",
+   "rules": [
+    "if_neg",
+    "le_refl"
+   ],
+   "tactics": [
+    "by_cases",
+    "exact",
+    "linarith",
+    "norm_num",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "sameExpectedRevenue",
+    "Observability.noSalesOnlyImplementation",
+    "Observability.bothWindows"
+   ]
+  }
+ ],
+ "P0487": [
+  {
+   "plan_sha256": "5a3a75bb6b40daeeb496f0786c8e0f6256e339e16c60870a4b5a50bfa6b25d24",
+   "round": "r28",
+   "rules": [
+    "Set.mem_preimage",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "decide",
+    "exact",
+    "funext",
+    "induction",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Audit487.allRules",
+    "Audit487.actual",
+    "Audit487.account",
+    "Audit487.everyPath",
+    "Audit487.backup",
+    "Audit487.finalPeriod",
+    "Audit487.reward",
+    "Audit487.optimum",
+    "Audit487.omission"
+   ]
+  }
+ ],
+ "P0490": [
+  {
+   "plan_sha256": "28117a3ed457638a548f5f9286814bcd02e182db28f77030702111767d08ca7a",
+   "round": "r22",
+   "rules": [
+    "add_zero"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search490.allowed",
+    "Search490.separate",
+    "Search490.expected_gap"
+   ]
+  },
+  {
+   "plan_sha256": "f40a5af10d053918b4cc15780cb09e6845d5d3a075be438456579d3f543d6ce2",
+   "round": "r23",
+   "rules": [
+    "add_zero",
+    "mul_zero",
+    "zero_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search490.allowed",
+    "Search490.separate",
+    "Search490.expected_gap",
+    "R23Inventory.exclusive",
+    "R23Inventory.delayed",
+    "R23Inventory.arrival",
+    "R23Inventory.nonanticipating",
+    "R23Inventory.graph_iff",
+    "R23Inventory.same_bill"
+   ]
+  },
+  {
+   "plan_sha256": "3564b50523db5ca4b71d9acc1c19354ee6da174beb6ff2c0b6085330a5657a4c",
+   "round": "r24",
+   "rules": [
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_zero",
+    "zero_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search490.allowed",
+    "Search490.separate",
+    "Search490.expected_gap",
+    "R23Inventory.exclusive",
+    "R23Inventory.delayed",
+    "R23Inventory.arrival",
+    "R23Inventory.nonanticipating",
+    "R23Inventory.graph_iff",
+    "R23Inventory.same_bill",
+    "Inventory24.meas",
+    "Inventory24.legal_path",
+    "Inventory24.preserve",
+    "Inventory24.optimum",
+    "Split490.measurable_record",
+    "Split490.information",
+    "Split490.independentSlots"
+   ]
+  },
+  {
+   "plan_sha256": "b4d93e9b2663ea969471ff3c1e63a16d31c3acac1b2fa6eba87bc25e2421b10e",
+   "round": "r25",
+   "rules": [
+    "add_zero",
+    "if_neg",
+    "if_pos",
+    "mul_zero",
+    "zero_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search490.allowed",
+    "Search490.separate",
+    "Search490.expected_gap",
+    "R23Inventory.exclusive",
+    "R23Inventory.delayed",
+    "R23Inventory.arrival",
+    "R23Inventory.nonanticipating",
+    "R23Inventory.graph_iff",
+    "R23Inventory.same_bill",
+    "Inventory24.meas",
+    "Inventory24.legal_path",
+    "Inventory24.preserve",
+    "Inventory24.optimum",
+    "Split490.measurable_record",
+    "Split490.information",
+    "Split490.independentSlots",
+    "Ref25Root.rootRestriction",
+    "Ref25Root.bounds",
+    "Ref25Root.costGap"
+   ]
+  }
+ ],
+ "P0495": [
+  {
+   "plan_sha256": "8c82df9c612d3360f33e3678de3fddc3a9adca20da1e96051b67be05f7cb5d61",
+   "round": "r20",
+   "rules": [],
+   "tactics": [
+    "exact",
+    "obtain",
+    "simp"
+   ],
+   "targets": [
+    "finalLegRequired",
+    "endsImpliesMandatory"
+   ]
+  },
+  {
+   "plan_sha256": "b52fd39f3a18f09cab521ac0b5965bf9326c1b19408025abf13186aed6535e66",
+   "round": "r21",
+   "rules": [
+    "Fin.sum_univ_one",
+    "Finset.sum_range_succ",
+    "if_pos"
+   ],
+   "tactics": [
+    "cases",
+    "exact",
+    "fin_cases",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search495.rates",
+    "Search495.noDispatch",
+    "Search495.noFrozenContinuation",
+    "Search495.discharge"
+   ]
+  }
+ ],
+ "P0496": [
+  {
+   "plan_sha256": "6ec99fc1a1e33b76884c52d895fce9a04c6c1a1559699742c57108f74408e473",
+   "round": "r22",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "linarith",
+    "nlinarith",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search496.inside",
+    "Search496.second",
+    "Search496.all_prices"
+   ]
+  },
+  {
+   "plan_sha256": "98e2dd8f89ee515756d1041a8007bcc0d9b65c18fbb439d96e42414815fdb0ab",
+   "round": "r23",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search496.inside",
+    "Search496.second",
+    "Search496.all_prices",
+    "R23Pooling.support",
+    "R23Pooling.inverse",
+    "R23Pooling.atom",
+    "R23Pooling.attained",
+    "R23Pooling.strategic",
+    "R23Pooling.mixed",
+    "R23Pooling.noBuyer"
+   ]
+  },
+  {
+   "plan_sha256": "108a62e04bba3c9d04827baba0010b0a9777e3c198b0cb8b6f0e77847ea4baf0",
+   "round": "r24",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search496.inside",
+    "Search496.second",
+    "Search496.all_prices",
+    "R23Pooling.support",
+    "R23Pooling.inverse",
+    "R23Pooling.atom",
+    "R23Pooling.attained",
+    "R23Pooling.strategic",
+    "R23Pooling.mixed",
+    "R23Pooling.noBuyer",
+    "R24Pricing.bayes",
+    "R24Pricing.measurable_draw",
+    "R24Pricing.cdf",
+    "R24Pricing.jointBest",
+    "Pool24.rule",
+    "Pool24.exchange",
+    "Pool24.atomic",
+    "Pool24.bestAt",
+    "Pool24.mixedSecond",
+    "Pool24.exactRegret",
+    "Pool24.ten",
+    "Pool24.neverSeparated",
+    "Pool24.realizedCaps"
+   ]
+  },
+  {
+   "plan_sha256": "e31ce8dba5e9d42aacc5bcd3687b9e3f508ecf5da7404cb03c6ba53032a9c3f8",
+   "round": "r26",
+   "rules": [
+    "Function.comp_def",
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search496.inside",
+    "Search496.second",
+    "Search496.all_prices",
+    "R23Pooling.support",
+    "R23Pooling.inverse",
+    "R23Pooling.atom",
+    "R23Pooling.attained",
+    "R23Pooling.strategic",
+    "R23Pooling.mixed",
+    "R23Pooling.noBuyer",
+    "R24Pricing.bayes",
+    "R24Pricing.measurable_draw",
+    "R24Pricing.cdf",
+    "R24Pricing.jointBest",
+    "Pool24.rule",
+    "Pool24.exchange",
+    "Pool24.atomic",
+    "Pool24.bestAt",
+    "Pool24.mixedSecond",
+    "Pool24.exactRegret",
+    "Pool24.ten",
+    "Pool24.neverSeparated",
+    "Pool24.realizedCaps",
+    "Ref26.measurable",
+    "Ref26.symmetric",
+    "Ref26.continuationBest",
+    "Ref26.best",
+    "Ref26.path",
+    "Ref26.separates",
+    "Ref26.bayes",
+    "Ref26.mixed"
+   ]
+  }
+ ],
+ "P0497": [
+  {
+   "plan_sha256": "40196d761c6540bf0b215360c45c62dad2d18d84cee01b90ebf57bfe1869cafd",
+   "round": "r21",
+   "rules": [
+    "Fin.forall_fin_succ",
+    "Fin.sum_univ_succ"
+   ],
+   "tactics": [
+    "congr",
+    "decide",
+    "exact",
+    "ext",
+    "fin_cases",
+    "norm_num",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "InitialOverflow.witness"
+   ]
+  }
+ ],
+ "P0500": [
+  {
+   "plan_sha256": "457acbb7702df511c0ba8f267391e4cc6f84c2d27bca7e5b30f6df3e9efd0a27",
+   "round": "r22",
+   "rules": [
+    "Nat.cast_one",
+    "div_one",
+    "one_mul",
+    "sub_self",
+    "zero_add"
+   ],
+   "tactics": [
+    "exact",
+    "field_simp",
+    "linarith",
+    "norm_num",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search500.beta11",
+    "Search500.beta21",
+    "Search500.one",
+    "Search500.steady"
+   ]
+  },
+  {
+   "plan_sha256": "3a40dc61ae115c154e80693eaa801dfa7a5b6fc34b780e45b5894512201f3b2a",
+   "round": "r23",
+   "rules": [
+    "Nat.cast_one",
+    "and_self",
+    "div_one",
+    "mul_comm",
+    "one_mul",
+    "sub_self",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "field_simp",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search500.beta11",
+    "Search500.beta21",
+    "Search500.one",
+    "Search500.steady",
+    "Search500.Full.rankBridge",
+    "Search500.Full.batchBridge",
+    "Search500.Full.trajectoryBridge"
+   ]
+  },
+  {
+   "plan_sha256": "ec02fe7d7058ca78ce7389b7d1d8d29287d9fa56bf537480d13d882d08ec0390",
+   "round": "r24",
+   "rules": [
+    "Nat.cast_one",
+    "and_self",
+    "div_one",
+    "mul_comm",
+    "one_mul",
+    "sub_self",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "field_simp",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search500.beta11",
+    "Search500.beta21",
+    "Search500.one",
+    "Search500.steady",
+    "Search500.Full.rankBridge",
+    "Search500.Full.batchBridge",
+    "Search500.Full.trajectoryBridge",
+    "Search500.Full.constantStock",
+    "Search500.Full.control_graph",
+    "Search500.Full.stockIntegral",
+    "Search500.Full.all_controls"
+   ]
+  },
+  {
+   "plan_sha256": "1190d0cc7fcc55fc9a1d4c7c70564f76bcfa35caab2a1081e7e3cf99fd9fbf95",
+   "round": "r26",
+   "rules": [
+    "Nat.cast_one",
+    "and_self",
+    "div_one",
+    "mul_comm",
+    "one_mul",
+    "sub_self",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "field_simp",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search500.beta11",
+    "Search500.beta21",
+    "Search500.one",
+    "Search500.steady",
+    "Search500.Full.rankBridge",
+    "Search500.Full.batchBridge",
+    "Search500.Full.trajectoryBridge",
+    "Search500.Full.constantStock",
+    "Search500.Full.control_graph",
+    "Search500.Full.stockIntegral",
+    "Search500.Full.all_controls",
+    "Search500.Full.scaledArrivals",
+    "Search500.Full.realized"
+   ]
+  }
+ ],
+ "P0502": [
+  {
+   "plan_sha256": "305bed90b7e6178f077bd8f792112a5a74261ba69d72d801d8154b7610c28722",
+   "round": "r27",
+   "rules": [
+    "Nat.cast_add",
+    "Nat.cast_one"
+   ],
+   "tactics": [
+    "by_cases",
+    "decide",
+    "linarith",
+    "norm_num",
+    "omega",
+    "rcases",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Bus502.noPassengers",
+    "Bus502.allChoices",
+    "Bus502.everyEpoch",
+    "Bus502.operation",
+    "Bus502.positionConflict",
+    "Bus502.epochConflict",
+    "Bus502.timeConflict",
+    "Bus502.separation"
+   ]
+  }
+ ],
+ "P0503": [
+  {
+   "plan_sha256": "6868080da914ffb6545d6c940070501fd156b265050974d95ada21f06243349e",
+   "round": "r22",
+   "rules": [
+    "add_zero",
+    "one_mul",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search503.deadline",
+    "Search503.reach_bound",
+    "Search503.domination",
+    "Search503.attainable"
+   ]
+  },
+  {
+   "plan_sha256": "b21c541cd3afa7fe193c0dcf6a7805db5b454f32ff3bbf5b8495432cb1b896ba",
+   "round": "r23",
+   "rules": [
+    "Nat.cast_zero",
+    "add_zero",
+    "if_neg",
+    "le_refl",
+    "mul_zero",
+    "one_mul",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search503.deadline",
+    "Search503.reach_bound",
+    "Search503.domination",
+    "Search503.attainable",
+    "Search503.RealTime.below",
+    "Search503.RealTime.order",
+    "Search503.RealTime.zeroAfter",
+    "Search503.RealTime.realize",
+    "Search503.RealTime.realTimeBest"
+   ]
+  },
+  {
+   "plan_sha256": "b6c0c1134665ea577d2ef7811af1751edabde98540580e0b9776a4214d107926",
+   "round": "r24",
+   "rules": [
+    "Finset.sum_mul",
+    "Nat.cast_zero",
+    "add_zero",
+    "and_assoc",
+    "if_neg",
+    "if_pos",
+    "le_refl",
+    "mul_one",
+    "mul_zero",
+    "one_mul",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search503.deadline",
+    "Search503.reach_bound",
+    "Search503.domination",
+    "Search503.attainable",
+    "Search503.RealTime.below",
+    "Search503.RealTime.order",
+    "Search503.RealTime.zeroAfter",
+    "Search503.RealTime.realize",
+    "Search503.RealTime.realTimeBest",
+    "Search503.R24.scaled",
+    "Search503.R24.upper",
+    "Search503.R24.secondBest",
+    "Search503.R24.exactReport",
+    "Network24.measurable_u",
+    "Network24.finite",
+    "Network24.eventually_hit",
+    "Network24.all_values",
+    "Routes503.legalFeedback",
+    "Routes503.missedDeadline",
+    "Routes503.recursion",
+    "Routes503.allVisits",
+    "Routes503.policyGraph"
+   ]
+  },
+  {
+   "plan_sha256": "c3741a17663bfb7ea6ecb81778b4015b9f29767143acbaee3765cafb01c36ea3",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_mul",
+    "Nat.cast_zero",
+    "add_zero",
+    "and_assoc",
+    "if_neg",
+    "if_pos",
+    "le_refl",
+    "mul_one",
+    "mul_zero",
+    "one_mul",
+    "zero_add",
+    "zero_mul"
+   ],
+   "tactics": [
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search503.deadline",
+    "Search503.reach_bound",
+    "Search503.domination",
+    "Search503.attainable",
+    "Search503.RealTime.below",
+    "Search503.RealTime.order",
+    "Search503.RealTime.zeroAfter",
+    "Search503.RealTime.realize",
+    "Search503.RealTime.realTimeBest",
+    "Search503.R24.scaled",
+    "Search503.R24.upper",
+    "Search503.R24.secondBest",
+    "Search503.R24.exactReport",
+    "Network24.measurable_u",
+    "Network24.finite",
+    "Network24.eventually_hit",
+    "Network24.all_values",
+    "Routes503.legalFeedback",
+    "Routes503.missedDeadline",
+    "Routes503.recursion",
+    "Routes503.allVisits",
+    "Routes503.policyGraph",
+    "Search503.R26.sound",
+    "Search503.R26.complete",
+    "Search503.R26.exactBatch"
+   ]
+  }
+ ],
+ "P0504": [
+  {
+   "plan_sha256": "02f4ecdc114e52c79147ae3528ee117d4da3232f58c46acba131c91d6fcabd05",
+   "round": "r22",
+   "rules": [
+    "le_refl"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "obtain",
+    "omega",
+    "rw"
+   ],
+   "targets": [
+    "Search504.fifo_characterization",
+    "Search504.before_first"
+   ]
+  },
+  {
+   "plan_sha256": "2bc935769cc80a059ae7af4e15fbb77f1baabe4b1788816573e75785dd18f365",
+   "round": "r23",
+   "rules": [
+    "Finset.sum_sub_distrib",
+    "le_refl"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "field_simp",
+    "funext",
+    "linarith",
+    "obtain",
+    "omega",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search504.fifo_characterization",
+    "Search504.before_first",
+    "Search504.Network.exactDepartures",
+    "Search504.Network.capacityBridge",
+    "Search504.Network.scaleBridge",
+    "Search504.Network.optimizationBridge"
+   ]
+  },
+  {
+   "plan_sha256": "039b2db58c633f028a25a8b275bf4f8cc02e19344681904c60def9e763c9e7ed",
+   "round": "r24",
+   "rules": [
+    "Finset.sum_sub_distrib",
+    "le_refl"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "field_simp",
+    "funext",
+    "linarith",
+    "obtain",
+    "omega",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search504.fifo_characterization",
+    "Search504.before_first",
+    "Search504.Network.exactDepartures",
+    "Search504.Network.capacityBridge",
+    "Search504.Network.scaleBridge",
+    "Search504.Network.optimizationBridge",
+    "Search504.Network.single_queue",
+    "Search504.Network.no_hidden_cost",
+    "Search504.Network.all_allocations"
+   ]
+  },
+  {
+   "plan_sha256": "38e89fbb3616bff8b513043fde9b61d29107c92681a78fe2b3b838e0644b925e",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_sub_distrib",
+    "le_refl",
+    "mul_comm"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "field_simp",
+    "funext",
+    "linarith",
+    "obtain",
+    "omega",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search504.fifo_characterization",
+    "Search504.before_first",
+    "Search504.Network.exactDepartures",
+    "Search504.Network.capacityBridge",
+    "Search504.Network.scaleBridge",
+    "Search504.Network.optimizationBridge",
+    "Search504.Network.single_queue",
+    "Search504.Network.no_hidden_cost",
+    "Search504.Network.all_allocations",
+    "Search504.Network.heavyLoad",
+    "Search504.Network.lightLoad",
+    "Search504.Network.nominal",
+    "Search504.Network.noMixed",
+    "Search504.Network.allOptimizers"
+   ]
+  }
+ ],
+ "P0505": [
+  {
+   "plan_sha256": "6c3a2520d1abc8b64ff508800466ff415ab9d6ec63b45a106e51b5f7500f4d88",
+   "round": "r22",
+   "rules": [
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "exact",
+    "obtain",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search505.positive_histories",
+    "Search505.safe_paths",
+    "Search505.safe_causal",
+    "Search505.same_cost"
+   ]
+  },
+  {
+   "plan_sha256": "f2a0ca142e62241a3f67e3363724a4f2a4ebe571c478dce01a07ca343225cc5c",
+   "round": "r23",
+   "rules": [
+    "add_zero",
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "exact",
+    "ext",
+    "linarith",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search505.positive_histories",
+    "Search505.safe_paths",
+    "Search505.safe_causal",
+    "Search505.same_cost",
+    "Search505.adaptedSafe",
+    "Search505.idleMonotone",
+    "Search505.capacitySafe",
+    "Search505.seedValue"
+   ]
+  },
+  {
+   "plan_sha256": "c1644f71039edf1594b587ebd8ac549200c54dacabf512f82eb0a83c625931e9",
+   "round": "r24",
+   "rules": [
+    "add_zero",
+    "and_self",
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search505.positive_histories",
+    "Search505.safe_paths",
+    "Search505.safe_causal",
+    "Search505.same_cost",
+    "Search505.adaptedSafe",
+    "Search505.idleMonotone",
+    "Search505.capacitySafe",
+    "Search505.seedValue",
+    "Search505.restrictAdapted",
+    "Search505.restrictFeasible",
+    "Search505.remove_arbitrary_null",
+    "Common24.threshold_iff",
+    "Common24.cannotDistinguish",
+    "Common24.common_event",
+    "Common24.allocations",
+    "Null505.keepEvents",
+    "Null505.canAdvance",
+    "Null505.noRestoration",
+    "Null505.cannotRepairAE"
+   ]
+  },
+  {
+   "plan_sha256": "7bb9bae832faeca70729bde5eb833920d57dcc333a90deb45559c769af42d2e6",
+   "round": "r25",
+   "rules": [
+    "add_zero",
+    "and_self",
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search505.positive_histories",
+    "Search505.safe_paths",
+    "Search505.safe_causal",
+    "Search505.same_cost",
+    "Search505.adaptedSafe",
+    "Search505.idleMonotone",
+    "Search505.capacitySafe",
+    "Search505.seedValue",
+    "Search505.restrictAdapted",
+    "Search505.restrictFeasible",
+    "Search505.remove_arbitrary_null",
+    "Common24.threshold_iff",
+    "Common24.cannotDistinguish",
+    "Common24.common_event",
+    "Common24.allocations",
+    "Null505.keepEvents",
+    "Null505.canAdvance",
+    "Null505.noRestoration",
+    "Null505.cannotRepairAE",
+    "Ref25Switch.boundary",
+    "Ref25Switch.cannotShift"
+   ]
+  }
+ ],
+ "P0506": [
+  {
+   "plan_sha256": "9f248b62c3367fb41d49a42b5ce20a92e4048191b07b15b25c1edd9d423af4dc",
+   "round": "r22",
+   "rules": [
+    "Nat.cast_zero",
+    "add_mul",
+    "mul_assoc",
+    "mul_comm",
+    "mul_one",
+    "mul_zero",
+    "sub_self"
+   ],
+   "tactics": [
+    "cases",
+    "dsimp",
+    "exact",
+    "exact_mod_cast",
+    "funext",
+    "induction",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "omega",
+    "positivity",
+    "rfl",
+    "ring",
+    "ring_nf",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search506.finite_network_gap",
+    "Search506.projections",
+    "Search506.fast",
+    "Search506.slow",
+    "Search506.forced",
+    "Search506.slow_count",
+    "Search506.separate",
+    "Search506.standardized",
+    "Search506.bracket",
+    "Search506.first_arrival",
+    "Search506.first_service",
+    "Search506.two_point_gap"
+   ]
+  }
+ ],
+ "P0509": [
+  {
+   "plan_sha256": "168b2e387e6ea893196ea849c798d5aea0a351fa686448d5835aa9b6336c2e72",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "exact",
+    "ext",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search509.samePred",
+    "Search509.quote",
+    "Search509.zeroRate"
+   ]
+  },
+  {
+   "plan_sha256": "ee037d77b369ad2935b1e359280daece49804812df362ca066da0b4ffacd360a",
+   "round": "r23",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search509.samePred",
+    "Search509.quote",
+    "Search509.zeroRate",
+    "Search509.admission",
+    "Search509.fullAtLimit",
+    "Search509.pays",
+    "Search509.revenueBridge",
+    "Search509.bestBridge"
+   ]
+  },
+  {
+   "plan_sha256": "f30d75f6046097b4786b6eff7eb54aae3e3daf8482301df11052fa2d7083cdde",
+   "round": "r24",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search509.samePred",
+    "Search509.quote",
+    "Search509.zeroRate",
+    "Search509.admission",
+    "Search509.fullAtLimit",
+    "Search509.pays",
+    "Search509.revenueBridge",
+    "Search509.bestBridge",
+    "Search509.sameDuration",
+    "Search509.dynamicsExchange",
+    "Search509.registry",
+    "Search509.allPrices",
+    "Search509.systemOptimum"
+   ]
+  },
+  {
+   "plan_sha256": "d7b085f6fe8b0d81002a84f6ff2d8f99364448a9286aa62a1733d1116d5eb012",
+   "round": "r26",
+   "rules": [
+    "Set.mem_setOf_eq"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search509.samePred",
+    "Search509.quote",
+    "Search509.zeroRate",
+    "Search509.admission",
+    "Search509.fullAtLimit",
+    "Search509.pays",
+    "Search509.revenueBridge",
+    "Search509.bestBridge",
+    "Search509.sameDuration",
+    "Search509.dynamicsExchange",
+    "Search509.registry",
+    "Search509.allPrices",
+    "Search509.systemOptimum",
+    "Search509.Source.freeOnly",
+    "Search509.Source.strictAgreement"
+   ]
+  }
+ ],
+ "P0510": [
+  {
+   "plan_sha256": "79d0b5f31845258fc93439b98622d0965989b2ed1fd3d1ef183b091d467cfe47",
+   "round": "r22",
+   "rules": [
+    "add_zero",
+    "mul_one",
+    "mul_zero"
+   ],
+   "tactics": [
+    "exact",
+    "linarith",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search510.noGain",
+    "Search510.profitCap",
+    "Search510.obstruction"
+   ]
+  },
+  {
+   "plan_sha256": "1d4bbbd4a47f6f87201c321b51f4bef4bc12e47027dd9fd7db1b833c5d27feba",
+   "round": "r23",
+   "rules": [
+    "add_zero",
+    "mul_one",
+    "mul_zero"
+   ],
+   "tactics": [
+    "cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "norm_num",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search510.noGain",
+    "Search510.profitCap",
+    "Search510.obstruction",
+    "Search510.nilResponse",
+    "Search510.primitiveValues"
+   ]
+  },
+  {
+   "plan_sha256": "c4166d591c8c5a24be205e74104c9b889ece9873659948a306f73edda3475d27",
+   "round": "r24",
+   "rules": [
+    "Set.mem_setOf_eq",
+    "add_zero",
+    "if_neg",
+    "mul_left_comm",
+    "mul_one",
+    "mul_zero",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search510.noGain",
+    "Search510.profitCap",
+    "Search510.obstruction",
+    "Search510.nilResponse",
+    "Search510.primitiveValues",
+    "Search510.Menus.preference",
+    "Search510.Menus.trueReports",
+    "Search510.Menus.oneOffer",
+    "Search510.Menus.bothMarkets",
+    "Search510.Negative.scaleUpper",
+    "Search510.Negative.unitPV",
+    "Search510.Negative.finiteConstant",
+    "Search510.Negative.constantPV",
+    "Search510.Negative.unitCap",
+    "Search510.Negative.doubleRent",
+    "Search510.Negative.screenCeiling",
+    "Search510.Negative.singleCeiling",
+    "Search510.Negative.pensionU",
+    "Search510.Negative.pensionPi",
+    "Search510.Negative.pensionOk",
+    "Search510.Negative.exactRegimes",
+    "Search510.Negative.impossibleCertificate",
+    "Search510.Negative.retirementOk",
+    "Search510.Negative.offUpper",
+    "Search510.Negative.separationIfMandatory",
+    "Search510.Negative.unchangedIfRetirementsRemain",
+    "Search510.Negative.actualHits",
+    "Search510.Negative.actualHitOptima",
+    "Search510.Negative.unorderedAtCritical",
+    "Search510.Negative.globalConflict",
+    "Search510.Negative.publicRule",
+    "Search510.Negative.allDates",
+    "Search510.Negative.stationaryDynamics",
+    "Search510.Negative.perpetualCredibility"
+   ]
+  },
+  {
+   "plan_sha256": "7a17215b1c1c5d348b35f61bda32cb77f1f093bc895a3845262bfa13607cfaeb",
+   "round": "r25",
+   "rules": [
+    "Set.mem_setOf_eq",
+    "add_zero",
+    "if_neg",
+    "mul_left_comm",
+    "mul_one",
+    "mul_zero",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search510.noGain",
+    "Search510.profitCap",
+    "Search510.obstruction",
+    "Search510.nilResponse",
+    "Search510.primitiveValues",
+    "Search510.Menus.preference",
+    "Search510.Menus.trueReports",
+    "Search510.Menus.oneOffer",
+    "Search510.Menus.bothMarkets",
+    "Search510.Negative.scaleUpper",
+    "Search510.Negative.unitPV",
+    "Search510.Negative.finiteConstant",
+    "Search510.Negative.constantPV",
+    "Search510.Negative.unitCap",
+    "Search510.Negative.doubleRent",
+    "Search510.Negative.screenCeiling",
+    "Search510.Negative.singleCeiling",
+    "Search510.Negative.pensionU",
+    "Search510.Negative.pensionPi",
+    "Search510.Negative.pensionOk",
+    "Search510.Negative.exactRegimes",
+    "Search510.Negative.impossibleCertificate",
+    "Search510.Negative.retirementOk",
+    "Search510.Negative.offUpper",
+    "Search510.Negative.separationIfMandatory",
+    "Search510.Negative.unchangedIfRetirementsRemain",
+    "Search510.Negative.actualHits",
+    "Search510.Negative.actualHitOptima",
+    "Search510.Negative.unorderedAtCritical",
+    "Search510.Negative.globalConflict",
+    "Search510.Negative.publicRule",
+    "Search510.Negative.allDates",
+    "Search510.Negative.stationaryDynamics",
+    "Search510.Negative.perpetualCredibility",
+    "Search510.SquareRoot.cut_pos",
+    "Search510.SquareRoot.cashRange",
+    "Search510.SquareRoot.cashMeasurable",
+    "Search510.SquareRoot.publicBoth",
+    "Search510.SquareRoot.halfPV",
+    "Search510.SquareRoot.deterministic",
+    "Search510.SquareRoot.best",
+    "Search510.SquareRoot.bothReports",
+    "Search510.SquareRoot.promisedPair",
+    "Search510.SquareRoot.actualMargin",
+    "Search510.SquareRoot.noRetirement",
+    "Search510.SquareRoot.forcedMargin",
+    "Search510.SquareRoot.strictMenuDifference"
+   ]
+  }
+ ],
+ "P0511": [
+  {
+   "plan_sha256": "6b3d4bb410442f5da6c1c650e320b34415e0f53971cc03d7349479bedf33156d",
+   "round": "r22",
+   "rules": [
+    "if_pos"
+   ],
+   "tactics": [
+    "cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search511.stopsNow",
+    "Search511.globalIC",
+    "Search511.settlement",
+    "Search511.noLocalAtZero"
+   ]
+  },
+  {
+   "plan_sha256": "9abf237e5fe063ba6390d5a34eda8f9e59480ff1c86d85363f9bc0b6628a599a",
+   "round": "r23",
+   "rules": [
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "contradiction",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search511.stopsNow",
+    "Search511.globalIC",
+    "Search511.settlement",
+    "Search511.noLocalAtZero",
+    "Search511.actualRates",
+    "Search511.entryPrice",
+    "Search511.nonnegStop",
+    "Search511.grossCap",
+    "Search511.localCap",
+    "Search511.strictSeparation",
+    "Search511.lawAtTermination",
+    "Search511.residualZero",
+    "Search511.zeroPromises",
+    "Search511.immediateFinite",
+    "Search511.stoppedWitness",
+    "Search511.integrableSeparation",
+    "Search511.observedStoppedLaw",
+    "Search511.globalCap",
+    "Search511.primitiveOptimum",
+    "Search511.submissionStart",
+    "Search511.submissionCap",
+    "Search511.completeAtStop"
+   ]
+  }
+ ],
+ "P0513": [
+  {
+   "plan_sha256": "d61adbfb5051d9ff76cbf6a321b99cc59081effcdd82f54143d39276ffc3616c",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "exact",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search513.firstUnit",
+    "Search513.distinct",
+    "Search513.aggregate"
+   ]
+  },
+  {
+   "plan_sha256": "2f8c7230890fc02bf06aa50009c14fd20e9d52a69563ffd28f6ef15a4cd980d9",
+   "round": "r23",
+   "rules": [
+    "mul_comm"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "ext",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search513.firstUnit",
+    "Search513.distinct",
+    "Search513.aggregate",
+    "Search513.benchmark",
+    "Search513.cashPublic",
+    "Search513.cashPaid",
+    "Search513.cashAgent",
+    "Search513.cashMain"
+   ]
+  },
+  {
+   "plan_sha256": "bee1bce0dfe54d56cdcefc0130194443b55b50ec85e064ac5a3ca6e0c8e21586",
+   "round": "r24",
+   "rules": [
+    "Set.mem_preimage",
+    "Set.mem_setOf_eq",
+    "mul_comm"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search513.firstUnit",
+    "Search513.distinct",
+    "Search513.aggregate",
+    "Search513.benchmark",
+    "Search513.cashPublic",
+    "Search513.cashPaid",
+    "Search513.cashAgent",
+    "Search513.cashMain",
+    "Search513.General.flowMeasurable",
+    "Search513.General.expand",
+    "Search513.General.paymentLaw",
+    "Search513.General.allDeviations",
+    "Search513.General.cashSets"
+   ]
+  },
+  {
+   "plan_sha256": "0f5ba9859baed0be1b7f5fc5d2ab487105b66c5265a8a22140e09d3e9adb3baa",
+   "round": "r26",
+   "rules": [
+    "Set.mem_preimage",
+    "Set.mem_setOf_eq",
+    "add_zero",
+    "mul_comm"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Search513.firstUnit",
+    "Search513.distinct",
+    "Search513.aggregate",
+    "Search513.benchmark",
+    "Search513.cashPublic",
+    "Search513.cashPaid",
+    "Search513.cashAgent",
+    "Search513.cashMain",
+    "Search513.General.flowMeasurable",
+    "Search513.General.expand",
+    "Search513.General.paymentLaw",
+    "Search513.General.allDeviations",
+    "Search513.General.cashSets",
+    "Search513.Representation.atZero",
+    "Search513.Representation.noProgress",
+    "Search513.Representation.zeroFlow",
+    "Search513.Representation.sameBook",
+    "Search513.Representation.canonical",
+    "Search513.Representation.paymentMeasure",
+    "Search513.Representation.sameEconomics",
+    "Search513.Whole.ledger",
+    "Search513.Whole.transfer",
+    "Search513.Whole.feasible",
+    "Search513.Whole.frozen",
+    "Search513.Whole.excludes",
+    "Search513.Whole.separated"
+   ]
+  }
+ ],
+ "P0515": [
+  {
+   "plan_sha256": "24e7864499d9a7e8e206a18348d7ad9932e944a711b78eefd70584d954293cd3",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "funext",
+    "induction",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search515.balance",
+    "Search515.allSeasons",
+    "Search515.uncappedMean",
+    "Search515.stockout"
+   ]
+  },
+  {
+   "plan_sha256": "fd505696c98a79bab4f945dea2a9d0ec796c9ba3943310a33d5886efb9b373a4",
+   "round": "r23",
+   "rules": [
+    "Finset.sum_range_succ",
+    "add_assoc"
+   ],
+   "tactics": [
+    "exact",
+    "funext",
+    "induction",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search515.balance",
+    "Search515.allSeasons",
+    "Search515.uncappedMean",
+    "Search515.stockout",
+    "Search515.receiptSum",
+    "Search515.roll",
+    "Search515.cashflow"
+   ]
+  },
+  {
+   "plan_sha256": "88f476907fbe789a61d740d889710bb58c4a749c7ff7efd9be4681430effaee9",
+   "round": "r24",
+   "rules": [
+    "Finset.sum_range_succ",
+    "Set.mem_setOf_eq",
+    "add_assoc"
+   ],
+   "tactics": [
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search515.balance",
+    "Search515.allSeasons",
+    "Search515.uncappedMean",
+    "Search515.stockout",
+    "Search515.receiptSum",
+    "Search515.roll",
+    "Search515.cashflow",
+    "Search515.EveryPolicy.inventory",
+    "Search515.EveryPolicy.billing",
+    "Search515.EveryPolicy.sameInformation",
+    "Search515.EveryPolicy.everySeason",
+    "Search515.EveryPolicy.stockRange",
+    "Search515.EveryPolicy.validPosts",
+    "Search515.EveryPolicy.centered",
+    "Search515.EveryPolicy.fullPolicies"
+   ]
+  },
+  {
+   "plan_sha256": "e79d9997188196e0c178fc5f8291299182e223a200cabc374059e1e5f55cd8c4",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_range_succ",
+    "Set.mem_setOf_eq",
+    "add_assoc",
+    "mul_comm"
+   ],
+   "tactics": [
+    "cases",
+    "constructor",
+    "exact",
+    "exact_mod_cast",
+    "ext",
+    "funext",
+    "induction",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search515.balance",
+    "Search515.allSeasons",
+    "Search515.uncappedMean",
+    "Search515.stockout",
+    "Search515.receiptSum",
+    "Search515.roll",
+    "Search515.cashflow",
+    "Search515.EveryPolicy.inventory",
+    "Search515.EveryPolicy.billing",
+    "Search515.EveryPolicy.sameInformation",
+    "Search515.EveryPolicy.everySeason",
+    "Search515.EveryPolicy.stockRange",
+    "Search515.EveryPolicy.validPosts",
+    "Search515.EveryPolicy.centered",
+    "Search515.EveryPolicy.fullPolicies",
+    "Search515.EveryPolicy.pricedGraph",
+    "Search515.EveryPolicy.normalize",
+    "Search515.EveryPolicy.countdown",
+    "Search515.EveryPolicy.noiseIndex"
+   ]
+  }
+ ],
+ "P0516": [
+  {
+   "plan_sha256": "0fc91320ad4eaf9c3c7c09ef7ec9bc5787f7ebd2799f3d7411ff29d2f7fb8629",
+   "round": "r21",
+   "rules": [
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "field_simp",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simpa"
+   ],
+   "targets": [
+    "BenchmarkWitness.curveRange",
+    "BenchmarkWitness.implementable",
+    "BenchmarkWitness.firstAction",
+    "BenchmarkWitness.analyticInputs",
+    "BenchmarkWitness.dataChecks",
+    "BenchmarkWitness.counter",
+    "BenchmarkWitness.noManuscriptBenchmark"
+   ]
+  }
+ ],
+ "P0518": [
+  {
+   "plan_sha256": "af02dbcd4bdb983eff6b706c567912e65552e58cd100e5374c79efa10da2af1b",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "induction",
+    "norm_num",
+    "rfl",
+    "ring",
+    "simp"
+   ],
+   "targets": [
+    "Search518.adaptive",
+    "Search518.realized",
+    "Search518.feedback"
+   ]
+  },
+  {
+   "plan_sha256": "95c4728e44eb6fc87a5327991b6456ff465d5d1eb9a5d15d9549279a4c47f311",
+   "round": "r23",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Finset.sum_mul",
+    "add_assoc",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "induction",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search518.adaptive",
+    "Search518.realized",
+    "Search518.feedback",
+    "Search518.partition",
+    "Search518.addCash",
+    "Search518.fullPath",
+    "Search518.expectedTotal"
+   ]
+  },
+  {
+   "plan_sha256": "10fd36f01df5107eef9a3482866f42110cd4f3fd714957b4f659ecd47f599346",
+   "round": "r24",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Finset.sum_mul",
+    "add_assoc",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "ext",
+    "induction",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search518.adaptive",
+    "Search518.realized",
+    "Search518.feedback",
+    "Search518.partition",
+    "Search518.addCash",
+    "Search518.fullPath",
+    "Search518.expectedTotal",
+    "Search518.lawExt",
+    "Search518.sameRevenue",
+    "Search518.environments",
+    "Search518.fixedEnvironment"
+   ]
+  },
+  {
+   "plan_sha256": "faeb9a437159d39b1ec57ba1ce5caf073d83b9cadf5d4388c4f0a860c15b7aad",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "Finset.sum_mul",
+    "add_assoc",
+    "one_mul",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "exact",
+    "ext",
+    "induction",
+    "norm_num",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search518.adaptive",
+    "Search518.realized",
+    "Search518.feedback",
+    "Search518.partition",
+    "Search518.addCash",
+    "Search518.fullPath",
+    "Search518.expectedTotal",
+    "Search518.lawExt",
+    "Search518.sameRevenue",
+    "Search518.environments",
+    "Search518.fixedEnvironment",
+    "Search518.recoverClusters",
+    "Search518.clusterOptimization"
+   ]
+  }
+ ],
+ "P0519": [
+  {
+   "plan_sha256": "ebd32a57d4ddfc4250f9c5e2904b0d43ccc74206b3ce2ca38c866d35b0fcf441",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "funext",
+    "induction",
+    "omega",
+    "rcases",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search519.forecast",
+    "Search519.arrivalForecast",
+    "Search519.sameRate"
+   ]
+  },
+  {
+   "plan_sha256": "6cb0e7a6c0de1e0bcc7867f57c124100a83313b3f02babf222fc83256b50cb52",
+   "round": "r23",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "dsimp",
+    "exact",
+    "funext",
+    "induction",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search519.forecast",
+    "Search519.arrivalForecast",
+    "Search519.sameRate",
+    "Search519.support",
+    "Search519.stockCongr",
+    "Search519.determined",
+    "Search519.uniqueRate",
+    "Search519.comparison"
+   ]
+  },
+  {
+   "plan_sha256": "79da16569566e87e709605b492d67292fbe46533c53466edf0791236fafa387c",
+   "round": "r24",
+   "rules": [
+    "Set.mem_setOf_eq"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search519.forecast",
+    "Search519.arrivalForecast",
+    "Search519.sameRate",
+    "Search519.support",
+    "Search519.stockCongr",
+    "Search519.determined",
+    "Search519.uniqueRate",
+    "Search519.comparison",
+    "Search519.sameProjection",
+    "Search519.sameForecast",
+    "Search519.eliminate",
+    "Search519.allRules",
+    "Search519.bothInfima"
+   ]
+  },
+  {
+   "plan_sha256": "c707ce216574a2715d39afe0c248827565db3bc9e06ec46733d6c9b833c4f3dd",
+   "round": "r26",
+   "rules": [
+    "Set.mem_setOf_eq"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search519.forecast",
+    "Search519.arrivalForecast",
+    "Search519.sameRate",
+    "Search519.support",
+    "Search519.stockCongr",
+    "Search519.determined",
+    "Search519.uniqueRate",
+    "Search519.comparison",
+    "Search519.sameProjection",
+    "Search519.sameForecast",
+    "Search519.eliminate",
+    "Search519.allRules",
+    "Search519.bothInfima",
+    "Search519.finiteMean",
+    "Search519.targetFinite",
+    "Search519.padReview",
+    "Search519.observedNN",
+    "Search519.finiteToFull",
+    "Search519.allFinite"
+   ]
+  }
+ ],
+ "P0522": [
+  {
+   "plan_sha256": "51004ca68c931615ab9046f7bcfe0836b33e547f239d67574cf79a540e44c561",
+   "round": "r21",
+   "rules": [
+    "if_neg"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "allUpperBounds",
+    "leastIsOriginal",
+    "RegretAudit.noLossFromClipping",
+    "RegretAudit.ambiguity"
+   ]
+  },
+  {
+   "plan_sha256": "66f74358dd85d1cbafb8cbc7a75b75712180a7ab681365a761450ce41ec3344e",
+   "round": "r22",
+   "rules": [
+    "if_neg"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "allUpperBounds",
+    "leastIsOriginal",
+    "RegretAudit.noLossFromClipping",
+    "RegretAudit.ambiguity"
+   ]
+  },
+  {
+   "plan_sha256": "20bf9deb9044f327b2f478d526a36a5ea3dea46b724d8571d3f37887234af03f",
+   "round": "r23",
+   "rules": [
+    "if_neg",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "allUpperBounds",
+    "leastIsOriginal",
+    "RegretAudit.noLossFromClipping",
+    "RegretAudit.ambiguity",
+    "RegretAudit.dualBound",
+    "RegretAudit.benchmarkExact",
+    "RegretAudit.certified",
+    "RegretAudit.epigraph"
+   ]
+  },
+  {
+   "plan_sha256": "bb4d97bbc99b890fad4d3aee5ee98889456db10a021b58af02a84c1fbdbee3af",
+   "round": "r24",
+   "rules": [
+    "Finset.sum_range_succ",
+    "Nat.cast_le",
+    "Set.mem_setOf_eq",
+    "if_neg",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "allUpperBounds",
+    "leastIsOriginal",
+    "RegretAudit.noLossFromClipping",
+    "RegretAudit.ambiguity",
+    "RegretAudit.dualBound",
+    "RegretAudit.benchmarkExact",
+    "RegretAudit.certified",
+    "RegretAudit.epigraph",
+    "RegretAudit.normalized",
+    "RegretAudit.tightest",
+    "RegretAudit.allLowerBounds",
+    "RegretAudit.optimizers",
+    "RegretAudit.Stock.telescopes",
+    "RegretAudit.Stock.allPartitions",
+    "RegretAudit.Stock.admissiblePolicies",
+    "RegretAudit.Stock.originalMinimax"
+   ]
+  },
+  {
+   "plan_sha256": "71820957192b1ac2c6517003fa577f454bc3f88ca889ce9610c80efbfe9bca31",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_range_succ",
+    "Nat.cast_le",
+    "Set.mem_setOf_eq",
+    "if_neg",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "allUpperBounds",
+    "leastIsOriginal",
+    "RegretAudit.noLossFromClipping",
+    "RegretAudit.ambiguity",
+    "RegretAudit.dualBound",
+    "RegretAudit.benchmarkExact",
+    "RegretAudit.certified",
+    "RegretAudit.epigraph",
+    "RegretAudit.normalized",
+    "RegretAudit.tightest",
+    "RegretAudit.allLowerBounds",
+    "RegretAudit.optimizers",
+    "RegretAudit.Stock.telescopes",
+    "RegretAudit.Stock.allPartitions",
+    "RegretAudit.Stock.admissiblePolicies",
+    "RegretAudit.Stock.originalMinimax",
+    "RegretAudit.Stock.exactHistory26",
+    "RegretAudit.Stock.exactDomain26",
+    "RegretAudit.Stock.complete26"
+   ]
+  }
+ ],
+ "P0523": [
+  {
+   "plan_sha256": "54ab08b9a022266982351f83c78d0d8f84d1c08c0bdf59159013d877d0f7dc3a",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "cases",
+    "congr",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "funext",
+    "induction",
+    "linarith",
+    "obtain",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search523.unique",
+    "Search523.pathCost",
+    "Search523.nonzeroBranch",
+    "Search523.zeroBranch"
+   ]
+  },
+  {
+   "plan_sha256": "af998223ebad545c3fb997465426e62ed8a2b4012ddf37dcb82358ca28b98947",
+   "round": "r23",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.sum_range_succ",
+    "Function.comp_def",
+    "Set.mem_setOf_eq",
+    "add_assoc",
+    "if_neg",
+    "if_pos",
+    "sub_self",
+    "true_and",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Search523.unique",
+    "Search523.pathCost",
+    "Search523.nonzeroBranch",
+    "Search523.zeroBranch",
+    "Search523.jumpBounds",
+    "Search523.noExplosion",
+    "Search523.finiteInventory",
+    "Search523.sign",
+    "Search523.allBands",
+    "Search523.values39",
+    "Search523.postInterior",
+    "Search523.actualReset",
+    "Search523.between",
+    "Search523.inventorySafe",
+    "Search523.simultaneousSafety",
+    "Search523.observable"
+   ]
+  },
+  {
+   "plan_sha256": "8b3af22b07322e4ca0549f2a55ee0fcafcb688ab87f6a36eb657474ac9e72f31",
+   "round": "r24",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.sum_range_succ",
+    "Function.comp_def",
+    "Set.mem_setOf_eq",
+    "add_assoc",
+    "if_neg",
+    "if_pos",
+    "sub_self",
+    "true_and",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Search523.unique",
+    "Search523.pathCost",
+    "Search523.nonzeroBranch",
+    "Search523.zeroBranch",
+    "Search523.jumpBounds",
+    "Search523.noExplosion",
+    "Search523.finiteInventory",
+    "Search523.sign",
+    "Search523.allBands",
+    "Search523.values39",
+    "Search523.postInterior",
+    "Search523.actualReset",
+    "Search523.between",
+    "Search523.inventorySafe",
+    "Search523.simultaneousSafety",
+    "Search523.observable",
+    "Search523.controlsAndValues",
+    "Search523.bothCriteria",
+    "Search523.constrainedOptima"
+   ]
+  },
+  {
+   "plan_sha256": "850ec678fabe85c49ffac5396a6970b86e8c08172856a22835d23809882cf3e8",
+   "round": "r26",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.sum_range_succ",
+    "Function.comp_def",
+    "Set.mem_setOf_eq",
+    "add_assoc",
+    "if_neg",
+    "if_pos",
+    "sub_self",
+    "true_and",
+    "zero_add"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "field_simp",
+    "funext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Search523.unique",
+    "Search523.pathCost",
+    "Search523.nonzeroBranch",
+    "Search523.zeroBranch",
+    "Search523.jumpBounds",
+    "Search523.noExplosion",
+    "Search523.finiteInventory",
+    "Search523.sign",
+    "Search523.allBands",
+    "Search523.values39",
+    "Search523.postInterior",
+    "Search523.actualReset",
+    "Search523.between",
+    "Search523.inventorySafe",
+    "Search523.simultaneousSafety",
+    "Search523.observable",
+    "Search523.controlsAndValues",
+    "Search523.bothCriteria",
+    "Search523.constrainedOptima",
+    "Search523.averageGraph26",
+    "Search523.optimum26",
+    "Search523.closed26"
+   ]
+  }
+ ],
+ "P0524": [
+  {
+   "plan_sha256": "aa342afff9ebcab07c31edc3f98e539da7054b3bdf559eb353735a6fed3919d1",
+   "round": "r22",
+   "rules": [
+    "Finset.sum_add_distrib",
+    "mul_add",
+    "mul_one"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "obtain",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search524.slack",
+    "Search524.cheaper"
+   ]
+  },
+  {
+   "plan_sha256": "b1e08f3c02e2af1b9a73d983ebce1b59c80ffb89bd088873b4b7ae86ab439a4a",
+   "round": "r23",
+   "rules": [
+    "Finset.mem_univ",
+    "Finset.sum_add_distrib",
+    "mul_add",
+    "mul_one"
+   ],
+   "tactics": [
+    "by_cases",
+    "constructor",
+    "exact",
+    "ext",
+    "linarith",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search524.slack",
+    "Search524.cheaper",
+    "Search524.removeZ",
+    "Search524.initialZero",
+    "Search524.noActivity",
+    "Search524.everyStaff"
+   ]
+  },
+  {
+   "plan_sha256": "8a2d82b9f82d0260756c36e54d965d6b702e4be50e8fac13608328ae44a551f8",
+   "round": "r24",
+   "rules": [
+    "Finset.mem_univ",
+    "Finset.sum_add_distrib",
+    "Set.mem_setOf_eq",
+    "mul_add",
+    "mul_one"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "linarith",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search524.slack",
+    "Search524.cheaper",
+    "Search524.removeZ",
+    "Search524.initialZero",
+    "Search524.noActivity",
+    "Search524.everyStaff",
+    "Search524.policies",
+    "Search524.pushPay",
+    "Search524.allCosts",
+    "Search524.staffing"
+   ]
+  },
+  {
+   "plan_sha256": "7f969c78d318ef96c89505a69035dc733b81a85cb542c1e6bf39f37d76e7a1e9",
+   "round": "r26",
+   "rules": [
+    "Finset.mem_univ",
+    "Finset.sum_add_distrib",
+    "Set.mem_setOf_eq",
+    "mul_add",
+    "mul_one"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "linarith",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search524.slack",
+    "Search524.cheaper",
+    "Search524.removeZ",
+    "Search524.initialZero",
+    "Search524.noActivity",
+    "Search524.everyStaff",
+    "Search524.policies",
+    "Search524.pushPay",
+    "Search524.allCosts",
+    "Search524.staffing",
+    "Search524.countBounds26",
+    "Search524.finite26",
+    "Search524.operated26",
+    "Search524.twoLevels26"
+   ]
+  }
+ ],
+ "P0525": [
+  {
+   "plan_sha256": "c65e61e0331b0b2e6684e5b331b113bafea99b1b5d820fabac35e5a4a232b5c9",
+   "round": "r22",
+   "rules": [
+    "add_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "simp"
+   ],
+   "targets": [
+    "Search525.marginals",
+    "Search525.invariant",
+    "Search525.allStates",
+    "Search525.approach",
+    "Search525.unattained"
+   ]
+  },
+  {
+   "plan_sha256": "2a2e26d5463ce2d7cfe120b37dda481d1c3a650ee4aa8ee820d5f102e155ef49",
+   "round": "r23",
+   "rules": [
+    "add_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search525.marginals",
+    "Search525.invariant",
+    "Search525.allStates",
+    "Search525.approach",
+    "Search525.unattained",
+    "Search525.nonempty",
+    "Search525.unrestricted",
+    "Search525.allCosts",
+    "Search525.optimalChoices",
+    "Search525.everyVoyage"
+   ]
+  },
+  {
+   "plan_sha256": "2949a173beb8e560669f3e848d83f69d3c0d8c8eaa13e61880a9ddea7b59f370",
+   "round": "r24",
+   "rules": [
+    "add_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search525.marginals",
+    "Search525.invariant",
+    "Search525.allStates",
+    "Search525.approach",
+    "Search525.unattained",
+    "Search525.nonempty",
+    "Search525.unrestricted",
+    "Search525.allCosts",
+    "Search525.optimalChoices",
+    "Search525.everyVoyage",
+    "Search525.actionEquivalence",
+    "Search525.reachable",
+    "Search525.sameDomain",
+    "Search525.fullGraph",
+    "Search525.allPorts"
+   ]
+  },
+  {
+   "plan_sha256": "b183a846eff3c6cd8ed44e299c02618d028ee1045534503086b7b11ea28afe4f",
+   "round": "r26",
+   "rules": [
+    "add_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "induction",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search525.marginals",
+    "Search525.invariant",
+    "Search525.allStates",
+    "Search525.approach",
+    "Search525.unattained",
+    "Search525.nonempty",
+    "Search525.unrestricted",
+    "Search525.allCosts",
+    "Search525.optimalChoices",
+    "Search525.everyVoyage",
+    "Search525.actionEquivalence",
+    "Search525.reachable",
+    "Search525.sameDomain",
+    "Search525.fullGraph",
+    "Search525.allPorts",
+    "Search525.lower26",
+    "Search525.allStateApproach26",
+    "Search525.noPolicyMin26"
+   ]
+  }
+ ],
+ "P0526": [
+  {
+   "plan_sha256": "0292f90cf303bb24579245a6e3ff1df13dce7285d41db31678f952a68e63a759",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "cases",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search526.firstUnique",
+    "Search526.raceDeterminesCost"
+   ]
+  },
+  {
+   "plan_sha256": "871ccd320e85cb6748d0ea44d0107fc9d15e395f6739538b9bdb57d37ca87069",
+   "round": "r23",
+   "rules": [
+    "Finset.mem_univ",
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search526.firstUnique",
+    "Search526.raceDeterminesCost",
+    "Search526.oneHot",
+    "Search526.recover",
+    "Search526.noCloser",
+    "Search526.startOnly"
+   ]
+  },
+  {
+   "plan_sha256": "f588bb0c9b7951775d195f39be8335ce4d8825386a63a0a2cedb031d02527df9",
+   "round": "r24",
+   "rules": [
+    "Finset.mem_univ",
+    "Function.Injective",
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search526.firstUnique",
+    "Search526.raceDeterminesCost",
+    "Search526.oneHot",
+    "Search526.recover",
+    "Search526.noCloser",
+    "Search526.startOnly",
+    "Search526.injectiveBits",
+    "Search526.exactlyMeasurable",
+    "Search526.decode",
+    "Search526.sameLaw",
+    "Search526.allDispatches"
+   ]
+  },
+  {
+   "plan_sha256": "bd19c7b9acb15fb1971f155a0a3f117a48b63733d738667446d3ee363696af35",
+   "round": "r26",
+   "rules": [
+    "Finset.mem_univ",
+    "Function.Injective",
+    "if_neg",
+    "if_pos",
+    "mul_comm"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simpa"
+   ],
+   "targets": [
+    "Search526.firstUnique",
+    "Search526.raceDeterminesCost",
+    "Search526.oneHot",
+    "Search526.recover",
+    "Search526.noCloser",
+    "Search526.startOnly",
+    "Search526.injectiveBits",
+    "Search526.exactlyMeasurable",
+    "Search526.decode",
+    "Search526.sameLaw",
+    "Search526.allDispatches",
+    "Search526.race26",
+    "Search526.uniform26",
+    "Search526.residual26"
+   ]
+  }
+ ],
+ "P0527": [
+  {
+   "plan_sha256": "5b8c47c774718104bdb15c96ce7e381f15dbd49351b7a8bb86f1f08af251092a",
+   "round": "r22",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "linarith",
+    "norm_num",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search527.serviceTime",
+    "Search527.ambiguity"
+   ]
+  },
+  {
+   "plan_sha256": "0869d3bc2e476a2be08ef8e3ff0d3b71dfae24bd61a6654d0b0e40bea31878d0",
+   "round": "r23",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Search527.serviceTime",
+    "Search527.ambiguity",
+    "Search527.fromObservations",
+    "Search527.sameHistory",
+    "Search527.exclusive",
+    "Search527.limitRewrite"
+   ]
+  },
+  {
+   "plan_sha256": "8099771baa37f129db4347cdf0a04fd5da6d6f1181b889d6dc80fb2f4fe3eed9",
+   "round": "r24",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Search527.serviceTime",
+    "Search527.ambiguity",
+    "Search527.fromObservations",
+    "Search527.sameHistory",
+    "Search527.exclusive",
+    "Search527.limitRewrite",
+    "Search527.orderQueue",
+    "Search527.allPredecessors",
+    "Search527.unitMotion",
+    "Search527.process",
+    "Search527.runEquivalence",
+    "Search527.allDecisions",
+    "Search527.allValues"
+   ]
+  },
+  {
+   "plan_sha256": "64fadde241979676487153ab86da783729c88015407fdae9e4b4d6766315ffa3",
+   "round": "r26",
+   "rules": [
+    "Function.Injective",
+    "and_self",
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "norm_num",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Search527.serviceTime",
+    "Search527.ambiguity",
+    "Search527.fromObservations",
+    "Search527.sameHistory",
+    "Search527.exclusive",
+    "Search527.limitRewrite",
+    "Search527.orderQueue",
+    "Search527.allPredecessors",
+    "Search527.unitMotion",
+    "Search527.process",
+    "Search527.runEquivalence",
+    "Search527.allDecisions",
+    "Search527.allValues",
+    "Search527.observed26",
+    "Search527.marg26",
+    "Search527.iid26",
+    "Search527.violatesProduct26",
+    "Search527.service26"
+   ]
+  }
+ ],
+ "P0528": [
+  {
+   "plan_sha256": "dbc1d6dc9fe4d064a95c95e6880c0963c55490aea9fd072ea83198f9e1acf12f",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "simp",
+    "simp_all",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit528.zeroDivergent",
+    "Audit528.defined"
+   ]
+  },
+  {
+   "plan_sha256": "8eb3d42b24ff3bc6c6fd15259ebc76f28e1bee748f34a210d724bc355ab67839",
+   "round": "r23",
+   "rules": [
+    "if_neg"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_all",
+    "simp_rw",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit528.zeroDivergent",
+    "Audit528.defined",
+    "Audit528.graph",
+    "Audit528.minimumCost",
+    "Audit528.edge",
+    "Audit528.outside",
+    "Audit528.twoTariffs",
+    "Audit528.extendsSame",
+    "Audit528.completeDesignGraph"
+   ]
+  },
+  {
+   "plan_sha256": "fe722125aa998445018b3da313fa6317f6eaf3eeba7e0fb5fa1d4c40a2b08423",
+   "round": "r24",
+   "rules": [
+    "if_neg",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "field_simp",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_all",
+    "simp_rw",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit528.zeroDivergent",
+    "Audit528.defined",
+    "Audit528.graph",
+    "Audit528.minimumCost",
+    "Audit528.edge",
+    "Audit528.outside",
+    "Audit528.twoTariffs",
+    "Audit528.extendsSame",
+    "Audit528.completeDesignGraph",
+    "Audit528.exactCapacity",
+    "Audit528.actualGC",
+    "Audit528.exactGraph",
+    "Audit528.splitGraph",
+    "Audit528.valueGap",
+    "Audit528.positiveTariffs",
+    "Audit528.needleLegal",
+    "Audit528.freeBill",
+    "Audit528.infiniteStops",
+    "Audit528.lostOptimum",
+    "Audit528.flatLegal",
+    "Audit528.flatBill",
+    "Audit528.sameInfimum"
+   ]
+  },
+  {
+   "plan_sha256": "8e1a0f659bf4a3c81734631efae428ea481b404936cee8d51ad8c4fb8a18b0f0",
+   "round": "r25",
+   "rules": [
+    "if_neg",
+    "mul_comm",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "field_simp",
+    "linarith",
+    "norm_num",
+    "obtain",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_all",
+    "simp_rw",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit528.zeroDivergent",
+    "Audit528.defined",
+    "Audit528.graph",
+    "Audit528.minimumCost",
+    "Audit528.edge",
+    "Audit528.outside",
+    "Audit528.twoTariffs",
+    "Audit528.extendsSame",
+    "Audit528.completeDesignGraph",
+    "Audit528.exactCapacity",
+    "Audit528.actualGC",
+    "Audit528.exactGraph",
+    "Audit528.splitGraph",
+    "Audit528.valueGap",
+    "Audit528.positiveTariffs",
+    "Audit528.needleLegal",
+    "Audit528.freeBill",
+    "Audit528.infiniteStops",
+    "Audit528.lostOptimum",
+    "Audit528.flatLegal",
+    "Audit528.flatBill",
+    "Audit528.sameInfimum",
+    "Audit528.R25.eligible",
+    "Audit528.R25.bill",
+    "Audit528.R25.neverZero",
+    "Audit528.R25.approximate",
+    "Audit528.R25.noMinimum"
+   ]
+  }
+ ],
+ "P0530": [
+  {
+   "plan_sha256": "7ca5116f95fb9bdaefcbf6382a2f5033f87ab7f9141e5145a5940d77a33e45f9",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "exact",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Audit530.fractions",
+    "Audit530.trajectory"
+   ]
+  },
+  {
+   "plan_sha256": "3cfb7c330bfc7904633b19f99ed69ca38cff9a92c4e314503b8189ac6745e085",
+   "round": "r23",
+   "rules": [],
+   "tactics": [
+    "congr",
+    "dsimp",
+    "exact",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Audit530.fractions",
+    "Audit530.trajectory",
+    "Audit530.clipLegal",
+    "Audit530.lawTransfer",
+    "Audit530.noExtraActions",
+    "Audit530.regulator"
+   ]
+  },
+  {
+   "plan_sha256": "d1b9a1d81c7169944593bdaa0ffe190238675d2a395527d68dd4451b969e133b",
+   "round": "r24",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Audit530.fractions",
+    "Audit530.trajectory",
+    "Audit530.clipLegal",
+    "Audit530.lawTransfer",
+    "Audit530.noExtraActions",
+    "Audit530.regulator",
+    "Audit530.minimal",
+    "Audit530.inverse",
+    "Audit530.forward",
+    "Audit530.allFeedback"
+   ]
+  },
+  {
+   "plan_sha256": "31f9e837c52e952b6248e1b908c6de62c7c4edb92a4a6e396af94ab4dbae405d",
+   "round": "r26",
+   "rules": [
+    "if_neg",
+    "if_pos"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Audit530.fractions",
+    "Audit530.trajectory",
+    "Audit530.clipLegal",
+    "Audit530.lawTransfer",
+    "Audit530.noExtraActions",
+    "Audit530.regulator",
+    "Audit530.minimal",
+    "Audit530.inverse",
+    "Audit530.forward",
+    "Audit530.allFeedback",
+    "Audit530.weakGraph26",
+    "Audit530.wellPosed26",
+    "Audit530.exactProblem26",
+    "Audit530.minimizers26"
+   ]
+  }
+ ],
+ "P0531": [
+  {
+   "plan_sha256": "1039cdebdb233350169640c08466d443ee18d06ac8d781fd0b69f219f1088c43",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "simp"
+   ],
+   "targets": [
+    "Audit531.actual",
+    "Audit531.origin",
+    "Audit531.arrives"
+   ]
+  },
+  {
+   "plan_sha256": "340fe2d934e8330552d90998e113bf986d451e4927b8b5ce016ff29809d31eb2",
+   "round": "r23",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.sum_comm",
+    "Finset.sum_sub_distrib",
+    "le_refl",
+    "mul_zero",
+    "sub_self",
+    "zero_mul"
+   ],
+   "tactics": [
+    "constructor",
+    "dsimp",
+    "exact",
+    "linarith",
+    "nlinarith",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit531.actual",
+    "Audit531.origin",
+    "Audit531.arrives",
+    "Audit531.realLower",
+    "Audit531.discountBound",
+    "Audit531.squeezeSums",
+    "Audit531.tail",
+    "Audit531.pipelineCost",
+    "Audit531.cross",
+    "Audit531.finiteSandwich",
+    "Audit531.infiniteHorizon",
+    "Audit531.entireInitial",
+    "Audit531.errorBound",
+    "Audit531.stieltjes"
+   ]
+  },
+  {
+   "plan_sha256": "b6e79f67100821df8da1120c0ca07d29ee7faea0bcd8b471030b50c6de847b3e",
+   "round": "r24",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.sum_comm",
+    "Finset.sum_sub_distrib",
+    "Nat.cast_add",
+    "Nat.cast_le",
+    "Nat.cast_one",
+    "le_refl",
+    "mul_zero",
+    "sub_self",
+    "zero_mul"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit531.actual",
+    "Audit531.origin",
+    "Audit531.arrives",
+    "Audit531.realLower",
+    "Audit531.discountBound",
+    "Audit531.squeezeSums",
+    "Audit531.tail",
+    "Audit531.pipelineCost",
+    "Audit531.cross",
+    "Audit531.finiteSandwich",
+    "Audit531.infiniteHorizon",
+    "Audit531.entireInitial",
+    "Audit531.errorBound",
+    "Audit531.stieltjes",
+    "Audit531.finalTime",
+    "Audit531.uniqueRS",
+    "Audit531.infiniteBill",
+    "Audit531.allOrders"
+   ]
+  },
+  {
+   "plan_sha256": "7e62d6616ffe93dcc3651b5adc4ce5932fdfd14aa1b371db59f04db67967c27c",
+   "round": "r26",
+   "rules": [
+    "Finset.mem_range",
+    "Finset.mul_sum",
+    "Finset.sum_comm",
+    "Finset.sum_sub_distrib",
+    "Nat.cast_add",
+    "Nat.cast_le",
+    "Nat.cast_one",
+    "if_pos",
+    "le_refl",
+    "mul_zero",
+    "sub_self",
+    "zero_mul"
+   ],
+   "tactics": [
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "funext",
+    "linarith",
+    "nlinarith",
+    "obtain",
+    "positivity",
+    "rcases",
+    "rfl",
+    "ring",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa",
+    "split_ifs"
+   ],
+   "targets": [
+    "Audit531.actual",
+    "Audit531.origin",
+    "Audit531.arrives",
+    "Audit531.realLower",
+    "Audit531.discountBound",
+    "Audit531.squeezeSums",
+    "Audit531.tail",
+    "Audit531.pipelineCost",
+    "Audit531.cross",
+    "Audit531.finiteSandwich",
+    "Audit531.infiniteHorizon",
+    "Audit531.entireInitial",
+    "Audit531.errorBound",
+    "Audit531.stieltjes",
+    "Audit531.finalTime",
+    "Audit531.uniqueRS",
+    "Audit531.infiniteBill",
+    "Audit531.allOrders",
+    "Audit531.fullGraph26",
+    "Audit531.anyInf26",
+    "Audit531.initialJump26"
+   ]
+  }
+ ],
+ "P0533": [
+  {
+   "plan_sha256": "1b4bc72c2c2b12dfeaa5a57e10868f3c049de93e43884a0c083641ba8045a8bc",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw"
+   ],
+   "targets": [
+    "Audit533.allCouplings",
+    "Audit533.risk",
+    "Audit533.audit"
+   ]
+  },
+  {
+   "plan_sha256": "fce385abad01ec8fe7870d1f3bb272100ba46bc58aa1ac1c1d2f5f68cb019c4a",
+   "round": "r23",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Audit533.allCouplings",
+    "Audit533.risk",
+    "Audit533.audit",
+    "Audit533.domination",
+    "Audit533.normContinuous",
+    "Audit533.shiftOrigin",
+    "Audit533.everyLaw",
+    "Audit533.worstRisk"
+   ]
+  },
+  {
+   "plan_sha256": "4e1aaa7ba5502793b906d96bc2396d8b78fa6de0e9d2835e8bb94c1fb351c159",
+   "round": "r26",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "linarith",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Audit533.allCouplings",
+    "Audit533.risk",
+    "Audit533.audit",
+    "Audit533.domination",
+    "Audit533.normContinuous",
+    "Audit533.shiftOrigin",
+    "Audit533.everyLaw",
+    "Audit533.worstRisk",
+    "Audit533.finiteFromTransport",
+    "Audit533.budgetGraph",
+    "Audit533.portfolioGraph"
+   ]
+  }
+ ],
+ "P0537": [
+  {
+   "plan_sha256": "3ac699ea86b8a577474feb27dac175237f007fd8d1e4b41a9d281a1077f87adb",
+   "round": "r22",
+   "rules": [
+    "Function.comp_def",
+    "and_self",
+    "if_neg"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "exact",
+    "funext",
+    "induction",
+    "rfl",
+    "rw",
+    "simp"
+   ],
+   "targets": [
+    "Audit537.bothRules",
+    "Audit537.trace",
+    "Audit537.output"
+   ]
+  },
+  {
+   "plan_sha256": "6b12daaf5edf164b15f257e6f718858c6b894f6dfa89c1575b54e38abbf04fb2",
+   "round": "r23",
+   "rules": [
+    "Function.comp_def",
+    "List.length_append",
+    "add_assoc",
+    "add_mul",
+    "and_self",
+    "if_neg",
+    "if_pos",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "contradiction",
+    "exact",
+    "funext",
+    "induction",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_all"
+   ],
+   "targets": [
+    "Audit537.bothRules",
+    "Audit537.trace",
+    "Audit537.output",
+    "Audit537.first",
+    "Audit537.uniqueRecords",
+    "Audit537.sameBest",
+    "Audit537.charged"
+   ]
+  },
+  {
+   "plan_sha256": "06a3943a71e7f375ea51895bc3196577002bc7ac156944139ea733da09b1aa37",
+   "round": "r24",
+   "rules": [
+    "Function.comp_def",
+    "List.length_append",
+    "add_assoc",
+    "add_mul",
+    "and_self",
+    "if_neg",
+    "if_pos",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "contradiction",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa"
+   ],
+   "targets": [
+    "Audit537.bothRules",
+    "Audit537.trace",
+    "Audit537.output",
+    "Audit537.first",
+    "Audit537.uniqueRecords",
+    "Audit537.sameBest",
+    "Audit537.charged",
+    "Audit537.forceStop",
+    "Audit537.safeRun",
+    "Audit537.exactStop",
+    "Audit537.trueHistory",
+    "Audit537.entireExperiment",
+    "Audit537.legalOutput"
+   ]
+  },
+  {
+   "plan_sha256": "3f21b163f0b20e81158b12c869f0acad0946da47b0bddffce377e94dcfbaf199",
+   "round": "r26",
+   "rules": [
+    "Function.comp_def",
+    "List.length_append",
+    "add_assoc",
+    "add_mul",
+    "and_self",
+    "if_neg",
+    "if_pos",
+    "one_mul"
+   ],
+   "tactics": [
+    "by_cases",
+    "cases",
+    "constructor",
+    "contradiction",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "obtain",
+    "omega",
+    "rcases",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_all",
+    "simpa"
+   ],
+   "targets": [
+    "Audit537.bothRules",
+    "Audit537.trace",
+    "Audit537.output",
+    "Audit537.first",
+    "Audit537.uniqueRecords",
+    "Audit537.sameBest",
+    "Audit537.charged",
+    "Audit537.forceStop",
+    "Audit537.safeRun",
+    "Audit537.exactStop",
+    "Audit537.trueHistory",
+    "Audit537.entireExperiment",
+    "Audit537.legalOutput",
+    "Audit537.graph26",
+    "Audit537.outer26",
+    "Audit537.observations26"
+   ]
+  }
+ ],
+ "P0540": [
+  {
+   "plan_sha256": "83f6032d87465d7f6b23dafead4913754e96381d2cc20fc14d057ae291d878ff",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "exact",
+    "simp_rw"
+   ],
+   "targets": [
+    "Audit540.undiscounted",
+    "Audit540.policyValue"
+   ]
+  },
+  {
+   "plan_sha256": "a0406c392e15ee7a924d4d63fbad8d8d4d0717d7769e3307320d3cbde6fd5646",
+   "round": "r23",
+   "rules": [],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "exact",
+    "funext",
+    "induction",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw"
+   ],
+   "targets": [
+    "Audit540.undiscounted",
+    "Audit540.policyValue",
+    "Audit540.hidden",
+    "Audit540.allPolicies",
+    "Audit540.universal",
+    "Audit540.usesPrefix"
+   ]
+  },
+  {
+   "plan_sha256": "b7b1d4dab81370e7691bc2d9b176e2efa203a1c348614a41ea3b83823d7bdbf5",
+   "round": "r24",
+   "rules": [
+    "Finset.sum_range_succ"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "exact",
+    "funext",
+    "induction",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw"
+   ],
+   "targets": [
+    "Audit540.undiscounted",
+    "Audit540.policyValue",
+    "Audit540.hidden",
+    "Audit540.allPolicies",
+    "Audit540.universal",
+    "Audit540.usesPrefix",
+    "Audit540.historyIso",
+    "Audit540.bijection",
+    "Audit540.observedKernel",
+    "Audit540.ruleGraph",
+    "Audit540.noTailDropped",
+    "Audit540.posteriorMeas",
+    "Audit540.rebuildMeas",
+    "Audit540.everyHistory"
+   ]
+  },
+  {
+   "plan_sha256": "8cc0d2090cc52eb6fd7d6667c80399c7f957aec04bf57451ad324a4642b76c3d",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_range_succ"
+   ],
+   "tactics": [
+    "by_cases",
+    "congr",
+    "constructor",
+    "dsimp",
+    "exact",
+    "ext",
+    "funext",
+    "induction",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw"
+   ],
+   "targets": [
+    "Audit540.undiscounted",
+    "Audit540.policyValue",
+    "Audit540.hidden",
+    "Audit540.allPolicies",
+    "Audit540.universal",
+    "Audit540.usesPrefix",
+    "Audit540.historyIso",
+    "Audit540.bijection",
+    "Audit540.observedKernel",
+    "Audit540.ruleGraph",
+    "Audit540.noTailDropped",
+    "Audit540.posteriorMeas",
+    "Audit540.rebuildMeas",
+    "Audit540.everyHistory",
+    "Audit540.conditional26",
+    "Audit540.actual26",
+    "Audit540.transition26",
+    "Audit540.law26",
+    "Audit540.simultaneous26"
+   ]
+  }
+ ],
+ "P0541": [
+  {
+   "plan_sha256": "2c4e78e7a453669fd220a4544b8f8056f0693fa7e396434412579671ccca1e90",
+   "round": "r22",
+   "rules": [],
+   "tactics": [
+    "exact",
+    "simp",
+    "simp_rw"
+   ],
+   "targets": [
+    "Audit541.utilityMeas",
+    "Audit541.mix",
+    "Audit541.infPolicies"
+   ]
+  },
+  {
+   "plan_sha256": "59f9f4a72419f7d17e5c1dcc4a3376482294373a47e73b818e3879260945cc08",
+   "round": "r23",
+   "rules": [
+    "Finset.sum_range_succ",
+    "mul_comm"
+   ],
+   "tactics": [
+    "constructor",
+    "exact",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Audit541.utilityMeas",
+    "Audit541.mix",
+    "Audit541.infPolicies",
+    "Audit541.accumulated",
+    "Audit541.series",
+    "Audit541.pathBounds",
+    "Audit541.expectedBounds"
+   ]
+  },
+  {
+   "plan_sha256": "efd79dbcf9abc8801ef38dd1f2ad09e3ca6e46e498be87e2e1fae14f64fe4298",
+   "round": "r24",
+   "rules": [
+    "Finset.sum_range_succ",
+    "mul_comm"
+   ],
+   "tactics": [
+    "constructor",
+    "decide",
+    "exact",
+    "ext",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Audit541.utilityMeas",
+    "Audit541.mix",
+    "Audit541.infPolicies",
+    "Audit541.accumulated",
+    "Audit541.series",
+    "Audit541.pathBounds",
+    "Audit541.expectedBounds",
+    "Audit541.observationIso",
+    "Audit541.allHistories",
+    "Audit541.pathContract",
+    "Audit541.infiniteCost",
+    "Audit541.allPolicies",
+    "Audit541.attainable"
+   ]
+  },
+  {
+   "plan_sha256": "36f36747458bedd21bc27b82a10660cd7ff90146e2bf5edb4bfd072a11362133",
+   "round": "r26",
+   "rules": [
+    "Finset.sum_range_succ",
+    "mul_comm"
+   ],
+   "tactics": [
+    "constructor",
+    "decide",
+    "exact",
+    "ext",
+    "funext",
+    "obtain",
+    "rfl",
+    "rw",
+    "simp",
+    "simp_rw",
+    "simpa"
+   ],
+   "targets": [
+    "Audit541.utilityMeas",
+    "Audit541.mix",
+    "Audit541.infPolicies",
+    "Audit541.accumulated",
+    "Audit541.series",
+    "Audit541.pathBounds",
+    "Audit541.expectedBounds",
+    "Audit541.observationIso",
+    "Audit541.allHistories",
+    "Audit541.pathContract",
+    "Audit541.infiniteCost",
+    "Audit541.allPolicies",
+    "Audit541.attainable",
+    "Audit541.policy26",
+    "Audit541.performance26",
+    "Audit541.initialValues26"
+   ]
+  }
+ ]
+}

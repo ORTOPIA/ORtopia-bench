@@ -1,0 +1,25 @@
+{
+  "round": "r27",
+  "problem": "P0502",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Bus502.noPassengers",
+      "Bus502.allChoices",
+      "Bus502.everyEpoch",
+      "Bus502.operation",
+      "Bus502.positionConflict",
+      "Bus502.epochConflict",
+      "Bus502.timeConflict",
+      "Bus502.separation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "b4f9ffb45a41571a7d4fabeec8f03fb8be35ca6218231372b9e4cf7b644f5946"
+  }
+}

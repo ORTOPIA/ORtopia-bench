@@ -4,11 +4,26 @@
 
 使用 [evaluate.py](evaluate.py) 检查数学模型是否为参考模型的有效重构。从[逐题索引](whole/PROBLEMS.md)打开对应的 `WholeBasis.lean`，即可查看基于 [`PlanGraph.Equivalent`](whole/PlanGraph.lean) 的 `criterion`。
 
-两个模型的优化方向必须一致。对满足参考模型数学条件的每个输入，从任一模型选取一个可行解，都能在另一模型中找到公开方案和目标值完全相同的可行解。这个要求包括非最优方案。两个模型可以使用不同的辅助变量，无需逐条对齐公式或证明输入域一致。各题的具体假设见[题目清单](whole/readiness.json)中的 `reference_scope`。
+R30 通用版的有效重构结果见 `business_status` 和批量的 `business_counts`。请先阅读[判定范围与运行说明](R30.md)。
+
+原有严格判据 `whole` 要求两个模型的优化方向一致。对满足参考模型数学条件的每个输入，从任一模型选取一个可行解，都能在另一模型中找到公开方案和目标值完全相同的可行解。这个要求包括非最优方案。两个模型可以使用不同的辅助变量，无需逐条对齐公式或证明输入域一致。各题的具体假设见[题目清单](whole/readiness.json)中的 `reference_scope`。
+
+默认接口覆盖 250 题。使用 `python3 lean/evaluate.py --capabilities` 查询每题可尝试的证明方法。40 题支持用 `--interface r20` 显式选择另一套参考定义，参见 [P0473 示例](unified/examples/r20/README.md)。`--audit-library` 用于复编固定命题，不能给提交判分。
+
+R30 默认检查 250 个题号，均可使用 `whole-model-1`。每份提交限时 3,600 秒，各种搜索方法共用这段时间。运行以下命令可核对每个接口是否通过正反对照。
+
+```bash
+python3 lean/evaluate.py --verify-routes --jobs 16 --out controls.json
+python3 lean/evaluate.py P0462 --verify-routes
+```
+
+每个规则都要证明增加辅助目标变量后等价，并证明反向优化的测试稿在严格判据下不同。P0462 同时测试两种规则。69 题另有独立检查，给原约束加入恒真的合取项，并单独调用从固定证明提取的策略。该命令只生成自检回执。评估用户模型请使用下文的单题或批量命令。
+
+R30 将 183 组早期证明逐项对应至现行的 69 道题。14 组按现行模型重写。169 组独立引理在隔离命名空间重编，提取可以直接应用的结论并验证参数替换。使用 `python3 lean/evaluate.py --verify-adaptations --jobs 16 --out adapted.json` 重做专项自检。原有的固定算例仍然只在其证明覆盖的范围内成立。未知状态不会用旧成绩填补。详情见[使用说明](R30.md)。
 
 ## 配置环境
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.1/ORtopia-Lean.zip)或使用当前仓库。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
+请使用当前整合包中的文件。在包含 `lean/`、`tools/` 和 `optimization_problem_sets/` 的根目录运行命令。需要 Python 3.10 或更高版本、Lean 4.8.0 和已编译的 mathlib v4.8.0。Windows 用户可使用 WSL，将文件放在 Linux 文件系统中。
 
 已有环境时，将 `LEAN_BIN` 设为 Lean 可执行文件的绝对路径，将 `RCO_MATHLIB_ROOT` 设为包含 `lean-toolchain` 和 `.lake/build/lib` 的 mathlib 根目录。首次安装时，先安装 [elan](https://github.com/leanprover/elan) 和 Git，再运行以下 Bash 命令。
 
@@ -91,7 +106,7 @@ python3 lean/evaluate.py --batch submissions --require-all --jobs 4 --out result
 | `whole` | 含义 |
 | --- | --- |
 | `equivalent` | 已证明等价，计为通过。 |
-| `different` | 已证明不等价。 |
+| `different` | 公开接口下不满足严格判据。是否有有效重构另看 `business_status`。 |
 | `unknown` | 证明搜索尚未得出结论。 |
 | `convention-dependent` | 不同约定下结论不同，查看 `variants`。 |
 | `not-graded` | 未评分，查看 `stage` 和 `reason`。超时对应 `referee-timeout`。 |

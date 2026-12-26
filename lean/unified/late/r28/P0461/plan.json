@@ -1,0 +1,31 @@
+{
+  "round": "r28",
+  "problem": "P0461",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Kitchen461.singleUse",
+      "Kitchen461.allSlots",
+      "Kitchen461.timing",
+      "Kitchen461.locked",
+      "Kitchen461.lawful",
+      "Kitchen461.separation",
+      "Kitchen461.delayGap",
+      "Kitchen461.sharedArc",
+      "Kitchen461.fleet",
+      "Kitchen461.Carry.totalsOK",
+      "Kitchen461.Carry.slotOK",
+      "Kitchen461.Carry.orderedOK",
+      "Kitchen461.Carry.rowsOK",
+      "Kitchen461.Carry.overlap"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "fb8ce3f23fc401b06e52508f831192d712581cb8a7acd01b99a788ee31721ad1"
+  }
+}

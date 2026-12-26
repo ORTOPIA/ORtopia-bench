@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0059",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "survival",
+      "jointTail",
+      "noGap"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "5024669dab86f0528c15c20baa7b9b09f5578955db7a1c21e95a4baaebf3f583"
+  }
+}

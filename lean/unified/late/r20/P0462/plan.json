@@ -1,0 +1,38 @@
+{
+  "round": "r20",
+  "problem": "P0462",
+  "modules": [
+    "ModelJudge.lean",
+    "AllocationVariants.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "nonconvexOffers"
+    ],
+    "CheckSubmission.lean": [
+      "allRouteCosts",
+      "restricted"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "local",
+  "note": "仅核验指定局部命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "AllocationVariants.lean": "35f398fdd9eaae02c4c629d72319e27d0d916344564da31a7c1c40348f8a1d73",
+    "WholeReference.lean": "2d85ecfbfc04127fdd100970c408b442d67f0aa46204809762304c7964ca3a76",
+    "Submission.lean": "6982669c75a8fc22d18c3a8d5883a5350b40ab3bbe70577b7673a030f5219434",
+    "InterfaceTest.lean": "8cf9e5aa75bd944b08fcdfa8b11a4b0c208e2894d8662ced8691f32fca703a96",
+    "CheckSubmission.lean": "a8f32ef33b82b815c405b5c4a99077ce481d9765ca011bae2f54fc115e007577",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "a7efe8d61803b11ebaccfb01c5cd604e83f5428c870a5e16fadd762bbf5e2c84"
+  }
+}

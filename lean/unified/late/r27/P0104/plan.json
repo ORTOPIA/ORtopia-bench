@@ -1,0 +1,18 @@
+{
+  "round": "r27",
+  "problem": "P0104",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Availability104.separation"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "ce4612a88886cfde646cee0d9c59ddabbf307e204e08a926d06d150d80bd99f7"
+  }
+}

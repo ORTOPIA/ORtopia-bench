@@ -1,0 +1,21 @@
+{
+  "round": "r23",
+  "problem": "P0059",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "survival",
+      "jointTail",
+      "noGap",
+      "Calendar.almostSureCensus"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "fb6013076d36c5ea3b017b234b5b52094a08d80328c2c24f446db426a8d0b75a"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "round": "r23",
+  "problem": "P0480",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "BoxStudy.bothCover",
+      "BoxStudy.tight",
+      "BoxStudy.looseBoundary",
+      "R23Projection.inBox",
+      "R23Projection.endpoints",
+      "R23Projection.allStages",
+      "R23Projection.generated"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "60e2b36048e64cb8b82c47a9ddc1c59709a6196707062941898b69045c5cd33f",
+    "Submission.lean": "4d224823474a383f6a32844fd91980139a7c7ba3d18065d5cd3fe89255c0455b",
+    "Search.lean": "e0627d25bf6b0751990e68caaacc24c12479b4edaae7b341919d8dafae06faac"
+  }
+}

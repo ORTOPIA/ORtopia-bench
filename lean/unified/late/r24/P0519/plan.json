@@ -1,0 +1,30 @@
+{
+  "round": "r24",
+  "problem": "P0519",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search519.forecast",
+      "Search519.arrivalForecast",
+      "Search519.sameRate",
+      "Search519.support",
+      "Search519.stockCongr",
+      "Search519.determined",
+      "Search519.uniqueRate",
+      "Search519.comparison",
+      "Search519.sameProjection",
+      "Search519.sameForecast",
+      "Search519.eliminate",
+      "Search519.allRules",
+      "Search519.bothInfima"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "add9b810b11afedcc6d2a979c308dc6bddee9cb9b80166cf053dab0e7c740c56"
+  }
+}

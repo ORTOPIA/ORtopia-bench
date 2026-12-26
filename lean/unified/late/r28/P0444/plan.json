@@ -1,0 +1,24 @@
+{
+  "round": "r28",
+  "problem": "P0444",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "R28Fleet.probability",
+      "R28Fleet.honestInitial",
+      "R28Fleet.admissible",
+      "R28Fleet.noOtherImprovement",
+      "R28Fleet.massCast",
+      "R28Fleet.exactTie",
+      "R28Fleet.lostOptimalDecision"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "ef13afd81f6bff1cbb2b769a374d5de9c25354e91db1a83c8059a7c92f780c61"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0531",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit531.actual",
+      "Audit531.origin",
+      "Audit531.arrives"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "afdf10d89284a40984537acbaa01fed1e1615074bf5ab3b0a397233e761c6df3"
+  }
+}

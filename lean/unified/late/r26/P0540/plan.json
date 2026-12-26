@@ -1,0 +1,36 @@
+{
+  "round": "r26",
+  "problem": "P0540",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit540.undiscounted",
+      "Audit540.policyValue",
+      "Audit540.hidden",
+      "Audit540.allPolicies",
+      "Audit540.universal",
+      "Audit540.usesPrefix",
+      "Audit540.historyIso",
+      "Audit540.bijection",
+      "Audit540.observedKernel",
+      "Audit540.ruleGraph",
+      "Audit540.noTailDropped",
+      "Audit540.posteriorMeas",
+      "Audit540.rebuildMeas",
+      "Audit540.everyHistory",
+      "Audit540.conditional26",
+      "Audit540.actual26",
+      "Audit540.transition26",
+      "Audit540.law26",
+      "Audit540.simultaneous26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "e48152fad3976eb1f83f2cbb2da4669a19c062f1f50d04ae0ac61d8f7d285283"
+  }
+}

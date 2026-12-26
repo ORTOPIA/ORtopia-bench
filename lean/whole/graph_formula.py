@@ -11,7 +11,7 @@ from subprocess import TimeoutExpired
 from tempfile import TemporaryDirectory
 
 import proof_limits
-from . import basis, submit, submit_proofs as proofs, submit_domains as arithmetic
+from . import basis, formula19, submit, submit_proofs as proofs, submit_domains as arithmetic
 
 judge = submit.judge
 CLAIM = "PlanGraph.Equivalent"
@@ -77,9 +77,19 @@ class _CertificateError(Exception):
     pass
 
 
-def _check(lean, work, text, base):
+def _check(lean, work, text, base, *, original=None):
     try:
-        return _replay(lean, work, text, base)
+        try:
+            return _replay(lean, work, text, base)
+        except ValueError:
+            # A supplemental script may not elaborate against a different
+            # formulation. Retry only the proof, never bypass an audit error.
+            if original is None or proof_limits.current_phase() != "formula-graph-proof":
+                raise
+            baseline = original()
+            if baseline == text:
+                raise
+            return _replay(lean, work, baseline, base)
     except ValueError as exc:
         raise _CertificateError(str(exc)) from exc
 
@@ -97,6 +107,41 @@ def _replay(lean, work, text, base):
     output = basis.rows.run_lean(lean, work, ["--stdin"], src)
     proof_limits.mark_phase("certificate-audit")
     basis.rows.audit(output, ["whole"])
+    if "def projectionTest :" in text:
+        basis.rows.audit(output, ["projectionTest"])
+        if '"projection-separated"' in output.splitlines():
+            base["business_status"] = "different-at-fixed-coordinates"
+            base["effective_check"] = {"fixed": dict(
+                status=base["business_status"], theorems=["projectionTest"], criterion="Projection.Same",
+                detail="不比较目标时，同一输入和站点编号下公开方案的可行性仍有差异。")}
+    if "def existenceTest :" in text:
+        basis.rows.audit(output, ["existenceTest"])
+        if '"existence-separated"' in output.splitlines():
+            base["business_status"] = "separated-feasibility"
+            base["effective_check"] = {"fixed": dict(
+                status=base["business_status"], theorems=["existenceTest"],
+                proof="TrainPair.lean", detail="一列专列只属于第一组起讫点。对第二组强制始发与截止时刻导致提交不可行，参考模型存在合法方案。")}
+    if "def revenueTest :" in text:
+        basis.rows.audit(output, ["revenueTest"])
+        if '"revenue-separated"' in output.splitlines():
+            base["business_status"] = "separated-cost"
+            base["effective_check"] = {"fixed": dict(
+                status=base["business_status"], theorems=["revenueTest"],
+                detail="参考允许的两段输入中，参考可取得收益 1，提交模型所有可行方案的收益均不超过 1/2。")}
+    if "def onUsualArithmetic :" in text:
+        basis.rows.audit(output, ["onUsualArithmetic"])
+        if '"arithmetic-certified"' in output.splitlines():
+            base["arithmetic_certificate"] = dict(
+                claim=CLAIM, status="conditional-equivalence",
+                hypotheses=formula19.law_names(base["problem"]))
+            from unified.r10 import specialize
+            specialize(base["problem"], lean, work, src, base)
+    if "def diagonalDistance :" in text:
+        basis.rows.audit(output, ["diagonalDistance"])
+        if '"diagonal-certified"' in output.splitlines():
+            base["diagonal_certificate"] = dict(
+                claim=CLAIM, status="conditional-equivalence",
+                hypotheses=["∀ i, d.distance i i ≤ d.distanceLimit"])
     statuses = [s.removeprefix("Pilot.").removeprefix("Status.") for s in output.splitlines()
                 if s.startswith(("Status.", "Pilot.Status."))]
     if len(statuses) != 1 or statuses[0] not in ("equivalent", "different", "unknown"):
@@ -160,7 +205,7 @@ def _pilot_probes(pid, unfold):
             branches += steps
     return "\n".join(declarations) + "\n", "\n".join(branches) + "\n"
 
-def _pilot_text(pid, aligned):
+def _pilot_text(pid, aligned, *, supplemental=True):
     extra = ", Submission.model, Align.toSubmittedData, Align.toSubmittedDecision" if aligned else ""
     unfold = f"goldModel, userModel, asModel, Reference.model, Candidate.model{extra}, ModelAST.eval"
     laws = {"P0099":", p.subLeZero, p.zeroLeSub", "P0411":", Contract.sum_mask_swap p"}.get(pid, "")
@@ -248,7 +293,8 @@ def whole : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) :=
       exact Int.lt_irrefl 1 ((‹∀ _ : Fin 1, (1 : Int) < 1›) 0)
 """
     declarations, branches = _pilot_probes(pid, unfold)
-    return text.replace("def whole :", declarations + "def whole :") + branches + "  | exact .unknown\n"
+    return (text.replace("def whole :", declarations + "def whole :") + branches +
+            "  | exact .unknown\n" + (formula19.pilot(pid, unfold) if supplemental else ""))
 
 
 def _pilot(pid, doc, base, lean):
@@ -264,13 +310,35 @@ def _pilot(pid, doc, base, lean):
     base["normalized_sha256"] = sha256(data).hexdigest()
     base["reference_digests"] = judge.grade.reference_pins(pid)
     def inspect(compiler, work):
-        return _check(compiler, work, _pilot_text(pid, (work/"Submitted.lean").is_file()), base)
+        aligned = (work/"Submitted.lean").is_file()
+        from unified import templates
+        if pid in templates.PILOT:
+            try:
+                with proof_limits.attempt_window(120):
+                    for n in ("PlanGraph.lean", "GraphTransfer.lean"):
+                        basis.compile_module(compiler,work,Path(__file__).with_name(n))
+                    template=templates.source(templates.PILOT[pid]).decode()
+                    bound=template+"""
+theorem verifiedPilot : ∀ p, PlanGraph.Equivalent
+    (Contract.asModel p (Reference.model p)) (Contract.asModel p (Candidate.model p)) := effective
+#print axioms verifiedPilot
+"""
+                    output=basis.rows.run_lean(compiler,work,["--stdin"],bound)
+                    basis.rows.audit(output,["verifiedPilot"])
+                base.update(proof_route="checked-pilot", effective_check={"fixed":{
+                    "status":"equivalent", "theorems":["verifiedPilot"],
+                    "source_sha256":sha256(bound.encode()).hexdigest()}})
+                return "equivalent"
+            except (ValueError,TimeoutExpired):
+                pass
+        return _check(compiler, work, _pilot_text(pid, aligned), base,
+                      original=lambda: _pilot_text(pid, aligned, supplemental=False))
     with TemporaryDirectory(prefix="graph-pilot-") as tmp:
         path = Path(tmp) / "candidate.json"
         path.write_bytes(data)
         return judge.grade.grade(pid, path, lean, whole_only=True, inspect_build=inspect)
 
-def _guard(n, guard, profile, rows):
+def _guard(n, guard, profile, rows, pid=None):
     # Definedness of division/sqrt in a business expression is separate
     # from the ignored input prechecks. In particular, a submitted guard
     # cannot justify a division that is undefined on reference data.
@@ -286,7 +354,7 @@ def _guard(n, guard, profile, rows):
         args.append("feasible")
     args.extend(name for name, _, _ in guard.scope)
     src = [f"def guard{n} : Finding (∀ {proofs.PDX}, {scope}{goal}) := by",
-           "  classical", "  first",
+           "  classical", "  first", *formula19.guard_proof(pid, guard),
            "  | solve | apply Finding.equivalent; intros; first | solve | norm_num at * | solve_by_elim [ne_of_gt, ne_of_lt]",
            "  | apply Finding.equivalent", "    intro " + " ".join(args)]
     facts = []
@@ -309,7 +377,114 @@ def _guard(n, guard, profile, rows):
     return "\n".join(src)
 
 
-def _native_text(profile, rows):
+_NATIVE_FINITE = r"""
+-- A pair of endpoint selectors reduces a finite double sum to one cell.
+private theorem graphCell {m n : ℕ} (a : Fin m) (b : Fin n) (f : Fin m → Fin n → ℝ) :
+    (∑ i, ∑ j, if a = i ∧ b = j then f i j else 0) = f a b := by
+  rw [Finset.sum_eq_single a]
+  · simp
+  · intro i _ hi
+    simp [Ne.symm hi]
+  · simp
+
+private theorem graphForallCell {m n : ℕ} (a : Fin m) (b : Fin n)
+    (f : Fin m → Fin n → Prop) :
+    (∀ i j, a = i ∧ b = j → f i j) ↔ f a b := by
+  constructor
+  · exact fun h => h a b ⟨rfl, rfl⟩
+  · rintro h i j ⟨rfl, rfl⟩
+    exact h
+
+private theorem graphForallIndex {m : ℕ} (a : Fin m) (f : Fin m → Prop) :
+    (∀ i, a = i → f i) ↔ f a := by
+  constructor
+  · exact fun h => h a rfl
+  · rintro h i rfl
+    exact h
+
+private theorem graphForallTrue (α : Sort _) : (∀ _ : α, True) ↔ True :=
+  ⟨fun _ => trivial, fun _ _ => trivial⟩
+
+private theorem graphBitLe (P Q : Prop) [Decidable P] [Decidable Q] :
+    ((if P then (1 : ℝ) else 0) ≤ (if Q then (1 : ℝ) else 0)) ↔ (P → Q) := by
+  by_cases p : P <;> by_cases q : Q <;> simp [p, q]
+
+private theorem graphBitOff (b : Bool) :
+    ((if b = true then (1 : ℝ) else 0) = 0) ↔ b = false := by
+  cases b <;> simp
+
+private theorem graphSelectCost (v : ℝ) (P : Prop) [Decidable P] :
+    v * (if P then (1 : ℝ) else 0) = if P then v else 0 := by
+  by_cases h : P <;> simp [h]
+
+private theorem graphSelectCostFilter (v : ℝ) (P Q : Prop) [Decidable P] [Decidable Q] :
+    v * (if P then (if Q then (1 : ℝ) else 0) else 0) = if Q ∧ P then v else 0 := by
+  by_cases p : P <;> by_cases q : Q <;> simp [p, q]
+"""
+
+
+_NATIVE_PRODUCTS = r"""
+-- Both directions are needed for a network whose vertex type is a sum.
+-- In particular, neither side of the sum is required to be inhabited.
+private theorem graphSumNodes {α β : Type} (f : Sum α β → Prop) :
+    (∀ x, f x) ↔ (∀ a, f (.inl a)) ∧ (∀ b, f (.inr b)) := by
+  constructor
+  · exact fun h => ⟨fun a => h (.inl a), fun b => h (.inr b)⟩
+  · rintro ⟨l, r⟩ (a | b)
+    · exact l a
+    · exact r b
+
+private theorem graphSumLeft {α β : Type} (a b : α) :
+    ((Sum.inl a : Sum α β) = .inl b) ↔ a = b := by simp
+
+private theorem graphSumRight {α β : Type} (a b : β) :
+    ((Sum.inr a : Sum α β) = .inr b) ↔ a = b := by simp
+
+private theorem graphSumLR {α β : Type} (a : α) (b : β) :
+    Sum.inl a ≠ Sum.inr b := by simp
+
+private theorem graphSumRL {α β : Type} (a : α) (b : β) :
+    Sum.inr b ≠ Sum.inl a := by simp
+
+private theorem graphBitOn (P : Prop) [Decidable P] :
+    ((if P then (1 : ℝ) else 0) = 1) ↔ P := by
+  by_cases p : P <;> simp [p]
+
+private theorem graphMask (P : Prop) [Decidable P] (v : ℝ) :
+    (if P then (1 : ℝ) else 0) * v = if P then v else 0 := by
+  by_cases p : P <;> simp [p]
+
+private theorem graphProduct (P Q : Prop) [Decidable P] [Decidable Q] :
+    (if P then (1 : ℝ) else 0) * (if Q then (1 : ℝ) else 0) =
+    if Q ∧ P then 1 else 0 := by
+  by_cases p : P <;> by_cases q : Q <;> simp [p, q]
+
+private theorem graphProductDomain (P Q : Prop) [Decidable P] [Decidable Q] :
+    ((if P then (1 : ℝ) else 0) * (if Q then (1 : ℝ) else 0) = 0 ∨
+     (if P then (1 : ℝ) else 0) * (if Q then (1 : ℝ) else 0) = 1) := by
+  by_cases p : P <;> by_cases q : Q <;> simp [p, q]
+
+private theorem graphProductBounds (P Q : Prop) [Decidable P] [Decidable Q] :
+    (if P then (1 : ℝ) else 0) * (if Q then (1 : ℝ) else 0) ≤ (if Q then (1 : ℝ) else 0) ∧
+    (if P then (1 : ℝ) else 0) * (if Q then (1 : ℝ) else 0) ≤ (if P then (1 : ℝ) else 0) ∧
+    (if P then (1 : ℝ) else 0) * (if Q then (1 : ℝ) else 0) ≥
+       (if Q then (1 : ℝ) else 0) + (if P then (1 : ℝ) else 0) - 1 := by
+  by_cases p : P <;> by_cases q : Q <;> norm_num [p, q]
+"""
+
+
+def _binary_product(expr):
+    """Enable an optional proof search, never a scoring or AST rewrite rule."""
+    if not isinstance(expr, list) or not expr:
+        return False
+    if expr[0] == "binary" and len(expr) == 2 and isinstance(expr[1], list) and expr[1][:1] == ["mul"]:
+        return True
+    return any(_binary_product(t) for t in expr[1:])
+
+
+def _native_text(profile, rows, pid=None, *, supplemental=True):
+    from . import graph_native_rules
+    products = any(_binary_product(row.get("expr")) for row in rows)
     src = ["""import Predicates
 open WholeReference
 open scoped BigOperators
@@ -322,7 +497,7 @@ private abbrev userModel := submitted
 private theorem graphIndicator01 (P : Prop) [Decidable P] :
     ((if P then (1 : ℝ) else 0) = 0 ∨ (if P then (1 : ℝ) else 0) = 1) := by
   by_cases h : P <;> simp [h]
-""", _SAME, """
+""", _NATIVE_FINITE, *((_NATIVE_PRODUCTS,) if products else ()), _SAME, graph_native_rules.helpers(pid), """
 def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userModel p)) := by
   classical
   first"""]
@@ -330,6 +505,10 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
         p = profile.witnesses[0][0]
         src.extend(["  | ortopia_try 50000 =>", "    apply Finding.different", "    intro h",
                     f"    have bad := (h ({p})).1", "    contradiction"])
+    if supplemental and pid == "P0095" and not profile.coordinate_certificate:
+        src.append((Path(__file__).parent / "reformulation" / "Segments.lean").read_text(encoding="utf8"))
+    if supplemental and (branch := formula19.native(pid, profile, rows)):
+        src.append(branch.rstrip())
     src.extend(["  | ortopia_try 2000000 =>", "    apply Finding.equivalent",
                 "    intro p", "    apply samePlan", "    · rfl"])
     tags = list(profile.rows.values())
@@ -348,6 +527,7 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
                     f"      rw [cover_{key} p d x]", "      all_goals first",
                     "        | rfl"])
         transfer = "constructor <;> intro h <;> ortopia_from h"
+        src.extend(graph_native_rules.tactic(pid, expanded, isobj))
         if not isobj:
             src.append(f"        | ortopia_try 180000 => ({transfer})")
         # Normalize arithmetic inside each predicate, never AC-sort the
@@ -355,6 +535,34 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
         algebra = "sub_eq_add_neg, add_assoc, add_left_comm, add_comm, zero_add, add_zero, mul_one, one_mul"
         normalized = f"{shared}, graphIndicator01, ge_iff_le, {algebra}"
         finish = "ring" if isobj else transfer
+        if products:
+            if not isobj:
+                # Revisit the unprojected sum type before its image under
+                # a numbering equivalence hides the two families of rows.
+                src += ["        | ortopia_try 700000 =>",
+                        "          rw [← cover_constraint p d x]",
+                        f"          simp only [gradingModel, {expanded}, graphIndicator01, graphProductDomain, graphProductBounds, graphForallTrue]",
+                        "          simp only [graphSumNodes, graphSumLeft, graphSumRight, graphSumLR, graphSumRL, Equiv.apply_eq_iff_eq,",
+                        "            graphBitLe, graphBitOn, graphForallIndex, imp_and, forall_and, ge_iff_le,",
+                        "            ite_false, Finset.sum_const_zero, sub_zero, sub_mul, graphMask, Finset.sum_sub_distrib, zero_sub]",
+                        f"          all_goals ({transfer})"]
+            else:
+                src += ["        | ortopia_try 180000 =>",
+                        f"          simp only [{shared}, graphProduct]",
+                        "          all_goals simp only [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]"]
+        finite_laws = ("graphCell, graphForallCell, graphForallIndex, graphForallTrue, "
+                       "eq_self, neg_mul, graphIndicator01, ge_iff_le, forall_and, imp_and")
+        src.append(f"        | ortopia_try 620000 => (simp only [{expanded}, {finite_laws}, {algebra}] <;> ({finish}))")
+        if not isobj:
+            # Keep index order immaterial: apply quantified facts to the
+            # target's local coordinates rather than permuting binder trees.
+            src += ["        | ortopia_try 500000 =>",
+                    f"          simp only [{shared}, graphIndicator01, graphForallTrue, forall_and, ge_iff_le, gt_iff_lt]",
+                    "          simp only [Finset.mul_sum, graphSelectCostFilter, graphSelectCost, graphBitLe, graphBitOff]",
+                    "          constructor <;> simp only [and_imp] <;> intros",
+                    "          all_goals repeat' (first | assumption | apply And.intro)",
+                    "          all_goals intros",
+                    "          all_goals solve_by_elim"]
         src += [f"        | ortopia_try 80000 => (simp only [{shared}])",
                 f"        | ortopia_try 450000 => (simp only [{normalized}] <;> ({finish}))",
                 f"        | ortopia_try 200000 => (simp only [{expanded}] <;> ({finish}))",
@@ -417,6 +625,47 @@ def onCoordinates : Finding (∀ p, PlanGraph.Equivalent (goldModel p) (userMode
                 "  | .unknown => .unknown"]
     else:
         src += ["  onCoordinates"]
+    if supplemental and pid == "P0347":
+        src.append(formula19.diagonal())
+    if supplemental and pid == "P0353" and not profile.coordinate_certificate:
+        src.append((Path(__file__).parent / "reformulation" / "TrainPair.lean").read_text(encoding="utf8"))
+        # Repeat the terminal-station witness with all value obligations
+        # dropped. The new proposition must be proved against this submission.
+        src.append((Path(__file__).parent / "reformulation" / "Projection.lean").read_text(encoding="utf8"))
+        branch = formula19.native(pid, profile, rows).replace("PlanGraph.refOnly", "Projection.refOnly")
+        branch = branch.replace("⟨y,hy,hp,_⟩", "⟨y,hy,hp⟩")
+        src += ["def projectionTest : Finding (∀ p, Projection.Same (WholeReference.model p) (submitted p)) := by",
+                "  classical", "  first", branch.rstrip(), "  | exact .unknown",
+                "#print axioms projectionTest",
+                '#reduce match projectionTest.status with | .different => "projection-separated" | _ => "projection-open"']
+    if supplemental and pid == "P0095" and not profile.coordinate_certificate:
+        # A fixed two-piece instance. Quantify over all candidate lifts and
+        # even over all selections, rather than requiring a matching plan.
+        p, d, x = profile.witnesses[-1]
+        src.append(f"""
+def revenueTest : Finding (∃ (p : Parameter) (d : Input p) (x : Raw p),
+    (goldModel p).accepts d ∧ (goldModel p).sense = .max ∧ (userModel p).sense = .max ∧
+    (goldModel p).feasible d x ∧ (goldModel p).value d x = 1 ∧
+    ∀ y, (userModel p).feasible d y → (userModel p).value d y ≤ (1:ℝ) / 2) := by
+  classical
+  first
+  | ortopia_try 3500000 =>
+    apply Finding.equivalent
+    refine ⟨{p}, {d}, {x}, ?_, rfl, rfl, ?_, ?_, ?_⟩
+    · simp only [{defs}] <;> norm_num [{norms}]
+    · simp only [{defs}] <;> norm_num [{norms}]
+    · simp only [{defs}] <;> norm_num [{norms}]
+    · intro y hy
+      simp only [{defs}] at hy ⊢
+      norm_num [{norms}] at hy ⊢
+      revert hy
+      simp only [and_imp]
+      intros
+      linarith
+  | exact .unknown
+#print axioms revenueTest
+#reduce match revenueTest.status with | .equivalent => "revenue-separated" | _ => "revenue-open"
+""")
     return "\n".join(src)
 
 def _native(pid, doc, base, lean):
@@ -463,14 +712,42 @@ def _native(pid, doc, base, lean):
             module = "GraphArithmetic" + str(start)
             src = ["import Predicates", "open WholeReference Pilot ModelJudge", "open scoped BigOperators",
                    "set_option linter.unreachableTactic false", "set_option linter.unusedVariables false", "noncomputable section"]
-            src.extend(_guard(i, g, profile, rows) for i,g in enumerate(block,start))
+            src.extend(_guard(i, g, profile, rows, pid) for i,g in enumerate(block,start))
             proofs.module(compiler, work, module, "\n".join(src))
             states = proofs.findings(compiler, work, [module], [f"guard{i}" for i in range(start,start+len(block))])
             if any(status != "equivalent" for status in states.values()):
                 base["arithmetic_domain"] = {"status":"unknown"}
+                from unified import live
+                if live.refute_predicate_direction(profile,work,compiler,base):
+                    return "different"
+                if pid == "P0039":
+                    prefix = _native_text(profile, rows, pid).split("def onCoordinates :", 1)[0]
+                    extra = {}
+                    feasible = prefix + formula19.drone_feasible(profile, rows, guards)
+                    try:
+                        verdict = _check(compiler, work, feasible, extra)
+                    except _CertificateError:
+                        if proof_limits.current_phase() == "certificate-audit":
+                            raise
+                        verdict = "unknown"
+                    if verdict == "equivalent":
+                        base["feasible_domain_certificate"] = dict(
+                            claim=CLAIM, status="equivalent", checks=len(guards), **extra)
                 return "unknown"
         base["arithmetic_domain"] = {"status":"proved", "checks":len(guards)}
-        return _check(compiler, work, _native_text(profile, rows), base)
+        from unified import templates
+        if any(t["source"]=="Predicates" for t in templates.index().get(pid, ())):
+            for n in ("PlanGraph.lean", "GraphTransfer.lean"):
+                basis.compile_module(compiler, work, Path(__file__).with_name(n))
+            notes = []
+            receipt = templates.prove(pid, work, compiler, notes, "Predicates")
+            if notes:
+                base["additional_proofs"] = notes
+            if receipt is not None:
+                base.update(receipt)
+                return receipt["whole"]
+        return _check(compiler, work, _native_text(profile, rows, pid), base,
+                      original=lambda: _native_text(profile, rows, pid, supplemental=False))
 
 
 def evaluate(pid, raw, lean):

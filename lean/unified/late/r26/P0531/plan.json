@@ -1,0 +1,38 @@
+{
+  "round": "r26",
+  "problem": "P0531",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit531.actual",
+      "Audit531.origin",
+      "Audit531.arrives",
+      "Audit531.realLower",
+      "Audit531.discountBound",
+      "Audit531.squeezeSums",
+      "Audit531.tail",
+      "Audit531.pipelineCost",
+      "Audit531.cross",
+      "Audit531.finiteSandwich",
+      "Audit531.infiniteHorizon",
+      "Audit531.entireInitial",
+      "Audit531.errorBound",
+      "Audit531.stieltjes",
+      "Audit531.finalTime",
+      "Audit531.uniqueRS",
+      "Audit531.infiniteBill",
+      "Audit531.allOrders",
+      "Audit531.fullGraph26",
+      "Audit531.anyInf26",
+      "Audit531.initialJump26"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "c8feac6306cb047d8baba69db8d154405073e19eae5767e35d42192a082f3261"
+  }
+}

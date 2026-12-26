@@ -1,0 +1,23 @@
+{
+  "round": "r23",
+  "problem": "P0504",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search504.fifo_characterization",
+      "Search504.before_first",
+      "Search504.Network.exactDepartures",
+      "Search504.Network.capacityBridge",
+      "Search504.Network.scaleBridge",
+      "Search504.Network.optimizationBridge"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "ebb45803247565b66e818488b29f00d4dce08f19298098262ab59aacda10187f"
+  }
+}

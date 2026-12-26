@@ -1,0 +1,49 @@
+{
+  "round": "r20",
+  "problem": "P0161",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "InputContract.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "PlanGraph.lean",
+    "GraphTransfer.lean",
+    "CheckSubmission.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "CheckSubmission.lean": [
+      "balanced",
+      "slotBound",
+      "cost",
+      "seatIff",
+      "fromGold",
+      "toGold",
+      "tickets",
+      "forward",
+      "fromCandidate",
+      "fullClaim",
+      "R13exact"
+    ],
+    "Compare.lean": [
+      "Replay.checked"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "graph",
+  "note": "在参考输入域上核验公开决策和目标值的双向对应。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "56c755cf90efc4142c1d492229e611c3428b566f3e7ce1d5646cd1f201c4a942",
+    "InputContract.lean": "f6cb0d3fa296f489247fd77f2425b35bacb72d5c9a7ed4f806cae276c554bfcd",
+    "Submission.lean": "d8c5c6558585738364c4e89d49be495962551785ceeaa079ced47a31d52e4038",
+    "InterfaceTest.lean": "e0e7a7c35815f12ce38b6af625b5cec54cf7ce0e8ea48c78049d71f3b8d4f72c",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "GraphTransfer.lean": "8d21e05fa809ebd62d121942539bf94d7d0382fd362474f7c1a45141272b0737",
+    "CheckSubmission.lean": "59e8f60ef78772896defbdab0d82fb9f3718f6fc020105c0df2926e29499b5da",
+    "Compare.lean": "88ac4492c0daf22cddd02130b9353371ac2eeff89311aa0d90516b15f32e4b2a"
+  }
+}

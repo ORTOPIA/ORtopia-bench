@@ -1,0 +1,19 @@
+{
+  "round": "r27",
+  "problem": "P0464",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit464.ref10_opt",
+      "Audit464.ref10_vs_original"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "fb39390905608478043307ce9a77cd8f414b2c0ab9b9079c5a9adfbb0f1c8b36"
+  }
+}

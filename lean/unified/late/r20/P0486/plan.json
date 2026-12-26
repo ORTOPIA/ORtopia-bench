@@ -1,0 +1,35 @@
+{
+  "round": "r20",
+  "problem": "P0486",
+  "modules": [
+    "ModelJudge.lean",
+    "WholeReference.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "rejectedVisitRetained"
+    ],
+    "CheckSubmission.lean": [
+      "sameExpectedRevenue"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "local",
+  "note": "仅核验指定局部命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "WholeReference.lean": "38e5880f65930101c54c4d01965592fdec76cfc0747fcd536a92904adc4c4a42",
+    "Submission.lean": "86d4c5f8345ca403cffb40718e080ad7d06d452ab885a483cc1d4372cebe9299",
+    "InterfaceTest.lean": "3ed2455f1dc7cf5c9a02ee6614945b113008670895206b59afe0d54bea5bf9bb",
+    "CheckSubmission.lean": "2ed20fc7f1f612af7e0b225339d09aeaa264a3fff6d2b09dd1383d65207591a0",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "a7efe8d61803b11ebaccfb01c5cd604e83f5428c870a5e16fadd762bbf5e2c84"
+  }
+}

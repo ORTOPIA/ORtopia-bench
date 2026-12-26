@@ -1,0 +1,28 @@
+{
+  "round": "r24",
+  "problem": "P0526",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search526.firstUnique",
+      "Search526.raceDeterminesCost",
+      "Search526.oneHot",
+      "Search526.recover",
+      "Search526.noCloser",
+      "Search526.startOnly",
+      "Search526.injectiveBits",
+      "Search526.exactlyMeasurable",
+      "Search526.decode",
+      "Search526.sameLaw",
+      "Search526.allDispatches"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "e289cd570e216b3136765885a74787a65f2d5f113a1841e80cbc05c728dfcb41"
+  }
+}

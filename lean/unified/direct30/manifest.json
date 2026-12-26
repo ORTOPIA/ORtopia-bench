@@ -1,0 +1,123 @@
+{
+  "link": "f471eb9b23b55170e5f883a80f6131436ac337d5e1b17cf9fbafdbd580e3018f",
+  "cases": {
+    "P0478": {
+      "rounds": [
+        "r20"
+      ],
+      "sha256": "7a4437df96c51700fdb7a78e5f44a683c5b6ec0f65d8cd6c2632bead7348c2bb",
+      "targets": [
+        "generalReset",
+        "fastOffset",
+        "scenarioCosts",
+        "tableEq",
+        "scoreGold",
+        "rowGold"
+      ]
+    },
+    "P0480": {
+      "rounds": [
+        "r21",
+        "r22"
+      ],
+      "sha256": "c71a3f25d5a9ac83757f1b008449feccaaa17aa006b0f085fb42695e9a83d39f",
+      "targets": [
+        "tight",
+        "looseBoundary",
+        "rowGold",
+        "scoreGold"
+      ]
+    },
+    "P0483": {
+      "rounds": [
+        "r20"
+      ],
+      "sha256": "87d5f7f04e61df488e8f9bb8c13634e115d04e37cd60f4601ebc8335cf127cae",
+      "targets": [
+        "sameSiteOperation",
+        "commonBranchPrice",
+        "scoreGold",
+        "rowGold"
+      ]
+    },
+    "P0486": {
+      "rounds": [
+        "r21",
+        "r22"
+      ],
+      "sha256": "55cecbbc094c30af0615d53e601c2bc4c504bf8f9331665233e5e1435b7c0375",
+      "targets": [
+        "Observability.noSalesOnlyImplementation",
+        "Observability.waitMass",
+        "Observability.positiveWindow",
+        "Observability.bothWindows",
+        "sameCashFlow",
+        "scoreGold",
+        "rowGold"
+      ]
+    },
+    "P0495": {
+      "rounds": [
+        "r20",
+        "r21"
+      ],
+      "sha256": "596fd1334cee758201e5da2107fc5b3ae5adb4c0c88dadbbe09ab2b000118f68",
+      "targets": [
+        "settingsOK",
+        "noDispatch",
+        "frozenStops",
+        "noFrozenContinuation",
+        "terminal",
+        "replayEq",
+        "rowGold",
+        "scoreGold"
+      ]
+    },
+    "P0497": {
+      "rounds": [
+        "r21"
+      ],
+      "sha256": "d7ee21b024aa8489f69e385f04d5c1f33d710a9971a7d9faf5c622a0cd0ee811",
+      "targets": [
+        "initialStock",
+        "pickupPositive",
+        "rowGold",
+        "scoreGold"
+      ]
+    },
+    "P0522": {
+      "rounds": [
+        "r21",
+        "r22",
+        "r23",
+        "r24",
+        "r26"
+      ],
+      "sha256": "43853af1fa2ebfbacdc35b6ae5bff6b6bbbc719f7f07f4c0843075de5d8eb2ef",
+      "targets": [
+        "allUpperBounds",
+        "leastIsOriginal",
+        "RegretAudit.noLossFromClipping",
+        "RegretAudit.selfReads",
+        "RegretAudit.ambiguity",
+        "RegretAudit.dualBound",
+        "RegretAudit.benchmarkExact",
+        "RegretAudit.certified",
+        "RegretAudit.epigraph",
+        "RegretAudit.normalized",
+        "RegretAudit.tightest",
+        "RegretAudit.allLowerBounds",
+        "RegretAudit.optimizers",
+        "RegretAudit.Stock.telescopes",
+        "RegretAudit.Stock.allPartitions",
+        "RegretAudit.Stock.admissiblePolicies",
+        "RegretAudit.Stock.originalMinimax",
+        "RegretAudit.Stock.exactHistory26",
+        "RegretAudit.Stock.exactDomain26",
+        "RegretAudit.Stock.complete26",
+        "scoreGold",
+        "rowGold"
+      ]
+    }
+  }
+}

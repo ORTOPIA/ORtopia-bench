@@ -1,0 +1,38 @@
+{
+  "round": "r25",
+  "problem": "P0505",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search505.positive_histories",
+      "Search505.safe_paths",
+      "Search505.safe_causal",
+      "Search505.same_cost",
+      "Search505.adaptedSafe",
+      "Search505.idleMonotone",
+      "Search505.capacitySafe",
+      "Search505.seedValue",
+      "Search505.restrictAdapted",
+      "Search505.restrictFeasible",
+      "Search505.remove_arbitrary_null",
+      "Common24.threshold_iff",
+      "Common24.cannotDistinguish",
+      "Common24.common_event",
+      "Common24.allocations",
+      "Null505.keepEvents",
+      "Null505.canAdvance",
+      "Null505.noRestoration",
+      "Null505.cannotRepairAE",
+      "Ref25Switch.boundary",
+      "Ref25Switch.cannotShift"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "3638017d6a0c1260380d208875ff7fc97c1521fe20a8daa48a8e48d8305e1516"
+  }
+}

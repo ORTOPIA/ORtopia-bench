@@ -11,7 +11,8 @@ import subprocess
 import tempfile
 
 import proof_limits
-from whole import basis
+from whole import admissible29, basis, boundary_probes, graph_arithmetic, measure_inputs, transfer_extensions
+from whole.open_helpers import TACTIC
 from evaluation.counterexample_budget import get_budget
 
 CORE = (basis.LEAN / "lean_equivalence/ModelJudge.lean", basis.LEAN / "Reformulation.lean",
@@ -79,6 +80,17 @@ def _point(pid, depth, number=0):
     return result
 
 
+def _domain_guards(compiled, rules):
+    # A guarded read is valid only if the reference implies the array is
+    # nonempty under every applicable contract. Verify this before grading.
+    return "".join(
+        f"example (p : GParam) (d : GInput p) (hd : ({gold}).accepts d) : "
+        f"0 < {bound} := by ortopia_from hd\n"
+        for bound in compiled.get("nonempty_indices", ())
+        for gold in rules.values()
+    )
+
+
 def _model(compiled):
     # Only the reference supplies mathematical hypotheses. Discard any submitted
     # input filter before elaboration, including in additional witness searches.
@@ -117,7 +129,7 @@ def _outcome_probe(pid, defs, extra, left, right, which, decision=None):
     data = "exact Probe.d" if pilot else _point("", 2)
     if decision is None:
         decision = "first | exact Probe.x | " + _point("", 2) if pilot else _point("", 2)
-        admission = f"solve | trivial | decide | simp [{defs}{extra}]"
+        admission = f"solve | trivial | simp [{defs}{extra}] | decide"
     else:
         # Both inclusion directions must use the very same admissible input.
         parameter = "exact (admitted.get (by rfl)).1"
@@ -136,7 +148,7 @@ def _outcome_probe(pid, defs, extra, left, right, which, decision=None):
     · try dsimp only [{defs}]
       {decision}
     · {admission}
-    · solve | trivial | decide | simp [{defs}{extra}]
+    · solve | trivial | simp [{defs}{extra}] | decide
     · rintro ⟨y, hy, hplan, hv⟩
       dsimp only [{defs}] at hplan hv
       try subst y
@@ -144,7 +156,7 @@ def _outcome_probe(pid, defs, extra, left, right, which, decision=None):
 """
 
 
-def _find(pid, gold, extra_defs, unfold=(), *, mathlib=False):
+def _find(pid, gold, extra_defs, unfold=(), *, mathlib=False, extended=True, helpers_to_open=()):
     defs = ", ".join(["gold", "submitted", *extra_defs])
     algebra = ("sub_eq_add_neg, add_assoc, add_left_comm, add_comm, zero_add, add_zero, one_mul, mul_one"
                if mathlib else "Nat.add_assoc, Nat.add_left_comm, Nat.add_comm, Nat.zero_add, Nat.add_zero")
@@ -165,7 +177,16 @@ def _find(pid, gold, extra_defs, unfold=(), *, mathlib=False):
     extra = "".join(", " + name for name in unfold)
     outcomes = (_outcome_probe(pid, defs, extra, "gold", "submitted", "refOnly")
                 + _outcome_probe(pid, defs, extra, "submitted", "gold", "candOnly"))
+    _, helpers, alternatives = transfer_extensions.alternatives(pid) if extended else ((), "", "")
+    probes, boundary = boundary_probes.alternatives(pid) if extended else ("", "")
+    normalize = graph_arithmetic.alternatives(pid, defs, helpers_to_open) if extended and mathlib else ""
+    if normalize:
+        helpers += graph_arithmetic.STEPS
+    if "ortopia_open " in helpers + alternatives:
+        helpers = TACTIC + helpers
     return f"""def gold (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) := {gold}
+{helpers}
+{probes}
 def finding : Pilot.Finding (∀ p, PlanGraph.Equivalent (gold p) (submitted p)) := by
   first
   | ortopia_try 50000 =>
@@ -176,7 +197,7 @@ def finding : Pilot.Finding (∀ p, PlanGraph.Equivalent (gold p) (submitted p))
     · intro q hc
       solve | cases hc
     · {point}
-{direction_cases}  | ortopia_try 1500000 =>
+{direction_cases}{boundary}{alternatives}  | ortopia_try 1500000 =>
     apply Pilot.Finding.equivalent
     intro p
     apply PlanGraph.equivalentOfTransfers
@@ -193,17 +214,17 @@ def finding : Pilot.Finding (∀ p, PlanGraph.Equivalent (gold p) (submitted p))
       | ortopia_try 80000 => (simp only [PlanGraph.Reachable, {defs}, exists_prop, exists_and_left])
       | simp only [{defs}] at hd
         simp [PlanGraph.Reachable, {defs}, hd]
-{outcomes}  | exact .unknown
+{normalize}{outcomes}  | exact .unknown
 end
 #print axioms finding
 #reduce finding.status
 """
 
 
-def _seed_term(number):
+def _seed_term(number, *, flip_bool=False):
     # Prefer the requested scalar even underneath functions and products.
     # Dependent structures with impossible side conditions simply fail this trial.
-    boolean = "true" if number % 2 else "false"
+    boolean = "true" if bool(number % 2) != flip_bool else "false"
     atom = f"first | exact ({number}) | exact {boolean} | exact () | exact Pilot.integers | exact Int"
     scalar = f"{atom} | infer_instance | exact default"
     level = scalar
@@ -213,19 +234,27 @@ def _seed_term(number):
     return level
 
 
-def _sample_source(pid, gold, defs, unfold, seed, index):
-    param, data, decision = map(_seed_term, seed)
+def _sample_source(pid, gold, defs, unfold, seed, index, *, numeric=False):
+    # Positive rates often coexist with false diagonal arcs. Vary the flags
+    # independently on repeated scalar levels, keeping the same 32 seeds.
+    p, d, x = seed
+    defaults = (_seed_term(p), _seed_term(d, flip_bool=(d, x) in ((1, 0), (0, 2))), _seed_term(x))
+    param, data, decision = boundary_probes.sample(pid, seed, defaults)
+    helpers, param, data, decision, proof = admissible29.sample(pid, seed, (param, data, decision))
+    if pid == "P0082":
+        helpers, param, data, decision, proof = measure_inputs.sample(seed)
     if pid == "P0498":
         param = _point(pid, 2)
     if basis.pilot.has_reference(pid):
         param += " | exact Probe.p"
     simp = ", ".join(["gold", "submitted", *defs])
     extra = "".join(", " + n for n in unfold)
+    reduce_input = "first | norm_num | decide" if numeric else "decide"
     left = _outcome_probe(pid, simp, extra, "gold", "submitted", "refOnly", decision)
     right = _outcome_probe(pid, simp, extra, "submitted", "gold", "candOnly", decision)
     return f"""namespace Trial{index}
 def gold (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) := {gold}
-def sampleInput : Option (Sigma GInput) := by
+{helpers}def sampleInput : Option (Sigma GInput) := by
   first
   | ortopia_try 50000 =>
     refine some ⟨?_, ?_⟩
@@ -237,7 +266,7 @@ def admitted : Option (Σ p : GParam, {{d : GInput p // (gold p).accepts d}}) :=
   | ortopia_try 120000 =>
     let z := sampleInput.get (by rfl)
     refine some ⟨z.1, z.2, ?_⟩
-    solve | trivial | decide | simp [z, sampleInput, Option.get, {simp}{extra}]
+    solve {proof}{boundary_probes.admission(pid, seed)}| trivial | (simp [z, sampleInput, Option.get, {simp}{extra}] <;> ({reduce_input})) | decide
   | exact none
 def finding : Pilot.Finding (∀ p, PlanGraph.Equivalent (gold p) (submitted p)) := by
   first
@@ -251,8 +280,10 @@ def finding : Pilot.Finding (∀ p, PlanGraph.Equivalent (gold p) (submitted p))
 {left}{right}  | exact .unknown
 end Trial{index}
 #print axioms Trial{index}.finding
+#print axioms Trial{index}.admitted
 #reduce Trial{index}.finding.status
 #reduce Trial{index}.sampleInput.isSome
+#reduce Trial{index}.admitted.isSome
 """
 
 
@@ -269,18 +300,27 @@ _RESOURCE = re.compile(r"out of memory|memory limit|stack overflow|deep recursio
 
 def _proof_result(compiler, work, source, samples=0):
     try:
-        output = basis.rows.run_lean(compiler, work, ["--stdin"], source)
+        # A tactic (or the kernel reducing its term) can get stuck outside
+        # heartbeat checks. Leave time for independent proof routes.
+        with proof_limits.attempt_window(300 if samples else 720):
+            output = basis.rows.run_lean(compiler, work, ["--stdin"], source)
     except subprocess.TimeoutExpired:
-        return "unknown", None, "timeout"
+        return "unknown", None, "timeout" if proof_limits.expired() else "attempt-timeout"
     except ValueError as error:
         # The submission has already typechecked. A broken probe is never evidence
         # against it, even if Lean's recovery printed a status using sorryAx.
         reason = str(error)
+        if re.search(r"maximum recursion depth|deep recursion", reason, re.I):
+            return "unknown", None, "recursion-depth"
         if _RESOURCE.search(reason):
             return "unknown", None, "resource-limit"
         if re.search(r"unknown (?:module prefix|package)|object file .* does not exist|"
                      r"no such file or directory|cannot find (?:module|file)", reason, re.I):
             return "unknown", None, "dependency-unavailable: " + reason[:600]
+        # Avoid burying the real error beneath a long series of warnings.
+        start = re.search(r"(?m)^.*?:\d+:\d+: error:", reason)
+        if start:
+            reason = reason[start.start():]
         return "unknown", None, "proof-search-error: " + reason[:600]
     try:
         names = [f"Trial{i}.finding" for i in range(samples)] if samples else ["finding"]
@@ -289,11 +329,16 @@ def _proof_result(compiler, work, source, samples=0):
         if len(states) != len(names):
             raise ValueError("missing or ambiguous kernel verdict")
         if samples:
+            basis.rows.audit(output, [f"Trial{i}.admitted" for i in range(samples)])
             flags = re.findall(r"(?m)^(true|false)\s*$", output)
-            if len(flags) != samples or "equivalent" in states:
-                raise ValueError("missing or ambiguous sample construction flag")
+            if len(flags) != 2*samples or "equivalent" in states:
+                raise ValueError("missing or ambiguous sample construction/admission flags")
+            constructed, admitted = flags[::2], flags[1::2]
+            if any(a == "true" and c != "true" for c,a in zip(constructed, admitted)):
+                raise ValueError("admission without a constructed input")
             witness = states.index("different") if "different" in states else None
-            return ("different" if witness is not None else "unknown"), (flags.count("true"), witness), None
+            detail = constructed.count("true"), admitted.count("true"), witness
+            return ("different" if witness is not None else "unknown"), detail, None
         return states[0], None, None
     except ValueError as error:
         return "unknown", None, "certificate-audit-error: " + str(error)[:600]
@@ -324,6 +369,11 @@ def _one(pid, work, compiler, interface, compiled):
     # ordinary function application and its module does not define the scope.
     if "Mathlib.Algebra.BigOperators.Fin" in imports:
         source += "open scoped BigOperators\n"
+    guards = _domain_guards(compiled, rules)
+    if guards:
+        source = "import GraphTransfer\n" + source + guards
+    if compiled.get("dispatch_trace"):
+        source += (Path(__file__).parent / "reformulation/DispatchEvents.lean").read_text(encoding="utf8") + "\n"
     source += _model(compiled) + "end\n"
     (work / "Submission.lean").write_text(source, encoding="utf8")
     proof_limits.mark_phase("submission")
@@ -335,45 +385,155 @@ def _one(pid, work, compiler, interface, compiled):
             return {"problem": pid, "stage": "referee-resource-limit", "whole": "not-graded",
                     "reason": str(error)[:1000]}
         return {"problem": pid, "stage": "validation", "whole": "invalid-submission", "reason": str(error)}
+    # Only try additional theorems after type-checking this exact submission.
+    from unified import live, pipeline
+    # A graph refutation does not preclude a valid business decoder.
+    direct = live.check_ready(pid, work, compiler, interface)
+    if direct and direct["whole"] == "equivalent":
+        return direct
+    score = None
+    if module == "WholeReference":
+        from unified import objective
+        score = objective.check(pid,work,compiler,compiled)
+        if score and score.get("whole") == "different":
+            return score
+    additional, diagnostics = pipeline.prove(pid, work, compiler, module)
+    if score and score.get("graph_refutation"):
+        diagnostics.append(score)
+    if additional is not None:
+        if direct:
+            if additional["whole"] == "equivalent":
+                raise ValueError("Conflicting strict results on the same submission")
+            if additional.get("whole") == "unknown" and additional.get("certificate"):
+                additional["interpretation_certificate"] = additional["certificate"]
+            additional.update(whole="different",certificate="refutation-of-whole-equivalence")
+            additional.setdefault("strict_check",direct["effective_check"]["fixed"])
+        return additional
+    if direct:
+        diagnostics.insert(0, {"graph_refutation": direct})
     defs = {"WholeReference": ["WholeReference.model"], "Reference": ["Contract.asModel", "Reference.model"],
             "AllocationVariants": ["AllocationVariants.model"]}[module]
     results = {}
     unfold = ["Probe.d", "Probe.x", "Probe.p", "Pilot.sum", "Pilot.binary"] if module == "Reference" else []
+    helpers_to_open = ()
     if module == "WholeReference":
         source = (work / "WholeReference.lean").read_text(encoding="utf8")
+        helpers_to_open = graph_arithmetic.helpers(source)
         unfold = ["WholeReference." + n for n in ("legal", "rows", "next", "accepts", "feasible")
                   if re.search(r"^(?:noncomputable\s+)?def\s+" + n + r"\s", source, re.M)]
     budget = get_budget()
+    from whole import business_graph, effective_search
+    effective = {}
+    decoded = {}
+    obstruction = {}
     attempts = {}
     for rule, gold in rules.items():
         probe_import = "import Probe\n" if module == "Reference" else ""
         prefix = "import PlanGraph\nimport GraphTransfer\nimport Submission\n" + probe_import + options
-        proof = _find(pid, gold, defs, unfold, mathlib=isinstance(compiler, basis.rows.LeanWithImports))
+        mathlib = isinstance(compiler, basis.rows.LeanWithImports)
+        proof = _find(pid, gold, defs, unfold, mathlib=mathlib, helpers_to_open=helpers_to_open)
         proof_limits.mark_phase("whole-graph-proof")
-        status, _, issue = _proof_result(compiler, work, prefix + proof)
-        if issue and issue.startswith(("dependency-unavailable:", "certificate-audit-error:")):
+        imports, _, _ = transfer_extensions.alternatives(pid)
+        if mathlib:
+            imports = (*imports, *graph_arithmetic.IMPORTS)
+        extensions = "".join("import " + name + "\n" for name in dict.fromkeys(imports))
+        extra = business_graph.check(pid, compiler, work, extensions + prefix, gold)
+        # An exact certificate is checked against the very same whole-graph
+        # proposition as the subsequent search. If it closes that goal,
+        # spending time on counterexamples cannot add evidence.
+        if (module == "WholeReference" and not extra and not direct
+                and not any("graph_refutation" in n for n in diagnostics)):
+            from whole import reviewed_proofs
+            proof_limits.mark_phase("exact-reformulation")
+            try:
+                checked = reviewed_proofs.prove(pid, compiler, work, extensions + prefix,
+                                                 gold, compiled, exact_only=not reviewed_proofs.REPLAY_FIRST)
+            except (OSError, ValueError, subprocess.TimeoutExpired):
+                checked = None
+            if checked is not None:
+                effective[rule] = checked
+                exact_graph = "reviewedBoth" in checked["theorems"]
+                results[rule] = "equivalent" if exact_graph else "unknown"
+                attempts[rule] = dict(attempted=0, completed=0, constructible_inputs=0,
+                                      admitted_inputs=0, proof_replay=checked["theorems"],
+                                      strict_search="proved" if exact_graph else "not-requested")
+                continue
+        cost = business_graph.boundedness(pid, compiler, work, extensions + prefix, gold)
+        if cost is not None:
+            obstruction[rule] = cost
+        proof_limits.mark_phase("whole-graph-proof")
+        if extra is not None:
+            decoded[rule] = extra
+        # A refuted identity graph may still admit a different business decoder.
+        bound_refutation = next((n["graph_refutation"] for n in diagnostics if "graph_refutation" in n), None)
+        if bound_refutation is not None:
+            status, issue = "different", None
+        else:
+            status, _, issue = _proof_result(compiler, work, extensions + prefix + proof)
+        if issue and issue.startswith("certificate-audit-error:"):
             return {"problem": pid, "stage": issue.partition(":")[0], "whole": "not-graded", "reason": issue}
-        counts = {"attempted": 0, "completed": 0, "constructible_inputs": 0}
+        counts = {"attempted": 0, "completed": 0, "constructible_inputs": 0, "admitted_inputs": 0}
         if issue:
             counts["fast_search_issue"] = issue
+        if issue and (issue in ("recursion-depth", "attempt-timeout") or
+                      issue.startswith(("proof-search-error:", "dependency-unavailable:"))):
+            # Retry without optional extensions. An exhausted reflexivity
+            # check or failed auxiliary lemma must not reject the submission.
+            proof_limits.mark_phase("whole-graph-recovery")
+            fallback = _find(pid, gold, defs, unfold, mathlib=False, extended=False)
+            status, _, issue = _proof_result(compiler, work, prefix + "set_option maxRecDepth 3072\n" + fallback)
+            if issue:
+                counts["recovery_issue"] = issue
+            if issue and issue.startswith(("dependency-unavailable:", "certificate-audit-error:")):
+                return {"problem": pid, "stage": issue.partition(":")[0], "whole": "not-graded", "reason": issue}
+        if status == "unknown" and issue not in {"timeout", "resource-limit"}:
+            status, counts["extended_search"] = pipeline.search(
+                pid, work, compiler, interface, compiled, rule, gold)
         if status == "unknown" and issue not in {"timeout", "resource-limit"}:
             # Amortize Mathlib loading. Separate namespaces and axiom audits:
             # one independent theorem per seed, never infer a positive result
             # from any number of failed counterexample searches.
             proof_limits.mark_phase("counterexamples")
+            numeric = mathlib and not counts.get("fast_search_issue", "").startswith("dependency-unavailable:")
+            trial_prefix = ("import Mathlib.Tactic.NormNum\n" if numeric else "") + prefix
             seeds = list(_seeds())[:budget]
+            if pid == "P0019" and not issue and seeds and not basis.pilot.has_reference(pid):
+                # Some process models cannot be separated on a countable
+                # sample space. Only skip probe classes proved equivalent
+                # against the actual submitted decision and value graph.
+                from whole import stochastic_support29
+                partial = stochastic_support29.partial_source(prefix, gold, seeds)
+                if partial is not None:
+                    branch, names = partial
+                    proof_limits.mark_phase("stochastic-support")
+                    try:
+                        with proof_limits.attempt_window(300):
+                            replay = basis.rows.run_lean(compiler, work, ["--stdin"], branch)
+                        basis.rows.audit(replay, names)
+                    except (ValueError, subprocess.TimeoutExpired):
+                        # A different raw type or unsupported shape may
+                        # invalidate this particular reduction. Keep search.
+                        proof_limits.mark_phase("counterexamples")
+                    else:
+                        counts["partial_proofs"] = names
+                        counts["seeds_covered_by_proof"] = len(seeds)
+                        # This is deliberately *not* a whole-graph verdict.
+                        counts["inconclusive_reason"] = "positive-drivers-uncountable-sample-unresolved"
+                        results[rule] = status
+                        attempts[rule] = counts
+                        continue
             pending = [seeds[start:start+4] for start in range(0, len(seeds), 4)]
             while pending:
                 block = pending.pop(0)
                 counts["attempted"] += len(block)
-                trials = "".join(_sample_source(pid, gold, defs, unfold, seed, i)
+                trials = "".join(_sample_source(pid, gold, defs, unfold, seed, i, numeric=numeric)
                                  for i, seed in enumerate(block))
-                status, detail, issue = _proof_result(compiler, work, prefix + trials + "end\n", len(block))
+                status, detail, issue = _proof_result(compiler, work, trial_prefix + trials + "end\n", len(block))
                 if issue:
                     if issue.startswith(("dependency-unavailable:", "certificate-audit-error:")):
                         return {"problem": pid, "stage": issue.partition(":")[0], "whole": "not-graded",
                                 "reason": issue}
-                    if len(block) > 1 and issue.startswith("proof-search-error:"):
+                    if len(block) > 1 and (issue.startswith("proof-search-error:") or issue == "recursion-depth"):
                         # Never trust partial compiler output. Isolate a broken
                         # trial without losing a valid neighbour or new seeds.
                         counts["attempted"] -= len(block)
@@ -383,15 +543,37 @@ def _one(pid, work, compiler, interface, compiled):
                     if issue in {"timeout", "resource-limit"}:
                         break
                     continue
-                concrete, witness = detail
+                concrete, admitted, witness = detail
                 counts["completed"] += len(block)
                 counts["constructible_inputs"] += concrete
+                counts["admitted_inputs"] += admitted
                 if status == "different":
                     counts["witness_seed"] = dict(zip(("parameter", "input", "raw_plan"), block[witness]))
                     break
-        if counts.get("fast_search_issue", "").startswith("proof-search-error:") and not counts["completed"]:
-            return {"problem": pid, "stage": "certificate-replay-error", "whole": "not-graded",
-                    "reason": counts["fast_search_issue"]}
+        if status == "unknown" and not counts["completed"] and (
+                "recovery_issue" in counts or counts.get("fast_search_issue") == "resource-limit"):
+            # An unsuccessful compiler process is not an audited unknown.
+            failure = counts.get("recovery_issue", counts["fast_search_issue"])
+            stage = "certificate-replay-error" if failure.startswith("proof-search-error:") else "referee-resource-limit"
+            return {"problem": pid, "stage": stage, "whole": "not-graded", "reason": failure,
+                    "additional_counterexamples": {"budget_per_rule": budget, "rules": {**attempts, rule: counts}}}
+        if status == "unknown":
+            if not counts["completed"]:
+                counts["inconclusive_reason"] = "search-interrupted"
+            elif not counts["constructible_inputs"]:
+                counts["inconclusive_reason"] = "no-typed-input"
+            elif not counts["admitted_inputs"]:
+                counts["inconclusive_reason"] = "input-admission-unproved"
+            else:
+                counts["inconclusive_reason"] = "no-separating-proof"
+        if score and score.get("business_status")=="equivalent" and status != "equivalent":
+            effective[rule] = score["effective_check"]["fixed"]
+        elif (status != "equivalent" and module == "WholeReference" and not obstruction.get(rule)
+                and decoded.get(rule, {}).get("status") != "equivalent" and not proof_limits.expired()):
+            effective[rule] = effective_search.check(
+                pid, compiler, work, extensions + prefix, gold, compiled,
+                [*defs, *helpers_to_open], status,
+                real=bool(mathlib and effective_search.REAL.search(source)))
         results[rule] = status
         attempts[rule] = counts
     outcome = set(results.values())
@@ -402,8 +584,18 @@ def _one(pid, work, compiler, interface, compiled):
     receipt = {"problem": pid, "stage": "lean", "whole": whole, "certificate": certificate[whole],
                "criterion": "lean-plan-1", "scope": "reference-only",
                "additional_counterexamples": {"budget_per_rule": budget, "rules": attempts}}
+    if diagnostics:
+        receipt["additional_proofs"] = diagnostics
     if len(rules) > 1:
         receipt["variants"] = results
+    if decoded:
+        receipt["verified_reformulation"] = decoded
+    if obstruction:
+        receipt["objective_obstruction"] = obstruction
+    receipt["business_status"] = (
+        "equivalent" if all(v == "equivalent" or decoded.get(k, {}).get("status") == "equivalent"
+                            for k, v in results.items()) else "requires-review")
+    effective_search.attach(receipt, effective)
     return receipt
 
 

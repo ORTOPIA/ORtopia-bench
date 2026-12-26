@@ -1,0 +1,39 @@
+{
+  "round": "r24",
+  "problem": "P0503",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search503.deadline",
+      "Search503.reach_bound",
+      "Search503.domination",
+      "Search503.attainable",
+      "Search503.RealTime.below",
+      "Search503.RealTime.order",
+      "Search503.RealTime.zeroAfter",
+      "Search503.RealTime.realize",
+      "Search503.RealTime.realTimeBest",
+      "Search503.R24.scaled",
+      "Search503.R24.upper",
+      "Search503.R24.secondBest",
+      "Search503.R24.exactReport",
+      "Network24.measurable_u",
+      "Network24.finite",
+      "Network24.eventually_hit",
+      "Network24.all_values",
+      "Routes503.legalFeedback",
+      "Routes503.missedDeadline",
+      "Routes503.recursion",
+      "Routes503.allVisits",
+      "Routes503.policyGraph"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "cdba40667463760921e77c0b5d74014f1dc1fc083afebb4b24df0a21463311ad"
+  }
+}

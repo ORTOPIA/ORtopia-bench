@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0490",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search490.allowed",
+      "Search490.separate",
+      "Search490.expected_gap"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "1315668d3c52dff3b2edf4ee0acdd3a4e6f3008fa25655c2f1ae1ed5f8fda2a1"
+  }
+}

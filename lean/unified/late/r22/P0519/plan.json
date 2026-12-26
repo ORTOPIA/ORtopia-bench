@@ -1,0 +1,20 @@
+{
+  "round": "r22",
+  "problem": "P0519",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search519.forecast",
+      "Search519.arrivalForecast",
+      "Search519.sameRate"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "2e3958f32bb42644ae6d6d5382b2d0255ccade4a0bcf03d522243c3bdf70ba0d"
+  }
+}

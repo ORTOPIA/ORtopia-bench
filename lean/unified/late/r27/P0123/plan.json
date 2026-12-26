@@ -1,0 +1,18 @@
+{
+  "round": "r27",
+  "problem": "P0123",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "P0123Audit.generalTimetableMismatch"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "4ff6b2eea41ded6d4e5f9bd1ecbf2a10a118c14269e5d82e679b76847a7a30d4"
+  }
+}

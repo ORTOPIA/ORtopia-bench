@@ -1,0 +1,30 @@
+{
+  "round": "r26",
+  "problem": "P0518",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search518.adaptive",
+      "Search518.realized",
+      "Search518.feedback",
+      "Search518.partition",
+      "Search518.addCash",
+      "Search518.fullPath",
+      "Search518.expectedTotal",
+      "Search518.lawExt",
+      "Search518.sameRevenue",
+      "Search518.environments",
+      "Search518.fixedEnvironment",
+      "Search518.recoverClusters",
+      "Search518.clusterOptimization"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "256ebed6b67d54cb99faa8825f1ad2d4a9a4050ac150a368d6ba1a7547c7a8d2"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "round": "r23",
+  "problem": "P0441",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Subsidy.closureBoundary",
+      "Subsidy.noUniformEncoding",
+      "Subsidy.noFullSale",
+      "GeneralSubsidy.objective",
+      "GeneralSubsidy.noOverpay",
+      "GeneralSubsidy.inverseTail",
+      "GeneralSubsidy.leastQuantity"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "8a0439e337291ba26520ad646f5e45b2a1cc942018fd5c73dcecccf931139606"
+  }
+}

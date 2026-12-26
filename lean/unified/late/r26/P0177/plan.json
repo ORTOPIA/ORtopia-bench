@@ -1,0 +1,22 @@
+{
+  "round": "r26",
+  "problem": "P0177",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "optimumMap",
+      "effective",
+      "ArbitraryCoordinates.allDimensions",
+      "ArbitraryCoordinates.carryOptimal",
+      "ArbitraryCoordinates.optimumGraph"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "de16d3f8ea06c81637455c8b1ffb408934a7c024e5f8a7d7dff7ee7a45cc6af1"
+  }
+}

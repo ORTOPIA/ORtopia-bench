@@ -1,0 +1,44 @@
+{
+  "round": "r25",
+  "problem": "P0528",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Audit528.zeroDivergent",
+      "Audit528.defined",
+      "Audit528.graph",
+      "Audit528.minimumCost",
+      "Audit528.edge",
+      "Audit528.outside",
+      "Audit528.twoTariffs",
+      "Audit528.extendsSame",
+      "Audit528.completeDesignGraph",
+      "Audit528.exactCapacity",
+      "Audit528.actualGC",
+      "Audit528.exactGraph",
+      "Audit528.splitGraph",
+      "Audit528.valueGap",
+      "Audit528.positiveTariffs",
+      "Audit528.needleLegal",
+      "Audit528.freeBill",
+      "Audit528.infiniteStops",
+      "Audit528.lostOptimum",
+      "Audit528.flatLegal",
+      "Audit528.flatBill",
+      "Audit528.sameInfimum",
+      "Audit528.R25.eligible",
+      "Audit528.R25.bill",
+      "Audit528.R25.neverZero",
+      "Audit528.R25.approximate",
+      "Audit528.R25.noMinimum"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "54a8e678eebd1521786cd05962977c2474bb241c8cdce6910e5727d51d355ba5"
+  }
+}

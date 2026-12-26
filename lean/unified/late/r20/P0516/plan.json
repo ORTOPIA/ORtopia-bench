@@ -1,0 +1,42 @@
+{
+  "round": "r20",
+  "problem": "P0516",
+  "modules": [
+    "ModelJudge.lean",
+    "SignedIntegral.lean",
+    "WholeReference.lean",
+    "InputContract.lean",
+    "Submission.lean",
+    "InterfaceTest.lean",
+    "CheckSubmission.lean",
+    "PlanGraph.lean",
+    "Compare.lean"
+  ],
+  "targets": {
+    "InterfaceTest.lean": [
+      "unboundedLoss",
+      "unboundedGain",
+      "undefinedBoth"
+    ],
+    "CheckSubmission.lean": [
+      "exactRevenue",
+      "divergentRevenue"
+    ]
+  },
+  "inputs": [
+    "Submission.lean"
+  ],
+  "criterion": "local",
+  "note": "仅核验指定局部命题，不推断整模是否有效。",
+  "hashes": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "SignedIntegral.lean": "3145e4ba947e9ff4ecfa5fba3bb24be8c0a5ca6cb7ab33a780adaf38240a261d",
+    "WholeReference.lean": "1d56d198e4b6daddef4aaa4981e7d94a68be7f7a3562dfa3a18b71fb217b0666",
+    "InputContract.lean": "f6cb0d3fa296f489247fd77f2425b35bacb72d5c9a7ed4f806cae276c554bfcd",
+    "Submission.lean": "0f732c24247918769e32e9ab7f5d0a14c38eb8491b9c3d5efc8f729f0c6ec9e0",
+    "InterfaceTest.lean": "b521ddb0b563f961a2266174042bc5a2316e2bb2a2a6b2ad83b31eb0e30f6d2d",
+    "CheckSubmission.lean": "f8e21847f5ba3686c5777d1ed934e7eedfb383425140c40db5fc059461ff4805",
+    "PlanGraph.lean": "35682a3c23529204e190d7a19f66a56d3e827f9482ebb03375bd4350e5333597",
+    "Compare.lean": "a7efe8d61803b11ebaccfb01c5cd604e83f5428c870a5e16fadd762bbf5e2c84"
+  }
+}

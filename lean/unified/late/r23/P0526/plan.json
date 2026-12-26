@@ -1,0 +1,23 @@
+{
+  "round": "r23",
+  "problem": "P0526",
+  "modules": [
+    "Search.lean"
+  ],
+  "targets": {
+    "Search.lean": [
+      "Search526.firstUnique",
+      "Search526.raceDeterminesCost",
+      "Search526.oneHot",
+      "Search526.recover",
+      "Search526.noCloser",
+      "Search526.startOnly"
+    ]
+  },
+  "inputs": [],
+  "criterion": "theorem-only",
+  "note": "核验列出的专项命题，不推断整模是否有效。命题中的定义固定，不接受替换提交。",
+  "hashes": {
+    "Search.lean": "fc7e1bb8200f7fd636484ced6daeb9a0ccead6c4f0d370693ed9853b537c3bf0"
+  }
+}
