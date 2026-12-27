@@ -496,6 +496,9 @@ def main():
     parser.add_argument("--strict", action="store_true", help="Require a registered instance")
     for option in ("empirical-dir", "oracle-file", "official-dir"):
         parser.add_argument("--" + option, type=Path, help="Supplemental instance data for the checker")
+    parser.add_argument("--verify-fixed", action="store_true", help="Check omitted columns only if the model proves them fixed at zero")
+    parser.add_argument("--name-map", type=Path, help="Candidate variable or field mapping JSON")
+    parser.add_argument("--strict-names", action="store_true", help="Disable automatic spelling aliases on the candidate")
     args = parser.parse_args()
     options = ["--strict"] if args.strict else []
     for opt in ("empirical_dir", "oracle_file", "official_dir"):
@@ -528,7 +531,15 @@ def main():
             raise ValueError("Missing solution file")
         def verify(path):
             return check(checker, instance, path, args.timeout, options)
-        report = verify(args.solution)
+        # A registered reference has its own names and must not inherit candidate rules.
+        candidate_options = list(options)
+        if args.name_map is not None:
+            candidate_options.extend(("--name-map", str(args.name_map.resolve())))
+        if args.strict_names:
+            candidate_options.append("--strict-names")
+        if args.verify_fixed:
+            candidate_options.append("--verify-fixed")
+        report = check(checker, instance, args.solution, args.timeout, candidate_options)
         score = compare(instance, reference, report, verify)
         if score.get("optimality_source") is not None:
             report.update(optimality_passed=score["optimality_passed"], optimality_checked=True,

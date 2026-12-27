@@ -15,8 +15,12 @@ class AlignmentError(ValueError):
 
 
 def validate_name_map(value):
-    if not isinstance(value, dict) or set(value) - {'variables', 'fields'}:
-        raise AlignmentError('Name map must be an object containing only variables and/or fields.')
+    if not isinstance(value, dict) or set(value) - {'variables', 'fields', 'auxiliary'}:
+        raise AlignmentError('Name map must contain only variables, fields and/or auxiliary.')
+    auxiliary = value.get('auxiliary', [])
+    if (not isinstance(auxiliary, list) or any(not isinstance(v, str) or not v for v in auxiliary)
+            or len(set(auxiliary)) != len(auxiliary)):
+        raise AlignmentError('Auxiliary names must be a list of distinct nonempty strings.')
     for kind in ('variables', 'fields'):
         rules = value.get(kind, {})
         if not isinstance(rules, dict) or any(not isinstance(k, str) or not k or not isinstance(v, str) or not v for k, v in rules.items()):
@@ -79,7 +83,8 @@ def apply_field_map(candidate, mapping, ctx):
         operations.append((origin, source[-1], dest, target[-1]))
     for origin, key, dest, target in operations:
         dest[target] = origin.pop(key)
-    ctx['field_mappings'] = [{'source': s, 'target': t, 'rule': 'explicit_json_pointer'} for s, t in rules.items()]
+    ctx['field_mappings'] = [{'source': s, 'target': t, 'rule': 'explicit_json_pointer'} for s, t in list(rules.items())[:100]]
+    ctx['field_mapping_count'] = len(rules)
     return output
 
 
@@ -144,23 +149,75 @@ def _leaves(values, path=()):
             yield key, value
 
 
+def alignment_options(candidate, name_map, strict_names):
+    """Apply field moves only inside the submitted decision payload.
+
+    Keep identity, score, and model selection separate from variable aliases.
+    Dedicated verifiers must not switch branches because a map was supplied.
+    """
+    mapping = validate_name_map(name_map if name_map is not None else {})
+    for src, dst in mapping.get('fields', {}).items():
+        a, b = _tokens(src), _tokens(dst)
+        roots = ('decisions', 'variables', 'decision_values', 'primal_values', 'all_variable_values')
+        if min(len(a), len(b)) < 2 or a[0] != b[0] or a[0] not in roots:
+            raise AlignmentError('Field names must stay inside the same decision payload.', source=src, target=dst)
+        protected = {'schema_version', 'instance_sha256', 'instance_id', 'problem_id', 'template',
+                     'objective', 'objective_value', 'status', 'objective_sense', 'representation'}
+        if protected.intersection(a[1:] + b[1:]):
+            raise AlignmentError('Cannot remap identity, status or objective fields.', source=src, target=dst)
+    options = dict(strict_names=strict_names, variable_rules=mapping.get('variables', {}),
+                   auxiliary_names=set(mapping.get('auxiliary', [])))
+    return apply_field_map(candidate, mapping, options), options
+
+
+def variable_rules(ctx):
+    return ctx.get('variable_rules', ctx.get('name_map', {}).get('variables', {}))
+
+
 def align_variable_values(ctx, expected_names, values, source='decision_values'):
     names = list(expected_names)
     expected = set(names)
     if len(expected) != len(names):
         raise AlignmentError('The rebuilt model has duplicate variable names; named submission is ambiguous.')
-    rules = ctx.get('name_map', {}).get('variables', {})
+    rules = variable_rules(ctx)
+    auxiliary = ctx.get('auxiliary_names', set())
     strict = ctx.get('strict_names', False)
-    aliases = {}
-    for name in names:
-        aliases.setdefault(_signature(name), set()).add(name)
+    explicit_targets = set(rules.values()) if auxiliary else set()
+    aliases = None
+
+    def candidates(label):
+        nonlocal aliases
+        if aliases is None:
+            # Exact submissions do not need a second index over the whole model.
+            aliases = {}
+            for name in names:
+                sig = _signature(name)
+                if sig not in aliases:
+                    aliases[sig] = name
+                elif isinstance(aliases[sig], str):
+                    aliases[sig] = [aliases[sig], name]
+                else:
+                    aliases[sig].append(name)
+        matches = aliases.get(_signature(label), ())
+        if isinstance(matches, str):
+            matches = (matches,)
+        return (n for n in matches if _compatible(label, n))
+
     result, changes, problems = {}, [], []
-    # Preserve legacy empty-map behavior for a genuinely zero-variable model.
+    counts = {}
+    seen_count = renamed = 0
+
+    def issue(reason, **details):
+        counts[reason] = counts.get(reason, 0) + 1
+        if len(problems) < 30:
+            problems.append(dict(reason=reason, **details))
+
     leaves = [] if values == {} and not names else _leaves(values)
     for path, value in leaves:
+        seen_count += 1
         raw = path[-1]
         label = raw if len(path) == 1 else _pointer(path)
-        explicit = [k for k in {label, raw} if k in rules]
+        explicit = [k for k in {label, raw} if k in rules] if rules else []
         if explicit:
             choices = {rules[k] for k in explicit}
             rule = 'explicit_variable_map'
@@ -173,40 +230,67 @@ def align_variable_values(ctx, expected_names, values, source='decision_values')
             choices = {raw} if raw in expected else set()
             rule = 'nested_or_format_alias' if len(path) > 1 else 'format_alias'
             if not strict:
-                choices.update(n for n in aliases.get(_signature(raw), set()) if _compatible(raw,n))
-                # A suffix can be either a legacy grouping object or an indexed
-                # variable family. If both interpretations exist, reject it.
+                choices.update(candidates(raw))
                 for i in range(len(path)-1):
                     suffix = path[i:]
+                    # A JSON key is one index. Never split a comma inside it.
+                    if any(re.search(r'[][(){},]', key) for key in suffix):
+                        continue
                     assembled = suffix[0] + '[' + ','.join(suffix[1:]) + ']'
-                    choices.update(n for n in aliases.get(_signature(assembled), set()) if _compatible(assembled,n))
+                    choices.update(candidates(assembled))
+        if label in auxiliary:
+            # A colliding source can be set aside only if another explicit
+            # source supplies the exact same target. Completeness and unused
+            # rules are still checked after processing the entire mapping.
+            if explicit or (choices and not (choices == {label} and label in explicit_targets)) or (strict and not choices and any(candidates(raw))):
+                raise AlignmentError('A decision cannot be omitted as auxiliary.', source=label)
+            ctx.setdefault('used_auxiliary', set()).add(label)
+            continue
         if len(choices) != 1:
-            problems.append({'source': label, 'reason': 'ambiguous' if choices else 'unknown', 'targets': sorted(choices)[:20]})
+            issue('ambiguous' if choices else 'unknown', source=label, targets=sorted(choices)[:20])
             continue
         target = next(iter(choices))
         if target in result:
-            problems.append({'source': label, 'reason': 'duplicate_target', 'target': target})
+            issue('duplicate_target', source=label, target=target)
             continue
         result[target] = value
         if label != target:
-            changes.append({'source': label, 'target': target, 'rule': rule})
-    if problems or set(result) != expected:
-        raise AlignmentError('Submitted variable fields cannot be uniquely and completely aligned; no feasibility conclusion. Use --name-map for explicit names, and supply every decision value.',
-                             source=source, issues=problems[:30], issue_count=len(problems),
-                             missing_variables=sorted(expected-set(result))[:30], missing_count=len(expected-set(result)))
+            renamed += 1
+            if len(changes) < 100:
+                changes.append(dict(source=label, target=target, rule=rule))
+    missing = len(expected) - len(result)
+    if problems or missing:
+        from heapq import nsmallest
+        sample = nsmallest(30, (n for n in names if n not in result))
+        raise AlignmentError(
+            f'Variable alignment incomplete: {len(result)}/{len(names)} matched, {missing} missing, '
+            f'{counts.get("unknown", 0)} unknown, {counts.get("ambiguous", 0)} ambiguous, '
+            f'{counts.get("duplicate_target", 0)} duplicate. Use --name-map for explicit names. '
+            'Every decision value is required.',
+            source=source, expected_count=len(names), submitted_count=seen_count, matched_count=len(result),
+            auxiliary_count=len(ctx.get('used_auxiliary', ())), issue_counts=counts, issues=problems, issue_count=sum(counts.values()),
+            issues_truncated=sum(counts.values()) > len(problems), missing_variables=sample,
+            missing_count=missing, missing_truncated=missing > len(sample), strict_names=strict,
+            renamed_count=renamed, mappings=changes[:30], values_changed=False)
     ctx.setdefault('alignment_events', []).append({'source': source, 'variable_count': len(names),
-        'renamed_count': len(changes), 'mappings': changes[:100], 'mappings_truncated': len(changes)>100})
+        'renamed_count': renamed, 'mappings': changes, 'mappings_truncated': renamed > len(changes)})
     return result
 
 
 def alignment_report(ctx):
-    unused = set(ctx.get('name_map', {}).get('variables', {})) - ctx.get('used_variable_rules', set())
+    auxiliary = ctx.get('auxiliary_names', set())
+    unused_auxiliary = auxiliary - ctx.get('used_auxiliary', set())
+    if unused_auxiliary:
+        raise AlignmentError('Unrecognized auxiliary names.', unused_count=len(unused_auxiliary),
+                             unused_auxiliary=sorted(unused_auxiliary)[:30])
+    unused = set(variable_rules(ctx)) - ctx.get('used_variable_rules', set())
     if unused:
-        raise AlignmentError('Explicit variable mappings were not used. Check source spelling or use fields JSON pointers for a dedicated policy/route schema.', unused_rules=sorted(unused))
+        raise AlignmentError('Explicit variable mappings were not used. Check source spelling or use fields JSON pointers for a dedicated policy/route schema.', unused_rules=sorted(unused)[:30], unused_count=len(unused))
     events = ctx.get('alignment_events', [])
     return {'mode': 'exact_names_and_explicit_mappings' if ctx.get('strict_names') else 'unique_syntactic_aliases_and_explicit_mappings',
+            'fixed_proofs': ctx.get('fixed_proofs', []), 'auxiliary_count': len(auxiliary), 'auxiliary_names': sorted(auxiliary)[:30],
             'values_changed': False, 'index_offsets_applied': False, 'case_sensitive': True,
-            'field_mappings': ctx.get('field_mappings', []), 'variable_maps': events,
+            'field_mapping_count': ctx.get('field_mapping_count', 0), 'field_mappings': ctx.get('field_mappings', []), 'variable_maps': events,
             'renamed_variable_count': sum(x['renamed_count'] for x in events),
             'automatic_variable_alignment_applicable': bool(events),
             'dedicated_schemas': 'Policy, route, and certificate structures retain their native schema; use explicit fields mapping for member names.'}

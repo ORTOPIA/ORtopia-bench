@@ -231,6 +231,26 @@ def measured_objective(report):
 def separate_verdict(report, packet, direction, pid):
     category = report.get("category") or report.get("state")
     accepted = report["passed"]
+    # Only a complete numerical row audit can turn a generic rejection into
+    # a mathematical verdict. A decoding error is not a constraint violation.
+    sub = report.get("details")
+    if (accepted is False and report.get("check_completed") is True and isinstance(sub, dict)
+            and sub.get("method") == "gurobi_model_rows_replayed_without_optimization"):
+        audit = sub.get("checks")
+        if (isinstance(audit, dict) and audit.get("complete_for_coded_model") is True
+                and audit.get("passed") is False and audit.get("unsupported") == []
+                and audit.get("expected") == audit.get("checked") and audit.get("expected")
+                and audit.get("failed_check_count", 0) > 0 and audit.get("failures")):
+            for item in audit["failures"]:
+                if not isinstance(item, dict) or item.get("kind") not in ("linear", "quadratic", "domain"):
+                    continue
+                amount, tol = item.get("violation"), item.get("tolerance")
+                if (type(amount) in (int, float) and type(tol) in (int, float)
+                        and math.isfinite(amount) and math.isfinite(tol) and amount > tol >= 0):
+                    category = "constraint_violation"
+                    report.update(category=category, feasibility_passed=False, format_passed=True,
+                                  reason=f"{item.get('name', item['kind'])}: violation {amount} exceeds tolerance {tol}")
+                    break
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:
@@ -340,7 +360,11 @@ def unpack(pid, packet, instance, solution, scratch, array_hash):
     return path
 
 
-def route_check(pid, route, tier, instance, solution, scratch, info, packet, array_hash):
+def route_check(pid, route, tier, instance, solution, scratch, info, packet, array_hash, *, alignment=None):
+    alignment = alignment or {}
+    if alignment and tier not in ("small", "medium") and (tier == "real" or route == "replay"):
+        from field_alignment import AlignmentError
+        raise AlignmentError("This route does not support named model variables.")
     if tier == "real":
         try:
             import empirical
@@ -361,7 +385,7 @@ def route_check(pid, route, tier, instance, solution, scratch, info, packet, arr
             return native_entry.check(pid, instance, solution, scratch)
     if tier in ("small","medium") and (Path(__file__).with_name("classic.py")).exists():
         import classic
-        return classic.check(pid, instance, solution, scratch)
+        return classic.check(pid, instance, solution, scratch, **alignment)
     if route == "replay":
         if tier in ("small","medium"):
             return incomplete("Historical JSON model requires a native checker")
@@ -369,7 +393,7 @@ def route_check(pid, route, tier, instance, solution, scratch, info, packet, arr
         solution = unpack(pid, packet, instance, solution, scratch, array_hash)
         return replay.check(pid, instance, solution, scratch)
     import cli_entry
-    return cli_entry.check(pid, instance, solution, scratch)
+    return cli_entry.check(pid, instance, solution, scratch, **alignment)
 
 
 def check(args, pid, cases, registered, route, instance, solution, scratch, state):
@@ -477,7 +501,20 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
         solution=proof_link.reconcile(pid,tier,fingerprint,packet,args.certificate_file)
         state["full_certificate_checked"]=True
         packet=read(solution)
-    result = route_check(pid,route,tier,instance,solution,scratch,info,packet,array_hash)
+    alignment = {}
+    if getattr(args, "name_map", None) is not None:
+        from field_alignment import AlignmentError, validate_name_map
+        try:
+            alignment["name_map"] = validate_name_map(read(args.name_map))
+        except AlignmentError:
+            raise
+        except (OSError, ValueError, TypeError) as exc:
+            raise AlignmentError("Cannot read --name-map: " + str(exc)) from exc
+    if getattr(args, "strict_names", False):
+        alignment["strict_names"] = True
+    if getattr(args, "verify_fixed", False):
+        alignment["verify_fixed"] = True
+    result = route_check(pid,route,tier,instance,solution,scratch,info,packet,array_hash,alignment=alignment)
     if not isinstance(result,dict) or "passed" not in result or type(result["passed"]) not in (bool,type(None)):
         return incomplete("No mathematical verdict returned", "check_error")
     if state["strict"] and result.get("official_replay") is False:
@@ -513,7 +550,12 @@ def main(root, pid, cases, registered, route):
     p.add_argument("--solution",type=Path,help="Submitted decisions (JSON)")
     p.add_argument("--output",type=Path,help="New JSON report file")
     p.add_argument("--inspect-input", action="store_true", help="Check input identity and bound arrays only. Does not issue a feasibility verdict.")
+    p.add_argument("--verify-fixed", action="store_true", help="Verify omitted zero columns from model bounds and linear constraints")
+    p.add_argument("--name-map", type=Path, help="JSON object mapping submitted variable names or decision fields to model names")
+    p.add_argument("--strict-names", action="store_true", help="Disable automatic spelling aliases. Explicit mappings still apply.")
     args=p.parse_args()
+    if args.name_map is not None:
+        args.name_map=args.name_map.resolve()
     if not args.solution and not args.inspect_input:
         p.error("--solution is required for a feasibility check")
     if args.inspect_input and args.solution:
@@ -552,7 +594,11 @@ def main(root, pid, cases, registered, route):
         text=json.dumps({**finish_verdict(result),**state},allow_nan=False,default=convert)
     except (Exception,SystemExit) as exc:
         reason=f"{type(exc).__name__}: {str(exc)[:620]}"
-        if isinstance(exc,InputError):
+        from field_alignment import AlignmentError
+        if isinstance(exc, AlignmentError):
+            result=incomplete(reason, "alignment_error")
+            result.update(format_passed=False, details=exc.details)
+        elif isinstance(exc,InputError):
             result=incomplete(reason,"input_mismatch")
         elif isinstance(exc,SubmissionError) or getattr(exc,"category",None)=="format_error":
             result=invalid(reason)

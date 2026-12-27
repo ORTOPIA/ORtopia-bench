@@ -22,6 +22,67 @@ def flatten(values):
         return result
     return None
 
+def project_fixed_zeros(ctx, model, names, values, source):
+    """Recognize a strict subset omitting only model-proven zero columns.
+
+    Proofs use bounds and homogeneous linear rows only. No submitted value,
+    objective, incumbent, numerical tolerance or optimization participates.
+    """
+    if not ctx.get('verify_fixed') or not isinstance(values, dict) or not values:
+        return values
+    if ctx.get('variable_rules') or ctx.get('auxiliary_names') or not values.keys() < set(names):
+        return values
+    if any(type(x) not in (int, float) for x in values.values()):
+        return values
+    columns = {v.index: v for v in model.getVars() if v.VarName not in values}
+    if len(columns) != len(names) - len(values):
+        return values
+    proven = {}
+    pending = {}
+    for i, v in columns.items():
+        if v.VType not in ('B', 'C', 'I'):
+            return values
+        if v.LB == 0 and v.UB == 0:
+            proven[i] = 'fixed_bounds'
+        else:
+            pending[i] = v
+    while pending:
+        resolved = {}
+        for i, v in pending.items():
+            col = model.getCol(v)
+            for j in range(col.size()):
+                row = col.getConstr(j)
+                coeff = col.getCoeff(j)
+                if row.RHS != 0 or not coeff or not math.isfinite(coeff):
+                    continue
+                # All other terms must already be proved zero. A one-sided
+                # row needs the opposite zero bound on this same variable.
+                if row.Sense == '<':
+                    if (v.LB if coeff > 0 else v.UB) != 0:
+                        continue
+                elif row.Sense == '>':
+                    if (v.UB if coeff > 0 else v.LB) != 0:
+                        continue
+                elif row.Sense != '=':
+                    continue
+                expr = model.getRow(row)
+                if all(expr.getVar(h).index == i or expr.getVar(h).index in proven
+                       for h in range(expr.size())):
+                    resolved[i] = row.ConstrName
+                    break
+        if not resolved:
+            return values
+        proven.update(resolved)
+        for i in resolved:
+            del pending[i]
+    ctx.setdefault('fixed_proofs', []).append(dict(
+        source=source, submitted_count=len(values), fixed_count=len(proven),
+        fixed_by_bounds=sum(r == 'fixed_bounds' for r in proven.values()),
+        examples=[dict(name=columns[i].VarName, value=0, proof=proven[i]) for i in list(proven)[:30]]))
+    # Use a private evaluation vector. The original packet is never edited.
+    return {**values, **{v.VarName: 0 for v in columns.values()}}
+
+
 def candidate_values(ctx, model, candidate, case_index=0):
     names = [v.VarName for v in model.getVars()]
     supplied = []
@@ -37,6 +98,7 @@ def candidate_values(ctx, model, candidate, case_index=0):
         supplied.append(('full_native_audit.variables', candidate['full_native_audit']['variables']))
     aligned = []
     for key, raw in supplied:
+        raw = project_fixed_zeros(ctx, model, names, raw, key)
         values = align_variable_values(ctx, names, raw, key)
         ordered = [values[name] for name in names] if isinstance(values, dict) else values
         if aligned and any((abs(float(a) - float(b)) > 1e-08 for a, b in zip(aligned[0][2], ordered))):
