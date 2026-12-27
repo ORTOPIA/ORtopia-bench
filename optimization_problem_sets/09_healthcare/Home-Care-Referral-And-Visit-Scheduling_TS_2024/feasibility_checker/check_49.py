@@ -10,6 +10,33 @@ from check_common import exact_keys, failure, need, number, numbers, source, sta
 SOURCE_SHA256 = '3860c4bf6bfb88f264e6b5e320ec74f57b6bc2a342f54806ce1dbf3124459904'
 
 
+def _support(c,s,v):
+    """Read a discrete beta measure as its positive support, not a partial master."""
+    fields=('r','n','z','w','o','u','f','q','g')
+    exact_keys(v,['beta','eta','tau','rho',*fields],'sparse policy and daily action')
+    def read_action(a):
+        exact_keys(a,fields,'action')
+        r=s.read_matrix(a['r'],c.K,1,'r')
+        z=s.read_matrix(a['z'],c.K,1,'z')
+        need(isinstance(a['n'],list) and len(a['n'])==c.T,'Assignment time dimension')
+        n=tuple(k for row in a['n'] for k in s.read_matrix(row,c.K,1,'n'))
+        o=s.read_matrix(a['o'],1,1,'o')
+        need(all(isinstance(a[k],list) and len(a[k])==1 for k in ('w','f')),'Location dimension')
+        return (r,n,z,(number(a['w'][0]),),o),tuple(number(k) for k in (a['u'],a['q'],a['g'],a['f'][0]))
+    support={}
+    need(isinstance(v['beta'],list) and v['beta'],'Missing beta support')
+    for atom in v['beta']:
+        exact_keys(atom,['weight','state','action'],'beta atom')
+        state=atom['state'];exact_keys(state,['x','y'],'beta state')
+        x=s.read_tensor(state['x'],c,'x');y=s.read_matrix(state['y'],c.K,1,'y')
+        discrete,continuous=read_action(atom['action']);key=(x,y,*discrete)
+        mass=number(atom['weight'])
+        need(mass>0 and key not in support,'Nonpositive or duplicate beta support block')
+        support[key]=(mass,*(mass*q for q in continuous))
+    action,cont=read_action({k:v[k] for k in fields})
+    return support,action,cont
+
+
 def check(data, result, source_path=None):
     audit = None
     try:
@@ -20,11 +47,17 @@ def check(data, result, source_path=None):
             from master_multi import verify
             return verify(c, s, result, audit)
         v = result['variables']
-        need('d_alp' in v and 'policy' in v, 'Both master solution and returned policy are required')
-        h = v['d_alp']['homogeneous_variables']
-        need(isinstance(h, dict), 'Missing homogeneous master variables')
-        h = {k: number(x) for k, x in h.items()}
-        policy = v['policy']; exact_keys(policy, ['eta','tau','rho'], 'policy')
+        sparse='beta' in v
+        if sparse:
+            need(c.observed is not None,'Daily action supplied without an observed state')
+            support,action,cont=_support(c,s,numbers(v))
+            policy={k:v[k] for k in ('eta','tau','rho')}
+        else:
+            need('d_alp' in v and 'policy' in v, 'Expected full master and policy or weighted beta support and daily action')
+            h = v['d_alp']['homogeneous_variables']
+            need(isinstance(h, dict), 'Missing homogeneous master variables')
+            h = {k: number(x) for k, x in h.items()}
+            policy = v['policy']; exact_keys(policy, ['eta','tau','rho'], 'policy')
         eta = number(policy['eta'])
         tau = s.read_tensor(numbers(policy['tau']), c, 'policy.tau')
         rho = s.read_matrix(numbers(policy['rho']), c.K, c.L, 'policy.rho')
@@ -34,9 +67,14 @@ def check(data, result, source_path=None):
         expected_keys, recovered = set(), []
         for b, block in enumerate(s.blocks(c)):
             x, y, r, n, z, w, o, H, kappa, a, dmoment = block
-            keys = [f'{name}[{b}]' for name in ('m','ubar','qbar','gbar')] + [f'fbar[{b},1]']
-            expected_keys.update(keys)
-            m, u, q, g, f = [h[k] for k in keys]
+            if sparse:
+                # A discrete measure has mass only on its listed support.
+                # Every original dual constraint is still checked below.
+                m,u,q,g,f=support.pop(block[:7],(0.,)*5)
+            else:
+                keys = [f'{name}[{b}]' for name in ('m','ubar','qbar','gbar')] + [f'fbar[{b},1]']
+                expected_keys.update(keys)
+                m, u, q, g, f = [h[k] for k in keys]
             for value in (m,u,q,g,f): audit.ge('master_nonnegative_variables', value)
             audit.ge('master_eq6', f, c.d[0][1]*m)
             audit.row('master_eq9', f+c.d[1][0]*m, q+c.M*(1-w[0])*m)
@@ -67,19 +105,32 @@ def check(data, result, source_path=None):
                                   'record': s.record(c, block, uu, [ff], qq, gg),
                                   'immediate_cost': immediate,
                                   'transition_expectation': s.tensor(s.expected_next(c,x,n),c)})
-        exact_keys(h, expected_keys, 'homogeneous variables')
+        if sparse:need(not support,'Positive beta mass on an inadmissible state or discrete action')
+        else:exact_keys(h, expected_keys, 'homogeneous variables')
         audit.eq('master_eq20b', math.fsum(mass_terms), 1)
         for i in range(c.F): audit.ge('master_eq20c', math.fsum(xm[i]), c.b[i])
         for j in range(c.H): audit.ge('master_eq20d', math.fsum(ym[j]), c.mu[j])
         master_objective = math.fsum(costs)
         dual_objective = eta+math.fsum(tau[i]*c.b[i] for i in range(c.F))+math.fsum(rho[j]*c.mu[j] for j in range(c.H))
         audit.eq('master_parent_dual_gap', master_objective, dual_objective)
-        supplied = v['d_alp']['beta_records']
-        need(isinstance(supplied, list) and len(supplied) == len(recovered), 'Positive-mass recovery completeness')
-        for observed, expected in zip(supplied, recovered):
-            for field in expected:
-                audit.match(observed[field], expected[field], 'master_recovered_'+field)
-        if c.observed is None:
+        if not sparse:
+            supplied = v['d_alp']['beta_records']
+            need(isinstance(supplied, list) and len(supplied) == len(recovered), 'Positive-mass recovery completeness')
+            for observed, expected in zip(supplied, recovered):
+                for field in expected:
+                    audit.match(observed[field], expected[field], 'master_recovered_'+field)
+        if sparse:
+            x,y=c.observed
+            r,n,z,w,o=action;u,q,g,f=cont
+            for val in (*r,*n,*z,*w,*o,u,q,g,f):audit.ge('greedy_nonnegative',val)
+            residual,immediate=s.realization_check(c,(x,y,*action),u,[f],q,g)
+            audit.row('greedy_all_original_constraints_and_domains',residual,0)
+            ex=s.expected_next(c,x,n)
+            audit.objective=immediate+c.gamma*(eta+math.fsum(tau[i]*ex[i] for i in range(c.F))+math.fsum(rho[j]*c.mu[j] for j in range(c.H)))
+            if 'daily_objective_value' in result:
+                audit.eq('reported_planning_objective',result['objective_value'],master_objective)
+                result=dict(result,objective_value=result['daily_objective_value'])
+        elif c.observed is None:
             need('greedy' not in v, 'Unexpected greedy result without observed state')
             audit.objective = master_objective
         else:

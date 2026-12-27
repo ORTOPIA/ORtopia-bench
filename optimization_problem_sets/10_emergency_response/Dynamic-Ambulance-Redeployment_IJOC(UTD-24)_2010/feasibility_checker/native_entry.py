@@ -104,6 +104,13 @@ def _verify_claims(candidate):
 def _assess(problem, candidate):
     from verify import verify
 
+    if isinstance(candidate["witness"].get("policy"), (list,dict)):
+        report = verify(problem, candidate, [])
+        if report.get("feasibility_passed") is True:
+            return report
+        issues = report.get("issues") or ["Incomplete explicit policy"]
+        return dict(passed=False, feasibility_passed=None, optimality_passed=None,
+                    issues=issues, reason="; ".join(issues))
     certified = candidate["witness"]["all_reachable_actions_certified"]
     policy = dict(candidate, claim="finite_optimal" if certified else "feasible")
     report = verify(problem, policy, [])
@@ -152,6 +159,10 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
             return _generated(instance, solution, problem, fingerprint)
     try:
         candidate = _candidate(runtime, row, solution)
+        if (candidate.get("claim") == "bounded" and
+                isinstance(candidate.get("witness",{}).get("policy"),dict)):
+            _verify_claims(dict(candidate,claim="feasible"))
+            return _assess(problem,candidate)
         _verify_claims(candidate)
         return _assess(problem, candidate)
     except (

@@ -48,7 +48,48 @@ def corridor_tour(b):
         a=path[-1];j=next((k for k in adj[a] if k!=prev),adj[a][0]);path.append(j);prev=a
     stop=np.asarray(path)*2;tour=float(v[K-2,K-1]+D[K-2,K-1]);return stop,tour
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def corridor_check(data,sol):
+    return _check_reported_objective(sol, _audit_corridor_check(data,sol))
+
+
+def _audit_corridor_check(data,sol):
     import numpy as np
     b=corridor_data(data);n,K=b['n'],b['K'];z=np.arange(n);dv=sol.get('decision_values',sol.get('variables'));p=b['p']
     if dv is not None:
@@ -66,9 +107,8 @@ def corridor_check(data,sol):
         e=float((np.abs(q) if equal else np.asarray(q)).max(initial=0));peak=max(peak,e)
         if e>1e-5:bad[k]=e
     for key,var,lo,hi in [('x',x,0,1),('y',y,0,1),('u',u,1,K-1),('g',g,0,1)]:check(key+'_domain',np.maximum(lo-var,var-hi));check(key+'_integrality',var-np.rint(var),True)
-    diag=x.diagonal();check('focal_limit',diag.sum()-K);check('focal_link',x-diag[None,:]);check('assignment',x.sum(1)-1,True);check('depot',x[0,0]-1,True);check('cluster_size',x.sum(0)-g-1);check('range',x*b['eu']-b['F'][:,None]);check('truck_self_arcs',y.diagonal(),True);check('out_degree',y.sum(1)-diag,True);check('in_degree',y.sum(0)-diag,True);mtz=u[:,None]-u[None,:]+(K-1)*y[1:,1:]+(K-3)*y[1:,1:].T-K+2;np.fill_diagonal(mtz,0);check('mtz',mtz);obj=float(p['C_D1']*g+2*p['C_D2']*np.sum(x*b['eu'])+p['C_T']*np.sum(y*b['man']));claimed=float(sol.get('objective_value',sol.get('objective')))
-    if not np.isfinite(claimed):raise ValueError('Invalid reported tour objective')
-    check('objective',obj-claimed,True);return dict(passed=peak<=1e-5,method='all_assignment_radius_focal_truck_degree_and_lifted_mtz_equations',variables=2*n*n+n,constraints=3+4*n+n*n+n*(n-1)+(n-1)*(n-2),objective_recomputed=obj,max_violation=peak,violations=bad)
+    diag=x.diagonal();check('focal_limit',diag.sum()-K);check('focal_link',x-diag[None,:]);check('assignment',x.sum(1)-1,True);check('depot',x[0,0]-1,True);check('cluster_size',x.sum(0)-g-1);check('range',x*b['eu']-b['F'][:,None]);check('truck_self_arcs',y.diagonal(),True);check('out_degree',y.sum(1)-diag,True);check('in_degree',y.sum(0)-diag,True);mtz=u[:,None]-u[None,:]+(K-1)*y[1:,1:]+(K-3)*y[1:,1:].T-K+2;np.fill_diagonal(mtz,0);check('mtz',mtz);obj=float(p['C_D1']*g+2*p['C_D2']*np.sum(x*b['eu'])+p['C_T']*np.sum(y*b['man']))
+    return dict(passed=peak<=1e-5,method='all_assignment_radius_focal_truck_degree_and_lifted_mtz_equations',variables=2*n*n+n,constraints=3+4*n+n*n+n*(n-1)+(n-1)*(n-2),objective_recomputed=obj,max_violation=peak,violations=bad)
 
 def solve_corridor(data,limit=3600):
     import numpy as np,os,time,gurobipy as gp

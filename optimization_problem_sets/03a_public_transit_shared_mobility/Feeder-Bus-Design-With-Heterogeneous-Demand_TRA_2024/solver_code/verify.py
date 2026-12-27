@@ -212,6 +212,102 @@ def _recompute(nx, geometry, lines, totals, tails, ybasis, tbasis, prepared, rad
     return finite_low, attained_low, attained_high, optimal
 
 
+def _cubic_controls(points):
+    """Exact Bézier controls of the two uniform not-a-knot spline halves."""
+    n = len(points)
+    _require(n >= 8 and n % 2 == 0, 'Expected even nodal dimension >= 8')
+    for p in (points[:n//2], points[n//2-1:]):
+        # Not-a-knot eliminates the two outer second derivatives. At the first
+        # and last inner knots this leaves M_i = p[i-1]-2*p[i]+p[i+1].
+        count = len(p)
+        diff = [p[i-1]-2*p[i]+p[i+1] for i in range(1, count-1)]
+        m = [None, diff[0]] + [None]*(count-4) + [diff[-1], None]
+        slopes = [None, Fraction(0)]
+        for i in range(2, count-2):
+            den = 4 - slopes[-1]
+            m[i] = (6*diff[i-1]-m[i-1])/den
+            slopes.append(1/den)
+        for i in range(count-3, 1, -1):
+            m[i] -= slopes[i]*m[i+1]
+        m[0], m[-1] = 2*m[1]-m[2], 2*m[-2]-m[-3]
+        for i, (a, b) in enumerate(zip(p, p[1:])):
+            yield from (a, (2*a+b)/3-(2*m[i]+m[i+1])/18,
+                        (a+2*b)/3-(m[i]+2*m[i+1])/18, b)
+
+
+def _continuous_design(w, nx, ny, lines, floors, ceiling, capacity, nets, dwell, stop, bus):
+    """Check (15c)-(15f) on the original continuous domain, independently of the finite objective."""
+    def number(x):
+        _require(type(x) in (int, float) and math.isfinite(x), 'Expected finite physical control')
+        return _q(x)
+
+    def outcome(ok, message):
+        return dict(passed=False, feasibility_passed=ok, objective_verified=False, optimality_passed=None,
+                    scope='continuous design, Bernstein demand, equations (15c)-(15f)',
+                    issues=[message], reason=message, value=None)
+
+    rep = w['representation']
+    rows = w['strip_choices']
+    order = w['choice_order']
+    _require(type(rows) is list and rows and w['undecided_strips'] == []
+             and type(w['index_base']) is int and w['index_base'] == 0, 'Missing continuous controls')
+    if rep == 'nodal_interpolation':
+        _require(w['boundary'] == 'closed rectangle including endpoint nodes'
+                 and w['cell_rule'] == 'Not-a-knot cubic splines in x and tensor product splines in xy. '
+                 'Fit each axis separately on each half, sharing the midpoint node. Each axis has n/2-1 '
+                 'equal intervals before its midpoint and n/2 after it, n=nx or ny'
+                 and order == ['S_I', 'H_Ip', 'H_Id', 'B_by_y'] and len(rows) == nx
+                 and all(type(r) is list and len(r) == 4 and type(r[3]) is list and len(r[3]) == ny
+                         for r in rows), 'Unsupported nodal interpolation rule or dimensions')
+        columns = [list(_cubic_controls([number(r[j]) for r in rows])) for j in range(3)]
+        stops = [list(_cubic_controls(list(map(number, r[3])))) for r in rows]
+        _require(all(min(_cubic_controls(col)) > 0 for col in zip(*stops)),
+                 'The tensor spline enclosure does not prove positive stop spacing')
+    elif rep == 'uniform_piecewise_quadratic':
+        _require(w['boundary'] == 'Continuous quadratic interpolation through each triple of nodes '
+                 '2j,2j+1,2j+2 at x_i=i*L/(nx-1), including endpoints.'
+                 and w['cell_rule'] == 'Pointwise B=sqrt(D/A), where A is total density/(4*v_W), and D is '
+                 'tau_0 times total onboard flow plus (pi_s+pi_m*tau_0*(1/Hp+1/Hd))/(theta*S).'
+                 and order == ['spacing', 'collection_headway', 'distribution_headway']
+                 and len(rows) == nx and nx >= 3 and nx % 2 == 1
+                 and all(type(r) is list and len(r) == 3 for r in rows),
+                 'Unsupported quadratic interpolation rule or dimensions')
+        _require(all(min(row) > 0 for net in nets for row in net) and stop + dwell*bus > 0,
+                 'Could not bound the stop rule away from zero')
+        columns = []
+        for column in zip(*rows):
+            c = list(map(number, column))
+            columns.append(c + [2*c[i]-(c[i-1]+c[i+1])/2 for i in range(1, nx-1, 2)])
+    elif rep == (f'{len(rows)} equal x strips in increasing x; interpolate reciprocal spacing linearly '
+                 'between endpoints, constant headways; bilinear uniform demand nodes'):
+        _require(w['boundary'] == 'left closed, right open except final closed interval on each axis'
+                 and order == ['S_I_left', 'S_I_right', 'H_Ip', 'H_Id']
+                 and all(type(r) is list and len(r) == 4 for r in rows),
+                 'Missing reciprocal spacing endpoints or headways')
+        # Left endpoints belong to their strips. A single exact overload suffices
+        # even when the submitted stop rule would need a separate positivity proof.
+        for i, row in enumerate(rows):
+            left, right, hp, hd = map(number, row)
+            t = Fraction(i, len(rows))
+            for name, line, h in zip(('collection', 'distribution'), lines, (hp, hd)):
+                d = len(line)-1
+                flow = sum(a*math.comb(d,j)*t**j*(1-t)**(d-j) for j,a in enumerate(line))
+                if flow*left*h > capacity:
+                    return outcome(False, f'{name} load {float(flow*left*h):.12g} exceeds capacity '
+                                   f'{capacity} at x/L={t} (zero-based strip {i}, left endpoint)')
+        raise ValueError('No endpoint violation found. Interior reciprocal spacing not certified.')
+    else:
+        raise ValueError('Unsupported continuous representation. No controls rounded to catalogue indices.')
+    # Convex-hull bounds are sufficient only. An inconclusive bound is not a counterexample.
+    _require(min(columns[0]) > 0, 'Could not prove positive spacing')
+    for heads, line, floor in zip(columns[1:], lines, floors):
+        _require(min(heads) >= floor and max(heads) <= ceiling and
+                 max(columns[0])*max(heads)*max(line) <= capacity,
+                 'Continuous headway or load enclosure inconclusive')
+    return outcome(True, 'Continuous design constraints verified. The finite catalogue cost '
+                   'and objective certificate do not apply to interpolated controls.')
+
+
 def verify(instance, proposal, history):
     nvars = nrows = 0
     try:
@@ -272,19 +368,26 @@ def verify(instance, proposal, history):
         _require(result['sense'] == 'min' and claim in ('finite_optimal', 'feasible'), 'Invalid sense or claim scope')
         _require(isinstance(result['proof'], str) and bool(result['proof'].strip()), 'Missing proof')
         witness = result['witness']
-        _require(witness['representation'] == 'strip_catalogue_with_analytic_stop_spacing'
-                 and witness['choice_order'] == ['line_spacing', 'collection_headway', 'distribution_headway']
-                 and type(witness['index_base']) is int and witness['index_base'] == 0,
-                 'Invalid witness indexing')
+        if witness['representation'] != 'strip_catalogue_with_analytic_stop_spacing':
+            return _continuous_design(witness, nx, ny, lines, floors, hhi, cap, nets, t0, stop, bus)
+        columns = ['line_spacing', 'collection_headway', 'distribution_headway']
+        order = witness['choice_order']
+        base = witness['index_base']
+        _require(isinstance(order, list) and len(order) == 3 and all(c in order for c in columns),
+                 'Expected a permutation of line_spacing, collection_headway, distribution_headway')
+        _require(type(base) is int and base in (0, 1), 'Expected explicit zero- or one-based indices')
         _require(witness['boundary'] == 'Use the right or upper cell at an internal edge and the last cell at the outer edge.'
                  and witness['cell_rule'] == 'Form exact cell coefficients a and A, then set B=sqrt(A/a) and Z=2*sqrt(a*A).',
                  'Invalid boundary or cell rule')
         choices = witness['strip_choices']
         _require(isinstance(choices, list) and len(choices) == nx
                  and all(_integers(row) and len(row) == 3 for row in choices), 'Wrong strip choice dimensions')
+        # Reindex only declared catalogue indices, never physical decisions.
+        indices = [order.index(c) for c in columns]
+        choices = [[row[j] - base for j in indices] for row in choices]
         undecided = witness['undecided_strips']
         _require(_integers(undecided) and undecided == sorted(set(undecided))
-                 and all(0 <= i < nx for i in undecided)
+                 and all(base <= i < nx + base for i in undecided)
                  and (claim == 'feasible' or not undecided), 'Invalid unresolved strip list')
         at_ticks = witness['attained_cost_ticks']
         min_ticks = witness['finite_lower_ticks']

@@ -97,7 +97,48 @@ def feeder_make_point(a,routes):
     total+=float(a['p']@(a['ride']*excess+a['co']*cor))
     return dict(vehicles=w,ride_time=ride.tolist(),excess_ride=excess.tolist(),excess_coriders=cor.tolist()),total
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def feeder_check(d,candidate):
+    return _check_reported_objective(candidate, _audit_feeder_check(d,candidate))
+
+
+def _audit_feeder_check(d,candidate):
     import numpy as np
     try:
         a=feeder_arrays(d);n=a['n'];k=a['k'];keys=a['keys'];fleet=a['fleet'];station=a['station'];idx={r:i for i,r in enumerate(keys)};s=a['src'];e=a['dst'];size=len(s);T=a['T'];P=sum(a['p']);violation=0.;total=0.;coverage=np.zeros(n)
@@ -131,7 +172,7 @@ def feeder_check(d,candidate):
             b=x[n:].reshape(n,n).sum(axis=1);incoming=np.bincount(e,weights=x,minlength=n+1);coverage+=b;maxv(abs(incoming[:-1]-b));maxv(abs(use-sum(x[:n])));maxv(abs(use-incoming[-1]));maxv(abs(rho-a['p']@b));maxv(rho-a['cap'][v]);maxv(rho-a['p']-a['acceptable']-P*(1-b)-co)
             maxv(a['earliest']-arr[:-1]);maxv(arr[:-1]-a['latest']+a['raw'][:,-1]/a['speed']+a['service']);maxv(arr[-1]-a['latest']-T*(1-b));maxv(arr[-1]-arr[:-1]-T*(1-b)-ride);maxv(arr[-1]-a['end'][v]);maxv(a['ready'][v]-dt)
             costs=np.r_[a['org'][v],a['raw'][s[n:],e[n:]]];times=np.r_[np.full(n,dt),arr[s[n:]]+a['service'][s[n:]]];maxv(times+costs/a['speed']-T*(1-x)-arr[e]);total+=a['distance_cost']*(costs@x)+a['fixed_cost']*use
-        maxv(abs(coverage-1));total+=a['p']@(a['ride']*z+a['co']*co);claim=float(candidate.get('objective_value',candidate.get('objective')));maxv(abs(total-claim))
+        maxv(abs(coverage-1));total+=a['p']@(a['ride']*z+a['co']*co)
         return dict(passed=violation<=1e-5,method='all_source_arcs_pickup_and_nonpickup_times_vehicle_and_shared_station_preference_rows',objective_recomputed=float(total),max_violation=violation,variables=k*(size+n+4)+3*n,constraints=k*(size+6*n+6)+2*n)
     except (IndexError,KeyError,ValueError,TypeError) as exc:return dict(passed=False,method='all_original_feeder_rows',error=str(exc))
 

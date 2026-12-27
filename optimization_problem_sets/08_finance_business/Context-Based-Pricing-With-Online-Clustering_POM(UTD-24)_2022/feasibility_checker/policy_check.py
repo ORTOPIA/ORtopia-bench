@@ -8,7 +8,12 @@ from pathlib import Path
 import sys
 
 class Unsupported(Exception):
-    pass
+    def __init__(self, message, **details):
+        super().__init__(message)
+        self.details = details
+
+class Infeasible(ValueError):
+    """An identified decision contradicts a mathematical constraint."""
 
 def need(ok, message):
     if not ok:
@@ -32,9 +37,16 @@ def close(x, y):
     return type(y) in (int, float) and math.isfinite(y) and math.isclose(float(x), y, rel_tol=2e-9, abs_tol=2e-9)
 
 def check_fields(v, required, allowed=()):
-    if not required <= v.keys():
-        raise Unsupported("Unrecognized decision schema. Expected " + ", ".join(sorted(required)))
-    support(v.keys() <= (required | set(allowed)), "Extra decision fields require a different policy verifier")
+    missing = sorted(required - v.keys())
+    extra = sorted(v.keys() - (required | set(allowed)))
+    if missing or extra:
+        def describe(fields):
+            return ", ".join(str(k)[:100] for k in fields[:12]) or "none"
+        raise Unsupported(
+            f"Unrecognized policy representation. Missing ({len(missing)}): {describe(missing)}. "
+            f"Unexpected ({len(extra)}): {describe(extra)}.",
+            missing=missing[:30], unexpected=extra[:30], missing_count=len(missing),
+            unexpected_count=len(extra), required=sorted(required), optional=sorted(allowed))
 
 def number(q):
     return {"fraction": str(q), "decimal": float(q)}
@@ -71,14 +83,37 @@ def public_check(instance, solution, row, scratch):
     scope, value, objective = evaluate(d, v, instance, solution, scratch)
     submitted = row.get("reference_evaluation")
     claim = row.get("objective_value")
-    if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-        compare(value, submitted["value"])
-    if objective is not None and claim is not None:
-        need(close(objective, claim), "Incorrect objective value")
+    try:
+        if isinstance(value,list) and isinstance(submitted,list):
+            need(len(submitted) in (1,len(value)), "Wrong number of catalog bounds")
+            for j,actual in enumerate(value):
+                interval = submitted[j if len(submitted)>1 else 0]
+                if type(interval) is dict and set(interval)=={"lower","upper"}:
+                    interval = [interval["lower"],interval["upper"]]
+                if type(interval) in (int,float):
+                    need(close(actual,interval), f"Incorrect revenue in catalog {j}")
+                else:
+                    need(type(interval) is list and len(interval)==2 and
+                         all(type(z) in (int,float) and math.isfinite(z) for z in interval)
+                         and interval[0]-1e-9<=actual<=interval[1]+1e-9,
+                         f"Reported interval excludes revenue in catalog {j}")
+        if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
+            compare(value, submitted["value"])
+        if objective is not None and claim is not None:
+            need(close(objective, claim), "Incorrect objective value")
+    except (TypeError, ValueError, ArithmeticError) as exc:
+        return dict(passed=False, feasible=True, state="incorrect_evaluation", check_completed=True,
+                    reason=str(exc), verification_scope=scope, objective_verified=False,
+                    objective_value=objective, claim_verified=False,
+                    recomputed_catalog_revenues=({str(i): x for i, x in enumerate(value)}
+                                                 if isinstance(value, list) else value))
     if value is None and submitted is not None or objective is None and claim is not None:
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
                     verification_scope=scope, objective_verified=False)
+    if isinstance(value,list):
+        # The reference orders the very same catalogs by zero-based ID.
+        value={str(i):x for i,x in enumerate(value)}
     return dict(passed=True, feasible=True, state="verified", check_completed=True,
                 verification_scope=scope, objective_verified=value is not None,
                 objective_value=objective, evaluation=value)
@@ -110,11 +145,52 @@ def policy_arrays(v, instance, solution):
     with np.load(path, allow_pickle=False) as z:
         return {key: z[key] for key in z.files}
 
+def feedback_prices(v, solution, n, prices):
+    """Prices indexed by first viewed product, purchase bit, and next product."""
+    import numpy as np
+    if "policy_file" in v:
+        check_fields(v, {"policy_file","policy_sha256"})
+        name = v["policy_file"]
+        need(type(name) is str and Path(name).name == name and name.endswith(".json"),
+             "Expected sibling JSON policy")
+        path = solution.with_name(name)
+        need(path.resolve().parent == path.parent.resolve() and path.stat().st_size <= 256*1024**2,
+             "Policy file outside its directory or oversized")
+        raw = path.read_bytes()
+        need(hashlib.sha256(raw).hexdigest() == v["policy_sha256"], "Policy checksum mismatch")
+        def unique(pairs):
+            obj = dict(pairs)
+            need(len(obj)==len(pairs), "Duplicate policy fields")
+            return obj
+        v = json.loads(raw, object_pairs_hook=unique)
+        need(isinstance(v,dict), "Expected a feedback policy object")
+    if "first_period_prices" in v:
+        fields = ("first_period_prices","second_period_prices")
+    else:
+        fields = ("first_prices","second_prices")
+    check_fields(v, set(fields), {"index_base","axes"})
+    if "index_base" in v:
+        need(type(v["index_base"]) is int and v["index_base"] == 0, "Unexpected product index base")
+    if "axes" in v:
+        need(v["axes"] == {fields[0]:["product"],fields[1]:["first_product","purchase_bit","product"]},
+             "Unexpected feedback axes")
+    def indices(key, shape):
+        a = np.asarray(v[key],dtype=object)
+        need(a.shape == shape and all(type(x) in (int,float) for x in a.flat),
+             f"Invalid price array or dimensions for {key}")
+        a = a.astype(float)
+        support(np.all(np.isin(a,prices)), "Feedback prices outside the registered catalog")
+        return np.searchsorted(prices,a)
+    support(np.all(np.diff(prices)>0), "Ordered catalog prices required")
+    return indices(fields[0],(n,)), indices(fields[1],(n,2,n))
+
+
 def evaluate(d, v, instance, solution, scratch):
     import numpy as np
     n, t = d["products"], d["periods"]
     from scipy.special import expit
     schedule = None
+    feedback = False
     if "prices" in v or "price" in v:
         prices = price_sequence(v, n, (t,n))
         low, high = d["price_interval"]
@@ -122,6 +198,11 @@ def evaluate(d, v, instance, solution, scratch):
         if "latent_prior" not in d or t != 2:
             return "Price domain checked without registered catalogs", None, None
         schedule = np.broadcast_to(prices, (t, n))
+    elif v.keys() & {"first_period_prices","first_prices"} or str(v.get("policy_file","")).endswith(".json"):
+        support("latent_prior" in d and t==2, "Two-period design required for feedback prices")
+        prices = np.asarray(d["prices"])
+        first, terminal = feedback_prices(v, solution, n, prices)
+        feedback = True
     else:
         check_fields(v, {"policy_file","policy_sha256"})
         support("latent_prior" in d and t==2, "For continuous contexts provide a product price schedule")
@@ -159,7 +240,11 @@ def evaluate(d, v, instance, solution, scratch):
         revenue = float(q @ (initial*prices[first]))
         for i,a in enumerate(first):
             for y,prob in enumerate((1-initial[i],initial[i])):
-                action = terminal[i,a,y]
+                # The deterministic first quote is already known at the
+                # second decision, so no off-policy first-price axis is needed.
+                action = terminal[i,y] if feedback else terminal[i,a,y]
                 revenue += q[i]*prob*(q @ (prices[action]*likelihood(1,action)))
         values[str(world)] = float(revenue)
+    if feedback:
+        return "Product and purchase-bit feedback, revenue by registered catalog", list(values.values()), None
     return "Observable pricing decisions and conditional revenue in every catalog", values, None

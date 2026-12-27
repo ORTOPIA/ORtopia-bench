@@ -92,9 +92,13 @@ def freight_check(raw,sol,source):
                 part=x[first:first+2048];domain(part,g);rows((g['local']@part.T).T+linked,g)
                 aggregate+=g['qscale'][first:first+2048]@part
             combined+=g['sum']@aggregate;profits.append(float(g['obj']@aggregate));nvar+=n*N;nr+=n*len(g['rhs'])
-        rows(combined,common);objective=math.fsum(profits)*scale;claim=float(sol.get('objective_value',sol.get('objective')))
-        if not np.isfinite(claim):raise ValueError('Missing carrier objective')
-        test('normalized_profit',abs(claim-objective)/scale)
+        rows(combined,common);objective=math.fsum(profits)*scale
+        # A complete decision fixes carrier revenue even without a self-report.
+        for key in ('objective_value','objective'):
+            if sol.get(key) is not None:
+                claim=float(sol[key])
+                if isinstance(sol[key],bool) or not np.isfinite(claim):raise ValueError('Invalid carrier objective')
+                test('normalized_profit',abs(claim-objective)/scale)
         return dict(passed=peak<=1e-6,method='full_order_path_frequency_complementarity_capacity_and_normalized_revenue',variables=nvar,constraints=nr,objective_recomputed=float(objective),max_violation=peak,violations=bad,profit_reporting_scale=scale)
     except (KeyError,IndexError,ValueError,TypeError) as exc:return dict(passed=False,method='full_order_path_frequency_complementarity_capacity_and_normalized_revenue',error=str(exc))
 

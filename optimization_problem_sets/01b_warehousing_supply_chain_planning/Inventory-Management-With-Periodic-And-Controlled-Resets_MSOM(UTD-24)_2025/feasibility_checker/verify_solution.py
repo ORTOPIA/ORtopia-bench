@@ -175,11 +175,18 @@ def verify_renewal(m, trace):
         upper = a / (1 - b)
         lower = max(lower, trial - residual / (1 - m.gamma))
         require(lower <= upper <= trial, 'Renewal bounds crossed')
-        compare(submitted, {'iteration': i, 'trial': trial, 'F_at_trial': fresh_cost,
-                            'trial_minus_F': residual, 'cycle_cost_before_continuation': a,
-                            'expected_discount_to_first_reset': b, 'fresh_purchase': z,
-                            'lower_bound': lower, 'repeated_cycle_upper_bound': upper},
-                f'cycle_iteration_trace[{i - 1}]')
+        if 's' in trace[0]:
+            start=trace[0].get('iteration')
+            require(type(start) is int and start in (0,1), 'Invalid initial iteration number')
+            require(set(submitted)=={'iteration','s','A','B','F','residual','next_s'}, 'Mixed renewal trace formats')
+            compare(submitted,{'iteration':start+i-1,'s':trial,'A':a,'B':b,'F':fresh_cost,
+                               'residual':-residual,'next_s':upper},f'cycle_iteration_trace[{i - 1}]')
+        else:
+            compare(submitted, {'iteration': i, 'trial': trial, 'F_at_trial': fresh_cost,
+                                'trial_minus_F': residual, 'cycle_cost_before_continuation': a,
+                                'expected_discount_to_first_reset': b, 'fresh_purchase': z,
+                                'lower_bound': lower, 'repeated_cycle_upper_bound': upper},
+                    f'cycle_iteration_trace[{i - 1}]')
         if residual == 0:
             require(i == len(trace), 'Trace continues after closure')
             require(lower == upper == values[0][ZERO] == trial, 'Fresh bounds did not coincide')
@@ -356,6 +363,46 @@ def verify_benchmark(m, v, initial, values, actions, fresh_record, block, checks
                    'two_zero_probability': mass, 'terminal_purge_cost': records['action_after_two_zeros']['purge_cost']})
 
 
+def _verify_reachable(m,sol,v,initial,root_z,values,prices,daily,checks):
+    # A pre-demand policy must specify every reachable state. Recompute the
+    # full value envelope independently, then close its submitted support
+    # under every positive-probability outcome using exact rationals.
+    cert=sol['certificate']
+    compare(sol,{'objective':initial,'fresh_value':v,'daily_flush_zero_purchase_initial_bound':daily,
+                 'initial_bounds':{'lower':initial,'upper':initial},'fresh_bounds':{'lower':v,'upper':v}},'solution')
+    final=sol['cycle_iteration_trace'][-1]
+    compare(cert,{'A':rational(final['A']),'B':rational(final['B']),'F_v':v,
+                  'residual':ZERO,'grid_step':m.step},'renewal certificate')
+    rows={}
+    for row in cert['policy']:
+        x=rational(row['x']);t=natural(row['t'],'age')
+        require((t,x) not in rows and t<=m.k and x>=0,'Duplicate or out-of-domain policy state')
+        r,u,z=controls(m,x,t,row['r'],row['u'],row['z'],'reachable action')
+        optimum=m.cr*x+v if x>m.capacity else values[t][x]
+        if r:require(z==root_z,'Inconsistent fresh purchase after reset')
+        actual=m.cr*x+prices[0][z] if r else prices[t][z]-m.cu*x
+        compare(row['value'],optimum,'reachable value')
+        require(actual==optimum,'Action cost differs from independent Bellman minimum')
+        rows[t,x]=(r,u,z)
+    todo=[(0,ZERO),(m.t0,m.x0)];seen=set()
+    while todo:
+        key=todo.pop()
+        if key in seen:continue
+        require(key in rows,f'Missing reachable policy state {key}')
+        seen.add(key)
+        t,x=key;r,u,z=rows[key]
+        todo.extend(((1-r)*t+1,max(ZERO,z-d)) for d,prob in m.law if prob>0)
+    require(seen==set(rows),'Unreachable rows in declared reachable support')
+    for key,label in (((0,ZERO),'fresh_decision'),((m.t0,m.x0),'initial_decision')):
+        r,u,z=rows[key];compare(sol[label],dict(r=r,u=u,z=z),label)
+    compare(sol['dimensions'],{'k':m.k,'demand_support':len(m.law),'grid_step':m.step,
+                               'grid_points':len(m.grid),'reachable_states':len(seen)},'dimensions')
+    special_cases(m,v,initial,checks)
+    checks.append({'check':'Exact closed reachable policy against full Bellman envelope',
+                   'states':len(seen),'objective':initial,'fresh_value':v,
+                   'initial_lower_and_upper':[initial, initial]})
+
+
 def verify(data, solution, checks):
     if 'paper' in data:
         compare(data['paper'], 29, 'paper')
@@ -369,6 +416,9 @@ def verify(data, solution, checks):
     initial = m.cr * m.x0 + v if m.x0 > m.capacity else values[m.t0][m.x0]
     daily = m.cr * m.x0 + m.penalty * m.mean / (1 - m.gamma)
     require(0 <= initial <= daily, 'Initial optimum violates the feasible daily-flush bound')
+    if (not m.benchmark and solution.get('certificate',{}).get('method')=='exact_rational_cycle_fixed_point'
+            and 's' in solution['cycle_iteration_trace'][0]):
+        return _verify_reachable(m,solution,v,initial,root_z,values,prices,daily,checks)
     compare(solution, {'objective': initial, 'initial_bounds': [initial, initial], 'fresh_value': v,
                        'fresh_bounds': [v, v], 'daily_flush_zero_purchase_initial_bound': daily}, 'solution')
     checks.append({'check': 'Exact renewal closure and initial stopped-plan minimum',

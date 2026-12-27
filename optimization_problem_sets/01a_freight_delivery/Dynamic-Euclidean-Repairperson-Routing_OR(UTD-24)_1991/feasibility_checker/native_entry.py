@@ -62,6 +62,8 @@ def _candidate(runtime, row, solution):
     from hashlib import sha256
 
     witness = candidate["witness"]
+    if isinstance(witness.get("policy"), list):
+        return candidate
     rule_digest = "c0efc4041f245df606e996b931393261c0bc106238b82c6c2b6f29fea90ebfaf"
     runtime.require(
         sha256(witness["policy"].encode()).hexdigest() == rule_digest,
@@ -108,6 +110,53 @@ def _verify_claims(candidate):
         candidate["upper_bound"],
     ]:
         raise ValueError("Conflicting objective interval")
+
+
+def _explicit_routes(problem, candidate):
+    from itertools import combinations_with_replacement
+    from math import isqrt
+    from fractions import Fraction
+    import json, hashlib
+    w = candidate["witness"]
+    routes = w["policy"]
+    grid, scale = problem["grid"], problem["precision"]
+    m = grid * grid
+    if not isinstance(routes, list) or len(routes) != problem["constraints"] or m != problem["m"]:
+        raise ValueError("Expected one route per nonconstant sorted triple")
+    def ceiling(z):
+        return isqrt(z * scale**2 - 1) + 1 if z else 0
+    def pos(i):
+        a, b = divmod(i, grid)
+        return 2*a+1-grid, 2*b+1-grid
+    def dist(a, b):
+        return ceiling(sum((v-t)**2 for v,t in zip(a,b)))
+    rows = iter(routes)
+    count = total = weight = 0
+    for i,j,k in combinations_with_replacement(range(m),3):
+        mult = 1 if i==k else 3 if i==j or j==k else 6
+        if mult == 1:
+            route = (i,j,k)
+        else:
+            count += mult
+            route = next(rows)
+            if type(route) is not list or len(route)!=3 or any(type(t) is not int for t in route):
+                raise ValueError("Invalid dispatch labels")
+            if sorted(route) != [i,j,k]:
+                return dict(passed=False,feasibility_passed=False,reason=f"Route does not serve {(i,j,k)}")
+        a,b,c = map(pos, route)
+        total += mult * (3*dist((0,0),a)+2*dist(a,b)+dist(b,c))
+        weight += mult
+    if weight != m**3 or count != problem["variables"]:
+        raise ValueError("Inconsistent dispatch dimensions")
+    cost = (Fraction(total,3*weight)*Fraction(problem["side"])/(2*grid*scale)
+            +2*sum(Fraction(str(t)) for t in problem["service_support"])/len(problem["service_support"])
+            +1/Fraction(problem["arrival_rate"]))
+    digest = hashlib.sha256(json.dumps(routes,separators=(",",":")).encode()).hexdigest()
+    verified = w.get("policy_sha256",digest)==digest and candidate.get("value")==float(cost)
+    return dict(passed=None if verified else False, feasibility_passed=True, objective_verified=verified,
+                objective_recomputed=float(cost), recomputed_objective_exact=str(cost),
+                optimality_passed=None, verification_scope="All sorted dispatch triples and registered dyadic travel costs",
+                reason="Routes verified. Exact-distance and dyadic cost certificates must be assessed separately.")
 
 
 def _assess(problem, candidate):
@@ -161,6 +210,9 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
             return _generated(instance, solution, problem, fingerprint)
     try:
         candidate = _candidate(runtime, row, solution)
+        witness = candidate.get("witness")
+        if isinstance(witness,dict) and isinstance(witness.get("policy"),list):
+            return _explicit_routes(problem, candidate)
         _verify_claims(candidate)
         return _assess(problem, candidate)
     except (

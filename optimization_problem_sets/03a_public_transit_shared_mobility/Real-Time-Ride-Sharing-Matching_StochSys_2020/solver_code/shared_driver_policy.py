@@ -67,26 +67,53 @@ def policy_actions(d,policy):
             raise ValueError("Unrecognized driver, passenger order or incomplete policy")
         return policy_bits_decode(policy["when_stocked"],n),policy_bits_decode(policy["when_empty"],n)
     zero=np.zeros(n,dtype=np.uint8)
-    names=policy.get("recommend_if_available",policy.get("priority"))
-    if names is not None:
+    # A bare map of passenger labels to ordered driver lists is the same
+    # priority policy. Check every key and list through the canonical branch.
+    if policy and all(isinstance(k,str) and k.startswith("p000_") for k in policy):
+        policy={"priority":policy}
+    if "priority" in policy or "recommend_if_available" in policy:
         priority="priority" in policy
-        if not isinstance(names,dict) or len(names)!=n or (not priority and policy.get("if_empty")!=0):
-            raise ValueError("Supply a complete rule for every passenger type and reject if empty")
+        if priority:
+            if policy.keys()-{"priority","name","if_empty"} or policy.get("name","priority")!="priority":
+                raise ValueError("Conflicting or unsupported passenger priority fields")
+        elif set(policy)!={"recommend_if_available","if_empty"}:
+            raise ValueError("Expected only recommend_if_available and if_empty")
+        # A ranking selects only among available drivers. An explicit
+        # stockout action must agree, and a bit-vector belongs exclusively
+        # to the when_stocked/when_empty representation above.
+        empty_action=policy.get("if_empty",0)
+        if empty_action!=driver and (type(empty_action) is not int or empty_action!=0):
+            raise ValueError("Expected an integer zero for if_empty")
+        names=policy["priority" if priority else "recommend_if_available"]
+        if not isinstance(names,dict) or len(names)!=n:
+            raise ValueError("Supply a complete rule for every passenger type")
         stocked=np.zeros(n,dtype=np.uint8)
         for j in range(n):
-            v=names["p000_"+str(j).zfill(2)]
+            key="p000_"+str(j).zfill(2)
+            if key not in names:raise ValueError("Missing passenger priority or recommendation for "+key)
+            v=names[key]
             if priority:
                 if v!=[driver]:raise ValueError("Invalid one-pool priority")
                 stocked[j]=1
             else:
                 if v!=driver and not (type(v)is int and v==0):raise ValueError("Unknown recommended driver")
                 stocked[j]=int(v==driver)
+        if empty_action==driver:
+            if stocked.any():
+                # The shared market can exhaust its positive initial stock.
+                # Use the same mathematical violation as the bit-vector form.
+                raise ValueError("A reachable stockout cannot recommend the empty driver type")
+            raise ValueError("The recommendation encoding requires if_empty=0")
         return stocked,zero
     name=policy.get("name")
-    if name=="reject_all":return zero,zero
-    if name in ("accept_positive_available","max_expected_immediate_reward") and policy.get("driver_type",driver)==driver:
+    if name=="reject_all":
+        if set(policy)!={"name"}:raise ValueError("Conflicting reject_all policy fields")
+        return zero,zero
+    if name in ("accept_positive_available","max_expected_immediate_reward"):
+        if policy.keys()-{"name","driver_type"}:raise ValueError("Conflicting named matching policy fields")
+        if policy.get("driver_type",driver)!=driver:raise ValueError("Unavailable driver type in matching policy")
         return np.ones(n,dtype=np.uint8),zero
-    raise ValueError("Unsupported matching policy or unavailable driver")
+    raise ValueError("Unsupported matching policy: supply complete passenger priorities, recommendations or stock-dependent vectors")
 
 
 def policy_replay(d,axes,stocked,seed):
@@ -140,6 +167,8 @@ def policy_check(d,candidate,replays=1):
         n=d["passenger_count"]
         if d.get("shared_driver_market")!="dedicated-single-pool-affine-types-v1" or d["horizon"]!=4*len(d["periods"]):
             raise ValueError("Invalid shared-pool model")
+        if candidate.keys() & {"priority","recommend_if_available","if_empty","when_stocked","when_empty","name","driver_type","type_order"}:
+            raise ValueError("Conflicting matching decisions outside the policy object")
         stocked,empty=policy_actions(d,candidate["policy"])
         # With positive initial stock, no abandonment and no stocked offers,
         # zero inventory is unreachable under this policy. Its counterfactual

@@ -97,7 +97,26 @@ def ring_legacy_submission(data,submission):
     p=submission['policy']
     if p=={'after_external_event':'a_ii=floor(n_i/2); a_ij=0 for i!=j'}:action='pair_all'
     elif p=={'name':'wait'}:action='wait'
-    else:raise ValueError('Unrecognized legacy policy')
+    elif isinstance(p,dict) and p.get('kind')=='immediate_self_matching':
+        n=data['type_count'];groups=len(data['type_groups'])
+        # Validate redundant descriptions too. An edge, disabled group or
+        # nonuniform threshold would change the transition probabilities.
+        if (set(p)!={'kind','type_count','group_modulus','enabled_groups','self_match_thresholds',
+                     'initial_action','after_each_event','cross_edges'} or
+                p['type_count']!=n or p['group_modulus']!=groups or
+                p['enabled_groups']!=list(range(groups)) or p['initial_action']!='no_matches' or
+                p['cross_edges']!=[]):
+            raise ValueError('Incomplete or conflicting immediate self-matching policy')
+        thresholds=p['self_match_thresholds']
+        if not isinstance(thresholds,list) or len(thresholds)!=n or any(type(x) is not int or x!=2 for x in thresholds):
+            raise ValueError('Expected a self-match threshold of two for every type')
+        event=p['after_each_event']
+        if (not isinstance(event,dict) or set(event)!={'diagonal','off_diagonal'} or
+                type(event['off_diagonal']) is not int or event['off_diagonal']!=0 or
+                event['diagonal']!='a[i,i] = floor(nu[i]/2) if self_match_thresholds[i] == 2 else 0'):
+            raise ValueError('Unrecognized same-type pairing or cross-match rule')
+        action='pair_all'
+    else:raise ValueError('Unrecognized legacy policy. Supply ring_policy with same_type and cross_edges.')
     a,_,_,b,_=ring_arrays(data);gain=float(np.sum(a*b)) if action=='pair_all' else 0.
     return dict(ring_policy=json.dumps({'same_type':action,'cross_edges':{'encoding':'empty'}},separators=(',',':')),
                 objective_value=submission.get('objective_value',submission.get('objective',gain)))

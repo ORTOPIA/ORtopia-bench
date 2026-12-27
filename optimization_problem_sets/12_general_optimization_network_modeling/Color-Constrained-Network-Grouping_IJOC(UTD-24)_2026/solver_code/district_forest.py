@@ -39,9 +39,40 @@ def tree_mask(k):
     return len(set(map(find,range(6))))==1
 
 
+def _pack_forest(d,v,n,w):
+    """Validate every explicit vertex and edge bit before packing masks."""
+    def bit(key):
+        if key not in v or type(v[key]) is not int or v[key] not in (0,1):
+            raise ValueError('Missing or nonbinary decision '+key)
+        return v[key]
+    a=[];inside=[];roads=[];outside=set()
+    for i in range(n):
+        b=6*i;u=bit(f'alpha[{b}]')
+        if any(bit(f'alpha[{b+j}]')!=u for j in range(1,6)):
+            raise ValueError('A selected color-complete component cannot split a district')
+        a.append(u)
+        inside.append(sum(bit(f'gamma[{b+j},{b+k}]')<<h for h,(j,k) in enumerate(PAIRS)))
+    for i in range(n):
+        other=(i+1)%n;mask=0
+        for h,(j,k) in enumerate(d['ports'][:int(w[i])]):
+            u,z=6*i+j,6*other+k
+            l,r=sorted((u,z))
+            mask|=bit(f'gamma[{l},{r}]')<<h
+            if a[i]!=a[other]:outside.add(z if a[i] else u)
+        roads.append(mask)
+    for i in range(6*n):
+        if bit(f'beta[{i}]')!=int(i in outside):
+            raise ValueError(f'Boundary flag beta[{i}] disagrees with the supplied partition')
+    if len(v)!=27*n+int(w.sum()):raise ValueError('Unexpected vertex or edge labels')
+    return dict(encoding='district_forest_masks_v1',memberships=a,internal_edge_masks=inside,boundary_edge_masks=roads)
+
+
 def check(d,candidate):
     try:
         n,w=geometry(d);v=candidate['decision_values']
+        if not isinstance(v,dict):raise ValueError('Expected district masks or explicit alpha, beta and gamma decisions')
+        if 'encoding' not in v and any(k.startswith(('alpha[','beta[','gamma[')) for k in v):
+            v=_pack_forest(d,v,n,w)
         if v.get('encoding')!='district_forest_masks_v1':raise ValueError('Unknown selected-partition encoding')
         a,inside,roads=(np.asarray(v[k]) for k in ('memberships','internal_edge_masks','boundary_edge_masks'))
         if not all(x.shape==(n,) and x.dtype.kind in 'iu' for x in (a,inside,roads)):raise ValueError('One integral value per district is required')
@@ -68,7 +99,9 @@ def check(d,candidate):
             graph=sparse.coo_matrix((np.ones(aa.size,dtype=np.uint8),(aa,bb)),shape=(6*n,6*n)).tocsr()
             if connected_components(graph,directed=False,return_labels=False)!=2:raise ValueError('Disconnected or cyclic submitted spanning forest')
         obj=int(w[cut].sum())
-        if abs(float(candidate['objective_value'])-obj)>1e-7 or not np.isfinite(candidate['objective_value']):raise ValueError('Boundary objective differs')
+        for field in ('objective_value','objective'):
+            if field in candidate and (type(candidate[field]) not in (int,float) or not np.isfinite(candidate[field]) or abs(candidate[field]-obj)>1e-7):
+                raise ValueError('Boundary objective differs')
         return dict(passed=True,objective_recomputed=obj,original_vertices=6*n,original_edges=15*n+int(w.sum()),
                     checked_original_forest_edges=6*n-2,selectable_components=n)
     except (ValueError,TypeError,KeyError,IndexError,OverflowError) as exc:return dict(passed=False,violation=str(exc))

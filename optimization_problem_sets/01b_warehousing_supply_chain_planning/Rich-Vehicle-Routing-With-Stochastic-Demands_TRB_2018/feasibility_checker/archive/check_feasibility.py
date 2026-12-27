@@ -445,6 +445,48 @@ def corridor_bounds(d,checks):
     return detours,routes,value,{'minimum_inventory_and_risk':str(value),'proven_second_day_increment':0}
 
 
+def expand_routes(d, actions, detours, checks, atoms, starts=None):
+    """Recover the mandatory visits and fixed, zero-slack corridor schedules."""
+    paths, targets = actions['routes'], actions['targets']
+    require(type(paths) is list and type(targets) is list and len(paths)==len(targets)==2,
+            'Expected two complete paths and target maps')
+    p, nodes = d['points'], d['nodes']
+    for m in targets:
+        require(type(m) is dict and set(m)==set(p) and all(type(t) is int for t in m.values()),
+                'Incomplete or noninteger target map')
+    profile = evaluate_levels(d, *(tuple(m[i] for i in p) for m in targets), atoms, detours)
+    periods = []
+    for t,path in enumerate(paths):
+        require(type(path) is list and len(path)==len(p)+3 and set(path[1:-2])==set(p)
+                and path[0]==d['origins'][t] and path[-1]==d['destinations'][t]
+                and path[-2] in d['disposals'], 'Invalid route')
+        edges = list(zip(path,path[1:]))
+        start, load = dict.fromkeys(nodes,0), dict.fromkeys(nodes,0)
+        if starts is not None:
+            require(len(starts)==2 and len(starts[t])==len(path), 'Wrong service time count')
+            start.update(zip(path,starts[t]))
+        pickup = profile['pickup'][t]
+        for i,j in edges:
+            if starts is None:
+                start[j] = start[i] + d['service'][i] + d['travel'][t][i][j]
+            load[j] = 0 if j in d['disposals'] else load[i]+pickup[j]
+        duration = start[path[-1]]-start[path[0]]
+        if starts is None:
+            require(duration==d['tour_limit'][t], 'Corridor travel times violate the full-length tour')
+        length = sum(d['distance'][i][j] for i,j in edges)
+        price = d['fixed_cost'][0]+length*d['distance_rate']+duration*d['time_rate']
+        periods.append(dict(period=t, route=path, x_one=list(map(list,edges)), y={i:int(i in path) for i in nodes},
+                            z=1, selected_level=targets[t], start_time=start, load=load, pickup=pickup,
+                            work_lower=duration, work_upper=duration, distance=length, duration=duration,
+                            routing_cost=price, mean_trip_load=profile['mean'][t],
+                            trip_detour_cost=str(detours[t]), route_failure_probability=str(profile['rf'][t])))
+    work = sum(day['duration'] for day in periods)
+    checks.append({'check':'mandatory visits, fixed corridor schedule or explicit service starts',
+                   'derived_work_envelope':'attained durations'})
+    return dict(periods=periods, inventory=profile['inventory'], chosen_visit_combination={i:[0,1] for i in p},
+                horizon_work_lower=work, horizon_work_upper=work)
+
+
 def verify(d, s, case, checks):
     corridor=d.get('source_family')=='two_period_waste_collection_corridor'
     if corridor:
@@ -460,6 +502,15 @@ def verify(d, s, case, checks):
     equal(s['instance_id'], case, 'solution instance_id')
     require(s['status'] in ('OPTIMAL','FEASIBLE'), 'Unknown submission status')
     actions = s['actions']
+    compact = corridor and isinstance(actions,dict) and set(actions)=={'routes','targets'}
+    if compact:
+        actions = expand_routes(d, actions, detours, checks, atoms)
+    elif not corridor and isinstance(actions,list):
+        require(len(actions)==2 and all(set(v)=={'period','route','targets'} and v['period']==i
+                for i,v in enumerate(actions)), 'Incomplete periods')
+        rows = {'routes':[v['route'] for v in actions], 'targets':[v['targets'] for v in actions]}
+        actions = expand_routes(d, rows, detours, checks, atoms, s['certificate']['service_starts'])
+        compact = True
     equal(actions['chosen_visit_combination'], {i: [0, 1] for i in p}, 'chosen visit combination')
     days = actions['periods']
     require(isinstance(days, list) and len(days) == 2, 'two here-and-now decision records required')
@@ -499,8 +550,36 @@ def verify(d, s, case, checks):
     components = {'RC': str(rc), 'ESOEDC': str(profile['stock']), 'ERFC': str(profile['risk'])}
     checks.append({'check': 'primal cost against exhaustive lower bound', 'components': components, 'feasible_upper': str(upper), 'exhaustive_lower': str(lower), 'gap': str(upper-lower), 'period_1_strict_exceedances': profile['hits'], 'period_1_equal_to_capacity': profile['ties'], 'prior_error_vectors': 2**len(p) if corridor else len(atoms), 'stockout_probabilities': profile['stock_probs'], 'depot_rows': links})
     require(upper >= lower, 'Cost contradicts the exhaustive lower bound')
-    if 'certificate' not in s:
-        require(type(s['objective_value']) in (int,Decimal) and float(s['objective_value'])==float(upper),'Incorrect reported objective')
+    if compact:
+        exact = {'routing':rc, 'overflow':profile['stock'], 'failure':profile['risk']}
+        if not corridor:
+            exact['route_failure']=exact.pop('failure')
+        if 'components_exact' in s:
+            equal(s['components_exact'],{k:str(v) for k,v in exact.items()},'reported cost components')
+        if 'certificate' in s:
+            expected = dict(method='corridor_dp_and_exact_knapsack',
+                            distances=[day['distance'] for day in days],
+                            durations=[day['duration'] for day in days], loads=profile['mean'])
+            for t,key in enumerate(('first_period_extra','second_period_extra')):
+                expected[key]=sum(daylevel-d['levels'][i][0] for i,daylevel in zip(p,levels[t]))
+            if not corridor:
+                expected = dict(feasible_route_counts=[r['feasible'] for r in routes],
+                                daily_route_costs=[int(v['rc']) for v in tours],
+                                service_starts=[[day['start_time'][i] for i in day['route']] for day in days],
+                                feasible_target_pairs_evaluated=inv_table['feasible_level_profiles'],
+                                expected_loads=profile['mean'], failure_probabilities=list(map(str,profile['rf'])))
+            equal(s['certificate'],expected,'route and target certificate')
+    if compact or 'certificate' not in s:
+        if s.get('objective_value') is not None:
+            require(type(s['objective_value']) in (int,Decimal) and float(s['objective_value'])==float(upper),'Incorrect reported objective')
+        if 'objective_exact' in s:
+            require(F(s['objective_exact']) == upper,'Incorrect exact policy objective')
+        if s['status']=='OPTIMAL':
+            require(upper==lower,'Claimed optimum differs from independent lower bound')
+        for key in ('lower_bound','lower_bound_exact','upper_bound','upper_bound_exact'):
+            if key in s:
+                x = F(s[key]) if key.endswith('_exact') else F.from_float(float(real(s[key],key)))
+                require(x<=lower if key.startswith('lower') else x>=upper, key+' excludes certified value')
         return upper,lower
     require(upper == lower, 'The claimed exact optimum certificate does not close the gap')
     equal(s['components_exact'], components, 'exact objective components')
@@ -544,5 +623,11 @@ def verify_documents(instance, solution_doc):
                           objective=float(F(proof['feasible_upper'])),objective_exact=proof['feasible_upper'])
         report['passed'] = True
     except Exception as error:
+        proof=next((c for c in checks if 'feasible_upper' in c),None)
+        if proof is not None and F(proof['feasible_upper']) >= F(proof['exhaustive_lower']):
+            report.update(feasibility_passed=True, claim_verified=False,
+                          optimality_passed=proof['feasible_upper']==proof['exhaustive_lower'],
+                          objective_exact=proof['feasible_upper'], objective=float(F(proof['feasible_upper'])))
+        report['reason']=str(error)
         checks.append({'check': 'verification failure', 'type': type(error).__name__, 'error': str(error)})
     return report

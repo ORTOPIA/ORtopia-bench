@@ -79,6 +79,59 @@ def check(pid, instance, solution, scratch):
         return {"passed": False, "problem_id": pid, "error": f"{type(exc).__name__}: {exc}"}
 
 
+def _evaluation_matches(data, policy, submitted, value, canonical):
+    """Accept exact equivalent reports only after checking both cost components."""
+    import base64
+
+    if submitted == canonical:
+        return True
+    if type(submitted) is not dict:
+        return False
+    fields = set(submitted)
+    pair = {"numerator", "denominator"}
+    parts = {"expansion_cost", "operating_cost"}
+    optional = {"objective_value", "node_order", "selector_encoding"}
+    if fields - optional - parts not in (pair, {"objective_exact"}):
+        return False
+    if fields & parts and not parts <= fields:
+        return False
+    if ("node_order" in fields and submitted["node_order"] != "heap labels 1 through N"
+            or "selector_encoding" in fields and (
+                submitted["selector_encoding"] != "zero-based root-first binary request word"
+                or policy.get("selector_encoding") != "indices_1based")):
+        return False
+    if pair <= fields:
+        if any(type(submitted[k]) is not int for k in pair) or submitted["denominator"] <= 0:
+            return False
+        total = Fraction(submitted["numerator"], submitted["denominator"])
+    else:
+        literal = submitted["objective_exact"]
+        if type(literal) is not str or len(literal) > 256:
+            return False
+        num, slash, den = literal.partition("/")
+        if not num.isascii() or not num.isdigit() or (slash and not (den.isascii() and den.isdigit() and int(den) > 0)):
+            return False
+        total = Fraction(literal)
+    if total != value or ("objective_value" in fields and (
+            type(submitted["objective_value"]) not in (int, float)
+            or Fraction(submitted["objective_value"]) != value)):
+        return False
+    if parts <= fields:
+        if any(type(submitted[k]) not in (int, float) for k in parts):
+            return False
+        grants = base64.b64decode(policy["grant_bits_base64"], validate=True)
+        expansion = Fraction()
+        for level, stage in enumerate(data["levels"]):
+            first = (1 << level) - 1
+            expense = sum(cost for i, cost in enumerate(stage["expansion_cost"], first)
+                          if grants[i // 8] & (1 << (i % 8)))
+            expansion += Fraction(expense, 1 << level)
+        if (Fraction(submitted["expansion_cost"]) != expansion
+                or Fraction(submitted["operating_cost"]) != value - expansion):
+            return False
+    return True
+
+
 def _verify(instance, solution, scratch, row, wrapped):
     sys.path.insert(0, str(SOLVER / "methods"))
     from policy import evaluate, evaluation
@@ -88,13 +141,22 @@ def _verify(instance, solution, scratch, row, wrapped):
         raise ValueError("Missing or unexpected decisions")
     public = {"instance_sha256", "objective_sense", "status", "objective_value", "variables"}
     value = evaluate(data, row["variables"])
-    if row.keys() == public and row["status"] == "optimal" and not wrapped:
+    # Public benchmark metadata is not an additional decision variable.
+    if (row.keys() == public or (row.keys()==public|{"benchmark"} and isinstance(row["benchmark"],dict))) and row["status"] == "optimal" and not wrapped:
+        if row.get("objective_sense")!="min":
+            raise ValueError("Expected cost minimization")
         row = dict(row, instance_id=data["instance_id"], status="OPTIMAL", reference_evaluation=evaluation(value))
     if row["instance_id"] != data["instance_id"]:
         raise ValueError("Wrong instance identifier")
-    if (type(row["objective_value"]) not in (int, float) or Fraction(row["objective_value"]) != value
-            or row["reference_evaluation"] != evaluation(value)):
-        raise ValueError("Reported objective or exact evaluation does not equal policy cost")
+    issues = []
+    if type(row.get("objective_value")) not in (int, float) or Fraction(row["objective_value"]) != value:
+        issues.append("Reported objective differs from recomputed policy cost or is missing")
+    if not _evaluation_matches(data, row["variables"], row.get("reference_evaluation"), value, evaluation(value)):
+        issues.append("Exact policy evaluation or its component breakdown is missing or inconsistent")
+    if issues:
+        return dict(passed=False, feasibility_passed=True, objective_verified=False,
+                    claim_verified=False, check_completed=True, issues=issues, reason="; ".join(issues),
+                    recomputed_policy_cost=str(value), instance_id=data["instance_id"])
     cert = instance.with_name("scaled_solution.json")
     if cert.is_file():
         if hashlib.sha256(cert.read_bytes()).hexdigest() != "f4d63c1a9e6dacc83c7de8b6551d041fbc04ff393b0823aa515fcc39f884bba3":

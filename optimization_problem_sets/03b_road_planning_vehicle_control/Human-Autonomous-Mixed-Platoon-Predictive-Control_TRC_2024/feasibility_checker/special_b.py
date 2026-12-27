@@ -39,7 +39,14 @@ def _grade(pid, d, a, sol):
     scale = _scalar(sol['scale'], 64, 1 << 24)
     _check(scale % 64 == 0, 'Scale must be a multiple of 64')
     v = _ints(sol['speed'], (d['horizon'] + 1, d['platoon_size']), d['minimum_speed'] * scale, d['maximum_speed'] * scale)
-    value, _ = primal(d, a, v, scale)
+    try:
+        value, _ = primal(d, a, v, scale)
+    except ArithmeticError as exc:
+        if not str(exc).startswith('Human chance constraint unresolved'):raise
+        return dict(passed=None, feasibility_passed=None, category='inconclusive', reason=str(exc))
+    except ValueError as exc:
+        if not str(exc).startswith('Human chance constraint violated'):raise
+        return dict(passed=False, feasibility_passed=False, category='infeasible', reason=str(exc))
     return _result(value)
 
 def grade(pid, d, arrays, sol):

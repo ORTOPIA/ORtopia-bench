@@ -44,7 +44,7 @@ def _candidate(instance, solution, raw=None):
     if not any(key in raw for key in ("schema_version", "contract_sha256", "representation", "template")):
         return raw, False
     fields = {"schema_version", "problem_id", "instance_sha256", "decisions"}
-    if raw.get("schema_version") == "benchmark.template.v1":
+    if raw.get("schema_version") in ("benchmark.template.v1", "benchmark.solution.v1"):
         if not fields <= raw.keys() <= fields | {"instructions"}:
             raise ValueError("Fill the template and remove its blank marker")
     else:
@@ -147,7 +147,7 @@ def check(pid, instance, solution, scratch, packet=None):
     if pid != PROBLEM_ID:
         raise ValueError("Wrong problem")
     sys.path.insert(0, str(SOLVER / "methods"))
-    from policy_check import public_check, Unsupported
+    from policy_check import public_check, Unsupported, Infeasible
     try:
         row, wrapped = _candidate(instance, solution, packet)
         # Check what was actually submitted even when a scoring directory is
@@ -163,9 +163,13 @@ def check(pid, instance, solution, scratch, packet=None):
             if verified.get("state") != "unsupported_policy":
                 report = dict(verified, feasibility_passed=True)
         return {**report, "problem_id": pid}
+    except Infeasible as exc:
+        return dict(problem_id=pid, passed=False, feasible=False, feasibility_passed=False,
+                    format_passed=True, check_completed=True, category="constraint_violation",
+                    state="infeasible", reason=str(exc))
     except Unsupported as exc:
         return dict(problem_id=pid, passed=None, feasible=None, check_completed=False,
-                    state="unsupported_policy", reason=str(exc))
+                    state="unsupported_policy", reason=str(exc), details=exc.details)
     except (OSError, ImportError) as exc:
         return dict(problem_id=pid, passed=None, feasible=None, check_completed=False,
                     state="check_error", reason=str(exc))

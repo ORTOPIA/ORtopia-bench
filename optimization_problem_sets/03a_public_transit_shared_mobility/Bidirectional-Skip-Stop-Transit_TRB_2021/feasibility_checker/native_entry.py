@@ -111,6 +111,12 @@ def _assess(problem, candidate):
         report = verify(problem, dict(candidate, claim="feasible"), [])
     if report.get("passed") is not True:
         issues = report.get("issues") or ["Decision certificate failed verification"]
+        if report.get("feasibility_passed") is True:
+            if (problem["variables"], problem["constraints"]) != (report["variables"], report["constraints"]):
+                raise ValueError("Recomputed dimensions differ")
+            return dict(report, passed=False, optimality_passed=None, objective_sense=candidate["sense"],
+                        verified_objective=report["value"] if report["objective_verified"] else None,
+                        claim_verified=False, reason="; ".join(issues))
         return dict(
             passed=False,
             feasibility_passed=None,

@@ -85,6 +85,14 @@ def check_special(context):
         load = context['load_module']
         solver = Path(context['solver_path'])
         sibling = lambda name: load(solver.with_name(name))
+        histories = result["states"]
+        if histories and histories[0] and isinstance(histories[0][0],list):
+            def matrix(state):
+                if not all(type(row) is list and all(type(z) is dict and set(z)=={"real","imag"}
+                                                         for z in row) for row in state):
+                    raise ValueError("Expected a real/imaginary pair per matrix entry")
+                return {part:[[z[part] for z in row] for row in state] for part in ("real","imag")}
+            result = dict(result,states=[[matrix(state) for state in row] for row in histories])
         report = load(solver).independent_certificate(data, result)
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:
             raise ValueError('Checker did not return an explicit boolean verdict')

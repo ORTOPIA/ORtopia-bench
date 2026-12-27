@@ -8,7 +8,12 @@ from pathlib import Path
 import sys
 
 class Unsupported(Exception):
-    pass
+    def __init__(self, message, **details):
+        super().__init__(message)
+        self.details = details
+
+class Infeasible(ValueError):
+    """An identified decision contradicts a mathematical constraint."""
 
 def need(ok, message):
     if not ok:
@@ -32,9 +37,16 @@ def close(x, y):
     return type(y) in (int, float) and math.isfinite(y) and math.isclose(float(x), y, rel_tol=2e-9, abs_tol=2e-9)
 
 def check_fields(v, required, allowed=()):
-    if not required <= v.keys():
-        raise Unsupported("Unrecognized decision schema. Expected " + ", ".join(sorted(required)))
-    support(v.keys() <= (required | set(allowed)), "Extra decision fields require a different policy verifier")
+    missing = sorted(required - v.keys())
+    extra = sorted(v.keys() - (required | set(allowed)))
+    if missing or extra:
+        def describe(fields):
+            return ", ".join(str(k)[:100] for k in fields[:12]) or "none"
+        raise Unsupported(
+            f"Unrecognized policy representation. Missing ({len(missing)}): {describe(missing)}. "
+            f"Unexpected ({len(extra)}): {describe(extra)}.",
+            missing=missing[:30], unexpected=extra[:30], missing_count=len(missing),
+            unexpected_count=len(extra), required=sorted(required), optional=sorted(allowed))
 
 def number(q):
     return {"fraction": str(q), "decimal": float(q)}
@@ -108,8 +120,40 @@ def public_check(instance, solution, row, scratch):
     return result
 
 def evaluate(d, v, instance, solution, scratch):
+    if "waiting_fractions" in v or isinstance(v.get("policy"), dict):
+        p = d["base_instance"]["parameters"]
+        m = p["m"]
+        if "policy" in v:
+            check_fields(v, {"policy"})
+            policy = v["policy"]
+            check_fields(policy, {"type", "waiting_class", "waiting_fractions"})
+            support(policy["type"] == "constant", "Expected constant waiting fractions")
+        else:
+            check_fields(v, {"policy_type","waiting_class","waiting_fractions"},
+                         {"priority_order","initial_allocation"})
+            support(v["policy_type"] == "constant_waiting_fractions", "Nonconstant waiting policy")
+            policy = v
+        j = policy["waiting_class"]
+        weights = policy["waiting_fractions"]
+        need(type(j) is int and 1 <= j <= m and isinstance(weights,list) and len(weights) == m,
+             "Waiting class or allocation dimension mismatch")
+        need(all(fraction(x) == int(i == j) for i,x in enumerate(weights,1)),
+             "Waiting class disagrees with the supplied one-hot allocation")
+        if "priority_order" in policy:
+            order = policy["priority_order"]
+            need(type(order) is list and all(type(i) is int for i in order) and
+                 sorted(order) == list(range(1,m+1)) and order[-1] == j,
+                 "Inconsistent priority order")
+        if "initial_allocation" in policy:
+            state = list(map(fraction,p["x"]))
+            state[j-1] -= max(sum(state),0)
+            need(list(map(fraction,policy["initial_allocation"])) == state,
+                 "Initial allocation conflicts with the waiting fractions")
+        v = dict(kind="all_waiting_in_one_class", waiting_class_zero_based=j-1)
     check_fields(v, {"kind", "waiting_class_zero_based"}, {"rule"})
-    support(v["kind"] == "all_waiting_in_one_class", "Expected a fixed waiting-class diffusion policy")
+    support(v["kind"] == "all_waiting_in_one_class" or
+            (v["kind"]=="constant_waiting_class" and v.get("rule")=="all_waiting_to_one_class"),
+            "Expected a fixed waiting-class diffusion policy")
     p = d["base_instance"]["parameters"]
     j = v["waiting_class_zero_based"]
     need(type(j) is int and 0 <= j < p["m"] and len(p["mu"]) == p["m"], "Waiting class outside the network")

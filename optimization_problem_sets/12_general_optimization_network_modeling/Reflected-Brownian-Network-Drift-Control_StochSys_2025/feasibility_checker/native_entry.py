@@ -107,6 +107,10 @@ def _assess(problem, candidate):
             reason="Malformed decision or incomplete witness",
             issues=report.get("issues", []),
         )
+    if report.get("feasible") is False:
+        return dict(passed=False,feasibility_passed=False,claim_verified=False,
+                    optimality_passed=None,objective_verified=None,reason=report["violation"],
+                    category="constraint_violation",verification_scope="Registered finite action set")
     attained = report["attained"]
     if problem["variables"] != report["variables"] or problem["constraints"] != report["constraints"]:
         raise ValueError("Recomputed dimensions differ")
@@ -141,7 +145,7 @@ def _assess(problem, candidate):
             if upper is not None and upper < report["optimum"]:
                 issues.append("Upper bound below verified optimum")
                 bounds_ok = False
-    passed = feasible and verified and bounds_ok
+    passed = feasible and verified and bounds_ok and (not claims_optimum or optimal is True)
     out = dict(
         passed=passed,
         feasibility_passed=feasible,
@@ -149,6 +153,7 @@ def _assess(problem, candidate):
         objective_verified=verified,
         objective_sense=candidate["sense"],
         value=attained,
+        objective_recomputed=attained if feasible else None,
         claim_verified=(optimal if claims_optimum else feasible) if passed else False,
         verified_objective=attained if feasible and report["consistent"] else None,
         variables=report["variables"],
@@ -185,7 +190,24 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
             return _generated(instance, solution, problem, fingerprint)
     try:
         candidate = _candidate(runtime, row, solution)
-        _verify_claims(candidate)
+        try:
+            _verify_claims(candidate)
+        except (ValueError, KeyError, TypeError, ArithmeticError) as problem_with_claim:
+            if not isinstance(candidate.get("witness"), dict) or not candidate["witness"]:
+                raise
+            from native_decision import evaluate
+            report = evaluate(problem, candidate)
+            if "attained" not in report:
+                raise ValueError("Incomplete or unsupported decision witness: " +
+                                 str(report.get("issues", problem_with_claim)))
+            if (report["variables"], report["constraints"]) != (problem["variables"], problem["constraints"]):
+                raise ValueError("Recomputed decision dimensions differ")
+            valid = bool(report["feasible"])
+            return dict(passed=False, feasibility_passed=valid, claim_verified=False,
+                        objective_verified=False, objective_recomputed=report["attained"] if valid else None,
+                        optimality_passed=None, verification_scope="Registered decision constraints only",
+                        category="claim_rejected" if valid else "constraint_violation",
+                        reason=str(problem_with_claim) if valid else report["violation"])
         return _assess(problem, candidate)
     except (
         ValueError,

@@ -43,6 +43,10 @@ def check(pid,instance,solution,scratch):
         small=case=='small_01'
         if small: submitted['status']='FEASIBLE'
         if small: submitted['objective_value']=str(Fraction(str(submitted['objective_value'])))
+    # The reference wrapper can carry a numeric benchmark summary alongside
+    # the integer event tree. Never pass that summary to the integer parser.
+    if isinstance(submitted.get("benchmark"),dict):
+        submitted.pop("benchmark")
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)

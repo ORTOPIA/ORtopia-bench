@@ -70,8 +70,9 @@ def check(pid, instance, solution, scratch):
 def _verify(instance, solution, scratch, row, wrapped):
     sys.path.insert(0, str(SOLVER / "source"))
     from publication_check import check as verify
-    if wrapped:
-        solution = scratch / "submitted.json"
-        solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
+    # The mathematical verifier parses decimals as exact fractions. Pass the
+    # validated original wrapper to preserve prices with >16 significant digits.
+    # Both structured policies and stock tables go through the same exact
+    # decimal reader in the mathematical verifier. Do not reserialize floats.
     result = verify(instance, solution)
     return result if isinstance(result, dict) else {"passed": result}

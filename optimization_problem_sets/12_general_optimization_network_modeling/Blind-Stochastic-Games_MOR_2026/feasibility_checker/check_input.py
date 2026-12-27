@@ -467,6 +467,17 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
     if packet.get("instance_sha256",fingerprint) != fingerprint:
         state["instance_matched"] = False
         raise SubmissionError("Submission does not match the selected instance")
+    # Normalize only named directions with identical meaning for this paper.
+    aliases = {'maximin': 'max'}
+    normalized = dict(packet)
+    for name in ("sense","direction","objective_sense"):
+        label = packet.get(name)
+        if type(label) is str and label.strip().lower() in aliases:
+            normalized[name] = aliases[label.strip().lower()]
+    if normalized != packet:
+        packet = normalized
+        solution = scratch / "normalized_direction.json"
+        solution.write_text(json.dumps(packet, allow_nan=False), encoding="utf-8")
     direction = validate_submission(packet, cases, tier, info, state)
     if args.certificate_file:
         if not Path(__file__).with_name("proof_link.py").is_file():

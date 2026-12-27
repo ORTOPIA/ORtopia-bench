@@ -251,6 +251,17 @@ def separate_verdict(report, packet, direction, pid):
                     report.update(category=category, feasibility_passed=False, format_passed=True,
                                   reason=f"{item.get('name', item['kind'])}: violation {amount} exceeds tolerance {tol}")
                     break
+    if (report.get("check_completed") is True and isinstance(sub, dict)
+            and sub.get("objective_checked") is True and "objective_recomputed" in sub
+            and type(sub.get("feasibility_passed")) is bool):
+        report["feasibility_passed"] = sub["feasibility_passed"]
+        report["objective_recomputed"] = sub["objective_recomputed"]
+        if sub.get("reported_objective_verified") is False:
+            report.update(passed=False, claim_verified=False, objective_verified=False,
+                          reason=sub["reason"], category="incorrect_objective")
+        if sub["feasibility_passed"] is False:
+            report.update(passed=False, category="constraint_violation")
+            report.setdefault("reason", "Decision violates model constraints; see residuals in details")
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

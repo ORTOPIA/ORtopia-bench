@@ -8,7 +8,12 @@ from pathlib import Path
 import sys
 
 class Unsupported(Exception):
-    pass
+    def __init__(self, message, **details):
+        super().__init__(message)
+        self.details = details
+
+class Infeasible(ValueError):
+    """An identified decision contradicts a mathematical constraint."""
 
 def need(ok, message):
     if not ok:
@@ -32,9 +37,16 @@ def close(x, y):
     return type(y) in (int, float) and math.isfinite(y) and math.isclose(float(x), y, rel_tol=2e-9, abs_tol=2e-9)
 
 def check_fields(v, required, allowed=()):
-    if not required <= v.keys():
-        raise Unsupported("Unrecognized decision schema. Expected " + ", ".join(sorted(required)))
-    support(v.keys() <= (required | set(allowed)), "Extra decision fields require a different policy verifier")
+    missing = sorted(required - v.keys())
+    extra = sorted(v.keys() - (required | set(allowed)))
+    if missing or extra:
+        def describe(fields):
+            return ", ".join(str(k)[:100] for k in fields[:12]) or "none"
+        raise Unsupported(
+            f"Unrecognized policy representation. Missing ({len(missing)}): {describe(missing)}. "
+            f"Unexpected ({len(extra)}): {describe(extra)}.",
+            missing=missing[:30], unexpected=extra[:30], missing_count=len(missing),
+            unexpected_count=len(extra), required=sorted(required), optional=sorted(allowed))
 
 def number(q):
     return {"fraction": str(q), "decimal": float(q)}
@@ -76,6 +88,12 @@ def public_check(instance, solution, row, scratch):
                     reason="Invalid reference evaluation", objective_verified=False)
     supplied = submitted.get("value") if submitted else None
     try:
+        if objective is not None and submitted is not None and "expected_revenue_interval" in submitted:
+            interval = submitted["expected_revenue_interval"]
+            need(type(interval) is list and len(interval)==2 and
+                 all(type(x) in (int,float) and math.isfinite(x) for x in interval) and
+                 interval[0]-1e-9 <= objective <= interval[1]+1e-9,
+                 "Claimed interval excludes the registered logit revenue")
         if value is not None and supplied is not None:
             compare(value, supplied)
         if objective is not None and claim is not None:
@@ -119,6 +137,48 @@ def policy_arrays(v, instance, solution):
     with np.load(path, allow_pickle=False) as z:
         return {key: z[key] for key in z.files}
 
+def prefix_plan(d, v, beta):
+    """One price per observed sales prefix. A stockout appends a deterministic zero."""
+    field = "price_by_sales_prefix" if "price_by_sales_prefix" in v else "price_by_prefix"
+    check_fields(v, {field}, {"default_price"})
+    table = v[field]
+    need(type(table) is dict, "Expected a sales-prefix dictionary")
+    low, high = d["price_bounds"]
+    def check_price(price):
+        need(type(price) in (float,int) and math.isfinite(price), "Invalid prefix price")
+        if not low <= price <= high:
+            raise Infeasible("Price outside admissible interval")
+    if "default_price" in v:
+        check_price(v["default_price"])
+    season, capacity = d["S"], d["C"]
+    states = {"": (capacity, 1.)}
+    seen, revenue = 0, 0.
+    for j in range(season*d["T"]):
+        reset = (j+1) % season == 0
+        nxt = {}
+        for prefix,(stock,weight) in states.items():
+            if not stock:
+                nxt[prefix+"0"] = (capacity if reset else 0, weight)
+                continue
+            need(prefix in table, f"Missing price at reachable sales prefix {prefix!r}")
+            seen += 1
+            price = table[prefix]
+            check_price(price)
+            if beta is not None:
+                p = 1/(1+math.exp(-beta[0]-beta[1]*price))
+                revenue += weight*p*price
+            else:
+                p = 0.5  # Traverse both branches without reporting any revenue.
+            for outcome,prob in enumerate((1-p,p)):
+                nxt[prefix+str(outcome)] = (capacity if reset else stock-outcome, weight*prob)
+        states = nxt
+    need(seen == len(table), "Unexpected keys outside reachable positive-stock sales prefixes")
+    need(abs(math.fsum(weight for _,weight in states.values())-1) < 1e-9, "Sales mass changed")
+    if beta is None:
+        return "All reachable sales prefixes, prices and stock resets", None, None
+    return "Sales-prefix feedback, stock resets and logit revenue", revenue, revenue
+
+
 def evaluate(d, v, instance, solution, scratch):
     import numpy as np
     s,c,t = (d[k] for k in ("S","C","T"))
@@ -130,6 +190,8 @@ def evaluate(d, v, instance, solution, scratch):
     beta = data.pop("evaluation_only_beta")
     if data != d:
         beta = None
+    if v.keys() & {"price_by_sales_prefix", "price_by_prefix"}:
+        return prefix_plan(d, v, beta)
     if "prices" in v or "price" in v:
         prices = price_sequence(v, s*t)
         low, high = d["price_bounds"]
@@ -150,6 +212,24 @@ def evaluate(d, v, instance, solution, scratch):
     check_fields(v, {"policy_file","policy_sha256","public_prices"}, {"key_encoding"})
     support("prices" in d["design"] and s*t < 32, "For a continuous prior, provide an observable price schedule")
     need(v["public_prices"] == d["design"]["prices"], "Price design mismatch")
+    if type(v["policy_file"]) is str and v["policy_file"].endswith(".json"):
+        name=v["policy_file"]
+        need(Path(name).name==name and v.get("key_encoding")==
+             "binary sales prefix in chronological order, empty string at root, forced zeros included",
+             "Expected one positive-stock price per chronological prefix")
+        path=solution.with_name(name)
+        need(path.resolve().parent==solution.resolve().parent and path.stat().st_size<=128*1024**2,
+             "Unrecognized price table location or size")
+        raw=path.read_bytes()
+        need(hashlib.sha256(raw).hexdigest()==v["policy_sha256"], "Price table checksum differs")
+        def unique(pairs):
+            table=dict(pairs)
+            need(len(table)==len(pairs), "Duplicate sales prefix")
+            return table
+        table=json.loads(raw,object_pairs_hook=unique)
+        need(type(table) is dict and all(type(x) in (int,float) and x in v["public_prices"] for x in table.values()),
+             "Invalid prefix table or noncatalog price")
+        return prefix_plan(d, {"price_by_sales_prefix":table}, beta)
     z = policy_arrays(v, instance, solution)
     need(set(z)=={f"{name}_{j:03}" for j in range(s*t) for name in ("keys","actions")}, "Missing or extra stages")
     # Reachability over all actions validates the entire domain without using beta.

@@ -82,7 +82,45 @@ def _replay(engine, package, entry, root, instance):
     return verify_case(root, source, entry, programs)
 
 
-def check(pid, instance: Path, solution: Path, scratch: Path):
+def check(pid, instance: Path, solution: Path, scratch: Path, *, registered_policy=False):
+    candidate = json.loads(solution.read_bytes())
+    if registered_policy and isinstance(candidate, dict) and "policy" in candidate and "heldout" not in candidate:
+        # With a fixed order, allocating min(remaining class, remaining
+        # pool) inductively preserves (2) and (3) at every event. The order
+        # is chosen before observing arrivals, and the update uses only
+        # current populations, so this is a nonanticipating policy.
+        import math
+        model = json.loads(instance.read_bytes())
+        if model.get("id") not in _HISTORY or model.get("model_scope") is None:
+            return dict(passed=None, feasibility_passed=None, reason="Unsupported staffing model")
+        params = model["parameters"]
+        policy = candidate["policy"]
+        if candidate.get("case_id", model["id"]) != model["id"]:
+            return dict(passed=False, feasibility_passed=None, reason="Wrong policy case")
+        if not isinstance(policy, dict) or set(policy) != {"priority", "staffing", "rule"}:
+            return dict(passed=None, feasibility_passed=None, reason="Expected staffing, priority and rule")
+        rule = policy["rule"]
+        if not isinstance(rule, str) or rule.strip().lower() not in {
+            "greedy activity priority", "greedy_priority",
+            "greedy priority: allocate min(remaining class, remaining pool) in listed order",
+            "at time zero and after each event, greedily assign min(remaining population, remaining pool capacity) in listed one-based activity order, allowing preemption.",
+        }:
+            return dict(passed=None, feasibility_passed=None, reason="Unrecognized dispatch rule")
+        staff, order = policy["staffing"], policy["priority"]
+        if (type(staff) is not list or len(staff) != params["r"] or
+                any(type(t) not in (int,float) or not math.isfinite(t) for t in staff)):
+            return dict(passed=False, feasibility_passed=None, reason="Staffing must list every pool")
+        if min(staff) < 0:
+            return dict(passed=False, feasibility_passed=False, reason="Negative staffing")
+        if (type(order) is not list or any(type(t) is not int for t in order)
+                or sorted(order) != list(range(1, params["ell"]+1))):
+            return dict(passed=False, feasibility_passed=None, reason="Priority must permute all activity IDs")
+        if any(key in candidate for key in ("decisions","policy_file","control","dispatch_matrix","actions")):
+            return dict(passed=None, feasibility_passed=None, reason="Conflicting policies")
+        return dict(passed=None, feasibility_passed=True, optimality_passed=None,
+                    objective_verified=False, category="policy_only",
+                    verification_scope="Fixed staffing and greedy activity priority for all queue states",
+                    reason="Policy feasible. The submitted estimate lacks a verified held-out certificate.")
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solver_code"))
     import package_io as package
 

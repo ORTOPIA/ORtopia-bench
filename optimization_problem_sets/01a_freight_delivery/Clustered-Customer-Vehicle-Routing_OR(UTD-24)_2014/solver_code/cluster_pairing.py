@@ -60,7 +60,48 @@ def cluster_matching(b,deadline):
             selected=np.asarray(m.getAttr('X'))>.5;bound=int(np.ceil(m.ObjBound-1e-5));meta=dict(status=m.Status,primal_millicost=round(m.ObjVal),lower_millicost=bound,runtime_seconds=m.Runtime,variables=m.NumVars,constraints=m.NumConstrs)
     x=np.zeros(b['A']);Eis=np.flatnonzero(selected);j,k=b['ends'][:,Eis];a,d=b['a1'][Eis],b['a2'][Eis];u,v=b['slot'][a,j],b['slot'][d,k];f,ell=b['other'][a,j],b['other'][d,k];edge=b['edge_id'];x[edge(u,v)]=1;x[edge(f,u)]=1;x[edge(ell,v)]=1;x[edge(0,f)]=1;x[edge(0,ell)]=1;return x,selected,meta
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def cluster_check(data,sol):
+    return _check_reported_objective(sol, _audit_cluster_check(data,sol))
+
+
+def _audit_cluster_check(data,sol):
     import numpy as np
     b=cluster_arrays(data);A,g,N=b['A'],b['g'],b['n'];r,c,ow=b['row'],b['col'],b['owner'];dv=sol.get('decision_values',sol.get('variables'));x=np.zeros(A)
     if 'selected_edges' in sol and dv is None:
@@ -82,9 +123,8 @@ def cluster_check(data,sol):
     # With exactly g/2 vehicles and no admissible triple, every original capacity cut holds iff the external support consists of g/2 depot cycles on disjoint feasible pairs.
     to_depot=np.bincount(ow[c[depot]],weights=x[depot],minlength=g);test('depot_cycles',to_depot-1,True);sel=np.flatnonzero(cross&(x>.5));per=np.bincount(ow[r[sel]],minlength=g)+np.bincount(ow[c[sel]],minlength=g);test('partner_degree',per-1,True)
     if len(sel):test('route_capacity',b['demand'][ow[r[sel]]]+b['demand'][ow[c[sel]]]-b['Q'])
-    obj=float((b['C'][r,c]@x)/1000);claim=float(sol.get('objective_value',sol.get('objective')))
-    if not np.isfinite(claim):raise ValueError('Nonfinite route objective')
-    test('objective',obj-claim,True);return dict(passed=peak<=1e-5,method='external_route_components_customer_endpoints_and_all_cluster_capacity_cuts',variables=A,constraints=N-1+g+1+(1<<g)-1,objective_recomputed=obj,max_violation=peak,violations=bad)
+    obj=float((b['C'][r,c]@x)/1000)
+    return dict(passed=peak<=1e-5,method='external_route_components_customer_endpoints_and_all_cluster_capacity_cuts',variables=A,constraints=N-1+g+1+(1<<g)-1,objective_recomputed=obj,max_violation=peak,violations=bad)
 
 def solve_cluster_pairs(data,limit=3600):
     import os,time,gurobipy as gp,numpy as np

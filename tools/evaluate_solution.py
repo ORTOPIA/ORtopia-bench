@@ -158,6 +158,8 @@ def registered_score(instance, reference, report, recheck=None, *, loaded=None):
     direction = sense or direction
     scope = data.get("scope") or ref.get("objective_scope") or ref.get("scope")
     candidate_scope = report.get("objective_scope") or report.get("scope")
+    if report.get("requires_explicit_objective_scope") is True and (not scope or not candidate_scope):
+        raise ValueError("objective_scope_mismatch")
     if scope and candidate_scope and candidate_scope != scope:
         raise ValueError("objective_scope_mismatch")
 

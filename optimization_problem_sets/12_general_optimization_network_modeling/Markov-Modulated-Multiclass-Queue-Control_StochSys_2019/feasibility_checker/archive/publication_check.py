@@ -62,6 +62,10 @@ def check(instance_path,solution_path):
         if not isinstance(s,dict):return False
         u=s.get('U',s.get('variables',{}).get('U'));case=json.loads(raw,parse_float=Decimal);case.pop('metadata',None)
         real=module('artifacts/diffusion_backend.py').evaluate(case);count=case['d']
+        if isinstance(u, list):
+            if set(s).difference({"U","instance_id","objective_value","objective","status","sense"}):
+                raise ValueError("Ambiguous allocation")
+            u={"kind":"constant","u_exact":u}
         if 'rate_profile' in case:
             if real['status']!='optimal':return False
             norm=squared_allocation_norm(u,count)

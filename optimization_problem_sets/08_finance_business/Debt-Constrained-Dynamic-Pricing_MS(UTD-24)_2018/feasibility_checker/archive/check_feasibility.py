@@ -467,6 +467,11 @@ def verify_documents(instance, solution_doc):
         if not compact:model=benchmark(data,len(raw),report['checks'])
         with solution_doc.open('r', encoding='utf-8') as source:
             solution = json.load(source, **DECODER)
+        if (solution.get('status') in ('feasible', 'optimal')
+                and 'actions' in solution and solution.get('number_format') == 'decimal'):
+            need(not (solution.keys() & {'exact_price_policy','prices_in_units_of_c_over_2pow30'}),
+                 'Conflicting price policies')
+            return decimal_policy(data, solution, None if compact else model, report)
         if compact and "exact_price_policy" in solution:
             report['checks'].append(verify_exact_debt_tree(data,solution))
         elif compact:report['checks'].append(verify_debt_tree(data,solution))
@@ -474,4 +479,60 @@ def verify_documents(instance, solution_doc):
         report['passed'] = True
     except (OSError, ValueError, TypeError, ArithmeticError, KeyError, IndexError, RecursionError) as error:
         report['checks'].append(dict(error=str(error) or type(error).__name__))
+        report['reason'] = str(error)[:400] or type(error).__name__
+    return report
+
+
+def decimal_policy(data, solution, model, report):
+    # Decimal prices are monetary amounts, not integer ticks. A sale at a
+    # node has probability (c-p)/c and reduces outstanding debt by p.
+    need(solution.get('instance_id') == data['instance_id'], 'Wrong pricing instance')
+    actions = solution['actions']
+    def price(v):
+        need(type(v) in (int, Decimal), 'Expected a finite decimal price')
+        if type(v) is Decimal:
+            need(abs(v.as_tuple().exponent) <= 128, 'Price precision is unsupported')
+        return F(v)
+    if model is not None:
+        T, c, B, nodes, active, leaves = model
+        need(type(actions) is dict and set(actions) == {str(i) for i in active},
+             'Supply exactly one decimal price per active node ID')
+        prices = {i: price(actions[str(i)]) for i in active}
+        total = evaluate(nodes, active, leaves, c, B, prices)[-1]
+    else:
+        T, c, b, D = debt_tree_parameters(data)
+        need(type(actions) is list and len(actions) == T*(T+1)//2,
+             'Expected the triangular prices in first-sale order')
+        B = F(b,D)*c
+        prices = list(map(price, actions))
+        need(all(ZERO <= p <= c for p in prices), 'Price outside [0,c]')
+        # Backward value at (stage, first-sale stage). With one previous sale
+        # its price is determined by the no-prior-sale entry of that stage.
+        initial = [prices[j*(j-1)//2] for j in range(1,T+1)]
+        future = [ZERO] + [max(ZERO, p-B) for p in initial]
+        for t in range(T,0,-1):
+            current = []
+            for first in range(t):
+                p = prices[t*(t-1)//2+first]
+                sold = future[t] if first==0 else max(ZERO, initial[first-1]+p-B)
+                current.append((p*future[first] + (c-p)*sold)/c)
+            future = current
+        total = future[0]
+    # Keep the original proof contract separate. A numerically close price
+    # table is not an exact all-history optimality certificate.
+    report.update(feasibility_passed=True, objective_verified=False,
+                  verification_scope='Admissible prices, history transitions and expected terminal equity',
+                  history_prices=len(prices), recomputed_equity=float(total))
+    for field in ('objective', 'objective_value'):
+        if field in solution:
+            claimed = price(solution[field])
+            if abs(total-claimed) > F(1,10**11)*max(ONE,abs(total)):
+                report.update(category='objective_mismatch', reason='Reported equity differs from price replay')
+                return report
+    report.update(objective=float(total), objective_verified=True)
+    if solution['status'] == 'optimal' or solution.get('certificate') is not None:
+        report.update(category='certificate_rejected', claim_verified=False,
+                      reason='Admissible price table, no verified exact optimality certificate')
+    else:
+        report.update(passed=True)
     return report

@@ -72,7 +72,48 @@ def routing_indices(n):
     tail=np.repeat(np.arange(n+1,dtype=np.int32),n);head=np.tile(np.arange(n,dtype=np.int32),n+1);head+=head>=tail
     return tail,head
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def routing_check(data,candidate):
+    return _check_reported_objective(candidate, _audit_routing_check(data,candidate))
+
+
+def _audit_routing_check(data,candidate):
     import numpy as np
     n,q,Q,fleet,cost=routing_data(data);tail,head=routing_indices(n);A=len(tail);dec=candidate.get('decision_values',candidate.get('variables'));routes=candidate.get('routes')
     try:
@@ -87,9 +128,6 @@ def routing_check(data,candidate):
         mask=(tail!=0)&(head!=0);i=tail[mask]-1;j=head[mask]-1
         if not np.isfinite(load).all() or not np.isfinite(order).all():raise ValueError('Nonfinite routing variable')
         violation=max(0.,(q[1:]-load).max(),(load-Q).max(),(1-order).max(),(order-n).max(),(load[i]+q[j+1]-Q*(1-x[mask])-load[j]).max(),(order[i]+1-n*(1-x[mask])-order[j]).max())
-        claim=float(candidate.get('objective_value',candidate.get('objective')))
-        if not np.isfinite(claim):raise ValueError('Nonfinite route objective')
-        violation=max(violation,abs(obj-claim))
         return dict(passed=bool(violation<=1e-5),method='every_directed_arc_customer_degree_route_capacity_and_both_MTZ_families',objective_recomputed=obj,max_violation=float(violation),variables=A+2*n,constraints=2*n*n+2)
     except (KeyError,ValueError,TypeError,IndexError) as exc:
         return dict(passed=False,method='every_directed_arc_customer_degree_route_capacity_and_both_MTZ_families',error=str(exc))

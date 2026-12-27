@@ -175,9 +175,50 @@ def power_rows(b):
     for i,sl in enumerate(b['slopes']):row(N,b['fy'][i]-sl*b['dx'][i],'>',(c,1),(x,-sl))
     mat=sparse.coo_matrix((np.concatenate(vv),(np.concatenate(rr),np.concatenate(cc))),shape=(off,b['nv'])).tocsc();return mat,np.concatenate(right),np.concatenate(sign)
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def power_check(d,sol):
+    return _check_reported_objective(sol, _audit_power_check(d,sol))
+
+
+def _audit_power_check(d,sol):
     import numpy as np,math
-    b=power_tree(d);ix=b['ix'];n=b['N'];p=b['s'];dv=sol.get('decision_values',sol.get('variables'));v=np.zeros(b['nv']);obj=float(sol.get('objective_value',sol.get('objective')))
+    b=power_tree(d);ix=b['ix'];n=b['N'];p=b['s'];dv=sol.get('decision_values',sol.get('variables'));v=np.zeros(b['nv'])
     packed=None
     if "tree_primal" in sol:
         if d.get("market_tree_layout")!="observable-wind-and-price-f64-v1":raise ValueError("Unexpected market policy encoding")
@@ -188,13 +229,12 @@ def power_check(d,sol):
         else:a=np.asarray(sol['generation_tree'][k],float)
         if a.shape!=idx.shape or not np.isfinite(a).all():raise ValueError('Incomplete/nonfinite '+k+' policy')
         v[idx]=a
-    if not math.isfinite(obj):raise ValueError('Invalid market profit')
     day,y,u,x,r,s,hc,hd,c=[v[idx] for idx in ix.values()];px=np.r_[0,x[b['parent'][1:]]];py=np.r_[0,y[b['parent'][1:]]];ps=np.r_[0,s[b['parent'][1:]]];peak=0;bad={}
     def test(k,val):
         nonlocal peak
         mx=float(np.asarray(val).max(initial=0));peak=max(peak,mx)
         if mx>1.e-5:bad[k]=mx
-    test('nonnegative',-v);test('commitment_domain',np.maximum(abs(y-np.rint(y)),y-1));test('startup_domain',np.maximum(abs(u-np.rint(u)),u-1));test('generation_limit',x-16*y);test('ramp',abs(x-px)-4);test('inventory_balance',abs(s-ps-p['charge_efficiency']*hc+hd/p['discharge_efficiency']));test('spot_balance',abs(day[b['stage']]+r-x-b['wind']+hc-hd));change=y-py;test('up_self',change-y);test('up_children',change[b['parent'][1:]]-y[1:]);test('down_self',-change-1+y);test('down_children',-change[b['parent'][1:]]-1+y[1:]);test('startup_logic',change-u);test('startup_upper',u-y);test('startup_parent',u-1+py);test('storage_power',np.maximum(hc-p['charge_power_max_MW'],hd-p['discharge_power_max_MW']));test('storage_domain',np.maximum(p['energy_min_MWh']-s,s-p['energy_max_MWh']));test('terminal_requirement',p['terminal_energy_min_MWh']-s[b['leaf']:]);test('PWL_equality',abs(c-np.interp(x,b['dx'],b['fy'])));cost=power_profit(b,v);test('objective',abs(obj-cost));return dict(passed=not bad,method='original_node_commitment_forward_descendants_ramping_energy_market_and_exact_PWL_equations',variables=b['nv'],constraints=14*n-2+n-b['leaf'],max_violation=peak,violations=bad,objective_recomputed=cost)
+    test('nonnegative',-v);test('commitment_domain',np.maximum(abs(y-np.rint(y)),y-1));test('startup_domain',np.maximum(abs(u-np.rint(u)),u-1));test('generation_limit',x-16*y);test('ramp',abs(x-px)-4);test('inventory_balance',abs(s-ps-p['charge_efficiency']*hc+hd/p['discharge_efficiency']));test('spot_balance',abs(day[b['stage']]+r-x-b['wind']+hc-hd));change=y-py;test('up_self',change-y);test('up_children',change[b['parent'][1:]]-y[1:]);test('down_self',-change-1+y);test('down_children',-change[b['parent'][1:]]-1+y[1:]);test('startup_logic',change-u);test('startup_upper',u-y);test('startup_parent',u-1+py);test('storage_power',np.maximum(hc-p['charge_power_max_MW'],hd-p['discharge_power_max_MW']));test('storage_domain',np.maximum(p['energy_min_MWh']-s,s-p['energy_max_MWh']));test('terminal_requirement',p['terminal_energy_min_MWh']-s[b['leaf']:]);test('PWL_equality',abs(c-np.interp(x,b['dx'],b['fy'])));cost=power_profit(b,v);return dict(passed=not bad,method='original_node_commitment_forward_descendants_ramping_energy_market_and_exact_PWL_equations',variables=b['nv'],constraints=14*n-2+n-b['leaf'],max_violation=peak,violations=bad,objective_recomputed=cost)
 
 def solve_power_tree(data,limit=3600):
     if data.get("market_tree_layout")=="observable-wind-and-price-f64-v1":return solve_observable_power(data,limit)

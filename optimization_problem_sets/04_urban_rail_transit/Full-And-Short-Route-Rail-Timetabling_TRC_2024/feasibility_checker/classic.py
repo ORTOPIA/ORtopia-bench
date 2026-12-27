@@ -75,6 +75,146 @@ def _finite(value):
 class CandidateMismatch(ValueError):
     """Submitted policy or trace contradicts the original replay."""
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
+def _full_service_od(model, data, candidate):
+    """Replay complete full-length services with compact destination boardings."""
+    import numpy as np
+
+    starts = candidate['departures']
+    patterns = candidate['short_patterns']
+    n = data['n']
+    counts = [len(row) for row in starts]
+    if len(counts) != 2 or len(patterns) != 2 or any(
+            len(patterns[x]) != counts[x] or any(z != 0 for z in patterns[x]) for x in range(2)):
+        raise ValueError('Short service requires explicit boarding classes')
+    if len(candidate['services']) != sum(counts):
+        raise ValueError('Incomplete services')
+    if len(candidate['scenario_solutions']) != len(data['scenarios']):
+        raise ValueError('Incomplete scenarios')
+
+    def equal(a, b, label):
+        a, b = np.asarray(a), np.asarray(b)
+        if (a.shape != b.shape or a.dtype.kind not in 'iuf' or not np.isfinite(a).all()
+                or np.max(abs(a - b), initial=0.) > 1e-5):
+            raise ValueError('Inconsistent submitted ' + label)
+
+    def position(x, j):
+        if type(x) is not int or type(j) is not int or x not in (0, 1) or not 0 <= j < counts[x]:
+            raise ValueError('Invalid direction or train')
+        return (counts[0] if x else 0) + j
+
+    services = []
+    for idx, row in enumerate(candidate['services']):
+        x, j = row['direction'], row['service']
+        if position(x, j) != idx or row['short'] != 0:
+            raise ValueError('Wrong full-service identity or order')
+        departure = starts[x][j] + np.asarray(data['offsets'][x])
+        arrival = departure - data['dwell'][x]
+        equal(row['departure'], starts[x][j], 'start')
+        equal(row['departures'], departure, 'departure trace')
+        equal(row['arrivals'], arrival, 'arrival trace')
+        services.append(dict(direction=x, train=j, short=False, passenger_start=0,
+                             passenger_end=n-1, physical_start=0, physical_end=n-1,
+                             arrival_start=float(arrival[0]), departure_end=float(departure[-1])))
+    links, violations = [], []
+    for x, j, y, k in candidate['connections']:
+        u, v = position(x, j), position(y, k)
+        gap = services[v]['arrival_start'] - services[u]['departure_end']
+        links.append({'from': u, 'to': v, 'turn_time': gap})
+        if gap < data['turn_min'] - 1e-5 or gap > data['turn_max'] + 1e-5:
+            violations.append(dict(link=[x, j, y, k], seconds=gap, minimum=data['turn_min'],
+                                   maximum=data['turn_max']))
+    timetable = dict(departures=starts, short_patterns=patterns, services=services,
+                     connections=links, fleet_used=candidate['fleet_used'])
+    # A single impossible link suffices even when the boarding data are incomplete.
+    if violations:
+        return dict(passed=False, feasibility_passed=False, violations=violations[:30],
+                    count=len(violations), method='common timetable turnaround limits',
+                    reason='Turnaround outside bounds: ' + str(violations[0]))
+    common = model.check_solution(dict(data, scenarios=[]),
+                                  dict(timetable, scenario_solutions=[], objective_value=0.))
+    if not common['passed']:
+        return dict(common, feasibility_passed=False, reason='Timetable constraint violation')
+    overrides = []
+    for s, (src, row) in enumerate(zip(data['scenarios'], candidate['scenario_solutions'])):
+        if src['name'] != row['name'] or row['scenario'] != s:
+            raise ValueError('Scenario identity mismatch')
+        if any(len(row[key]) != 2 for key in ('boardings', 'final_queues', 'loads')):
+            raise ValueError('Both directions required')
+        for x in range(2):
+            k = counts[x]
+            a, b = data['short_sections'][x]
+            boarding = np.asarray(row['boardings'][x])
+            if (boarding.shape != (k,n,n) or boarding.dtype.kind not in 'iuf'
+                    or not np.isfinite(boarding).all()):
+                raise ValueError('Complete train/station/destination cube required')
+            arrivals = np.asarray(src['od_by_slot'][x]).sum(axis=0)
+            equal(row['final_queues'][x], arrivals-boarding.sum(axis=0), 'OD queues')
+            for j in range(k):
+                for i in range(n):
+                    # No short services: no transfers, no logit split. Each OD
+                    # belongs to exactly one of the two nonempty classes.
+                    values = np.zeros((3,n))
+                    values[1] = boarding[j,i]
+                    if a <= i < b:
+                        values[0,i+1:b+1] = boarding[j,i,i+1:b+1]
+                        values[1,i+1:b+1] = 0
+                    overrides.append(dict(scenario=s, direction=x, station=i, train=j, by_class=values))
+    components, directions, _ = model.rail_batch(data, starts, patterns, 'proportional', overrides, trace=True)
+    expanded, total = [], 0.
+    for s, (src, row) in enumerate(zip(data['scenarios'], candidate['scenario_solutions'])):
+        for x in range(2):
+            loads = np.zeros((counts[x],n))
+            for event in directions[x][s]['events']:
+                loads[event['train'],event['station']] = event['load_after']
+            equal(row['loads'][x], loads, 'service load')
+        metrics = [*components[s], candidate['fleet_used']]
+        equal(row['load_penalty'], metrics[0], 'load penalty')
+        equal(row['unserved'], metrics[1], 'stranded passengers')
+        cost = sum(w*z/h for w,z,h in zip(data['weights'],metrics,data['normalizers'])) / sum(data['weights'])
+        expanded.append(dict(name=src['name'], probability=src['probability'], objective_value=cost,
+                             components=metrics, directions=[r[s] for r in directions]))
+        total += src['probability'] * cost
+    proof = model.check_solution(data, dict(timetable, scenario_solutions=expanded, objective_value=total))
+    return _check_reported_objective(candidate, proof)
+
+
 def check_special(context):
     """Return a newly computed report, or None for other problem families."""
     pid = context['problem_id']
@@ -85,7 +225,12 @@ def check_special(context):
         load = context['load_module']
         solver = Path(context['solver_path'])
         sibling = lambda name: load(solver.with_name(name))
-        report = sibling('model_constraints.py').check_solution(data, result)
+        model = sibling('model_constraints.py')
+        if (isinstance(result.get('services'), list) and result['services']
+                and isinstance(result['services'][0], dict) and 'service' in result['services'][0]
+                and 'train' not in result['services'][0] and 'rail_boarding_plan' not in result):
+            return _full_service_od(model, data, result)
+        report = model.check_solution(data, result)
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:
             raise ValueError('Checker did not return an explicit boolean verdict')
         return {'passed': report['passed'], 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'details': report, 'optimization_executed': False}
@@ -141,4 +286,11 @@ def check(pid, instance, solution, scratch):
     if not isinstance(report, dict) or type(report.get('passed')) is not bool:
         raise ValueError('The checker must return a boolean feasibility decision')
     complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    fields = {}
+    if complete and report.get('feasibility_passed') is False:
+        fields.update(feasibility_passed=False, category='constraint_violation',
+                      reason=report.get('reason', 'Replayed timetable violates model constraints'))
+    elif complete and report.get('reported_objective_verified') is False:
+        fields.update(feasibility_passed=True, claim_verified=False, objective_verified=False,
+                      objective_recomputed=report['objective_recomputed'], reason=report['reason'])
+    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report, **fields)

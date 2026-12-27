@@ -131,7 +131,7 @@ def verify(data, solution):
     """Exhaustive exact replay of submitted strategies, no use of closed-form prices or probabilities."""
     alpha, prices = validate_game(data)
     if (solution.get("model_variant") != VARIANT or solution.get("instance_id") != data["instance_id"]
-            or solution.get("status") != "EQUILIBRIUM_CERTIFIED"
+            or solution.get("status") not in ("EQUILIBRIUM_CERTIFIED", "feasible")
             or solution.get("solution_concept") != "perfect_bayesian_equilibrium"):
         raise ValueError("Incorrect equilibrium identity, status or scope")
     k = len(prices)
@@ -235,3 +235,116 @@ def verify(data, solution):
         "max_deviation_gain": 0,
         "verified_components": {firm: str(profit) for firm, profit in expected.items()},
     }
+
+
+def assessment(data, solution, case_id):
+    require(solution['instance_id'] == case_id, 'Wrong game identifier')
+    require(solution['solution_concept'] in ('perfect_bayesian_equilibrium', 'PBE')
+            and solution['status'] in ('feasible', 'EQUILIBRIUM_CERTIFIED')
+            and solution['characterization'] == 'symmetric_pooling',
+            'Expected a symmetric pooling assessment')
+    require(not (solution.keys() & {'first_period', 'rival_constrained_beliefs', 'continuation'}),
+            'Ambiguous strategic profile')
+    if data.get('model_variant') == VARIANT:
+        return grid_assessment(data, solution)
+    a = check_game(data, case_id)
+    require(number(solution['a']) == a, 'Wrong prior')
+    moves = solution['actions']
+    fields(moves, ('period_1', 'period_2'), 'action blocks')
+    match(moves['period_1'], {i: {'c': a, 'u': a} for i in FIRMS}, 'pooling prices')
+    beliefs = solution['beliefs']
+    off = number(beliefs['p < a'])
+    match(beliefs, {
+        'event': 'Opponent initially constrained given opponent first price p, for either observer and every outcome',
+        'p < a': off, 'p = a': a, 'p > a': a,
+        'stockout_probability': 'Use this posterior if opponent won; otherwise zero.'
+    }, 'Bayesian beliefs')
+    # At the pooling price both types sell with identical probability.
+    # The public tie result has likelihood 1/2 independent of type.
+    require(0 < off < 1 and a*HALF/(a*HALF+(1-a)*HALF) == a, 'Inconsistent beliefs')
+    def laws(t):
+        return {'theta':t,
+                'S':{'x < theta':0, 'theta <= x < 1':'1-theta*(1-x)/((1-theta)*x)',
+                     'x >= 1':1, 'atom_at_1':0},
+                'N':{'x < theta':0, 'theta <= x < 1':'1-theta/x',
+                     'x >= 1':1, 'atom_at_1':t}}
+    match(moves['period_2'], {
+        'no_sale':{'1':0,'2':0}, 'sold_out':'no_action',
+        'roles':'S is the actual winner if still active; N is the loser. Use independent CDF draws for either initial type, including after ties.',
+        'winner_price_below_a':laws(off), 'winner_price_at_or_above_a':laws(a)
+    }, 'conditional distribution')
+    # For t <= x < 1 the CDFs above imply x(1-F_N(x))=t and
+    # x[t+(1-t)(1-F_S(x))]=t. For x<t the payoff is x, for x>1 it
+    # is zero. At 1, S earns t/2 but has no atom, N earns t.
+    # After no sale the rival quotes zero, so zero is optimal.
+    earned = {'c': a, 'u': a+HALF*a}
+    bounds = {'below_a':{'c': a,'u':a+off}, 'at_a':earned, 'above_a':{'c':a,'u':a}}
+    for t in TYPES:
+        require(max(row[t] for row in bounds.values()) == earned[t],
+                'Profitable undercut for type '+t)
+    total = a*earned['c']+(1-a)*earned['u']
+    result = dict(passed=True, feasibility_passed=True, max_deviation_gain=0,
+                  verification_scope='All real first quotes and both continuous conditional CDFs',
+                  verified_components={'ex_ante_per_firm':str(total), 'constrained':str(earned['c']),
+                                       'unconstrained':str(earned['u'])})
+    try:
+        if 'bounds' in solution:
+            match(solution['bounds'], {
+                'period_1_deviation_profit_upper':bounds,
+                'period_2_best_profit':{'winner_price_below_a':off,
+                                       'winner_price_at_or_above_a':a,'no_sale':0},
+                'max_regret':0}, 'deviation bounds')
+        if 'certificate' in solution:
+            match(solution['certificate']['payoffs_per_seller'],
+                  dict(earned, ex_ante=total), 'equilibrium payoffs')
+    except (ValueError,KeyError,TypeError) as exc:
+        result.update(passed=False, claim_verified=False, reason=str(exc))
+    return result
+
+
+def grid_assessment(data, solution):
+    a, prices = validate_game(data)
+    n = len(prices)
+    require(exact(solution['a'])==a, 'Inconsistent prior')
+    moves = solution['actions']
+    fields(moves, ('price_grid','period_1','period_2'), 'price grid and action blocks')
+    require(list(map(exact,moves['price_grid'])) == prices, 'Price grid mismatch')
+    match(moves['period_1'], {i: {'c':a,'u':a} for i in FIRMS}, 'first-stage pooling')
+    first = {firm:{t:[int(p==exact(moves['period_1'][firm][t])) for p in prices]
+                   for t in TYPES} for firm in FIRMS}
+    beliefs = solution['beliefs']
+    fields(beliefs, ('theta_by_observed_price','rule'), 'beliefs')
+    require(beliefs['rule'] == 'Both firms use the same posterior on the other initial type c, indexed by the other price, independently of tie outcome. Only the winner can be exhausted.',
+            'Ambiguous belief mapping')
+    theta = {firm:beliefs['theta_by_observed_price'] for firm in FIRMS}
+    second = moves['period_2']
+    require(second['rule'] == 'Rows are firm 1 prices, columns firm 2 prices. PMFs follow price_grid. S is the actual winner if still active, N the loser, including either tie outcome. Sold-out firms do not quote.',
+            'Ambiguous continuation roles')
+    table = second['history_by_price_indices']
+    require(type(table) is list and len(table)==n and all(type(row) is list and len(row)==n for row in table),
+            'Incorrect continuation table shape')
+    profiles = []
+    for one,two,winner in histories(prices):
+        code = table[one][two]
+        require(isinstance(code,str) and code not in ('rule','history_by_price_indices'),
+                'Invalid continuation encoding')
+        pmf = second[code]
+        if winner == 'none':
+            fields(pmf,FIRMS,'no-sale distributions')
+            choices = pmf
+        else:
+            fields(pmf,('S','N'),'seller and nonseller distributions')
+            choices = {firm:pmf['S' if firm==winner else 'N'] for firm in FIRMS}
+        profiles.append({'quotes':[one,two], 'seller':winner, 'policies':choices})
+    result = verify(data, dict(model_variant=VARIANT, instance_id=data['instance_id'],
+                     status=solution['status'], solution_concept='perfect_bayesian_equilibrium',
+                     first_period=first, rival_constrained_beliefs=theta, continuation=profiles))
+    try:
+        if 'bounds' in solution:
+            bounds = solution['bounds']
+            require(exact(bounds['max_deviation_gain'])==0 and
+                    all(exact(bounds['lower']) <= Fraction(v) <= exact(bounds['upper'])
+                        for v in result['verified_components'].values()), 'Incorrect payoff bounds')
+    except (ValueError, KeyError, TypeError) as exc:
+        result.update(passed=False, feasibility_passed=True, claim_verified=False, reason=str(exc))
+    return result

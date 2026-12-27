@@ -75,6 +75,65 @@ def _finite(value):
 class CandidateMismatch(ValueError):
     """Submitted policy or trace contradicts the original replay."""
 
+def _compact_trips(data, raw, verifier):
+    """Expand travel and charging times, without choosing stops, jobs or times."""
+    plans = raw.get("plans")
+    if not isinstance(plans,dict) or not plans or not all(isinstance(v,list) for v in plans.values()):
+        return raw
+    vehicles = {v["id"]:v for v in data["vehicles"]}
+    if set(plans) != set(vehicles):
+        raise ValueError("Vehicle identifiers do not cover fleet")
+    demands = {q["id"]:q for q in data["transport_demands"]}
+    roads = {(e["from"],e["to"]):e for e in data["edges"]}
+    rate = data["charging_parameters"]["charging_rate_per_time_unit"]
+    decoded = {}
+    for key, routes in plans.items():
+        energy = vehicles[key]["initial_energy"]
+        trips, events = [], []
+        def append(event):
+            if events and events[-1]["end"] < event["start"]:
+                events.append(dict(kind="wait",node=event.get("node",event.get("from")),
+                                   start=events[-1]["end"],end=event["start"]))
+            events.append(event)
+        for t,row in enumerate(routes):
+            path, job, departures = row["path"],row["demand_id"],row["departures"]
+            if (len(path) != len(departures)+1 or not departures or
+                row.get("departure_times",departures) != departures or row.get("charges",[]) != [] or
+                row.get("loaded") != int(job is not None)):
+                raise ValueError("Ambiguous trip times, load flag or charging representation")
+            if job is not None and (job not in demands or demands[job]["quantity"] != 1):
+                raise ValueError("Demand requires explicit unit ID")
+            charge = row.get("charging",{})
+            if not isinstance(charge,dict) or not set(charge)<=set(path[1:]) or len(set(path))!=len(path):
+                raise ValueError("Invalid charge locations or repeated stop")
+            arrived, bits = [], dict.fromkeys(path,0)
+            for a,b,start in zip(path,path[1:],departures):
+                edge = roads[a,b]
+                end = start + edge["travel_time"]
+                use = edge["energy_consumption_empty" if job is None else "energy_consumption_loaded"]
+                append({"kind":"travel","from":a,"to":b,"start":start,"end":end,"trip":t,
+                        "loaded":job is not None,"energy_before":energy,"energy_after":energy-use})
+                energy -= use
+                arrived.append(end-1)
+                if b in charge:
+                    lo,hi = charge[b]
+                    if type(lo) is not int or type(hi) is not int or not 0 <= lo < hi <= data["time_horizon"]:
+                        raise ValueError("Invalid charge interval")
+                    bits[b] = (1<<hi)-(1<<lo)
+                    delta = rate*(hi-lo)
+                    append(dict(kind="charge",node=b,start=lo,end=hi,trip=t,energy_before=energy,energy_after=energy+delta))
+                    energy += delta
+            if (row.get("arrival_time",arrived[-1]) != arrived[-1] or row.get("arrivals",arrived)!=arrived or
+                    row.get("charging_grid",bits) != bits):
+                raise ValueError("Charging bitmap or arrival disagrees with trip times")
+            trips.append(dict(path=path,trip=t,job=None if job is None else str(job)+"_1",
+                              departure_period=departures[0],arrival_period=arrived[-1]))
+        decoded[key]=dict(vehicle=key,unused=not trips,events=events,trips=trips)
+    if data.get("charging_grid_encoding"):
+        verifier.charging_decisions(data,decoded,store=True)
+    return dict(raw,plans=decoded)
+
+
 def check_special(context):
     """Return a newly computed report, or None for other problem families."""
     pid = context['problem_id']
@@ -85,7 +144,9 @@ def check_special(context):
         load = context['load_module']
         solver = Path(context['solver_path'])
         sibling = lambda name: load(solver.with_name(name))
-        report = load(solver).validate(data, result)
+        verifier = load(solver)
+        result = _compact_trips(data,result,verifier)
+        report = verifier.validate(data, result)
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:
             raise ValueError('Checker did not return an explicit boolean verdict')
         return {'passed': report['passed'], 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'details': report, 'optimization_executed': False}

@@ -40,16 +40,55 @@ def taxi_values(case):
     act=min(range(4),key=lambda j:root_values[j]);return (N,end,G,hub,x,left),V,policy,act,root_values
 
 
+def _lookup_actions(case,v,end,G,hub,x):
+    """Read the policy at each physical observation, preserving vehicle IDs."""
+    import numpy as np
+    spec=v['encoding']
+    if (spec.get('call_tree')!=case['call_tree'] or spec.get('action')!=['vehicle','a','b_prime']
+            or spec.get('lookup')!='lookup[dropoff_hub][0 if x<=1/2 else 1]'
+            or spec.get('selector')!='zero-based action index'
+            or any(k in v for k in ('vehicle','later_pickup_delivery_ranks','root_pickup_rank','root_delivery_rank'))):
+        raise ValueError('Inconsistent predictor, lookup axes or multiple vehicle encodings')
+    rows=v.get('policy')
+    if not isinstance(rows,list) or len(rows)!=end-1:raise ValueError('Need one policy row for every observed call')
+    cars=np.empty(end-1,dtype=np.uint8)
+    for i,row in enumerate(rows,1):
+        if not isinstance(row,dict) or row.get('node')!=i:raise ValueError(f'Missing breadth-first policy row {i}')
+        table=row['lookup'];actions=row['actions'];sel=row['selector']
+        if sel not in ('constant_0','dropoff_hub','int(2*x>1)') or len(actions)!=(1 if sel=='constant_0' else 2):
+            raise ValueError(f'Unsupported selector at node {i}')
+        if len(table)!=2 or any(len(r)!=2 for r in table):raise ValueError(f'Incomplete lookup at node {i}')
+        for dest in range(2):
+            for right in range(2):
+                a=table[dest][right]
+                idx={'constant_0':0,'dropoff_hub':dest,'int(2*x>1)':right}[sel]
+                if (not isinstance(a,list) or len(a)!=3 or any(type(c) is not int for c in a)
+                        or a!=actions[idx] or a[0] not in (1,2)):
+                    raise ValueError(f'Conflicting selector or vehicle at node {i}')
+        a=table[int(hub[i])][int(2*x[i]>G)]
+        if i==1:
+            if v.get('applied_action',a)!=a:raise ValueError('Root action differs from the applied action')
+            ranks=tuple(a[1:])
+        elif a[1:]!=[1,2]:
+            raise ValueError(f'Pickup and delivery ranks violate precedence at node {i}')
+        cars[i-1]=a[0]
+    return cars,ranks
+
+
 def verify_taxi(case,res):
     import base64,zlib
     from fractions import Fraction as Q
     import numpy as np
     if res.get('instance_id',case['instance_id'])!=case['instance_id']:raise ValueError('wrong instance')
     pars,V,_,_,root=taxi_values(case);N,end,G,hub,x,left=pars;v=res.get('variables',res)
-    if v['encoding']!='breadth_first_vehicle_ids' or list(v['later_pickup_delivery_ranks'])!=[1,2]:raise ValueError('incorrect physical policy encoding')
-    cars=np.frombuffer(zlib.decompress(base64.b64decode(v['vehicle'],validate=True)),dtype=np.uint8)
+    if isinstance(v.get('encoding'),dict):
+        cars,ranks=_lookup_actions(case,v,end,G,hub,x)
+    else:
+        if v.get('encoding')!='breadth_first_vehicle_ids':raise ValueError('Expected vehicle IDs or a complete physical action lookup')
+        if list(v['later_pickup_delivery_ranks'])!=[1,2]:raise ValueError('Pickup and delivery ranks must be [1,2] at later calls')
+        cars=np.frombuffer(zlib.decompress(base64.b64decode(v['vehicle'],validate=True)),dtype=np.uint8)
+        ranks=(v['root_pickup_rank'],v['root_delivery_rank'])
     if len(cars)!=end-1 or not np.all((cars==1)|(cars==2)):raise ValueError('incorrect vehicle at an observed call')
-    ranks=(v['root_pickup_rank'],v['root_delivery_rank'])
     if ranks not in ((1,2),(3,4)):raise ValueError('unit-capacity or pickup precedence violation')
     # Whole-policy simulation retains individual taxi identities, unlike the
     # Bellman bound, which uses only occupied hubs. Every internal route has
@@ -79,9 +118,12 @@ def check(instance_path, solution_path):
             raise RuntimeError("Use the checker with assertions enabled")
         instance,solution=Path(instance_path),Path(solution_path)
         data,size=read_document(instance)
-        result,_=read_document(solution,integer_output=True)
+        named = (isinstance(res.get('encoding'),dict) and res['encoding'].get('position')=='km'
+                 and res.get('scope')=='full_history_tree')
+        result,_=read_document(solution,integer_output=not named)
         checks=[]
         cost=verify(data,result,size,checks)
+        if isinstance(cost,dict):return cost
         if cost is not None:
             actual,bound=cost
             return dict(passed=True,feasibility_passed=True,optimality_passed=actual==bound,

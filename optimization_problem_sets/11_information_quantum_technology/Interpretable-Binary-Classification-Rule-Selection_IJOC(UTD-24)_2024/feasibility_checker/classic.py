@@ -102,9 +102,21 @@ def _patch_ordered_vector_alignment():
     field_alignment.align_variable_values = aligned
     field_alignment._ordered_vector_patch = True
 
+def _checked_details(report):
+    if not report.get('objective_checked'):
+        return {}
+    result = dict(feasibility_passed=report['feasibility_passed'],
+                  objective_recomputed=report['objective_recomputed'])
+    if report.get('reported_objective_verified') is False:
+        result.update(claim_verified=False, objective_verified=False,
+                      reason=report['reason'], category='incorrect_objective')
+    if not result['feasibility_passed']:
+        result.update(category='constraint_violation')
+        result.setdefault('reason', 'Decision violates model constraints; see residuals in details')
+    return result
+
+
 def _normalize_feature_submission(data, candidate):
-    pass
-    pass
     fields = [key for key in ('rule_selection', 'decision_values', 'variables') if key in candidate]
     if not fields:
         return candidate
@@ -112,13 +124,14 @@ def _normalize_feature_submission(data, candidate):
         raise ProtocolError('Supply one classifier decision representation.', category='format_error')
     objective = candidate.get('objective_value', candidate.get('objective'))
     try:
-        _number(objective, 'objective_value')
+        if 'objective_value' in candidate or 'objective' in candidate:
+            _number(objective, 'objective_value')
         if 'objective' in candidate and 'objective_value' in candidate:
             if _number(candidate['objective'], 'objective') != objective:
                 raise ProtocolError('Conflicting classifier objectives.', category='format_error')
         if fields[0] != 'rule_selection':
             named = _named_values(candidate[fields[0]], fields[0])
-            return {'decision_values': named, 'objective_value': objective}
+            return dict(decision_values=named, **({'objective_value': objective} if objective is not None else {}))
         policy = candidate['rule_selection']
         if not isinstance(policy, dict) or set(policy) != {'literal_indices', 'predicted', 'clause_truth'}:
             raise ProtocolError('Incomplete rule-selection assignment.', category='format_error')
@@ -191,6 +204,23 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     import generic_checks as generic
     if data.get('feature_selection_universe') and (not ctx['name_map']):
         candidate = _normalize_feature_submission(data, candidate)
+    adjusted = False
+    if (data.get('feature_selection_universe') and not ctx['name_map'] and not strict_names
+            and 'decision_values' in candidate and 'y_hat_0' in candidate['decision_values']):
+        # Accept zero-based observation arrays only as a whole. Feature IDs in J
+        # are independent of the observation ordinals and must not be shifted.
+        named = candidate['decision_values']
+        n = data['observations']
+        labels = {f'y_hat_{i}': f'y_hat_{i+1}' for i in range(n)}
+        labels.update({f't_{i}_{k}': f't_{i+1}_{k}' for i in range(n) for k in data['K']})
+        features = {f's_{k}_{j}' for j in data['J'] for k in data['K']}
+        if named.keys() != features | labels.keys():
+            raise ProtocolError('Incomplete or mixed zero-based observation indices')
+        candidate = dict(candidate, decision_values={labels.get(k, k): v for k, v in named.items()})
+        adjusted = True
+        ctx.setdefault('alignment_events', []).append(dict(
+            source='decision_values', variable_count=len(named), renamed_count=len(labels),
+            source_format='zero_based_observations', index_offset=1, families=['t', 'y_hat']))
     ctx['candidate'] = candidate
     os.chdir(scratch)
     os.environ.pop('REPAIR_MIPSTART_PATH', None)
@@ -222,7 +252,7 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     if data.get('feature_selection_universe') and (not ctx['name_map']) and ('rule_selection' in candidate or 'decision_values' in candidate):
         report = _feature_submission_report(data, candidate, report)
     complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment_report(ctx), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=dict(alignment_report(ctx), index_offsets_applied=adjusted), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report, **_checked_details(report))
 
 class CanonicalizationError(ValueError):
     """A result cannot be unambiguously represented as a submission."""

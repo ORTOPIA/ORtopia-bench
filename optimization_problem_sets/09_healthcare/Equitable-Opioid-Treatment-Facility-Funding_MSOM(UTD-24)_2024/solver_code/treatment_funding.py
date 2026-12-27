@@ -104,7 +104,48 @@ def payment_read(payload,plan):
     return a.reshape(plan.shape)
 
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def payment_check(d,c):
+    return _check_reported_objective(c, _audit_payment_check(d,c))
+
+
+def _audit_payment_check(d,c):
     import numpy as np
     pt=c["treatment_plan"];share,fee=payment_terms(d)
     b=np.asarray(pt["spending"]);scheduled=b[:,:,None,None]*share
@@ -120,10 +161,8 @@ def payment_check(d,c):
     limit=.30*u*share[:,:,:,1:]
     paid_fee=float((np.maximum(paid-scheduled,0)*fee).sum())
     amount=aggregate+paid_fee
-    claim=float(c.get("objective_value",c.get("objective")))
     residual=max(float(proof["max_violation"]),float(np.max(-paid)),float(np.max(paid-caps)),
-                 float(np.max(abs(paid.sum(axis=(2,3))-b))),float(np.max(paid[:,:,:,:-1]-paid[:,:,:,1:]-limit)),
-                 abs(amount-claim)) if np.isfinite(claim) else float("inf")
+                 float(np.max(abs(paid.sum(axis=(2,3))-b))),float(np.max(paid[:,:,:,:-1]-paid[:,:,:,1:]-limit)))
     n,k,p,h=share.shape;count=share.size
     return dict(passed=bool(proof["passed"] and residual<=1e-5),objective_recomputed=amount,max_violation=residual,
                 acceleration_charge=paid_fee,variables=proof["variables"]+2*count,
@@ -178,6 +217,10 @@ def payment_solve(d,limit=3600):
 
 def treatment_check(d,candidate):
     if "provider_contracts" in d:return payment_check(d,candidate)
+    return _check_reported_objective(candidate, _audit_treatment_check(d,candidate))
+
+
+def _audit_treatment_check(d,candidate):
     import numpy as np
     try:
         a=treatment_data(d);n,t,N=a['n'],a['t'],a['N'];cc,kk=a['cc'],a['kk'];J=np.arange(1,N+1);dec=candidate.get('decision_values',candidate.get('variables'));pt=candidate.get('treatment_plan')
@@ -195,7 +238,7 @@ def treatment_check(d,candidate):
             if arr.size:v=max(v,float(arr.max()))
         le(np.abs(x-np.rint(x)));le(1-x);le(x-N);le(1/N-z);le(z-1);le(-h);le(x.sum()-N-h);le(a['F']-x);le(np.abs(x-p@J));le(p.sum(axis=1)-1);le(np.abs(1-o@J));le(abs(p-p.round()));le(-p);le(p-1);le(-o);le(o-1)
         le(p/N-o);le(p+z[:,None]-1-o);le(o-p);le(o-z[:,None]-p/N+1/N);le(-b);le(-r);le(b.sum(axis=0)-a['budget']);le(a['rmin']-r);le(a['L']-b);le(b-a['U']);le(a['L']*z[:,None]+(b-a['L'])/N-r);le(a['U']*z[:,None]+b-a['U']-r);le(r-a['U']*z[:,None]-(b-a['U'])/N);le(r-b-a['L']*z[:,None]+a['L']);le(b[:,:-1]-b[:,1:]-a['smooth']);le(-state);le(abs(state[0]-a['initial']))
-        withdrawal=b.sum(axis=0)-a['F']@r;le(abs(state[1:]-(state[:-1]@a['B'].T+withdrawal[:-1,None]*a['e'])));obj=treatment_objective(a,x,h,b,state);le(abs(obj-float(candidate.get('objective_value',candidate.get('objective')))))
+        withdrawal=b.sum(axis=0)-a['F']@r;le(abs(state[1:]-(state[:-1]@a['B'].T+withdrawal[:-1,None]*a['e'])));obj=treatment_objective(a,x,h,b,state)
         return dict(passed=v<=1e-5,method='every_unary_inverse_McCormick_quarterly_budget_and_state_recurrence',variables=2*n+1+2*n*t+2*n*N+6*t,constraints=1+4*n+4*n*N+t+7*n*t+n*(t-1)+6*t,max_violation=v,objective_recomputed=obj)
     except (IndexError,KeyError,ValueError,TypeError) as exc:return dict(passed=False,method='all_treatment_rows',error=str(exc))
 

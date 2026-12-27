@@ -92,7 +92,48 @@ def dispatch_choice(packed):
     for p in range(H):kk[p]=policy[p,prev];prev=int(kk[p])//2
     return selected,kk,int(best)
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def dispatch_check(data,sol):
+    return _check_reported_objective(sol, _audit_dispatch_check(data,sol))
+
+
+def _audit_dispatch_check(data,sol):
     import numpy as np
     packed=dispatch_grid(data);ids,K,H,routes,clock,occupied,cost=packed;v=sol.get('decision_values',sol.get('variables'));out=sol.get('dispatch_decisions');R=len(routes);bad={};peak=0.
     def test(k,e):
@@ -114,7 +155,7 @@ def dispatch_check(data,sol):
             for val in (kx,kz):
                 if len(val)!=H or not np.issubdtype(val.dtype,np.integer) or val.min()<0 or val.max()>K:raise ValueError('Invalid driver count')
             objective=float(cost[np.arange(H),kx].sum())
-        objective+=sum(routes[j][1] for j in selected);test('fleet',max(0.,len(selected)-K+occupied[0]));served=[v for j in selected for v in routes[j][0]];test('customer_coverage',[served.count(v)-1 for v in ids]);busy=dispatch_from_routes(packed,selected,data);test('current_reservation',np.maximum(busy-kz,0));test('shared_current_future_driver_capacity',np.maximum(kx+np.r_[0,kx[:-1]//2]+kz+occupied[1:]-K,0));test('objective',objective-float(sol.get('objective_value',sol.get('objective'))))
+        objective+=sum(routes[j][1] for j in selected);test('fleet',max(0.,len(selected)-K+occupied[0]));served=[v for j in selected for v in routes[j][0]];test('customer_coverage',[served.count(v)-1 for v in ids]);busy=dispatch_from_routes(packed,selected,data);test('current_reservation',np.maximum(busy-kz,0));test('shared_current_future_driver_capacity',np.maximum(kx+np.r_[0,kx[:-1]//2]+kz+occupied[1:]-K,0))
         return dict(passed=peak<=1e-5,method='complete_source_route_family_and_all_time_indexed_driver_occupancy_rows',variables=R+2*H*(K+1),constraints=4*H+len(ids)+1,objective_recomputed=objective,max_violation=peak,violations=bad)
     except (KeyError,ValueError,IndexError,TypeError) as exc:return dict(passed=False,method='complete_source_route_family_and_all_time_indexed_driver_occupancy_rows',error=str(exc))
 

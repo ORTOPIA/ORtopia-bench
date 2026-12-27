@@ -51,7 +51,48 @@ def parcel_cycle_vectors(data,policy):
     if np.max(ans)>3:raise ValueError('Nonexistent shared route or personal deadline violation')
     return ans,ded
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def parcel_cycle_check(data,result):
+    return _check_reported_objective(result, _audit_parcel_cycle_check(data,result))
+
+
+def _audit_parcel_cycle_check(data,result):
     import json,zlib,numpy as np
     try:
         if 'ring_route_plan' not in result and any(k in result for k in ('variables','decision_values')):result=parcel_named_plan(data,result)
@@ -74,8 +115,6 @@ def parcel_cycle_check(data,result):
             fixed=data['dedicated_fixed_fee'];half=(int(base[ded])-int(savings[ded])-fixed)/2
             if half<=0:raise ValueError('Invalid dedicated route cost')
             amt+=int(half+half+fixed)
-        obj=result.get('objective_value',result.get('objective'))
-        if type(obj) not in (float,int) or not np.isfinite(obj) or abs(obj-amt)>1e-5:raise ValueError('Reported objective differs from original route costs')
         return dict(passed=True,method='complete parcel coverage, driver finish times, all five route-master groups and original physical costs',
                     variables=5*n,constraints=3*n+2,nonredundant_order_and_shared_vehicle_rows=2*n,
                     direct_route_choices=5*n,objective_recomputed=amt,max_constraint_residual=0,certified_global_lowest_cost=int(base.sum(dtype=np.int64))-int(np.max(savings)))

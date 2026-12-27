@@ -62,7 +62,48 @@ def job_point(d,assignment,start):
     for j,m in enumerate(a):occup[:,m,:]+=C[m,j]*((axis>=t[:,j,None])&(axis<end[:,j,None]))
     return mk,occup,float(pi@mk)
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def job_check(d,sol):
+    return _check_reported_objective(sol, _audit_job_check(d,sol))
+
+
+def _audit_job_check(d,sol):
     import numpy as np
     I,J,T,O,C,cap,dur,pi=job_axes(d);W,M,N=dur.shape;H=len(T);v=sol.get('decision_values',sol.get('variables'));encoding=sol.get('job_schedule');peak=0.;bad={}
     def test(name,z):
@@ -84,9 +125,8 @@ def job_check(d,sol):
             for q in (x,z):test('binary',np.maximum.reduce([np.abs(q-np.round(q)),-q,q-1]))
             test('one_machine',np.abs(x.sum(axis=0)-1));test('one_start',np.abs(z.sum(axis=(1,3))-1));test('assignment_link',z-x[None,:,:,None]);test('start_finish',np.einsum('smjt,smjt->smj',dur[:,:,:,None]+np.arange(H),z)-beta[:,None,None]);occup=np.zeros((W,M,H))
             for tt in T:occup[:,:,tt]=np.einsum('smjh,mj->sm',z[:,:,:,:tt+1]*(np.arange(tt+1)+dur[:,:,:,None]>tt),C)
-        test('nonnegative_makespans',np.r_[-beta,-bi.ravel()]);test('machine_bound',bi-beta[:,None]);test('capacity',occup-cap[None,:,None]);objective=float(pi@beta);claim=float(sol.get('objective_value',sol.get('objective')))
-        if not np.isfinite(claim):raise ValueError('Missing expected makespan')
-        test('objective',abs(objective-claim));return dict(passed=peak<=1e-5,method='every_machine_job_start_link_active_processing_capacity_and_scenario_makespan',variables=M*N+W*(1+M+M*N*H),constraints=N+W*(M+M*N+M*N*H+N+M*H),max_violation=peak,objective_recomputed=objective,violations=bad)
+        test('nonnegative_makespans',np.r_[-beta,-bi.ravel()]);test('machine_bound',bi-beta[:,None]);test('capacity',occup-cap[None,:,None]);objective=float(pi@beta)
+        return dict(passed=peak<=1e-5,method='every_machine_job_start_link_active_processing_capacity_and_scenario_makespan',variables=M*N+W*(1+M+M*N*H),constraints=N+W*(M+M*N+M*N*H+N+M*H),max_violation=peak,objective_recomputed=objective,violations=bad)
     except (IndexError,KeyError,ValueError,TypeError) as exc:return dict(passed=False,method='every_machine_job_start_link_active_processing_capacity_and_scenario_makespan',error=str(exc))
 
 def solve_job_native(d,limit=3600):

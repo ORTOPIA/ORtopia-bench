@@ -521,6 +521,66 @@ def check_pair(instance,solution_file):
     digest=hashlib.sha256(raw).hexdigest()
     fields(solution,{'instance_id':data['instance_id'],'tier':data['tier'],'input_sha256':digest},'solution identity')
     if data.get('source_family')=='two_stage_line_origin_destination':return verify_line(data,solution)
+    if type(solution.get('objective')) in (int, Decimal) and 'apply_current_routes' in solution:
+        return check_routes(Case(data),solution)
     actual,lower=verify_case(Case(data),solution,checks)
     return dict(passed=True,feasibility_passed=True,optimality_passed=actual==lower,
                 objective=float(actual),objective_exact=str(actual),instance_id=data['instance_id'],checks=checks)
+
+
+def check_routes(case, solution):
+    # The objective may be a numeric report instead of a formula label.
+    # Read each actual pickup/delivery ordering and rebuild all capacities,
+    # clocks, conditional fleet costs and scenario weights from the input.
+    def plans(states, routes, action, request, stage):
+        ids = {j:record['stop_ids'] for j,record in routes.items()}
+        result = dispatch(case,states,ids,action,request,stage)
+        for j,plan in result.items():
+            fields(routes[j], {'S':plan['sequence_rows'], 'L':plan['L'],
+                               'T':plan['T'], 'cost':plan['cost']}, 'route '+j)
+        return result
+    action = solution['apply_current_action']
+    first = plans(case.initial,solution['apply_current_routes'],action,case.current,'current')
+    states = {j:case.advance(plan,action[0])[0] for j,plan in first.items()}
+    policy = solution['contingent_future_policy']
+    require(type(policy) is list and len(policy)==case.h, 'Missing or extra future branch')
+    expected = Q(0)
+    for h,(request,weight,row) in enumerate(zip(case.future,case.weights,policy),1):
+        require(type(row['h']) is int and row['h']==h, 'Wrong scenario index')
+        stage = plans(states,row['routes'],row['action'],request,'future')
+        total = sum(plan['cost'] for plan in stage.values())
+        require(type(row['probability']) in (int,Decimal) and float(row['probability']) == float(weight),
+                'Wrong empirical branch probability')
+        same(row['Q'],total,'terminal cost')
+        expected += weight*total
+    baseline = sum(case.baseline.values())
+    actual = expected-baseline
+    # Independent lower bound across all first actions and all ordered
+    # insertions in every continuation. The DP preserves the old route.
+    values = {}
+    for key,extension in moves(case.old,case.current):
+        observed,untouched = {},{}
+        for j in case.vehicles:
+            route = extension if int(j)==key[0] else case.old[j]
+            prediction = case.predict(case.initial[j],route,'current')
+            observed[j],later = case.advance(prediction,key[0])
+            untouched[j] = later['cost']
+        minima = [min(case.minimum_merge_cost(observed[j],request)
+                      +sum(c for k,c in untouched.items() if k!=j) for j in case.vehicles)
+                  for request in case.future]
+        values[key] = sum(w*x for w,x in zip(case.weights,minima))-baseline
+    lower = min(values.values())
+    require(actual >= values[tuple(action)], 'Route score below branch minimum')
+    matches = all(type(solution[field]) in (int,Decimal) and float(solution[field])==float(actual)
+                  for field in ('objective','objective_value') if field in solution)
+    certificate = solution.get('certificate',{})
+    if 'objective_exact' in certificate:
+        matches = matches and Q(certificate['objective_exact'])==actual
+    optimal = actual==lower
+    status = solution.get('status')
+    accepted = matches and (status=='feasible' or (status=='optimal' and optimal))
+    return dict(passed=accepted, feasibility_passed=True, objective_verified=matches,
+                objective_exact=str(actual), objective=float(actual), optimality_passed=optimal,
+                minimum_cost=str(lower), branches_checked=case.h, initial_actions_checked=len(values),
+                verification_scope='Submitted routes and independently minimized dispatch objective',
+                reason='' if accepted else 'Incorrect dispatch cost or unsupported optimality claim')

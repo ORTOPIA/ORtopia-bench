@@ -92,7 +92,48 @@ def response_block(a,move,staff,levels,incoming=None):
     y=np.column_stack([prev,1-move]);u1=levels[idx,prev,move,0];u2=levels[idx,prev,move,1];pair=y.prod(1)
     return np.column_stack([np.ones(n),1-staff,staff,u1,u2,pair,pair*u2,y,y*u1[:,None],y*u2[:,None],y*((1-staff)*u1)[:,None],y*u2[:,None]])
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def response_check(d,candidate):
+    return _check_reported_objective(candidate, _audit_response_check(d,candidate), tolerance=1e-6)
+
+
+def _audit_response_check(d,candidate):
     import numpy as np
     try:
         a=response_ring_data(d);n=a['n'];raw=candidate.get('decision_values',candidate.get('variables'));pt=candidate.get('response_plan');idx=np.arange(n)
@@ -120,7 +161,7 @@ def response_check(d,candidate):
         for out,one,two in ((mu1,y,u1[:,None]),(mu2,y,u2[:,None]),(w1,g1[:,None],mu1),(tau,pair,u2)):
             le(one+two-1-out);le(out-one);le(out-two)
         le(abs(w2-mu2));le(y.sum(1)-1-pair);le(pair-y[:,0]);le(pair-y[:,1]);le(u1-g1-g2);le(u2-g1-g2);le(u2-u1);le(abs(x-g1-g2));le(abs(np.roll(y[:,0],-1)+y[:,1]-1));le(y-x[:,None]);le(x.sum()-n);le(abs((g1+2*g2).sum()-(n+a['extra'])))
-        obj=float((lm*(y*a['dist']/a['v']+.5*(w1+w2))).sum()/a['rates'].sum());le(abs(obj-float(candidate.get('objective_value',candidate.get('objective')))))
+        obj=float((lm*(y*a['dist']/a['v']+.5*(w1+w2))).sum()/a['rates'].sum())
         return dict(passed=v<=1e-6,method='every_base_workload_queue_product_assignment_fleet_and_reserve_row',objective_recomputed=obj,max_violation=v,variables=17*n,constraints=47*n+2)
     except (IndexError,KeyError,TypeError,ValueError) as exc:return dict(passed=False,method='each_medical_service_base_and_assignment',error=str(exc))
 

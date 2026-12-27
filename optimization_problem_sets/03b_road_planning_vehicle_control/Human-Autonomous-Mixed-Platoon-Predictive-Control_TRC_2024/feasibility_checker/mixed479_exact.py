@@ -13,10 +13,13 @@ def normal_enclosure():
     def atan(x,n):
         return sum((-1)**i*x**(2*i+1)/(2*i+1) for i in range(n))
     pl=16*atan(F(1,5),16)-4*atan(F(1,239),17);pu=16*atan(F(1,5),17)-4*atan(F(1,239),16)
-    lo,hi=F(164484,100000),F(164486,100000)
+    # Tight endpoints are certified by the alternating series below, not
+    # assumed decimal approximations. The two truncations bound opposite sides.
+    lo,hi=F(16448536269514727,10**16),F(16448536269514728,10**16)
     def density(q,n):
         return sum((-1)**i*q**(2*i+1)/(2**i*math.factorial(i)*(2*i+1)) for i in range(n))
-    assert density(lo,21)**2<F(9,20)**2*2*pl and density(hi,20)**2>F(9,20)**2*2*pu
+    if not (density(lo,31)**2<F(9,20)**2*2*pl and density(hi,30)**2>F(9,20)**2*2*pu):
+        raise ArithmeticError('Cannot enclose the Gaussian quantile')
     return lo,hi
 
 def kernel_box(x,p):

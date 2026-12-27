@@ -102,6 +102,83 @@ def _patch_ordered_vector_alignment():
     field_alignment.align_variable_values = aligned
     field_alignment._ordered_vector_patch = True
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
+def _checked_details(report):
+    if not report.get('objective_checked'):
+        return {}
+    result = dict(feasibility_passed=report['feasibility_passed'],
+                  objective_recomputed=report['objective_recomputed'])
+    if report.get('reported_objective_verified') is False:
+        result.update(claim_verified=False, objective_verified=False,
+                      reason=report['reason'], category='incorrect_objective')
+    if not result['feasibility_passed']:
+        result.update(category='constraint_violation')
+        result.setdefault('reason', 'Decision violates model constraints; see residuals in details')
+    return result
+
+
+def _listed_appointments(data, candidate):
+    """Keep index zero distinct from the delay thresholds for appointments 1..I-1."""
+    s = candidate.get('solution')
+    if not isinstance(s, dict) or not any(isinstance(s.get(k), list) for k in ('eta','gamma')):
+        return None
+    if set(candidate) - {'solution', 'objective', 'objective_value', 'status', 'instance_id'}:
+        raise ProtocolError('Conflicting or extraneous appointment decisions')
+    split = set(s) == {'x','y','eta','gamma','eta0','gamma0'}
+    if not split and set(s) != {'x','y','eta','gamma'}:
+        raise ProtocolError('Expected both zero-index values or two complete indexed arrays')
+    def numeric(v):
+        if isinstance(v, list):
+            return all(numeric(item) for item in v)
+        return type(v) in (int,float) and math.isfinite(v)
+    if not all(numeric(v) for v in s.values()):
+        raise ProtocolError('Expected finite numeric appointment decisions')
+    result = dict(x=s['x'], y=s['y'])
+    for family in ('eta','gamma'):
+        values = s[family]
+        if not isinstance(values, list) or len(values) != data['I'] - int(split):
+            raise ProtocolError('Incomplete appointment array: ' + family)
+        rows = [s[family + '0']] + values if split else values
+        result[family] = {str(i): row for i, row in enumerate(rows)}
+    return result
+
+
 def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False, verify_fixed=False):
     start = time.monotonic()
     pr = WORK.parent
@@ -147,7 +224,15 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     except ImportError:
         gp = None
     flow_report = None
-    if data['N'] >= 32 or data.get('appointment_list', {}).get('encoding') == 'individual_duration_classes_v1':
+    compact = _listed_appointments(data, candidate)
+    if compact is not None:
+        # Evaluate all original constraints before comparing the optional score.
+        audit = load_module(solver.with_name('appointment_risk_check.py')).check_canonical
+        proof = audit(data, {'solution': compact})
+        if 'error' in proof:
+            raise ProtocolError(proof['error'])
+        flow_report = _check_reported_objective(candidate, proof)
+    elif data['N'] >= 32 or data.get('appointment_list', {}).get('encoding') == 'individual_duration_classes_v1':
         flow_report = load_module(solver.with_name('appointment_risk_check.py'), 'appointment_risk_check').check_submission(data, candidate, ctx)
         if 'error' in flow_report:
             flow_report['violation'] = flow_report.pop('error')
@@ -169,4 +254,4 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     if not isinstance(report, dict) or type(report.get('passed')) is not bool:
         raise ValueError('The checker must return a boolean feasibility decision')
     complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment_report(ctx), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment_report(ctx), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report, **_checked_details(report))

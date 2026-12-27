@@ -138,7 +138,48 @@ def curb_counts(n,t):
     return dict(variables=3*a+2*(1+2*t),constraints=2*n+1+2*(3+n+a)+(1<<n)-n-1+1+2*(2*t+1))
 
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def curb_check(d,sol):
+    return _check_reported_objective(sol, _audit_curb_check(d,sol))
+
+
+def _audit_curb_check(d,sol):
     import numpy as np
     b=curb_data(d);n,t=b["n"],b["t"];v=sol.get("decision_values");bad=[]
     try:
@@ -164,8 +205,7 @@ def curb_check(d,sol):
                 for name,values in (("w",w[k]),("u",np.maximum(w[k],0))):
                     a=np.array([v[f"{name}[{n+1+k},{j+1}]"] for j in range(t)])
                     if not np.isfinite(a).all() or np.max(abs(a-values))>1e-5:bad.append(name)
-        claimed=float(sol.get("objective_value",sol.get("objective")))
-        if eta.shape!=(2,) or not np.isfinite(eta).all() or not np.isfinite(claimed) or np.max(needed-eta)>1e-5 or abs(eta.sum()-claimed)>1e-5:bad.append("route risk or objective")
+        if eta.shape!=(2,) or not np.isfinite(eta).all() or np.max(needed-eta)>1e-5:bad.append("route risk or objective")
         return dict(passed=not bad,violations=bad,objective_recomputed=float(eta.sum()),**curb_counts(n,t),
              method="Two complete capacity-feasible depot-to-terminal paths imply every subset capacity cut: any truck serving a member must leave the subset, and its deliveries never exceed Q. Each affine loss and positive part is evaluated on the submitted path.")
     except (KeyError,TypeError,ValueError,IndexError) as e:return dict(passed=False,reason=str(e))
@@ -236,6 +276,10 @@ def curb_solve(d,limit=3600):
 
 def risk_check(data,sol):
     if (data.get("risk_grid") or {}).get("law")=="paired-curb-weather-v1":return curb_check(data,sol)
+    return _check_reported_objective(sol, _audit_risk_check(data,sol))
+
+
+def _audit_risk_check(data,sol):
     import numpy as np
     n=data['I'];L=data['L'];T=data['T'];A=risk_arcs(n,L);D=list(range(n+1,n+L+1));v=sol.get('decision_values');result=sol.get('risk_routing_decisions');bad={};peak=0.
     def test(k,e):
@@ -266,7 +310,7 @@ def risk_check(data,sol):
                 for r,k in enumerate(D):
                     sw=np.array([v[f'w[{k},{t+1}]'] for t in range(a,a+len(inter))]);su=np.array([v[f'u[{k},{t+1}]'] for t in range(a,a+len(inter))]);test('affine',sw-w[r]);test('positive_part',su-np.maximum(sw,0))
             totals+=u.sum(axis=1)
-        test('risk_lower_bound',np.maximum(data['rho']*totals/(T+1)-eta,0));test('objective',sum(eta)-float(sol.get('objective_value',sol.get('objective'))))
+        test('risk_lower_bound',np.maximum(data['rho']*totals/(T+1)-eta,0))
         return dict(passed=peak<=1e-5,method='canonical_arcs_all_capacity_cuts_risk_affines_and_positive_parts',objective_recomputed=float(sum(eta)),max_violation=peak,violations=bad,variables=(1+L)*len(A)+L*(1+2*T),constraints=2*n+1+L*(3+n+len(A))+2**n-n-1+L-1+L*(2*T+1))
     except (KeyError,ValueError,TypeError,IndexError) as exc:return dict(passed=False,method='canonical_arcs_all_capacity_cuts_risk_affines_and_positive_parts',error=str(exc))
 def solve_risk_grid(data,time_limit=3600):

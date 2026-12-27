@@ -8,7 +8,12 @@ from pathlib import Path
 import sys
 
 class Unsupported(Exception):
-    pass
+    def __init__(self, message, **details):
+        super().__init__(message)
+        self.details = details
+
+class Infeasible(ValueError):
+    """An identified decision contradicts a mathematical constraint."""
 
 def need(ok, message):
     if not ok:
@@ -32,9 +37,16 @@ def close(x, y):
     return type(y) in (int, float) and math.isfinite(y) and math.isclose(float(x), y, rel_tol=2e-9, abs_tol=2e-9)
 
 def check_fields(v, required, allowed=()):
-    if not required <= v.keys():
-        raise Unsupported("Unrecognized decision schema. Expected " + ", ".join(sorted(required)))
-    support(v.keys() <= (required | set(allowed)), "Extra decision fields require a different policy verifier")
+    missing = sorted(required - v.keys())
+    extra = sorted(v.keys() - (required | set(allowed)))
+    if missing or extra:
+        def describe(fields):
+            return ", ".join(str(k)[:100] for k in fields[:12]) or "none"
+        raise Unsupported(
+            f"Unrecognized policy representation. Missing ({len(missing)}): {describe(missing)}. "
+            f"Unexpected ({len(extra)}): {describe(extra)}.",
+            missing=missing[:30], unexpected=extra[:30], missing_count=len(missing),
+            unexpected_count=len(extra), required=sorted(required), optional=sorted(allowed))
 
 def number(q):
     return {"fraction": str(q), "decimal": float(q)}
@@ -71,10 +83,15 @@ def public_check(instance, solution, row, scratch):
     scope, value, objective = evaluate(d, v, instance, solution, scratch)
     submitted = row.get("reference_evaluation")
     claim = row.get("objective_value")
-    if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-        compare(value, submitted["value"])
-    if objective is not None and claim is not None:
-        need(close(objective, claim), "Incorrect objective value")
+    try:
+        if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
+            compare(value, submitted["value"])
+        if objective is not None and claim is not None:
+            need(close(objective, claim), "Incorrect objective value")
+    except (TypeError, ValueError, ArithmeticError) as exc:
+        return dict(passed=False, feasible=True, state="incorrect_evaluation", check_completed=True,
+                    reason=str(exc), verification_scope=scope, objective_verified=False,
+                    objective_value=objective)
     if value is None and submitted is not None or objective is None and claim is not None:
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
@@ -84,6 +101,43 @@ def public_check(instance, solution, row, scratch):
                 objective_value=objective, evaluation=value)
 
 def evaluate(d, v, instance, solution, scratch):
+    # One observable pair and an idle guard imply row, column and standby
+    # capacity for every epoch, including histories outside the training set.
+    if "dispatch_if_idle_by_epoch" in v or v.get("policy") == "finite_horizon_feedback":
+        support(d["standby_count"] == d["target_buses"] == 1,
+                "This feedback representation requires one standby and one target")
+        support(v.get("pair") == [1, 1] and all(type(i) is int for i in v["pair"]),
+                "Expected the one-based standby and target identifiers")
+        if "dispatch_if_idle_by_epoch" in v:
+            check_fields(v, {"pair", "default_action", "state_coordinate", "dispatch_if_idle_by_epoch"})
+            support(type(v["default_action"]) is int and v["default_action"] == 0 and
+                    v["state_coordinate"] == "deviation_grid", "Unknown default action or grid")
+            rows = v["dispatch_if_idle_by_epoch"]
+            need(isinstance(rows, list) and len(rows) == d["horizon"], "Expected one row per epoch")
+            for t, row in enumerate(rows):
+                need(isinstance(row, list) and all(type(x) is int and abs(x) <= d["grid_radius"]
+                     for x in row) and len(row) == len(set(row)), f"Invalid dispatch grid at epoch {t}")
+        else:
+            check_fields(v, {"policy", "pair", "rule", "load_step", "deviation_step_metres",
+                             "row_ids", "dispatch_rows"})
+            support(v["rule"] == "Dispatch iff standby remaining time is zero and round(deviation_metres/deviation_step_metres) lies in an inclusive interval of dispatch_rows[row_ids[epoch][round(load/load_step)]]. Zero-based indices; ties to even; clamp load index to 0..16.",
+                    "Unsupported observation or idle guard")
+            need(fraction(v["load_step"]) > 0 and fraction(v["deviation_step_metres"]) > 0,
+                 "Nonpositive state grid spacing")
+            rows, ids = v["dispatch_rows"], v["row_ids"]
+            need(isinstance(rows, list) and isinstance(ids, list) and len(ids) == d["horizon"],
+                 "Missing dispatch table or epoch")
+            for i, intervals in enumerate(rows):
+                need(isinstance(intervals, list), f"Expected intervals in row {i}")
+                for bounds in intervals:
+                    need(isinstance(bounds, list) and len(bounds) == 2 and
+                         all(type(x) is int for x in bounds) and bounds[0] <= bounds[1],
+                         f"Invalid inclusive interval in row {i}")
+            for t, row in enumerate(ids):
+                need(isinstance(row, list) and len(row) == 17 and
+                     all(type(i) is int and 0 <= i < len(rows) for i in row),
+                     f"Missing or invalid dispatch lookup at epoch {t}")
+        return "Every epoch and observation: single standby, one target, idle-only substitution", None, None
     import numpy as np
     check_fields(v, {"kind"}, {"fitted_policy", "fitted_policy_sha256", "action_encoding"})
     if v["kind"] == "no_substitution":

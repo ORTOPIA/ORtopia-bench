@@ -6,7 +6,11 @@ def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'P0049-REAL45-R3') != 'P0049-REAL45-R3':
+    # The source data ID and the benchmark folder ID may differ.
+    native_id = json.loads(instance.read_bytes()).get('instance_id')
+    stated = packet.get('instance_id', 'P0049-REAL45-R3')
+    if stated != 'P0049-REAL45-R3' and not (isinstance(native_id, str)
+            and stated == native_id and packet.get('instance_sha256') == __import__('hashlib').sha256(instance.read_bytes()).hexdigest()):
         return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
     decisions = packet.get('decisions')
     if not isinstance(decisions, (list, dict)) or not decisions:
@@ -61,6 +65,11 @@ def audit49(x, d):
     occupied = set(placements[0])
     site_cost = gate_cost = cross_cost = D(0)
     moves = gate_count = exposures = 0
+    # Accept one convention for the whole circuit. Labelled arcs and
+    # transfers include logical IDs. Hops are then fixed by the layout.
+    widths = {len(t) for line in circuit for t in line}
+    require(widths in (set(), {2}, {4}), 'Mixed or unknown gate encodings')
+    labelled = widths == {4}
     for layer, row in enumerate(placements):
         sequence(row, 'Layout length', len(logical))
         for i in row:
@@ -69,7 +78,12 @@ def audit49(x, d):
         require(len(set(row)) == len(logical) and set(row) == occupied, 'Changing occupied set or collision', layer)
         gates = layers[layer]
         for (a, b), arc in zip(gates, sequence(circuit[layer], 'Gate count', len(gates))):
+            if isinstance(arc,list) and len(arc)==4:
+                require(arc[:2] == [a,b], 'Logical endpoints', layer, a, b)
+                arc = arc[2:]
             i, j = sequence(arc, 'Gate endpoints', 2)
+            integer(i,0,n-1,'Gate source')
+            integer(j,0,n-1,'Gate target')
             require((i, j) == (row[a], row[b]) and (i, j) in directed, 'Gate placement', layer, a, b)
             gate_count += 1
             gate_cost += cost[i, j]
@@ -82,6 +96,12 @@ def audit49(x, d):
             links = sequence(movement[layer - 1], 'Transition count', len(logical))
             for q in logical:
                 i, j, hops = sequence(links[q], 'Movement tuple', 3)
+                if labelled:
+                    require(i == q, 'Logical transfer index', layer, q)
+                    i, j = j, hops
+                    integer(i,0,n-1,'Movement source')
+                    integer(j,0,n-1,'Movement target')
+                    hops = dist[i][j]
                 require(i == placements[layer - 1][q] and j == row[q] and (hops == dist[i][j] <= n), 'Logical transfer distance', layer, q)
                 moves += hops
     weight = D(x['lambda'])

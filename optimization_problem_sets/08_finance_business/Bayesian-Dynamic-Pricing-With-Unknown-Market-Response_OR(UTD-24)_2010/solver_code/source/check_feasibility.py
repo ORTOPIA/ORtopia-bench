@@ -501,6 +501,174 @@ def compatible(solution, x, alpha, r, a, b, w, first, checks, limits):
     limits.append('The result certifies a value enclosure and the exported policy gap for this effective single-Gamma law. The price interval refers to the pointwise HJB maximizer. The stochastic checks integrate over the latent rate and do not attest to a sampled trajectory.')
 
 
+def check_residual(cert, alpha, r, shape, b0, end, slope, scale, polys, result):
+    """R = W'/alpha - (shape+1)W/(alpha*b) - 1 - ln W, W=P(t)/scale."""
+    keys(cert, 'objective policy_value_bounds optimal_value_bounds initial_optimal_price_bounds '
+               'loss_upper_bound residual_upper_bound verification')
+    need(shape.denominator == 1 and shape <= 10000, 'Unsupported shape for rational tail bound')
+    tolerance = Q(Decimal(cert['residual_upper_bound']))
+    def deriv(p):
+        return [i*x for i,x in enumerate(p) if i] or [0]
+    for i, p in enumerate(polys):
+        if i:
+            need(sum(p) == polys[i-1][0], 'Discontinuous residual value function')
+        # D = slope*b = d-t. Bound dR/dt using the l1 norm of the
+        # numerator after clearing the positive denominator alpha*S*D²*P.
+        d = 1+slope*b0+i
+        D, D2 = [d,-1], [d*d,-2*d,1]
+        dp = deriv(p)
+        num = [Q(0)]*(2*len(p)+3)
+        for factor, terms in (
+            (-slope, multiply(multiply(deriv(dp), D2), p)),
+            (-(shape+1)*slope, multiply(multiply(dp, D), p)),
+            (-(shape+1)*slope, multiply(p, p)),
+            (-alpha*scale, multiply(dp, D2)),
+        ):
+            for j,v in enumerate(terms):
+                num[j] += factor*v
+        variation = sum(map(abs, num))/(alpha*scale*(d-1)**2*(p[0]-sum(map(abs, p[1:]))))
+        at_zero = -slope*(dp[0]+(shape+1)*p[0]/d)/(alpha*scale)-1
+        err = max(abs(at_zero-v) for v in box(Q(p[0], scale), 'ln')) + variation
+        le(err, tolerance, 'polynomial HJB residual')
+    # With V=r*shape*W/(alpha*b), the HJB expression for purchase probability q is
+    # r*shape/b * [q*(1+ln(W/q)+R)-W]. The bracket is <= |R|, and equals W*R
+    # for this policy. Integrate up to end; the terminal replacement is bounded
+    # by the discounted Gamma survival probability times r*shape/(alpha*end).
+    factor = r*shape/(alpha*b0)
+    center = factor*Q(sum(polys[0]),scale)
+    tail = box(-alpha*(end-b0), 'exp')[1]*Q(b0,end)**int(shape)*r*shape/(alpha*end)
+    error = factor*tolerance+tail
+    need(number(cert['objective']) == center and 0 < center-error <= center+error < factor,
+         'Incorrect objective or inconclusive HJB range')
+    def enclosed(label, low, high):
+        span = cert[label]
+        keys(span, 'lower upper')
+        need(bound(span['lower']) <= low <= high <= bound(span['upper']), 'Unverified '+label)
+    enclosed('policy_value_bounds', center-error, center+error)
+    enclosed('optimal_value_bounds', center-error, center+error)
+    le(2*error, Q(Decimal(cert['loss_upper_bound'])), 'policy loss upper bound')
+    enclosed('initial_optimal_price_bounds', -r*box((center+error)/factor, 'ln')[1],
+             -r*box((center-error)/factor, 'ln')[0])
+    result.update(value=float(center), objective_verified=True, objective_sense='max',
+                  policy_value_bounds=cert['policy_value_bounds'], loss_upper_bound=cert['loss_upper_bound'])
+
+
+def check_polynomial(solution, alpha, r, shape, rate, checks, limits):
+    """Certify a one-unit, exponential-demand feedback without assuming optimality."""
+    import re
+
+    a = solution['actions']
+    keys(a, 'type state sold_out_price in_stock_price initial_price feedback coefficients')
+    need(a['state'] == f'b = first posterior rate = {rate} + cumulative exposure while unsold'
+         and a['in_stock_price'] == f'-{r}*ln(W(b))' and a['sold_out_price'] == '+Infinity',
+         'Unknown belief coordinate or pricing rule')
+    fmt = (r'For (\d+) <= b < (\d+) use i=floor\((\d+)\*\(b-(\d+)\)\), t=(\d+)\+i-(\d+)\*b\. '
+           r'W=sum_j coefficients\[i\]\[j\]\*t\^j/10\^(\d+), j starts at 0\. Otherwise W=(\d+(?:\.\d+)?)\.')
+    match = re.fullmatch(fmt, a['feedback'], re.ASCII)
+    need(match, 'Unknown piecewise-polynomial feedback grammar')
+    b0, end, slope, offset, intercept, width, places = map(int, match.groups()[:-1])
+    rows = a['coefficients']
+    need(b0 == offset == rate < end and slope == width > 0 and intercept == 1+slope*b0
+         and 0 <= places <= 512 and 0 < Q(match[8]) <= 1 and type(rows) is list
+         and len(rows) == (end-b0)*slope, 'Incomplete or inconsistent price intervals')
+    scale = 10**places
+    polys = []
+    for row in rows:
+        need(type(row) is list and 1 <= len(row) <= 128 and
+             all(type(c) is str and re.fullmatch(r'-?[0-9]+', c) for c in row),
+             'Expected signed integer coefficients')
+        p = list(map(int, row))
+        radius = sum(map(abs, p[1:]))
+        need(p[0] > radius and p[0]+radius <= scale,
+             'Polynomial enclosure does not prove probabilities in (0,1]')
+        polys.append(p)
+    w0 = Q(sum(polys[0]), scale)
+    lo, hi = box(w0, 'ln')
+    need(-r*hi <= number(a['initial_price']) <= -r*lo, 'Initial price disagrees with feedback')
+    checks.append(dict(check='bounded nonanticipative feedback on every unsold belief and stockout',
+                       polynomial_pieces=len(rows)))
+    result = dict(feasibility_passed=True, objective_verified=False, optimality_passed=None)
+    try:
+        check_residual(solution['certificates'], alpha, r, shape, b0, end, slope, scale, polys, result)
+    except (ValueError, TypeError, IndexError, KeyError, ArithmeticError) as exc:
+        result.update(passed=False, reason=str(exc), category='certificate_error')
+        limits.append('Admissibility verified separately from the submitted bounds.')
+    return result
+
+
+def verify_quotes(solution, stock, alpha, r, shape, rate, checks, limits):
+    """Verify all submitted stock prices, enclosing Bayesian revenue by monotonicity."""
+    from functools import lru_cache
+    actions, cert = solution['actions'], solution['certificates']
+    need(solution['status'] in ('feasible','candidate','optimal'), 'Unknown stock policy status')
+    need(len(actions)==stock and stock>0, 'Expected one price per positive stock level')
+    if type(actions[0]) is dict:
+        by_stock = {}
+        for row in actions:
+            keys(row, 'x price')
+            x = integer(row['x'])
+            need(1<=x<=stock and x not in by_stock, 'Duplicate or invalid stock coordinate')
+            by_stock[x] = number(row['price'])
+        prices = [by_stock[x] for x in range(1,stock+1)]
+    else:
+        need(isinstance(cert,dict) and cert.get('policy') ==
+             'actions[x-1] for x remaining units, independent of exposure; +infinity at x=0',
+             'Specify positive-stock price order and the zero-stock convention')
+        prices = actions
+    need(all(type(p) in (int,Q) and 0<=p<=64*r for p in prices), 'Unsupported price for the exponential enclosure')
+    checks.append(dict(check='measurable stationary price at every positive inventory, stopping at stockout',
+                       prices_checked=stock, price_order='ascending remaining stock'))
+    # Conditional on lambda, time to the next purchase has rate lambda*exp(-p/r).
+    # For p>=0, W_x=(W_{x-1}+p)*a/(1+a), a=lambda*exp(-p/r)/alpha is
+    # increasing in lambda, and total undiscounted receipts bound the tails.
+    band = Q(1,2**24)
+    tail = 1/(shape*band**2)
+    need(tail<1, 'Prior too diffuse for this enclosure')
+    norm = shape/(rate*alpha)
+    low, high = norm*(1-band), norm*(1+band)
+    S, grid = 10**36, 10000
+
+    @lru_cache(maxsize=150000)
+    def exp_grid(j):
+        # j/grid is terminating. Round the correctly rounded decimal exponential
+        # outwards once in each direction, then perform only integer arithmetic.
+        with localcontext() as ctx:
+            ctx.prec = 64
+            e = (Decimal(-j)/grid).exp()
+            x,y = Q(e.next_minus())*S,Q(e.next_plus())*S
+        return x.numerator//x.denominator, -(-y.numerator//y.denominator)
+
+    lo=hi=cap=0
+    for p in prices:
+        n,d = p.numerator,p.denominator
+        # For t=p/r-j/grid in [0,1/grid), 1-t <= exp(-t) <= 1/(1+t).
+        den=d*r.numerator
+        j,rem=divmod(n*r.denominator*grid,den)
+        denom=den*grid
+        el,eh=exp_grid(j)
+        el=el*(denom-rem)//denom
+        eh=-(-eh*denom//(denom+rem))
+        pl,ph=n*S//d,-(-n*S//d)
+        a,b=low.numerator*el,high.numerator*eh
+        lo=(lo+pl)*a//(low.denominator*S+a)
+        hi=-(-(hi+ph)*b//(high.denominator*S+b))
+        cap+=ph
+    lower=(1-tail)*Q(lo,S)
+    upper=Q(hi,S)+tail*Q(cap,S)
+    checks.append(dict(check='fixed-policy discounted purchase recursion with Gamma variance tail bound',
+                       excluded_mass_upper=str(tail), price_rounding='outward intervals only'))
+    # A verified interval is not evidence for a tighter score, loss or price claim.
+    has_claim = (solution['status']=='optimal' or set(cert)-{'policy'} or
+                 any(k in solution for k in ('objective_value','best_bound','solved_status')))
+    report = dict(passed=not has_claim, feasibility_passed=True, objective_sense='max',
+                  verified_objective_interval=[str(lower),str(upper)], objective_verified=None,
+                  optimality_passed=None, check_completed=True)
+    if has_claim:
+        report.update(claim_verified=False, reason='Stock prices verified; submitted certificate precision not established')
+    limits.append('The enclosure certifies this policy only, not the submitted optimality or precision claims.')
+    return report
+
+
 def verify(doc, solution, case_id, checks, limits):
     receipt_fields = {'solver_metadata','input_sha256','algorithm','validation','objective_value',
                       'best_bound','solved_status','scope','configured_time_limit_seconds',
@@ -555,8 +723,14 @@ def verify(doc, solution, case_id, checks, limits):
         need(c['reason'] == 'The initial stockout time is zero.' and bound(c['objective_lower_bound']) == bound(c['objective_upper_bound']) == 0, 'incorrect empty-horizon certificate')
         checks.append({'check': 'initial depletion stops the objective integral', 'stockout_time': 0, 'value': 0, 'price': '+infinity'})
         return
+    if isinstance(solution.get('actions'),list) and doc.get('metadata',{}).get('policy_coordinates') == 'independent quote for each remaining physical stock':
+        return verify_quotes(solution,x,alpha,r,a[first],b[first],checks,limits)
+    need(isinstance(solution.get('actions'),dict), 'Expected a structured price policy')
     if solution.get('actions',{}).get('type')=='stock_indexed_stationary_price':
         return check_stock(solution,x,alpha,r,a[first],b[first],checks,limits)
+    if (x == 1 and first == 0 and solution['status'] == 'feasible' and
+            solution['actions'].get('type') == 'piecewise_polynomial_purchase_probability'):
+        return check_polynomial(solution, alpha, r, a[first], b[first], checks, limits)
     compatible(solution, x, alpha, r, a, b, w, first, checks, limits)
 
 
@@ -574,6 +748,13 @@ def main():
         need(type(case_id) is str and bool(case_id), 'missing string instance identifier')
         report['instance_id'] = case_id
         submitted = read(args.solution)
+        if submitted.get('schema_version') == 'benchmark.template.v1':
+            import hashlib
+            need(set(submitted) <= {'schema_version','problem_id','instance_sha256','decisions','instructions'}
+                 and submitted['problem_id'] == 'P0491'
+                 and submitted['instance_sha256'] == hashlib.sha256(args.instance.read_bytes()).hexdigest(),
+                 'Invalid benchmark wrapper')
+            submitted = submitted['decisions']
         if 'input_sha256' in submitted:
             import hashlib
             need(submitted['input_sha256'] == hashlib.sha256(args.instance.read_bytes()).hexdigest(),
@@ -581,7 +762,7 @@ def main():
         fields = verify(doc, submitted, case_id, report['checks'], report['limitations'])
         if fields:
             report.update(fields)
-        report['passed'] = True
+        report['passed'] = (fields or {}).get('passed', True)
     except Exception as exc:
         report['checks'].append({'check': 'verification failure', 'error_type': type(exc).__name__, 'error': str(exc)})
         report['reason'] = str(exc)

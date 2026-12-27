@@ -61,6 +61,65 @@ def check(pid, instance, solution, scratch):
         return dict(passed=False,problem_id=pid,error=f"{type(exc).__name__}: {exc}")
 
 
+def check_explicit_reflection(v, p, g, full, pos, diag, P):
+    """Verify explicit path equations against the workload map, including its lift."""
+    a = p["derived"]
+    n = len(g)
+    def numeric(x, y):
+        if isinstance(y, list):
+            return isinstance(x, list) and len(x) == len(y) and all(
+                numeric(i, j) for i, j in zip(x, y))
+        return type(x) in (float, int) and F(str(x)) == F(str(y))
+
+    law = a["workload_brownian_law"]
+    need(numeric(v["reduced_G"], g) and numeric(v["initial_control"], [0]*n)
+         and numeric(law["initial"], [0]*n), "Incorrect reflection matrix or initial condition")
+    common = {"policy", "reduced_G", "filtration", "initial_control"}
+    if n == 1 and "reduced_control" in v:
+        need(set(v) == common | {"barrier", "reduced_control", "retained_idle_server",
+             "full_control_per_unit_U", "buffer_per_unit_workload"}, "Unexpected scalar reflection fields")
+        need(v["filtration"] == "completed natural filtration of the workload Brownian motion xi"
+             and numeric(v["barrier"], [0]) and P == [[0]], "Incorrect reflection barrier or information")
+        need(v["reduced_control"] == f"U(t) = max(0, -min_{{0<=s<=t}} xi(s)) / {diag[0]}",
+             "Incorrect scalar running supremum")
+        need(numeric(v["retained_idle_server"], pos[0]) and
+             numeric(v["full_control_per_unit_U"], [int(i == pos[0]) for i in range(1,len(full[0])+1)]),
+             "Incorrect full-control lift")
+        buf = v["buffer_per_unit_workload"]
+        def dot(row):
+            return sum(F(str(x))*F(str(y)) for x, y in zip(row, buf, strict=True))
+        need(isinstance(buf, list) and all(type(x) in (int,float) and x >= 0 for x in buf)
+             and dot(a["M"][0]) == 1 and dot(p["cost"]["class_holding_rates"]) == F(str(a["kappa"][0])),
+             "Allocation fails workload or holding cost identity")
+        return
+    fields = {"driver", "control_equations", "workload", "retained_full_columns_1_based",
+              "full_control_from_reduced_1_based_zero_means_unused"}
+    need(set(v)-{"optimality"} == common | fields, "Unexpected multidimensional reflection fields")
+    need(v["filtration"] == "augmented natural filtration of xi"
+         and v["workload"] == "W(t) = xi(t) + reduced_G U(t)"
+         and isinstance(v["driver"], dict) and v["driver"].keys() == law.keys()
+         and all(numeric(v["driver"][k], law[k]) for k in law), "Incorrect driving process or information")
+    # For unit diagonal and triangular dependence the controls are uniquely
+    # defined by induction, coinciding exactly with the least fixed point.
+    equations = []
+    for i, row in enumerate(P):
+        need(diag[i] == 1 and not any(row[i:]), "Explicit rule requires triangular unit-diagonal reflection")
+        body = f"-xi{i+1}(s)"
+        for j, x in enumerate(row[:i]):
+            if x:
+                label = str(float(x))
+                need(F(label) == x, "Reflection coefficient has no exact decimal rendering")
+                body += f" + {label}*U{j+1}(s)"
+        equations.append(f"U{i+1}(t) = max(0, sup_{{0<=s<=t}} ({body}))")
+    need(v["control_equations"] == equations, "Regulator equations do not match the reflection matrix")
+    inverse = [0]*len(full[0])
+    for j, k in enumerate(pos, 1):
+        inverse[k-1] = j
+    need(numeric(v["retained_full_columns_1_based"], pos) and
+         numeric(v["full_control_from_reduced_1_based_zero_means_unused"], inverse),
+         "Incorrect reduced-to-full position map")
+
+
 def evaluate(d,v):
     from independent import control_matrices, pair, pairs, LIFT, LEAST
     p = d["base_instance"]["parameters"]
@@ -74,8 +133,11 @@ def evaluate(d,v):
     expected = dict(kind="minimal_oblique_reflection",full_from_reduced_rule=LIFT,
                     one_based_full_positions=pos,
                     parameters=dict(P=pairs(P),contraction=pair(contraction),diagonal=[pair(x) for x in diag],rule=LEAST))
-    need(json.dumps(v,sort_keys=True,allow_nan=False)==json.dumps(expected,sort_keys=True,allow_nan=False),
-         "Reflection, contraction or lift is inconsistent")
+    if v.get("policy") == "minimal_reflection":
+        check_explicit_reflection(v, p, g, full, pos, diag, P)
+    else:
+        need(json.dumps(v,sort_keys=True,allow_nan=False)==json.dumps(expected,sort_keys=True,allow_nan=False),
+             "Reflection, contraction or lift is inconsistent")
     value = None
     if len(g)==1:
         law = a["workload_brownian_law"]

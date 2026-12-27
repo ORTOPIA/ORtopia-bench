@@ -8,7 +8,12 @@ from pathlib import Path
 import sys
 
 class Unsupported(Exception):
-    pass
+    def __init__(self, message, **details):
+        super().__init__(message)
+        self.details = details
+
+class Infeasible(ValueError):
+    """An identified decision contradicts a mathematical constraint."""
 
 def need(ok, message):
     if not ok:
@@ -32,9 +37,16 @@ def close(x, y):
     return type(y) in (int, float) and math.isfinite(y) and math.isclose(float(x), y, rel_tol=2e-9, abs_tol=2e-9)
 
 def check_fields(v, required, allowed=()):
-    if not required <= v.keys():
-        raise Unsupported("Unrecognized decision schema. Expected " + ", ".join(sorted(required)))
-    support(v.keys() <= (required | set(allowed)), "Extra decision fields require a different policy verifier")
+    missing = sorted(required - v.keys())
+    extra = sorted(v.keys() - (required | set(allowed)))
+    if missing or extra:
+        def describe(fields):
+            return ", ".join(str(k)[:100] for k in fields[:12]) or "none"
+        raise Unsupported(
+            f"Unrecognized policy representation. Missing ({len(missing)}): {describe(missing)}. "
+            f"Unexpected ({len(extra)}): {describe(extra)}.",
+            missing=missing[:30], unexpected=extra[:30], missing_count=len(missing),
+            unexpected_count=len(extra), required=sorted(required), optional=sorted(allowed))
 
 def number(q):
     return {"fraction": str(q), "decimal": float(q)}
@@ -71,10 +83,19 @@ def public_check(instance, solution, row, scratch):
     scope, value, objective = evaluate(d, v, instance, solution, scratch)
     submitted = row.get("reference_evaluation")
     claim = row.get("objective_value")
-    if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-        compare(value, submitted["value"])
-    if objective is not None and claim is not None:
-        need(close(objective, claim), "Incorrect objective value")
+    try:
+        if objective is not None and isinstance(submitted,dict):
+            for field in ('expected_revenue',):
+                if field in submitted:
+                    need(close(objective,submitted[field]), f"Incorrect {field}")
+        if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
+            compare(value, submitted["value"])
+        if objective is not None and claim is not None:
+            need(close(objective, claim), "Incorrect objective value")
+    except (TypeError, ValueError, ArithmeticError) as exc:
+        return dict(passed=False, feasible=True, state="incorrect_evaluation", check_completed=True,
+                    reason=str(exc), verification_scope=scope, objective_verified=False,
+                    objective_value=objective)
     if value is None and submitted is not None or objective is None and claim is not None:
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
@@ -110,6 +131,59 @@ def policy_arrays(v, instance, solution):
     with np.load(path, allow_pickle=False) as z:
         return {key: z[key] for key in z.files}
 
+def dense_policy(d, v, solution):
+    """Rows are forward periods, columns are opening stocks, entries are mean demand."""
+    import numpy as np
+    if "policy_file" in v:
+        check_fields(v, {"policy_file", "policy_sha256"})
+        name = v["policy_file"]
+        need(isinstance(name,str) and Path(name).name == name and name.endswith(".npy"),
+             "Expected sibling NPY policy")
+        path = solution.with_name(name)
+        need(path.resolve().parent == path.parent.resolve() and path.stat().st_size <= 256*1024**2,
+             "Policy file outside its directory or oversized")
+        import io
+        raw = path.read_bytes()
+        need(hashlib.sha256(raw).hexdigest() == v["policy_sha256"], "Policy checksum mismatch")
+        stream = io.BytesIO(raw)
+        # Check the header before allocating, including the exact byte count.
+        ver = np.lib.format.read_magic(stream)
+        need(ver in ((1,0),(2,0)), "Unknown NPY version")
+        header = (np.lib.format.read_array_header_1_0 if ver == (1,0)
+                  else np.lib.format.read_array_header_2_0)
+        shape, fortran, dtype = header(stream)
+        need(dtype.kind in "iu" and shape == (d["horizon"],d["inventory"]+1)
+             and math.prod(shape)*dtype.itemsize == len(raw)-stream.tell(), "Invalid mean-demand table")
+        means = np.frombuffer(raw, dtype=dtype, offset=stream.tell()).reshape(shape,order="F" if fortran else "C")
+    else:
+        check_fields(v, {"policy", "indexing"}, {"price_policy","default_price","demand_menu","price_menu"})
+        support(v["indexing"] in {
+            "Rows: forward periods 1 through T. Columns: inventory 0 through initial inventory. Policy entries are mean demands.",
+            "policy[forward_period-1][starting_inventory] = mean demand"},
+            "Unknown inventory policy axes or action encoding")
+        need(isinstance(v["policy"],list) and all(isinstance(row,list) and all(type(q) is int for q in row)
+             for row in v["policy"]), "Expected integer mean demands")
+        means = np.asarray(v["policy"])
+    menu = np.asarray(d["demand_menu"])
+    need(means.shape == (d["horizon"],d["inventory"]+1) and means.dtype.kind in "iu"
+         and np.all(np.isin(means,menu)), "Invalid opening-stock coverage or mean demand")
+    low, high = d["continuous_price_interval"]
+    price = (d["intercept"]-menu)/d["slope"]
+    need(np.all((price >= low-1e-12) & (price <= high+1e-12)), "Price menu inconsistent with interval")
+    if "demand_menu" in v:
+        need(v["demand_menu"] == d["demand_menu"], "Conflicting mean-demand menu")
+    if "default_price" in v:
+        need(low <= fraction(v["default_price"]) <= high, "Default price outside interval")
+    for key, expected in (("price_menu",price), ("price_policy",(d["intercept"]-means)/d["slope"])):
+        if key in v:
+            actual = np.asarray(v[key])
+            need(actual.shape == expected.shape and actual.dtype.kind in "iuf" and
+                 np.allclose(actual,expected,rtol=1e-12,atol=1e-12), "Conflicting price and demand representations")
+    # Validate every cell above. The registered forward pass never looks up
+    # zero stock or stocks below the pathwise lower bound.
+    return means
+
+
 def evaluate(d, v, instance, solution, scratch):
     import numpy as np
     low, high = d["continuous_price_interval"]
@@ -134,15 +208,20 @@ def evaluate(d, v, instance, solution, scratch):
             previous = sold
         need(abs(mass.sum() - 1) < 1e-9, "Demand probability mass changed")
         return "Open-loop prices and inventory-censored sales", float(revenue), float(revenue)
-    check_fields(v, {"policy_file","policy_sha256"})
     support("demand_menu" in d, "Continuous model expects price or prices")
-    z = policy_arrays(v, instance, solution)
-    lo = np.maximum(1, stock-5*np.arange(h))
-    off = np.r_[0,np.cumsum(stock-lo+1)]
-    need(set(z) == {"actions","offsets","inventory_first"} and np.array_equal(z["offsets"],off)
-         and np.array_equal(z["inventory_first"],lo), "Incorrect reachable inventory index")
-    actions = z["actions"]
     menu = np.asarray(d["demand_menu"])
+    lo = np.maximum(1, stock-(menu.max()+1)*np.arange(h))
+    off = np.r_[0,np.cumsum(stock-lo+1)]
+    if "policy" in v or str(v.get("policy_file","")).endswith(".npy"):
+        means = dense_policy(d, v, solution)
+        support(np.all(np.diff(menu)>0), "Ordered mean-demand menu required")
+        actions = np.concatenate([np.searchsorted(menu,means[j,lo[j]:]) for j in range(h)])
+    else:
+        check_fields(v, {"policy_file","policy_sha256"})
+        z = policy_arrays(v, instance, solution)
+        need(set(z) == {"actions","offsets","inventory_first"} and np.array_equal(z["offsets"],off)
+             and np.array_equal(z["inventory_first"],lo), "Incorrect reachable inventory index")
+        actions = z["actions"]
     price = (d["intercept"]-menu)/d["slope"]
     need(actions.shape == (off[-1],) and actions.dtype.kind in "iu" and
          np.all((actions>=0)&(actions<len(menu))), "Invalid action table")

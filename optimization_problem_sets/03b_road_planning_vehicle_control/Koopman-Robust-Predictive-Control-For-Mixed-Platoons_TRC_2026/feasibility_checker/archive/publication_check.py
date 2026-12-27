@@ -23,6 +23,22 @@ def check_platoon(case,submission):
     from fractions import Fraction as Q
     if 'instance_id' in submission and submission['instance_id']!=case['instance_id']:raise ValueError('incorrect instance')
     p=platoon_parameters(case);d=p['d'];var=submission.get('variables',submission);u=list(map(Q,var['u']));states=var['x'];assert len(u)==len(states)==2 and max(map(abs,u))<=p['M']
+    cert=submission.get("certificate")
+    if isinstance(cert,dict) and ("exact_u" in cert or "exact_first_spacing" in cert):
+        # Exact fractions are authoritative only when every displayed value
+        # is their binary64 rendering. A disagreement is not a repair.
+        eu=list(map(Q,cert["exact_u"]))
+        es=list(map(Q,cert["exact_first_spacing"]))
+        if (len(eu)!=2 or len(es)!=2 or not all(type(row) is list and len(row)==d for row in states) or
+                any(type(v) not in (int,float) or float(fr)!=v
+                    for fr,v in zip(eu+es,list(var["u"])+[r[0] for r in states]))):
+            raise ValueError("Exact certificate and displayed controls or states disagree")
+        if any(abs(t)>p["M"] for t in eu):
+            raise ValueError("Exact control outside bounds")
+        u=eu
+        states=[[fr]+row[1:] for fr,row in zip(es,states)]
+    if "first_input" in submission and float(u[0])!=float(submission["first_input"]):
+        raise ValueError("First control disagrees with trajectory")
     previous=sum(abs(Q(v)) for v in case['measurement']['first_state_pair']);cost=Q(0)
     for stage,(control,vector) in enumerate(zip(u,states)):
         if isinstance(vector,list):
@@ -42,7 +58,21 @@ def check_platoon(case,submission):
     if 'objective_exact' in submission and Q(submission['objective_exact'])!=cost:raise ValueError('incorrect exact objective')
     if 'objective_value' in submission and abs(float(submission['objective_value'])-float(cost))>1e-8*max(1,float(cost)):raise ValueError('incorrect objective')
     if submission.get('status')=='OPTIMAL' and cost!=lower:raise ValueError('positive objective gap')
-    if 'historical_whole_U_variant' in submission:
+    issues=[]
+    if isinstance(cert,dict):
+        for field,expected in (("exact_objective",cost),("exact_global_lower_bound",lower)):
+            if field in cert and Q(cert[field])!=expected:
+                issues.append("Incorrect "+field)
+    if submission.get("objective") is not None and float(submission["objective"])!=float(cost):
+        issues.append("Incorrect objective")
+    if str(submission.get("status","")).lower()=="optimal" and cost!=lower:
+        issues.append("Positive objective gap")
+    if issues:
+        return dict(passed=False,feasibility_passed=True,objective_recomputed=float(cost),
+                    objective_verified=False,category="certificate_rejected",reason=", ".join(issues))
+    if 'historical_whole_U_variant' in submission and submission['historical_whole_U_variant'] is not False:
+        if not isinstance(submission['historical_whole_U_variant'],dict):
+            raise ValueError("Expected false or a separate whole-input trajectory")
         hist=submission['historical_whole_U_variant'];wanted=min(p['target'],p['delta']*(p['a']+p['M'])+1+p['k']*p['M'])
         if list(map(Q,hist['u']))!=[0,0] or Q(hist['first_state'])!=p['sign']*wanted or Q(hist['second_state'])!=p['sign']*p['target'] or hist['other_states']!=0:raise ValueError('incorrect full-input reachable-box variant')
     return {'passed':True,'objective_exact':str(cost),'source_global_lower_bound':str(lower),'original_physical_rows_with_input_bounds':8*d+4}

@@ -13,19 +13,40 @@ def evaluate(x, p):
     af = float(a)
     mu = x["loss_mean"]
     sd = x["loss_sd"]
-    q = Fraction(p["witness"]["threshold_exact"])
+    witness = p["witness"]
+    # The optimizer may be stated implicitly, while the submitted primal
+    # policy uses a separate numeric threshold. Never evaluate prose as code.
+    rule = witness.get("excess_rule")
+    primal = (isinstance(rule,str) and rule.startswith("Use r=value for the feasible witness ")
+              and "For nominal loss y, add (r-y) if a<=y<r and zero otherwise." in rule)
+    if primal:
+        if type(p.get("value")) not in (int,float):
+            raise ValueError("Missing numerical primal threshold")
+        q = Fraction(p["value"])
+    else:
+        try:
+            q = Fraction(witness["threshold_exact"])
+        except (TypeError, ValueError, ZeroDivisionError):
+            raise ValueError("A numerical or rational feasible threshold is required") from None
     nd = NormalDist()
     grid = np.fromiter(
         (round(D * (mu + sd * nd.inv_cdf(1 - af + af * (j + 0.5) / n))) for j in range(n)),
         dtype=np.int64,
         count=n,
     )
+    if primal and float(grid[0])/D < nd.inv_cdf(1-af)*sd+mu:
+        raise ValueError("First cell is below the policy's tail cutoff")
     # Compare integer ticks against the exact rational cut without floating point classification.
     lim = (q * D).__floor__()
     mask = grid <= lim
     k = int(mask.sum())
     summed = int(np.sum(grid[mask]))
     cost = (k * q - Fraction(summed, D)) * a / n
+    if primal:
+        if not np.all(grid[1:] > grid[:-1]):
+            raise ValueError("The registered tail grid is not strictly increasing")
+        return decision(float(q), cost<=Fraction(x["budget"]), None, False,
+                        n+1, n+1, "Transport budget exceeded")
     root = p["witness"]["gaussian_equation_41_numerical_root"]
     zn = nd.inv_cdf(1 - af)
     zr = (root - mu) / sd

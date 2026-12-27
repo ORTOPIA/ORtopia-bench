@@ -197,11 +197,52 @@ def traffic_clock_solve(data,limit=3600):
     return sol
 
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def junction_check(data,candidate):
     if data.get('stop_line_platoons'):return traffic_clock_check(data,candidate)
+    return _check_reported_objective(candidate, _audit_junction_check(data,candidate))
+
+
+def _audit_junction_check(data,candidate):
     import numpy as np,math
-    b=junction_data(data);v=junction_decode(b,candidate);obj=float(candidate.get('objective_value',candidate.get('objective')));n=b['N'];par=b['par'];M=b['M'];dh=b['dh'];th,gr,red,cy,ac,al,be,arr,dl,dis,q,prod,active=[v[x] for x in b['ix'].values()]
-    if not np.isfinite(v).all() or not math.isfinite(obj):raise ValueError('Nonfinite intersection decisions')
+    b=junction_data(data);v=junction_decode(b,candidate);n=b['N'];par=b['par'];M=b['M'];dh=b['dh'];th,gr,red,cy,ac,al,be,arr,dl,dis,q,prod,active=[v[x] for x in b['ix'].values()]
+    if not np.isfinite(v).all():raise ValueError('Nonfinite intersection decisions')
     errors={};peak=0.
     def chk(key,raw,eq=False):
         nonlocal peak
@@ -227,7 +268,7 @@ def junction_check(data,candidate):
                 frontac=ac[f,:,1+f-dest];fronttime=1-al[f] if g else be[f];z=prod[f,dest];chk('queue_product_front',z-frontac[:-1]);chk('queue_product_light',z-fronttime[:-1]);chk('queue_product_lower',fronttime[:-1]+frontac[:-1]-1-z);both=active[l,dest,f];chk('headway_active_current',both-s[R]);chk('headway_active_front',both-frontac[F]);chk('headway_active_lower',s[R]+frontac[F]-1-both);chk('active_headway',(arr[f,F]+dh-arr[l,R])[both>.5]);
             for label,f in enumerate((dest-1,dest,dest+1)):
                 rhs=np.r_[0,np.cumsum(prod[f,dest])] if 0<=f<=1 else np.zeros(n);chk('queue_count',(q[l,:,label]-rhs)[mask],True)
-    value=float(dl.sum()+ac[:,:,(0,2)].sum());chk('objective',value-obj,True);return dict(passed=not errors,method='original_two_ring_signal_indicators_lane_change_margins_queue_products_and_all_vehicle_pair_headways',variables=b['nv'],constraints=b['source_rows'],max_violation=peak,violations=errors,objective_recomputed=value)
+    value=float(dl.sum()+ac[:,:,(0,2)].sum());return dict(passed=not errors,method='original_two_ring_signal_indicators_lane_change_margins_queue_products_and_all_vehicle_pair_headways',variables=b['nv'],constraints=b['source_rows'],max_violation=peak,violations=errors,objective_recomputed=value)
 
 def solve_junction(data,limit=3600):
     if data.get('stop_line_platoons'):return traffic_clock_solve(data,limit)

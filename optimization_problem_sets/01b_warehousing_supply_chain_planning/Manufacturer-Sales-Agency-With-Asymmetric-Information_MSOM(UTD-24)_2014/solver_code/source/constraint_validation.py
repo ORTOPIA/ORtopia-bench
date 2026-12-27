@@ -46,7 +46,10 @@ def verify(raw,result):
     started=time.monotonic();m.mp.dps=52
     data=json.loads(raw,parse_float=Decimal)
     require(result['input_sha256']==hashlib.sha256(raw).hexdigest() and result['instance_id']==data['metadata']['instance_id'],'Input binding')
-    require(result['status']=='ANALYTIC_GLOBAL_OPTIMUM_CERTIFIED' and result['L']==0,'Candidate returned no analytic optimum')
+    explicit=(result.get('schema')=='P0474.solution.v1' and data.get('metadata',{}).get('fixed_continuous_model') is True
+              and 'report_tariff_bands' not in data and 'profit_report_bands' not in data)
+    require(result['status']==('optimal' if explicit else 'ANALYTIC_GLOBAL_OPTIMUM_CERTIFIED') and result['L']==0,
+            'Missing continuous contract status or nonzero rent constant')
     h=calc(data)
     a,lam,k,s,q0,theta,physical,t0,alpha,dens,surv,Phi,phi,mpsi=[h[x] for x in ['a','lam','k','s','q0','theta','physical','t0','alpha','density','survival','Phi','phi','mpsi']]
     require(data['normal_cdf']=='standard_normal_cdf' and data['normal_pdf']=='standard_normal_pdf' and data['reservation_payoff']==0,'distribution')
@@ -67,10 +70,24 @@ def verify(raw,result):
         'rent': 'lambda*integral_{-infinity}^psi alpha(y)dy',
         'objective_expression': '(w-c)*(q0+theta)+(k/2)*integral_{t0}^infinity phi(t)*(w-c-(A/k)*survival(t)/phi(t))^2 dt'
     }
-    for field,expression in expected_rules.items():
-        require(result[field]==expression, 'Unrecognized contract representation: '+field)
-    require(type(result['L']) is int and len(result['policy_evaluations'])==3, 'Expected zero rent constant and three signal probes')
-    enclosed(physical,result['physical_cutoff']);enclosed(t0,result['standardized_cutoff']);enclosed(q0,result['q0'])
+    if explicit:
+        require(result['model_scope']=='fixed_wholesale_price_continuous_real_line' and type(result['L']) is int
+                and result['salary']=='rent(psi)-alpha(psi)*(q0+m(psi)+k*alpha(psi)/2)'
+                and result['rent']=='L+lambda*integral(alpha(y),y,-inf,psi)'
+                and result['objective_expression']=='a*(theta+q0)-L+integral((k*a*alpha(psi)-k*alpha(psi)^2/2)*f(psi)-lambda*S(psi)*alpha(psi),psi,-inf,inf)',
+                'Unrecognized whole-line rent, salary or objective')
+        rule=result['commission_schedule']
+        require(rule['domain']=='R' and rule['variable']=='psi' and rule['z']=='(psi-theta)/s'
+                and rule['formula']=='max(0,a-A*(1-Phi(z))/(k*phi(z)))','Unrecognized commission function')
+        for key,target in dict(a=a,A=lam*s,k=k,theta=theta,s=s,**{'lambda':lam}).items():
+            same_number(rule[key],target)
+        for key,target in dict(physical_cutoff=physical,standardized_cutoff=t0,q0=q0).items():
+            same_number(result[key],target)
+    else:
+        for field,expression in expected_rules.items():
+            require(result[field]==expression, 'Unrecognized contract representation: '+field)
+        require(type(result['L']) is int and len(result['policy_evaluations'])==3, 'Expected zero rent constant and three signal probes')
+        enclosed(physical,result['physical_cutoff']);enclosed(t0,result['standardized_cutoff']);enclosed(q0,result['q0'])
     require(result['physical_cutoff']!=result['standardized_cutoff'] or abs(physical-t0)<m.mpf('1e-12'),'Unit conversion missing')
     C=a*(q0+theta)
     def original_integrand(x,commission):
@@ -80,7 +97,12 @@ def verify(raw,result):
     # is below ka^2*Phi(-15)/2 for these instances, far below the printed enclosure precision.
     points=sorted({physical,end,*[theta+s*z for z in (0,2,5,9) if physical<theta+s*z<end]})
     ref=C+m.quad(lambda x:original_integrand(x,alpha(x)),points)
-    enclosed(ref,result['objective_enclosure'])
+    if explicit:
+        bounds=result['objective_enclosure']
+        lo,hi=(m.mpf(str(bounds[key])) for key in ('lower','upper'))
+        require(lo<=ref<=hi and hi-lo<=m.mpf('1e-9'),'Objective outside submitted interval')
+    else:
+        enclosed(ref,result['objective_enclosure'])
     require(m.mpf(0)<ref-C<k*a*a/2,'Objective universal bounds')
     witness=lambda x:a*Phi((x-theta)/s)
     def witness_U(x):
@@ -92,9 +114,22 @@ def verify(raw,result):
     for x,y in [(theta-s,theta+s),(theta+s,theta-s)]:
         require(witness_U(x)>witness_U(y)+lam*witness(y)*(x-y),'IC witness gap')
     require(h['residual'](physical-s)<0<h['residual'](physical+s) and alpha(physical-s)==0 and alpha(physical+s)>0,'Threshold / active slack conditions')
-    for z,obs in zip([-3,3,0],result['policy_evaluations'],strict=True):
+    if explicit:
+        # Verify the submitted analytic rule on its full domain above and
+        # cross-check all submitted numerical probes, including the three required.
+        probes=result['policy_evaluations']
+        require(isinstance(probes,list) and {-3,0,3}<={r['z'] for r in probes},'Missing reference signal probes')
+        zs=[m.mpf(str(r['z'])) for r in probes]
+    else:
+        zs=[-3,3,0]
+    for z,obs in zip(zs,result['policy_evaluations'],strict=True):
         x=theta+z*s;al=alpha(x);rent=0 if x<physical else lam*m.quad(alpha,[physical,x])
         salary=rent-al*(q0+mpsi(x)+k*al/2)
+        if explicit:
+            order=q0+mpsi(x)+k*al
+            for key,val in dict(psi=x,alpha=al,rent=rent,salary=salary,effort=k*al,order=order,payment=al*order+salary).items():
+                same_number(obs[key],val)
+            continue
         enclosed(x,obs['psi']);out=obs['values']
         for term,value in [('commission',al),('rent',rent),('salary',salary),('effort',k*al),('order',q0+mpsi(x)+k*al)]:enclosed(value,out[term])
     return {'passed':True,'instance_id':result['instance_id'],'independent_objective_reference':m.nstr(ref,36),

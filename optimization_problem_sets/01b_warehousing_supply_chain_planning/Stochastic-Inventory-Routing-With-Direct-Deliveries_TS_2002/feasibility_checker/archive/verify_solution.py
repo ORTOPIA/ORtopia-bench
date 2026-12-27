@@ -372,7 +372,15 @@ def verify(a, sol, input_bytes, solution_bytes):
         witness = itinerary(a, state, action['visit_counts'], action['deliveries'])
         witness['stage_reward'] = sum(components(a, i, x, 0, 0, True)['reward'] for i, x in enumerate(state))
         idle_witnesses.append(witness)
-    same(sol['status'], 'optimal_on_generated_inputs', 'solution.status')
+    alternate = (sol.get('status') in ('optimal','feasible') and type(sol.get('iterations')) is list
+                 and all(type(row) is dict and 'input_policy' in row for row in sol['iterations']))
+    if not alternate:
+        same(sol['status'], 'optimal_on_generated_inputs', 'solution.status')
+    else:
+        same(sol['instance_id'], a['id'], 'instance_id')
+        same(sol['inventory_states'], states, 'inventory states')
+        for k in ('seed','simulation_transitions','iterations'):
+            same(sol['controls'][k],controls[k],'controls.'+k)
     compact='iterations' not in sol
     if compact: sol['iterations']=[None]*controls['iterations']
     require(type(sol['iterations']) is list and len(sol['iterations']) == controls['iterations'], 'incomplete update sequence')
@@ -383,10 +391,21 @@ def verify(a, sol, input_bytes, solution_bytes):
     scale_rows = []
     for it, (reported, length) in enumerate(zip(sol['iterations'], controls['simulation_transitions']), 1):
         prefix = 'solution.iterations[' + str(it - 1) + ']'
-        if not compact: same(reported['behavior_policy'], policy, prefix + '.behavior_policy')
+        if alternate:
+            same(reported['iteration'], it-1, prefix+'.iteration')
+            same(reported['input_policy'],policy,prefix+'.input_policy')
+        elif not compact:
+            same(reported['behavior_policy'], policy, prefix + '.behavior_policy')
         old_z = z
         trace, hist, z = replay(a, policy, z, length)
-        if not compact: same(reported['simulation_trace'], trace, prefix + '.simulation_trace')
+        if alternate:
+            converted=[dict(step=r['t'], state_id=r['state_id'], visits=r['actual_visits'],
+                            total_deliveries=r['deliveries'], rng_state=r['lcg_state'],
+                            demand_index=r['joint_atom'], demand=a['atoms'][r['joint_atom']],
+                            next_state_id=r['next_state_id']) for r in trace]
+            same(reported['simulation'],converted,prefix+'.simulation')
+        elif not compact:
+            same(reported['simulation_trace'], trace, prefix + '.simulation_trace')
         values, certificates = [], []
         derived = {name: [] for name in ('estimation', 'customer_transition', 'customer_value', 'customer_reward')}
         for i in range(n):
@@ -403,7 +422,29 @@ def verify(a, sol, input_bytes, solution_bytes):
         S = len(look)
         observed = dict(transitions=len(trace), estimator_observations=[sum(map(sum, h)) for h in hist], customer_values=H, knapsacks=len(ks), policy_states=len(improved), system_count_scores=sum(len(row['Q_max_by_schedulable_vector']) for row in look))
         expected = dict(iteration=it, settings=settings, behavior_policy=policy, initial_rng=old_z, final_rng=z, simulation_trace=trace, derived=derived, customer_certificates=certificates, knapsacks=ks, system_lookaheads=look, updated_policy=improved, observed=observed)
-        if not compact: same(reported, expected, prefix)
+        if alternate:
+            # Zero-based compact logs contain the same decisions in a different
+            # layout. Rebuild the Bellman, pooled and fleet optima before
+            # checking any of the reported choices.
+            same(reported['improved_policy'],improved,prefix+'.improved_policy')
+            require(len(reported['allocations']) == len(ks), 'Allocation count')
+            for sub, row in zip(reported['allocations'],ks):
+                same(sub['state_id'],row['state_id'],prefix+'.state_id')
+                same(sub['k'],row['allocation'],prefix+'.allocation')
+                same(sub['b'],[[int(q==choice) for q in range(b+1)]
+                               for choice,b in zip(row['allocation'],a['B'])],prefix+'.b')
+            source=reported['customer_values']
+            decisions=[(i,r) for i,rows in enumerate(derived['customer_reward']) for r in rows]
+            require(len(source)==len(decisions),'Missing customer actions')
+            for sub,(i,row) in zip(source,decisions):
+                same([sub[t] for t in ('customer','inventory','available_visits',
+                                       'actual_visits','delivery')],
+                     [i,row['inventory'],row['available_trips'],row['visits'],row['delivery']],
+                     prefix+'.customer_values')
+            require(F(reported['discounted_policy_value']) == look[0]['true_system_value_on_this_family'],
+                    'Incorrect discounted value')
+        elif not compact:
+            same(reported, expected, prefix)
         measured_b = [len(rows) - 1 for rows in derived['customer_transition']]
         Hrows = sum(len(c['action_comparisons']) for c in certificates)
         K = len(ks) * sum(b + 1 for b in measured_b)
@@ -430,6 +471,13 @@ def verify(a, sol, input_bytes, solution_bytes):
     scale = dict(scale_rows[0], complete_policy_updates=len(measurements))
     dims = dict(customers=n, vehicles=m, inventory_states=len(states), marginal_support_sizes=[len(law['support']) for law in a['marg']], joint_atoms=len(a['atoms']), trip_bounds=scale['B_n'], local_state_count=H, knapsack_selectors=K, local_Bellman_rows=Hrows, reduced_nonzeros=sum(b + 1 for b in scale['B_n']), expanded_local_nonzeros=sum(2 * (b + 1)**2 for b in scale['B_n']), system_kernel_nonzeros=len(a['kernel']), pooled_vectors=len(a['pooled']), one_vehicle_vectors=len(columns), feasible_count_matrices=matrices, schedulable_vectors=len(groups), iterations=len(measurements), local_profile_vertices=sum(len(r['vertices']) for p in profiles for r in p['local']), system_profile_vertices=sum(len(r['vertices']) for p in profiles for r in p['system']), approved_logical_variables_per_iteration=V, approved_logical_constraints_per_iteration=C)
     top = dict(instance_id=a['id'], status='optimal_on_generated_inputs', solver=VERSION, dimensions=dims, inventory_states=states, controls=controls, joint_demand=a['demand'], demand_marginals=a['marg'], system_transition=a['kernel'], system_idle_witness_by_state=idle_witnesses, reward_profiles=profiles, pooled_vectors=a['pooled'], schedulable_vectors=vectors, lex_min_count_matrix_by_schedulable_vector=[min(groups[v]) for v in vectors], system_absolute_discounted_bound=total_bound, final_policy=policy, rational_encoding=ENCODING, certificate_guide=GUIDE)
+    if alternate:
+        same(sol['final_policy'],policy,'final decisions')
+        value=look[0]['true_system_value_on_this_family']
+        return dict(objective=float(value), objective_exact=str(value), optimality_passed=True,
+                    verified_states=len(policy), updates=measurements,
+                    minimum_joint_demand_minus_capacity=str(min(u[i]-a['caps'][i] for u in a['atoms'] for i in range(n))),
+                    scope='All policy updates and state actions, zero-state discounted reward')
     if compact:
         same(sol['inventory_states'],states,'inventory_states')
         chosen=sol['final_policy']
@@ -552,4 +600,5 @@ def verify_documents(instance, solution_doc):
         result['passed'] = True
     except (OSError, ValueError, TypeError, LookupError, ArithmeticError, RecursionError) as error:
         result['checks'].append(dict(error=type(error).__name__, detail=str(error)[:600]))
+        result['reason'] = str(error)[:450]
     return result

@@ -101,6 +101,105 @@ def _verify_claims(candidate):
         raise ValueError("Conflicting objective interval")
 
 
+def _full_grid(problem, candidate):
+    """Read complete stock-major tables without guessing an unstated order."""
+    from fractions import Fraction
+    import json
+    import verify
+
+    w = candidate["witness"]
+    r = problem["review"]
+    lead = r["lead_steps"]
+    scope = w["scope"]
+    _require(isinstance(scope, str) and (scope == "finite_periodic_review_inventory"
+             or scope.lower().startswith(("finite review model only,", "exact finite review surrogate only;"))),
+             "Full tables must explicitly describe the finite review model")
+    encoding = w["decoding"]
+    padded = (f"One word per period from 0. Sort (stock ticks, {lead - 1} pending order ticks "
+              "oldest first) lexicographically; pad absent orders with zeros. Stock excludes the "
+              "initial profile and deterministic drift. Zero-based alphabet index = 9*up+down.")
+    stock_first = ("One word per period, states lexicographic (net stock ticks, outstanding order "
+                   "ticks oldest first), alphabet index = up*(down_limit+1)+down. Stock starts at "
+                   "tick zero, moves by -down + next arrival + shock (-1,0,1).")
+    _require(isinstance(encoding, str) and (encoding in ("stock_ticks_then_oldest_first", padded)
+             or encoding.startswith(stock_first)), "Unknown full-grid stock/queue order or action code")
+    _require(w["action_alphabet"] == verify._ALPHABET, "Incorrect policy alphabet")
+    _require(not any(k in candidate for k in ("decisions", "policy", "operation", "result")),
+             "Ambiguous additional decision payload")
+    _require(len(json.dumps(candidate, allow_nan=False, separators=(",", ":"))) < 1000000,
+             "JSON size limit exceeded")
+    layers, variables, constraints = verify._dimensions(r["periods"], lead)
+    _require((variables, constraints) == (problem["variables"], problem["constraints"]),
+             "Recomputed dimensions differ")
+    words = w["policy_words"]
+    _require(type(words) is list and len(words) == len(layers), "Wrong number of policy layers")
+    sizes = [(hi - lo + 1) * len(qs) for lo, hi, qs, _ in layers]
+    verify._integer_list(w["support_sizes"], sizes, "full policy layer sizes")
+    # The native evaluator orders reachable states by (queue, stock). Queue
+    # integers are fixed-width base-3 strings with the oldest digit first.
+    # Keep every submitted action on support and validate the other cells too.
+    reachable = {(0, 0)}
+    divisor = 3 ** (lead - 2)
+    compact = []
+    for t, ((lo, hi, queues, n_up), word) in enumerate(zip(layers, words)):
+        _require(type(word) is str and len(word) == sizes[t],
+                 f"Wrong full state count at period {t}")
+        _require(set(word) <= set(verify._ALPHABET[:9 * n_up]),
+                 f"Unknown action or ineligible late order at period {t}")
+        rows = {queue: j for j, queue in enumerate(queues)}
+        actions = []
+        following = set()
+        for queue, stock in sorted(reachable):
+            _require(queue in rows and lo <= stock <= hi, f"State outside layer {t}")
+            char = word[(stock - lo) * len(queues) + rows[queue]]
+            actions.append(char)
+            up, down = divmod(verify._ALPHABET.index(char), 9)
+            next_queue = 3 * (queue % divisor) + up
+            center = stock - down + queue // divisor
+            following.update((next_queue, center + shock) for shock in (-1, 0, 1))
+        compact.append("".join(actions))
+        reachable = following
+    initial = w["initial_action_ticks"]
+    if isinstance(initial, dict):
+        initial = [initial["upward"], initial["downward"]]
+    verify._integer_list(initial, divmod(verify._ALPHABET.index(compact[0]), 9), "initial action")
+    costs = verify._costs(problem, layers, lead)
+    attained = verify._evaluate(compact, layers, lead, *costs, None)
+    optimum, _ = verify._exact_optimum(layers, lead, *costs, False)
+
+    # The review objective integrates holding costs across receipt dates.
+    # A continuous estimate or a different finite step cost cannot replace it.
+    exact = w.get("exact_value")
+    exact_ok = False
+    if isinstance(exact, str):
+        import re
+        if re.fullmatch(r"-?[0-9]{1,2048}/[1-9][0-9]{0,2047}", exact):
+            exact_ok = Fraction(exact) == attained
+    elif isinstance(exact, dict):
+        num, den = exact.get("numerator"), exact.get("denominator")
+        exact_ok = type(num) is int and type(den) is int and den > 0 and Fraction(num, den) == attained
+    if scope == "finite_periodic_review_inventory" and exact_ok:
+        # Apply the original proof, tie rule, value and bound checks as well.
+        native = dict(w, policy_words=compact, support_sizes=list(map(len, compact)),
+                      initial_action_ticks=dict(zip(("upward", "downward"), initial)),
+                      exact_value=dict(numerator=attained.numerator, denominator=attained.denominator))
+        report = _assess(problem, dict(candidate, witness=native))
+        if report.get("passed") is True:
+            return report
+        reason = report["reason"]
+    else:
+        reason = ("Full policy replayed on the registered finite grid. "
+                  "Continuous controls and values are outside this certificate.")
+        if not exact_ok:
+            reason += " Witness cost missing or different from the receipt-segment replay."
+    return dict(passed=False, feasibility_passed=True, objective_verified=False,
+                claim_verified=False, optimality_passed=None, category="claim_rejected",
+                objective_recomputed=float(attained), recomputed_objective_exact=str(attained),
+                finite_optimum_exact=str(optimum), decision_attains_finite_optimum=attained == optimum,
+                verification_scope="Registered finite periodic-review inventory only",
+                states_checked=constraints, reachable_states=sum(map(len, compact)), reason=reason)
+
+
 def _assess(problem, candidate):
     from verify import verify
 
@@ -155,6 +254,11 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
     try:
         candidate = _candidate(runtime, row, solution)
         _verify_claims(candidate)
+        witness = candidate["witness"]
+        words = witness.get("policy_words")
+        if ("decoding" in witness and isinstance(words, list) and len(words) > 1
+                and isinstance(words[1], str) and len(words[1]) > 3):
+            return _full_grid(problem, candidate)
         return _assess(problem, candidate)
     except (
         ValueError,

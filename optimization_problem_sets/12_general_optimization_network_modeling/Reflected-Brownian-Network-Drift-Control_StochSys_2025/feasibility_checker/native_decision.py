@@ -18,7 +18,41 @@ def evaluate(x, p):
     c = np.array(x["intervention"])
     route = np.array(x["route"], dtype=np.int64)
     sizes = [sum(k**j for j in range(T - t)) for t in range(T + 1)]
-    packed = bytes.fromhex(p["witness"]["policy_bits"])
+    code = p["witness"]["policy_bits"]
+    if isinstance(code, list):
+        if len(code) != sizes[0] or any(type(c) is not int for c in code):
+            raise ValueError("Expected one integer mask per history")
+        # In this registered finite model each history selects ONE entire
+        # endpoint vector. A coordinate mask is legal only if the vector
+        # coincides with one of those endpoints. Do not truncate masks.
+        if p["witness"].get("bit_order")=="breadth_first_coordinate_masks" or (
+                isinstance(p.get("proof"),str) and
+                "bit k sets coordinate k to hi instead of lo." in p["proof"]):
+            if any(c<0 or c>=1<<d for c in code):
+                raise ValueError("Out of range coordinate mask")
+            for i,mask in enumerate(code):
+                action=[x["hi" if mask & (1<<j) else "lo"][j] for j in range(d)]
+                if action!=x["lo"] and action!=x["hi"]:
+                    nr = d * sum(k**j for j in range(1,T+1))
+                    return decision(0,False,None,False,nr+sizes[0],nr,
+                                    f"Registered finite action {i}: mask {mask} selects neither endpoint vector")
+            if p["witness"].get("bit_order")!="breadth_first_coordinate_masks":
+                raise ValueError("Specify traversal for coordinate masks")
+            def preorder(index,depth):
+                yield int(code[index]!=0)
+                if depth+1<T:
+                    for u in range(1,k+1):
+                        yield from preorder(k*index+u,depth+1)
+            if any(a>=b for a,b in zip(x["lo"],x["hi"])):
+                raise ValueError("Ambiguous endpoint encoding")
+            code=list(preorder(0,0))
+        elif any(c not in (0, 1) for c in code):
+            raise ValueError("Expected one binary action per history")
+        elif p["witness"].get("bit_order") != "preorder":
+            raise ValueError("Explicit binary actions must identify preorder indexing")
+        packed = np.packbits(np.asarray(code, dtype=np.uint8)).tobytes()
+    else:
+        packed = bytes.fromhex(code)
     if len(packed) != (sizes[0] + 7) // 8:
         return {"passed": False}
     b = np.unpackbits(np.frombuffer(packed, dtype=np.uint8))

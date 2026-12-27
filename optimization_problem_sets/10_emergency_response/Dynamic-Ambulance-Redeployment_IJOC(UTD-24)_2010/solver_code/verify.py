@@ -108,7 +108,7 @@ def decode(case):
     return n, b, h, z, factor
 
 
-def reachability(case, n, b, h, z):
+def reachability(case, n, b, h, z, *, pending_states=None):
     free, first_late, end = case['free'], case['approach'], case['steps']
     events = case['events']
     phases = len(events)
@@ -200,6 +200,8 @@ def reachability(case, n, b, h, z):
     successors[pending_edges] = row + (~successors[pending_edges])
     graph = (np.array(open_indices, dtype=np.int32), calls[:, :len(open_indices)],
              successors, masses[:, :row], charges[:row], np.array(choices, dtype=np.int32))
+    if pending_states is not None:
+        pending_states.update(pending_index)
     return dates, pending_dates, return_date, graph
 
 
@@ -289,13 +291,162 @@ def certificate(case, dates, pending_dates, graph):
     raise ValueError('missing initial decision')
 
 
+def packed_policy(case, witness, states, pending_dates, revisit):
+    import base64, zlib
+    v = witness["policy"]
+    rows, cols = case["steps"], len(states)
+    require(v["encoding"] == "base64(zlib(2-bit base indices, most significant first))"
+            and v["rows"] == rows and v["columns"] == cols and v["first_tick"] == case["start_tick"]
+            and v["base_labels"] == case["bases"] and len(case["bases"]) <= 4,
+            "Incorrect packed policy dimensions or base labels")
+    require(rows * cols <= 20000000 and len(v["column_keys"]) == len(v["first_reachable_tick"]) == cols,
+            "Invalid packed policy table or column metadata")
+    require(v["order"] == "ascending pending tick, then hospital index, then lexicographically sorted remaining status tuple; all structurally reachable keys across ticks, unreachable cells padded with zero",
+            "Unrecognized packed policy row convention")
+    size = (rows*cols+3)//4
+    dec = zlib.decompressobj()
+    try:
+        buf = dec.decompress(base64.b64decode(v["data"],validate=True),size+1)
+    except zlib.error as exc:
+        raise ValueError("Malformed compressed policy") from exc
+    require(len(buf)==size and dec.eof and not dec.unused_data and not dec.unconsumed_tail,
+            "Invalid packed policy length or trailing data")
+    data = np.frombuffer(buf,dtype=np.uint8)
+    array = ((data[:,None] >> np.array([6,4,2,0],dtype=np.uint8)) & 3).ravel()
+    require(not array[rows*cols:].any(), "Nonzero bit padding")
+    array = array[:rows*cols].reshape(rows,cols)
+    slots = np.full((rows+1,cols),-1,dtype=np.int32)
+    ordered = sorted(states)
+    covered = 1
+    for j, key in enumerate(ordered):
+        hospital, others = key
+        raw_key = v["column_keys"][j]
+        require(raw_key == [hospital,list(others)] and integer(raw_key[0]) and all(map(integer,raw_key[1])),
+                "Noncanonical hospital or fleet key")
+        col = states[key]
+        first = revisit if col == 0 else pending_dates[col]
+        require(first is not None and 1 <= first <= rows and
+                v["first_reachable_tick"][j] == case["start_tick"]+first-1, "Invalid first reachable date")
+        require(not array[:first-1,j].any(), "Nonzero policy before reachability")
+        slots[first:,col] = array[first-1:,j]
+        covered += rows+1-first
+    require(covered == case["pending_rows"] and array.max() < len(case["bases"]) and
+            witness["initial_pending_return_tick"] == revisit, "Incomplete pending decisions")
+    slots[0,0] = case["bases"].index(witness["initial_base"])
+    return slots
+
+
+def explicit_policy(case, witness, states, pending_dates, revisit):
+    """Read raw rows or inclusive intervals at ticks immediately before a regular step."""
+    labels = case['bases']
+    first = case['start_tick'] - 1
+    last = first + case['steps']
+    require(len(states) * (case['steps'] + 1) <= 20000000, 'policy table exceeds memory budget')
+    slots = np.full((case['steps'] + 1, len(states)), -1, dtype=np.int32)
+    covered = 0
+    require(isinstance(witness.get('evaluation'), str) and witness['evaluation'].strip(),
+            'missing policy evaluation description')
+    for row in witness['policy']:
+        if type(row) is list:
+            tick, hospital, other, index = row
+            intervals = [(tick, tick, index)]
+        else:
+            require(type(row) is dict and set(row) == {'hospital', 'remaining', 'intervals'},
+                    'expected hospital, remaining and intervals')
+            hospital, other, intervals = row['hospital'], row['remaining'], row['intervals']
+        require(integer(hospital) and type(other) is list and all(map(integer, other)) and
+                other == sorted(other), 'invalid waiting fleet or hospital coordinates')
+        col = states.get((hospital, tuple(other)))
+        require(col is not None, 'unreachable pending fleet or hospital')
+        require(type(intervals) is list and intervals, 'empty or malformed policy interval list')
+        for begin, end, base in intervals:
+            require(integer(begin) and integer(end) and first <= begin <= end <= last,
+                    'policy tick outside the service calendar')
+            if type(row) is dict:
+                require(base in labels, 'unknown base label')
+                base = labels.index(base)
+            require(integer(base) and 0 <= base < len(labels), 'invalid base index')
+            a, b = begin - first, end - first
+            if col == 0:
+                require(b == 0 or (revisit is not None and (a >= revisit or (a == 0 and revisit == 1))),
+                        'policy includes an unreachable initial state date')
+            else:
+                require(a >= pending_dates[col], 'policy predates the earliest reachable state')
+            block = slots[a:b + 1, col]
+            require(np.all(block == -1), 'duplicate or overlapping policy rows')
+            block[:] = base
+            covered += b - a + 1
+    require(covered == case['pending_rows'], 'policy does not cover all reachable pending decisions')
+    require(slots[0, 0] >= 0 and labels[slots[0, 0]] == witness['initial_base'] and
+            witness['initial_pending_return_tick'] == revisit, 'inconsistent initial decision')
+    return slots
+
+
+def replay_explicit(case, dates, pending_dates, graph, slots, factor, candidate):
+    """Evaluate only the supplied actions using the public transition probabilities."""
+    opened, calls, successors, masses, charges, choices = graph
+    q, discount = case['clock_weight'], case['discount']
+    physical = masses.sum(axis=0)
+    peak = int(physical.max()) + max(sum(a) for a in case['arrivals'])
+    ceiling = ((GRID + 2) * SCALE + SCALE - discount - 1) // (SCALE - discount)
+    require(max(discount * ceiling + SCALE, (GRID + ceiling + 2) * (q + peak),
+                6 * q**3 + 6 * q**2 + 3 * q * peak + peak**2) <= np.iinfo(np.int64).max,
+            'integer recurrence could overflow')
+    future = np.zeros(len(dates) + len(pending_dates), dtype=np.int64)
+    previous_block = -1
+    for day in range(case['steps'], -1, -1):
+        block = bisect_right(case['time_starts'], case['start_tick'] + day) - 1
+        count = bisect_right(dates, day)
+        size = bisect_right(pending_dates, day)
+        if block != previous_block:
+            arrivals = np.array(case['arrivals'][block], dtype=np.int64)
+            total = physical.copy()
+            total[opened] += arrivals.sum()
+            divisor = total * total + 3 * q * total + 6 * q ** 2
+            hold = np.maximum(1, (6 * q ** 3 + divisor // 2) // divisor)
+            denominator = total + hold
+            previous_block = block
+        accum = charges[:count] * GRID
+        if day < case['steps']:
+            accum += hold[:count] * future[:count]
+            for dest, mass in zip(successors, masses):
+                accum += mass[:count] * future[dest[:count]]
+            available = int(np.searchsorted(opened, count))
+            for mass, dest in zip(arrivals, calls):
+                accum[opened[:available]] += mass * future[dest[:available]]
+        rounded = (accum + denominator[:count] // 2) // denominator[:count]
+        if not day:
+            units = int(rounded[choices[0, slots[0, 0]]])
+            break
+        future[:count] = (rounded * discount + SCALE // 2) // SCALE
+        rows = np.flatnonzero(slots[day, :size] >= 0)
+        selected = choices[rows, slots[day, rows]]
+        future[len(dates) + rows] = future[selected]
+
+    # As in certificate(), the two rounding errors together cost at most
+    # one grid unit per step. Never treat a matching enclosure as a proof
+    # of the submitted optimality or of a narrower numerical certificate.
+    estimate = factor * Fraction(units, GRID)
+    error = factor * Fraction(SCALE, GRID * (SCALE - discount))
+    low, high = max(Fraction(), estimate - error), estimate + error
+    declared = number(candidate['value'])
+    outside = not (low <= declared <= high)
+    message = ('Reported objective outside the certified fixed-policy interval' if outside else
+               'Policy verified, submitted precision or optimality not certified by the fixed-policy replay')
+    return dict(passed=False, feasibility_passed=True, objective_verified=False if outside else None,
+                optimality_passed=None, claim_verified=False, issues=[message], reason=message,
+                objective_sense='min', variables=case['variables'], constraints=case['constraints'],
+                verified_objective_interval=[str(low), str(high)], policy_rows_checked=case['pending_rows'])
+
+
 def verify(instance, proposal, history):
     variables = constraints = 0
     value = None
     try:
         require(history == [], 'history must be empty')
         n, b, h, z, factor = decode(instance)
-        dates, pending_dates, revisit, graph = reachability(instance, n, b, h, z)
+        states = {}
+        dates, pending_dates, revisit, graph = reachability(instance, n, b, h, z, pending_states=states)
         end = instance['steps']
         regular = sum(end - t + 1 for t in dates)
         pending = 1 + sum(end - t + 1 for t in pending_dates[1:])
@@ -312,10 +463,19 @@ def verify(instance, proposal, history):
             result = proposal['result']
         else:
             result = proposal
+        if result.get("claim") == "bounded" and result.get("sense") == "min" and isinstance(result["witness"]["policy"],dict):
+            table = packed_policy(instance, result["witness"], states, pending_dates, revisit)
+            return replay_explicit(instance, dates, pending_dates, graph, table, factor, result)
         require(result['sense'] == 'min' and result['claim'] in ('feasible','finite_optimal'),
                 'the rounded witness certifies feasibility and an interval only')
         require(isinstance(result['proof'], str) and bool(result['proof'].strip()), 'missing proof')
         witness = result['witness']
+        if isinstance(witness['policy'], dict):
+            table = packed_policy(instance, witness, states, pending_dates, revisit)
+            return replay_explicit(instance, dates, pending_dates, graph, table, factor, result)
+        if isinstance(witness['policy'], list):
+            table = explicit_policy(instance, witness, states, pending_dates, revisit)
+            return replay_explicit(instance, dates, pending_dates, graph, table, factor, result)
         require(witness['policy'] == POLICY and witness['evaluation'] == EVALUATION,
                 'witness specifies a different policy or evaluation rule')
         action, units, certified = certificate(instance, dates, pending_dates, graph)

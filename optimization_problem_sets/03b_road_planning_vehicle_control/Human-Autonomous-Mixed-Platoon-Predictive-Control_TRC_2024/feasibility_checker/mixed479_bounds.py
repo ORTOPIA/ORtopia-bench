@@ -31,5 +31,8 @@ def primal(d,a,v,D,post=None):
     if (x.min()<D*d['minimum_speed'] or x.max()>D*d['maximum_speed'] or 4*dt.min()<D*d['min_acceleration'] or 4*dt.max()>D*d['max_acceleration']
             or (-np.diff(a['position'].astype('i8'))<256*d['safe_distance']).any() or surplus.min()<0):raise ValueError('AV dynamics, limits or safety row failed')
     h=human(d,x[:,-1],D,post)
-    if not h['all_stages_certified']:raise ValueError('Uncertified human chance constraint')
+    if h['certainly_violated_stages']:
+        raise ValueError(f"Human chance constraint violated at {h['certainly_violated_stages']} stages even using optimistic bounds")
+    if not h['all_stages_certified']:
+        raise ArithmeticError(f"Human chance constraint unresolved at {h['uncertified_stages']} stages; no violation certified")
     return F(cost,D**2),h

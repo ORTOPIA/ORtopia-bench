@@ -121,10 +121,51 @@ def warehouse_decode(b,sol):
         for i,r in enumerate(res):v[ix[key][i]]=[dv[f'{key}[{r},{ls[s]},{ls[j]}]'] for s,j in zip(ar['src'],ar['dst'])]
     return v
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def warehouse_check(data,sol):
+    return _check_reported_objective(sol, _audit_warehouse_check(data,sol))
+
+
+def _audit_warehouse_check(data,sol):
     import numpy as np,math
-    b=warehouse_data(data);n=b['n'];ix=b['ix'];v=warehouse_decode(b,sol);obj=float(sol.get('objective_value',sol.get('objective')))
-    if not math.isfinite(obj) or not np.isfinite(v).all():raise ValueError('Invalid warehouse decision values')
+    b=warehouse_data(data);n=b['n'];ix=b['ix'];v=warehouse_decode(b,sol)
+    if not np.isfinite(v).all():raise ValueError('Invalid warehouse decision values')
     nr,peak,bad=warehouse_rows(b,v)
     def test(k,val):
         nonlocal peak
@@ -133,7 +174,7 @@ def warehouse_check(data,sol):
     test('nonnegative',-v)
     for k in ('alpha','beta','gamma','mu','delta','varepsilon','sigma','delta_order','varepsilon_order','sigma_order'):
         a=v[ix[k]];test('integrality_'+k,abs(a-np.rint(a)));test('bound_'+k,a-((3 if k=='sigma_order' else n+1) if k.endswith('_order') else 1))
-    num=v[ix['quantity']];mu=v[ix['mu']];visit=v[ix['beta']];alpha=v[ix['alpha']];loads=(alpha*b['qty'][:,None]).reshape(n,2,2).sum(1).T;test('full_order_quantity',abs(loads-num.sum(1)));test('full_weight',num.sum(1)@b['W']-data['weight_capacity']);test('full_volume',num.sum(1)@b['V']-data['volume_capacity']);test('full_visit',visit-mu.sum(2));M=b['M'];dur=b['h']*mu.sum(2);A=b['A'];ar=np.flatnonzero(A['src']<n);s=A['src'][ar];j=A['dst'][ar];t=b['travel'][ar];rho=v[ix['rho']];end=v[ix['epsilon']];theta=v[ix['theta']];test('full_robot_timing',rho[:,s]+dur[:,s]+t-M*(1-v[ix['delta']][:,ar])-end[:,j]);test('full_picker_timing',rho[:,s]+dur[:,s]+t-M*(1-v[ix['varepsilon']][:,ar])-theta[:,j]);test('full_precedence',rho+dur-M*(1-v[ix['sigma']][:,b['local']['ij'][[0,1],[1,0]]].T)-rho[::-1]);test('objective',abs(v[ix['makespan']]-obj));return dict(passed=not bad,method='warehouse_route_order_stock_full_pick_durations_synchronization_and_capacity_equations',variables=b['nv'],constraints=nr,objective_recomputed=float(v[ix['makespan']]),max_violation=peak,violations=bad)
+    num=v[ix['quantity']];mu=v[ix['mu']];visit=v[ix['beta']];alpha=v[ix['alpha']];loads=(alpha*b['qty'][:,None]).reshape(n,2,2).sum(1).T;test('full_order_quantity',abs(loads-num.sum(1)));test('full_weight',num.sum(1)@b['W']-data['weight_capacity']);test('full_volume',num.sum(1)@b['V']-data['volume_capacity']);test('full_visit',visit-mu.sum(2));M=b['M'];dur=b['h']*mu.sum(2);A=b['A'];ar=np.flatnonzero(A['src']<n);s=A['src'][ar];j=A['dst'][ar];t=b['travel'][ar];rho=v[ix['rho']];end=v[ix['epsilon']];theta=v[ix['theta']];test('full_robot_timing',rho[:,s]+dur[:,s]+t-M*(1-v[ix['delta']][:,ar])-end[:,j]);test('full_picker_timing',rho[:,s]+dur[:,s]+t-M*(1-v[ix['varepsilon']][:,ar])-theta[:,j]);test('full_precedence',rho+dur-M*(1-v[ix['sigma']][:,b['local']['ij'][[0,1],[1,0]]].T)-rho[::-1]);return dict(passed=not bad,method='warehouse_route_order_stock_full_pick_durations_synchronization_and_capacity_equations',variables=b['nv'],constraints=nr,objective_recomputed=float(v[ix['makespan']]),max_violation=peak,violations=bad)
 
 def solve_warehouse(data,limit=3600):
     import numpy as np,gurobipy as gp,time,os

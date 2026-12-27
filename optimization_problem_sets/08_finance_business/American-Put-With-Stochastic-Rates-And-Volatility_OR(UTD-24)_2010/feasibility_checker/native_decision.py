@@ -33,7 +33,14 @@ def evaluate(x, p):
         str(t) for t in range(1, T)
     }:
         raise ValueError("Invalid exercise flags or dates")
-    if w.get("at_maturity", "exercise if stock <= strike") != "exercise if stock <= strike":
+    rule = w.get("at_maturity", "exercise if stock <= strike")
+    if rule in ("exercise_if_in_the_money", "exercise_if_positive", "exercise if stock < strike"):
+        # For a put, strictly positive intrinsic value means stock < strike.
+        # A zero-payoff tie can change the actual exercise decision. Only
+        # accept this spelling if the actions agree at every terminal node.
+        if any(payoff == 0 for payoff in reward[T]):
+            raise ValueError("Strict exercise differs at maturity where stock equals strike")
+    elif rule != "exercise if stock <= strike":
         raise ValueError("Unsupported exercise rule")
     future = np.repeat(np.maximum(0, reward[T])[:, None], 9, axis=1) * k
     multiplier = 1

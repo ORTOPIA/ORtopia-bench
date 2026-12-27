@@ -169,11 +169,52 @@ def solve_dock_calls(d,limit=3600):
     return sol
 
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def dock_check(data,sol):
     if sol.get('dock_decisions',{}).get('encoding')=='single_slot_port_calls_v1':return dock_dispatch_check(data,sol)
+    return _check_reported_objective(sol, _audit_dock_check(data,sol))
+
+
+def _audit_dock_check(data,sol):
     import numpy as np,math
-    b=dock_layout(data);v=dock_decode(b,sol);ix=b['ix'];T=b['T'];obj=float(sol.get('objective_value',sol.get('objective')))
-    if not math.isfinite(obj) or not np.isfinite(v).all():raise ValueError('Nonfinite decisions or objective')
+    b=dock_layout(data);v=dock_decode(b,sol);ix=b['ix'];T=b['T']
+    if not np.isfinite(v).all():raise ValueError('Nonfinite decisions or objective')
     nr,peak,bad=dock_rows(b,v)
     def chk(k,diff):
         nonlocal peak
@@ -184,7 +225,7 @@ def dock_check(data,sol):
     suffix=np.maximum.accumulate(bb[:,::-1],axis=1)[:,::-1];latter=np.arange(T).clip(1)-1
     for k in range(b['n']):
         li=np.flatnonzero(np.arange(b['n'])!=k);pairs_to=v[ix['x'][b['ij'][k,li]]];chk('e22_original',pairs_to[:,None]+bb[li]+suffix[k,latter]-2)
-    mu=v[ix['mu']];de=v[ix['delta']];gm=v[ix['Gamma']];chk('e56_e57_original',np.abs(de-gm[:,:,None]+np.concatenate((np.zeros((*gm.shape,1)),mu[:,:,:-1].cumsum(2)),axis=2)));real=float(v[ix['c']].sum());chk('objective',abs(real-obj));raw=nr+len(pairs)*(T*(T+1)//2+T-2);return dict(passed=not bad,max_violation=peak,violations=bad,method='all_original_dock_resource_rows_plus_suffix_test_for_all_e22_and_cumulative_e57',variables=b['nv'],constraints=raw,native_constraints=nr,objective_recomputed=real)
+    mu=v[ix['mu']];de=v[ix['delta']];gm=v[ix['Gamma']];chk('e56_e57_original',np.abs(de-gm[:,:,None]+np.concatenate((np.zeros((*gm.shape,1)),mu[:,:,:-1].cumsum(2)),axis=2)));real=float(v[ix['c']].sum());raw=nr+len(pairs)*(T*(T+1)//2+T-2);return dict(passed=not bad,max_violation=peak,violations=bad,method='all_original_dock_resource_rows_plus_suffix_test_for_all_e22_and_cumulative_e57',variables=b['nv'],constraints=raw,native_constraints=nr,objective_recomputed=real)
 
 def solve_dock(data,limit=3600):
     if data.get('late_common_berth_shifts'):return solve_dock_calls(data,limit)

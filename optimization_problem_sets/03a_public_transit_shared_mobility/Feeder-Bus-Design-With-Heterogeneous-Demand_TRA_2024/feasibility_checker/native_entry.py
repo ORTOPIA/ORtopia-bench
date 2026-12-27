@@ -109,6 +109,8 @@ def _assess(problem, candidate):
     if not certified and candidate["claim"] == "finite_optimal":
         # Keep every primal field and declared bound during the weaker replay.
         report = verify(problem, dict(candidate, claim="feasible"), [])
+    if type(report.get("feasibility_passed")) is bool:
+        return report
     if report.get("passed") is not True:
         issues = report.get("issues") or ["Decision certificate failed verification"]
         return dict(

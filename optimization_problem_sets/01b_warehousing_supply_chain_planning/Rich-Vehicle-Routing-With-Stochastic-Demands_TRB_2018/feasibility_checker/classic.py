@@ -27,7 +27,9 @@ def check(pid,instance,solution,scratch):
     data=json.loads(raw)
     submitted=json.loads(solution.read_bytes())
     digest=hashlib.sha256(raw).hexdigest()
-    if submitted.get('schema_version')=='benchmark.template.v1':
+    if submitted.get('schema_version') in ('benchmark.template.v1','benchmark.solution.v1'):
+        if set(submitted)-{'schema_version','problem_id','instance_sha256','decisions','instructions'}:
+            return dict(passed=False,reason='Unknown template fields')
         if submitted.get('instance_sha256')!=digest or submitted.get('problem_id')!=pid or not isinstance(submitted.get('decisions'),dict):
             return dict(passed=False,reason='Invalid identity or decisions')
         submitted=submitted['decisions']
@@ -44,13 +46,11 @@ def check(pid,instance,solution,scratch):
         return dict(passed=False,reason="Wrong case identifier")
     sys.path.insert(0, str(HERE / "archive"))
     import publication_check
-    if str(submitted.get('status','')).lower() in ('feasible','submitted','incumbent') and 'solver_metadata' not in submitted:
-        submitted.pop('status',None)
-    if 'status' not in submitted:
-        submitted.setdefault('instance_id',case)
-        small=case=='small_01'
-        submitted['status']='FEASIBLE'
-        submitted['objective_exact']=str(Fraction(str(submitted.get('objective', submitted.get('objective_value')))))
+    submitted.setdefault('instance_id',case)
+    status = str(submitted.get('status','feasible')).upper()
+    submitted['status'] = 'FEASIBLE' if status in ('SUBMITTED','INCUMBENT') else status
+    if 'objective' in submitted:
+        submitted.setdefault('objective_value', submitted['objective'])
     candidate = SubmittedDocument(submitted)
     res=publication_check.check(instance,candidate)
     if isinstance(res,bool):

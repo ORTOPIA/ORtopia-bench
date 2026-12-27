@@ -25,8 +25,12 @@ def check(pid,instance,solution,scratch):
         return dict(passed=False,category='format_error',reason='Supply nonempty decision variables')
     case=(data.get('metadata') or {}).get('instance_id',data.get('instance_id',data.get('case',data.get('id'))))
     expected=case.removeprefix('paper11_').split('_seed_')[0] if case.startswith('paper11_small') else case
-    if submitted.get('instance_id',expected)!=expected:
-        return dict(passed=False,reason="Wrong case identifier")
+    # The source uses the full seeded identifier. The public index also
+    # permits a short ID, but only with the same registered input digest.
+    if submitted.get('instance_id',expected) not in (expected,case) or any(
+            submitted.get(field, case) != case for field in ('native_instance_id', 'case')):
+        return dict(passed=False, category='input_mismatch',
+                    reason=f"Expected instance_id {expected} or {case}, case {case}")
     from shutil import copytree
     target=scratch/'archive'
     def ignore(parent,names):
@@ -36,10 +40,6 @@ def check(pid,instance,solution,scratch):
         copytree(HERE/'archive',target,dirs_exist_ok=True)
     sys.path.insert(0,str(target))
     import publication_check
-    if 'status' not in submitted:
-        submitted.setdefault('instance_id',case)
-        small=case=='paper11_small_03_seed_20262219'
-        
     candidate=scratch/'submitted.json'
     candidate.write_text(json.dumps(submitted,allow_nan=False))
     res=publication_check.check(instance,candidate)

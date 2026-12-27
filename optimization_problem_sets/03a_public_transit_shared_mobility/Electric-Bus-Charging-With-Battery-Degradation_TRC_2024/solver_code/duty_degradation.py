@@ -294,7 +294,48 @@ def duty_objective(b,a):
     for k in ('trip','charge_bins','deadhead'):kcost+=np.sum(a[k]*b['bin'][:,2],axis=(1,2))*b['E']
     return kcost
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def duty_check(raw,sol):
+    return _check_reported_objective(sol, _audit_duty_check(raw,sol))
+
+
+def _audit_duty_check(raw,sol):
     import numpy as np,math
     b=duty_data(raw);a=duty_read(b,sol);ix,nv=duty_layout(b);V,n,P,B=b['V'],b['n'],b['P'],b['B'];i,j=b['i'],b['j'];st,en,x,be,af,ch,de,tm=(a[k] for k in list(ix)[:8]);E=b['E'][:,None];M=b['M'];dh=b['dh'];lo=b['lo'][:,None]*E;hi=b['hi'][:,None]*E;peak=0;bad={};nr=0
     def ck(k,r,count=True):
@@ -310,9 +351,8 @@ def duty_check(raw,sol):
     for k in ('trip','initial','charge_bins','deadhead'):
         soc=a[k];flag=a[k+'_flag'];total=(be-af)/E if k=='trip' else b['start']*st/E if k=='initial' else ch/E if k=='charge_bins' else dh*x/E;upper=be/E if k=='trip' else np.broadcast_to(b['hi'][:,None],be.shape) if k=='initial' else (be[:,j]+dh)/E;lower=af/E if k=='trip' else be/E if k=='initial' else af[:,i]/E if k=='charge_bins' else be[:,j]/E;ck(k+'_total',abs(soc.sum(2)-total));ck(k+'_width',soc-(top-bot)*flag);ck(k+'_top',soc-upper[...,None]+bot-1+flag);ck(k+'_bottom',soc-top+lower[...,None]-1+flag)
         if k!='trip':ck(k+'_active',flag-(st if k=='initial' else x)[...,None])
-    v=float(duty_objective(b,a).sum());reported=float(sol.get('objective_value',sol.get('objective')))
-    if not math.isfinite(reported):raise ValueError('Nonfinite duty cost')
-    ck('objective',abs(v-reported),False);return dict(passed=not bad,max_violation=peak,violations=bad,variables=nv,constraints=nr,objective_recomputed=v,method='Original fleet, unit trip coverage, arcs, conditional energy, charging, blocked peak service and every degradation SOC mass and activation inequality.')
+    v=float(duty_objective(b,a).sum())
+    return dict(passed=not bad,max_violation=peak,violations=bad,variables=nv,constraints=nr,objective_recomputed=v,method='Original fleet, unit trip coverage, arcs, conditional energy, charging, blocked peak service and every degradation SOC mass and activation inequality.')
 
 def duty_pack(a):
     import numpy as np

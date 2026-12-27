@@ -152,7 +152,48 @@ def fleet_objective(b,a):
     import numpy as np
     d=b['d'];return float(np.sum(a['battery']*b['fleet'][:,None]*b['cost_bat'])+b['site']*a['charger_type'].sum()+np.sum(a['charger_count']*b['charger'])+365*np.dot(a['power'],b['dur']*b['cost_price'][b['loc_peak'][b['loc']]])+12*np.sum(a['peak']*[d['offpeak_demand'],d['peak_demand']]))
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def fleet_check(raw,sol):
+    return _check_reported_objective(sol, _audit_fleet_check(raw,sol))
+
+
+def _audit_fleet_check(raw,sol):
     import math,numpy as np
     b=fleet_data(raw);d=b['d'];names=sol.get('decision_values',sol.get('variables'));ix,nv=fleet_layout(b);R=len(b['fleet']);T=b['T'];N=len(b['E']);e=b['events'];ns=len(e);L=len(b['index']);C=len(b['pw']);cap=b['cap'];pw=b['pw'];term=b['term'];loc=b['loc'];B=b['beg']
     if names is not None:
@@ -183,9 +224,8 @@ def fleet_check(raw,sol):
     for k,v in a.items():chk(k+'_lower',-v)
     for k in ['battery','charger_type','charger_count','event','charge_active']:chk(k+'_integer',abs(a[k]-np.rint(a[k])))
     for k in ['battery','charger_type','event','charge_active']:chk(k+'_upper',a[k]-1)
-    bat,y,nc,arr,dep,z,on,p,peak=a.values();chk('cell_power_domain',p-pw.max());chk('battery_per_route',abs(bat.sum(1)-1));selected=y.sum(1);chk('charger_type_per_terminal',selected-1);chk('charger_count_activation',nc-b['nt'][:,None]*y);capac=(bat@cap)[b['route']];hi=capac*d['socmax'];lo=capac*d['socmin'];previous=np.roll(dep,1);previous[b['b0']]=hi[b['b0']];chk('arrival_balance',abs(arr-previous+b['E']));chk('arrival_soc',np.maximum(lo-arr,arr-hi));chk('departure_soc',np.maximum(lo-dep,dep-hi));chk('charge_active_power',p-pw.max()*on);chk('charge_active_station',on-selected[term[e]]);chk('charger_rate',p-(y@pw)[term[e]]);chk('event_station',z-selected[term]);chk('event_active',z-np.bincount(e,weights=on,minlength=N));chk('cell_event',on-z[e]);chk('leg_energy',abs(dep-arr-np.bincount(e,weights=p*b['dur'],minlength=N)));lt=b['loc_term'];chk('occupied_chargers',np.bincount(loc,weights=on,minlength=L)-nc.sum(1)[lt]);chk('site_power',np.bincount(loc,weights=p,minlength=L)-(nc@pw)[lt]);chk('cell_peak',np.bincount(loc,weights=p*b['dur'],minlength=L)/b['delta']-peak[lt,b['loc_peak']]);cost=fleet_objective(b,a);reported=float(sol.get('objective_value',sol.get('objective')))
-    if not math.isfinite(reported):raise ValueError('Nonfinite fleet objective')
-    chk('objective',abs(cost-reported));counts=R+T+T*C+8*N+4*ns+3*L;return dict(passed=not bad,max_violation=maxv,violations=bad,variables=nv,constraints=counts,objective_recomputed=cost,method='All original routes, charger choices and counts, cell occupancy, charge power, time overlap, battery state, terminal peak demand and annualized cost equations.')
+    bat,y,nc,arr,dep,z,on,p,peak=a.values();chk('cell_power_domain',p-pw.max());chk('battery_per_route',abs(bat.sum(1)-1));selected=y.sum(1);chk('charger_type_per_terminal',selected-1);chk('charger_count_activation',nc-b['nt'][:,None]*y);capac=(bat@cap)[b['route']];hi=capac*d['socmax'];lo=capac*d['socmin'];previous=np.roll(dep,1);previous[b['b0']]=hi[b['b0']];chk('arrival_balance',abs(arr-previous+b['E']));chk('arrival_soc',np.maximum(lo-arr,arr-hi));chk('departure_soc',np.maximum(lo-dep,dep-hi));chk('charge_active_power',p-pw.max()*on);chk('charge_active_station',on-selected[term[e]]);chk('charger_rate',p-(y@pw)[term[e]]);chk('event_station',z-selected[term]);chk('event_active',z-np.bincount(e,weights=on,minlength=N));chk('cell_event',on-z[e]);chk('leg_energy',abs(dep-arr-np.bincount(e,weights=p*b['dur'],minlength=N)));lt=b['loc_term'];chk('occupied_chargers',np.bincount(loc,weights=on,minlength=L)-nc.sum(1)[lt]);chk('site_power',np.bincount(loc,weights=p,minlength=L)-(nc@pw)[lt]);chk('cell_peak',np.bincount(loc,weights=p*b['dur'],minlength=L)/b['delta']-peak[lt,b['loc_peak']]);cost=fleet_objective(b,a)
+    counts=R+T+T*C+8*N+4*ns+3*L;return dict(passed=not bad,max_violation=maxv,violations=bad,variables=nv,constraints=counts,objective_recomputed=cost,method='All original routes, charger choices and counts, cell occupancy, charge power, time overlap, battery state, terminal peak demand and annualized cost equations.')
 
 def fleet_matrix(b,lower=None):
     import numpy as np

@@ -65,9 +65,50 @@ def terminal_pack(b,v):
         a=v[ids].ravel();i=np.r_[0,np.flatnonzero(a[1:]!=a[:-1])+1];out[k]=dict(lengths=np.diff(np.r_[i,len(a)]).tolist(),values=a[i].tolist())
     return dict(encoding='row-major value runs over the supplied bus, headway, route and charging-slot sets',arrays=out)
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def terminal_check(data,cand):
+    return _check_reported_objective(cand, _audit_terminal_check(data,cand))
+
+
+def _audit_terminal_check(data,cand):
     import numpy as np,math
-    b=terminal_data(data);ix=b['ix'];v=np.zeros(b['nv']);dv=cand.get('decision_values',cand.get('variables'));obj=float(cand.get('objective_value',cand.get('objective')));B,K,H,Y=(b[k] for k in ('B','K','Q','Y'));axes={'I':[B,H,K],'kappa':[H,K],'N':[H,K],'nu':[B,Y],'Gs':[K],'Gd':[K],'Gb':[],'phi':[B],'Nk':[K],'Pk':[K],'gammaH':[H,K],'gammaB':[B]}
+    b=terminal_data(data);ix=b['ix'];v=np.zeros(b['nv']);dv=cand.get('decision_values',cand.get('variables'));B,K,H,Y=(b[k] for k in ('B','K','Q','Y'));axes={'I':[B,H,K],'kappa':[H,K],'N':[H,K],'nu':[B,Y],'Gs':[K],'Gd':[K],'Gb':[],'phi':[B],'Nk':[K],'Pk':[K],'gammaH':[H,K],'gammaB':[B]}
     for k,coords in axes.items():
         idx=ix[k]
         if dv is None:
@@ -76,7 +117,7 @@ def terminal_check(data,cand):
             v[idx.ravel()]=np.repeat(vs,ln)
         else:
             for pos in np.ndindex(idx.shape):v[idx[pos]]=dv[k+'['+','.join(str(a[i]) for a,i in zip(coords,pos))+']' if coords else k]
-    if not np.isfinite(v).all() or not math.isfinite(obj):raise ValueError('Nonfinite terminal policy or objective')
+    if not np.isfinite(v).all():raise ValueError('Nonfinite terminal policy')
     I,kp,F,nu,gs,gd,gb,phi,nk,pk,gH,gB=[v[idx] for idx in list(ix.values())[:-3]];sk=b['sk'];M=b['M'];vol=b['v'];p=b['pen'];beta=b['beta'];lam=b['lam'];n=b['N'];h=np.arange(1,b['H']+1)[:,None];A=I.sum((0,1));S=kp.sum(0);used=I.sum(0);bus=I.sum((1,2));peak=0.;bad={}
     def test(k,raw):
         nonlocal peak
@@ -85,7 +126,7 @@ def terminal_check(data,cand):
     test('variable_lower_bounds',-v[:b['sourcevars']]);test('charge_domain',phi-100)
     for k in ('I','kappa','N','nu'):
         a=v[ix[k]];test('integrality_'+k,abs(a-np.rint(a)));test('binary_upper_'+k,a-1)
-    test('service_deviation',abs(sk-S)-gs);test('deadhead_deviation',abs(b['a']-A+S)-gd);test('SOC_penalty',100-phi[:,None,None]-beta[:,None,None]-M*(1-I+2*kp)-gb);test('one_assignment',bus-1);test('slot_capacity',used-1);test('prefix',used[1:]-used[:-1]);test('formation_count',abs(A-(h*F).sum(0)));test('Nk',abs(nk-A));test('one_formation',F.sum(0)-1);test('headway',abs(pk-(vol*F/h).sum(0)));test('slot_lower_1',vol*(1-used)-M*used-gH);test('slot_upper_1',gH-pk*(h-.5)-M*(1-used));test('slot_lower_2',pk*(h-.5)-M*(1-used)-gH);test('slot_upper_2',gH-vol*(1-used)-M*used);test('bus_slot_time',abs(gB[:,None,None]-gH)-M*(1-I));test('bus_arrival',lam[:,None,None]-M*(1-I)-gH);test('service_energy',b['cs']*kp+b['cd']*(1-kp)-M*(1-I)-beta[:,None,None]-phi[:,None,None]);test('kappa_count',S-A);test('kappa_rank',-M*(1-kp)+h-A);test('charged_SOC',beta+phi-100);test('idle_lower',vol*(1-bus)-M*bus-gB);test('idle_upper',gB-vol*(1-bus)-M*bus);test('pile_limit',nu.sum(0)-1);test('charging_open',nu-M*(1-nu)-b['gamma']+lam[:,None]);test('charging_close',nu-M*(1-nu)+b['end']-gB[:,None]);test('charge_amount',phi-vol*b['power']/b['ny']*nu.sum(1));value=float(p['Cs']*gs.sum()+p['Cd']*gd.sum()-p['rho1']*phi.sum()+p['rho2']*gb);test('objective',abs(value-obj));H=b['H'];ny=b['ny'];rows=8+2*n*H+n+2*H+2*(H-1)+8+8*H+8*n*H+2+2*H+n+2*n+ny+2*n*ny+n;return dict(passed=not bad,method='original_service_deadhead_headway_bus_arrival_SOC_pile_capacity_and_charging_windows',variables=b['sourcevars'],constraints=rows,max_violation=peak,violations=bad,objective_recomputed=value)
+    test('service_deviation',abs(sk-S)-gs);test('deadhead_deviation',abs(b['a']-A+S)-gd);test('SOC_penalty',100-phi[:,None,None]-beta[:,None,None]-M*(1-I+2*kp)-gb);test('one_assignment',bus-1);test('slot_capacity',used-1);test('prefix',used[1:]-used[:-1]);test('formation_count',abs(A-(h*F).sum(0)));test('Nk',abs(nk-A));test('one_formation',F.sum(0)-1);test('headway',abs(pk-(vol*F/h).sum(0)));test('slot_lower_1',vol*(1-used)-M*used-gH);test('slot_upper_1',gH-pk*(h-.5)-M*(1-used));test('slot_lower_2',pk*(h-.5)-M*(1-used)-gH);test('slot_upper_2',gH-vol*(1-used)-M*used);test('bus_slot_time',abs(gB[:,None,None]-gH)-M*(1-I));test('bus_arrival',lam[:,None,None]-M*(1-I)-gH);test('service_energy',b['cs']*kp+b['cd']*(1-kp)-M*(1-I)-beta[:,None,None]-phi[:,None,None]);test('kappa_count',S-A);test('kappa_rank',-M*(1-kp)+h-A);test('charged_SOC',beta+phi-100);test('idle_lower',vol*(1-bus)-M*bus-gB);test('idle_upper',gB-vol*(1-bus)-M*bus);test('pile_limit',nu.sum(0)-1);test('charging_open',nu-M*(1-nu)-b['gamma']+lam[:,None]);test('charging_close',nu-M*(1-nu)+b['end']-gB[:,None]);test('charge_amount',phi-vol*b['power']/b['ny']*nu.sum(1));value=float(p['Cs']*gs.sum()+p['Cd']*gd.sum()-p['rho1']*phi.sum()+p['rho2']*gb);H=b['H'];ny=b['ny'];rows=8+2*n*H+n+2*H+2*(H-1)+8+8*H+8*n*H+2+2*H+n+2*n+ny+2*n*ny+n;return dict(passed=not bad,method='original_service_deadhead_headway_bus_arrival_SOC_pile_capacity_and_charging_windows',variables=b['sourcevars'],constraints=rows,max_violation=peak,violations=bad,objective_recomputed=value)
 
 def solve_terminal(d,limit=3600):
     import numpy as np,gurobipy as gp,time,os

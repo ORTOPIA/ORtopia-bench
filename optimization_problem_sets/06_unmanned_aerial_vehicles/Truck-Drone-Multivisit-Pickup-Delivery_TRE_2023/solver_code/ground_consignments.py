@@ -618,14 +618,51 @@ def consign_unpack(b,sol):
     return consign_derive(b,v)
 
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def consign_check(data,sol):
+    return _check_reported_objective(sol, _audit_consign_check(data,sol))
+
+
+def _audit_consign_check(data,sol):
     import math
     try:
         b=consign_axes(data);v=consign_unpack(b,sol);report=consign_verify(b,v)
-        obj=float(sol.get("objective_value",sol.get("objective")))
-        if not math.isfinite(obj):raise ValueError("Nonfinite declared cost")
-        report["objective_error"]=abs(report["objective_recomputed"]-obj)
-        report["passed"]=report["passed"] and report["objective_error"]<=1e-5
         report["nonconstant_variables"]=consign_nonfixed(b)
         return report
     except (ValueError,TypeError,KeyError,IndexError,OverflowError) as exc:

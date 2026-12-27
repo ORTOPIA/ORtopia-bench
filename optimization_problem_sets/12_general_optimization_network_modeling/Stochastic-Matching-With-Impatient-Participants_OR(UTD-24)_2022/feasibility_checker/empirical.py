@@ -30,9 +30,27 @@ def check(pid, instance, solution, scratch):
 
 from fractions import Fraction as F
 def evaluate(d,s):
-    if s.get("policy")!="At every event match min(taxis,parties) cross-type pairs, no same-type pairs." or s.get("signed_state")!="taxis minus parties":
+    policy=s.get("policy")
+    if isinstance(policy,dict):
+        counts=policy.get("pair_counts")
+        if (set(policy)!={"type","state","pair_counts"} or policy["type"]!="greedy_cross_type"
+                or policy["state"]!=["taxi","hiring_party"] or policy["state"]!=d["types"]
+                or not isinstance(counts,dict) or set(counts)!={"taxi,taxi","taxi,hiring_party","hiring_party,hiring_party"}
+                or any(type(counts[k]) is not int or counts[k]!=0 for k in ("taxi,taxi","hiring_party,hiring_party"))
+                or counts["taxi,hiring_party"] not in ("min(taxi, hiring_party)","min(taxi,hiring_party)")):
+            raise FileNotFoundError("Cannot certify this two-type policy with the greedy transition model")
+        # Matching all possible cross pairs leaves at least one queue empty.
+        # The signed difference is therefore an exact sufficient state.
+        signed=s.get("signed_state","taxis minus parties")
+    elif policy=="At every event match min(taxis,parties) cross-type pairs, no same-type pairs.":
+        signed=s.get("signed_state")
+    else:
         raise FileNotFoundError("The submitted policy needs a separate transition model")
-    K=s["cutoff_per_side"]
+    if signed!="taxis minus parties":
+        raise FileNotFoundError("Signed queue must be taxis minus hiring parties")
+    # The truncation depth controls only checker precision. Both tail bounds
+    # and the twelve-decimal test below still apply when it is not supplied.
+    K=s.get("cutoff_per_side",128)
     assert type(K) is int and 1<=K<=2048
     a,b=map(F,d["arrival_rates"])
     mu,nu=map(F,d["patience_hazards"])

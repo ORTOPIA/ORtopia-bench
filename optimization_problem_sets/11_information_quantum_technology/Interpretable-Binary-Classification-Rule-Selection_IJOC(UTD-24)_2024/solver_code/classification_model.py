@@ -144,12 +144,48 @@ def feature_check_arrays(data,candidate,arrays):
             float(np.max((1-t-missing)[~positive],initial=0)),float(np.max((1-y[:,None]-missing)[~positive],initial=0)),
             float(np.max((y-t.sum(1))[positive],initial=0)),float(np.max((t.sum(1)-2*y)[~positive],initial=0)))
     value=float(weight[positive]@y[positive]+weight[~positive]@(1-y[~positive]))
-    claimed=float(candidate.get("objective_value",candidate.get("objective")))
-    if not np.isfinite(claimed):raise ValueError("Nonfinite reported classifier objective")
-    bad=max(bad,abs(claimed-value))
-    return dict(passed=bool(bad<=1e-5),max_violation=bad,objective_recomputed=value,variables=int(3*n+2*p),
+    report = dict(passed=bool(bad<=1e-5),max_violation=bad,objective_recomputed=value,variables=int(3*n+2*p),
                 constraints=int(2*positive.sum()*p+4*(~positive).sum()+n+2),
                 method="Every original positive literal, negative clause, weighted accuracy and true-prediction linkage, replayed using complete sparse literal vectors.")
+
+    return _check_reported_objective(candidate, report)
+
+
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
 
 
 def feature_signatures(data,arrays):

@@ -73,5 +73,22 @@ def enclosure(case,sol):
 def evaluate(case,sol):
     case=json.loads(json.dumps(case),parse_float=F)
     sol=json.loads(json.dumps(sol),parse_float=F)
+    if isinstance(sol.get("states"),list):
+        names = list(case["scenarios"])
+        if names != ["blue","red"] or len(sol["states"]) != 2 or len(sol["control"]) != 1:
+            raise ValueError("Unrecognized control or scenario axes")
+        def flatten(state):
+            if not (len(state)==2 and all(len(row)==2 for row in state)
+                    and all(len(z)==2 for row in state for z in row)):
+                raise ValueError("Expected two by two complex states")
+            return state[0]+state[1]
+        def named(vals):
+            return dict(zip(names,vals,strict=True))
+        if set(sol)!={"states","control","risk_threshold","risk_excess","scenario_losses",
+                      "CVaR","SOS1_penalty","objective_value"}:
+            raise ValueError("Inconsistent scenario fields")
+        sol = dict(control=sol["control"][0],states=named([[flatten(s) for s in history] for history in sol["states"]]),
+                   loss=named(sol["scenario_losses"]),zeta=sol["risk_threshold"],r=named(sol["risk_excess"]),
+                   F_L=sol["SOS1_penalty"],F_C=sol["CVaR"],objective=sol["objective_value"])
     lo,hi=enclosure(case,sol)
     return (lo+hi)/2

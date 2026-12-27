@@ -130,7 +130,8 @@ def passengers(onboard, route):
 
 
 def verify(case, sol, byte_count, checks):
-    compact='Bellman_postorder_trace' not in sol
+    named = sol.get('scope')=='full_history_tree' and sol.get('encoding',{}).get('position')=='km'
+    compact=named or 'Bellman_postorder_trace' not in sol
     equal(case['paper'], 20, 'paper')
     equal(case['mathematical_model_sha256'], SOURCE, 'declared model identifier')
     equal(case['family'], FAMILY, 'instance family')
@@ -141,7 +142,11 @@ def verify(case, sol, byte_count, checks):
     equal(case['derived']['N_u'], horizon, 'control horizon')
     equal(case['constants'], {'B_L_1': [1, -1, 0, 0], 'B_T_1': [[0], [0], [1], [0]]}, 'printed selectors')
     equal(sol['instance_id'], case['instance_id'], 'solution instance identifier')
-    require(sol['status']=='OPTIMAL' or compact and sol['status']=='FEASIBLE', 'solution status')
+    if named:
+        require(sol['family']==FAMILY and sol['pricing']=='physical_after_stop_at_issue'
+                and sol['status'] in ('optimal','feasible'), 'Named policy scope')
+    else:
+        require(sol['status']=='OPTIMAL' or compact and sol['status']=='FEASIBLE', 'solution status')
     if not compact: equal(sol['family'], FAMILY, 'solution family')
     if not compact: equal(sol['scope'], 'Full general-horizon expected-increment problem on the supplied tree, using the source-selected issue-time route, pickup indicator, cumulative departure clock and after-stop occupancy. The conflicting literal Appendix A matrix product is reported separately.', 'scope declaration')
     if not compact: equal(sol['pricing'], 'Each issued route uses cumulative leg times and after-stop loads. z is one at a pickup and zero at a delivery. The legacy passenger prices remain in the input. Slot 0 is the preceding plan. Only node 1 is applied now.', 'pricing declaration')
@@ -179,13 +184,18 @@ def verify(case, sol, byte_count, checks):
         z[codes[label]] = 1
         bounded_int(pair['delivery'], 1, 3, 'legacy delivery coefficient')
         z[-codes[label]] = 0
-    fields(sol['encoding'], {
-        'state_per_vehicle': ['x in thirds of a kilometre', 'onboard passenger code or zero', 'signed pending stop codes'],
-        'positive_codes_in_order': labels, 'signs': 'positive pickup, negative delivery',
-        'action': ['one-based vehicle', 'final pickup rank', 'final delivery rank'],
-        'exact_ratios': '[numerator, positive denominator]',
-        'Bellman_alternative': ['vehicle', 'pu', 'de', 'conditional terminal value numerator', 'child refs in binary order']
-    }, 'certificate encoding')
+    if named:
+        fields(sol['encoding'],dict(action=['vehicle','pickup_position','delivery_position'],
+               index_base=1, trace_id_base=0, position='km', time='minutes', z='pickup indicator',
+               value='conditional expected leaf fleet cost'),'named action encoding')
+    else:
+        fields(sol['encoding'], {
+            'state_per_vehicle': ['x in thirds of a kilometre', 'onboard passenger code or zero', 'signed pending stop codes'],
+            'positive_codes_in_order': labels, 'signs': 'positive pickup, negative delivery',
+            'action': ['one-based vehicle', 'final pickup rank', 'final delivery rank'],
+            'exact_ratios': '[numerator, positive denominator]',
+            'Bellman_alternative': ['vehicle', 'pu', 'de', 'conditional terminal value numerator', 'child refs in binary order']
+        }, 'certificate encoding')
     first_leaf = 2 ** (horizon - 1)
     last = 2 * first_leaf - 1
     nodes = range(1, last + 1)
@@ -324,7 +334,7 @@ def verify(case, sol, byte_count, checks):
                 else:
                     yield action, None
 
-    trace = sol.get('Bellman_postorder_trace',[])
+    trace = [] if named else sol.get('Bellman_postorder_trace',[])
     if not compact: require(isinstance(trace, list) and trace, 'missing Bellman table')
     ledger = {}
     for ref, entry in enumerate(trace, 1):
@@ -418,6 +428,130 @@ def verify(case, sol, byte_count, checks):
                    'conditional_terminal_minimum_at_root': ratio(lower_terminal), 'states_by_depth': state_counts,
                    'tested_rank_pairs': totals['pairs'], 'feasible_alternatives': totals['feasible'],
                    'rejected_rank_pairs': totals['pairs'] - totals['feasible'], 'checked_child_references': totals['child_calls']})
+
+    if named:
+        # Explicit named-passenger traces use kilometres and zero-based
+        # references. All physical calculations stay on the integer grid.
+        def vehicle_state(j, car):
+            x, onboard, stops = car
+            position = [Fraction(str(x/3)),0]
+            on = [labels[onboard-1]] if onboard else []
+            sequence = [dict(kind='pickup' if stop>0 else 'delivery',
+                             location_id=location[stop], passenger_id=labels[abs(stop)-1]) for stop in stops]
+            return dict(vehicle=j, position=position, onboard=on), sequence
+
+        def routes(state, clock):
+            result=[]
+            for j,car in enumerate(state,1):
+                info, sequence = vehicle_state(j,car)
+                _,times,ids,price = trajectory(car)
+                result.append(dict(info, S=sequence, L=[int(i!=0) for i in ids],
+                                   T=[clock+t for t in times], Gamma=[b-a for a,b in zip(times,times[1:])],
+                                   r=[int(stop>0) for stop in car[2]], K=price, w=len(sequence)))
+            return result
+
+        equal(sol['baseline_routes'],routes(start,clocks[1]),'initial routes')
+        costs={0:sum(trajectory(car)[3] for car in start)}
+        rows={row['node']:row for row in sol['policy']}
+        require(len(rows)==len(sol['policy'])==last and set(rows)==set(nodes),'policy node coverage')
+        expected_edges=[]
+        states={1:start}
+        diagnostics={}
+        for n in nodes:
+            row=rows[n]
+            choice=tuple(row['action'])
+            require(len(choice)==3 and all(type(i) is int for i in choice),'Invalid action ranks')
+            after=next((out for action,out in candidates(n,states[n]) if action==choice),None)
+            require(after is not None,f'Infeasible insertion at node {n}')
+            plans=routes(after,clocks[n])
+            costs[n]=sum(p['K'] for p in plans)
+            fields(row,dict(node=n,clock=clocks[n],action=list(choice),passenger_id=labels[arrival[n]-1],
+                            routes=plans,D=costs[n],probability=mass[n],trace_id=row['trace_id']),
+                   f'physical decision at node {n}')
+            for p in plans:
+                diagnostics[n,p['vehicle']]=dict(node=n,vehicle=p['vehicle'],
+                    L_constant=[p['L'][0]]+p['L'][:-1],L_d0=[0]+[1]*p['w'],
+                    T=[clocks[n]]+[clocks[n]+v for v in p['Gamma']])
+            if n<first_leaf:
+                for child in (2*n,2*n+1):
+                    elapsed=clocks[child]-clocks[n]
+                    following,served=move(after,elapsed)
+                    states[child]=following
+                    cars=[]
+                    for j,car in enumerate(following,1):
+                        info,sequence=vehicle_state(j,car)
+                        cars.append(dict(info, completed=len(served[j-1]),R=sequence))
+                    expected_edges.append(dict(parent=n, child=child, delta=elapsed, vehicles=cars))
+        equal(sol['applied_action'],rows[1]['action'],'root action')
+        equal(sorted(sol['physical_transitions'],key=lambda e:e['child']),expected_edges,'physical transitions')
+        direct=sum(mass[n]*costs[n] for n in range(first_leaf,last+1))-costs[0]
+        lower=lower_terminal-costs[0]
+        require(direct>=lower,'policy below exhaustive minimum')
+        checks.append(dict(check='all named-stop policies and transitions',actions_checked=last,
+                           physical_edges=last-1,policy_value=ratio(direct),lower=ratio(lower)))
+        # Check the submitted diagnostics separately, never using them to
+        # choose an action or reconstruct an unreported physical transition.
+        report=dict(feasibility_passed=True,optimality_passed=direct==lower,objective=float(direct),
+                    objective_exact=str(direct),checks=checks)
+        try:
+            fields(sol['dimensions'],{q:case[q] for q in ('F','N','H','k')},'dimensions')
+            diag=sol['printed_operator_diagnostic']
+            equal(diag['L'],'L_constant + d0 * L_d0','diagnostic encoding')
+            observed={(p['node'],p['vehicle']):p for p in diag['routes']}
+            equal(len(observed),len(diag['routes']),'duplicate diagnostics')
+            equal(observed,diagnostics,'operator diagnostics')
+            stages=[]
+            for t,slots in enumerate(stage_slots,1):
+                terms=[]
+                for record in slots:
+                    prob=mass[record['history']]
+                    difference=costs[record['price_slot']]-costs[record['previous_slot']]
+                    terms.append(dict(record,probability=prob,difference=difference,contribution=prob*difference))
+                stages.append(dict(t=t,terms=terms,total=sum(term['contribution'] for term in terms)))
+            equal(stages,sol['stage_trace'],'expected incremental stage costs')
+            equal(sum(r['total'] for r in stages),direct,'stage and terminal costs')
+            table=sol['Bellman_postorder_trace']
+            seen=set()
+            def replay(ref,n,state,chosen):
+                require(type(ref) is int and 0<=ref<len(table) and ref not in seen,'Repeated or invalid trace reference')
+                seen.add(ref)
+                record=table[ref]
+                require(record['id']==ref and record['node']==n,'Trace reference or history differs')
+                alternatives={tuple(item['action']):item for item in record['candidates']}
+                require(len(alternatives)==len(record['candidates']),'Duplicate candidate')
+                action=tuple(record['action'])
+                require(action in alternatives,'Selected action not in trace')
+                if chosen:
+                    require(ref==rows[n]['trace_id'] and action==tuple(rows[n]['action']),'Policy differs from Bellman selection')
+                best=optimum(n,state)
+                require(record['value']==best and action in ledger[n,state]['minimizers'],'Incorrect Bellman minimum')
+                for a,issued in candidates(n,state):
+                    if issued is None:continue
+                    entry=alternatives.pop(a)
+                    refs=entry['children']
+                    if a==action:equal(refs,record['children'],'chosen successor references')
+                    if n>=first_leaf:
+                        require(refs==[],'Terminal policy has children')
+                        expected=sum(trajectory(car)[3] for car in issued)
+                    else:
+                        require(len(refs)==2 and all(r<ref for r in refs),'Incorrect postorder')
+                        expected=Fraction(0)
+                        for child,sub in zip((2*n,2*n+1),refs):
+                            incoming,_=move(issued,clocks[child]-clocks[n])
+                            expected+=mass[child]/mass[n]*replay(sub,child,incoming,chosen and a==action)
+                    equal(entry['value'],expected,'conditional cost')
+                require(not alternatives,'Infeasible action in trace')
+                return best
+            replay(rows[1]['trace_id'],1,start,True)
+            require(len(seen)==len(table),'Extra trace row')
+            fields(sol['objective_certificate'],dict(D0=costs[0],J=direct,expected_leaf_cost=direct+costs[0],
+                    lower_bound=lower,upper_bound=direct,root_trace_id=rows[1]['trace_id']),'objective certificate')
+            require(sol['status']!='optimal' or direct==lower,'Incorrect optimality declaration')
+            for field in ('objective','objective_value'):
+                if field in sol:equal(sol[field],direct,field)
+        except (ValueError,KeyError,IndexError,ArithmeticError,TypeError) as exc:
+            return dict(report,passed=False,claim_verified=False,reason=str(exc))
+        return dict(report,passed=True)
 
     prices, forms = {}, {}
     diagnostic_counts = {'ordinary_rows': 0, 'different_departure_clocks': 0, 'largest_clock_difference_minutes': 0}

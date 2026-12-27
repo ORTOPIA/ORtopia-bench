@@ -105,6 +105,8 @@ def canonical_decisions(data,result):
     if type(obj) not in (int,float) or not math.isfinite(obj):raise ValueError('Finite objective_value required')
     if not isinstance(result.get('variables'),dict):raise ValueError('Complete variables object required')
     out={'instance_id':iid,'objective_value':obj,'variables':copy.deepcopy(result['variables'])}
+    if 'beta' in out['variables'] and 'daily_objective_value' in result:
+        out['daily_objective_value']=result['daily_objective_value']
     return out
 
 

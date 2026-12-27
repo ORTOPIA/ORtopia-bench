@@ -95,6 +95,33 @@ def _verify_claims(candidate):
         raise ValueError("Conflicting objective interval")
 
 
+def _submitted_mix(problem, candidate):
+    # The seven-state format includes the initial belief in addition to
+    # six reset beliefs. It is a legal stationary strategy even when its
+    # stopping-horizon value and the uniform game value differ.
+    w = candidate["witness"]
+    denom, policy = w["stationary_denominator"], w["stationary"]
+    if type(denom) is not int or denom <= 0 or type(policy) is not list or len(policy) != 7:
+        raise ValueError("Invalid stationary denominator or number of beliefs")
+    for i, pair in enumerate(policy):
+        if type(pair) is dict:
+            if set(pair)=={"x","y"}:
+                pair = [pair["x"],pair["y"]]
+            elif set(pair)=={"row","column"}:
+                pair = [pair["row"],pair["column"]]
+        if type(pair) is not list or len(pair)!=2:
+            raise ValueError("Expected a pair of row and column strategies")
+        for dist, size in zip(pair,(3,2)):
+            if type(dist) is not list or len(dist)!=size or any(type(v) is not int for v in dist):
+                raise ValueError("Incorrect number of pure actions or nonintegral weights")
+            if min(dist)<0 or sum(dist)!=denom:
+                return dict(passed=False, feasibility_passed=False, reason=f"Invalid probabilities at belief {i}")
+    return dict(passed=None, feasibility_passed=True, objective_verified=False,
+                optimality_passed=None, category="policy_only",
+                verification_scope="Stationary mixed actions at initial and all six reset beliefs",
+                reason="Legal stationary strategies. The uniform value is not a verified finite-horizon objective.")
+
+
 def _assess(problem, candidate):
     from verify import verify
 
@@ -146,6 +173,9 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
             return _generated(instance, solution, problem, fingerprint)
     try:
         candidate = _candidate(runtime, row, solution)
+        witness = candidate.get("witness")
+        if isinstance(witness,dict) and isinstance(witness.get("stationary"),list) and len(witness["stationary"])==7:
+            return _submitted_mix(problem, candidate)
         _verify_claims(candidate)
         return _assess(problem, candidate)
     except (

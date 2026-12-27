@@ -42,8 +42,21 @@ def doctors(x, d):
         assert r[i] in (0, 1) and (y[i] == -1 or (y[i] in x['people'][i]['regular_sites'] and (not r[i]))) and x['people'][i]['available']
     src = np.frombuffer(gzip.decompress(x['_demand']), np.uint8).reshape(-1, k)
     call = d['calls']
-    ids = call['columns']
-    q = np.asarray(call['rows'])
+    if type(call) is list:
+        if len(call) != len(src) or any(type(row) is not list or len(row) != n for row in call):
+            raise ValueError('Full calls must have one row per scenario and one column per person')
+        if any(type(a) is not int for row in call for a in row):
+            raise ValueError('Assignments must be integer site indices')
+        full = np.asarray(call)
+        if full.dtype.kind not in 'iu':
+            raise ValueError('Site indices outside integer range')
+        if np.any(full[:,np.asarray(r)==0] != -1):
+            raise ValueError('Nonreserve worker assigned to an on-call shift')
+        ids = [i for i, flag in enumerate(r) if flag]
+        q = full[:,ids]
+    else:
+        ids = call['columns']
+        q = np.asarray(call['rows'])
     assert q.dtype.kind in 'iu' and all((type(v) is int for v in y + r + ids))
     assert np.all((q >= -1) & (q < k)) and ids == [i for i, t in enumerate(r) if t] and (q.shape == (len(src), sum(r)))
     for a, b in x['priority_pairs']:

@@ -153,10 +153,51 @@ def port_decode(b,raw):
                 else:p['selections'][j,i]=a.argmax()
     return p
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def port_check(raw,candidate):
+    return _check_reported_objective(candidate, _audit_port_check(raw,candidate))
+
+
+def _audit_port_check(raw,candidate):
     import numpy as np,math
-    b=port_data(raw);d=b['d'];N=b['N'];base=b['base'];sp=b['ships'];H=b['H'];v=candidate.get('variables',candidate.get('decision_values'));p=port_decode(b,v) if v is not None else {k:np.array(y) for k,y in candidate['berth_yard_plan'].items()};keys={'alpha':(2,2),'sigma':(2,),'psi':(2,),'chi':(2,),'baseline':(2,),**{k:(N,2) for k in ('selections','recovery_delay','shared_blocks','pi','tau')}};objective=float(candidate.get('objective_value',candidate.get('objective')))
-    if not math.isfinite(objective) or any(p[k].shape!=s or not np.isfinite(p[k]).all() for k,s in keys.items()):raise ValueError('Invalid berth/yard decision arrays')
+    b=port_data(raw);d=b['d'];N=b['N'];base=b['base'];sp=b['ships'];H=b['H'];v=candidate.get('variables',candidate.get('decision_values'));p=port_decode(b,v) if v is not None else {k:np.array(y) for k,y in candidate['berth_yard_plan'].items()};keys={'alpha':(2,2),'sigma':(2,),'psi':(2,),'chi':(2,),'baseline':(2,),**{k:(N,2) for k in ('selections','recovery_delay','shared_blocks','pi','tau')}}
+    if any(p[k].shape!=s or not np.isfinite(p[k]).all() for k,s in keys.items()):raise ValueError('Invalid berth/yard decision arrays')
     peak=0.;errors={};envelope=np.zeros(H);gap=0.;alpha=p['alpha'];sigma=p['sigma'];L=b['L'];M=b['M'];z=b['z'];rec,share,pi,tau=[p[k] for k in ('recovery_delay','shared_blocks','pi','tau')];Nvar=10+sum(map(len,base))+sum(len(ids)*(sum(map(len,ops))+8) for ids,ops in b['groups']);Nrow=5+(6+5*H)*(N+1)+4+17*N
     def check(k,val,eq=False):
         nonlocal peak
@@ -174,7 +215,7 @@ def port_check(raw,candidate):
         demand=fl.sum(1);diff=np.abs(fl[:,0]-fl[:,1]);envelope=np.maximum(envelope,demand.max(0));gap=max(gap,float(diff.max()));check('occupancy',oc-1);check('power_and_cranes',demand-b['cap']);check('floor_difference',diff-b['floor'])
         if baseline:be=en;check('baseline_early',np.array([s['ae'] for s in sp])-st-p['psi']);check('baseline_late',en-np.array([s['be'] for s in sp])-p['chi'])
         else:check('recovery_delay',en-be-rec[ids]);
-    residual=L-z*sigma;check('pi_upper',residual-M*pi);check('pi_lower',M*(pi-1)-residual);check('tau_pi',tau-M*pi);check('tau_sigma',tau-sigma);check('tau_lower',sigma+M*(pi-1)-tau);check('share_upper',share-1-residual/z);check('share_lower',residual/z-share);check('yard_capacity',sigma.sum()+share.sum(1)-d['yard_blocks']);obj=float(np.array([s['cP'] for s in sp])@(p['psi']+p['chi'])+d['cE']*sigma.sum()+b['P']@((np.array([s['cD'] for s in sp])*rec)+(d['dLE']-d['dLS'])*z*tau+(d['dLS']-d['dLE'])*L*pi+d['dLE']*L+d['dU']*b['U']+d['cS']*share).sum(1));check('objective',obj-objective,True);return dict(passed=not errors,method='berth_profile_occupancy_cranes_yard_indicator_recovery_and_cost',variables=Nvar,constraints=Nrow,max_violation=peak,violations=errors,objective_recomputed=obj,power_envelope=envelope.tolist(),floor_difference=gap,yard_peak=float(sigma.sum()+share.sum(1).max()))
+    residual=L-z*sigma;check('pi_upper',residual-M*pi);check('pi_lower',M*(pi-1)-residual);check('tau_pi',tau-M*pi);check('tau_sigma',tau-sigma);check('tau_lower',sigma+M*(pi-1)-tau);check('share_upper',share-1-residual/z);check('share_lower',residual/z-share);check('yard_capacity',sigma.sum()+share.sum(1)-d['yard_blocks']);obj=float(np.array([s['cP'] for s in sp])@(p['psi']+p['chi'])+d['cE']*sigma.sum()+b['P']@((np.array([s['cD'] for s in sp])*rec)+(d['dLE']-d['dLS'])*z*tau+(d['dLS']-d['dLE'])*L*pi+d['dLE']*L+d['dU']*b['U']+d['cS']*share).sum(1));return dict(passed=not errors,method='berth_profile_occupancy_cranes_yard_indicator_recovery_and_cost',variables=Nvar,constraints=Nrow,max_violation=peak,violations=errors,objective_recomputed=obj,power_envelope=envelope.tolist(),floor_difference=gap,yard_peak=float(sigma.sum()+share.sum(1).max()))
 
 def solve_port(raw,limit=3600,reference=None):
     import numpy as np,os,time,gurobipy as gp

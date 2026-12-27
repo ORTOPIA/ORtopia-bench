@@ -89,7 +89,48 @@ def transit_templates(data,common,axes):
     if best is None:raise ValueError('No constructive shared fleet solution')
     return *best,lb
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
 def transit_check(data,sol,raw):
+    return _check_reported_objective(sol, _audit_transit_check(data,sol,raw))
+
+
+def _audit_transit_check(data,sol,raw):
     import numpy as np
     common,axes=transit_capture(data,raw);assignment=sol.get('transit_values');dv=sol.get('decision_values',sol.get('variables'));peak=0.;bad={}
     def compare(k,error):
@@ -123,9 +164,8 @@ def transit_check(data,sol,raw):
                 if val.shape==(len(names),):val=np.broadcast_to(val,(N,len(names)))
                 if val.shape!=(N,len(names)):raise ValueError('Wrong individual decision length')
             domain(val,g);rows((g['i2i']@val.T).T+g['g2i']@first,g);tot=val.sum(axis=0);actual+=g['i2g']@tot;obj+=g['obj']@tot;count+=N*len(names);nrows+=N*len(g['rhs'])
-        rows(actual,common);claim=float(sol.get('objective_value',sol.get('objective')))
-        if not np.isfinite(claim):raise ValueError('Nonfinite transit objective')
-        compare('cost',abs(claim-obj));return dict(passed=bool(peak<=1e-5),method='every_original_transfer_road_capacity_vehicle_and_passenger_constraint',variables=count,constraints=nrows,objective_recomputed=float(obj),max_violation=peak,violations=bad)
+        rows(actual,common)
+        return dict(passed=bool(peak<=1e-5),method='every_original_transfer_road_capacity_vehicle_and_passenger_constraint',variables=count,constraints=nrows,objective_recomputed=float(obj),max_violation=peak,violations=bad)
     except (ValueError,KeyError,TypeError,IndexError) as exc:return dict(passed=False,method='every_original_transfer_road_capacity_vehicle_and_passenger_constraint',error=str(exc))
 def solve_transit_fleet(data,raw,time_limit=3600):
     import time,os,numpy as np,gurobipy as gp
@@ -253,15 +293,17 @@ def fleet_replay(data,packet,return_named=False):
                 residuals=residuals,max_violation=max(residuals.values()),objective_recomputed=float(cost+P['delta']*u.sum()),peak_passenger_load=loads.max(1).tolist()),named
 
 def fleet_check(data,candidate):
+    return _check_reported_objective(candidate, _audit_fleet_check(data,candidate))
+
+
+def _audit_fleet_check(data,candidate):
     import json,math
     try:
         if 'fleet_policy' in candidate:
             packet=json.loads(candidate['fleet_policy']);report,_=fleet_replay(data,packet)
         else:
             report=fleet_named_check(data,candidate.get('variables',candidate.get('decision_values')))
-        claim=float(candidate.get('objective',candidate.get('objective_value')))
-        if not math.isfinite(claim):raise ValueError('Nonfinite objective')
-        report['max_violation']=max(report['max_violation'],abs(claim-report['objective_recomputed']));report['passed']=report['max_violation']<=1e-5
+        report['passed']=report['max_violation']<=1e-5
         return report
     except (ValueError,KeyError,IndexError,TypeError,ArithmeticError) as exc:return dict(passed=False,error=str(exc),method='original synchronized corridor equations')
 

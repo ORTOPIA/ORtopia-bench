@@ -152,6 +152,41 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
             }
     try:
         candidate = _candidate(runtime, row, solution)
+        w = candidate.get("witness")
+        if (isinstance(w,dict) and isinstance(w.get("chosen_rule"),str)
+                and isinstance(w.get("first_batch"),list) and w["first_batch"]
+                and isinstance(w["first_batch"][0],list)):
+            # Explicit, nonadaptive batches are already queries. Their
+            # feasibility does not depend on a latent-slope certificate.
+            from fractions import Fraction
+            batches = [w["first_batch"], w["last_batch"]]
+            if (w.get("startup") not in (None,[]) or
+                    any(type(batch) is not list or len(batch)!=problem["batch"] for batch in batches)
+                    or w["new_queries"] != sum(map(len,batches)) or w["new_queries"] > problem["new_budget"]):
+                raise ValueError("Inconsistent probe count or query budget")
+            for j, row in enumerate(batches[0]+batches[1]):
+                if (type(row) is not list or len(row)!=2*problem["pairs"]
+                        or any(type(v) not in (int,float) for v in row)):
+                    raise ValueError("Expected a complete numeric probe per query")
+                v=[Fraction(str(t)) for t in row]
+                if min(v)<0 or sum(v)>problem["units"] or any(a+b>1 for a,b in zip(v[::2],v[1::2])):
+                    return dict(passed=False,feasibility_passed=False,reason=f"Probe {j} violates design constraints")
+            return dict(passed=None,feasibility_passed=True,objective_verified=False,optimality_passed=None,
+                        verification_scope="Submitted nonadaptive probes, pair and aggregate capacity, batch budget",
+                        reason="Feasible probe sequence. No certified numerical observation or score.")
+        if isinstance(w,dict) and isinstance(w.get("chosen_rule"),list):
+            from fractions import Fraction
+            import math
+            design = w["chosen_rule"]
+            if len(design) != 2*problem["pairs"] or any(type(t) not in (int,float) or not math.isfinite(t) for t in design):
+                raise ValueError("Expected a complete numeric design")
+            vals = [Fraction(t) for t in design]
+            valid = (min(vals)>=0 and sum(vals)<=problem["units"] and
+                     all(a+b<=1 for a,b in zip(vals[::2],vals[1::2])))
+            return dict(passed=None if valid else False,feasibility_passed=valid,
+                        objective_verified=False, optimality_passed=None,
+                        verification_scope="Realized design, all pair constraints and global capacity",
+                        reason="Design only, no verified adaptive query transcript" if valid else "Design violates a pair or budget constraint")
         _verify_claims(candidate)
         return _assess(problem, candidate)
     except (

@@ -102,6 +102,90 @@ def _patch_ordered_vector_alignment():
     field_alignment.align_variable_values = aligned
     field_alignment._ordered_vector_patch = True
 
+def _check_reported_objective(candidate, report, tolerance=1e-5):
+    """Compare optional score claims only after the complete decision audit."""
+    import math
+    from numbers import Real
+
+    if "objective_recomputed" not in report:
+        return report
+    actual = report["objective_recomputed"]
+    if not math.isfinite(actual):
+        return dict(passed=False, error="Nonfinite objective from decision replay")
+    report["feasibility_passed"] = bool(report["passed"])
+    report["objective_checked"] = True
+    # A flat numeric template may be wrapped as decision_values by the adapter.
+    for source in (candidate, candidate.get("decision_values")):
+        if not isinstance(source, dict):
+            continue
+        for key in ("objective_value", "objective"):
+            if key not in source:
+                continue
+            value = source[key]
+            try:
+                valid = isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+                error = abs(actual - value) if valid else None
+            except (OverflowError, TypeError):
+                error = None
+            if error is None or not math.isfinite(error) or error > tolerance:
+                report.update(passed=False, reported_objective_verified=False,
+                              reason=f"Reported {key} differs from the recomputed objective"
+                              if error is not None else f"Invalid reported {key}")
+                if error is not None and math.isfinite(error):
+                    report["objective_error"] = float(error)
+                return report
+            report["reported_objective_verified"] = True
+            report["objective_error"] = max(report.get("objective_error", 0), float(error))
+    return report
+
+
+def _checked_details(report):
+    if not report.get('objective_checked'):
+        return {}
+    result = dict(feasibility_passed=report['feasibility_passed'],
+                  objective_recomputed=report['objective_recomputed'])
+    if report.get('reported_objective_verified') is False:
+        result.update(claim_verified=False, objective_verified=False,
+                      reason=report['reason'], category='incorrect_objective')
+    if not result['feasibility_passed']:
+        result.update(category='constraint_violation')
+        result.setdefault('reason', 'Decision violates model constraints; see residuals in details')
+    return result
+
+
+def _flat_accessibility(data, candidate):
+    """Recognize a complete edge/OD table in either unambiguous index order."""
+    v = candidate.get('variables')
+    if not isinstance(v, dict) or set(v) != {'x','z','v','y'}:
+        return None
+    if not isinstance(v['y'], dict) or not v['y'] or any(isinstance(r, dict) for r in v['y'].values()):
+        return None
+    if set(candidate) - {'variables', 'objective', 'objective_value', 'status', 'instance_id'}:
+        raise ProtocolError('Conflicting or extraneous accessibility decisions')
+    sets = data['sets']
+    def label(x):
+        return json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+    def numeric(row):
+        return isinstance(row, dict) and all(type(z) in (int, float) and math.isfinite(z) for z in row.values())
+    if not all(numeric(row) for row in v.values()):
+        raise ProtocolError('Expected finite numeric values for all four decision families')
+    nodes = sets['N_h']
+    z = v['z']
+    if all(isinstance(i, str) for i in nodes) and set(z) == set(nodes):
+        z = {label(i): z[i] for i in nodes}
+    edges, ods = sets['E'], sets['S']
+    if len(v['y']) != len(edges) * len(ods):
+        raise ProtocolError('Expected exactly one decision per edge and OD pair')
+    keys = {label(edge + od) for edge in edges for od in ods}
+    reverse = {label(od + edge) for edge in edges for od in ods}
+    direct = set(v['y']) == keys
+    if direct == (set(v['y']) == reverse):
+        raise ProtocolError('Ambiguous or incomplete four-index flow coordinates')
+    y = {label(od): {label(e): v['y'][label(e + od if direct else od + e)]
+                     for e in edges} for od in ods}
+    return dict(v, y=y, z=z)
+
+
 def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False, verify_fixed=False):
     start = time.monotonic()
     pr = WORK.parent
@@ -147,7 +231,15 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     except ImportError:
         gp = None
     flow_report = None
-    if len(data['sets']['N']) >= 30:
+    compact = _flat_accessibility(data, candidate)
+    if compact is not None:
+        # Evaluate all original constraints before comparing the optional score.
+        audit = load_module(solver.with_name('accessibility_check.py')).check_canonical
+        proof = audit(data, {'variables': compact})
+        if 'error' in proof:
+            raise ProtocolError(proof['error'])
+        flow_report = _check_reported_objective(candidate, proof)
+    elif len(data['sets']['N']) >= 30:
         helper = load_module(solver.with_name('accessibility_check.py'), 'accessibility_check')
         flow_report = helper.check_submission(data, candidate, ctx)
     timetable = candidate.get('decisions', candidate)
@@ -167,4 +259,4 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     if not isinstance(report, dict) or type(report.get('passed')) is not bool:
         raise ValueError('The checker must return a boolean feasibility decision')
     complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment_report(ctx), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment_report(ctx), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report, **_checked_details(report))

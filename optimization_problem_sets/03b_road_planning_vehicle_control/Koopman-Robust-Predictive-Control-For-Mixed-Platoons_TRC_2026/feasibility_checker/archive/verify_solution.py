@@ -310,6 +310,9 @@ class Fixture:
         D = zm+sm
         H = [row[lag:lag+T-L+1] for lag in range(L) for row in sm]
         off = sol.get('offline_construction',dict.fromkeys(('D','Z_plus','joint_input_Hankel')))
+        need(isinstance(off, dict), 'offline_construction must be an object')
+        missing = [key for key in ('D', 'Z_plus', 'joint_input_Hankel') if key not in off]
+        need(not missing, 'offline_construction missing matrices: ' + ', '.join(missing))
         P, cd = inverse_evidence(D, off['D'], 'offline.D')
         V, cz = inverse_evidence(zp, off['Z_plus'], 'offline.Z_plus')
         _, ch = inverse_evidence(H, off['joint_input_Hankel'], 'offline.Hankel')
@@ -533,6 +536,8 @@ def verify(case, sol, input_bytes, solution_bytes, checks):
         need(primal['feasible'],'state and control constraints')
         checks.append({'scope':'independent singleton propagation and primal cost','optimality_checked':False})
         return
+    if sol.get('control_set_in_50b')=='singleton':
+        sol=dict(sol,control_set_in_50b='decision singleton')
     same(sol, {'instance_id': case['instance_id'], 
                'status': 'optimal', 'control_set_in_50b': 'decision singleton'}, 'primary')
     model = Fixture(case, sol, checks)
@@ -568,6 +573,7 @@ def verify(case, sol, input_bytes, solution_bytes, checks):
 
 def verify_documents(instance, solution_doc):
     checks = []
+    sol=None
     report = {'instance_id': None, 'passed': False, 'checks': checks, 'limitations': LIMITS}
     try:
         case, input_bytes = read_file(instance)
@@ -578,4 +584,20 @@ def verify_documents(instance, solution_doc):
         report['passed'] = True
     except (OSError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, RecursionError) as exc:
         checks.append({'error_type': type(exc).__name__, 'error': str(exc)[:800]})
+        report['reason']=str(exc)[:500]
+        # The optional offline/optimality certificate can fail even though
+        # the physical trajectory is verifiable. Keep that failure intact.
+        if (isinstance(sol,dict) and 'offline_construction' in sol
+                and sol.get('control_set_in_50b') in ('singleton','decision singleton')
+                and sol.get('instance_id')==case['instance_id']):
+            try:
+                trajectory={k:sol[k] for k in ('u','x','first_input','objective')}
+                verify(case,trajectory,input_bytes,solution_bytes,checks)
+            except (ValueError,TypeError,KeyError,IndexError,ArithmeticError,RecursionError) as primal_error:
+                checks.append({'trajectory_error':str(primal_error)[:500]})
+                report['reason']='Physical trajectory: '+str(primal_error)[:400]
+            else:
+                report.update(feasibility_passed=True,optimality_passed=None,
+                              objective_exact=str(sol['objective']),category='certificate_rejected',
+                              reason='Physical trajectory verified; certificate rejected: '+str(exc)[:400])
     return json.loads(json.dumps(report, default=str, allow_nan=False))

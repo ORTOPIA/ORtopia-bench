@@ -14,7 +14,20 @@ def evaluate(x, p):
     diag = rng.integers(-4, 6, (g, w), dtype=np.int64)
     code = p["witness"]["negative_group_signs_hex"]
     if not isinstance(code, str) or len(code) != 2 * ((g + 7) // 8):
-        raise ValueError("Wrong group sign encoding length")
+        # A literal matrix declaration supplies entries independently of
+        # the optional sign encoding. Only a direct contradicted measurement
+        # is a rejection here. Never right/left pad ambiguous signs.
+        import re
+        proof = p.get("proof")
+        literal = (re.match(r"^The candidate is the (\d+) by (\d+) all-ones matrix\.",proof)
+                   if isinstance(proof,str) else None)
+        if code in (None,"","0") and literal and tuple(map(int,literal.groups()))==(n,n):
+            for i, mag in enumerate(m.flat):
+                if mag != 1:
+                    return decision(0,False,None,False,nv,nc,
+                                    f"All-ones matrix has X[{i},{i}]=1, measured {int(mag)**2}")
+        got = len(code) if isinstance(code,str) else "missing"
+        raise ValueError(f"Expected {2*((g+7)//8)} hex digits for {g} group signs, got {got}")
     buf = bytes.fromhex(code)
     bits = np.unpackbits(np.frombuffer(buf, dtype=np.uint8))
     if len(buf) != (g + 7) // 8 or np.any(bits[g:]):

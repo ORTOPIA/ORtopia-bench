@@ -356,7 +356,104 @@ def check_small(certificate, b, h, c, lower, totals, checks):
                    'eight_charged_path_totals': totals})
 
 
+def explicit_tree(case, sol, checks):
+    """Replay both outcomes from each submitted pre-demand state using rational costs."""
+    T, law = case['T'], case['demand_distribution']
+    require(type(T) is int and 2<=T<=17 and case['L']==1 and case['I_0']==0 and case['x_0']==[0],
+            'Unsupported opening state or lead time')
+    b = law['support'][1]
+    h,c = case['h'],case['c']
+    require(law['kind']=='finite_support' and law['support']==[0,b] and law['probabilities']==[HALF,HALF]
+            and all(type(v) is int and v>0 for v in (b,h,c)), 'Unsupported demand or costs')
+    require(sol['inputs']==case and sol['instance_id']==case['instance_id'], 'Input mismatch')
+    require(sol['status'] in ('feasible','optimal'), 'Unexpected status')
+    require(sol['off_table_order']=='max(0,b-I-x[0]) for 1<=t<=T; 0 thereafter', 'Unknown off-table order')
+    H=T+1
+    bound=StockBound(T,F(b),F(h),F(c))
+    lower=bound.opening_bound(T)
+    tree=sol['policy_tree']
+    require(tree['root']==1, 'Wrong root')
+    def index(rows, key):
+        result={key(row):row for row in rows}
+        require(len(result)==len(rows),'Repeated policy entry')
+        return result
+    table=index(sol['state_policy_and_bellman_table'],lambda r:(r['t'],r['I'],tuple(r['x'])))
+    nodes=index(tree['nodes'],lambda r:r['id'])
+    leaves=index(tree['leaves'],lambda r:r['id'])
+    require(len(nodes)==2**H-1 and len(leaves)==2**H,'Incomplete binary tree')
+    def step(t, stock, order, demand):
+        left=max(0,stock-demand)
+        lost=max(0,demand-stock)
+        cost=h*left+c*lost
+        return dict(D=demand, probability='1/2', I_next=left, N=lost, x_next=[order], A_next=left+order,
+                    C=cost, charged_cost=cost if t>1 else 0)
+    at={1:(0,0,[],0)}
+    total=F(0)
+    used=set()
+    forward=[]
+    for t in range(1,H+1):
+        after={}
+        subtotal=F(0)
+        for i,(inv,receipt,history,past) in at.items():
+            row=nodes[i]
+            key=(t,inv,(receipt,))
+            decision=table[key]
+            used.add(key)
+            stock=inv+receipt
+            action=decision['a']
+            require(type(action) is int and action>=0 and action%b==0 and (t<=T or action==0), 'Unsupported order domain')
+            require(decision['A']==stock and all(row[k]==decision[k] for k in ('I','x','a','A','t','value_exact'))
+                    and row['history']==history and F(row['probability'])==F(1,len(at)), 'Inconsistent state or order')
+            expected=lower if t==1 else bound.value(H-t+1,stock//b)
+            require(F(row['value_exact'])==expected, 'Incorrect state value')
+            require(len(row['branches'])==2, 'Missing demand branch')
+            for j,dem in enumerate((0,b)):
+                branch=step(t,stock,action,dem)
+                child=2*i+j
+                require(row['branches'][j]==dict(branch,child=child),'Demand transition mismatch')
+                after[child]=(branch['I_next'],action,history+[dem],past+branch['charged_cost'])
+                subtotal+=F(branch['charged_cost'],2*len(at))
+        total+=subtotal
+        forward.append(dict(t=t,node_count=len(at),probability_mass=1,
+                            expected_charged_cost_exact=str(subtotal),cumulative_exact=str(total)))
+        at=after
+    require(used==set(table),'Extra policy rows')
+    for i,(inv,receipt,history,past) in at.items():
+        expected=dict(id=i,t=H+1,I=inv,x=[receipt],history=history,probability=str(F(1,len(at))),
+                      total_charged_cost=past)
+        require(leaves[i]==expected,'Terminal path mismatch')
+    leaf=F(sum(row['total_charged_cost'] for row in leaves.values()),len(leaves))
+    require(leaf==total>=lower,'Independent expected costs inconsistent')
+    checks.append(dict(charged_edge_sum=total,charged_leaf_sum=leaf,physical_edges_checked=2*len(nodes),
+                       real_action_opening_lower_bound=lower))
+    require(sol['forward_replay_trace']==forward, 'Forward cost trace mismatch')
+    back=index(sol['backward_iteration_trace'],lambda r:(r['t'],r['A']))
+    require(set(back)==set(product(range(1,H+1),(0,b))),'Incomplete Bellman trace')
+    for (t,stock),row in back.items():
+        action=row['a']
+        require(action==(b-stock if t<=T else 0),'Off-table order differs from backward trace')
+        value=F(0)
+        require(len(row['branches'])==2,'Missing continuation')
+        for j,dem in enumerate((0,b)):
+            branch=step(t,stock,action,dem)
+            future=bound.value(H-t,branch['A_next']//b) if t<H else F(0)
+            require(row['branches'][j]==dict(branch,continuation_exact=str(future)),'Continuation mismatch')
+            value+=(branch['charged_cost']+future)*HALF
+        require(F(row['value_exact'])==value,'Wrong Bellman value')
+    if sol.get('objective') is not None:
+        same(sol['objective'],total,'objective',True)
+    if 'objective_exact' in sol:
+        require(F(sol['objective_exact'])==total,'Exact objective mismatch')
+    if sol['status']=='optimal':
+        cert=sol['optimality_certificate']
+        require(F(cert['lower_bound_exact'])==lower==total==F(cert['upper_bound_exact'])
+                and cert['gap']==0,'Incorrect optimality certificate')
+    return total,lower
+
+
 def verify(case, solution, checks):
+    if isinstance(solution.get('policy_tree'),dict) and 'root' in solution['policy_tree']:
+        return explicit_tree(case,solution,checks)
     name, T, b, h, c, indices = instance_data(case, checks)
     H = T + 1
     require(type(solution) is dict, 'Solution must be an object')

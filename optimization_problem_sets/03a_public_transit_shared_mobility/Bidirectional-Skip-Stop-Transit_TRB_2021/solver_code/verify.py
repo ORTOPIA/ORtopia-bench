@@ -156,6 +156,8 @@ def _global_minimum(p, menus, catalog, geometry, size, scale, strips):
 def verify(instance, proposal, history):
     variables = constraints = 0
     value = None
+    primal_checked = objective_checked = False
+    optimum = None
     try:
         _require(history == [], 'expected empty history')
         anchors = instance['periodic_anchors']
@@ -209,7 +211,10 @@ def verify(instance, proposal, history):
         claim = result['claim']
         _require(result['sense'] == 'min' and claim in ('finite_optimal', 'feasible'),
                  'incorrect sense or unsupported claim')
-        _require(isinstance(result['proof'], str) and bool(result['proof'].strip()), 'missing proof description')
+        description = result['proof']
+        if isinstance(description, dict):
+            description = description.get('method')
+        _require(isinstance(description, str) and bool(description.strip()), 'missing proof description')
         witness = result['witness']
         m, seconds = witness['m'], witness['H_seconds']
         _require(witness['direction_order'] == ['cw', 'ccw'], 'incorrect direction order')
@@ -240,11 +245,27 @@ def verify(instance, proposal, history):
         _require(current == strips, 'witness does not cover the corridor')
         exact = Fraction(total, den * scale * strips) * p['L']
         value = float(exact)
+        primal_checked = True
+        # Check the selected design independently of any reported cost.
+        # An incorrect rational certificate must not hide a valid design.
+        if claim == 'finite_optimal' or result.get('lower_bound') is not None:
+            optimum = _global_minimum(p, menus, catalog, geometry, size, scale, strips)
         if claim == 'finite_optimal' or 'exact_objective' in witness:
-            _require(witness.get('exact_objective') == [str(exact.numerator), str(exact.denominator)],
+            fraction = witness.get('exact_objective')
+            if isinstance(fraction, str):
+                fraction = fraction.split('/')
+            # A common numerator/denominator factor does not change the witness.
+            # Never compare exact certificates via their float projections.
+            _require(isinstance(fraction, list) and len(fraction) == 2
+                     and all(type(t) is int or (type(t) is str and t.isascii()
+                             and t.lstrip('-').isdigit() and t.count('-') <= 1)
+                             for t in fraction)
+                     and int(fraction[1]) > 0
+                     and Fraction(int(fraction[0]), int(fraction[1])) == exact,
                      'incorrect exact witness objective')
         _require(_number(result['value']) and result['value'] == value and math.isfinite(value),
                  'incorrect reported objective')
+        objective_checked = True
         lower, upper = result['lower_bound'], result['upper_bound']
         _require(lower is None or _number(lower), 'invalid lower bound')
         _require(upper is None or _number(upper), 'invalid upper bound')
@@ -253,14 +274,21 @@ def verify(instance, proposal, history):
         if claim == 'finite_optimal':
             _require(lower is not None and upper is not None, 'missing optimality bounds')
         if claim == 'finite_optimal' or lower is not None:
-            optimum = _global_minimum(p, menus, catalog, geometry, size, scale, strips)
             _require(optimum is not None, 'no feasible finite-model design')
             if claim == 'finite_optimal':
                 _require(exact == optimum, 'witness is not a finite-model optimum')
             if lower is not None:
                 _require(Fraction(lower) <= optimum, 'invalid lower bound on the finite optimum')
     except (ValueError, KeyError, TypeError, IndexError, OverflowError, ZeroDivisionError) as exc:
+        # Preserve the independent primal finding after all strip capacities,
+        # dispatch menus and corridor coverage have passed. No objective or
+        # certificate claim is inferred from that finding.
         return {'passed': False, 'issues': [str(exc)], 'value': value,
+                'feasibility_passed': True if primal_checked else None,
+                'objective_verified': objective_checked if primal_checked else None,
+                'recomputed_objective_exact': str(exact) if primal_checked else None,
+                'finite_optimum_exact': str(optimum) if optimum is not None else None,
+                'decision_attains_finite_optimum': (exact == optimum) if optimum is not None else None,
                 'variables': variables, 'constraints': constraints}
     return {'passed': True, 'issues': [], 'value': value,
             'variables': variables, 'constraints': constraints}

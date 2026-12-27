@@ -225,10 +225,17 @@ def check_special(context):
         selected = sibling('selected_model_check.py')
         try:
             report = selected.check_solution(data, result)
+        except selected.ConstraintViolation as exc:
+            report = dict(passed=False, feasibility_passed=False, category='constraint_violation',
+                          check_completed=True, reason=str(exc))
         except ValueError as exc:
-            # This checker signals candidate domain, coverage and residual
-            # violations by raising ValueError instead of returning a report.
             raise CandidateMismatch(str(exc)) from exc
+        if report.get('passed') and 'recomputed_objective' in report:
+            report.update(feasibility_passed=True, check_completed=True,
+                          objective_verified=True, objective_sense='min')
+        if 'feasibility_passed' in report:
+            return dict(report, method='current_model_direct_candidate_check',
+                        problem_id=pid, optimization_executed=False)
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:
             raise ValueError('Checker did not return an explicit boolean verdict')
         return {'passed': report['passed'], 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'details': report, 'optimization_executed': False}
@@ -265,5 +272,8 @@ def check(pid, instance, solution, scratch):
         report = check_special(ctx)
     if not isinstance(report, dict) or type(report.get('passed')) is not bool:
         raise ValueError('The checker must return a boolean feasibility decision')
+    if 'feasibility_passed' in report:
+        return dict(report, instance_id=iid, submission_identity=identity,
+                    elapsed_seconds=time.monotonic() - start)
     complete = not incomplete_report(report)
     return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)

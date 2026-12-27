@@ -8,7 +8,12 @@ from pathlib import Path
 import sys
 
 class Unsupported(Exception):
-    pass
+    def __init__(self, message, **details):
+        super().__init__(message)
+        self.details = details
+
+class Infeasible(ValueError):
+    """An identified decision contradicts a mathematical constraint."""
 
 def need(ok, message):
     if not ok:
@@ -32,9 +37,16 @@ def close(x, y):
     return type(y) in (int, float) and math.isfinite(y) and math.isclose(float(x), y, rel_tol=2e-9, abs_tol=2e-9)
 
 def check_fields(v, required, allowed=()):
-    if not required <= v.keys():
-        raise Unsupported("Unrecognized decision schema. Expected " + ", ".join(sorted(required)))
-    support(v.keys() <= (required | set(allowed)), "Extra decision fields require a different policy verifier")
+    missing = sorted(required - v.keys())
+    extra = sorted(v.keys() - (required | set(allowed)))
+    if missing or extra:
+        def describe(fields):
+            return ", ".join(str(k)[:100] for k in fields[:12]) or "none"
+        raise Unsupported(
+            f"Unrecognized policy representation. Missing ({len(missing)}): {describe(missing)}. "
+            f"Unexpected ({len(extra)}): {describe(extra)}.",
+            missing=missing[:30], unexpected=extra[:30], missing_count=len(missing),
+            unexpected_count=len(extra), required=sorted(required), optional=sorted(allowed))
 
 def number(q):
     return {"fraction": str(q), "decimal": float(q)}
@@ -119,6 +131,55 @@ def public_check(instance, solution, row, scratch):
     return result
 
 def evaluate(d, v, instance, solution, scratch):
+    if "priority_order" in v or v.get("kind") == "priority":
+        p = d["base_instance"]["parameters"]
+        n, m, a = p["resource_count"], p["job_type_count"], p["incidence"]
+        need(len(a) == n and all(len(row) == m and set(row) <= {0, 1} for row in a),
+             "Invalid resource matrix")
+        regions = [set(i for i in range(n) if a[i][j]) for j in range(m)]
+        support(all(regions), "A job has no resource assignment")
+        if "service_rates_by_nonempty_mask" in v:
+            check_fields(v, {"discipline", "preemptive_resume", "priority_order",
+                             "service_rates_by_nonempty_mask"})
+            support(v["discipline"] == "FIFO" and v["preemptive_resume"] is True,
+                    "Unknown within-class discipline")
+            table = v["service_rates_by_nonempty_mask"]
+            groups = v["priority_order"]
+            need(type(groups) is list and all(type(group) is list and group and
+                 all(type(j) is int for j in group) for group in groups) and
+                 sorted(j for group in groups for j in group) == list(range(1, m+1)),
+                 "Expected each class in one priority group")
+            need(type(table) is dict and len(table) == 1 << m, "Incomplete occupancy table")
+            for i in range(1 << m):
+                mask = format(i, f"0{m}b")
+                rates = table.get(mask)
+                need(type(rates) is list and len(rates) == m and
+                     all(type(z) is int and z in (0, 1) for z in rates), f"Invalid action at {mask}")
+                if any(z and mask[j] == "0" for j, z in enumerate(rates)):
+                    raise Infeasible(f"Service assigned to an empty queue at {mask}")
+                for r, row in enumerate(a):
+                    used = sum(z*b for z,b in zip(rates,row))
+                    busy = int(any(b and bit == "1" for b,bit in zip(row,mask)))
+                    if used != busy:
+                        raise Infeasible(f"Resource {r} usage {used}, required {busy} at {mask}")
+            return "FIFO and (4b)-(4c) verified for every queue occupancy mask", None, None
+        if v.get("kind") == "priority":
+            check_fields(v, {"kind","rule"})
+            support(v["rule"] == "largest_resource_set_first", "Unknown priority rule")
+        else:
+            check_fields(v, {"priority_order", "policy", "selection_rule", "service_discipline"})
+            support(v["service_discipline"] == "FIFO" and v["policy"] == "preemptive_resume"
+                    and v["selection_rule"] == "At every event choose the lexicographically largest binary activity vector in priority_order (first highest), restricted to nonempty queues and serving each resource with pending work exactly once.",
+                    "Unsupported scheduling or tie-breaking rule")
+            order = v["priority_order"]
+            need(isinstance(order, list) and all(type(j) is int for j in order) and
+                 sorted(order) == list(range(1, m+1)), "Not a permutation of queue classes")
+        # For a laminar family the inclusion-maximal nonempty supports
+        # constitute an exact cover of busy resources for every occupancy.
+        # Hence the finite lexicographic selector has a feasible action too.
+        support(all(x<=y or y<=x or x.isdisjoint(y) for x in regions for y in regions),
+                "Non-laminar supports require a separate exact-cover audit")
+        return "All occupancies: FIFO heads, laminar exact cover and non-idling", None, None
     check_fields(v, {"kind"}, {"rule"})
     support(v["kind"] == "ancestor_priority_fifo", "Expected the nonanticipating maximal-support FIFO rule")
     if v.get("rule") is not None:

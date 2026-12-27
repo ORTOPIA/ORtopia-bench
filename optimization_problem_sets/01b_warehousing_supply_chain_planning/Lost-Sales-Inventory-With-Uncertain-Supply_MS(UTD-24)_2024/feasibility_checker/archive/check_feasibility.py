@@ -375,6 +375,11 @@ def verify(case, digest, solution, checks):
     top, cert = objective_evidence(case, T, K, atoms, checks)
     burn, epochs, laws, learning_cert = learning_law(r, T, K, atoms, top['regret'], checks)
     cert.update(learning_cert)
+    if solution.get('objective_kind') == 'expected_total_cost':
+        # The registered objective contains only holding and lost-sales costs.
+        # Require exact agreement with their independently summed expectation.
+        same(solution['objective'], top['objective'], 'objective')
+        solution = dict(solution, objective_kind=top['objective_kind'])
     top.update({'paper': 28, 'instance_id': case['instance_id'], 'status': 'optimal', 'certificate': cert})
     if 'witness' not in solution and 'second_witness' not in solution:
         same(solution['objective'],top['objective'],'objective')
@@ -403,4 +408,46 @@ def verify_documents(instance, solution_doc):
         report['passed'] = True
     except Exception as exc:
         report['checks'].append({'error': type(exc).__name__, 'detail': str(exc)})
+        report['reason'] = str(exc)[:500]
+        if 'solution' in locals() and isinstance(solution, dict):
+            # Recheck both physical trajectories and the full history law.
+            # An incomplete auxiliary witness must never promote a wrong order.
+            try:
+                independent = verify_orders(case, hashlib.sha256(raw).hexdigest(), solution)
+            except (KeyError, TypeError, ValueError, ArithmeticError, IndexError) as err:
+                report['checks'].append({'policy_error': str(err)[:300]})
+                report['reason'] = 'Order replay: ' + str(err)[:400]
+            else:
+                report.update(independent)
     return report
+
+
+def verify_orders(case, digest, solution):
+    checks = []
+    r, T, K, atoms, seed = read_family(case, digest, checks)
+    need(solution.get('instance_id') == case['instance_id'], 'Wrong order instance')
+    need(solution.get('paper', 28) == 28, 'Unexpected paper')
+    actions = solution['actions']
+    need(type(actions) is list and len(actions) == T, 'Expected one order per period')
+    top, _ = objective_evidence(case, T, K, atoms, checks)
+    burn, epochs, laws, _ = learning_law(r, T, K, atoms, top['regret'], checks)
+    for rep in (1, 2):
+        replay(None, actions, rep, seed, T, K, atoms, burn, epochs, laws, checks)
+    cost = top['objective']
+    valid = (solution.get('objective_kind', top['objective_kind']) in
+             (top['objective_kind'], 'expected_total_cost'))
+    for field in ('objective', 'objective_value', 'lower_bound', 'upper_bound',
+                  'absolute_gap', 'optimal_constant_order', 'regret'):
+        if field in solution:
+            expected = cost if field == 'objective_value' else top[field]
+            valid &= type(solution[field]) in (int, F) and solution[field] == expected
+    bounds = solution.get('exact_bounds')
+    if bounds is not None:
+        valid &= (isinstance(bounds, dict) and set(bounds) in (
+            {'lower', 'upper'}, {'all_nonanticipative_lower', 'algorithm_1_upper'})
+            and all(type(v) in (str, int, F) and F(v) == cost for v in bounds.values()))
+    return dict(feasibility_passed=True, objective_exact=str(cost), objective=float(cost),
+                objective_verified=valid, claim_verified=False, optimality_passed=True,
+                verification_scope='All orders, two seeded histories and exact global inventory balance',
+                category='certificate_rejected' if valid else 'objective_mismatch',
+                independent_checks=checks)

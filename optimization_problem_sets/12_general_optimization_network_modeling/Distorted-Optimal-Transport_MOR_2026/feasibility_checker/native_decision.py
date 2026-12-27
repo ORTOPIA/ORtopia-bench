@@ -4,6 +4,13 @@ import numpy as np
 from fractions import Fraction
 
 
+def _matches_cost(value, cost):
+    try:
+        return not isinstance(value, bool) and Fraction(value) == cost
+    except (ArithmeticError, TypeError, ValueError):
+        return False
+
+
 def baseline_evaluate(x, p):
     n = x["n"]
     idx = np.arange(n, dtype=np.int64)
@@ -46,7 +53,7 @@ def baseline_evaluate(x, p):
             float(cost),
             ok,
             optimal,
-            Fraction(w["cost_exact"]) == cost,
+            _matches_cost(w.get("cost_exact"), cost),
             nv,
             nr,
             "Incorrect selected column count",

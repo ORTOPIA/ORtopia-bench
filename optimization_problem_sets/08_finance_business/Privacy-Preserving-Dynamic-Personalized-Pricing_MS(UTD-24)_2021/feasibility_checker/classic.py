@@ -16,6 +16,53 @@ def _vector_regret(data):
     return float(loss)
 
 
+def _action_records(v, c, submitted, regret):
+    """Check explicit per-period prices without replacing the random tape."""
+    import math
+
+    def reject(reason):
+        return dict(passed=False, feasibility_passed=None, category='format_error', reason=reason)
+
+    rep=submitted.get('actions_replication_id')
+    if type(rep) is not int or rep not in (0,1):
+        return reject('Expected the first replication indexed from zero or one')
+    prices=submitted['actions']
+    if len(prices)!=c['T']:
+        return reject('Expected one price record per period')
+    stream=v.Tape(c['random_seed'],'explore',1)
+    mismatch=None
+    for t,row in enumerate(prices,1):
+        if not isinstance(row,dict) or type(row.get('t')) is not int or row['t']!=t:
+            return reject(f'Unidentified action at period {t}')
+        p=row.get('p')
+        if type(p) not in (int,float) or not math.isfinite(p):
+            return reject(f'Expected a finite price at period {t}')
+        if not 0<=p<=1:
+            return dict(passed=False, feasibility_passed=False, category='constraint_violation',
+                        reason=f'Price outside [0,1] at period {t}')
+        if t<=c['T0']:
+            required=stream.uniform_units()/v.P
+            if p!=required and mismatch is None:
+                mismatch=(t,p,required)
+        elif p!=1:
+            return dict(passed=False, feasibility_passed=False, category='constraint_violation',
+                        reason=f'Price {p} differs from the required largest adaptive maximizer 1 at period {t}')
+    if mismatch is not None:
+        t,p,required=mismatch
+        return dict(passed=False, feasibility_passed=None, category='input_mismatch',
+                    objective_verified=False, replication_statistics_checked=False,
+                    reason=(f'First replication, period {t}: submitted exploration price {p} '
+                            f'differs from registered tape {required}. Price domains and adaptive '
+                            'actions pass, but the sample paths are not comparable.'))
+    if 'status' in submitted or 'synthetic_internal_replications' in submitted:
+        return dict(passed=None, feasibility_passed=None, replication_statistics_checked=False,
+                    reason='First price trajectory verified. The full replication records need the registered certificate format.')
+    if rep!=1 or submitted.get('price_selection')!='largest element of the computed capped-score argmax':
+        return reject('Expected the registered first price stream and largest-maximizer rule')
+    return dict(passed=True, scope='First price trajectory, seeded offers and largest adaptive maximizer',
+                replication_statistics_checked=False, verified_objective_interval=regret)
+
+
 def check(pid,instance,solution,scratch):
     if not __debug__:
         return dict(passed=None,category='check_error',reason='Verification requires Python assertions')
@@ -68,6 +115,9 @@ def check(pid,instance,solution,scratch):
         means = [v.sigmoid_bounds(Fraction(tick, 16) * Fraction(c['theta_true']))
                  for tick in ticks[:c['T0']]]
         regret = [str(Fraction(sum(row[i] for row in means), 2*v.Q)) for i in (0, 1)]
+        actions=submitted.get('actions')
+        if isinstance(actions,list) and actions and isinstance(actions[0],dict):
+            return _action_records(v,c,submitted,regret)
         if 'status' not in submitted:
             if (submitted.get('actions_replication_id')!=1 or submitted.get('price_selection')!='largest element of the computed capped-score argmax'):
                 return dict(passed=False,reason='Wrong action stream')

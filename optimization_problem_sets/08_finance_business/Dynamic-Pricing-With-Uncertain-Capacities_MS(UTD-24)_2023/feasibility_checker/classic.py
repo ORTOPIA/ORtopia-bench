@@ -36,6 +36,17 @@ def check(pid,instance,solution,scratch):
         copytree(HERE/'archive',target,dirs_exist_ok=True)
     sys.path.insert(0,str(target))
     import publication_check
+    if ('actions' in submitted and isinstance(submitted['actions'],dict)
+            and 'period_1' in submitted['actions']):
+        import compact
+        try:
+            # Keep exact decimal tokens when checking Bayesian consistency.
+            packet=json.loads(solution.read_bytes(),parse_float=Fraction)
+            decision=packet.get('decisions',packet)
+            return compact.assessment(json.loads(raw,parse_float=Fraction),decision,case)
+        except (ValueError,KeyError,ArithmeticError,TypeError,IndexError) as exc:
+            return dict(passed=False, category='invalid_assessment',
+                        reason='Equilibrium replay: '+str(exc)[:400])
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
         small=case=='case_01'
