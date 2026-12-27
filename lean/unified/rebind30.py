@@ -255,12 +255,64 @@ def _verify(pid, work, compiler):
     )
 
 
+_CLOCK_NAMES = ("rows", "kernel", "longRun", "whole", "totalize", "restrict",
+                "density", "lawGraph", "calendar")
+
+
+def clock_source():
+    # A trajectory measure and a policy are submitted together. Structural
+    # folds in the closed AST require induction rather than reflexivity.
+    module = Path(__file__).with_name("clock40.lean").read_text(encoding="utf8")
+    if sha256(module.encode()).hexdigest() != "06b6e1854c40445a0977f1cf623a563c6a5fbffa17a37ebcf074e1f0e0eb59d9":
+        raise ValueError("Changed trajectory law proof")
+    return ("import Submission\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\n"
+            + paper("P0059") + "\n"
+            + module)
+
+
+def _clock_check(work, compiler):
+    """Only an audited whole-graph theorem on the live policy, law and score counts."""
+    if proof_limits.expired():
+        return None
+    try:
+        model = (work / "Submission.lean").read_bytes()
+        # An applicability hint only. No submission identity or archived answer
+        # is consulted, and an unsuccessful proof falls through to other routes.
+        if b"MeasureTheory.Measure " not in model or b"Nat.rec " not in model:
+            return None
+        with proof_limits.attempt_window(200):
+            proof_limits.mark_phase("absolute-history-law")
+            src = clock_source()
+            names = [*routes()["P0059"]["names"], *("Clock40." + k for k in _CLOCK_NAMES)]
+            log = basis.rows.run_lean(compiler, work, ["--stdin"], src)
+            basis.rows.audit(log, names)
+            if proof_limits.expired():
+                return None
+            checked = dict(
+                route="absolute-history-law", status="equivalent", scope="reference-only",
+                criterion="PlanGraph.Equivalent", theorems=names,
+                source_sha256=sha256(src.encode()).hexdigest(),
+                compiled_submission_sha256=sha256(model).hexdigest(),
+                reference_sha256=sha256((work / "WholeReference.lean").read_bytes()).hexdigest(),
+                audit_sha256=sha256(log.encode()).hexdigest())
+    except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired):
+        return None
+    return dict(problem="P0059", stage="lean", whole="equivalent",
+                business_status="equivalent", criterion="lean-plan-1", scope="reference-only",
+                proof_route=checked["route"], certificate="universal-whole-equivalence",
+                effective_check={"fixed": checked})
+
+
 def check_ready(pid, work, compiler):
     if pid not in routes() or proof_limits.expired():
         return None
     try:
         if not isinstance(compiler, basis.rows.LeanWithImports):
             compiler = basis.with_mathlib(compiler)
+        if pid == "P0059":
+            checked = _clock_check(work, compiler)
+            if checked:
+                return checked
         with proof_limits.attempt_window(200):
             return _verify(pid, work, compiler)
     except (ValueError, RuntimeError, OSError, subprocess.TimeoutExpired):

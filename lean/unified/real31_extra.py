@@ -247,6 +247,8 @@ def check_ready(pid, work, compiler):
         audit_sha256=sha256(out.encode()).hexdigest(),
     )
     effective = dict(evidence)
+    from . import native39
+    native39.attach(pid, effective, src, out, names, work)
     if reform:
         effective.update(reformulation_proof=reform, gate_sha256=reform["gate_sha256"])
     if status == "equivalent":

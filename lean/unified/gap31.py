@@ -196,8 +196,11 @@ def gate_for(pid, modules, exports):
     if not spec:
         return
     if spec == "first-sale":
+        # Upgrade imports the tactics used here. The full Mathlib.Tactic
+        # umbrella is absent from minimal installations.
+        code = Path(__file__).with_name("first_sale31.lean").read_text(encoding="utf-8-sig")
         return ("separated-observable", "positive-time-policy-separation",
-                Path(__file__).with_name("first_sale31.lean").read_text(encoding="utf-8-sig"))
+                code.replace("import Mathlib.Tactic\n", "", 1))
     if spec == "vehicle":
         root = Path(__file__).with_name("road31")
         chunks = ["import Upgrade"]
@@ -241,14 +244,18 @@ end
 
 
 def check(pid, modules, exports, compiler, work, *, models=None):
-    from . import recovery35, reform38
+    from . import recovery35, reform38, transfer39
 
     gate = gate_for(pid, modules, exports)
     if gate is None:
         return
     status, scope, code = gate
     proved = reform38.attempt(pid, code, ["ortopiaTransfer"], compiler, work, models=models)
-    if proved:
+    special = None if proved else transfer39.attempt(pid, scope, code, compiler, work, models=models)
+    if special:
+        code, log, semantic = special
+        extra = {"semantic39": semantic}
+    elif proved:
         code, log, reform = proved
         extra = {"reformulation_proof": reform}
     else:
@@ -261,7 +268,7 @@ def check(pid, modules, exports, compiler, work, *, models=None):
                     observable="intensity before first sale on (0, 1] under uniform private seeds",
                     attainable_by="reference", limitation="No difference in optimal revenues is asserted.",
                     gate_sha256=sha256(code.encode()).hexdigest(),
-                    audit_sha256=sha256(log.encode()).hexdigest())
+                    audit_sha256=sha256(log.encode()).hexdigest(), **extra)
     if scope == "vehicle-permutation":
         names = ["Road31.exchange", "ortopiaStrict"]
         basis.rows.audit(log, names)

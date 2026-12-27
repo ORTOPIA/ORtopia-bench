@@ -124,6 +124,13 @@ def batch_report(receipts, missing, interface="default"):
             r["automatic_check"]["reformulation"]["scope"] for r in receipts
             if r.get("automatic_check", {}).get("reason") == "valid-reformulation-proved"
         )),
+        "semantic_proof_counts": dict(Counter(
+            r["automatic_check"]["semantic_evidence"]["kind"] for r in receipts
+            if r.get("automatic_check", {}).get("semantic_evidence")
+        )),
+        "graph_only_undetermined": sum(
+            bool(r.get("automatic_check", {}).get("refutes_public_graph_only")) for r in receipts
+        ),
         "same_input_refutation_counts": dict(Counter(
             r["automatic_check"]["criterion"] for r in receipts
             if r.get("automatic_check", {}).get("reason") == "same-input-counterexample"
@@ -162,8 +169,8 @@ def write_receipt(path, result):
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="automatic_check.verdict checks the submitted public decisions and their exact values, "
-               "including full recovery and certified mathematical operators. "
+        epilog="automatic_check.verdict checks the submitted model, including proved recoveries "
+               "and same-input counterexamples. A graph mismatch alone remains undetermined. "
                "public_graph_verdict keeps the direct comparison. "
                "A scoped_match alone does not pass. See auto_check.py --help for incoming files.",
     )
@@ -327,7 +334,7 @@ def main():
         parser.error("--jobs must be positive")
     if not catalogue and args.problem not in folders:
         parser.error(
-            "Expected a registered whole-model problem ID. See --list or lean/README.md for coverage."
+            "Expected a registered whole-model problem ID. See --list for supported problem IDs."
         )
     if args.example or args.export_examples:
         from unified import structured20

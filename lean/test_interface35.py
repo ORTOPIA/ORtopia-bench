@@ -57,11 +57,13 @@ class InterfaceTests(unittest.TestCase):
             r = live()
             r["recovery_proof"][key] = value
             with self.subTest(key=key):
-                self.assertEqual(check(r)["verdict"], "fail")
+                self.assertEqual(check(r)["public_graph_verdict"], "fail")
+                self.assertEqual(check(r)["verdict"], "undetermined")
         for field in ("lean_binding", "recovery_proof", "effective_check"):
             r = live()
             r.pop(field)
-            self.assertEqual(check(r)["verdict"], "fail")
+            self.assertEqual(check(r)["public_graph_verdict"], "fail")
+            self.assertEqual(check(r)["verdict"], "undetermined")
         self.assertEqual(check(live(), b"new")["verdict"], "error")
         for stage in ("valid-syntax", "referee-timeout", "invalid-submission",
                       "evaluator-error", "certificate-audit-error"):
@@ -91,7 +93,8 @@ class InterfaceTests(unittest.TestCase):
                                ("log_sha256", {}), ("theorems", proof["theorems"][:-1]),
                                ("recovery_claim", "other"), ("audited", False)]:
                 q = dict(r, semantic_check=dict(proof, **{field: val}))
-                self.assertEqual(check(q)["verdict"], "fail")
+                self.assertEqual(check(q)["public_graph_verdict"], "fail")
+                self.assertEqual(check(q)["verdict"], "undetermined")
 
     def test_old_receipt_does_not_suppress_check(self):
         with tempfile.TemporaryDirectory() as tmp:

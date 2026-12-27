@@ -177,14 +177,10 @@ def check(pid, compiler, work, prefix, gold):
             "certificate": "verifiedAcross", "theorems": names, "scope": "all-reference-instances"}
 
 
-def boundedness(pid, compiler, work, prefix, gold):
-    """A fixed legal instance has a finite lower bound in one model and none
-    in the other. This witness does not depend on how decisions are decoded."""
-    if pid != "P0431":
-        return None
+def cost_gate(pid, gold):
     from whole import middle187_risk
     _, lemmas, _ = middle187_risk.alternatives(pid)
-    text = (prefix + f"def gold (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) := {gold}\n"
+    return (f"def gold (p : GParam) : ModelJudge.Model (GInput p) (GPlan p) (GValue p) := {gold}\n"
             + lemmas + """
 theorem separatedByCost :
     (gold TailRisk.p).accepts TailRisk.d ∧
@@ -196,6 +192,13 @@ theorem separatedByCost :
 end
 #print axioms separatedByCost
 """)
+
+
+def boundedness(pid, compiler, work, prefix, gold):
+    """A reference lower bound and a cofinal family of submitted costs."""
+    if pid != "P0431":
+        return None
+    text = prefix + cost_gate(pid, gold)
     proof_limits.mark_phase("business-cost")
     try:
         with proof_limits.attempt_window(300):
@@ -203,8 +206,11 @@ end
         basis.rows.audit(output, ["separatedByCost"])
     except (ValueError, subprocess.TimeoutExpired):
         return None
-    return {"certificate": "separatedByCost", "input": "TailRisk.d",
-            "reference_lower_bound": 0, "submission": "unbounded-below"}
+    result = {"certificate": "separatedByCost", "input": "TailRisk.d",
+              "reference_lower_bound": 0, "submission": "unbounded-below"}
+    from unified import native39
+    native39.attach(pid, result, text, output, ["separatedByCost"], work)
+    return result
 
 
 def classify(result):

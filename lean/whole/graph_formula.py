@@ -121,6 +121,14 @@ def _replay(lean, work, text, base):
             base["effective_check"] = {"fixed": dict(
                 status=base["business_status"], theorems=["existenceTest"],
                 proof="TrainPair.lean", detail="一列专列只属于第一组起讫点。对第二组强制始发与截止时刻导致提交不可行，参考模型存在合法方案。")}
+            if base.get("problem") == "P0353":
+                from unified import native39
+                base["lean_binding"] = {
+                    "compiled_submission_sha256": sha256((work / "Predicates.lean").read_bytes()).hexdigest(),
+                    "reference_sha256": sha256((work / "WholeReference.lean").read_bytes()).hexdigest(),
+                }
+                native39.attach("P0353", base["effective_check"]["fixed"], src, output,
+                                ["existenceTest"], work, binding=base["lean_binding"])
     if "def revenueTest :" in text:
         basis.rows.audit(output, ["revenueTest"])
         if '"revenue-separated"' in output.splitlines():

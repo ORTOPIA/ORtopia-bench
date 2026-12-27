@@ -67,6 +67,14 @@ def attach(r, pid, raw):
             verdict, reason = "fail", "same-input-counterexample"
         elif interpretation:
             verdict, reason = "undetermined", "restricted-proof-only"
+    semantic = None
+    if reason in ("equivalence-refuted", "no-complete-graph-proof"):
+        from . import semantic39
+        semantic = semantic39.classify(r)
+        if semantic:
+            verdict, reason = semantic["verdict"], semantic["reason"]
+        elif reason == "equivalence-refuted":
+            verdict, reason = "undetermined", "public-graph-only"
     r["automatic_check"] = {
         "target": "public-plan-and-objective",
         "criterion": "recovered-plan-and-value" if recovered else "PlanGraph.Equivalent",
@@ -76,6 +84,12 @@ def attach(r, pid, raw):
         "reason": reason,
         "certifies_manuscript": False,
     }
+    if semantic:
+        r["automatic_check"].update(semantic)
+    if r.get("proof_route") == "physical-policy" and r.get("format") == "queue-policy-1":
+        r["automatic_check"].update(target="reference-mathematics",
+                                    criterion="finite-time-service-policy",
+                                    policy_scope="any-common-routing-family")
     if reformulation:
         r["automatic_check"].update(
             target="reference-mathematics", criterion="optimization-reformulation",
@@ -97,15 +111,26 @@ def attach(r, pid, raw):
             r["automatic_check"]["scoped_match"] = scoped
             if (not interpretation and r.get("semantic_check", {}).get("extension_status") == "unproved"
                     and interface35._bound(r, r["semantic_check"]) and r.get("variants") is None
-                    and reason in ("equivalence-refuted", "no-complete-graph-proof")):
+                    and reason in ("public-graph-only", "no-complete-graph-proof")):
                 verdict = "undetermined"
                 r["automatic_check"].update(verdict=verdict, reason="restricted-proof-only")
+    if (r.get("counterexample41") or r.get("mathematical_rows")) and raw_verdict in ("pass", "fail", "undetermined"):
+        from . import counter41
+        case = counter41.classify(r, raw)
+        if case:
+            verdict = case["verdict"]
+            r["automatic_check"].update(case)
+            r["business_status"] = "reference-requirement-refuted"
+        elif r.get("mathematical_rows") and verdict == "pass":
+            # A graph proof alone cannot certify extra formulas.
+            verdict = "undetermined"
+            r["automatic_check"].update(verdict=verdict, reason="unchecked-mathematical-rows")
     # A difference in exposed coordinates may survive a proved recovery map.
     # Keep its scope visible even to a client that reads only this small object.
     if r.get("business_status"):
         r["automatic_check"]["business_status"] = r["business_status"]
         r["automatic_check"]["business_scope"] = r.get("scope", "reference-only")
-    if verdict == "fail" and reason != "same-input-counterexample":
+    if raw_verdict == "fail" and verdict == "undetermined":
         r["automatic_check"]["refutes_public_graph_only"] = True
     for key in ("allocation_rule", "scored_components", "unscored_components"):
         if key in r:

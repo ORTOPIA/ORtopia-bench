@@ -430,6 +430,8 @@ def _one(pid, work, compiler, interface, compiled):
         source = "import GraphTransfer\n" + source + guards
     if compiled.get("dispatch_trace"):
         source += (Path(__file__).parent / "reformulation/DispatchEvents.lean").read_text(encoding="utf8") + "\n"
+    from unified import counter41
+    source += counter41.declarations(pid, compiled.get("mathematical_rows"))
     source += _model(compiled) + "end\n"
     (work / "Submission.lean").write_text(source, encoding="utf8")
     proof_limits.mark_phase("submission")
@@ -449,6 +451,8 @@ def _one(pid, work, compiler, interface, compiled):
                 "compiled_submission_sha256": sha256((work / "Submission.lean").read_bytes()).hexdigest(),
                 "reference_sha256": sha256((work / "WholeReference.lean").read_bytes()).hexdigest(),
             }
+        if "lean_binding" in receipt:
+            counter41.attempt(pid, work, compiler, compiled, receipt)
         interpreted = semantic32.check_ready(pid, work, compiler, interface)
         if interpreted is not None:
             receipt["semantic_check"] = interpreted

@@ -14,7 +14,13 @@ from whole import basis
 _NAMES = (
     "admitted", "offered", "formula", "scoreZero", "actualRequest", "lawJoint",
     "jointPolicy", "separates", "observableGap", "liveSeparation",
+    "inverseClock", "causalClock", "secondKernel",
 )
+
+
+def source():
+    return (Path(__file__).with_suffix(".lean").read_text(encoding="utf8") + "\n"
+            + (Path(__file__).with_name("native39") / "P0059.lean").read_text(encoding="utf8"))
 
 
 def check_ready(pid, work, compiler, interface):
@@ -26,7 +32,7 @@ def check_ready(pid, work, compiler, interface):
             proof_limits.mark_phase("positive-time-dispatch")
             if not isinstance(compiler, basis.rows.LeanWithImports):
                 compiler = basis.with_mathlib(compiler)
-            text = Path(__file__).with_suffix(".lean").read_text(encoding="utf8")
+            text = source()
             names = ["Clock59." + name for name in _NAMES]
             out = basis.rows.run_lean(compiler, work, ["--stdin"], text)
             basis.rows.audit(out, names)
@@ -65,6 +71,8 @@ def check_ready(pid, work, compiler, interface):
         source_sha256=sha256(text.encode()).hexdigest(),
         audit_sha256=sha256(out.encode()).hexdigest(),
     )
+    from . import native39
+    native39.attach(pid, evidence, text, out, names, work)
     return dict(
         problem=pid, stage="lean", whole="different", strict_result="not-passed",
         criterion="lean-plan-1", scope="reference-only", proof_route="live-separation",

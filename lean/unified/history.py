@@ -76,6 +76,8 @@ def check_ready(pid, work, compiler):
             criterion="lean-plan-1",
             scope="reference-lemma-only",
         )
+    from . import native39
+    native39.attach(pid, proof, src, log, names, work)
     status = "counterexample-needs-review"
     if "referenceGap" in names:
         status = "separated-cost"

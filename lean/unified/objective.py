@@ -111,6 +111,10 @@ def check(pid, work, compiler, compiled):
                     _evidence(work, text, log), status="different", theorems=["scoreDifference"]
                 )
                 if states[1] == "equivalent":
+                    from . import native39
+                    fixed = dict(_evidence(work, text, log), status="separated-cost", theorems=["scoreGap"])
+                    native39.attach(pid, fixed, text, log,
+                                    ["Lift450.admitted", "Lift450.feasible", "scoreDifference", "scoreGap"], work)
                     return dict(
                         problem=pid,
                         stage="lean",
@@ -119,13 +123,7 @@ def check(pid, work, compiler, compiled):
                         certificate="refutation-of-whole-equivalence",
                         strict_check=observation,
                         proof_route="declared-objective",
-                        effective_check={
-                            "fixed": dict(
-                                _evidence(work, text, log),
-                                status="separated-cost",
-                                theorems=["scoreGap"],
-                            )
-                        },
+                        effective_check={"fixed": fixed},
                     )
         except (ValueError, OSError, subprocess.TimeoutExpired):
             pass

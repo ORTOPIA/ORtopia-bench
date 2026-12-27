@@ -61,7 +61,8 @@ class ReformulationTests(TestCase):
                     r["strict_check"] = dict(theorems=["graph31"], audit_sha256=proof["audit_sha256"])
                 else:
                     fixed.update(theorems=list(required), proof=pid + ".lean")
-                self.assertEqual(verdict(r)["verdict"], "fail")
+                self.assertEqual(verdict(r)["public_graph_verdict"], "fail")
+                self.assertEqual(verdict(r)["verdict"], "undetermined")
                 fixed["reformulation_proof"] = proof
                 result = verdict(r)
                 self.assertEqual(result["reason"], "valid-reformulation-proved")

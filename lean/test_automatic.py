@@ -33,7 +33,8 @@ class AutoTest(unittest.TestCase):
             self.assertNotIn(self.sample(**key)["verdict"], ("pass", "fail"))
         result = self.sample(whole="different", strict_result="not-passed",
                              business_status="equivalent-under-interpretation")
-        self.assertEqual(result["verdict"], "fail")
+        self.assertEqual(result["public_graph_verdict"], "fail")
+        self.assertEqual(result["verdict"], "undetermined")
         self.assertFalse(result["certifies_manuscript"])
         self.assertEqual(result["business_status"], "equivalent-under-interpretation")
         self.assertTrue(result["refutes_public_graph_only"])

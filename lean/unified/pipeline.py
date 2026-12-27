@@ -132,6 +132,7 @@ def capabilities(pid=None):
 
     from . import gap31, observables31, real31_extra, r20_evidence, scoped31, semantic32, revised32
     from . import recovery35, domain36, real36, standard36, separation37, reform38
+    from . import native39, r20semantic39, scoped39, transfer39
     from whole import reviewed_proofs
     math_routes = {p: "numeric-domain" for p in real36.supported()}
     math_routes.update({p: "standard-operators" for p in standard36.supported()})
@@ -201,11 +202,33 @@ def capabilities(pid=None):
             recovery.add("auxiliary-completion")
         if key == "P0448":
             recovery.add("reversible-objective-sign")
+        # A probe advertises a theorem to try, never a grade. The two
+        # interfaces need not have the same mathematical input operators.
+        default_checks = set()
+        if key in native39.SPECS:
+            default_checks.add(native39.SPECS[key][0])
+        if key in scoped39._ROUTES:
+            default_checks.add(scoped39._ROUTES[key][0])
+        for probe in attempts:
+            scope = "positive-time-policy-separation" if probe == "first-sale" else probe
+            if transfer39.applicable(key, scope):
+                default_checks.add(transfer39._ROUTES[scope][1])
+        r20_checks = set()
+        if key in r20semantic39._PHYSICAL:
+            r20_checks.add(r20semantic39._PHYSICAL[key][0])
+        if key in r20semantic39._EXISTENCE:
+            r20_checks.add("feasibility")
+        if key in r20semantic39._COST:
+            r20_checks.add("strict-bound")
         a = {
+            "optimization_probes": {"default": sorted(default_checks), "r20": sorted(r20_checks)},
             "current_probes": sorted(set(attempts)),
             "mathematical_probe": math_routes.get(key),
             "reformulation_probe": reform38.obligation(key) if key in reform38.supported() else None,
-            "same_input_separation_probe": key in separation37.supported() or key == "P0190",
+            "same_input_separation_probe": (
+                key in separation37.supported() or key == "P0190" or
+                bool((default_checks | r20_checks) & {"feasibility", "strict-bound", "threshold",
+                                                     "attainment", "unbounded"})),
             "full_recovery_probes": sorted(recovery),
             "r20_full_recovery_probes": ["auxiliary-completion"] if key == "P0174" else [],
             "interpreted_graph_probe": key in semantic32.supported(),
@@ -281,6 +304,7 @@ def capabilities(pid=None):
         "live_transfer_problems": len(ids),
         "mathematical_probes": len(math_routes),
         "proof_required": True,
+        "graph_mismatch_alone_refutes_reformulation": False,
         "timeout_seconds": proof_limits.PROOF_SECONDS,
         "default_problems": len(ids),
         "alternate_problems": len(r20ids),

@@ -12,31 +12,13 @@ ORtopia-bench also includes two classes of problems that conventional mathematic
 
 ### 1. Check a mathematical model with Lean
 
-[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.3/ORtopia-Lean.zip) · [Setup and batch grading](lean/README.md) · [AST format](lean/whole/WHOLE_AST.md)
+[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [Evaluation script](lean/evaluate.py)
 
-Lean uses [`PlanGraph.Equivalent`](lean/whole/PlanGraph.lean) to check reformulations. The optimization directions must agree. Under the reference assumptions, each feasible solution of either model must have a counterpart in the other with the same public plan and exactly the same objective value. Formulas need no one-to-one correspondence, and input domains need not match. Each submission has a 3600-second verification limit.
+All 250 problems follow the same process, with a one-hour limit per submission.
 
-After [setting up Lean](lean/README.md), run [lean/evaluate.py](lean/evaluate.py) from the repository or extracted package root. For any of the 250 problems, replace `P0543` throughout with your [problem ID](tools/generators/problem_index.json).
-
-**Formulate the model independently.** Give the LLM only the `statement` in `input.json`. Ask it to choose its own symbols and describe each set, index, parameter, decision variable, constraint and objective in Chinese.
-
-```bash
-python3 lean/evaluate.py P0543 --input --lang en --out input.json
-```
-
-**Encode the model.** Once the formulation is complete, export the field dictionary. Save the [annotated JSON AST](lean/whole/WHOLE_AST.md) as `model.json`. The evaluator matches fields by their Chinese `meaning` in `bindings` and translates the AST into Lean automatically.
-
-```bash
-python3 lean/evaluate.py P0543 --schema --out schema.json
-```
-
-**Check the model with Lean.**
-
-```bash
-python3 lean/evaluate.py P0543 model.json --out verdict.json
-```
-
-Read `whole` in `verdict.json`. `equivalent` means Lean proved equivalence, `different` means Lean disproved it, and `unknown` means the proof search was inconclusive. A timeout returns `not-graded` with `stage` set to `referee-timeout`.
+1. **Formulate independently.** Give the model only the problem statement without mathematical notation. Let it define the decision variables, constraints and objective.
+2. **Encode in JSON.** Use the problem’s field definitions to encode the completed formulation, preserving its mathematical meaning.
+3. **Verify with Lean.** The evaluator compares the submission with the reference model and searches for a proof of valid reformulation or a counterexample. Inconclusive results are reported separately.
 
 ### 2. End-to-end problem solving
 

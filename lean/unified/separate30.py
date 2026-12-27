@@ -59,8 +59,22 @@ def check_ready(pid, work, compiler, *, projection=None):
             if projection:
                 text += projection
                 names.append("Trial" + pid + ".observableGap")
-            out = basis.rows.run_lean(compiler, work, ["--stdin"], text)
-            basis.rows.audit(out, names)
+            extra = None
+            if projection and pid in ("P0047", "P0081"):
+                from . import native39
+                try:
+                    expanded, extended = native39.no_replacement(pid, text, names)
+                    extra = basis.rows.run_lean(compiler, work, ["--stdin"], expanded)
+                    basis.rows.audit(extra, extended)
+                    text, names = expanded, extended
+                except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired):
+                    # Another submission may still admit the original graph test.
+                    extra = None
+            if extra is None:
+                out = basis.rows.run_lean(compiler, work, ["--stdin"], text)
+                basis.rows.audit(out, names)
+            else:
+                out = extra
             if proof_limits.expired():
                 return None
             source_hash = sha256((work / "Submission.lean").read_bytes()).hexdigest()
@@ -80,6 +94,8 @@ def check_ready(pid, work, compiler, *, projection=None):
         source_sha256=sha256(text.encode()).hexdigest(),
         audit_sha256=sha256(out.encode()).hexdigest(),
     )
+    from . import native39
+    native39.attach(pid, evidence, text, out, names, work)
     business = "counterexample-needs-review"
     if projection:
         from . import observables31
@@ -90,6 +106,8 @@ def check_ready(pid, work, compiler, *, projection=None):
             evidence["limitation"] = "Pointwise only. The witness is outside the support of the process."
         else:
             business = "separated-observable"
+    if evidence.get("semantic39", {}).get("kind") == "feasibility":
+        business = "separated-feasibility"
     return dict(
         problem=pid,
         stage="lean",

@@ -12,31 +12,13 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ### 1. 用 Lean 检查数学模型
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.3/ORtopia-Lean.zip) · [环境配置与批量检查](lean/README.zh-CN.md) · [AST 格式](lean/whole/WHOLE_AST.md)
+[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [评测入口](lean/evaluate.py)
 
-Lean 按 [`PlanGraph.Equivalent`](lean/whole/PlanGraph.lean) 判断重构是否有效。两个模型的优化方向必须一致。在参考模型的数学条件下，从任一模型选取一个可行解，都能在另一模型中找到公开方案和目标值完全相同的可行解。无需逐条对齐公式或证明输入域一致。每份模型的验证时限为 3600 秒。
+250 道题采用同一评测流程，每份模型限时 1 小时。
 
-配置好 [Lean 环境](lean/README.zh-CN.md)后，在仓库或评测包根目录运行 [lean/evaluate.py](lean/evaluate.py)。全部 250 题都可使用以下流程，请将 `P0543` 统一替换为所选[题号](tools/generators/problem_index.json)。
-
-**独立建模。** 只把 `input.json` 的 `statement` 交给 LLM。让它自定义符号，用中文说明集合、索引、参数、决策变量、每条约束和目标函数的业务含义。
-
-```bash
-python3 lean/evaluate.py P0543 --input --lang zh --out input.json
-```
-
-**生成带中文含义的 AST。** 建模完成后再导出字段表。按 [AST 格式](lean/whole/WHOLE_AST.md)将模型保存为 `model.json`。评测器根据 `bindings` 中的中文 `meaning` 匹配字段，自动将 AST 转为 Lean 代码。
-
-```bash
-python3 lean/evaluate.py P0543 --schema --out schema.json
-```
-
-**运行 Lean 检查。**
-
-```bash
-python3 lean/evaluate.py P0543 model.json --out verdict.json
-```
-
-查看 `verdict.json` 的 `whole` 字段。`equivalent` 表示已证等价，`different` 表示已证不等价，`unknown` 表示证明搜索未得出结论。超时会返回 `not-graded`，`stage` 为 `referee-timeout`。
+1. **独立建模**。只向模型提供无符号题面，由它定义决策变量、约束和目标函数。
+2. **转为 JSON**。建模完成后，按该题的字段表编码，保留原有数学含义。
+3. **Lean 核验**。检查器将提交与参考模型比较，尝试证明重构有效或构造反例。无法判定时单独标记。
 
 ### 2. 端到端求解实验
 

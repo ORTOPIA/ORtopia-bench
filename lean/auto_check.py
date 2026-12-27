@@ -22,7 +22,7 @@ import evaluate
 
 MAX_BYTES = 128000
 # A receipt from the coordinate-only checker must never suppress a fresh proof.
-EDITION = "reference-math-3"
+EDITION = "reference-math-6"
 MODEL = re.compile(r"P[0-9]{4}\.json")
 
 

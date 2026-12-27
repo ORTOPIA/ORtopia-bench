@@ -299,6 +299,9 @@ def contract(pid, folder):
     result["observation"] = observation.describe(pid, result, folder)
     meanings.annotate(pid, result["fields"])
     # Publish only participant-facing coordinate conventions, never proof artifacts.
+    from unified import counter41
+    if pid in counter41.FIELDS:
+        result["optional_mathematical_rows"] = {k: list(v) for k, v in counter41.FIELDS[pid].items()}
     encoding = INPUT_CONVENTIONS.get(pid)
     if encoding:
         result["input_conventions"] = encoding
@@ -385,6 +388,8 @@ UNARY = {
     "ennrealOfReal": "ENNReal.ofReal",
     "ennrealToReal": "ENNReal.toReal",
     "measurable": "Measurable",
+    "measurableSet": "MeasurableSet",
+    "summable": "Summable",
     "continuous": "Continuous",
     "dirac": "MeasureTheory.Measure.dirac",
     "isProbabilityMeasure": "MeasureTheory.IsProbabilityMeasure",
@@ -403,6 +408,7 @@ FIXED_CALLS = {
     "complexMk": ("Complex.mk", 2),
     "integrable": ("MeasureTheory.Integrable", 2),
     "measureMap": ("MeasureTheory.Measure.map", 2),
+    "measureRestrict": ("MeasureTheory.Measure.restrict", 2),
     "pair": ("Prod.mk", 2),
     "sumLeft": ("Sum.inl", 1),
     "sumRight": ("Sum.inr", 1),
@@ -466,6 +472,9 @@ IMPORTS = {
     # A measurable map may take values in a space of measures, as in
     # randomized strategies. Import its measurable-space instance.
     "measurable": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.GiryMonad"),
+    "measurableSet": (BASIC_BOREL, "Mathlib.MeasureTheory.MeasurableSpace.Defs"),
+    "summable": ("Mathlib.Topology.Algebra.InfiniteSum.Basic", "Mathlib.Topology.Instances.Real"),
+    "measureRestrict": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.Restrict"),
     "integrable": (BASIC_BOREL, "Mathlib.MeasureTheory.Function.L1Space"),
     "measureMap": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.MeasureSpace"),
     "dirac": (BASIC_BOREL, "Mathlib.MeasureTheory.Measure.Dirac"),
@@ -766,7 +775,7 @@ class Compiler:
             return env[name]
         if op == "field" and len(args) == 2:
             return self.field(self.expr(args[0], env, roots, depth + 1, field_base=True), args[1])
-        if op == "aeForall" and self.public.get("interface") == "r20" and len(args) == 4:
+        if op == "aeForall" and len(args) == 4:
             # Bound variables and all expressions use the closed AST compiler.
             # Public contracts are supplied by the checker, never the submission.
             self.imports.update((BASIC_BOREL, "Mathlib.MeasureTheory.Measure.MeasureSpace"))
@@ -1026,6 +1035,13 @@ def compile_model(doc, public):
         raise Invalid(str(exc)) from exc
     annotations = {"axes": doc["axes"], "roots": doc["roots"]}
     doc = {k: v for k, v in doc.items() if k not in annotations}
+    supplement = {}
+    if "mathematical_rows" in doc:
+        from unified import counter41
+        try:
+            supplement = counter41.validate(public["problem"], doc.pop("mathematical_rows"))
+        except ValueError as exc:
+            raise Invalid(str(exc)) from exc
     doc.update(_formula_sections(doc.pop("formulas")))
     required = {"version", "sense", "accepts", "feasible", "value"}
     if not required <= doc.keys() or doc.keys() - required - {"observe", "bindings", "raw_type"}:
@@ -1045,6 +1061,7 @@ def compile_model(doc, public):
     elif public["problem"] == "P0495" and doc.get("observe") == ["dispatchOutput", ["raw"]]:
         raise Invalid("Missing recordedDispatch trace")
     return {
+        **({"mathematical_rows": supplement} if supplement else {}),
         **({"dispatch_trace": True} if history else {}),
         "accepts": c.expr(doc["accepts"], {}, {"parameter", "input"}),
         "feasible": ("RecordedDispatch.valid d x ∧ " if history else "") + c.expr(body, {}, roots),

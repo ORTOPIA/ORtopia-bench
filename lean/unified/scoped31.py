@@ -911,7 +911,7 @@ end Scope31
     return code + "".join(f"#print axioms {name}\n" for name in names), names
 
 
-def _check(pid, work, compiler, root):
+def _chain(pid):
     module = _module(pid)
     if pid == "P0505":
         chain = {}
@@ -921,6 +921,12 @@ def _check(pid, work, compiler, root):
     else:
         sources = templates.index()[pid][0]["modules"]
         chain = {name: templates.source(sources[name]) for name in dict.fromkeys(("Proof", module))}
+    return chain
+
+
+def _check(pid, work, compiler, root):
+    from . import scoped39
+    chain = _chain(pid)
     sources = {name: templates.digest(src) for name, src in chain.items()}
     if not isinstance(compiler, basis.rows.LeanWithImports):
         compiler = basis.with_mathlib(compiler)
@@ -943,9 +949,13 @@ def _check(pid, work, compiler, root):
                 return None
     code, names = _bridge(pid)
     proof_limits.mark_phase("reference-separation")
-    with proof_limits.attempt_window(160):
-        out = basis.rows.run_lean(compiler, root, ["--stdin"], code)
-        basis.rows.audit(out, names)
+    supplement = scoped39.attempt(pid, compiler, root, work)
+    if supplement:
+        code, out, proof = supplement
+    else:
+        with proof_limits.attempt_window(160):
+            out = basis.rows.run_lean(compiler, root, ["--stdin"], code)
+            basis.rows.audit(out, names)
     if proof_limits.expired():
         return None
     status = "separated-cost" if pid in _CUTOFF else "separated-feasibility"
@@ -990,6 +1000,11 @@ def _check(pid, work, compiler, root):
         strict_check=dict(evidence, status="different", theorems=[names[1]]),
         effective_check={"fixed": dict(evidence, status=status, theorems=[names[0]], witness=witness)},
     )
+    if supplement:
+        fixed = result["effective_check"]["fixed"]
+        fixed["semantic39"] = proof
+        if "mathematical_model_sha256" in proof:
+            fixed["mathematical_model_sha256"] = proof["mathematical_model_sha256"]
     if len(names) > 2:
         result["interpretation_proof"] = dict(
             scope="see-theorem-hypotheses",

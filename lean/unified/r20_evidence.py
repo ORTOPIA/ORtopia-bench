@@ -11,16 +11,17 @@ import tempfile
 
 import proof_limits
 from whole import basis
-from . import late_adapter as late, library
+from . import late_adapter as late, library, r20semantic39
 
 # This registry selects which mathematical conjecture to try. No outcome is
 # reported unless the target has been proved against the active two models.
 _ROUTES = {
     "P0174": ("r20", "operational"),
     "P0190": ("r20", "separated-feasibility"),
+    "P0452": ("r20", "separated-feasibility"),
     "P0462": ("r21", "separated-cost"),
     "P0474": ("r23", "equivalent"),
-    "P0478": ("r23", "separated-feasibility"),
+    "P0478": (None, "separated-feasibility"),
     "P0480": (None, "separated-feasibility"),
     "P0483": ("r21", "separated-cost"),
     "P0491": ("r23", "equivalent"),
@@ -34,9 +35,10 @@ _ROUTES = {
 _DIGESTS = {
     "P0174": "923d1c3ff19e1fecbd84c1c866e6115514705ec8e981b51c7420be70d7306eb3",
     "P0190": "f3303fb76246d702fab946441511b0407588b16e47afa1b3c179267a2d2202b6",
+    "P0452": "9f84ebca47c9d8c2be83641550d0091f77b8d10e25e871d48ca022c40d65e48e",
     "P0462": "b565253c4dc204b9d7551dc3b40a9a06dc7d3a9e4babc4832a3b2bb72016994e",
     "P0474": "abf804abe47aecd6026a0836fff5728ab2a67be6a14d5a3873c70607e82321e3",
-    "P0478": "cf0dd0688c2f9a2c30302c24afdd6bf0d0b79a18c478f67e5ec51330b0a47157",
+    "P0478": "75d6362c70fecef44f66fc2064e9aca4ed86716ce6da819b81dcadc07a896b36",
     "P0480": "f38ec8c7def6f3aa31d69b5aebe9ef5cd22c03c353589977e3a1c466d2e42a98",
     "P0483": "3592ab3b5fd4b3031db07f9bd3941ab235a4b497f9a6b6306c961b5b6954acd2",
     "P0491": "0ddfcf14d543e46645fe422b542b9bc3bd5e20ad93f43a4f164cf26e935c4ab9",
@@ -65,8 +67,19 @@ def _proofs(pid, label):
         for name in plan["modules"]:
             if name in ("CheckSubmission.lean", "Search.lean"):
                 yield name, late._read(folder / name, plan["hashes"][name]), plan["targets"][name]
-    proof = late._BASE / "r20_probes" / (pid + ".lean")
+    # Prefer a full operating day over a difference in how early failure is reported.
+    probe = "separation478.lean" if pid == "P0478" else pid + ".lean"
+    proof = late._BASE / "r20_probes" / probe
     yield "Current.lean", late._read(proof, _DIGESTS[pid]), ["R20Probe.checked"]
+
+
+def _options(src):
+    imports = list(re.finditer(rb"(?m)^import [^\n]+\n", src))
+    if imports:
+        i = imports[-1].end()
+        src = (src[:i] + b"set_option linter.unnecessarySeqFocus false\n"
+               b"set_option linter.unreachableTactic false\n" + src[i:])
+    return src
 
 
 def _check(pid, label, compiler, work):
@@ -78,11 +91,9 @@ def _check(pid, label, compiler, work):
         hashes, logs, proofs = {}, {}, []
         for name, src, targets in _proofs(pid, label):
             proof_limits.mark_phase("r20-witness-" + name[:-5])
-            imports = list(re.finditer(rb"(?m)^import [^\n]+\n", src))
-            if imports:
-                i = imports[-1].end()
-                src = (src[:i] + b"set_option linter.unnecessarySeqFocus false\n"
-                       b"set_option linter.unreachableTactic false\n" + src[i:])
+            src = _options(src)
+            if name == "Current.lean":
+                src, targets = r20semantic39.extend(pid, src, targets)
             (out / name).write_bytes(src)
             log = basis.rows.run_lean(
                 compiler, out, ["-Dlinter.unusedVariables=false", "-o", name[:-5] + ".olean", name]
@@ -104,6 +115,7 @@ def _check(pid, label, compiler, work):
             compiled_submission_sha256=late._hash((work / "Submission.lean").read_bytes()),
             reference_sha256=late._hash((work / "WholeReference.lean").read_bytes()),
         )
+        r20semantic39.attach(pid, fixed, src, log, targets, compiler, out)
         if pid == "P0190":
             from . import traffic36
             traffic36.verify(compiler, out, fixed)

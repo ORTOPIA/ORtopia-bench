@@ -56,7 +56,10 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
             )
         if form not in status["accepted_input_formats"]:
             return invalid("本题接受 " + "、".join(status["accepted_input_formats"]) + "。字段与类型见 contract_url。")
-        if form == "whole-model-1":
+        if pid == "P0468" and form == "queue-policy-1":
+            from unified import queue40
+            compiled = queue40.compile_policy(doc)
+        elif form == "whole-model-1":
             public = general_terms.contract(pid, folder)
             compiled = general_terms.compile_model(doc, public)
         else:
@@ -83,6 +86,8 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
         if "version 4.8.0," not in version:
             return dict(receipt, stage="dependency-unavailable", reason="需要 Lean 4.8.0，当前为 " + version)
         lean = str(path)
+        if pid == "P0468" and form == "queue-policy-1":
+            return {**receipt, **queue40.verify(compiled, lean)}
         if form == "formula-meaning-1":
             from . import graph_formula
             result = graph_formula.evaluate(pid, raw, lean)

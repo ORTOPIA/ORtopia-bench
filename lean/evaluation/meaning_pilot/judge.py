@@ -283,6 +283,9 @@ def problem_status(pid, folder):
     # A syntactically valid shorthand needs a registered symbol-to-model
     # compiler for this problem. The whole-model registry already checks this.
     accepted = list(status["submission_formats"])
+    if pid == "P0468":
+        from unified import queue40
+        accepted.append(queue40.VERSION)
     return dict(status, accepted_input_formats=accepted, criterion="lean-plan-1", scope="reference-only",
                 input_precheck_scored=False)
 
@@ -309,7 +312,11 @@ def public_contract(pid):
     status = problem_status(pid, folder)
     if not status["whole_model_grading"]:
         raise ValueError(status["reason"])
-    return dict(status, coordinates=general_terms.contract(pid, folder))
+    coordinates = general_terms.contract(pid, folder)
+    if pid == "P0468":
+        from unified import queue40
+        coordinates = dict(coordinates, alternative_coordinates=queue40.schema())
+    return dict(status, coordinates=coordinates)
 
 
 def validate_submission(pid, raw):

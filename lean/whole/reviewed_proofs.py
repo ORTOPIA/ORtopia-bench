@@ -93,17 +93,22 @@ theorem reviewedSense (p : GParam) : (gold p).sense = (submitted p).sense := by
 #print axioms reviewedSense
 """
         names.append("reviewedSense")
+    if pid == "P0512" and not decoded:
+        from unified import native39
+        text, names = native39.switch_rows(text, names)
     recovery = None
     if decoded:
         _, _, recovery = replay_completion(pid, compiler, work, text, names)
     else:
-        _replay(compiler, work, text, names)
+        log = _replay(compiler, work, text, names)
     # These conditional theorems decode the observation supplied by the
     # current model. Report the transformation along with its hypotheses.
     decoder = {"P0082": "Trace82.output", "P0506": "RegularVersion.output"}.get(pid)
     result = {**spec, "theorems": names, "proof": name}
     if recovery:
         result["recovery_proof"] = recovery
+    if pid == "P0512" and not decoded:
+        native39.attach(pid, result, text, log, names, work)
     if decoder:
         result["decoder"] = decoder
     return result
