@@ -68,6 +68,55 @@ def compare(x, y):
     else:
         need(type(x) is type(y) and x == y, "Incorrect reported evaluation")
 
+
+def check_claim(value, lower, upper, name):
+    if value is None:
+        return
+    need(type(value) in (int, float, str), f"Invalid {name}")
+    x = float(Q(str(value)))
+    need(math.isfinite(x) and
+         (lower <= x <= upper or math.isclose(x, lower, rel_tol=2e-9, abs_tol=2e-9)
+          or math.isclose(x, upper, rel_tol=2e-9, abs_tol=2e-9)),
+         f"Reported {name} is inconsistent with the verified policy")
+
+
+def score_long_run(data, solution, row):
+    from decimal import Decimal
+    import longrun_adapter as adapter
+    # The caller has already checked duplicate keys, identity and finite numbers.
+    # Preserve decimal policy coefficients exactly as written.
+    raw = json.loads(solution.read_bytes(), parse_float=Decimal)
+    v = raw.get("decisions", raw)["variables"]
+    ev = row.get("reference_evaluation") or {}
+    need(isinstance(ev, dict), "Expected an evaluation object")
+    report = dict(passed=True, feasible=True, check_completed=True, state="verified",
+                  objective_scope=adapter.SCOPE, objective_verified=True,
+                  instance_id=row["instance_id"])
+    from pricing_score import evaluate
+    if "polynomial_intervals" not in v:
+        support(set(v) <= {"idle_price", "busy_price", "breaks", "prices"},
+                "Unsupported additional pricing controls")
+    result = evaluate(data, v)
+    if result["feasible"] is False:
+        raise Infeasible(result["reason"])
+    support(result["certified"], result.get("reason", "No pricing certificate"))
+    lo, hi = result["objective_interval"]
+    report.update(objective_sense="max", verified_objective_interval=[lo, hi],
+                  numerical_enclosure_verified=True,
+                  verification_scope="Stationary feedback revenue per minute, enclosed independently")
+    try:
+        need(row.get("objective_sense", report["objective_sense"]) == report["objective_sense"],
+             "Incorrect objective sense")
+        for scope in (row.get("objective_scope"), ev.get("value_scope")):
+            need(scope in (None, adapter.SCOPE, data["scope"]), "Incorrect objective scope")
+        for value in (row.get("objective_value"), row.get("objective_exact"), ev.get("value")):
+            check_claim(value, lo, hi, "objective")
+    except (ValueError, ArithmeticError, TypeError) as exc:
+        return dict(passed=False, feasible=True, state="incorrect_evaluation",
+                    check_completed=True, reason=str(exc), objective_verified=False)
+    return report
+
+
 def public_check(instance, solution, row, scratch):
     if not __debug__:
         raise RuntimeError("Enable assertions for this verifier")
@@ -80,7 +129,11 @@ def public_check(instance, solution, row, scratch):
     v = row.get("variables")
     need(isinstance(v, dict) and v and any(x is not None for x in v.values()), "Missing decisions")
     support(not (row.keys() & {"actions", "decisions", "decision_values", "policy"}), "Multiple policy representations")
+    if d.get("scope") == "long_run_continuous" and ("idle_price" in v and "service_minutes" not in v):
+        need(row.get("instance_id") == case, "Missing or incorrect instance identifier")
+        return score_long_run(d, solution, row)
     if any(k.startswith("duration_ticks_by_slot") for k in v):
+        support("horizon_slots" in d, "A finite slot menu does not define continuous-time long-run prices")
         total=finite_menu(d, v)
         supplied=row.get("objective_value")
         return dict(passed=None, feasible=True, feasibility_passed=True, check_completed=False,

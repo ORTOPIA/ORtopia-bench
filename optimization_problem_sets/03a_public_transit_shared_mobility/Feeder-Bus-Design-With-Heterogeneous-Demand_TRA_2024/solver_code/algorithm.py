@@ -69,7 +69,7 @@ def _strip_geometry(c, lines, nx):
 def make_instance(base, instance_id, seed, target):
     tier, suffix = instance_id.split('_', 1)
     threshold, old_x, old_y = TIERS[tier]
-    if target != threshold:
+    if instance_id not in ("small_01", "medium_01") and target != threshold:
         raise ValueError('Incorrect tier threshold')
     if 'parameters' not in base:
         base = base[instance_id]
@@ -79,6 +79,9 @@ def make_instance(base, instance_id, seed, target):
         key: raw['capacity_rate_coefficients'][key] for key in RATE_KEYS}
     for key in DEMAND:
         parameters[key] = [list(row) for row in raw[key]]
+    if instance_id in ('small_01','medium_01'):
+        from continuous528 import continuous_instance
+        return continuous_instance(parameters, instance_id, int(seed) % (1 << 64))
     scale = base.get('scale', {})
     old_x = scale.get('lattice_x', old_x)
     old_y = scale.get('lattice_y', old_y)
@@ -249,6 +252,9 @@ def _outward(q, upward):
 def advance(instance, history):
     if history != []:
         raise ValueError('Expected empty history')
+    if instance.get('scope') == 'continuous_spatial_design_fixed_capacity':
+        from continuous528 import solve
+        return {'operation': 'finish', 'result': solve(instance)}
     raw = instance['parameters']
     c, nets, lines = _line_data(raw)
     if min(c[key] for key in ('vw', 'vi', 'theta')) <= 0:

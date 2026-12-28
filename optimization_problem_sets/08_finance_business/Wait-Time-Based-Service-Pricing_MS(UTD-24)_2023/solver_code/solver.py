@@ -24,6 +24,10 @@ def solve(instance, output):
     if case not in registry or hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
         raise ValueError("Input does not match its registered benchmark case.")
     meta = registry[case]
+    if data.get("scope") == "long_run_continuous":
+        sys.path.insert(0, str(METHODS.parent))
+        import longrun_adapter
+        return longrun_adapter.solve(data, meta["input_sha256"])
     value, result, assets = compute(instance, data, case, output)
     return {"instance_id":case, "status":meta["status"], "objective_value":scalar_objective(value),
             "variables":policy_for(data, result, assets),
@@ -39,7 +43,7 @@ def main():
     if args.output.resolve() == args.instance.resolve():
         cli.error("Use a separate output path for the solution.")
     result = solve(args.instance, args.output.parent)
-    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf8")
+    args.output.write_bytes((json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8"))
     print(args.output)
 
 

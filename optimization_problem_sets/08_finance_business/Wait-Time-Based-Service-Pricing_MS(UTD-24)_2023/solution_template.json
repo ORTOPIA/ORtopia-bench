@@ -5,27 +5,26 @@
     "reference_evaluation": {
       "value": null,
       "value_type": null,
-      "value_scope": null
+      "value_scope": null,
+      "certificate": null
     },
     "variables": {
       "idle_price": null,
-      "service_minutes": null,
-      "busy_price": null,
-      "rule": null
+      "breaks": null,
+      "prices": null
     }
   },
-  "instance_sha256": "181ef7f95aa52baee75d1cc95d732853921c1ac5a95b5cf84dae690b82e64fd2",
+  "instance_sha256": "ec8d126527948dc50c6813f082345d087af07d359a374128453cb2e4377726ed",
   "instructions": {
     "en": "Fill in the instance identifier, policy variables and its evaluation. Use null for objective_value when the evaluation is an interval or a vector. Supply the SHA-256 of the raw input and remove the template marker. The problem README describes the supported policy representation.",
     "zh": "填写实例编号、策略变量及其评价。评价为区间或向量时，objective_value 填 null。填写输入文件原始字节的 SHA-256，提交前移除 template 标记。可提交的策略形式见本题 README。",
     "submission": "Return exactly schema_version, problem_id, instance_sha256 and decisions. Remove template and instructions. Put only fields required by the decisions contract in decisions. Preserve the assigned input digest.",
     "module": "Before your solver functions, assign one top-level Python literal MODEL_FORMULATION. Exactly four keys: latex (your nonempty formulation), coverage (\"complete\" or \"partial\"), omitted (list of strings), and model (a formula-meaning-1 object with version, sense, axes, symbols and formulas). For complete coverage use []; for partial coverage list the actual omissions. Use the expression grammar in the system instructions. This Python declaration is separate from the solution JSON.",
-    "registered_policy": "decisions.instance_id uses the input case identifier. The evaluator checks variables and reference_evaluation. Its supported evaluation contains value, value_type, and value_scope. When a policy references an asset, its bytes and digest must agree. A policy outside the evaluator’s registered family may receive an inconclusive verdict.",
+    "registered_policy": "Use id for instance_id. Supply the idle price and a price for each consecutive positive-workload interval. List strictly increasing positive breaks and one more price than breaks. The checker encloses long-run revenue independently.",
     "registered_variables_fields": [
       "idle_price",
-      "service_minutes",
-      "busy_price",
-      "rule"
+      "breaks",
+      "prices"
     ],
     "selected_representation": "registered_policy"
   },

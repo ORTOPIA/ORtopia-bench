@@ -1,25 +1,16 @@
 {
-  "capacity_rows": 162,
-  "constraints": 10206,
-  "headway_percentages": [
-    [
-      0,
-      11,
-      22,
-      54,
-      100
-    ],
-    [
-      0,
-      8,
-      20,
-      50,
-      100
-    ]
-  ],
+  "constraints": "pointwise",
+  "decisions": {
+    "B(x,y)": "positive integrable real stop spacing (km)",
+    "H_Id(x)": "positive integrable real distribution headway (hours)",
+    "H_Ip(x)": "positive integrable real collection headway (hours)",
+    "S_I(x)": "positive integrable real line spacing (km)"
+  },
+  "demand_encoding": "tensor_Bernstein_coefficients_x_over_L_y_over_W",
+  "domain": "x in [0,L], y in [0,W], constraints (15c)-(15f) at every x",
   "id": "medium_01",
-  "nx": 81,
-  "ny": 124,
+  "objective": "Equations (1)-(15), (D1)-(D2). Integrate area terms over the full rectangle.",
+  "optimization_direction": "min",
   "parameters": {
     "alighting_time": 0.0005555555555555556,
     "boarding_time": 0.0011111111111111111,
@@ -108,15 +99,7 @@
     "value_of_time": 20,
     "walking_speed": 2
   },
+  "scope": "continuous_spatial_design_fixed_capacity",
   "seed": 3563018799,
-  "spacing_percentages": [
-    32,
-    52,
-    63,
-    82,
-    93,
-    100
-  ],
-  "target": 10000,
-  "variables": 20331
+  "variables": "function_space"
 }

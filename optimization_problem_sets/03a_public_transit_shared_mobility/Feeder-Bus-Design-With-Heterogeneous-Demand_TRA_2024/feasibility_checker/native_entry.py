@@ -59,9 +59,8 @@ def _candidate(runtime, row, solution):
     }
     proof = data.get("proof", metadata.get("proof"))
     if proof is None and row["tier"] == "large":
-        # The compact large certificate omits the paper's common proof text.
-        # The same text is already published with the small certificate.
-        proof = runtime.read(runtime.ROOT / "solutions/small/I001/proof.json")["proof"]
+        # The compact large case still uses the finite catalogue method.
+        proof = 'The exact Bernstein line midpoint plus a derivative envelope bounds demand on the closed strip. The maximum line control also bounds demand. Their minimum defines the capacity ceiling. Both headway floors at the largest catalogue spacing satisfy capacity. Each counted row rules out the largest spacing with its own maximum headway and the other direction at its floor. Exact Bernstein moments give the objective of the piecewise constant policy. AM-GM attains each cell minimum at the witness spacing. The minimized cell cost increases with the agency coefficient, so a candidate weakly worse in that coefficient and in strip cost G can be removed. After this dominance check the strips are independent. For normal binary64 scoring, each conversion or operation is covered by a relative factor 1 plus or minus u with u=2^-52. Positive sums introduce no cancellation, products combine both input error paths, and square roots reduce the inherited error. The count m in the code bounds the factors including the longest reduction. The inverse enclosure of the computed score is covered by relative radius 8*m*u. A range failure or overlapping contenders use rational coefficients and integer square root enclosures. A candidate discarded by the interval cutoff has a lower endpoint above an available upper endpoint. Rational strip weights and outward integer cost ticks give a finite model lower bound and enclose the attained witness cost. Every selected strip upper endpoint is at or below the lower endpoints of its remaining competitors.'
     candidate["proof"] = proof
     for key, expected in candidate.items():
         if key in data:
@@ -155,6 +154,33 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
         if row is None:
             return _generated(instance, solution, problem, fingerprint)
     try:
+        if row.get("scope") == "continuous_spatial_design_fixed_capacity":
+            from certify528 import check_continuous
+            candidate = runtime.read(solution)
+            runtime.require(candidate.get("instance_sha256", fingerprint)==fingerprint,
+                            "Incorrect continuous instance binding")
+            w = candidate.get("witness")
+            rep = w.get("representation") if isinstance(w,dict) else None
+            if rep in ("nodal_interpolation","uniform_piecewise_quadratic"):
+                # A previous mathematical design can still be assessed, without
+                # converting physical controls into grid indices or copying costs.
+                from algorithm import _line_data
+                from verify import _continuous_design
+                c,nets,lines = _line_data(problem['parameters'])
+                rows=w["strip_choices"]
+                nx=len(rows)
+                ny=len(rows[0][3]) if rep=="nodal_interpolation" else 1
+                if rep=="nodal_interpolation":
+                    runtime.require(nx>=8 and ny>=8 and nx%2==ny%2==0,"Invalid spline node counts")
+                rates=problem["parameters"]["capacity_rate_coefficients"]
+                bus=(rates["a_m"]+rates["b_m"]*float(c["K"]))/float(c["theta"])+rates["c_m"]
+                report=_continuous_design(w,nx,ny,lines,(c['lo'],max(c['lo'],c['ht'])),
+                                         c['hi'],c['K'],nets,c['t0'],c['ps']/c['theta'],bus)
+                if report.get("feasibility_passed") is True:
+                    report.update(passed=None, check_completed=False, category="objective_not_certified",
+                                  issues=[], reason="Continuous constraints verified. Interpolated cost needs separate integration.")
+                return report
+            return check_continuous(problem, candidate)
         candidate = _candidate(runtime, row, solution)
         _verify_claims(candidate)
         return _assess(problem, candidate)

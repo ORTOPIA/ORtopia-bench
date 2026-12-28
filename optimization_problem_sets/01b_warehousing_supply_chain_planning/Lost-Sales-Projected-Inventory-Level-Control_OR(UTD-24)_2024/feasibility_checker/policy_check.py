@@ -68,6 +68,64 @@ def compare(x, y):
     else:
         need(type(x) is type(y) and x == y, "Incorrect reported evaluation")
 
+
+def check_claim(value, lower, upper, name):
+    if value is None:
+        return
+    need(type(value) in (int, float, str), f"Invalid {name}")
+    x = float(Q(str(value)))
+    need(math.isfinite(x) and
+         (lower <= x <= upper or math.isclose(x, lower, rel_tol=2e-9, abs_tol=2e-9)
+          or math.isclose(x, upper, rel_tol=2e-9, abs_tol=2e-9)),
+         f"Reported {name} is inconsistent with the verified policy")
+
+
+def score_long_run(data, solution, row):
+    from decimal import Decimal
+    import longrun_adapter as adapter
+    # The caller has already checked duplicate keys, identity and finite numbers.
+    # Preserve decimal policy coefficients exactly as written.
+    raw = json.loads(solution.read_bytes(), parse_float=Decimal)
+    v = raw.get("decisions", raw)["variables"]
+    ev = row.get("reference_evaluation") or {}
+    need(isinstance(ev, dict), "Expected an evaluation object")
+    report = dict(passed=True, feasible=True, check_completed=True, state="verified",
+                  objective_scope=adapter.SCOPE, objective_verified=True,
+                  instance_id=row["instance_id"])
+    from inventory_score import evaluate
+    scores = evaluate(data, v)
+    stock, pil = scores["all_policy"], scores["pil"]
+    for part in (stock, pil):
+        if not part["verified"]:
+            if part["reason_type"] == "NotImplementedError":
+                raise Unsupported(part["error"])
+            raise ValueError(part["error"])
+    lo = hi = stock["value"]
+    report.update(objective_sense="min", objective_value=lo, objective_exact=stock["exact"],
+                  pil_target=pil["target"], pil_interval=[pil["lower"], pil["upper"]],
+                  pil_lower_exact=pil["lower_exact"], pil_upper_exact=pil["upper_exact"],
+                  verification_scope="Exact average cost of the stock policy and separate PIL enclosure")
+    try:
+        need(row.get("objective_sense", report["objective_sense"]) == report["objective_sense"],
+             "Incorrect objective sense")
+        for scope in (row.get("objective_scope"), ev.get("value_scope")):
+            need(scope in (None, adapter.SCOPE, data["scope"]), "Incorrect objective scope")
+        for value in (row.get("objective_value"), row.get("objective_exact"), ev.get("value")):
+            check_claim(value, lo, hi, "objective")
+        if ev.get("pil") is not None:
+            other = ev["pil"]
+            need(isinstance(other, dict), "Expected a PIL evaluation object")
+            target = float(Q(pil["target"]))
+            for field in ("target", "target_exact"):
+                check_claim(other.get(field), target, target, "PIL target")
+            for field in ("value", "value_exact"):
+                check_claim(other.get(field), pil["lower"], pil["upper"], "PIL cost")
+    except (ValueError, ArithmeticError, TypeError) as exc:
+        return dict(passed=False, feasible=True, state="incorrect_evaluation",
+                    check_completed=True, reason=str(exc), objective_verified=False)
+    return report
+
+
 def public_check(instance, solution, row, scratch):
     if not __debug__:
         raise RuntimeError("Enable assertions for this verifier")
@@ -80,6 +138,9 @@ def public_check(instance, solution, row, scratch):
     v = row.get("variables")
     need(isinstance(v, dict) and v and any(x is not None for x in v.values()), "Missing decisions")
     support(not (row.keys() & {"actions", "decisions", "decision_values", "policy"}), "Multiple policy representations")
+    if d.get("scope") == "long_run_continuous" and ("all_policy_orders" in v or "pil_target" in v):
+        need(row.get("instance_id") == case, "Missing or incorrect instance identifier")
+        return score_long_run(d, solution, row)
     submitted = row.get("reference_evaluation")
     claim = row.get("objective_value")
     if finite_policy(d, v):
@@ -255,6 +316,21 @@ def evaluate(d, v, instance, solution, scratch):
     target = fraction(v["target"])
     need(target >= 0, "Negative inventory target")
     support(d["lead_time"]==1 and d["demand"]==[0,1,2], "Multi-period lead time requires a pipeline-aware rule")
+    if d.get("scope") == "long_run_continuous":
+        # A standalone PIL control is also an admissible all-policy candidate.
+        # Its exact PIL optimum need not be the optimum over all controls.
+        if not target:
+            value = sum(fraction(m)*y for m,y in zip(d["masses"],d["demand"],strict=True))*fraction(d["lost"])
+            return "Zero PIL target, exact long-run average cost", exact(value), float(value)
+        if d.get("order_domain") == "nonnegative_real" and d.get("demand_process") == "iid":
+            from longrun519 import solve as solve_long_run
+            try:
+                result = solve_long_run(d)
+            except ValueError:
+                result = None
+            if result and target == Q(result["pil"]["target"]):
+                value = Q(result["pil"]["value"])
+                return "Exact cost of the minimizing constant PIL target", exact(value), float(value)
     from model import pil_certificate
     masses = [fraction(x).limit_denominator(1000000) for x in d["masses"]]
     support(sum(masses)==1 and (target+sum(i*m for i,m in enumerate(masses)))*48 in range(96,10001),

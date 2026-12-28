@@ -44,8 +44,12 @@ def seed_input(row):
 
 def generate(row):
     from algorithm import make_instance
-    obj=make_instance(seed_input(row),row["source_id"],row["seed"],row["minimum"])
-    require(obj["id"]==row["source_id"] and obj["target"]==row["minimum"],"Generator identity mismatch")
+    obj=make_instance(seed_input(row),row["source_id"],row["seed"],row.get("minimum"))
+    require(obj["id"]==row["source_id"], "Generator identity mismatch")
+    if row.get("scope"):
+        require(obj.get("scope")==row["scope"], "Wrong continuous domain")
+    else:
+        require(obj["target"]==row["minimum"],"Generator target mismatch")
     require((obj["variables"],obj["constraints"])==(row["variables"],row["constraints"]),"Generated dimensions differ")
     return obj
 
@@ -129,4 +133,3 @@ def main(mode):
                     require(sha(ROOT/"solver_code"/"uniform_marginals_proof.md")==cont["proof_sha256"],
                             "Continuous proof fingerprint differs")
         print(f"{mode} {row['id']} ({row['source_id']})")
-

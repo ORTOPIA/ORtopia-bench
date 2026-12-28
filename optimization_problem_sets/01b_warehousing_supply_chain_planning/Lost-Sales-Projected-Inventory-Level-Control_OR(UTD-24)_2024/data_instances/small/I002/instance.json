@@ -1,1 +1,21 @@
-{"horizon":14,"order_cap":4,"lead_time":1,"demand":[0,1,2],"masses":[0.225,0.345,0.43],"holding":1.23,"lost":3.97,"model":"20: finite-horizon integer orders for the full-policy problem; source PIL and infinite average bounded separately","case":"small_02","paper":20,"minimum_per_dimension":100}
+{
+  "case": "small_02",
+  "demand": [
+    0,
+    1,
+    2
+  ],
+  "demand_process": "iid",
+  "holding": 1.23,
+  "initial_inventory": 0,
+  "lead_time": 1,
+  "lost": 3.97,
+  "masses": [
+    0.225,
+    0.345,
+    0.43
+  ],
+  "model": "Minimize long-run expected average cost per period over all admissible orders, and separately minimize it over constant PIL targets U>=0. Decide after receipt and before demand. Start empty and charge periods 1 onward. Lost demand is not backlogged.",
+  "order_domain": "nonnegative_real",
+  "scope": "long_run_continuous"
+}

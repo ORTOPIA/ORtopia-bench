@@ -1,7 +1,4 @@
-"""Recompute the registered policy, its objective and any decision tables for one case.
-
-This checker certifies the published policy family for the named benchmark
-case. Other policies require a separate model-specific evaluation."""
+"""Verify submitted controls and recompute their policy values or certificates."""
 import hashlib
 import json
 import math
@@ -144,7 +141,9 @@ def check(pid, instance, solution, scratch):
     import os
     if pid != PROBLEM_ID:
         raise ValueError("Wrong problem")
-    if os.getenv("ORTOPIA_STRICT") == "1" or os.getenv("ORTOPIA_OFFICIAL_DIR"):
+    info = _read(instance)
+    long_run = info.get("scope") == "long_run_continuous"
+    if not long_run and (os.getenv("ORTOPIA_STRICT") == "1" or os.getenv("ORTOPIA_OFFICIAL_DIR")):
         result = _registered(pid, instance, solution, scratch)
         if result.get("state") == "unsupported_policy":
             return {**result, "passed": None, "reason": "Official evaluator does not cover this policy"}
@@ -153,7 +152,21 @@ def check(pid, instance, solution, scratch):
     from policy_check import public_check, Unsupported, Infeasible
     try:
         row, wrapped = _candidate(instance, solution)
+        if long_run:
+            if not __debug__:
+                raise ValueError("Enable assertions for the policy verifier")
+            import longrun_adapter as adapter
+            variables = row.get("variables")
+            if isinstance(variables, dict) and adapter.recognizes(info, variables, row):
+                verdict = adapter.verify(info, hashlib.sha256(instance.read_bytes()).hexdigest(), row)
+                return dict(problem_id=pid, instance_id=row["instance_id"],
+                            passed=True, feasible=True, feasibility_passed=True,
+                            check_completed=True, objective_verified=True,
+                            optimality_checked=True, optimality_passed=True,
+                            state="verified", **verdict)
         report = public_check(instance, solution, row, scratch)
+        if long_run:
+            report["objective_scope"] = adapter.SCOPE
         # The policy may be mathematically feasible even if its stated
         # revenue, interval, or cost cannot be certified independently.
         if report.get("feasible") is True:

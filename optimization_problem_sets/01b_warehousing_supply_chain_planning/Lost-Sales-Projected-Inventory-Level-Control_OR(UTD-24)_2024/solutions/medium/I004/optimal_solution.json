@@ -1,0 +1,70 @@
+{
+  "problem_id": "P0519",
+  "instance_id": "medium_04",
+  "instance_sha256": "5c8b29cb81954b51731a6ccf91871f7c0cfcfe62b01a5fd13ee6fc6b82a8aca5",
+  "status": "exact_optimal",
+  "objective_sense": "min",
+  "objective_scope": "long_run_expected_cost_per_period_all_policies",
+  "variables": {
+    "all_policy_orders": [
+      2,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "all_policy_rule": "Use all_policy_orders[i] at integer stock i in the stated table, otherwise order zero",
+    "pil_target": "377/200",
+    "pil_rule": "q=max(0,U-sum_d P(d)*max(i-d,0)), after receipt and before current demand"
+  },
+  "objective_value": 2.2474404255319147,
+  "objective_exact": "1056297/470000",
+  "reference_evaluation": {
+    "value": "1056297/470000",
+    "value_type": "exact_optimum",
+    "value_scope": "long_run_expected_cost_per_period_all_policies",
+    "certificate": {
+      "value": "1056297/470000",
+      "bias": [
+        "0",
+        "-47731/20000",
+        "-2823957/940000",
+        "-1235357/940000",
+        "63217621/44180000",
+        "37124473561/6229380000"
+      ],
+      "extension": "linear between consecutive integer knots, constant to the right"
+    },
+    "pil": {
+      "target": "377/200",
+      "value": "506906447/224190000",
+      "full_gap": "1526389/112095000",
+      "proof": {
+        "type": "zero_shift",
+        "central_width": "1/3",
+        "shortfall_ratio": "4129/20000",
+        "left_slope": "-33226259/14011875000",
+        "right_slope": "631/15900"
+      }
+    }
+  },
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "scope": "long_run_expected_cost_per_period_all_policies",
+    "value": "1056297/470000",
+    "lower_bound": "1056297/470000",
+    "upper_bound": "1056297/470000",
+    "fixed_target_PIL": {
+      "type": "optimal",
+      "sense": "min",
+      "value": "506906447/224190000",
+      "target": "377/200"
+    },
+    "evidence": {
+      "basis": "Average-cost Bellman certificate and PIL supporting inequalities",
+      "source": "solver_code/longrun519.md"
+    }
+  }
+}

@@ -1,15 +1,24 @@
 {
   "benchmark": {
-    "type": "optimal",
-    "sense": "min",
-    "value": "1113329/715000",
     "evidence": {
-      "source": "value",
-      "basis": "精确最优值。"
-    }
+      "basis": "Average-cost Bellman certificate and PIL supporting inequalities",
+      "source": "solver_code/longrun519.md"
+    },
+    "fixed_target_PIL": {
+      "sense": "min",
+      "target": "58578018903142519480391/31500491949194721409800",
+      "type": "optimal",
+      "value": "519085159942479704010769047803748525968807367500737828164499796453/324722934801544533984829742447497513716132786622179705191749290000"
+    },
+    "lower_bound": "1113329/715000",
+    "scope": "long_run_expected_cost_per_period_all_policies",
+    "sense": "min",
+    "type": "optimal",
+    "upper_bound": "1113329/715000",
+    "value": "1113329/715000"
   },
-  "instance_sha256": "99002ee6ec07ea785f1470ed196c331f48042c85e393a07056c972edfaacc141",
-  "objective_sense": "min",
+  "instance_sha256": "49e16c2369d9c3fdec9d5efbc90bf8210409dbcc23ac4f263494a7d72203b7c3",
   "lower_bound": "1113329/715000",
+  "sense": "min",
   "upper_bound": "1113329/715000"
 }

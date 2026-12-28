@@ -312,6 +312,9 @@ def verify(instance, proposal, history):
     nvars = nrows = 0
     try:
         _require(history == [], 'Expected empty history')
+        if instance.get('scope')=='continuous_spatial_design_fixed_capacity':
+            from certify528 import check_continuous
+            return check_continuous(instance, proposal)
         ident = instance['id']
         tier, _, suffix = ident.partition('_')
         count, target = _TIERS[tier]

@@ -65,6 +65,14 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
 
+    if "--registered" in sys.argv:
+        sys.argv.remove("--registered")
+        # Registered sources are different from the random generator's draws.
+        sys.path.insert(0, str(BASE/"solver_code"))
+        from runtime import main
+        main("generate")
+        raise SystemExit(0)
+
     path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
     spec = importlib.util.spec_from_file_location("ortopia_structured", path)
     shared = importlib.util.module_from_spec(spec)

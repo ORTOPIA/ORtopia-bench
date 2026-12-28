@@ -1,16 +1,17 @@
 {
   "benchmark": {
-    "type": "bounds",
-    "sense": "max",
-    "lower_bound": 2.9913298297968907,
-    "upper_bound": 2.992852052260821,
     "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
-    }
+      "basis": "Unique Bellman root, optimal feedback and rational residual enclosure",
+      "source": "solver_code/longrun509.md"
+    },
+    "lower_bound": 2.9920585707981604,
+    "scope": "long_run_expected_revenue_per_minute",
+    "sense": "max",
+    "type": "optimal",
+    "upper_bound": 2.9920585749669324
   },
-  "instance_sha256": "f3f0ea575d5ab9e100a0317674f12a52efa15774188a3b4adb084f9d3117f7e1",
+  "instance_sha256": "212f062118c3e9dceb3a520b6fb2ed26e369b5852beaad9b7b9509eb2f5e6947",
+  "lower_bound": 2.9920585707981604,
   "sense": "max",
-  "lower_bound": 2.9913298297968907,
-  "upper_bound": 2.992852052260821
+  "upper_bound": 2.9920585749669324
 }

@@ -1,0 +1,21 @@
+{
+  "claim": "certified_global_interval",
+  "instance_sha256": "225c978833eab214f535fd811dc8471c35abf69db14d35b0934b6f2f8641b515",
+  "lower_bound": null,
+  "optimizer": null,
+  "scope": "continuous_spatial_design_fixed_capacity",
+  "sense": "min",
+  "upper_bound": null,
+  "value": null,
+  "witness": {
+    "coordinate": "t=2*n*x/L-2*i-1, i=min(floor(n*x/L),n-1), ascending coefficients",
+    "order": [
+      "S_I",
+      "H_Ip",
+      "H_Id"
+    ],
+    "panels": null,
+    "representation": "local_power_series_and_analytic_stop_spacing_v1",
+    "stop_rule": "sqrt((tau0*tail+bus*tau0*(1/H_Ip+1/H_Id)/S_I)/M)"
+  }
+}
