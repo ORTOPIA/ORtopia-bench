@@ -72,18 +72,40 @@ def _verify(instance, solution, scratch, row, wrapped):
     from publication_check import check as verify
     public = {"instance_sha256", "objective_sense", "status", "objective_value", "variables",
               "history_policy", "objective_exact"}
-    if row.keys() == public and row["status"] == "optimal" and not wrapped:
+    if row.keys() - {"benchmark"} == public and row["status"] == "optimal" and not wrapped:
         # The published JSON has a verified input digest but omits backend metadata.
         # Use the verifier's native, metadata-free mathematical certificate path.
         row = {k: v for k, v in row.items() if k != "status"}
         wrapped = True
+    # A policy and its conditional martingale tables are themselves an
+    # exact certificate. The independent checker replays the original costs
+    # as fractions and checks every coefficient before accepting a score.
+    controls = row.get("variables")
+    tables = isinstance(controls, dict) and {"policy", "adversary", "initial_post_order"} <= controls.keys()
     if "objective_exact" not in row:
-        if strict_mode() or "objective_value" not in row:
+        if type(row.get("objective_value")) not in (int, float) or (strict_mode() and not tables):
             raise ValueError("Missing objective certificate")
+    if tables and "support_is_endogenous_theorem_construction" in controls["adversary"]:
+        if controls["adversary"]["support_is_endogenous_theorem_construction"] is not True:
+            raise ValueError("Conflicting conditional support definition")
     if wrapped:
         solution = scratch / "submitted.json"
         solution.write_text(json.dumps(row, ensure_ascii=False, allow_nan=False), encoding="utf8")
     result = verify(instance, solution)
+    if isinstance(result, dict) and result.get("passed") and tables:
+        from fractions import Fraction
+        from independent_exact_checker import rat
+        cost = rat(result["objective_exact"])
+        if "benchmark" in row:
+            claim = row["benchmark"]
+            if (claim["sense"] != "min" or claim["type"] != "optimal"
+                    or Fraction(str(claim["value"])) != cost):
+                raise ValueError("Benchmark disagrees with exact martingale cost")
+        if "history_policy" in row:
+            for name in ("history_orders", "adjustable_orders_lower_bound"):
+                if name in row["history_policy"] and row["history_policy"][name] != result["evidence"][name]:
+                    raise ValueError("Inconsistent contingent order count")
+        result.update(objective_verified=True, optimality_checked=True, optimality_passed=True)
     return result if isinstance(result, dict) else {"passed": result}
 
 

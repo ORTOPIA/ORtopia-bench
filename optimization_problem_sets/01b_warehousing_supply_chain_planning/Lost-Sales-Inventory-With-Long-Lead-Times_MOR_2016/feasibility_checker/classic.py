@@ -35,6 +35,17 @@ def check(pid,instance,solution,scratch):
         submitted=submitted['decisions']
     if submitted.get('instance_sha256',digest)!=digest or submitted.get('input_sha256',digest)!=digest:
         return dict(passed=False,reason='Wrong instance')
+    # A public archive wraps the native control table with a benchmark.
+    # The benchmark is a claim. Only the policy replay can establish its value.
+    archived = 'benchmark' in submitted
+    if archived:
+        claim = submitted.pop('benchmark')
+        if (submitted.get('instance_sha256') != digest or not isinstance(claim, dict)
+                or not {'type', 'sense', 'value'} <= claim.keys() <= {'type', 'sense', 'value', 'evidence'}
+                or claim['type'] != 'optimal' or claim['sense'] != 'min'
+                or type(claim['value']) not in (int, float)
+                or claim['value'] != submitted.get('objective_value')):
+            return dict(passed=False, reason='Invalid or inconsistent archived objective claim')
     submitted.pop('instance_sha256',None)
     if 'objective_value' in submitted and 'objective' in submitted and submitted['objective_value']!=submitted['objective']:
         return dict(passed=False,reason='Conflicting objective fields')
@@ -56,6 +67,9 @@ def check(pid,instance,solution,scratch):
     candidate = SubmittedDocument(submitted)
     res=publication_check.check(instance,candidate)
     if isinstance(res, dict) and res.get("passed") is True:
+        if archived and res.get("optimality_passed") is not True:
+            return dict(passed=False, feasibility_passed=res.get("feasibility_passed"),
+                        optimality_passed=False, reason="The archived optimum was not certified")
         for check in res.get("checks", ()):
             if isinstance(check, dict) and "charged_leaf_sum" in check:
                 value = Fraction(check["charged_leaf_sum"])

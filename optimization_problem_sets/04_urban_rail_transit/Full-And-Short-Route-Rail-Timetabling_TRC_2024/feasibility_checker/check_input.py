@@ -477,7 +477,7 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
         raise SubmissionError("A completed solution JSON object is required")
     # Reject empty submissions before entering a model verifier. Numeric zero and
     # False are valid decisions. A score or status is not evidence of feasibility.
-    metadata = {"instance_sha256","array_sha256","problem_id","instance_id","sense",
+    metadata = {"instance_sha256","array_sha256","problem_id","instance_id","sense","benchmark",
                 "objective_sense","objective_value","objective","lower_bound","upper_bound",
                 "status","bound","objective_interval","no_decisions","reference_evaluation",
                 "schema_version","contract_sha256","representation","template"}

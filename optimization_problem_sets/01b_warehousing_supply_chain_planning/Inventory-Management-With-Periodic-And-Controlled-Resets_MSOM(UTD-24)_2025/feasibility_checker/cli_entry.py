@@ -39,7 +39,7 @@ def _candidate(instance, solution):
     if not any(key in raw for key in ("schema_version", "contract_sha256", "representation", "template")):
         return raw, False
     fields = {"schema_version", "problem_id", "instance_sha256", "decisions"}
-    if raw.get("schema_version") == "benchmark.template.v1":
+    if raw.get("schema_version") in ("benchmark.template.v1", "benchmark.solution.v1"):
         if not fields <= raw.keys() <= fields | {"instructions"}:
             raise ValueError("Fill the template and remove its blank marker")
     else:
@@ -129,14 +129,42 @@ def _verify(instance, solution, scratch, row, wrapped):
         return _check_sparse_policy(_read(instance),row)
     sys.path.insert(0, str(SOLVER / "source"))
     from publication_check import check as verify
-    public = {"instance_sha256", "objective_sense", "status", "objective_value", "objective_exact",
-              "fresh_target_half_lots", "policy_encoding", "actions_by_age"}
-    if (not strict_mode() and row.keys() == {"instance_sha256","fresh_target_half_lots","policy_encoding","actions_by_age","objective_value"}):
+    # Compact archives retain the entire policy and its initial cost,
+    # either as a rational value or as an exact value and decimal display.
+    # The benchmark annotation cannot substitute for either of them.
+    required = {"fresh_target_half_lots", "policy_encoding", "actions_by_age", "objective_value"}
+    optional = {"instance_sha256", "instance_id", "problem_id", "benchmark",
+                "objective_sense", "objective_exact", "status"}
+    if required <= row.keys() <= required | optional:
         from fractions import Fraction
-        value = Fraction(row["objective_value"])
-        row = dict(row, objective_exact=str(value), objective_value=float(value), objective_sense="min", status="optimal")
-    if row.keys() == public and row["status"] == "optimal" and not wrapped:
-        row = _restore_policy_certificate(_read(instance), row)
+        data = _read(instance)
+        if (row.get("problem_id", PROBLEM_ID) != PROBLEM_ID
+                or row.get("instance_id", data["instance_id"]) != data["instance_id"]):
+            raise ValueError("Incorrect policy identity")
+        digest = hashlib.sha256(instance.read_bytes()).hexdigest()
+        if row.get("instance_sha256", digest if wrapped else None) != digest:
+            raise ValueError("Incorrect policy input digest")
+        if row.get("status", "optimal") != "optimal" or row.get("objective_sense", "min") != "min":
+            raise ValueError("Incorrect inventory policy claim")
+        if row["policy_encoding"] != ("zlib-base64 little-endian signed int32, increasing inventory "
+                                      "at each age; -1 means purge"):
+            raise ValueError("Unknown action encoding")
+        display = row["objective_value"]
+        if type(display) not in (str, int, float) or type(row.get("objective_exact", 0)) not in (str, int):
+            raise ValueError("Expected a rational objective and optional decimal display")
+        exact = Fraction(row.get("objective_exact", display))
+        matches = float(exact) == display if type(display) is float else exact == Fraction(display)
+        if not matches:
+            raise ValueError("Conflicting exact and displayed policy costs")
+        if "benchmark" in row:
+            annotation = row["benchmark"]
+            if (not isinstance(annotation, dict) or annotation.get("sense") != "min"
+                    or annotation.get("type") != "optimal" or Fraction(annotation["value"]) != exact):
+                raise ValueError("Conflicting benchmark annotation")
+        # The packed checker requires the optimality claim and independently
+        # proves it on every state before returning the verified objective.
+        row = dict(row, status="optimal", objective_exact=str(exact))
+        row = _restore_policy_certificate(data, row)
         wrapped = True
     if not strict_mode() and "actions_by_age" in row:
         # A fresh instance need not have a serialization hint. Verify the
@@ -177,15 +205,18 @@ def _restore_policy_certificate(data, row):
     from verify_solution import mesh_inventory
     g = mesh_inventory(data)
     np, F, points = g["np"], g["F"], g["endpoints"]
-    if float(F(row["objective_exact"])) != row["objective_value"] or len(row["actions_by_age"]) != g["k"]:
-        raise ValueError("Inconsistent exact objective or policy length")
+    if not isinstance(row["actions_by_age"], list) or len(row["actions_by_age"]) != g["k"]:
+        raise ValueError("Inconsistent policy length")
     n = len(points)
     position = np.full(g["n"], -1, dtype=np.int64)
     position[points] = np.arange(n)
     tables = []
     for entry in row["actions_by_age"]:
         dec = zlib.decompressobj()
-        raw = dec.decompress(base64.b64decode(entry, validate=True), 4*n + 1)
+        try:
+            raw = dec.decompress(base64.b64decode(entry, validate=True), 4*n + 1)
+        except zlib.error as exc:
+            raise ValueError("Invalid compressed policy") from exc
         if not dec.eof or dec.unused_data or len(raw) != 4*n:
             raise ValueError("Invalid action encoding")
         tables.append(np.frombuffer(raw, dtype="<i4"))

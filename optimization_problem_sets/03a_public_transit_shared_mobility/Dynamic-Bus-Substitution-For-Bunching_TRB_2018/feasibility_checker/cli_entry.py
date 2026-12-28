@@ -99,33 +99,56 @@ def match(expected, actual, location):
         raise ValueError(f"{location}: decision or exact value differs")
 
 
+def _inline_reference(instance, solution, scratch, row):
+    """Rebuild the registered training run and replay the submitted coefficients."""
+    core = {"instance_sha256", "variables", "objective_value"}
+    annotated = core | {"objective_sense", "status", "objective_scope"}
+    fields = row.keys() - {"benchmark"}
+    if fields not in (core, annotated):
+        raise ValueError("Unexpected reference fields")
+    if fields == annotated and (row["status"] != "reference" or
+            row["objective_scope"] != "sample" or row["objective_sense"] != "min"):
+        raise ValueError("Unexpected policy evaluation scope")
+    if "benchmark" in row:
+        meta = row["benchmark"]
+        if (not isinstance(meta, dict) or meta.get("type") != "reference"
+                or not meta.keys() <= {"type", "sense", "scope", "value", "evidence", "note"}
+                or meta.get("sense") != "min" or meta.get("scope", "sample") != "sample"
+                or type(meta.get("value")) not in (int, float)
+                or meta["value"] != row["objective_value"]):
+            raise ValueError("Invalid or inconsistent reference benchmark")
+    variables = row["variables"]
+    if not isinstance(variables, dict) or variables.keys() != {"kind", "action_encoding", "fitted_policy"}:
+        raise ValueError("Wrong policy fields")
+    submitted = variables["fitted_policy"]
+    required = {"early", "late", "availability", "forecasts"}
+    if not isinstance(submitted, dict) or submitted.keys() not in (
+            required | {"forecast_seed"}, required | {"method"}):
+        raise ValueError("Incomplete fitted policy")
+    from solver import solve
+    from policy_check import public_check
+    with tempfile.TemporaryDirectory() as directory:
+        # solve binds the input ID and digest to the registry. The compact
+        # archive does not need to duplicate instance_id or the sidecar file.
+        result = solve(instance, Path(directory))
+        for field in ("kind", "action_encoding"):
+            match(result["variables"][field], variables[field], field)
+        fitted = _read(Path(directory) / "fitted_policy.json")
+        match({key: fitted[key] for key in submitted}, submitted, "fitted policy")
+        match(result["objective_value"], row["objective_value"], "objective_value")
+    verdict = public_check(instance, solution, row, scratch)
+    verdict.update(instance_id=result["instance_id"], objective_scope="sample", objective_sense="min")
+    return verdict
+
+
 def _verify(instance, solution, scratch, row, wrapped):
     if wrapped and row.keys() != set(DECISIONS):
         raise ValueError("Missing or unexpected decision fields")
-    public = {"instance_sha256", "objective_sense", "status", "objective_value", "variables", "objective_scope"}
-    if row.keys() == public and row["status"] == "reference" and not wrapped:
-        if row["objective_scope"] != "sample" or row["objective_sense"] != "min":
-            raise ValueError("Unexpected policy evaluation scope")
-        from solver import solve
-        from bus_stats import encode
-        with tempfile.TemporaryDirectory() as directory:
-            result = solve(instance, Path(directory))
-            variables = row["variables"]
-            if variables.keys() != {"kind", "action_encoding", "fitted_policy"}:
-                raise ValueError("Wrong policy fields")
-            match(result["variables"]["kind"], variables["kind"], "kind")
-            match(result["variables"]["action_encoding"], variables["action_encoding"], "action encoding")
-            policy = _read(Path(directory) / "fitted_policy.json")
-            submitted = variables["fitted_policy"]
-            if submitted.keys() != {"early", "late", "availability", "forecasts", "method"}:
-                raise ValueError("Incomplete fitted policy")
-            # Reconstitute training metadata locally, retaining every submitted decision.
-            digest = hashlib.sha256(encode(dict(policy, **submitted)) + bytes([10])).hexdigest()
-            match(result["variables"]["fitted_policy_sha256"], digest, "fitted policy")
-            match(result["objective_value"], row["objective_value"], "objective_value")
-            return {"passed": True, "feasible": True, "check_completed": True,
-                    "verification_scope": "Registered fitted policy and its held-out sample evaluation",
-                    "objective_value": result["objective_value"]}
+    if not wrapped and ("benchmark" in row or row.get("status") == "reference" or
+                        row.keys() == {"instance_sha256", "variables", "objective_value"}):
+        return _inline_reference(instance, solution, scratch, row)
+    if not set(DECISIONS) <= row.keys():
+        raise ValueError("Missing policy decisions or evaluation")
     candidate = {key: row[key] for key in DECISIONS}
     try:
         return _policy(instance, solution, candidate, row)
@@ -178,7 +201,10 @@ def check(pid, instance, solution, scratch):
     from policy_check import public_check, Unsupported, Infeasible
     try:
         row, wrapped = _candidate(instance, solution)
-        report = public_check(instance, solution, row, scratch)
+        if not wrapped and "benchmark" in row:
+            report = _inline_reference(instance, solution, scratch, row)
+        else:
+            report = public_check(instance, solution, row, scratch)
         # The policy may be mathematically feasible even if its stated
         # revenue, interval, or cost cannot be certified independently.
         if report.get("feasible") is True:

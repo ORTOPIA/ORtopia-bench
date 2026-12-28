@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 PROBLEM_ID = "P0474"
+TARIFF_SCOPE = "minimize_maximum_absolute_commission_implementation_error"
 SOLVER = Path(__file__).resolve().parents[1] / "solver_code"
 
 
@@ -56,6 +57,12 @@ def check(pid, instance, solution, scratch):
         raise RuntimeError("Enable Python assertions for mathematical verification")
     try:
         row, wrapped = _candidate(instance, solution)
+        # A compact finite tariff certifies the uniform implementation
+        # error, not a whole-line expected profit or a continuous bound.
+        if ("actions" in row and "continuous_certificate" not in row
+                and "report_tariff_bands" in _read(instance)):
+            result = _check_tariff(instance, row)
+            return {**result, "problem_id": pid}
         if not strict_mode():
             result = public(instance, solution, row, scratch)
             if result is not None:
@@ -151,27 +158,42 @@ def public(instance, solution, row, scratch):
                 witness=f'Normalized rates {Q(1,4*n)} and {Q(3,4*n)} are distinct in the first tariff band'
             return dict(passed=False,feasibility_passed=False,reason=witness,
                         verification_scope='Registered piecewise-constant tariff family only; continuous relaxation not judged')
-    if "continuous_certificate" in row or "schema" in row:
-        return None
+    return None
+
+
+def _check_tariff(instance, row):
+    from fractions import Fraction as Q
     d = _read(instance)
-    if "report_tariff_bands" not in d:
-        return None
     a = row["actions"]
+    require_public(isinstance(a, dict), "Expected one menu object")
+    require_public(not (row.keys() & {"global_regret_bound", "objective_enclosure", "commission_schedule",
+                                     "continuous_certificate", "model_scope", "schema"}),
+                   "A finite tariff cannot certify a continuous objective")
+    digest = hashlib.sha256(instance.read_bytes()).hexdigest()
+    require_public(row.get("problem_id", PROBLEM_ID) == PROBLEM_ID and
+                   row.get("instance_sha256", digest) == row.get("input_sha256", digest) == digest,
+                   "Wrong tariff identity")
+    require_public(all(row.get(key, "min") == "min" for key in ("objective_sense", "sense", "direction")),
+                   "Wrong tariff objective sense")
     n, den = d["report_tariff_bands"], a["denominator"]
-    require_public(row.get("objective_scope") == "minimize_maximum_absolute_commission_implementation_error",
+    require_public(row.get("objective_scope") == TARIFF_SCOPE,
                    "This compact menu needs an explicit finite-band objective scope")
-    require_public(type(n) is int and 0<n<=5000000 and type(den) is int and den>0 and a["bands"]==n,
+    require_public(type(n) is int and 0<n<=5000000 and type(den) is int and den>0 and type(a["bands"]) is int and a["bands"]==n,
                    "Invalid menu dimension or denominator")
     require_public(a["inactive_commission"]==a["rent_constant"]==0 and
                    (a["type_coordinate"],a["rent_rule"],a["salary_rule"]) ==
                    ("positive_part_raw_marginal_commission_over_margin","integral_of_posted_commission","source_envelope"),
                    "Invalid participation or salary rules")
+    common = {"format", "bands", "denominator", "inactive_commission", "rent_constant",
+              "type_coordinate", "rent_rule", "salary_rule"}
     if a["format"]=="affine_scaled_numerators":
+        require_public(a.keys() == common | {"first", "step"}, "Conflicting menu encodings")
         start,step = a["first"],a["step"]
         require_public(type(start) is int and type(step) is int and step>=0, "Malformed tariff sequence")
         levels = (start+j*step for j in range(n))
     else:
-        require_public(a["format"]=="scaled_numerators" and len(a["values"])==n, "Wrong menu size")
+        require_public(a["format"]=="scaled_numerators" and a.keys() == common | {"values"} and
+                       isinstance(a["values"], list) and len(a["values"])==n, "Wrong menu size")
         levels = a["values"]
     previous = error = 0
     for j,x in enumerate(levels):
@@ -188,8 +210,15 @@ def public(instance, solution, row, scratch):
         require_public(type(row["objective_value"]) in (int,float) and math.isclose(row["objective_value"],float(obj),abs_tol=1e-12,rel_tol=1e-12),
                        "Incorrect maximum commission error")
     if "objective_exact" in row:
-        require_public(Q(row["objective_exact"])==obj,"Incorrect exact commission error")
+        require_public(type(row["objective_exact"]) in (int, str) and Q(row["objective_exact"]) == obj,
+                       "Incorrect exact commission error")
+    if "benchmark" in row:
+        annotation = row["benchmark"]
+        require_public(isinstance(annotation, dict) and annotation.get("type") == "optimal"
+                       and annotation.get("scope") == TARIFF_SCOPE and annotation.get("sense") == "min"
+                       and Q(annotation["value"]) == margin / (2*n), "Conflicting tariff benchmark")
     return dict(passed=True,feasible=True,objective_exact=str(obj),continuous_optimality_checked=False,
+                objective_scope=TARIFF_SCOPE,objective_sense="min",finite_menu_bands=n,all_rates_checked=True,
                 optimality_passed=optimal, claim_verified=optimal if row.get("status") == "optimal" else None,
                 optimality_scope="finite_instance", verified_optimum=float(margin / (2*n)),
                 verification_scope="Finite tariff monotonicity, participation and exact error at both endpoints of every band")

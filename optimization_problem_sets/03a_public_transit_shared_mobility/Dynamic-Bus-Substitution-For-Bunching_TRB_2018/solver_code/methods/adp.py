@@ -14,7 +14,15 @@ from pathlib import Path
 from types import FunctionType
 
 import numpy as np
-from numba import njit
+try:
+    from numba import njit
+except ModuleNotFoundError as exc:
+    if exc.name != "numba":
+        raise
+
+    def njit(func):
+        """Use the identical Python kernel if the optional JIT is unavailable."""
+        return func
 
 
 SOURCE = Path(__file__).with_name("primary.py")

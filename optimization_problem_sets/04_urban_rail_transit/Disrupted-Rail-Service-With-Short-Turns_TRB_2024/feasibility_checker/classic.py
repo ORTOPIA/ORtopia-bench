@@ -177,7 +177,14 @@ def check_special(context):
         if 'jobs' not in sol and 'services' in sol:
             sol=_service_rows(data,sol,module)
         report = module.check_complete(data, sol['jobs'], sol, module.baseline, module.evaluate, module.validate)
-        _equal(result['objective_value'], sol['reward'], 'top-level objective')
+        if report.get('passed') is True:
+            # A conflicting score does not invalidate a verified rail schedule.
+            try:
+                _equal(result.get('objective_value'), sol['reward'], 'top-level objective',
+                       mismatch=CandidateMismatch)
+            except CandidateMismatch as exc:
+                return dict(passed=False, objective_mismatch=True, violation=str(exc),
+                            problem_id=pid, details=report, optimization_executed=False)
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:
             raise ValueError('Checker did not return an explicit boolean verdict')
         return {'passed': report['passed'], 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'details': report, 'optimization_executed': False}
@@ -238,6 +245,9 @@ def check(pid, instance, solution, scratch):
     complete = not incomplete_report(report)
     verdict = dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
     details = report.get('details')
+    if report.get('objective_mismatch'):
+        verdict.update(category='incorrect_evaluation', reason=report['violation'],
+                       feasibility_passed=True, objective_verified=False)
     if complete and not report['passed'] and isinstance(details, dict) and details.get('category') == 'constraint_violation':
         verdict.update(category='constraint_violation', reason=details['errors'][0])
     return verdict
