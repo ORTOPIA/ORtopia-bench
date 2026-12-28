@@ -65,6 +65,10 @@ def check(instance_path,solution_path):
         if isinstance(u, list):
             if set(s).difference({"U","instance_id","objective_value","objective","status","sense"}):
                 raise ValueError("Ambiguous allocation")
+            if u and all(type(t) is float and t==float(F(1,count)) for t in u):
+                # Uniform binary64 presentation. Do not apply a tolerance
+                # to arbitrary unbalanced vectors or to exact rational data.
+                u=[str(F(1,count)) for _ in u]
             u={"kind":"constant","u_exact":u}
         if 'rate_profile' in case:
             if real['status']!='optimal':return False

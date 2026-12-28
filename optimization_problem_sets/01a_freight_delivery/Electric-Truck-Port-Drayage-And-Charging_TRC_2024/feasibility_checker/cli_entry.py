@@ -254,7 +254,10 @@ def check_special(context):
         load = context['load_module']
         solver = Path(context['solver_path'])
         sibling = lambda name: load(solver.with_name(name))
-        report = load(solver).validate(data, result)
+        verifier = load(solver)
+        from classic import _compact_trips
+        result = _compact_trips(data,result,verifier)
+        report = verifier.validate(data, result)
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:
             raise ValueError('Checker did not return an explicit boolean verdict')
         return {'passed': report['passed'], 'method': 'current_model_direct_candidate_check', 'problem_id': pid, 'details': report, 'optimization_executed': False}

@@ -38,6 +38,32 @@ def verify_calendar(data,res):
     S,T,sizes,starts,cost,benefits=calendar_state_space(data)
     if 'instance_id' in res and res['instance_id']!=data['metadata']['instance_id']:raise ValueError('instance identity differs')
     dec=res['variables']
+    if set(dec)=={'states'}:
+        # Every observed (day, inventory) is present. In this calendar
+        # the only possible nonempty action dispatches one release lot.
+        if len(dec['states'])!=int(starts[-1]):raise ValueError('State count')
+        values=np.empty(int(starts[-1]),dtype='<f8')
+        actions=np.full(sizes[-1],-1,dtype=np.int8)
+        seen=set();root=None
+        for row in dec['states']:
+            q=row['day'];j=row['plan']
+            if type(q)!=int or not 0<=q<T or type(j)!=int or not 0<=j<len(data['plans'][q]):
+                raise ValueError('Day or plan index')
+            mask=0
+            for lot in row['inventory']:
+                e=lot[2]
+                if type(e)!=int or not 0<=e<min(q+1,S) or lot!=[0,2,e,1] or mask&(1<<e):
+                    raise ValueError('Unknown or duplicate lot')
+                mask|=1<<e
+            offset=int(starts[q])+mask
+            if offset in seen:raise ValueError('Duplicate observed state')
+            seen.add(offset)
+            v=F(row['value']);values[offset]=float(v)
+            if q==0 and mask==1:root=v
+            if q==T-1:actions[mask]=j-1
+        dec=dict(encoding='observed_day_inventory_mask_binary64',exact_initial_value=str(root),
+                 state_values=base64.b64encode(zlib.compress(values.tobytes())),
+                 last_day_policy=base64.b64encode(zlib.compress(actions.tobytes())))
     if dec['encoding']!='observed_day_inventory_mask_binary64':raise ValueError('unknown state indexing')
     vals=np.frombuffer(zlib.decompress(base64.b64decode(dec['state_values'],validate=True)),dtype='<f8')
     selected=np.frombuffer(zlib.decompress(base64.b64decode(dec['last_day_policy'],validate=True)),dtype=np.int8)

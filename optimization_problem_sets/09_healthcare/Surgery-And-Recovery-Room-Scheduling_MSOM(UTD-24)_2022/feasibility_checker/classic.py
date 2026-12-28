@@ -102,6 +102,52 @@ def _patch_ordered_vector_alignment():
     field_alignment.align_variable_values = aligned
     field_alignment._ordered_vector_patch = True
 
+def _operation_schedule(data, operations):
+    # Fixed room capacities with zero-based room and time identifiers.
+    # Start choices fix occupancy and both stage finish times. The minimum
+    # overtime for each submitted room is determined by its last departure.
+    if set(data) != {'patients','fixed_capacities','cost_parameters','planning_horizon'}:
+        raise ValueError('Expected unmodified fixed-capacity surgery data')
+    capacities=data['fixed_capacities']
+    stages=('OR','PACU')
+    jobs={p['id']:p['duration_slots'] for p in data['patients']}
+    if len(jobs)!=len(data['patients']) or set(capacities)!=set(stages):
+        raise ValueError('Invalid patient or stage axis')
+    if type(operations) is not list or len(operations)!=2*len(jobs):
+        raise ValueError('Expected exactly two operations per patient')
+    starts={}
+    rooms={}
+    horizon=data['planning_horizon']
+    for op in operations:
+        if type(op) is not dict or set(op)!={'patient_id','stage','room_id','start_slot'}:
+            raise ValueError('Invalid operation fields')
+        p,s,r,t=(op[k] for k in ('patient_id','stage','room_id','start_slot'))
+        if (p not in jobs or s not in stages or (p,s) in starts or
+                type(r) is not int or type(t) is not int or not 0<=r<capacities[s]):
+            raise ValueError('Unknown patient, duplicate operation or incorrect zero-based room/time labels')
+        starts[p,s]=t
+        rooms.setdefault((s,r),[]).append((t,t+jobs[p][s]))
+    for p in jobs:
+        if starts[p,'PACU']!=starts[p,'OR']+jobs[p]['OR']:
+            return dict(passed=False,category='constraint_violation',feasibility_passed=False,
+                        reason=f'No-wait transfer failed for {p}')
+    costs=data['cost_parameters']
+    cost=sum(capacities[s]*costs['amortized_capacity_cost_per_unit_per_day'][s] for s in stages)
+    for (s,r),intervals in rooms.items():
+        end=0
+        for start,stop in sorted(intervals):
+            if start<end or stop>horizon['K'] or stop<=start:
+                return dict(passed=False,category='constraint_violation',feasibility_passed=False,
+                            reason=f'Room overlap or horizon violation in {s} room {r}')
+            end=stop
+        rate=costs['overtime_cost_per_slot'][s]
+        if not rate>=0:
+            raise ValueError('Unexpected negative overtime cost')
+        cost+=max(end-horizon['T'],0)*rate
+    return dict(passed=True,feasibility_passed=True,objective_recomputed=cost,
+                method='Fixed-capacity no-wait two-stage surgery and minimum room overtime')
+
+
 def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False, verify_fixed=False):
     start = time.monotonic()
     pr = WORK.parent
@@ -146,6 +192,10 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
         ctx['audit_model'] = audit_gurobi_model
     except ImportError:
         gp = None
+    if set(candidate)=={'operations'} and not ctx['name_map']:
+        result=_operation_schedule(data,candidate['operations'])
+        return dict(result,problem_id=pid,instance_id=iid,check_completed=True,
+                    optimization_executed=False,submission_identity=identity)
     flow_report = None
     timetable = candidate.get('decisions', candidate)
     if flow_report is not None:

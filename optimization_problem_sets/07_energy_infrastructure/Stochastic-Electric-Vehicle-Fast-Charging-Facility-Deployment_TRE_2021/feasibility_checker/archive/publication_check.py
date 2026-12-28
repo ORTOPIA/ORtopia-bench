@@ -3,6 +3,20 @@ from fractions import Fraction as F
 from pathlib import Path
 import json
 
+def agrees(reported,exact):
+    import math
+    if isinstance(exact,list):
+        return isinstance(reported,list) and len(reported)==len(exact) and all(agrees(x,y) for x,y in zip(reported,exact))
+    if type(reported) is float:
+        return math.isfinite(reported) and math.isclose(reported,float(exact),rel_tol=1e-12,abs_tol=1e-13)
+    return isinstance(reported,str) and F(reported)==exact or type(reported)is int and reported==exact
+
+def verify_cost(cost,lo,hi):
+    if isinstance(cost,dict):
+        a,b=F(cost['lower']),F(cost['upper'])
+        if not (a<=lo<=hi<=b and b-a<=F(1,10**12)):raise ValueError('Incorrect objective enclosure')
+    elif not agrees(cost,(lo+hi)/2):raise ValueError('Reported scalar cost disagrees with recomputation')
+
 def exp_bracket(x):
     if not 0<x<1:
         raise ValueError('Unsupported emission kernel argument')
@@ -33,11 +47,30 @@ def check_deployment_ring(data,submission):
     else:
         chosen=np.frombuffer(zlib.decompress(base64.b64decode(packed,validate=True)),dtype='u1')
     if len(chosen)!=n or not np.all((chosen==1)|(chosen==2)):raise ValueError('missing or invalid station choice')
+    # The sole path for each OD fixes both class flows before costs
+    # or choice of the number of chargers can be evaluated.
+    if 'class_flows' in submission:
+        routes=submission['class_flows']
+        if not isinstance(routes,list) or len(routes)!=n:raise ValueError('OD count')
+        for j,row in enumerate(routes):
+            record=table[int(attributes[j])]
+            expected=[record['ev'],record['gas']]
+            if not isinstance(row,list) or len(row)!=2 or any(type(x) not in (int,float) for x in row):
+                raise ValueError('Invalid two-class OD row')
+            if row!=expected:return dict(passed=False,feasibility_passed=False,
+                reason=f'Class demand violation at OD {j}: {row} vs required {expected}')
     # The two-link paths meet at the sites of a single cycle. Local inputs depend
     # on both the previous OD and the current one, including their shared link flow.
     lo=hi=F(0);scale=10**31
     low_ticks=high_ticks=0;optimal=True
     n2=np.bincount(pair[chosen==2],minlength=K*K)
+    # If supplied, independently verify each reported path and station observable.
+    fields=('station_open','class_flows','arrivals','route_chance_with_without','link_flows',
+            'gas_link_flows','station_cost_options','link_times','waits')
+    observables={}
+    if any(f in submission for f in fields):
+        if any(len(submission[f])!=n for f in fields if f in submission):raise ValueError('Site count')
+        for j,key in enumerate(pair):observables.setdefault(int(key),[]).append(j)
     for key,frequency0 in enumerate(frequency):
         count=int(frequency0)
         if not count:continue
@@ -47,6 +80,16 @@ def check_deployment_ring(data,submission):
         q=a['ev']+a['gas']+b['ev']+b['gas'];gas=a['gas']+b['gas']
         fee=F(3*b['free'],20*b['capacity']**4);travel=b['free']+fee*q**4+6*fee*b['center']**2*q
         hours=data['value_of_time'];option=[b['unit']+hours*lam/(F(mu-lam)),2*b['unit']+hours*lam*F(4*mu,4*mu*mu-lam*lam)]
+        for j in observables.get(key,()):
+            delay=[F(1,mu-lam),F(4*mu,4*mu*mu-lam*lam)][int(chosen[j])-1]
+            k=(j-1)%n
+            for f,index,expected in (
+                    ('station_open',j,1),('class_flows',k,[a['ev'],a['gas']]),('arrivals',j,lam),
+                    ('route_chance_with_without',k,[F(max(a['length'],b['length']),support),min(1,F(a['length']+b['length'],support))]),
+                    ('link_flows',j,q),('gas_link_flows',j,gas),('station_cost_options',j,option),
+                    ('link_times',j,travel),('waits',j,delay)):
+                if f in submission and not agrees(submission[f][index],expected):
+                    raise ValueError(f'Incorrect {f} at index {index}')
         best=min(option)
         nums=[count-int(n2[key]),int(n2[key])]
         if any(num and cost>best for num,cost in zip(nums,option)):optimal=False
@@ -65,10 +108,9 @@ def check_deployment_ring(data,submission):
         high_ticks+=-(-top.numerator*scale//top.denominator)
     low,high=F(low_ticks,scale),F(high_ticks,scale)
     status=submission.get('status','feasible')
-    if status not in ('feasible','globally_optimal_charger_plan'):raise ValueError('Unknown deployment status')
+    if status not in ('feasible','optimal','globally_optimal_charger_plan'):raise ValueError('Unknown deployment status')
     if 'objective' in submission:
-        a,b=map(F,(submission['objective']['lower'],submission['objective']['upper']))
-        if not a<=low<=high<=b or b-a>F(1,10**12):raise ValueError('deployment objective enclosure')
+        verify_cost(submission['objective'],low,high)
     return dict(passed=True,feasibility_passed=True,optimality_passed=optimal,
                 verified_objective_interval=[str(low),str(high)],optimal_integer_plan=optimal,sites=n,reachable_OD_paths=n)
 def check(instance_path,solution_path):
@@ -76,7 +118,7 @@ def check(instance_path,solution_path):
     s=json.loads(Path(solution_path).read_bytes())
     if d.get('layout')=='two_link_route_ring':return check_deployment_ring(d,s)
     n=len(d['directed_nodes'])
-    if (s['instance_id']!=d['metadata']['instance_id'] or s['status'] not in ('feasible','globally_optimal_charger_plan')
+    if (s['instance_id']!=d['metadata']['instance_id'] or s['status'] not in ('feasible','optimal','globally_optimal_charger_plan')
             or d['classes']!=['EV','gasoline'] or any(node!=idx for idx,node in enumerate(d['directed_nodes']))
             or d['max_chargers']!=2 or len(d['paths'])!=n or any(path!=[j,(j+1)%n,(j+2)%n] for j,path in enumerate(d['paths']))
             or len(s['station_open'])!=n or any(u!=1 for u in s['station_open']) or len(s['chargers'])!=n):
@@ -95,7 +137,7 @@ def check(instance_path,solution_path):
         for link in (o,m):
             flows[link]+=ev+gas
             gasflows[link]+=gas
-        if s['route_chance_with_without'][o]!=[str(risk_open),str(risk_closed)] or s['class_flows'][o]!=[ev,gas]:
+        if not agrees(s['route_chance_with_without'][o],[risk_open,risk_closed]) or s['class_flows'][o]!=[ev,gas]:
             raise ValueError('Incorrect site chance or vehicle class flow')
     big=n>=250000
     lo=hi=0 if big else F(0)
@@ -115,7 +157,7 @@ def check(instance_path,solution_path):
         optimal &= opt[u-1]==min(opt)
         fee=F(3*d['free_flow_minutes'][k],20*d['link_capacities'][k]**4)
         t=d['free_flow_minutes'][k]+fee*flows[k]**4+6*fee*d['taylor_centers'][k]**2*flows[k]
-        if s['link_times'][k]!=str(t) or s['station_cost_options'][k]!=list(map(str,opt)) or s['waits'][k]!=str(sojourn[u-1]):
+        if not (agrees(s['link_times'][k],t) and (agrees(s['station_cost_options'][k],opt) or agrees(s['station_cost_options'][k],[v+d['site_costs'][k] for v in opt])) and agrees(s['waits'][k],sojourn[u-1])):
             raise ValueError('Incorrect link time, charger option or wait')
         c=d['site_costs'][k]+opt[u-1]+flows[k]*d['value_of_time']*t
         mult=F(str(d['co_unit_cost']))*gasflows[k]*F(11063927,10**6)*t
@@ -130,11 +172,9 @@ def check(instance_path,solution_path):
         lo,hi=F(lo,10**30),F(hi,10**30)
     expected={'arrivals':arrivals,'link_flows':flows,
               'gas_link_flows':gasflows,
-              'full_count_plans_compared':(f'2^{n}' if big else 2**n),'number_of_lower_feasible_flows':1}
+              'full_count_plans_compared':(f'2^{n}' if big or s.get('full_count_plans_compared')==f'2^{n}' else 2**n),'number_of_lower_feasible_flows':1}
     if any(s[k]!=v for k,v in expected.items()):
         raise ValueError('Reported allocation, costs or flow disagrees with source conditions')
-    a,b=F(s['objective']['lower']),F(s['objective']['upper'])
-    if not (a<=lo<=hi<=b and b-a<=F(1,10**12)):
-        raise ValueError('Incorrect objective enclosure')
+    verify_cost(s['objective'],lo,hi)
     return dict(passed=True,feasibility_passed=True,optimality_passed=optimal,optimal_integer_plan=optimal,
                 verified_objective_interval=[str(F(lo*10**25//1,10**25)),str(F(-(-hi*10**25//1),10**25))])

@@ -75,7 +75,29 @@ def market_read(b,sol):
 
 def market_check(data,sol):
     import numpy as np
-    b=market_arrays(data);n=b['n'];v=market_read(b,sol);V={k:v[i] for k,i in b['ix'].items()};q,c,pc,pr,T=b['q'],b['demand'],b['pc'],b['pi'],b['T'];zone=np.repeat([0,1],n);peak=0.;errors={}
+    b=market_arrays(data);n=b['n']
+    raw=sol.get('decision_values',sol.get('all_variable_values',sol.get('variables')))
+    if isinstance(raw,dict) and 'paired_market_decisions' not in sol:
+        # A complete zonal balance does not involve reserve prices or
+        # shortages. A violated balance is conclusive even if those fields
+        # were not exported. Never assume any value for the missing fields.
+        names={f'{group}_{j}' for group,ids in b['ix'].items() if group!='phi' for j in range(len(ids))}|{'phi'}
+        need={f'{key}_{j}' for key in ('v','x') for j in range(2*n)}|{'p_0','p_1'}
+        if need<=raw.keys()<=names:
+            if not all(type(raw[key]) in (float,int) and np.isfinite(raw[key]) for key in need):
+                raise ValueError('Invalid submitted energy coordinates')
+            def vector(key,count):return np.array([raw[f'{key}_{i}'] for i in range(count)],float)
+            p=vector('p',2)
+            net=(b['q']*vector('v',2*n)-b['demand']*(1-vector('x',2*n))).reshape(2,n).sum(1)
+            residual=float(np.max(np.abs(p-net)))
+            if np.isfinite(residual) and residual>1.e-5:
+                return dict(passed=False,method='zonal_positions',partial_infeasibility=True,
+                    supplied=p.tolist(),required=net.tolist(),minimum_violation=residual,constraint_tolerance=1.e-5)
+            if raw.keys()==names:
+                v={f'{key}[{j}]':raw[f'{key}_{j}'] for key,ids in b['ix'].items() if key!='phi' for j in range(len(ids))}
+                v['phi[0]']=raw['phi']
+                sol=dict(sol,decision_values=v)
+    v=market_read(b,sol);V={k:v[i] for k,i in b['ix'].items()};q,c,pc,pr,T=b['q'],b['demand'],b['pc'],b['pi'],b['T'];zone=np.repeat([0,1],n);peak=0.;errors={}
     def test(k,z,eq=False):
         nonlocal peak
         e=float((np.abs(z) if eq else np.asarray(z)).max(initial=0.));peak=max(e,peak)

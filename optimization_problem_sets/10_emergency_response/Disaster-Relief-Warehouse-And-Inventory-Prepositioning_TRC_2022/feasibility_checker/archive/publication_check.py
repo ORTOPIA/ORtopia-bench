@@ -77,7 +77,10 @@ def verify_relief_store(data,out):
     z,alpha,phi=map(vector,(v['z'],v['alpha'],v['phi']));o,gam,lamb,delt=map(float,(v['o'],v['gamma'],v['lambda'],v['delta']))
     if not all(map(np.isfinite,(o,gam,lamb,delt))) or o not in (0.,1.) or np.min(z)<-1e-9 or float(p['unit']@z)>p['cap']*o+1e-7:raise ValueError('warehouse opening, inventory or shared storage capacity')
     worst=max(store_extremes(p,z,alpha,phi,gam,lamb))
-    if worst>delt+1e-7:raise ValueError('adversarial epigraph violation')
+    if worst>delt+1e-7:
+        return dict(passed=False,feasibility_passed=False,category='constraint_violation',
+                    max_violation=float(worst-delt),
+                    reason=f'Adversarial epigraph: delta={delt:g} below realized maximum {worst:g}')
     obj=float(p['opening']*o+p['buy']@z+alpha@((p['du']+p['dl'])/2)+phi@((p['mu']+p['ml'])/2)+.625*gam+.5*lamb+delt);lower=store_lower_bound(p)
     if 'objective_value' in out and (not np.isfinite(float(out['objective_value'])) or abs(float(out['objective_value'])-obj)>1e-7):raise ValueError('incorrect original moment objective')
     if out.get('status')=='OPTIMAL' and abs(obj-lower)>1e-7:raise ValueError('nonzero global gap')

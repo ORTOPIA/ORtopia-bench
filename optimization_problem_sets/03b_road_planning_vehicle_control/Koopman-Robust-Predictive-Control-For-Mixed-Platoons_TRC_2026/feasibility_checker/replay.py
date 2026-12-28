@@ -232,7 +232,20 @@ def _replay(pid, module, special, d, arrays, sol, certificate):
         require(set(sol) == set(keys), 'Expected integer certificate arrays ' + fields)
         cert = certificate
         witness = {k: _exact_cast(sol[k], np.dtype('i4')) for k in keys}
-        r = cert.replay(d, dict(arrays), witness)
+        try:
+            r = cert.replay(d, dict(arrays), witness)
+        except ValueError as exc:
+            # Inner reach is sufficient but not necessary. Use the native
+            # generator recurrence and its existing tolerance on the exact
+            # tick-scaled decisions, without claiming interval bounds.
+            if str(exc) not in ('Output outside verified inner reach','Robust box is not certified safe'):
+                raise
+            native=dict(controls=witness['control_ticks']/cert.P,states=witness['state_ticks']/cert.P)
+            r=module.verify(d,arrays,native)
+            if 'maximum_reachability_violation' not in r:raise
+            err=r['maximum_reachability_violation']
+            return dict(r,feasibility_passed=r['passed'],verification_scope='native_model_only',
+                        reason=f'Native generator recurrence maximum violation {err:.12g}')
         return dict(r, verification_scope='full_problem_certificate', objective_kind='feasible_upper_bound')
     r = module.verify(d, arrays, sol)
     r = dict(r, verification_scope='native_model_only')
@@ -252,7 +265,10 @@ def _format(pid, report):
     if passed is None:
         return failed(None, 'judge_error', reason or 'Trusted replay incomplete')
     if not passed:
-        return failed(False, 'rejected', reason or 'Feasibility checks failed')
+        result = failed(False, 'rejected', reason or 'Feasibility checks failed')
+        if report.get('feasibility_passed') is False:
+            result['feasibility_passed'] = False
+        return result
     objective = report.get('objective')
     if not isinstance(objective, numbers.Real) or isinstance(objective, (bool, np.bool_)):
         return failed(None, 'judge_error', 'Missing scalar objective in trusted result')

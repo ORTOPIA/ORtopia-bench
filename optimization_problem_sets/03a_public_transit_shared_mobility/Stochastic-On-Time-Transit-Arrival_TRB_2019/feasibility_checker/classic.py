@@ -45,13 +45,22 @@ def check(pid, instance, solution, scratch):
              "Incorrect instance ID")
         v = row["variables"]
         need(type(v) is dict and v, "Missing decisions")
-        objective, scope = evaluate(d,v)
+        probability, scope = evaluate(d,v)
+        objective = float(probability)
+        e = row.get("reference_evaluation")
+        if isinstance(e,dict) and ("numerator" in e or "denominator" in e):
+            if not (set(e) == {"numerator", "denominator"} and all(type(t) is int for t in e.values())
+                    and e["denominator"] > 0 and F(e["numerator"],e["denominator"]) == probability):
+                return dict(passed=False, feasible=True, objective_verified=False, objective_value=objective,
+                            reason="Incorrect exact on-time probability", verification_scope=scope)
         if row.get("objective_value") is not None:
             if objective is None:
                 return dict(passed=None, feasible=True, state="evaluation_unavailable",
                             reason="No scalar objective certificate for this input")
-            need(type(row["objective_value"]) in (int,float) and
-                 math.isclose(row["objective_value"],objective,rel_tol=1e-10,abs_tol=1e-10), "Objective mismatch")
+            if not (type(row["objective_value"]) in (int,float) and
+                    math.isclose(row["objective_value"],objective,rel_tol=1e-10,abs_tol=1e-10)):
+                return dict(passed=False, feasible=True, objective_verified=False, objective_value=objective,
+                            reason="Objective mismatch", verification_scope=scope)
         return dict(passed=True,feasible=True,objective_value=objective,verification_scope=scope,problem_id=pid)
     except (ValueError,TypeError,KeyError,AttributeError,IndexError,ArithmeticError,AssertionError) as exc:
         return dict(passed=False,problem_id=pid,error=f"{type(exc).__name__}: {exc}")
@@ -63,8 +72,28 @@ def evaluate(d,v):
     import numpy as np
     from model import dimensions, increments, forward_reach
     legs, deadline, widths = dimensions(d)
-    need(set(v)=={"policy_bits_by_layer"} and len(v["policy_bits_by_layer"])==legs,"Wrong layer count")
     masks = forward_reach(d)
+    if set(v) == {"actions", "default_action"}:
+        # Station and time coordinates are zero based. The explicit choices
+        # are numbered 1 and 2, while the native bit stream uses 0 and 1.
+        default = v["default_action"]
+        need(type(default) is int and default in (1, 2) and type(v["actions"]) is list,
+             "Expected an explicit default choice in {1, 2} and an action list")
+        grids = [np.full(mask.shape, default-1, dtype=np.uint8) for mask in masks]
+        seen = set()
+        for idx, row in enumerate(v["actions"]):
+            need(type(row) is dict and set(row) == {"k", "j", "e", "action"}
+                 and all(type(t) is int for t in row.values()), f"Malformed action row {idx}")
+            k, j, e, action = (row[n] for n in ("k", "j", "e", "action"))
+            need(0 <= k < legs and 0 <= j < widths[k] and 0 <= e <= deadline and action in (1, 2),
+                 f"Invalid leg, station, elapsed time or action at row {idx}")
+            need((k,j,e) not in seen, f"Duplicate action at {(k,j,e)}")
+            seen.add((k,j,e))
+            grids[k][j,e] = action - 1
+        v = {"policy_bits_by_layer": [
+            base64.b64encode(zlib.compress(np.packbits(grid[mask], bitorder="little").tobytes())).decode("ascii")
+            for grid,mask in zip(grids,masks)]}
+    need(set(v)=={"policy_bits_by_layer"} and len(v["policy_bits_by_layer"])==legs,"Wrong layer count")
     times = increments(d)
     elapsed = np.arange(deadline+1)
     scale = 1
@@ -94,4 +123,4 @@ def evaluate(d,v):
         result[:,np.nonzero(elapsed+7*(legs-k)<=deadline)[0]] = scale
         result[:,np.nonzero(elapsed+2*(legs-k)>deadline)[0]] = 0
         values = result
-    return float(F(int(values[0,0]),scale)), "Reachable boarding choices and exact on-time probability"
+    return F(int(values[0,0]),scale), "Reachable boarding choices and exact on-time probability"

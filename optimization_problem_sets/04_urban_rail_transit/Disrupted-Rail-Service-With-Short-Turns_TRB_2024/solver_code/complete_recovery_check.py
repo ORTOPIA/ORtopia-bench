@@ -55,6 +55,14 @@ def check_complete(d,jobs,res,baseline,evaluate,legacy_validate,tol=1e-5):
                 expected_events.append((t,j['id'],k,direction,j['path'][k]))
         for j in sorted((j for j in jobs if j['id'] not in partial_ids),key=lambda j:(j['times'][0],j['agent'],j['eta'])):
             side=0 if j['path'][0]==0 else 1;req(bool(fleets[side]),'Real physical inventory at origin');ready,vehicle=heapq.heappop(fleets[side])
+            if j['vehicle']!=vehicle:
+                supplied=next((time for time,vid in fleets[side] if vid==j['vehicle']),None)
+                if supplied is not None and supplied>ready+tol:
+                    return dict(passed=False,category='constraint_violation',all_tex_groups_checked=False,
+                                coverage_checks=checks,errors=['FIFO physical fleet selection'],
+                                fleet_order_violation=dict(departure=j['times'][0],depot=side,
+                                    earliest_vehicle=vehicle,earliest_ready=ready,
+                                    submitted_vehicle=j['vehicle'],submitted_ready=supplied))
             req(j['vehicle']==vehicle,'FIFO physical fleet selection');equal(j['ready'],ready,'Original physical vehicle availability')
             req(j['times'][0]>=ready-tol,'Vehicle ready before first departure')
             destination=0 if j['path'][-1]==0 else 1;heapq.heappush(fleets[destination],(j['times'][-1]+z['depot_shunt_s'][destination],vehicle))

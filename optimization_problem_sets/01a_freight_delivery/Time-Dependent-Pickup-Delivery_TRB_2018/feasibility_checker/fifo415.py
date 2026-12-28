@@ -20,22 +20,26 @@ def verify(d,stored,s):
             or not all(np.isfinite(v).all() for v in s.values()) or len(starts)!=len(ends)
             or len(starts)>d['vehicles'] or any(not np.issubdtype(v.dtype,np.integer) for v in (i,j,starts,ends,inc))
             or any(np.any((v<l)|(v>=h)) or len(np.unique(v))!=len(v) for v,l,h in ((i,0,n),(j,0,n),(starts,0,r),(ends,r,n),(inc,0,r)))):
-        return dict(passed=False,objective=0.)
+        return dict(passed=False, objective=0., reason='Invalid dimensions, nonfinite values, vehicle count or node indices')
     seen=set();served=set();last=set();links=dict(zip(i,j));peak=float(max(s['integer_error']))
-    def excess(value):
-        nonlocal peak
-        peak=max(peak,float(np.max(value,initial=0.)))
-    ends=set(map(int,ends));excess(-ret);excess(ret-H)
+    failure='integer decision residual'
+    def excess(label, value):
+        nonlocal peak, failure
+        current=float(np.max(value, initial=0.))
+        if current>peak:
+            peak=current
+            failure=label
+    ends=set(map(int,ends));excess('nonnegative return time', -ret);excess('return horizon', ret-H)
     for u in starts:
         prev=a['depot'];leave=0.;amount=0;onboard=set()
         while True:
             u=int(u)
-            if u in seen:return dict(passed=False,objective=0.)
+            if u in seen:return dict(passed=False, objective=0., reason='Repeated route node')
             seen.add(u);loc=a['xy'][u]
             dist=16*np.linalg.norm(loc-prev)
             required=inverse(a,integral(a,leave)+dist)
-            excess(required-clk[u]);excess(a['lower'][u]-clk[u]);excess(clk[u]-a['upper'][u])
-            amount+=q[u];excess(-amount);excess(amount-Q);excess(abs(load[u]-amount))
+            excess('travel time', required-clk[u]);excess('earliest service', a['lower'][u]-clk[u]);excess('latest service', clk[u]-a['upper'][u])
+            amount+=q[u];excess('negative load', -amount);excess('vehicle capacity', amount-Q);excess('reported load', abs(load[u]-amount))
             if u<r:
                 served.add(u);onboard.add(u)
             elif u-r in onboard:
@@ -43,12 +47,13 @@ def verify(d,stored,s):
             else:return dict(passed=False,objective=0.,reason='delivery has no pickup on same route')
             prev=loc;leave=clk[u]+a['service'][u]
             if u in ends:
-                if onboard or u in links:return dict(passed=False,objective=0.)
+                if onboard or u in links:return dict(passed=False, objective=0., reason='Terminal service has remaining load or successor')
                 required=inverse(a,integral(a,leave)+16*np.linalg.norm(prev-a['depot']))
-                excess(required-ret[u-r]);last.add(u);break
-            if u not in links:return dict(passed=False,objective=0.)
+                excess('depot return time', required-ret[u-r]);last.add(u);break
+            if u not in links:return dict(passed=False, objective=0., reason='Route ends without a terminal service')
             u=links.pop(u)
-    if links or served!=set(inc) or last!=ends:return dict(passed=False,objective=0.)
-    unused=np.ones(r,dtype=bool);unused[[e-r for e in ends]]=False;excess(abs(ret[unused]))
+    if links or served!=set(inc) or last!=ends:return dict(passed=False, objective=0., reason='Unvisited arcs, accepted requests or terminal set differ from routes')
+    unused=np.ones(r,dtype=bool);unused[[e-r for e in ends]]=False;excess('unused return time', abs(ret[unused]))
     value=a['profit'][inc].sum()-d['vehicle_cost']*len(starts)-d['time_cost']*ret.sum()
-    return dict(passed=bool(peak<1e-5),max_violation=peak,objective=float(value))
+    return dict(passed=bool(peak<1e-5),max_violation=peak,
+                reason=None if peak<1e-5 else f"{failure}: residual {peak:.12g}, tolerance 1e-5",objective=float(value))

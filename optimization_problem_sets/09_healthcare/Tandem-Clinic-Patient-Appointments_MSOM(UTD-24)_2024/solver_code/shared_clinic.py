@@ -38,8 +38,17 @@ def roster_check(data,solution):
     import numpy as np
     import math
     n,S,ds,cw,ci,co,last1,last2,base1,a2,H=clinic_roster(data)
-    A=clinic_unpack(solution["clinic_appointments"],n);claim=solution['objective']
-    if type(claim) not in (int,float) or not math.isfinite(claim):raise ValueError("Nonfinite clinic cost")
+    named=solution.get("decision_values")
+    if named is not None:
+        if ("clinic_appointments" in solution or not isinstance(named,dict)
+                or not all(type(v) in (int,float) and math.isfinite(v) for v in named.values())):
+            raise ValueError("Ambiguous or nonfinite appointment map")
+        planned=[[f'a_k{i+1}_n{j+1}' for j in range(2)] for i in range(n)]
+        A=np.array([[named[key] for key in row] for row in planned],dtype=float)
+        extra=set(named)-{key for row in planned for key in row}
+    else:A=clinic_unpack(solution["clinic_appointments"],n)
+    claims=[solution[key] for key in ("objective","objective_value") if key in solution]
+    if not all(type(v) in (int,float) and math.isfinite(v) for v in claims):raise ValueError("Nonfinite clinic cost")
     res={}
     def le(key,x):res[key]=max(res.get(key,0.),float(np.max(np.asarray(x),initial=0)))
     le('appointment order',A[:-1]-A[1:]);le('station order',A[:,0]-A[:,1]);le('origin',abs(A[0,0]))
@@ -53,6 +62,25 @@ def roster_check(data,solution):
         s2=pre2+np.maximum.accumulate(ready-pre2)
         staff1=np.r_[A[0,0],s1[:-1]+d1[:-1]];staff2=np.r_[A[0,1],s2[:-1]+d2[:-1]]
         v1=np.maximum(A[:,0],staff1);v2=np.maximum(A[:,1],staff2)
+        if named is not None and extra:
+            # The compact policy contains exactly A. Verify each additional
+            # submitted coordinate against the same FCFS replay, including
+            # either legal choice of selector when the two arguments tie.
+            for i in range(n):
+                for j in range(2):
+                    suffix=f'_o{sc+1}_k{i+1}_n{j+1}'
+                    vals={'s':(s1,s2)[j][i],'r':(A[i,0] if j==0 else ready[i]),'v':(v1,v2)[j][i]}
+                    for group,expected in vals.items():
+                        key=group+suffix
+                        if key in extra:
+                            le('reported recourse',abs(named[key]-expected));extra.remove(key)
+                    for group,enabled,previous in (('z',j>0,s1[i]+d1[i]),('y',i>0,(staff1,staff2)[j][i])):
+                        key=group+suffix
+                        if enabled and key in extra:
+                            flag=named[key]
+                            le('selector domain',min(abs(flag),abs(1-flag)))
+                            le('selector branch',abs(vals['r' if group=='z' else 'v']-(A[i,j] if flag>.5 else previous)))
+                            extra.remove(key)
         # The max selectors can be read from these two compared values.
         # Evaluate source (11)-(26) directly, including individual delay terms.
         le('physical starts',np.maximum(A[:,0],v1)-s1);le('physical starts',np.maximum(ready,v2)-s2)
@@ -61,7 +89,9 @@ def roster_check(data,solution):
         station=np.array([(s1-v1).sum()+(v1[1:]-staff1[1:]).sum(),(s2-v2).sum()+(v2[1:]-staff2[1:]).sum()])
         costs.append(float(cw@patient+ci@station+co@(finish-H)))
         bound.append(float(co@np.maximum(0,np.array([d1.sum(),d1[0]+d2.sum()])-H)))
-    obj=float(np.mean(costs));lb=float(np.mean(bound));le('objective',abs(obj-claim))
+    if named is not None and extra:raise ValueError('Unrecognized clinic coordinates')
+    obj=float(np.mean(costs));lb=float(np.mean(bound))
+    for claim in claims:le('objective',abs(obj-claim))
     # First station arrival and first patient staff readiness are identities.
     rows=S*(2*n*2+n+4*n+2+4*(n-1)*2+4+1)+(n-1)*2+n+1
     return dict(passed=max(res.values())<=1e-5,variables=2*n+5*S*n*2+S*2+S,constraints=rows,direct_variables=2*n-1,

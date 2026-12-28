@@ -133,6 +133,55 @@ def objective_value(model, values):
         return math.fsum([lin(e.getLinExpr())] + [e.getCoeff(i) * a[e.getVar1(i).index] * a[e.getVar2(i).index] for i in range(e.size())])
     return lin(e)
 
+def _self_loop_projection(ctx,model,candidate):
+    """Count extensions of an off-diagonal transit plan, without choosing one."""
+    import itertools,math
+    raw=candidate.get('decision_values')
+    if (not isinstance(raw,dict) or len(raw)>=model.NumVars or ctx.get('name_map')
+            or ctx.get('export_values') or ctx.get('strict_names') or model.NumQNZs or model.IsMultiObj
+            or model.NumPWLObjVars or model.NumQConstrs or model.NumGenConstrs or model.NumSOS):return
+    data=ctx['data']
+    if not all(k in data for k in ('H','N','T')):return
+    loops={f'z_{h}_{h}' for h in data['H']}|{f'{g}_{t}_{h}_{h}'
+        for g in ('x','y') for t in data['T'] for h in data['N']}
+    cols=model.getVars();by_name={v.VarName:v for v in cols}
+    if len(cols)!=len(by_name) or not raw.keys()<=by_name.keys():return
+    missing=by_name.keys()-raw.keys()
+    if not missing<=loops or not all(type(v) in (float,int) and math.isfinite(v) for v in raw.values()):return
+    absent=[by_name[key] for key in sorted(missing)]
+    if not all(v.VType=='B' and v.LB==0 and v.UB==1 and v.Obj==0 for v in absent):return
+    domains={key:{0,1} for key in missing}
+    coupled=[]
+    for c in model.getConstrs():
+        expr=model.getRow(c)
+        terms=[(expr.getVar(i).VarName,expr.getCoeff(i)) for i in range(expr.size())]
+        left={key:coeff for key,coeff in terms if key in missing}
+        if left:
+            rhs=c.RHS-math.fsum(raw[key]*coeff for key,coeff in terms if key in raw)
+            if not math.isfinite(rhs):return
+            coupled.append((c,left,c.Sense,rhs))
+    def holds(terms,sense,rhs,point):
+        gap=math.fsum(point[key]*coef for key,coef in terms.items())-rhs
+        return (gap if sense=='<' else -gap if sense=='>' else abs(gap))<=1e-5
+    for _,terms,sense,rhs in coupled:
+        if len(terms)==1:
+            name=next(iter(terms))
+            domains[name]&={bit for bit in (0,1) if holds(terms,sense,rhs,{name:bit})}
+    if not all(domains.values()):return
+    active=sorted({key for _,terms,_,_ in coupled for key in terms if len(domains[key])>1})
+    if len(active)>14:return
+    fixed={key:next(iter(values)) for key,values in domains.items() if len(values)==1}
+    count=0
+    for bits in itertools.product((0,1),repeat=len(active)):
+        values=dict(fixed);values.update(zip(active,bits))
+        count+=int(all(holds(terms,sense,rhs,values) for _,terms,sense,rhs in coupled))
+    if not count:return
+    isolated=len(missing)-len(active)-len(fixed)
+    model.remove([item[0] for item in coupled])
+    model.remove(absent);model.update()
+    return dict(omitted_self_loops=len(absent),verified_rows=len(coupled),inactive_columns=isolated,
+                feasible_extensions=count*(1<<isolated),objective_independent=True,values_assigned=False)
+
 def audit_capture(ctx, invoke, candidate, case_index=0):
     import gurobipy as gp
     old_opt, old_dispose = (gp.Model.optimize, gp.Model.dispose)
@@ -162,11 +211,13 @@ def audit_capture(ctx, invoke, candidate, case_index=0):
             actual = {'variables': model.NumVars, 'linear': model.NumConstrs, 'quadratic': model.NumQConstrs, 'general': model.NumGenConstrs, 'sos': model.NumSOS}
             if actual != expected[case_index]:
                 raise ValueError('Rebuilt model counts differ from reviewed execution: ' + str(actual) + ' != ' + str(expected[case_index]))
+        projection = _self_loop_projection(ctx,model,candidate)
         values, source = candidate_values(ctx, model, candidate, case_index)
         if isinstance(values, dict) and set(values) != {v.VarName for v in model.getVars()}:
             raise ValueError('Missing or unknown candidate variable names')
         checked = ctx['audit_model'](model, values=values)
         checked['decision_source'] = source
+        if projection:checked['self_loop_projection']=projection
         if checked['passed']:
             checked['objective_recomputed'] = objective_value(model, values)
         if ctx.get('export_values'):

@@ -18,19 +18,29 @@ def arcs(d,a,l):
 def verify(d,a,s):
     H=d['horizon'];P=d['period'];K=a['target'].shape[1];r=s['allocation'];phi=s['deviation'];off=0
     ok=np.all(r>=0) and np.all(r.sum(axis=0)<=a['depot_capacity']) and np.min(phi)>=-1e-6
+    reason = None
+    if not ok:
+        reason = ("Negative fleet allocation" if np.any(r<0) else "Depot fleet capacity exceeded"
+                  if np.any(r.sum(axis=0)>a["depot_capacity"]) else "Negative deviation")
     physical_deviation=0
     for l in range(len(r)):
         data=arcs(d,a,l);used=s['arc'][off:off+data.shape[1]];off+=len(used)
         src,dst,start,end,kind=data[:,used]
         for st in range(4):
             at=np.bincount(start[src==st],minlength=H+1);into=np.bincount(end[dst==st],minlength=H+1);ok=ok and np.array_equal(at,into)
+            if not ok and reason is None:reason=f"Line {l}, station {st}: flow conservation"
         for depot in range(2):
             outings=np.bincount(start[src==4+depot],minlength=H+1);returns=np.bincount(end[dst==4+depot],minlength=H+1)
             needed=np.cumsum(outings-returns);ok=ok and needed.max()<=r[l,depot] and needed[-1]==0
+            if not ok and reason is None:reason=f"Line {l}, depot {depot}: availability or return count"
         for i in range(2):
             st=np.sort(start[kind==i+1]);arr=np.sort(end[kind==i+1])
             ok=ok and np.all(np.diff(st)>=a['headway'][l]) and np.all(np.diff(arr)>=a['headway'][l])
+            if not ok and reason is None:reason=f"Line {l}, direction {i}: minimum headway"
             deviation=np.abs(np.bincount(st//P,minlength=K)-a['target'][l]);physical_deviation+=deviation.sum()
             ok=ok and np.all(phi[l,i]>=deviation-1e-5)
+            if not ok and reason is None:reason=f"Line {l}, direction {i}: service count deviation understated by {float(np.max(deviation-phi[l,i])):.12g}"
     val=r.sum()*d['fleet_price']*d['fleet_weight']+phi.sum()*d['service_weight']
-    return dict(passed=bool(ok and off==len(s['arc'])),objective=float(val),fleet=int(r.sum()),service_count_absolute_deviation=int(physical_deviation))
+    return dict(passed=bool(ok and off==len(s['arc'])),physical_violation=bool(not ok and off==len(s["arc"])),
+                reason=reason or ("Arc count mismatch" if off!=len(s["arc"]) else None),
+                objective=float(val),fleet=int(r.sum()),service_count_absolute_deviation=int(physical_deviation))

@@ -231,6 +231,16 @@ def measured_objective(report):
 def separate_verdict(report, packet, direction, pid):
     category = report.get("category") or report.get("state")
     accepted = report["passed"]
+    outer=report.get("details",{})
+    numeric=outer.get("details") if isinstance(outer,dict) else None
+    if (accepted is False and report.get("check_completed") is True and isinstance(numeric,dict)
+            and numeric.get("feasibility_passed") is True and numeric.get("constraint_errors")==[]
+            and numeric.get("objective_verified") is False and numeric.get("checked",0)>0
+            and math.isfinite(numeric["objective_recomputed"])):
+        category="claim_rejected"
+        report.update(category=category,feasibility_passed=True,objective_verified=False,
+                      objective_recomputed=numeric["objective_recomputed"],
+                      reason="Cost differs from the complete replay of service and inventory decisions")
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

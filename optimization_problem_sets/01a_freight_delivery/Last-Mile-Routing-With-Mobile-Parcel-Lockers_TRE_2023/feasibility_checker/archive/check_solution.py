@@ -199,17 +199,93 @@ def check_ray(data,sol):
         feasibility_passed=True,optimality_passed=value==lower,objective=float(value),objective_exact=str(value))
 
 
+def explicit_routes(data,sol):
+    # Reproduce derived fields from a complete physical itinerary. No site,
+    # assignment, task order, vehicle or visit time is filled in or changed.
+    inp=sol['location_and_tasks'];proof=sol['location_certificate']
+    fleet=data['sets']['M'];customers=data['sets']['N']
+    n=inp['P'];assert n==proof['P']==proof['lower_bound'] and 0<n<=len(customers)
+    ids=list(range(1,n+1));scale=sol['ticks_per_minute'];assert scale==data['travel_speed']
+    g=inp['centers'];b=inp['assignments']
+    assert g==inp.get('g',g) and b==inp.get('b',b) and set(b)==set(map(str,customers))
+    assert set(g)==set(map(str,ids)) and all(a==1 for _,a in proof['representatives'])
+    reps=[j for j,_ in proof['representatives']]
+    xx={j:g[str(j)][0] for j in ids};xx[0]=data['distance_contract']['depot_xy'][0]
+    assert all(type(v) in (float,int) and Q(v).denominator==1 for v in xx.values())
+    xx={j:int(v) for j,v in xx.items()}
+    distances={str(i):{str(j):abs(x-y) for j,y in xx.items()} for i,x in xx.items()}
+    walking={str(i):{str(j):{'1':abs(xx[i]-data['customer_coordinates'][str(j)]['1'][0])}
+                      for j in customers} for i in ids}
+    trace=[dict(i=i,customer_ids=[j for j in customers if b[str(j)]['1']==i]) for i in ids]
+    assert sum(walking[str(b[str(j)]['1'])][str(j)]['1']**2 for j in customers)==inp['sse']==proof['sse']
+    tasks={r['i']:r for r in inp['tasks']}
+    assert set(tasks)==set(ids) and len(tasks)==len(inp['tasks'])
+    windows={};demand={};slots={};plans=[]
+    for i,r in tasks.items():
+        k=str(i);e=r['e'];l=r['l'];q=r['q']
+        assert r['a']==1 and r['s']==data['service_time'][k]
+        windows[k]={'1':dict(e=e,l=l)};demand[k]={'1':q};slots[k]=[[e,l]]
+        plans.extend(dict(i=i,m=m,a=1,tuple=[q,m,i,[e,l]]) for m in fleet)
+    loc=dict(I=ids,V=[0]+ids,P=n,g=g,b=b,metric={'kind':'absolute_coordinate_difference',
+            'ordered_coordinates':[xx[j] for j in [0]+ids]},distance=distances,
+            U_i={str(i):[1] for i in ids},U_prime=slots,U_opt=slots,O=plans,
+            intrinsic_centres={str(i):xx[i] for i in ids},customer_parking_distance=walking,
+            task_demand=demand,task_windows=windows)
+    witness=dict(minimum_P_attained=n,minimum_P_lower_bound=n,representative_customers=reps,group_trace=trace)
+    routes=[];total=0
+    for route in sol['routes']:
+        m=route['m'];seq=route['sequence'];times=route['times'];visits=route['visits']
+        assert m==route.get('locker',m)==route.get('cabinet',m) and route.get('x',1)==1
+        assert len(visits)==len(times)==len(seq) and route.get('R',seq)==seq and route.get('t',times)==times
+        rec=[];load=length=charge=loss=0;legs=[];leg=[]
+        for j,item in enumerate(visits):
+            i=item['i'];tick=Q(times[j])*scale
+            assert tick.denominator==1 and times[j]==item['time']==item.get('t',times[j])
+            tick=int(tick)
+            assert tick==item.get('time_ticks',tick) and ('times_ticks' not in route or tick==route['times_ticks'][j])
+            assert seq[j] in (i,[i,1]) and item['a']==int(i!=0) and item.get('node',i)==i
+            if j:
+                prev=rec[-1];k=prev['site'];dist=abs(xx[k]-xx[i])
+                length+=dist;charge+=dist*data['unit_travel_cost'][str(k)][str(i)]
+                prev['departure_ticks']=tick-dist
+            stop=dict(site=i,arrival_ticks=tick)
+            if i:
+                assert item['task']==[i,1];leg.append([i,1])
+                load+=tasks[i]['q']
+                late=max(0,tasks[i]['e']*scale-tick,tick-tasks[i]['l']*scale)
+                loss+=late;stop.update(load_since_reload=load,penalty_ticks=late)
+            else:
+                assert item['task'] in (None,0) and seq[j]==0
+                if leg:legs.append(leg);leg=[]
+                load=0;stop['initial_depot' if not j else 'final_return' if j==len(visits)-1 else 'reload']=True
+            rec.append(stop)
+        fee=data['fixed_cost'][str(m)];loss=Q(loss,scale)
+        assert route.get('distance',length)==length and route.get('trips',legs)==legs
+        assert route.get('fixed_cost',fee)==fee and route.get('travel_cost',charge)==charge and route['deviation']==loss
+        total+=length
+        routes.append(dict(vehicle=m,visits=rec,weighted_cost=str(sum(x*y for x,y in zip(data['weights'],[fee,charge,loss])))))
+    return dict(sol,routes=routes,total_travel_distance=total,location_and_tasks=loc,location_certificate=witness)
+
+
 def check(raw_input, raw_solution, time_limit):
     data=json.loads(raw_input)
     if data.get('mathematical_model_sha256')!='cf32ed5513e99b461600f16f9ade793249be698430278e7a52fb67ad17b6a993':
         raise ValueError('Input belongs to a different mathematical model')
     sol=json.loads(raw_solution)
     assert data['instance_id']==sol['instance_id'] and sha256(raw_input).hexdigest()==sol['input_sha256']
-    assert sol['status'] in ('globally_optimal_approved_chronological_routes','feasible')
+    explicit='centers' in sol['location_and_tasks'] and 'I' not in sol['location_and_tasks']
+    if explicit:
+        assert sol['status'] in ('feasible','optimal','OPTIMAL')
+        sol=explicit_routes(data,sol)
+    else:
+        assert sol['status'] in ('globally_optimal_approved_chronological_routes','feasible')
     if data.get('source_family')=='capacitated_locker_ray':
         return check_ray(data,sol)
     derived,reps=prove_locations(data,sol)
     value,components=trace_cost(data,derived,sol)
+    if explicit:
+        return dict(passed=True,feasibility_passed=True,optimality_passed=None,
+                    objective=float(value),objective_exact=str(value),unweighted_components=components)
     try:
         from route_milp import solve_milp
         independent=solve_milp(data,derived,time_limit)

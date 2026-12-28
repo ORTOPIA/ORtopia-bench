@@ -465,11 +465,52 @@ def verify_case(case, solution, checks):
 def verify_line(data,sol):
     unit=data['length_ticks_per_km'];starts=data['initial_positions_ticks'];p0,d0=data['current_request_ticks']
     origins=data['future_origin_ticks'];destinations=data['future_destination_ticks'];a=data['alpha'];freq=data['historical_counts']
+    explicit='current_assignment' not in sol and 'apply_current_action' in sol
+    if explicit:
+        act=sol['apply_current_action']
+        require(act in ([1,1,2],[2,1,2]) and type(act[0]) is int,'Initial insertion')
+        require(set(sol['apply_current_routes'])=={'1','2'},'Current route count')
+        for j,start in enumerate(starts,1):
+            route=sol['apply_current_routes'][str(j)]
+            require(route['start_position_ticks']==start and route['start_load']==route['start_clock']==0,'Starting point')
+            stops=[dict(location_ticks=p0,kind='pickup',passenger='current'),
+                   dict(location_ticks=d0,kind='dropoff',passenger='current')] if j==act[0] else []
+            require(route['stops']==stops,'Physical stops')
+            travel=[abs(start-p0),abs(p0-d0)] if j==act[0] else []
+            require([Q(g)*unit for g in route['gammas_minutes']]==travel,'Current route times')
+        rows={}
+        for branch in sol['contingent_future_policy']:
+            key=(branch['origin_ticks'],branch['destination_ticks'])
+            require(key not in rows and branch['action'] in ([1,1,2],[2,1,2]),'OD branch')
+            rows[key]=branch
+        require(len(rows)==len(origins)*len(destinations),'OD coverage')
+        sol=dict(sol,current_assignment=act[0])
     n=len(origins);m=len(destinations);clock=data['forecast_clock']*unit;winner=sol['current_assignment']-1
     require(data['current_clock']==0 and data['tau']==data['forecast_clock'] and n*m==data['request_type_counts']['2'],'Observation times and OD counts')
     require(len(set(origins))==n and len(set(destinations))==m and set(origins).isdisjoint(destinations),'Distinct physical OD pairs')
     require(data['length_ticks_per_km']>0 and len(starts)==2 and data['vehicle_speed_km_per_minute']==[1,1] and data['baseline_costs']==data['initial_loads']==[0,0] and data['previous_stop_ids']==[[],[]],'Initial fleet')
     require(data['load_column_selector']==[1,-1,0,0] and data['time_column_selector']==[0,0,1,0] and data['service_duration']==0 and min(data['seats'])>=1,'Source recurrences and capacity')
+    if explicit:
+        # Ordered pickup/dropoff, zero service time, empty initial vehicles.
+        # Recompute the probability weights exclusively from registered data.
+        vehicles=starts.copy();vehicles[winner]=d0
+        require(all(abs(x-p0)+abs(p0-d0)<clock for x in starts),'Route exceeds observation time')
+        weighted=total=0;wrong=0
+        for i,p in enumerate(origins):
+            for j,dest in enumerate(destinations):
+                row=rows[p,dest]
+                w=freq['base']+(freq['shift']+i*freq['origin_factor']+j*freq['destination_factor'])%freq['modulus']
+                require(w>0,'Positive support')
+                v=row['action'][0]
+                require(type(v) is int,'Vehicle identifier')
+                pick=abs(vehicles[v-1]-p);deliver=abs(p-dest)
+                weighted+=w*((1+a)*pick+2*deliver);total+=w
+                wrong+=int(w!=row['historical_count'])
+        value=Q(weighted,unit*total)
+        ok=not wrong and abs(Q(sol['objective_value'])-value)<=Q(1,10**9)
+        return dict(passed=ok,feasibility_passed=True,objective=float(value),objective_exact=str(value),
+                    observed_od_branches=len(rows),objective_verified=True,optimality_passed=None,
+                    reason=f'Recomputed passenger cost using registered counts; {wrong} historical counts differ')
     require(winner in (0,1) and sol['current_load_after_stops']==sol['future_load_after_pickup_and_delivery']==[1,0],'Two committed stops per selected vehicle')
     require(sol['positive_probability_branches']==n*m and len(sol['future_vehicle_by_origin'])==len(sol['future_pickup_departure_ticks_by_origin'])==len(sol['future_delivery_departure_ticks_by_od'])==n,'Decision dimensions')
     positions=[starts.copy(),starts.copy()]

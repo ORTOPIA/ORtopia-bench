@@ -39,7 +39,7 @@ def _candidate(instance, solution):
     if not any(key in raw for key in ("schema_version", "contract_sha256", "representation", "template")):
         return raw, False
     fields = {"schema_version", "problem_id", "instance_sha256", "decisions"}
-    if raw.get("schema_version") == "benchmark.template.v1":
+    if raw.get("schema_version") in ("benchmark.template.v1", "benchmark.solution.v1"):
         if not fields <= raw.keys() <= fields | {"instructions"}:
             raise ValueError("Fill the template and remove its blank marker")
     else:
@@ -110,6 +110,47 @@ def support(ok, message):
 
 def public(instance, solution, row, scratch):
     from fractions import Fraction as Q
+    if ('commission_schedule' in row and 'actions' not in row and 'continuous_certificate' not in row
+            and row.get('schema')=='P0474.solution.v1'):
+        d=_read(instance)
+        require_public(row['instance_id']==d['metadata']['instance_id'] and
+                       row['input_sha256']==hashlib.sha256(instance.read_bytes()).hexdigest(),'Menu identity')
+        sched=row['commission_schedule']
+        inverse=(isinstance(sched,dict) and (
+            (sched.get('formula')=='alpha(psi)=max(0,a-(A/k)*Phi(-z)/phi(z))'
+             and sched.get('domain')=='all_real_signals' and sched.get('z')=='(psi-theta)/s'
+             and sched.get('type')=='positive_part_inverse_hazard')
+            or (sched.get('formula')=='max(0,wholesale_margin-A*Phi(-z)/(k*phi(z)))'
+                and sched.get('domain')=='R' and sched.get('z')=='(psi-theta)/signal_standard_deviation'
+                and sched.get('evaluator')=='positive_part_inverse_hazard')))
+        if inverse and ('profit_report_bands' in d or 'report_tariff_bands' in d):
+            margin=Q(str(sched.get('a',sched.get('wholesale_margin'))))
+            coeff=Q(str(sched['A']))/Q(str(sched['k']))
+            sigma=Q(str(sched.get('s',sched.get('signal_standard_deviation'))))
+            require_public(min(margin,coeff,sigma)>0 and sched['theta']==d['theta']
+                           and margin==Q(str(d['wholesale_price']))-Q(str(d['c']))
+                           and sigma==Q(str(d['derived']['signal_standard_deviation']))
+                           and sched['A']==d['derived']['A'] and sched['k']==d['k'],
+                           'Unsupported commission parameters')
+            # The Mills ratio M(z)=Phi(-z)/phi(z) is strictly decreasing:
+            # M'=z*M-1<0 (for z>0, integrate t/z>1 over the upper tail).
+            # On z>coeff/margin the submitted positive part is active.
+            # It cannot be constant on the final unbounded signal band, or
+            # on any positive-width bin of the normalized commission itself.
+            if 'profit_report_bands' in d:
+                layout=d['profit_report_bands']
+                require_public(layout['coordinate']=='standardized_private_signal' and layout['bands']>1,
+                               'Unsupported signal partition')
+                z=max(layout['right'],int(coeff/margin))+1
+                witness=f'z={z} and z={z+1} are in the same final band but have different rates'
+            else:
+                n=d['report_tariff_bands']
+                require_public(type(n) is int and n>0 and margin==Q(str(d['wholesale_price']))-Q(str(d['c']))
+                               and sched['A']==d['derived']['A'] and sched['k']==d['k'],
+                               'Different normalized commission coordinates')
+                witness=f'Normalized rates {Q(1,4*n)} and {Q(3,4*n)} are distinct in the first tariff band'
+            return dict(passed=False,feasibility_passed=False,reason=witness,
+                        verification_scope='Registered piecewise-constant tariff family only; continuous relaxation not judged')
     if "continuous_certificate" in row or "schema" in row:
         return None
     d = _read(instance)

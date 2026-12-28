@@ -69,13 +69,32 @@ def mesh_unpack(text,rep,n,l):
 def mesh_check(data,submission):
     try:
         core,rep,bus,arcs,left,right,shift=mesh_axes(data)
-        e,f,pg,qg,p,q=mesh_unpack(submission["mesh_primal"],rep,len(bus),len(arcs))
+        if "decision_values" in submission:
+            values=submission["decision_values"]
+            if ("mesh_primal" in submission or not isinstance(values,dict) or
+                    len(values)!=rep*(4*len(bus)+2*len(arcs))):
+                raise ValueError("Require exactly one complete AC primal")
+            def named(family,labels):
+                prefix=labels[0][0];width=len(labels[0])-1
+                if labels!=[f"{prefix}{j:0{width}d}" for j in range(len(labels))]:
+                    raise ValueError("Cannot flatten nonconsecutive AC mesh labels")
+                def scalar(j):
+                    value=values[f"{family}[{prefix}{j:0{width}d}]"]
+                    if type(value) not in (float,int) or not math.isfinite(value):
+                        raise ValueError("Require finite AC primal coordinates")
+                    return value
+                return np.fromiter((scalar(j) for j in range(rep*len(labels))),dtype=float).reshape(rep,len(labels))
+            e,f,pg,qg,p,q=[named(key,bus if key in ('e','f','pg','qg') else arcs)
+                           for key in ('e','f','pg','qg','p','q')]
+        else:
+            e,f,pg,qg,p,q=mesh_unpack(submission["mesh_primal"],rep,len(bus),len(arcs))
         def col(name,keys):return np.asarray([core[name][key] for key in keys])
         def b(name):return col(name,bus)
         w=e*e+f*f;outp=np.zeros_like(e);outq=np.zeros_like(e)
         maxerr=0.
         def le(z):
             nonlocal maxerr
+            if not np.isfinite(z).all():raise ValueError("Nonfinite AC mesh residual")
             maxerr=max(maxerr,float(np.max(z)))
         def eq(z):le(np.abs(z))
         for i,a in enumerate(arcs):
@@ -94,7 +113,9 @@ def mesh_check(data,submission):
         for pre,values in (("active",pg),("reactive",qg)):
             le(b(pre+"_generation_lower")-values);le(values-b(pre+"_generation_upper"))
         val=float(np.sum(b("generation_cost_quadratic")*pg**2+b("generation_cost_linear")*pg+b("generation_cost_constant"),dtype=np.float64))
-        return dict(passed=bool(maxerr<=1e-5 and abs(submission["objective"]-val)<=1e-5),maximum_violation=maxerr,
+        claims=[submission[key] for key in ('objective','objective_value') if key in submission]
+        valid=math.isfinite(val) and all(type(v) in (float,int) and math.isfinite(v) and abs(v-val)<=1e-5 for v in claims)
+        return dict(passed=bool(maxerr<=1e-5 and valid),maximum_violation=maxerr,
                     objective_recomputed=val,checked_constraints=rep*(8*len(bus)+6*len(arcs)))
     except (KeyError,IndexError,TypeError,ValueError,OverflowError,zlib.error) as exc:return dict(passed=False,errors=[str(exc)])
 

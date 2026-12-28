@@ -62,7 +62,18 @@ def paratransit_check(data,candidate):
             x=np.zeros(size);x[ids]=1;return x
         x=sparse_binary(N,v['staffed_itinerary_indices']);y=np.array([sparse_binary(M,v['outsourced_membership_indices'][s]) for s in sc])
     else:
-        ids=[f'single{i}' for i in range(n)]+[f'pair{i}' for i in range(n-1)];lookup=lambda s,i,r:(f'y_{s}_{i}_r{r}' if dec is not None else f'{s},{i},r{r}');raw=dec if dec is not None else candidate.get('y_ir_omega',{});x=np.array([dec['x_'+i] if dec is not None else candidate['x_i'][i] for i in ids],float);y=np.array([[raw[lookup(s,ids[it],route)] for it,route in zip(b['it'],b['route'])] for s in sc],float)
+        # A complete chain can be named either r0..r(n-1) or r1..rn.
+        # Require all itinerary and scenario membership names in the same
+        # convention. Never infer an offset for a partial or mixed map.
+        one_based=dec is not None and 'x_single0' not in dec and f'x_single{n}' in dec
+        if one_based and len(dec)!=N+len(sc)*M:raise ValueError('Incomplete one-based itinerary map')
+        origin=int(one_based)
+        ids=[f'single{i+origin}' for i in range(n)]+[f'pair{i+origin}' for i in range(n-1)]
+        raw=dec if dec is not None else candidate.get('y_ir_omega',{})
+        def lookup(s,i,r):
+            return f'y_{s}_{i}_r{r+origin}' if dec is not None else f'{s},{i},r{r}'
+        x=np.array([dec['x_'+i] if dec is not None else candidate['x_i'][i] for i in ids],float)
+        y=np.array([[raw[lookup(s,ids[it],route)] for it,route in zip(b['it'],b['route'])] for s in sc],float)
     if not np.isfinite(x).all() or not np.isfinite(y).all():raise ValueError('Non-finite decision')
     coverage=x[:n].copy();coverage[:-1]+=x[n:];coverage[1:]+=x[n:];assigned=y[:,:n];pairs=y[:,n:].reshape(2,n-1,2);out=np.concatenate((assigned,pairs.sum(2)),axis=1);route_out=assigned.copy();route_out[:,:-1]+=pairs[:,:,0];route_out[:,1:]+=pairs[:,:,1];peak=0.;bad={}
     def check(name,val):
@@ -70,9 +81,13 @@ def paratransit_check(data,candidate):
         e=float(np.asarray(val).max(initial=0.));peak=max(e,peak)
         if e>1e-5:bad[name]=e
     for z in (x,y):check('lower_bound',-z);check('upper_bound',z-1);check('integrality',abs(z-np.rint(z)))
-    check('staffing_budget',x.sum()-b['W']);check('route_cover',abs(coverage-1));check('incoming_and_outgoing',-route_out);check('itinerary_activation',out-x[None,:]);obj=float(b['ell']@x+(b['cy']*y).sum());reported=float(candidate.get('objective_value',candidate.get('objective')))
-    if not np.isfinite(reported):raise ValueError('Non-finite objective')
-    check('objective',abs(obj-reported));return dict(passed=peak<=1e-5,method='source_day_ahead_route_coverage_and_two_scenario_activation',variables=N+2*M,constraints=9*n-1,objective_recomputed=obj,max_violation=peak,violations=bad)
+    check('staffing_budget',x.sum()-b['W']);check('route_cover',abs(coverage-1));check('incoming_and_outgoing',-route_out);check('itinerary_activation',out-x[None,:]);obj=float(b['ell']@x+(b['cy']*y).sum())
+    for key in ('objective_value','objective'):
+        if key in candidate:
+            reported=candidate[key]
+            if type(reported) not in (int,float) or not np.isfinite(reported):raise ValueError('Non-finite objective')
+            check('objective',abs(obj-reported))
+    return dict(passed=peak<=1e-5,route_label_origin=(origin if v is None else 0),method='source_day_ahead_route_coverage_and_two_scenario_activation',variables=N+2*M,constraints=9*n-1,objective_recomputed=obj,max_violation=peak,violations=bad)
 
 def solve_paratransit(data,limit=3600,reference=None):
     import os,time,numpy as np,gurobipy as gp

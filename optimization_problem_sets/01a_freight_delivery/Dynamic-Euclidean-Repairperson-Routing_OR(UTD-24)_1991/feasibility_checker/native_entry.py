@@ -121,7 +121,15 @@ def _explicit_routes(problem, candidate):
     routes = w["policy"]
     grid, scale = problem["grid"], problem["precision"]
     m = grid * grid
-    if not isinstance(routes, list) or len(routes) != problem["constraints"] or m != problem["m"]:
+    encoded = type(routes) is str
+    if encoded:
+        from itertools import permutations
+        if not routes.isascii() or not routes.isdigit():
+            raise ValueError("Invalid ASCII dispatch codes")
+        digest = hashlib.sha256(routes.encode("ascii")).hexdigest()
+        if w.get("policy_sha256") != digest:
+            raise ValueError("Incorrect digest for the dispatch digits")
+    if not isinstance(routes, (list,str)) or len(routes) != problem["constraints"] or m != problem["m"]:
         raise ValueError("Expected one route per nonconstant sorted triple")
     def ceiling(z):
         return isqrt(z * scale**2 - 1) + 1 if z else 0
@@ -139,6 +147,11 @@ def _explicit_routes(problem, candidate):
         else:
             count += mult
             route = next(rows)
+            if encoded:
+                choices = sorted(set(permutations((i,j,k))))
+                if int(route) >= len(choices):
+                    raise ValueError(f"Invalid permutation index for {(i,j,k)}")
+                route = list(choices[int(route)])
             if type(route) is not list or len(route)!=3 or any(type(t) is not int for t in route):
                 raise ValueError("Invalid dispatch labels")
             if sorted(route) != [i,j,k]:
@@ -151,8 +164,11 @@ def _explicit_routes(problem, candidate):
     cost = (Fraction(total,3*weight)*Fraction(problem["side"])/(2*grid*scale)
             +2*sum(Fraction(str(t)) for t in problem["service_support"])/len(problem["service_support"])
             +1/Fraction(problem["arrival_rate"]))
-    digest = hashlib.sha256(json.dumps(routes,separators=(",",":")).encode()).hexdigest()
-    verified = w.get("policy_sha256",digest)==digest and candidate.get("value")==float(cost)
+    if not encoded:
+        digest = hashlib.sha256(json.dumps(routes,separators=(",",":")).encode()).hexdigest()
+    submitted = candidate.get("value")
+    verified = (w.get("policy_sha256",digest)==digest and type(submitted) in (int,float,str)
+                and candidate.get("sense","min") == "min" and float(submitted)==float(cost))
     return dict(passed=None if verified else False, feasibility_passed=True, objective_verified=verified,
                 objective_recomputed=float(cost), recomputed_objective_exact=str(cost),
                 optimality_passed=None, verification_scope="All sorted dispatch triples and registered dyadic travel costs",
@@ -211,7 +227,12 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
     try:
         candidate = _candidate(runtime, row, solution)
         witness = candidate.get("witness")
-        if isinstance(witness,dict) and isinstance(witness.get("policy"),list):
+        proof = candidate.get("proof")
+        digits = (isinstance(proof,str) and "Policy digits in lexicographic order of sorted location triples "
+                  "excluding all-equal triples index the lexicographically sorted distinct permutations from zero" in proof)
+        if isinstance(witness,dict) and (isinstance(witness.get("policy"),list) or
+                (isinstance(witness.get("policy"),str) and
+                 (witness.get("encoding")=="sorted_triples_distinct_permutation_digits_v1" or digits))):
             return _explicit_routes(problem, candidate)
         _verify_claims(candidate)
         return _assess(problem, candidate)

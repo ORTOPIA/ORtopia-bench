@@ -112,6 +112,11 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     alignment['verify_fixed'] = verify_fixed
     data = read_json(instance)
     identity = dict(submission_format='legacy', identity_checked=False)
+    if ("mine_population" in data and "schema_version" not in candidate
+            and set(candidate) == {"problem_id", "instance_sha256", "decisions"}):
+        if candidate["problem_id"] != pid or candidate["instance_sha256"] != sha(instance):
+            raise ProtocolError("Wrong problem or instance digest")
+        candidate = dict(candidate, schema_version="benchmark.solution.v1")
     if 'schema_version' in candidate:
         if candidate.get('schema_version') not in ('benchmark.template.v1', 'benchmark.solution.v1') or candidate.get('problem_id') != pid or candidate.get('instance_sha256') != sha(instance):
             raise ProtocolError('Wrong template or input identity')

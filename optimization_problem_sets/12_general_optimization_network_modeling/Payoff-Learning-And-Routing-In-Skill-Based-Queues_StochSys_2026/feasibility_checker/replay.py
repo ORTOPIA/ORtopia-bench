@@ -223,6 +223,9 @@ def read_candidate(path, pid=None):
 
 
 def _replay(pid, module, special, d, arrays, sol):
+    if 'k' in sol and 'observations' not in sol:
+        sol = dict(sol)
+        sol['observations'] = sol.pop('k')
     return special.grade(pid, d, arrays, sol)
 
 

@@ -10,9 +10,17 @@ def check(instance_path,solution_path):
         from itertools import combinations
         n,k=d['N'],d['K']
         r=[F(z,1000) for z in d['revenue_thousandths']]
-        policy=s['policy']
-        chosen=policy['offers_all_periods_zero_based']
-        if policy.get('uses_public_fields')!=['revenue_thousandths','K']:return False
+        if 'offers_all_periods_zero_based' in s and 'policy' not in s:
+            chosen=s['offers_all_periods_zero_based']
+            if any(isinstance(t,list) for t in chosen):
+                if len(chosen)!=d['T'] or not all(line==chosen[0] for line in chosen):
+                    return dict(passed=None,feasibility_passed=None,reason='Expected the same offer every period')
+                chosen=chosen[0]
+            # A literal constant assortment cannot inspect future observations.
+        else:
+            policy=s['policy']
+            chosen=policy['offers_all_periods_zero_based']
+            if policy.get('uses_public_fields')!=['revenue_thousandths','K']:return False
         if not isinstance(chosen,list) or len(chosen)>k or any(type(j)!=int for j in chosen):return False
         S=tuple(sorted(chosen))
         if len(set(S)) != len(S) or any(j < 0 or j >= n for j in S):return False
@@ -27,7 +35,10 @@ def check(instance_path,solution_path):
             lower=pmin*k*lo/(1+k*lo);upper=pmax*k*hi/(1+k*hi)
             certified = pmin > upper and lo*(pmin-lower) > hi*(other-lower)
         if certified:
-            return dict(passed=True, feasibility_passed=True, value=0, optimality_passed=True,
+            if any(s.get(k) not in (None,0) or type(s.get(k)) is bool for k in ('objective','value','objective_value')):
+                return dict(passed=False,feasibility_passed=True,objective_recomputed=0,objective_verified=False,
+                            reason='Reported regret differs from zero')
+            return dict(passed=True, feasibility_passed=True, value=0, objective_recomputed=0, optimality_passed=True,
                         optimality_checked=True, optimality_scope="uniform_dominance")
         claim = any(s.get(key) is not None for key in ("objective", "objective_value", "value"))
         return dict(passed=None if claim else True, feasibility_passed=True,

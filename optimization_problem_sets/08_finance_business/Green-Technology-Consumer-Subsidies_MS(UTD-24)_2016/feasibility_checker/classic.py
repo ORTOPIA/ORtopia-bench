@@ -27,6 +27,12 @@ def check(pid,instance,solution,scratch):
     data=json.loads(raw)
     submitted=json.loads(solution.read_bytes())
     digest=hashlib.sha256(raw).hexdigest()
+    # Older completed forms use the solution label. Only accept that
+    # alias for an unambiguous, fully bound decision envelope.
+    if submitted.get('schema_version')=='benchmark.solution.v1':
+        if set(submitted)!={'schema_version','problem_id','instance_sha256','decisions'}:
+            return dict(passed=False,reason='Unexpected solution envelope fields')
+        submitted=dict(submitted,schema_version='benchmark.template.v1')
     if submitted.get('schema_version')=='benchmark.template.v1':
         if submitted.get('instance_sha256')!=digest or submitted.get('problem_id')!=pid or not isinstance(submitted.get('decisions'),dict):
             return dict(passed=False,reason='Invalid identity or decisions')
@@ -44,6 +50,40 @@ def check(pid,instance,solution,scratch):
         return dict(passed=False,reason="Wrong case identifier")
     sys.path.insert(0, str(HERE / "archive"))
     import publication_check
+    if ('actions' in submitted and isinstance(submitted['actions'],dict)
+            and set(submitted['actions'])=={'r','p','q'} and 'cohort_sales' not in submitted
+            and 'supplier_certificate' in submitted):
+        # For a posted price p the supplier's first-order equations
+        # uniquely determine the two other quantities in the interior
+        # support regime. Accept exact binary64 presentations only.
+        a=submitted['actions']
+        if any(type(t) not in (int,float) for t in a.values()):
+            raise ValueError("Numeric first-stage actions required")
+        p=Fraction(str(a["p"]))
+        c,g,d,b,h=(Fraction(str(x)) for x in
+                   (data['c'],data['Gamma'],data['y']['d_bar'],data['y']['elasticity'],data['epsilon']['halfwidth']))
+        if not (c>0 and p>c and b>0 and 0<h<b*c and data['v']==data['u']==0
+                and data['y']['family']=='linear' and data['epsilon']['family']=='uniform'):
+            raise ValueError("Supplier proof does not apply")
+        sales=b*(p-c)
+        quantity=sales+h*(1-c/p)**2
+        subsidy=(2*sales-(d-b*c)+h*(c/p)**2)/b
+        if not (float(quantity)==a["q"] and float(subsidy)==a["r"] and d-b*(p-subsidy)-h>0):
+            raise ValueError("Could not certify the supplier response at the submitted price")
+        if subsidy<0 or sales<g:
+            return dict(passed=False,feasibility_passed=False,reason="Subsidy or adoption constraint")
+        if 'consumer_groups' in data:
+            # Paired group densities are complementary. Their exact mixture
+            # is uniform, hence the same interior optimum applies.
+            aggregate=publication_check.cohort_sales_formula(data,a)
+            if abs(float(aggregate.mean())-float(sales))>1e-10:
+                raise ValueError("Cohort mixture inconsistent")
+        exact=subsidy*sales
+        valid=(submitted.get('expected_sales')==float(sales) and
+               submitted.get('objective',submitted.get('objective_value'))==float(exact))
+        return dict(passed=valid,feasibility_passed=True,objective_verified=valid,optimality_checked=False,
+                    objective_exact=str(exact),objective_recomputed=float(exact),
+                    verification_scope="Common supplier response, adoption and expenditure")
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
         small=case=='small_01'

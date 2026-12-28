@@ -157,6 +157,16 @@ def registered_score(instance, reference, report, recheck=None, *, loaded=None):
         raise ValueError("objective_sense_mismatch")
     direction = sense or direction
     scope = data.get("scope") or ref.get("objective_scope") or ref.get("scope")
+    # For P0458 a trajectory reward and an expected policy reward are
+    # different quantities. Both expectations must be verified together.
+    if (report.get("problem_id") == "P0458" and
+            report.get("objective_scope") == "unconditional_online_policy"):
+        target = exact_scalar(report.get("reference_policy_exact"))
+        if (report.get("policy_verified") is not True or report.get("passed") is not True
+                or report.get("nonanticipativity_passed") is not True or target is None
+                or direction != "max" or data.get("type") != "reference"):
+            raise ValueError("unverified_policy_expectation")
+        return target, "reference", direction, report["objective_scope"]
     candidate_scope = report.get("objective_scope") or report.get("scope")
     if report.get("requires_explicit_objective_scope") is True and (not scope or not candidate_scope):
         raise ValueError("objective_scope_mismatch")
@@ -446,6 +456,8 @@ def compare(instance, reference, report, recheck=None):
         return dict(score, gap_reason=reason)
 
     if source == "reference":
+        if scope == "unconditional_online_policy":
+            score.update(reference_scope=scope, gap_kind="expected_reward")
         score["reference_value"] = scalar_json(target)
         if meta and meta.get("type") == "reference":
             score["reference_passed"] = meets_reference(value, target, direction)
@@ -494,6 +506,8 @@ def main():
                         help="Existing answer to check, or a NEW output path with --solver")
     parser.add_argument("--solver", type=Path,
                         help="Replay a trusted Python file accepting INSTANCE_JSON OUTPUT_JSON. No sandbox.")
+    parser.add_argument("--policy-solver", type=Path,
+                        help="Replay a trusted P0458 policy against a saved answer. No sandbox.")
     parser.add_argument("--timeout", type=int, help="Optional time limit in seconds per subprocess")
     parser.add_argument("--strict", action="store_true", help="Require a registered instance")
     for option in ("empirical-dir", "oracle-file", "official-dir"):
@@ -512,6 +526,11 @@ def main():
         parser.error("Unknown problem ID")
     if args.timeout is not None and args.timeout < 1:
         parser.error("--timeout must be positive")
+    online = args.problem == "P0458" and args.tier in ("small", "medium")
+    if args.policy_solver and (not online or args.solver):
+        parser.error("--policy-solver requires a saved P0458 small/medium solution without --solver")
+    if online and (args.solver or args.policy_solver) and args.timeout is None:
+        args.timeout = 3600
     folder = ROOT / index[args.problem]
     cases = folder / "data_instances" / args.tier
     if not cases.is_dir() or args.case not in {p.name for p in cases.iterdir() if p.is_dir()}:
@@ -535,6 +554,9 @@ def main():
             return check(checker, instance, path, args.timeout, options)
         # A registered reference has its own names and must not inherit candidate rules.
         candidate_options = list(options)
+        if online and (args.solver or args.policy_solver):
+            candidate_options.extend(("--policy-solver", str((args.solver or args.policy_solver).resolve()),
+                                      "--policy-timeout", str(args.timeout)))
         if args.name_map is not None:
             candidate_options.extend(("--name-map", str(args.name_map.resolve())))
         if args.strict_names:
@@ -542,6 +564,8 @@ def main():
         if args.verify_fixed:
             candidate_options.append("--verify-fixed")
         report = check(checker, instance, args.solution, args.timeout, candidate_options)
+        if online and report.get("policy_solver_sha256"):
+            result["policy_replayed"] = True
         score = compare(instance, reference, report, verify)
         if score.get("optimality_source") is not None:
             report.update(optimality_passed=score["optimality_passed"], optimality_checked=True,

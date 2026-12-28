@@ -113,8 +113,17 @@ def cloud_named(b,ix,nv,vals):
         a[ix['z1'][i]]=[[vals[f'z1_{d}_{l}_{tt}'] for tt in t] for l in loc];a[ix['w1'][i]]=[vals[f'w1_{d}_{s}'] for s in sup]
     for k,ids in [('x',loc),('rho2',loc),('sigma2',sup)]:a[ix[k]]=[vals[f'{k}_{j}'] for j in ids]
     a[ix['delta2']]=vals[f'delta2_{p}_{t[1]}'];a[ix['eta']]=vals['cvar_eta'];a[ix['q']]=[vals[f'q_{s}'] for s in b['om']];a[ix['excess']]=[vals[f'cvar_excess_{s}'] for s in b['om']]
+    compact=(not b['orders'] and len(vals)==nv and f"z2_{b['om'][0]}_{b['om'][0]}_0_{loc[0]}_{t[1]}" not in vals)
     for k,o in enumerate(b['omega']):
-        om=b['om'][o];d=b['orders'][k] if b['orders'] else om+'_'+str(b['nth'][k]);a[ix['z2'][k]]=[vals[f'z2_{om}_{d}_{l}_{t[1]}'] for l in loc];a[ix['w2'][k]]=[vals[f'w2_{om}_{d}_{ss}'] for ss in sup]
+        om=b['om'][o]
+        if compact:
+            # Within each scenario the sample generator numbers its
+            # own orders up0/up1, flat0/flat1, down0.
+            category=('up','flat','down')[o%3]
+            if om!=category+str(o):raise ValueError('Unrecognized grouped order family')
+            d=category+str(b['nth'][k])
+        else:d=b['orders'][k] if b['orders'] else om+'_'+str(b['nth'][k])
+        a[ix['z2'][k]]=[vals[f'z2_{om}_{d}_{l}_{t[1]}'] for l in loc];a[ix['w2'][k]]=[vals[f'w2_{om}_{d}_{ss}'] for ss in sup]
     return a
 
 def cloud_check(data,solution):
@@ -131,8 +140,8 @@ def cloud_check(data,solution):
             v=np.asarray(f[key]);
             if v.shape!=(d,) or not np.isin(v,[-1,0,1]).all():raise ValueError('Invalid recourse '+key)
             idx=np.flatnonzero(v>=0);a[ix[k][idx,v[idx].astype(int)]]=1
-    obj=float(solution.get('objective_value',solution.get('objective')))
-    if not np.isfinite(a).all() or not math.isfinite(obj):raise ValueError('Nonfinite cloud decisions or objective')
+    claims=[solution[key] for key in ('objective','objective_value') if key in solution]
+    if not np.isfinite(a).all() or not all(type(v) in (float,int) and math.isfinite(v) for v in claims):raise ValueError('Nonfinite cloud decisions or objective')
     z,w,x,r,s,dt,eta,Z,W,q,e=(a[ix[k]] for k in ('z1','w1','x','rho2','sigma2','delta2','eta','z2','w2','q','excess'));bad={};peak=0
     def chk(group,error,eq=False):
         nonlocal peak
@@ -140,7 +149,10 @@ def cloud_check(data,solution):
         if v>1.e-5:bad[group]=v
     chk('nonnegative_first',-a[:ix['eta']]);chk('nonnegative_recourse',-a[int(ix['eta'])+1:]);chk('build_integer',x-np.rint(x),True)
     for name,V in [('first_placement',z),('first_supplier',w),('second_placement',Z),('second_supplier',W)]:chk(name+'_upper',V-1);chk(name+'_integer',V-np.rint(V),True)
-    serve=z.sum((1,2));chk('first_assignment',serve-1);chk('first_supplier',serve-w.sum(1),True);chk('early_total',z[:,:,0].sum()-b['thru'][0]);chk('late_residual',dt+z[:,:,1].sum()-b['thru'][1],True);chk('early_location',z[:,:,0].sum(0)-b['rho']);chk('residual_location',r-b['rho']-x+z.sum((0,2)),True);chk('building_limit',x+b['rho']-b['cap']);chk('residual_supply',s-b['sigma']+w.sum(0),True);placed=Z.sum(1);chk('second_order',placed-1);chk('supplier_link',placed-W.sum(1),True);group=lambda V:np.add.reduceat(V,b['start'],axis=0);load=group(Z);chk('throughput',load.sum(1)-dt);chk('scenario_location',load-r);chk('scenario_supplier',group(W)-s);qc=group(b['c']*placed+b['u']*(1-placed)+(W*b['h']).sum(1));chk('scenario_cost',q-qc,True);chk('tail_shortfall',q-eta-e);computed=float((z*b['c1'][:,None,:]).sum()+b['u1']@(1-serve)+(w*b['h1']).sum()+x@b['build']+eta+e.sum()/((1-b['alpha'])*n));chk('objective',obj-computed,True);return dict(passed=not bad,method='cloud_order_placement_shared_capacity_scenario_cost_and_CVaR_equations',variables=nv,constraints=14+2*d+7*n,max_violation=peak,violations=bad,objective_recomputed=computed)
+    serve=z.sum((1,2));chk('first_assignment',serve-1);chk('first_supplier',serve-w.sum(1),True);chk('early_total',z[:,:,0].sum()-b['thru'][0]);chk('late_residual',dt+z[:,:,1].sum()-b['thru'][1],True);chk('early_location',z[:,:,0].sum(0)-b['rho']);chk('residual_location',r-b['rho']-x+z.sum((0,2)),True);chk('building_limit',x+b['rho']-b['cap']);chk('residual_supply',s-b['sigma']+w.sum(0),True);placed=Z.sum(1);chk('second_order',placed-1);chk('supplier_link',placed-W.sum(1),True);group=lambda V:np.add.reduceat(V,b['start'],axis=0);load=group(Z);chk('throughput',load.sum(1)-dt);chk('scenario_location',load-r);chk('scenario_supplier',group(W)-s);qc=group(b['c']*placed+b['u']*(1-placed)+(W*b['h']).sum(1));chk('scenario_cost',q-qc,True);chk('tail_shortfall',q-eta-e);computed=float((z*b['c1'][:,None,:]).sum()+b['u1']@(1-serve)+(w*b['h1']).sum()+x@b['build']+eta+e.sum()/((1-b['alpha'])*n))
+    constraint_peak=peak
+    for obj in claims:chk('objective',obj-computed,True)
+    return dict(passed=not bad,max_constraint_violation=constraint_peak,constraint_tolerance=1.e-5,method='cloud_order_placement_shared_capacity_scenario_cost_and_CVaR_equations',variables=nv,constraints=14+2*d+7*n,max_violation=peak,violations=bad,objective_recomputed=computed)
 
 def solve_cloud(data,limit=3600):
     import time,os,numpy as np,gurobipy as gp

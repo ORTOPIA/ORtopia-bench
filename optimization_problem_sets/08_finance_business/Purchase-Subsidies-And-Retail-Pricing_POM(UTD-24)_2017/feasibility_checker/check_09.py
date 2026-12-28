@@ -20,7 +20,21 @@ def original_check(data,result,source_path=None):
         L,H,c,b,A,B=(float(P[k]) for k in ('L','H','c','b','A','B'))
         x=decisions(result)
         names=('r_P','p','q','h','z','k','U','theta','m','s_FP','b_FP','phi')
-        require(set(x)==set(names),'Exactly all 12 decision coordinates are required')
+        if set(x)=={'r_P','p','q'}:
+            # The original controls determine the entire response graph.
+            # Never replace p or q by the predicted response: the rows below
+            # check their submitted values against that response.
+            from math import sqrt
+            r,p,q=(number(x[t]) for t in ('r_P','p','q'))
+            h=c-r
+            U=A-B*p
+            require(p>0 and U>0 and h>=0,'Outside the finite price response domain')
+            z=(A+sqrt(A*A+8*B*A*h))/(4*B)
+            m=min(q,U)
+            sales=m-m*m/(2*U)
+            x=dict(x,h=h,z=z,k=max(z,L),U=U,theta=h/p,m=m,
+                   s_FP=sales,b_FP=r*q,phi=p*sales-h*q)
+        require(set(x)==set(names),'Expected r_P, p and q alone or the full 12-coordinate graph')
         x={k:number(x[k]) for k in names}
         r,p,q,h,z,k,U,theta,m,S,E,Phi=(x[k] for k in names)
         rows=Rows()

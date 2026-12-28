@@ -296,7 +296,32 @@ def hydrogen_named(p,ix,nv,vals):
 def hydrogen_check(data,sol,tol=1.e-5):
     if data['hydrogen_network'].get('grid'):return star_check(data,sol,tol)
     import numpy as np
-    p=hydrogen_arrays(data);n,d,w,mu,op,tr=p;ix,nv=hydrogen_layout(n);m=sol.get('hydrogen_decisions');arr={k:np.asarray(m[k],dtype=float) for k in ix} if m is not None else hydrogen_named(p,ix,nv,sol.get('decision_values',sol.get('variables')))
+    p=hydrogen_arrays(data);n,d,w,mu,op,tr=p;ix,nv=hydrogen_layout(n);m=sol.get('hydrogen_decisions')
+    named=sol.get('decision_values',sol.get('variables'))
+    if m is None and isinstance(named,dict) and len(named)<nv:
+        # D_i=sum_j w_ij*kappa_ij. Every absent kappa is in [0,1].
+        # Widen the interval by each domain tolerance before certifying
+        # impossibility, without inserting any missing trip decisions.
+        for i in range(n):
+            key=f'D_i{i}'
+            if key not in named:continue
+            lo=hi=0.
+            for j in range(n):
+                label=f'kappa_Ti{i}_i{j}_rTi{i}_i{j}'
+                if label in named:
+                    val=named[label]
+                    if type(val) not in (float,int) or not np.isfinite(val):raise ValueError('Invalid fraction')
+                    lo+=w[i,j]*val;hi+=w[i,j]*val
+                else:
+                    lo-=w[i,j]*tol;hi+=w[i,j]*(1+tol)
+            supplied=named[key]
+            if type(supplied) not in (float,int) or not np.isfinite(supplied):raise ValueError('Invalid hydrogen demand')
+            gap=max(lo-supplied,supplied-hi)
+            if np.isfinite((gap,lo,hi)).all() and gap>tol:
+                return dict(passed=False,partial_infeasibility=True,method='hydrogen demand interval',
+                            site=i,lower=float(lo),upper=float(hi),supplied=supplied,
+                            minimum_violation=float(gap),constraint_tolerance=tol)
+    arr={k:np.asarray(m[k],dtype=float) for k in ix} if m is not None else hydrogen_named(p,ix,nv,sol.get('decision_values',sol.get('variables')))
     if any(a.shape!=ix[k].shape or not np.isfinite(a).all() for k,a in arr.items()):raise ValueError('Invalid network decision shape or nonfinite value')
     x,q,y,D,uc,v,a,b,phi,delta,eps,z,pc,ph,pi,theta,ul,pl,f,wr,w0,kap,lam,u,psi=(arr[k] for k in ('x','q','y','D','uc','v','alpha','beta','phi','delta','epsilon','z','pc','ph','pi_node','theta','uline','pline','f','wr','w0','kappa','lam','pi','psi'));I=np.arange(n);J=(I+1)%n;off=~np.eye(n,dtype=bool);M=2+d.max();rows=0;rep={}
     def add(key,*items):

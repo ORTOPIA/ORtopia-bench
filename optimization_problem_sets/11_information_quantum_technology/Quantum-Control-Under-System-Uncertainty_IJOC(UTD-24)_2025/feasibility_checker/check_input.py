@@ -231,6 +231,21 @@ def measured_objective(report):
 def separate_verdict(report, packet, direction, pid):
     category = report.get("category") or report.get("state")
     accepted = report["passed"]
+    # A dedicated numerical check may reject only the supplied score.
+    numeric = report.get("details")
+    if (accepted is False and report.get("check_completed") is True and isinstance(numeric,dict)
+            and type(numeric.get("feasibility_passed")) is bool and "constraint_tolerance" in numeric
+            and type(numeric.get("objective_verified")) is bool):
+        v, tol = numeric.get("max_violation"), numeric["constraint_tolerance"]
+        if (type(v) in (int,float) and type(tol) in (int,float) and math.isfinite(v)
+                and math.isfinite(tol) and v>=0 and tol>=0 and (v<=tol)==numeric["feasibility_passed"]):
+            if v>tol:
+                category = "constraint_violation"
+                report.update(category=category, feasibility_passed=False, format_passed=True,
+                              reason=f"Decision residual {v} exceeds tolerance {tol}")
+            elif not numeric["objective_verified"]:
+                report.update(category="claim_rejected", feasibility_passed=True, objective_verified=False,
+                              reason="Reported cost disagrees with replay of the submitted decisions")
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

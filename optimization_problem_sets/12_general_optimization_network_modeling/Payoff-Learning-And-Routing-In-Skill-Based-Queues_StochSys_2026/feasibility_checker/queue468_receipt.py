@@ -15,7 +15,7 @@ def vec(z,key,n):
     if sys.byteorder!='little':out.byteswap()
     return out
 
-def math_bounds(d,folder,p):
+def math_bounds(d,folder,p,*,details=True):
     n=d['classes'];h=d['measurement_time'];D=d['payoff_denominator'];g=p['seed'];k=p['observations'];training=p['pilot'];bits=p['bin_bits'];tau=p['dual_price'];z=1<<(24-bits)
     require(n%6==0 and 0<=g<=2**30 and 0<=tau<D and 1<=bits<=12 and 1<=k and 8*k<=training<h and D==2**24 and d['servers']==2 and d['start']=='empty')
     with ZipFile(folder/'data.npz') as f:w,x,y=(vec(f,key,n) for key in ['arrivals','unknown_line_0','unknown_line_1'])
@@ -46,6 +46,9 @@ def math_bounds(d,folder,p):
     pilot=F(pil,2*D);lr=clair-regret;lower=max(0,((h-training)*lr+training*pilot-debt)/h)
     upper=(globaldual+(mu[0]-eps)*tau)/D
     require(lower<=upper and clair<=upper)
+    # A rational diagnostic can exceed Python's decimal string limit.
+    # Numeric grading needs only the two exactly verified bounds.
+    if not details:return F(lower),F(upper),{}
     return F(lower),F(upper),dict(finite_measurement_time=h,verified_independent_classes=n,competing_service_lines=2*n,
         pilot_duration=training,required_completed_observations_per_line=k,public_pairing_seed=g,gap_bins=2**bits,policy_expected_pilot_rate=str(pilot),
         feasible_post_pilot_assignment_lower=str(lr),expected_total_unfinished_upper=str(debt),limiting_achievable_rate=str(clair),limiting_global_upper=str(upper),

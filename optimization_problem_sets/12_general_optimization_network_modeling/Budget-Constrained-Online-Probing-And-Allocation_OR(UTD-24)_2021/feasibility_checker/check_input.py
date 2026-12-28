@@ -289,6 +289,10 @@ def separate_verdict(report, packet, direction, pid):
                     continue
                 if key == "objective_value" and packet[key] is None and pid == "P0523":
                     continue
+                # The legacy scalar describes the realized trajectory, checked
+                # separately in classic.py. It is not a claim about expectation.
+                if report.get("policy_verified") and key in ("objective_value","objective"):
+                    continue
                 val = _number(packet[key])
                 if val is None or not _consistent(val, score):
                     report.update(passed=False, objective_verified=False,
@@ -484,6 +488,14 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
     result = route_check(pid,route,tier,instance,solution,scratch,info,packet,array_hash)
     if not isinstance(result,dict) or "passed" not in result or type(result["passed"]) not in (bool,type(None)):
         return incomplete("No mathematical verdict returned", "check_error")
+    if isinstance(result,dict) and tier in ("small","medium") and result.pop("path_only",False):
+        import online_policy
+        import subprocess
+        try:
+            result=online_policy.audit(result,instance,packet,tier,args.policy_solver,args.policy_timeout)
+        except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError) as exc:
+            result.update(passed=None,category="policy_replay_incomplete",check_completed=False,
+                          reason=f"Online check incomplete: {type(exc).__name__}: {str(exc)[:320]}")
     if state["strict"] and result.get("official_replay") is False:
         result["feasibility_passed"]=result.get("passed")
         result.update(passed=None,category="not_official",reason="The public certificate cannot replace the registered scoring protocol.")
@@ -514,10 +526,17 @@ def main(root, pid, cases, registered, route):
     p.add_argument("--oracle-file",type=Path,help="Private NPZ with SHA-256 bound by this generated instance")
     p.add_argument("--certificate-file",type=Path,help="Original full submission for an abbreviated archive decision, when supported")
     p.add_argument("--instance-file","--instance",type=Path,help="Input JSON. Defaults to the published large instance.")
+    p.add_argument("--policy-solver",type=Path,
+                   help="Explicitly replay a trusted P0458 solver for online checks. No sandbox.")
+    p.add_argument("--policy-timeout",type=int,default=3600,help="Seconds per trusted policy replay")
     p.add_argument("--solution",type=Path,help="Submitted decisions (JSON)")
     p.add_argument("--output",type=Path,help="New JSON report file")
     p.add_argument("--inspect-input", action="store_true", help="Check input identity and bound arrays only. Does not issue a feasibility verdict.")
     args=p.parse_args()
+    if args.policy_solver:
+        args.policy_solver=args.policy_solver.resolve()
+    if args.policy_timeout<1:
+        p.error("--policy-timeout must be positive")
     if not args.solution and not args.inspect_input:
         p.error("--solution is required for a feasibility check")
     if args.inspect_input and args.solution:

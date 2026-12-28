@@ -255,6 +255,21 @@ def separate_verdict(report, packet, direction, pid):
                     report.update(category=category, feasibility_passed=False, format_passed=True,
                                   reason=f"{item.get('name', item['kind'])}: violation {amount} exceeds tolerance {tol}")
                     break
+    # A malformed payload or score mismatch alone has no feasibility implication.
+    if accepted is False and report.get("check_completed") is True:
+        replay = report.get("details")
+        if isinstance(replay, dict) and replay.get("passed") is False and not replay.get("error"):
+            violation = None
+            rows = replay.get("violations")
+            if isinstance(rows, dict) and replay.get("method")=='Every submitted original hydraulic coordinate, including its actual PWL weights and pressures, checked in district blocks on the common tank and pump trajectory.':
+                for name, residual in rows.items():
+                    if (name.startswith(("1", "2", "N")) and type(residual) in (int,float)
+                            and math.isfinite(residual) and residual>1e-5):
+                        violation = f"{name}: residual {residual} exceeds tolerance 1e-5"
+                        break
+            if violation:
+                category = "constraint_violation"
+                report.update(category=category, feasibility_passed=False, reason=violation)
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

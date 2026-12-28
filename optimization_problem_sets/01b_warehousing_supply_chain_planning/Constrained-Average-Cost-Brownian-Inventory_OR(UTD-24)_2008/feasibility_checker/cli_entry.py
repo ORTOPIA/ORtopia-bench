@@ -177,7 +177,11 @@ def support(ok, message):
 
 
 def public(instance, solution, row, scratch):
-    if "variables" not in row or "reference_evaluation" in row:
+    e = row.get("reference_evaluation")
+    if "variables" not in row or ("reference_evaluation" in row and not (
+            isinstance(e,dict) and set(e)=={"model_scope","original_policy_cost_interval"}
+            and e["model_scope"]=="finite_grid"
+            and set(row) <= {"instance_id","variables","reference_evaluation","objective_value"})):
         return None
     from grid_check import original
     d, v = _read(instance), row["variables"]
@@ -198,5 +202,24 @@ def public(instance, solution, row, scratch):
     if row.get("objective_value") is not None:
         require_public(type(row["objective_value"]) in (int,Decimal) and
                        math.isclose(value,float(row["objective_value"]),rel_tol=1e-11,abs_tol=1e-11),"Incorrect band cost")
+    if e is not None:
+        n = d["grid"]["levels"]
+        step = M-q-(S-Q)
+        i, j = q*n/u, (S-Q)*n/delta
+        k = (Q-q)*(n-1)/step if step else F(0)
+        require_public(all(x.denominator==1 for x in (i,j,k)) and 1<=i<=n and 1<=j<=n
+                       and 0<=k<n and Q==q+step*k/(n-1), "Band is outside the declared finite grid")
+        bounds = e["original_policy_cost_interval"]
+        require_public(type(bounds) is dict and set(bounds)=={"lower","upper"} and
+                       all(type(x) in (int,Decimal) for x in bounds.values()), "Invalid cost interval")
+        # Certify enclosure, not just agreement with the rounded midpoint.
+        lower, upper = bounds["lower"], bounds["upper"]
+        if exact is not None:
+            enclosed = F(lower) <= F(exact) <= F(upper)
+        else:
+            enclosed = original.iv.mpf(str(lower)).b <= interval.a and interval.b <= original.iv.mpf(str(upper)).a
+        if not enclosed:
+            return dict(passed=False,feasible=True,objective_verified=False,objective_value=value,
+                        reason="Claimed interval does not enclose the independent policy cost")
     return dict(passed=True,feasible=True,objective_value=value,
                 verification_scope="Band feasibility and independent boundary-value cost, without an optimality claim")

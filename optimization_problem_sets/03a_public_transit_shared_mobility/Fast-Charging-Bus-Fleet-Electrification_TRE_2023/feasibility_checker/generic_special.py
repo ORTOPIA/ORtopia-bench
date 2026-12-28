@@ -64,12 +64,33 @@ def _audit(ctx, model, values, objective):
     import gurobipy as gp
     model.update()
     names = [v.VarName for v in model.getVars()]
+    # Old route tables omit unavailable equipment fixed by equal bounds,
+    # and the raw plug deficit uniquely fixed by a linear identity.
+    derived=[]
+    if set(values).issubset(names) and not ctx.get('strict_names') and not ctx.get('name_map'):
+        for variable in model.getVars():
+            if variable.VarName not in values and variable.LB==variable.UB:
+                values[variable.VarName]=variable.LB;derived.append(variable.VarName)
+        for variable in model.getVars():
+            name=variable.VarName
+            if name in values or not name.startswith('plug_deficit_'):continue
+            column=model.getCol(variable)
+            if column.size()!=1:continue
+            row=column.getConstr(0)
+            if row.Sense!='=':continue
+            expr=model.getRow(row)
+            terms=[(expr.getVar(j).VarName,expr.getCoeff(j)) for j in range(expr.size())
+                   if expr.getVar(j).VarName!=name]
+            if all(label in values for label,_ in terms):
+                values[name]=(row.RHS-sum(values[label]*coeff for label,coeff in terms))/column.getCoeff(0)
+                derived.append(name)
     aligned = align_variable_values(ctx, names, values, 'multi_case.decisions')
     # The subsequent physical-period audit reads these exact canonical names.
     values.clear()
     values.update(aligned)
     checker = _get(ctx, 'load_module')(Path(_get(ctx, 'solver_path')).parent / 'constraint_validation.py', '_multi_current_validation')
     report = checker.audit_gurobi_model(model, values=values)
+    if derived:report['values_implied_by_bounds_or_identity']=derived
     def linear(expr):
         return expr.getConstant() + sum(expr.getCoeff(i) * values[expr.getVar(i).VarName] for i in range(expr.size()))
     expr = model.getObjective()
@@ -79,6 +100,63 @@ def _audit(ctx, model, values, objective):
     report['passed'] = bool(report['passed'] and math.isfinite(actual) and error <= 1e-5)
     return report
 
+
+def _charging_routes(data,branch):
+    # In this representation a route explicitly identifies its scenario
+    # and its exact set of charging stops. Expand these as indicator
+    # coordinates, including the mandatory/optional subset layout.
+    import charging_options
+    if (data.get('charging_option_layout')!='mandatory-stop-subsets-v1'
+            or set(branch)-{'budget_index','objective','capital_cost','operating_cost','routes',
+                            'nc_jc','np_jc','ns_j','beta_t','gamma_tj','y_bc'}):
+        raise ValueError('Unsupported budget route representation')
+    cfg=data['charging_options'];expanded=charging_options.options_input(data)
+    out={}
+    def put(key,value):
+        if key in out:raise ValueError('Duplicate charging coordinate')
+        out[key]=value
+    for family,name in [('ns_j','ns'),('beta_t','beta')]:
+        for key,val in branch[family].items():put(f'{name}_{key}',val)
+    for family,name in [('gamma_tj','gamma'),('nc_jc','ncjc'),('np_jc','npjc'),('y_bc','ybc')]:
+        for key,values in branch[family].items():
+            for suffix,val in values.items():put(f'{name}_{key}_{suffix}',val)
+    for route in branch['routes']:
+        if set(route)!={'route_id','y_r','Z_r','n_brbc','nv_rb','scenarios','nc_ct','nc_b','nc_jrc',
+                        'y_rb','y_rbc','xi_jrc','xi_jrbc','y_jrbc','eta_jrc1','eta_jrc2'}:
+            raise ValueError('Unexpected route item')
+        r=route['route_id'];put(f'yr_{r}',route['y_r']);put(f'Z_{r}',route['Z_r'])
+        for field,name in [('nv_rb','nv'),('y_rb','yrb')]:
+            for bus,val in route[field].items():put(f'{name}_{r}_{bus}',val)
+        for field,name in [('n_brbc','n'),('y_rbc','yrbc')]:
+            for bus,values in route[field].items():
+                if set(values)!={'1'}:raise ValueError('Non-unique charger index')
+                put(f'{name}_{r}_{bus}_1',values['1'])
+        for field,name in [('nc_ct','ncct'),('nc_b','ncb'),('nc_jrc','ncjrc'),
+                           ('xi_jrc','xi'),('eta_jrc1','eta1'),('eta_jrc2','eta2')]:
+            for site,val in route[field].items():put(f'{name}_{site}_{r}_1',val)
+        for field,name in [('xi_jrbc','xib'),('y_jrbc','yjrbc')]:
+            for site,values in route[field].items():
+                for bus,val in values.items():put(f'{name}_{site}_{r}_{bus}_1',val)
+        if set(route['scenarios'])!={bus for bus,q in route['y_rb'].items() if q==1}:
+            raise ValueError('Scenario choices differ from active bus types')
+        for bus in route['y_rb']:
+            source=expanded['feasible_charging_scenarios'][f'route_{r}']['bus_'+bus]['charger_1']
+            chosen=route['scenarios'].get(bus);selected=set()
+            if chosen is not None:
+                sid=chosen['scenario_id'];stops=chosen['required_charging_stops']
+                if type(sid) is not int or sid<1 or len(stops)!=len(set(stops)):raise ValueError('Charging subset')
+                if (r,bus,1)==(cfg['route'],cfg['bus'],cfg['charger']):
+                    if sid>1<<len(cfg['optional']):raise ValueError('Scenario code')
+                    selected={1}|{i+2 for i in range(len(cfg['optional'])) if (sid-1)&(1<<i)}
+                else:selected={sid}
+                actual={row['scenario_id'] for row in source}
+                implied={j for row in source if row['scenario_id'] in selected for j in row['required_charging_stops']}
+                if not selected<=actual or implied!=set(stops):raise ValueError('Scenario/stop disagreement')
+            for row in source:
+                sid=row['scenario_id'];active=int(sid in selected)
+                put(f'ysrbc_{r}_{bus}_1_{sid}',active)
+                for j in row['required_charging_stops']:put(f'ysjrbc_{j}_{r}_{bus}_1_{sid}',active)
+    return dict(branch,decisions=out,objective_value=branch['objective'])
 
 def _budget(ctx, data, result):
     module = _get(ctx, 'load_module')(_get(ctx, 'solver_path'), '_multi_budget_solver')
@@ -92,6 +170,26 @@ def _budget(ctx, data, result):
     checks = []
     for i in range(len(data['cost_limits'])):
         branch = lookup[i]
+        if 'decisions' not in branch and 'routes' in branch:
+            branch=_charging_routes(data,branch)
+        if 'decisions' not in branch and 'n_brbc' in branch:
+            # Split submission by variable family and comma-separated index.
+            # The full registered model and the original budget rows are
+            # still checked, including completeness of all coordinates.
+            prefix={'n_brbc':'n','y_rbc':'yrbc','y_rb':'yrb','y_bc':'ybc','y_r':'yr',
+                    'nv_rb':'nv','Z_r':'Z','y_rbc_s':'ysrbc','y_jrbc_s':'ysjrbc','y_jrbc':'yjrbc',
+                    'nc_jrc_b':'ncb','nc_jrc_ct':'ncct','xi_jrc':'xi','xi_jrbc':'xib',
+                    'eta_jrc1':'eta1','eta_jrc2':'eta2','nc_jrc':'ncjrc','nc_jc':'ncjc',
+                    'np_jc':'npjc','ns_j':'ns','beta_t':'beta','gamma_tj':'gamma','alpha_jc':'alpha'}
+            flat={}
+            for key,mapping in branch.items():
+                if key in ('budget_index','objective','capital_cost','operational_cost'):continue
+                if key not in prefix or not isinstance(mapping,dict):raise ValueError('Unknown budget branch field')
+                for idx,value in mapping.items():
+                    name=prefix[key]+'_'+idx.replace(',','_')
+                    if name in flat:raise ValueError('Duplicate budget coordinate')
+                    flat[name]=value
+            branch=dict(branch,decisions=flat,objective_value=branch['objective'])
         if not isinstance(branch['decisions'], dict):
             raise AlignmentError('Budget branch decisions must be a named object, not an array of pairs.')
         values = dict(branch['decisions'])

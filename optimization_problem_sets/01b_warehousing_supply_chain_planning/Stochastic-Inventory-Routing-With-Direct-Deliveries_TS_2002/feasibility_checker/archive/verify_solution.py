@@ -529,9 +529,30 @@ def verify_fleet(data,submission,physics):
     validate_fleet_family(model,data)
     n = model['n']
     ids = np.arange(1<<n)
+    dense='fleet_policy' not in submission and 'final_policy' in submission
+    if dense:
+        # Dense policies enumerate the binary inventory product explicitly.
+        # Preserve each vehicle's trip count and deliveries in that order.
+        rows=submission['final_policy']
+        require(submission['instance_id']==data['instance_id'] and len(rows)==len(ids),'Policy identity or size')
+        table=bytearray()
+        for index,row in enumerate(rows):
+            state=[int(c['cap']) if index>>(n-i-1)&1 else 0 for i,c in enumerate(model['customers'])]
+            require(state==row['state']==submission['inventory_states'][index],'State order')
+            require(len(row['j'])==len(row['d'])==n,'Customer action dimension')
+            for i,(j,v) in enumerate(zip(row['j'],row['d'])):
+                require(len(j)==len(v)==2 and all(type(x)is int and 0<=x<=255 for x in j+v),'Vehicle action units')
+                require(sum(j)==row['visits'][i] and sum(v)==row['total_delivery'][i],'Inconsistent aggregate decisions')
+                table.extend(j+v)
+        require(not any(k in submission for k in ('updates','policy_format','zero_state_discounted_value')),
+                'Conflicting policy formats')
+        submission=dict(submission,
+                        policy_format='uint8[state,customer,(visits0,visits1,delivery0,delivery1)]',
+                        fleet_policy=base64.b64encode(zlib.compress(table)).decode('ascii'),
+                        zero_state_discounted_value=str(F(rows[0]['discounted_policy_value'])))
     compact='state_count' not in submission and 'updates' not in submission
     require(submission['instance_id']==data['instance_id'] and (compact or submission['state_count']==len(ids))
-            and submission['status']=='optimal_on_generated_inputs'
+            and (submission['status']=='optimal_on_generated_inputs' or dense and submission['status'] in ('feasible','optimal'))
             and submission['policy_format']=='uint8[state,customer,(visits0,visits1,delivery0,delivery1)]',
             'Incorrect policy identity, dimensions or format')
     expected = len(ids)*n*4

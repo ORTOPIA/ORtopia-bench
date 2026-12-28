@@ -89,7 +89,16 @@ def public_check(instance, solution, row, scratch):
                 if field in submitted:
                     need(close(objective,submitted[field]), f"Incorrect {field}")
         if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-            compare(value, submitted["value"])
+            if (submitted.get("value_type") == "expected_cost_vector" and
+                    submitted.get("value_scope") == "two_alternating_type_profiles" and
+                    isinstance(value,dict) and "environments" in value):
+                costs = submitted["value"]
+                rows = value["environments"]
+                need(type(costs) is list and len(costs) == len(rows) and
+                     all(close(r["value_decimal"],c) for r,c in zip(rows,costs)),
+                     "Expected costs differ for the alternating profiles in registered order")
+            else:
+                compare(value, submitted["value"])
         if objective is not None and claim is not None:
             need(close(objective, claim), "Incorrect objective value")
     except (TypeError, ValueError, ArithmeticError) as exc:

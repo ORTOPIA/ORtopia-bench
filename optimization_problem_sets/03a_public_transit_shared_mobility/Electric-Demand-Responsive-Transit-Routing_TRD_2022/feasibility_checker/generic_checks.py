@@ -162,11 +162,37 @@ def audit_capture(ctx, invoke, candidate, case_index=0):
             actual = {'variables': model.NumVars, 'linear': model.NumConstrs, 'quadratic': model.NumQConstrs, 'general': model.NumGenConstrs, 'sos': model.NumSOS}
             if actual != expected[case_index]:
                 raise ValueError('Rebuilt model counts differ from reviewed execution: ' + str(actual) + ' != ' + str(expected[case_index]))
+        # An alternate full route tensor nests every node or request
+        # inside (vehicle,trip). Require exact coverage in one convention.
+        raw=candidate.get('decision_values');transposed=False;projected=[]
+        if (isinstance(raw,dict) and not ctx.get('strict_names') and not ctx.get('name_map')
+                and not ctx.get('export_values') and 'I_max' in ctx['data'] and 'K' in ctx['data']):
+            import re
+            on_model={v.VarName:v for v in model.getVars()}
+            vehicles=ctx['data']['K'];end=ctx['data']['I_max']
+            terminal={f'SOC_ARR[{bus},{end}]' for bus in range(vehicles)}
+            by_bus={}
+            for label,val in raw.items():
+                parts=re.fullmatch(r'(X|L|Z|Y|F|A_n)\[([0-9]+),([0-9]+),([0-9,]+)\]',label)
+                key=f'{parts[1]}[{parts[4]},{parts[2]},{parts[3]}]' if parts else label
+                by_bus[key]=val
+            if (len(by_bus)==len(raw) and not raw.keys()<=on_model.keys()
+                    and (by_bus.keys()==on_model.keys() or by_bus.keys()==on_model.keys()-terminal)):
+                candidate=dict(candidate,decision_values=by_bus);raw=by_bus;transposed=True
+            if (raw.keys()==on_model.keys()-terminal and terminal<=on_model.keys() and not model.IsMultiObj
+                    and not model.NumPWLObjVars and not model.NumQConstrs and not model.NumQNZs
+                    and not model.NumGenConstrs and not model.NumSOS
+                    and all(model.getCol(on_model[name]).size()==0 and on_model[name].Obj==0 and
+                            on_model[name].VType=='C' and on_model[name].LB<=on_model[name].UB for name in terminal)):
+                projected=sorted(terminal)
+                model.remove([on_model[name] for name in projected]);model.update()
         values, source = candidate_values(ctx, model, candidate, case_index)
         if isinstance(values, dict) and set(values) != {v.VarName for v in model.getVars()}:
             raise ValueError('Missing or unknown candidate variable names')
         checked = ctx['audit_model'](model, values=values)
         checked['decision_source'] = source
+        if transposed:checked['source_tensor_order']='vehicle,trip,indices'
+        if projected:checked['isolated_terminal_columns']=projected
         if checked['passed']:
             checked['objective_recomputed'] = objective_value(model, values)
         if ctx.get('export_values'):

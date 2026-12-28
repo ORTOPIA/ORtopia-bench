@@ -24,7 +24,7 @@ def one_period_certificate(options,crew,probability,threshold):
     return min(possible)
 
 
-def certify_high(d,conditions,answer):
+def certify_high(d,conditions,answer,*,explicit_trace=False):
     h=d['control_horizon'];n=d['components'];crew=d['crew_capacity'];eta=F(d['risk_budget_numerator'],d['risk_budget_denominator'])
     probabilities=[F(x) for x in d['mode_probabilities']]
     data=[]
@@ -63,11 +63,13 @@ def certify_high(d,conditions,answer):
     value=0;mass=F(1)
     for j,t in enumerate(plan):value+=data[j][t][0];mass*=data[j][t][1]
     assert max(plan.count(t) for t in range(h))<=crew and mass==F(answer['joint_mass'])>=eta
-    assert value==opt==F(answer['objective'])
+    assert value==opt
+    if not explicit_trace:
+        assert opt==F(answer['objective'])
     return dict(objective=str(opt),reachable_action_images=(h+1)**n,joint_mass=str(mass))
 
 
-def rail_lower_check(d,row,subset,xs,w):
+def rail_lower_check(d,row,subset,xs,w,*,issues=None):
     tr=d['physical_track'];m=d['machine'];p=d['possession'];high={}
 
     mid,low=row['middle'],row['low'];t=[tuple(map(F,z)) for z in mid['slots']]
@@ -100,7 +102,9 @@ def rail_lower_check(d,row,subset,xs,w):
     for r in range(len(c)+1):
         miss=0 if r>=len(piv) else sum(sorted(w[j] for j in piv)[:len(piv)-r])
         upper.append((total-miss if r else 0)+rew*(len(c)-r))
-    assert max(upper)==achieved==F(low['objective'])
+    assert max(upper)==achieved
+    if issues is None:assert achieved==F(low['objective'])
+    elif achieved!=F(low['objective']):issues.append(f'Cluster cost differs from {achieved}')
     high.update(slot_value=str(payment),cluster_value=str(achieved),real_work_hours=str(consumed))
 
 
@@ -123,9 +127,10 @@ def run_indexed_track(d,candidate):
     limit[flagged]=initial[flagged]+h*(slow[flagged]+extra[flagged])+inp['flagged_limit_offset']
     ratio=F(d['risk_budget_numerator'],d['risk_budget_denominator'])
     current=initial.copy();ever=np.zeros(n,dtype=bool);days=[];checks=[]
-    if candidate is not None and (candidate['instance_id']!=d['metadata']['instance_id'] or candidate['status']!='certified_two_day_source_execution' or len(candidate['days'])!=d['execution_days']):
+    if candidate is not None and (candidate['instance_id']!=d['metadata']['instance_id'] or candidate['status'] not in ('certified_two_day_source_execution','completed') or len(candidate['days'])!=d['execution_days']):
         raise ValueError('wrong execution or identification')
     def digest(a):return hashlib.sha256(a.astype('<i4',copy=False).tobytes()).hexdigest()
+    explicit_issues=[]
     for day in range(d['execution_days']):
         # Each trajectory keeps the same mode for its full prediction horizon.
         # Accumulate the original costs in quarters without floating arithmetic.
@@ -162,10 +167,15 @@ def run_indexed_track(d,candidate):
         if not choices:raise ArithmeticError('no feasible renewal plan')
         best,picks=min(choices)
         if candidate is not None:
-            proposal=candidate['days'][day];picks=proposal['strategic']['renew_components']
+            proposal=candidate['days'][day]
+            explicit=candidate['status']=='completed'
+            picks=proposal['selected_components'] if explicit else proposal['strategic']['renew_components']
             if any(type(i) is not int or i<0 or i>=n for i in picks) or len(picks)!=len(set(picks)) or len(picks)>3:
                 raise ValueError('renewal assignment or global crew budget')
-            if baseline+sum(int(difference[i]) for i in picks)!=best:raise ValueError('nonoptimal strategic intervention')
+            actual=baseline+sum(int(difference[i]) for i in picks)
+            if actual!=best:
+                if not explicit:raise ValueError('nonoptimal strategic intervention')
+                explicit_issues.append(f'Day {day}: strategic cost {F(actual,4)} above {F(best,4)}')
         risk=start-sum(int(shift[i]) for i in picks)
         if F(3,4)**risk<ratio:raise ValueError('joint condition-risk budget')
         high=dict(feasible=True,objective=str(F(best,4)),renew_components=picks,joint_mass=str(F(3,4)**risk),crew_load=len(picks))
@@ -175,16 +185,49 @@ def run_indexed_track(d,candidate):
         w={a:F(int(current[a//3]))+(F((a%3)-1,4) if not ever[a//3] else 0) for a in subset}
 
 
-        if proposal['day']!=day+1 or proposal['strategic']!=high or proposal['measured_mean_sha256']!=step['measured_mean_sha256']:raise ValueError('strategic objective, risk, or measurement')
-        if subset:rail_lower_check(d,proposal,subset,xs,w)
+        if explicit:
+            if F(proposal['strategic_objective'])!=F(actual,4):
+                explicit_issues.append(f'Day {day}: strategic objective differs from recomputation')
+            if (proposal['day']!=day
+                or F(proposal['success_probability'])!=F(high['joint_mass'])
+                or len(proposal['lower_calls'])!=int(bool(subset))):
+                raise ValueError('Strategic table or lower call count')
+            if subset:
+                # Generate only the independent lower-bound witness and
+                # the published estimate. All slots and clusters are taken
+                # verbatim from the submitted execution.
+                call=proposal['lower_calls'][0]
+                m=d['machine'];p=d['possession']
+                separated=[];witness=[]
+                for j in subset:
+                    if not separated or xs[j]>xs[separated[-1]]+m['maximum_km']:
+                        separated.append(j)
+                        witness.append([xs[j],xs[j]+m['minimum_km']])
+                    else:witness[-1][1]=max(witness[-1][1],xs[j])
+                if len(witness)!=m['possible_clusters'] or len(call['clusters'])!=1 or len(call['cluster_objectives'])!=1:
+                    raise ValueError('Unsupported estimate shape')
+                effort=lambda c:(sum((b-a)/F(m['speed_on_kmh'])+F(m['on_hours'])+F(m['off_hours']) for a,b in c)
+                                      +sum((e-b)/F(m['speed_off_kmh']) for (_,b),(e,_) in zip(c,c[1:])))
+                if F(call['E'])!=effort(witness) or call['remaining_units']!=[]:
+                    raise ValueError('Incorrect workload estimate or unfinished service')
+                clusters=call['clusters'][0]
+                used=F(p['setup_hours'])+effort([tuple(map(F,r)) for r in clusters])
+                proposal=dict(middle=dict(slots=call['slots'],estimated_maintenance_hours=call['E'],objective=call['possession_cost']),
+                              low=dict(clusters=clusters,covered_units=call['covered_units'],separated_units=separated,objective=call['cluster_objectives'][0]),
+                              feedback=dict(time_used=used,remaining_fraction=0,additional_estimate=0))
+        elif proposal['day']!=day+1 or proposal['strategic']!=high or proposal['measured_mean_sha256']!=step['measured_mean_sha256']:raise ValueError('strategic objective, risk, or measurement')
+        if subset:rail_lower_check(d,proposal,subset,xs,w,issues=explicit_issues if explicit else None)
         current=current+slow
         current[picks]=renew[picks]
         ever[picks]=True
         step['after_mean_sha256']=digest(current)
-        if candidate is not None and proposal['after_mean_sha256']!=step['after_mean_sha256']:raise ValueError('measured physical transition differs')
+        if candidate is not None and not explicit and proposal['after_mean_sha256']!=step['after_mean_sha256']:raise ValueError('measured physical transition differs')
         days.append(step);checks.append(dict(action_coordinates=n,joint_mass=high['joint_mass'],objective=high['objective']))
     if candidate is not None:
         if candidate['completed_days']!=len(days) or candidate['lower_call_count']!=sum(bool(day['strategic']['renew_components']) for day in days):raise ValueError('operation count')
+        if explicit_issues:
+            return dict(passed=False,feasibility_passed=True,optimality_passed=False,
+                        reason='; '.join(explicit_issues),verification_scope='Physical actions, risk, slot and cluster constraints only')
         return dict(passed=True,strategic_and_operational_checks=checks)
 
 

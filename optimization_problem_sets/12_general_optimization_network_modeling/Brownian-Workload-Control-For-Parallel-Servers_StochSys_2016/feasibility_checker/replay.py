@@ -233,6 +233,12 @@ def _replay(pid, module, special, d, arrays, sol, certificate):
     cert = certificate
     witness = {k: _exact_cast(sol[k], np.dtype('i4')) for k in keys}
     require(witness['chain_length'].shape == (d['pools'],), 'Incorrect chain count')
+    depth = witness['chain_length']
+    outside = (depth < 1) | (depth > d['servers'])
+    if outside.any():
+        i = int(outside.argmax())
+        raise Invalid(f"Invalid cyclic predecessor certificate: {int(outside.sum())} lengths outside "
+                      f"[1, {d['servers']}], first chain_length[{i}]={int(depth[i])}")
     r = cert.replay(d, dict(arrays), witness)
     return dict(r, verification_scope='full_problem_certificate', objective_kind='feasible_upper_bound')
 
@@ -265,6 +271,12 @@ def _format(pid, report):
             output[k] = value
         elif isinstance(value, numbers.Real) and math.isfinite(float(value)):
             output[k] = float(value)
+    if report.get('verification_scope') == 'full_problem_certificate':
+        for field in ('lower_bound', 'upper_bound', 'lower_ticks', 'upper_ticks',
+                      'denominator', 'optimal_policy_proved', 'optimal_value_interval_closed',
+                      'policy', 'model_scope', 'lower_source', 'upper_source'):
+            if field in report:
+                output[field] = report[field]
     return output
 
 

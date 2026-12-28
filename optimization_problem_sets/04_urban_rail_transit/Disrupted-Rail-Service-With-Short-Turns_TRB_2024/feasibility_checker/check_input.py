@@ -231,6 +231,15 @@ def measured_objective(report):
 def separate_verdict(report, packet, direction, pid):
     category = report.get("category") or report.get("state")
     accepted = report["passed"]
+    outer=report.get("details")
+    replay=outer.get("details") if isinstance(outer,dict) else None
+    if (accepted is False and isinstance(replay,dict) and replay.get("category")=="constraint_violation"
+            and replay.get("fleet_order_violation") and replay.get("errors")==["FIFO physical fleet selection"]):
+        v=replay["fleet_order_violation"]
+        if v["submitted_ready"]>v["earliest_ready"]+1e-5:
+            category="constraint_violation"
+            report.update(category=category,feasibility_passed=False,format_passed=True,
+                          reason="A train with strictly earlier FIFO priority was bypassed")
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

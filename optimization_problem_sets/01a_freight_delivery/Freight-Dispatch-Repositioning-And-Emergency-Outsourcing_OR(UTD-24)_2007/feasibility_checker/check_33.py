@@ -196,18 +196,96 @@ def _decimalize(value):
         _need(math.isfinite(value),'nonfinite input');return Decimal(str(value))
     return value
 
+class _StageImprovement(ValueError):
+    pass
+
 def check(data,result,source_path=None):
     try:
         _need(isinstance(data,dict) and isinstance(result,dict),'expected JSON objects')
         _need(result.get('instance_id')==data.get('metadata',{}).get('instance_id'),'instance_id mismatch')
         answer=_check(data,result)
         return {'passed':True,'objective':answer.pop('objective'),'evidence':answer}
+    except _StageImprovement as exc:
+        return dict(passed=False,objective=None,feasibility_passed=False,category='constraint_violation',
+                    reason='Submitted dispatch violates stage optimality',evidence=exc.args[0])
     except (ValueError,TypeError,KeyError,IndexError,RuntimeError,OverflowError,ArithmeticError) as exc:
         return {'passed':False,'objective':None,'evidence':{'error':str(exc)}}
+
+def _dense_ring_stages(data,v):
+    """Certify a supplied primal by residual-network difference constraints.
+
+    Node labels provide a dual certificate only. No flows are optimized,
+    rounded, or filled in. The usual stage checker verifies the dual bound.
+    """
+    n=len(data['locations']);R=data['fleet_size'];T=data['horizon'];a=data['dispatch_costs']
+    x,r,z=v['x'],v['r'],v['z']
+    _need(len(r)==T+1 and len(x)==len(z)==T and r[0]==data['initial_state'],'Dense horizon')
+    _need(all(len(row)==n and all(type(q) is int and 0<=q<=R for q in row) for row in r),'State shape')
+    stages=[]
+    for t,s in enumerate(a['stages']):
+        _need(len(x[t])==len(z[t])==n,'Dense origin and segment axes')
+        arcs=[];positive=[];dispatch=0;cont=0;terminal=2*n
+        used=[0]*n;arrivals=[0]*n
+        for i,row in enumerate(x[t]):
+            _need(len(row)==n,'Dense destinations')
+            for j,pair in enumerate(row):
+                _need(len(pair)==2 and all(type(u) is int and 0<=u<=R for u in pair),'Dense integer flow')
+                base=a['remote_cost'];mod=a['remote_cost_modulus']
+                empty=s['idle_cost'][i] if i==j else base+(17*i+31*j+7*t)%mod
+                if j in ((i-1)%n,(i+1)%n):
+                    k=0 if j==(i-1)%n else 1
+                    loaded=s['local_loaded_cost'][i][k];cap=s['local_loaded_limit'][i][k]
+                else:
+                    loaded=base+(17*i+31*j+7*t+11)%mod;cap=a['remote_load_limit']
+                for l,cost in enumerate((empty,loaded)):
+                    value=pair[l];dispatch+=value*cost
+                    _need(not l or value<=cap,'Loaded lane capacity')
+                    used[i]+=value;arrivals[j]+=value
+                    if not l or value<cap:arcs.append((i,n+j,cost))
+                    if value:
+                        arcs.append((n+j,i,-cost))
+                        positive.append([i,j,l,value])
+        _need(used==r[t] and arrivals==r[t+1],'Origin and destination balance')
+        for j,qty in enumerate(r[t+1]):
+            _need(s['marginal_increment'][j]>0,'Nonconvex marginal cost')
+            _need(len(z[t][j])==R and all(type(u) is int and u==int(k<qty)
+                        for k,u in enumerate(z[t][j])),'Supplied continuation prefixes')
+            start=s['marginal_intercept'][j];step=s['marginal_increment'][j]
+            cont+=qty*start+step*qty*(qty-1)//2
+            if qty<R:arcs.append((n+j,terminal,start+step*qty))
+            if qty:arcs.append((terminal,n+j,-start-step*(qty-1)))
+        potential=[0]*(terminal+1);predecessor=[None]*(terminal+1)
+        for iteration in range(terminal+1):
+            changed=False
+            for i,j,cost in arcs:
+                if potential[j]>potential[i]+cost:
+                    potential[j]=potential[i]+cost;changed=True
+                    predecessor[j]=(i,j,cost);last=j
+            if not changed:break
+        else:
+            # A strictly negative residual cycle permits a one-unit
+            # circulation at this stage, preserving all node balances.
+            for _ in range(terminal+1):last=predecessor[last][0]
+            j=last;cycle=[]
+            for _ in range(terminal+1):
+                edge=predecessor[j];cycle.append(edge);j=edge[0]
+                if j==last:break
+            delta=sum(edge[2] for edge in cycle)
+            _need(j==last and delta<0 and all(edge in arcs for edge in cycle),'No dual label certificate')
+            raise _StageImprovement(dict(period=t+1,residual_cycle=cycle[::-1],
+                                    one_unit_stage_cost_change=delta,stage_cost=dispatch+cont))
+        stages.append(dict(period=t+1,current_state=r[t],r_next=r[t+1],
+            dual_origin=[potential[terminal]-w for w in potential[:n]],
+            dual_destination=[w-potential[terminal] for w in potential[n:terminal]],
+            x=dict(encoding='positive_origin_destination_mode_flows',values=positive),
+            z=dict(encoding='unit_prefix_by_destination',counts=r[t+1]),
+            dispatch_cost=dispatch,continuation_value=cont,stage_objective=dispatch+cont))
+    return dict(locations=data['locations'],initial_state=r[0],complete_horizon=True,stages=stages)
 
 def ring_check(data,result):
     n=len(data['locations']);R=data['fleet_size'];a=data['dispatch_costs']
     v=result['variables'];state=data['initial_state'];periods=data['horizon']
+    if set(v)=={'x','r','z'}:v=_dense_ring_stages(data,v)
     _need(v['locations']==data['locations']==list(range(n)) and v['initial_state']==state and sum(state)==R,'Initial state')
     _need(v['complete_horizon'] is True and len(v['stages'])==len(a['stages'])==periods,'Complete trajectory')
     _need(a['remote_cost_rule']=='base+(17*i+31*j+7*t+11*mode)%modulus' and a['remote_cost_modulus']>0 and a['remote_load_limit']==1,'Distant lanes')

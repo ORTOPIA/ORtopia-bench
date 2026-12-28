@@ -169,7 +169,7 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     timetable = candidate.get('decisions', candidate)
     if flow_report is not None:
         report = flow_report
-    elif data.get('ac_mesh_layout') == 'rectangular-connected-ring-v1' and 'mesh_primal' in candidate and (not ctx['name_map']):
+    elif data.get('ac_mesh_layout') == 'rectangular-connected-ring-v1' and ('mesh_primal' in candidate or 'decision_values' in candidate) and (not ctx['name_map']):
         report = load_module(solver.with_name('mesh_dispatch.py')).mesh_check(data, candidate)
     else:
         ctx['candidate'] = candidate

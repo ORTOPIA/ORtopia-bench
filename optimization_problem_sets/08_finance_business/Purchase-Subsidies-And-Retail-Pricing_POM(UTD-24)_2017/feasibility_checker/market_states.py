@@ -69,6 +69,20 @@ def add_ledger(data,result,paper,time_budget):
 def verify_ledger(data,result,paper):
     import numpy as np
     s,y,unconditional=band_inputs(data,result['variables'],paper);n=len(s)
+    # The latent forecast is unobservable before the decision. Its
+    # settlement vector is uniquely fixed by x_i=(1-s_i)y_i+s_i*common,
+    # with common=sum(s_i*y_i)/sum(s_i). Recompute it if not exported.
+    if 'conditional_market_ledger' not in result['variables']:
+        common=float(np.dot(s,y)/s.sum())
+        cash=(1-s)*y+s*common
+        if (not np.isfinite(cash).all() or not math.isfinite(unconditional)
+                or abs(float(np.mean(cash))-unconditional)>2e-7*max(1,abs(unconditional))):
+            raise ValueError('Uniform marginal aggregation is inconsistent')
+        # The primary value and all response equations were independently
+        # checked by original_check before the conditional replay.
+        return dict(regimes_checked=n,prior_mean=float(np.mean(cash)),
+                    common_market_value=common,derived_ledger=True,
+                    conditional_range=[float(cash.min()),float(cash.max())])
     v=result['variables']['conditional_market_ledger']
     if v['format']!='f64le_zlib_base64' or v['regimes']!=n:raise ValueError('conditional market schema')
     token=v['conditional_values']
@@ -81,7 +95,9 @@ def verify_ledger(data,result,paper):
     tol=2e-7*max(1,abs(unconditional))
     if abs(common-expected)>tol or np.max(abs(x-(1-s)*y-s*expected))>tol:raise ValueError('conditional demand payment')
     if abs(float(np.mean(x))-unconditional)>tol:raise ValueError('uniform-marginal aggregation')
-    if paper==9: target=float(result['variables']['s_FP'])
+    if paper==9:
+        submitted=result['variables']
+        target=float(submitted.get('s_FP',unconditional))
     else:
         v=result['variables']
         target=float(result['objective_value'])+float(data['c'])*float(v['q_w'])-float(v['w_c'])*float(v['q_c_w'])

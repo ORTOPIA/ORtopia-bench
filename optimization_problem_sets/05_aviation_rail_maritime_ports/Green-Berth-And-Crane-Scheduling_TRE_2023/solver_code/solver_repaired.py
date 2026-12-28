@@ -211,10 +211,74 @@ def construct(d, order, variant, deadline=None):
     return plan
 
 
+def _sparse_port_rows(d,r):
+    """Translate sparse crane pairs and verify declared shore hours.
+    A single constant speed determines both sailing time and an admissible
+    KKT multiplier. The original checker still tests all signs and costs.
+    """
+    rows=[];H=d['H']
+    for item in r['vessel_responses']:
+        if set(item)&{'x_itq','y_itb','gamma_it','lower_certificate','SSE_hours','SSE_periods'}:
+            raise ValueError('Mixed sparse and expanded vessel decisions')
+        i=item['ship'];sh=d['ships'][i]
+        for name,expected in [('ship_id',i),('vessel',i),('vessel_id',i),('company',sh['company']),
+                              ('berth_id',item['berth']),('berth_start',item['start']),
+                              ('berth_end',item['departure']),('end',item['departure']),
+                              ('actual_arrival',item['arrival']),('lower_cost',item['total_cost']),
+                              ('cost',item['total_cost'])]:
+            if item.get(name,expected)!=expected:raise ValueError('Inconsistent vessel alias '+name)
+        pairs=item['x'];berth=item['y']
+        if len(berth)==2 and all(type(j) is int for j in berth):berth=[berth]
+        if len(berth)!=1:raise ValueError('Require a single berth marker')
+        for name in ('order_time','marker','marker_time'):
+            if item.get(name,berth[0][0])!=berth[0][0]:raise ValueError('Inconsistent berth marker')
+        dense=[0]*H
+        for t,q in pairs:
+            if type(t) is not int or not 0<=t<H or dense[t]:raise ValueError('Invalid crane coordinates')
+            dense[t]=q
+        for name in ('crane_schedule','cranes','crane_assignments','crane_hours'):
+            if name in item and item[name] not in (dense,pairs,[q for _,q in pairs]):
+                raise ValueError('Inconsistent crane schedules')
+        selected=item['shore_hours']
+        if selected!=sorted(set(selected)) or any(type(t) is not int or not 0<=t<H for t in selected):
+            raise ValueError('Invalid shore hours')
+        gamma=[int(t in selected) for t in range(H)]
+        if (item['gamma'] not in (gamma,selected) or item.get('sse_hours',selected)!=selected
+                or item.get('shore_power_hours',selected)!=selected):
+            raise ValueError('Inconsistent shore-power indicators')
+        segments=fuel_segments(sh)
+        if len(segments)!=1 or segments[0]['distance']<=0 or item['speed']<=0:
+            raise ValueError('Require a single positive-distance fuel segment')
+        g=segments[0];dist=g['distance'];time=dist/item['speed']
+        origin=sh['ETA']-dist/g['v0']
+        low=max(-origin,dist/g['vmax']);high=min(item['start']-origin,dist/g['vmin'])
+        port=sh.get('port_fuel_price',sh['fuel_price'])*sh.get('port_aux',sh['aux'])
+        residual=2*g['price']*g['main']*(item['speed']/g['design'])**3-g['price']*g['aux']+port
+        multiplier=residual if ((residual>0 and abs(time-high)<1.e-6) or
+                                (residual<0 and abs(time-low)<1.e-6)) else 0.
+        fuel=dict(segments=[dict(g,time=time,speed=item['speed'])],raw_total_time_bounds=[low,high],
+                  arrival=item['arrival'],multiplier=multiplier)
+        for label,alias in [('SSE_cost','electricity_cost'),('anchoring_cost','anchorage_cost'),
+                            ('berthing_fuel_cost','berthing_cost')]:
+            if item.get(label,item[alias])!=item[alias]:raise ValueError('Inconsistent cost alias')
+        rows.append(dict(item,lower_certificate=dict(fuel=fuel),
+                         x_itq=[dict(t=t,q=q,value=1) for t,q in pairs],
+                         y_itb=[dict(t=t,b=b,value=1) for t,b in berth],
+                         gamma_it=gamma,SSE_hours=len(selected),SSE_periods=selected,
+                         SSE_cost=item['electricity_cost'],anchoring_cost=item['anchorage_cost'],
+                         berthing_fuel_cost=item['berthing_cost']))
+    upper=r['upper_objective_vector']
+    if isinstance(upper,list) and len(upper)==3:
+        upper=dict(zip(('SSE_priority_delay','scrubber_priority_delay','all_delay'),upper))
+    return dict(r,vessel_responses=rows,upper_objective_vector=upper)
+
+
 def validate(raw, r, deadline=None):
     """Recompute the selected equations over the full discrete index domains."""
     d = raw["model_data"]
     ships, H, Q, B = d["ships"], d["H"], d["cranes"], len(d["berths"])
+    if r.get("vessel_responses") and 'x_itq' not in r['vessel_responses'][0]:
+        r=_sparse_port_rows(d,r)
     rs = r.get("vessel_responses",[])
     errors, peak, checks = [], 0., 0
     def le(a,b,name):

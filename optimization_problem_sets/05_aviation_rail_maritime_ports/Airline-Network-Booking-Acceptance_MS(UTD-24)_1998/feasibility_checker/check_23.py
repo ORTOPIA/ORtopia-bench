@@ -425,6 +425,46 @@ def check_market_bellman(data,result):
     return dict(objective=float(J[-1,1]),state_values_checked=6,conditional_fare_expectations_checked=2*n)
 
 
+def _indexed_threshold_rows(c,states,feasible,v):
+    # Reindex the submitted inventory vectors, thresholds and gain values.
+    # Only the two deterministic surplus coordinates are calculated here;
+    # the original Bellman and integral audit below validates every row.
+    def index(rows,transition=False):
+        mapped={}
+        for row in rows:
+            key=(row['q'],tuple(row['y']))+((row['j'],) if transition else ())
+            _need(key not in mapped,'Duplicate threshold policy entry')
+            _need(all(type(i) is int for i in row['y']) and type(row['q']) is int
+                  and (not transition or type(row['j']) is int),'Invalid policy index')
+            mapped[key]=row
+        return mapped
+    policy=v['u']
+    _need(policy['zero_request_action']==policy['infeasible_action']==0 and
+          policy['positive_request_rule']=='accept j iff listed and fare >= threshold, else reject',
+          'Unsupported threshold action rule')
+    J=index(v['J']);delta=index(v['Delta'],True);gain=index(v['G'],True);rules=index(policy['states'])
+    values=[];transitions=[];aux=[]
+    for q in range(c['k']+1):
+        values.append([])
+        for s,y in enumerate(states):
+            key=(q,tuple(y))
+            values[-1].append(_number(J.pop(key)['value']))
+            if q==0:continue
+            thresholds=rules.pop(key)['thresholds']
+            _need(set(thresholds)=={str(j+1) for j,_ in feasible[s]},'Incomplete itinerary actions')
+            for j,sp in feasible[s]:
+                d=_number(delta.pop(key+(j+1,))['value'])
+                g=_number(gain.pop(key+(j+1,))['value'])
+                _equal(thresholds[str(j+1)],d,'Policy threshold differs from Delta')
+                coordinates=dict(q=q,state_index=s,itinerary=j+1)
+                transitions.append(dict(coordinates,successor_state_index=sp,delta=d,G=g))
+                w=1.-d/c['b'][q-1][j]
+                aux.append(dict(coordinates,normalized_surplus_argument=w,positive_surplus_fraction=max(w,0.)))
+    _need(not any((J,delta,gain,rules)),'Unexpected threshold policy entries')
+    return dict(witness=dict(states=states,J=values,transitions=transitions,policy=policy_description()),
+                backend_auxiliaries=aux)
+
+
 def _check(data,result):
     if data.get('metadata',{}).get('layout')=='connected_hub_booking':
         return _network_module()['network_policy_check'](data,result)
@@ -432,6 +472,8 @@ def _check(data,result):
     c=validate_input(data)
     states,feasible=make_state_space(c,planning_counts(c))
     variables=result['variables']
+    if set(variables)=={'J','Delta','G','u'}:
+        variables=_indexed_threshold_rows(c,states,feasible,variables)
     witness=variables['witness']
     audit=audit_witness(c,states,feasible,witness,variables['backend_auxiliaries'],
                         atol=1e-6,rtol=CHECK_RTOL)

@@ -12,6 +12,10 @@ def sales_grid(data,q,state):
     return (F(k*(2*first+k-1),2)+(n-k)*q)/n
 
 
+class ContractViolation(ValueError):
+    pass
+
+
 def grid_contract_values(d,actions):
     from fractions import Fraction as F
     p,c,k,a=map(lambda f:F(str(d[f])),("p","c","k","lambda"));b=1-a
@@ -29,7 +33,9 @@ def grid_contract_values(d,actions):
         rows=[h["H"]-l["H"],l["L"]-h["L"],h["H"],l["L"],net-h["N"],net-l["N"],net]
         obj=a*profit["H"]+b*profit["L"]
     else:raise ValueError("Unknown contract regime")
-    if min(rows)<0:raise ValueError("Incentive or participation violation")
+    if min(rows)<0:
+        names=('IC','IR') if 'N' in actions else ('IC1','IC2','IR1','IR2','IC3','IC4','IR3')
+        raise ContractViolation(f"{names[rows.index(min(rows))]}: negative exact slack {min(rows)} ({float(min(rows)):.12g})")
     return obj
 
 

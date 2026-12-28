@@ -101,6 +101,51 @@ def make_loop_market(identifier,seed,n=None):
     peak=int(max(loop_capacity(dem)));data['capacity']=(peak+27)//28
     return data
 
+def _explicit_loop(policy, data, demand, utility, competing, cost):
+    import math
+    import numpy as np
+    n = data['terminals']
+    rows, bits = policy['od'], policy['f_bits']
+    v, f = policy['v'], policy['f']
+    def number(x):
+        return type(x) in (float,int) and math.isfinite(x)
+    def binary(x):
+        return type(x) is int and x in (0,1)
+    require(type(f) is int and type(v) is int and type(bits) is list and len(bits)==5
+            and all(binary(b) for b in bits) and sum(b << i for i,b in enumerate(bits)) == f,
+            'Invalid frequency decomposition')
+    require(type(rows) is list and len(rows)==n*(n-1), 'Incomplete market table')
+    cargo = np.zeros(demand.shape)
+    cents = np.zeros(demand.shape)
+    seen = set()
+    gaps = [0]+data["other_competitor_gaps_cents"]
+    for r in rows:
+        require(type(r) is dict and set(r)=={"i","j","x","p","lambda","a","z","y_I","y_II","y_I_h","y_II_h"},
+                "Incorrect OD columns")
+        i,j = r["i"],r["j"]
+        require(type(i) is int and type(j) is int and 0<=i<n and 0<=j<n and i!=j and
+                (i,j) not in seen, "Missing, duplicate or invalid OD pair")
+        seen.add((i,j))
+        h = (j-i)%n - 1
+        x, z, price, lam = r["x"], r["z"], r["p"], r["lambda"]
+        for key,length in (("z",3),("a",len(bits)),("y_I_h",3),("y_II_h",3)):
+            require(type(r[key]) is list and len(r[key])==length, "Invalid auxiliary dimensions")
+        require(all(number(t) and t>=0 for t in [x,price,lam,*z,*r["a"]]), "Invalid amount or price")
+        require(abs(x+sum(z)-demand[i,h]) <= 1e-8 and
+                all(abs(a-b*x)<=1e-8 for a,b in zip(r["a"],bits)), "OD balance or frequency product")
+        cash = 100*price
+        slack = cash - utility[i,h] - f*data["beta_frequency_cents"] - 100*lam
+        channels = [(x,slack,r["y_I"],r["y_II"])]
+        for t,gap in enumerate(gaps):
+            channels.append((z[t],gap-competing[i,h]-100*lam,r["y_I_h"][t],r["y_II_h"][t]))
+        for flow,delta,a,b in channels:
+            require(binary(a) and binary(b) and a+b<=1 and -1e-8<=delta<=2000*a+1e-8
+                    and flow<=demand[i,h]*b+1e-8, "Choice complementarity or indicator mismatch")
+        cargo[i,h] = x
+        cents[i,h] = cash
+    return dict(weekly_sailings=f, allocated_vessels=v, assigned_cargo=cargo.tolist(), price_cents=cents.tolist())
+
+
 def solve_loop_market(data,submitted=None):
     import base64,zlib,math,numpy as np
     n=data['terminals'];D,bar,other,cost=loop_parameters(data);q=data['capacity']
@@ -116,7 +161,10 @@ def solve_loop_market(data,submitted=None):
     if submitted is None:
         f=28;v=8;cargo=D;price=bar+gain*f-other
     else:
-        policy=submitted['variables'];f=policy['weekly_sailings'];v=policy['allocated_vessels']
+        policy=submitted['variables']
+        if set(policy)=={"v","f","f_bits","od"}:
+            policy=_explicit_loop(policy,data,D,bar,other,cost)
+        f=policy['weekly_sailings'];v=policy['allocated_vessels']
         if submitted.get('instance_id')!=data['metadata']['instance_id'] or type(f) is not int or type(v) is not int or not (0<=f<=35 and 0<=v<=8 and 2*f<=7*v):
             raise ValueError('invalid fleet or frequency')
         cargo=decode(policy['assigned_cargo'],'|u1');price=decode(policy['price_cents'],'<i2')

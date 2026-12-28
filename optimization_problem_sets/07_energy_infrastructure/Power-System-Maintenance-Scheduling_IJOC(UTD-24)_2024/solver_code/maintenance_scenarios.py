@@ -134,17 +134,25 @@ def check_fleet(d,sol,tol=1.e-5):
         values=sol.get("variables",sol.get("decision_values",{}))
         if len(values)!=3*n+K:raise ValueError("Incomplete explicit maintenance plan")
         x=np.array([[values[f"v[{h},{t}]"] for t in (1,2,3)] for h in b["H"]])
-        theta=np.array([values[f"theta[s{i}]"] for i in range(K)])
-    claim=float(sol.get("objective_value",sol.get("objective")))
-    if not np.isfinite(x).all() or not np.isfinite(theta).all() or not np.isfinite(claim):
+        # The complete s1..sK table uses a one-based scenario origin.
+        # Length and every generator and scenario name are checked.
+        origin=int('theta[s0]' not in values and f'theta[s{K}]' in values)
+        theta=np.array([values[f"theta[s{i+origin}]"] for i in range(K)])
+    if not np.isfinite(x).all() or not np.isfinite(theta).all():
         raise ValueError("Nonfinite maintenance decisions or objective")
     matched=x[:,0].sum();value=float(np.sum(b["avg"]*x)+theta.mean())
     res=dict(binary=float(np.max(abs(x-np.rint(x)))),bounds=float(max(0.,-x.min(),x.max()-1.)),
              assignment=float(abs(x.sum(axis=1)-1).max()),reliability=float(max(0.,np.sum(b["risk"]*x)-b["budget"])),
              recourse_lower=float(np.max(b["lo"]-theta,initial=0.)),
-             recourse_cuts=float(np.max(b["lo"]+(matched-n+1)*b["pen"]-theta,initial=0.)),
-             objective=abs(claim-value))
-    return dict(passed=bool(max(res.values())<=tol),variables=3*n+K,constraints=n+1+2*K,objective_recomputed=value,
+             recourse_cuts=float(np.max(b["lo"]+(matched-n+1)*b["pen"]-theta,initial=0.)))
+    violation=max(res.values())
+    for key in ('objective','objective_value'):
+        if key in sol:
+            claim=sol[key]
+            if type(claim) not in (float,int) or not np.isfinite(claim):raise ValueError('Nonfinite cost')
+            res['objective']=max(res.get('objective',0.),abs(claim-value))
+    return dict(passed=bool(max(res.values())<=tol),scenario_origin=origin if "maintenance_primal" not in sol else 0,
+                max_constraint_violation=violation,constraint_tolerance=tol,variables=3*n+K,constraints=n+1+2*K,objective_recomputed=value,
                 residuals=res,method="All component one-of-three decisions, the exact original joint-survival inequality, every scenario lower bound and optimality cut, and the complete first-stage and recourse objective.")
 
 

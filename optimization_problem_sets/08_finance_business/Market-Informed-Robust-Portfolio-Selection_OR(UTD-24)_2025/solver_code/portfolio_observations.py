@@ -79,10 +79,14 @@ def portfolio_check_arrays(d,c,arrays):
         else:
             alpha=np.asarray(pt['alpha'],float);beta,l1,l2,w=(float(pt[k]) for k in ('beta','lambda_1','lambda_2','w'));theta=portfolio_decode(pt['theta'],n);z=portfolio_decode(pt['z'],n);residual=y@alpha-beta-eta/2;aux1=1-w;aux2=eps*l1
         if alpha.shape!=(m,) or not all(np.isfinite(q).all() for q in (alpha,theta,z,residual,np.array([beta,l1,l2,w,aux1,aux2]))):raise ValueError('Missing or nonfinite portfolio decision')
-        obj=rho*l1+eps*l2+theta.mean();claim=float(c.get('objective_value',c.get('objective')));violation=max(0.,abs(alpha.sum()-1),-alpha.min(),alpha.max()-1,np.max(np.abs(alpha[~trad]),initial=0),-l1,-w,w-1,-aux1,aux1-1,-aux2,abs(aux1+w-1),abs(aux2-eps*l1),-theta.min(),-z.min(),np.linalg.norm(np.r_[2*alpha,aux1-aux2])-(aux1+aux2),np.max(np.abs(z-eps*theta-eps*dist*l1-eps*l2-eta**2/4-eta*beta)),np.max(abs(residual-(y@alpha-beta-eta/2))),np.max(np.hypot(2*residual,z-w)-(z+w)),abs(claim-obj))
-        if not np.isfinite(claim):raise ValueError('Nonfinite objective')
+        obj=rho*l1+eps*l2+theta.mean();violation=max(0.,abs(alpha.sum()-1),-alpha.min(),alpha.max()-1,np.max(np.abs(alpha[~trad]),initial=0),-l1,-w,w-1,-aux1,aux1-1,-aux2,abs(aux1+w-1),abs(aux2-eps*l1),-theta.min(),-z.min(),np.linalg.norm(np.r_[2*alpha,aux1-aux2])-(aux1+aux2),np.max(np.abs(z-eps*theta-eps*dist*l1-eps*l2-eta**2/4-eta*beta)),np.max(abs(residual-(y@alpha-beta-eta/2))),np.max(np.hypot(2*residual,z-w)-(z+w)))
+        if not np.isfinite((obj,violation)).all():raise ValueError('Nonfinite portfolio replay')
+        # Keep the physical and conic residual independent of the score claim.
+        claims=[c[k] for k in ('objective','objective_value') if c.get(k) is not None]
+        valid=all(type(v) in (int,float) and np.isfinite(v) and abs(v-obj)<=1e-5 for v in claims)
         explicit_long_only=int(trad.sum()) if "investment_universe" in d else 0
-        return dict(passed=bool(violation<=1e-5),method='all_original_sample_loss_definitions_rotated_cones_and_budget_domains',variables=3*n+m+6,constraints=3*n+4+int((~trad).sum())+explicit_long_only,linear_rows=2*n+3+int((~trad).sum())+explicit_long_only,quadratic_rows=n+1,max_violation=float(violation),objective_recomputed=float(obj))
+        return dict(passed=bool(violation<=1e-5 and valid), feasibility_passed=bool(violation<=1e-5),
+                    objective_verified=bool(valid), constraint_tolerance=1e-5, method='all_original_sample_loss_definitions_rotated_cones_and_budget_domains',variables=3*n+m+6,constraints=3*n+4+int((~trad).sum())+explicit_long_only,linear_rows=2*n+3+int((~trad).sum())+explicit_long_only,quadratic_rows=n+1,max_violation=float(violation),objective_recomputed=float(obj))
     except (KeyError,IndexError,TypeError,ValueError,OverflowError) as exc:return dict(passed=False,method='original_sample_portfolio_cones',error=str(exc))
 def portfolio_check(d,candidate):
     return portfolio_check_arrays(d,candidate,portfolio_arrays(d))

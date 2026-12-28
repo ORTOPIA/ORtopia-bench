@@ -19,6 +19,24 @@ def binary_state_check(case,sol):
     import base64,zlib
     from collections import Counter
     T,b,h,c=grid_input(case)
+    if 'state_policy_and_bellman_table' in sol and 'actions_by_time' not in sol:
+        # An explicit off-table order makes the submitted sparse map total.
+        default=sol['off_table_order']
+        if type(default)!=int or default not in (0,b):raise ValueError('Off-table order domain')
+        rows=[bytearray([default//b])*(1 if t==1 else 2*(t-1)) for t in range(1,T+1)]
+        seen=set()
+        for item in sol['state_policy_and_bellman_table']:
+            t,stock,pipe,order=item['t'],item['I'],item['x'],item['a']
+            if (type(t)!=int or not 1<=t<=T+1 or type(stock)!=int or not 0<=stock<=max(0,(t-2)*b)
+                    or stock%b or len(pipe)!=1 or type(pipe[0])!=int or pipe[0] not in (0,b)
+                    or type(order)!=int or order not in (0,b) or (t==1 and pipe[0]) or (t==T+1 and order)):
+                raise ValueError('Order table domain')
+            k=2*(stock//b)+pipe[0]//b
+            if (t,k) in seen:raise ValueError('Duplicate order row')
+            seen.add((t,k))
+            if t<=T:rows[t-1][k]=order//b
+        sol=dict(sol,policy_encoding='zlib unsigned-byte order lots; rows by inventory, then pipe, one initial row',
+                 direct_state_orders=sum(map(len,rows)),actions_by_time=[base64.b64encode(zlib.compress(r)) for r in rows])
     if sol['instance_id']!=case['instance_id'] or sol['policy_encoding']!='zlib unsigned-byte order lots; rows by inventory, then pipe, one initial row' or sol['direct_state_orders']!=1+T*(T-1) or len(sol['actions_by_time'])!=T:raise ValueError('conditional order policy schema')
     policies=[]
     for t,payload in enumerate(sol['actions_by_time'],1):

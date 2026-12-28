@@ -39,7 +39,7 @@ def _candidate(instance, solution):
     if not any(key in raw for key in ("schema_version", "contract_sha256", "representation", "template")):
         return raw, False
     fields = {"schema_version", "problem_id", "instance_sha256", "decisions"}
-    if raw.get("schema_version") == "benchmark.template.v1":
+    if raw.get("schema_version") in ("benchmark.template.v1", "benchmark.solution.v1"):
         if not fields <= raw.keys() <= fields | {"instructions"}:
             raise ValueError("Fill the template and remove its blank marker")
     else:

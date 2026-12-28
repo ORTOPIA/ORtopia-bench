@@ -204,8 +204,19 @@ def public(instance, solution, row, scratch):
                        math.isclose(float(regret),row["objective_value"],rel_tol=0,abs_tol=1e-12), "Incorrect finite regret")
     if row.get("reference_evaluation"):
         e = row["reference_evaluation"]
-        require_public(Fraction(e["value"])==regret and list(map(Fraction,e["curve_specific_expected_revenue"]))==list(revenues),
-                       "Incorrect finite evaluation")
+        if isinstance(e,dict) and set(e)=={"expected_revenues","relative_regrets","worst_case_regret"}:
+            def vector(xs):
+                require_public(type(xs) is list and all(type(t) in (str,int) for t in xs),
+                               "Expected an array of exact revenue or regret fractions")
+                return list(map(Fraction,xs))
+            if not (type(e["worst_case_regret"]) in (str,int) and Fraction(e["worst_case_regret"]) == regret
+                    and vector(e["expected_revenues"]) == list(revenues)
+                    and vector(e["relative_regrets"]) == [1-r for r in ratios]):
+                return dict(passed=False,feasible=True,objective_verified=False,objective_value=float(regret),
+                            objective_exact=str(regret),reason="Incorrect curve revenues or relative regrets")
+        else:
+            require_public(Fraction(e["value"])==regret and list(map(Fraction,e["curve_specific_expected_revenue"]))==list(revenues),
+                           "Incorrect finite evaluation")
         if "original_eq8_regret_bounds" in e or e.get("original_eq8_optimum") is not None:
             return dict(passed=None,feasible=True,objective_value=float(regret),state="missing_certificate",
                         reason="Finite policy verified. Original Eq. 8 claims require the original market and certificate.")

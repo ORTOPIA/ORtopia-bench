@@ -12,6 +12,12 @@ def check(pid,instance,solution,scratch):
     data=json.loads(raw)
     submitted=json.loads(solution.read_bytes())
     digest=hashlib.sha256(raw).hexdigest()
+    # Older completed forms use the solution label. Only accept that
+    # alias for an unambiguous, fully bound decision envelope.
+    if submitted.get('schema_version')=='benchmark.solution.v1':
+        if set(submitted)!={'schema_version','problem_id','instance_sha256','decisions'}:
+            return dict(passed=False,reason='Unexpected solution envelope fields')
+        submitted=dict(submitted,schema_version='benchmark.template.v1')
     if submitted.get('schema_version')=='benchmark.template.v1':
         if submitted.get('instance_sha256')!=digest or submitted.get('problem_id')!=pid or not isinstance(submitted.get('decisions'),dict):
             return dict(passed=False,reason='Invalid identity or decisions')
@@ -36,6 +42,46 @@ def check(pid,instance,solution,scratch):
         copytree(HERE/'archive',target,dirs_exist_ok=True)
     sys.path.insert(0,str(target))
     import publication_check
+    if data.get("alpha")==0 and ("actions" in submitted and "certificate" in submitted):
+        a=submitted["actions"];cert=submitted["certificate"]
+        if ((isinstance(a,dict) and a.get("type")=="periodic" and a.get("prefix")==[])
+                or (isinstance(a,list) and cert.get("type")=="periodic")):
+            def q(t):
+                if type(t) not in (str,int,float):
+                    raise ValueError("Non-numeric price")
+                return Fraction(str(t))
+            if isinstance(a,list):
+                if (cert['start_t']!=0 or len(a)!=data["explicit_periods"] or
+                        cert['period']!=len(cert['prices']) or len(cert['exact_prices'])!=cert['period']):
+                    raise ValueError("Inconsistent trajectory dimensions")
+                cycle=list(map(q,cert['exact_prices']))
+                if not cycle or [float(x) for x in cycle]!=cert['prices']:
+                    raise ValueError("Conflicting exact and numeric prices")
+                for t,row in enumerate(a):
+                    previous=cycle[(t-1)%len(cycle)] if t else q(data['r_0'])
+                    if (row["t"]!=t or row["price"]!=float(cycle[t%len(cycle)]) or
+                            row["reference_price"]!=float(previous)):
+                        raise ValueError(f"Periodic policy and trajectory differ at t={t}")
+            else:
+                cycle=list(map(q,a["cycle"]))
+            if not cycle or len(cycle)>10000:raise ValueError("Unsupported price cycle")
+            upper=q(data['U']);gamma=q(data['gamma'])
+            if not 0<gamma<1:raise ValueError("Invalid discount rate")
+            if any(not 0<=price<=upper for price in cycle):
+                return dict(passed=False,feasibility_passed=False,reason="Price outside [0,U]")
+            # With alpha=0 the state is exactly the previous price. At
+            # most one transient stage precedes the repeating reward cycle.
+            def payoff(state,p):
+                eta=q(data['eta_plus' if state>p else 'eta_minus'])
+                return p*(q(data["b"])-q(data["a"])*p+eta*(state-p))
+            tail=cycle[1:]+cycle[:1]
+            block=sum(gamma**i*payoff(state,p) for i,(state,p) in enumerate(zip(cycle,tail)))
+            value=payoff(q(data['r_0']),cycle[0])+gamma*block/(1-gamma**len(cycle))
+            valid=(float(value)==submitted.get('value') and
+                   ('exact_value' not in cert or q(cert['exact_value'])==value))
+            return dict(passed=valid,feasibility_passed=True,objective_verified=valid,optimality_checked=False,
+                        objective_recomputed=float(value),objective_exact=str(value),
+                        verification_scope="All price and reference states, periodic infinite discounted payoff")
     if 'status' not in submitted:
         submitted.setdefault('instance_id',case)
         small=case=='small_01'

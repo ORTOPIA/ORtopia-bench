@@ -166,4 +166,7 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     if not isinstance(report, dict) or type(report.get('passed')) is not bool:
         raise ValueError('The checker must return a boolean feasibility decision')
     complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment_report(ctx), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+    alignment=alignment_report(ctx)
+    if report.get('route_label_origin')==1:
+        alignment.update(index_offsets_applied=True,route_label_origin=1)
+    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment, submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)

@@ -239,7 +239,10 @@ def _format(pid, report):
     if passed is None:
         return failed(None, 'judge_error', reason or 'Trusted replay incomplete')
     if not passed:
-        return failed(False, 'rejected', reason or 'Feasibility checks failed')
+        result = failed(False, 'rejected', reason or 'Feasibility checks failed')
+        if report.get('feasibility_passed') is False:
+            result['feasibility_passed'] = False
+        return result
     objective = report.get('objective')
     if not isinstance(objective, numbers.Real) or isinstance(objective, (bool, np.bool_)):
         return failed(None, 'judge_error', 'Missing scalar objective in trusted result')

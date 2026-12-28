@@ -65,7 +65,14 @@ def recovery_check(data,sol,tol=1.e-5):
     if 'decision_values' in sol:
         # Legacy explicit maps may contain all 2*n*n+n original variables.
         # The sparse encoding declares a zero default for every unlisted binary.
-        if sol.get('missing_binary_value')!=0 and len(sol['decision_values'])!=2*n*n+n:raise ValueError('Missing fleet binary decisions')
+        if sol.get('missing_binary_value')!=0 and len(sol['decision_values'])!=2*n*n+n:
+            # Maintenance fixes every cross-aircraft binary to zero. Only the
+            # full diagonal and all cancellation decisions can stand alone.
+            v=sol['decision_values']
+            if ('missing_binary_value' in sol or len(v)!=3*n or not all(
+                    f'x_c{i}_f{i}_main' in v and f'x_c{i}_f{i}_late' in v and f'y_f{i}' in v
+                    for i in range(n))):
+                raise ValueError('Missing fleet binary decisions')
         for key,v in sol['decision_values'].items():
             if not isinstance(v,(int,float)) or not np.isfinite(v) or min(abs(v),abs(v-1))>tol:raise ValueError('Nonbinary fleet decision')
             key_group=re.fullmatch(r'x_c(\d+)_f(\d+)_(main|late)',key)
@@ -93,7 +100,10 @@ def recovery_check(data,sol,tol=1.e-5):
     used=early+late
     res=dict(flight_coverage=float(np.abs(used+cancel-1).max()),maintenance=float((used-1).max(initial=0)),required_route=float(np.abs(used-1).max()),one_route=float((used-1).max(initial=0)),early_slot=max(0,int(early.sum())-cap['early']),late_slot=max(0,int(late.sum())-cap['late']))
     objective=float(prices[:,0]@early+prices[:,1]@late+alpha@cancel)
-    res['objective']=abs(objective-sol['objective_value'])
+    for name in ('objective','objective_value'):
+        if name in sol:
+            if type(sol[name]) not in (float,int) or not np.isfinite(sol[name]):raise ValueError('Invalid cost')
+            res['objective']=max(res.get('objective',0.),abs(objective-sol[name]))
     return dict(passed=max(res.values())<=tol,variables=2*n*n+n,constraints=4*n+2,objective_recomputed=objective,residuals=res,method='all fleet route and flight maintenance requirements and two airport slot limits; any cross-aircraft nonzero violates maintenance and the one-route constraints')
 
 def solve_recovery(data):

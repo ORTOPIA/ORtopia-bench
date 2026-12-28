@@ -16,15 +16,29 @@ def combine(first,second):
     al,au,p,n,v=first;bl,bu,P,N,V=second
     return al*bl//Q,ceil(au*bu,Q),p+ceil(au*P,Q),n+al*N//Q,v+(al*al//Q)*V//Q
 
-def table(m,v,alpha):
+def table(m,v,alpha,max_depth=None):
     n=len(m);ar=np.roll(alpha,1)*(Q//A);levels=[(ar,ar,np.maximum(0,m),np.maximum(0,-m),v)]
-    for j in range(1,n.bit_length()):
+    # The H001 submission contract bounds predecessor depth by the
+    # server count, which is twice the number of Brownian coordinates.
+    limit = n if max_depth is None else int(max_depth)
+    if not 1 <= limit <= 2*n:
+        raise ValueError("Depth outside the two-server cycle")
+    for j in range(1,limit.bit_length()):
         prior=levels[-1];levels.append(combine(prior,tuple(np.roll(x,2**(j-1)) for x in prior)))
     return levels
 
 def witnesses(levels,depth):
     n=len(depth)
-    if depth.dtype.kind not in 'iu' or np.any((depth<1)|(depth>n)):raise ValueError('The simple-chain witness repeats a Brownian coordinate')
+    # Unrolling the regulator inequality is valid after wrapping around
+    # the cycle as well. A repeated coordinate is the *same* Brownian
+    # input. For weights a,b >= 0 its variance term is (a+b)^2 Var(X),
+    # at least (a^2+b^2) Var(X). The diagonal sum in combine() is thus a
+    # lower bound, never an independence claim. root_bounds(...)[0] is
+    # increasing in variance. The full drift still includes every visit.
+    if depth.dtype.kind not in 'iu' or np.any((depth<1)|(depth>2*n)):
+        raise ValueError('Invalid cyclic predecessor depth')
+    if int(depth.max()).bit_length() > len(levels):
+        raise ValueError('Predecessor table omits a required depth bit')
     idx=np.arange(n,dtype='i8');al=np.full(n,Q,'i8');au=al.copy();p=np.zeros(n,'i8');neg=p.copy();var=p.copy()
     for j,level in enumerate(levels):
         use=np.flatnonzero(depth&(1<<j))
@@ -72,7 +86,16 @@ def finite_network(a):
 
 def evaluation(d,a,depth,prepared=None):
     mu,v,alpha=model.moments(a) if prepared is None else prepared[:3]
-    levels=table(mu,v,alpha) if prepared is None else prepared[3]
+    if d.get('discount') != 1 or np.any((alpha <= 0) | (alpha >= A)):
+        raise ValueError('Expected unit discount and strict positive reflection contraction')
+    n = len(mu)
+    if (d.get('servers') != 2*n or d.get('pools') != n or depth.shape != (n,)
+            or depth.dtype.kind not in 'iu' or np.any((depth < 1) | (depth > d['servers']))):
+        raise ValueError("Expected one depth in [1, servers] per pool")
+    levels = prepared[3] if prepared is not None else None
+    limit = int(depth.max())
+    if levels is None or len(levels) < limit.bit_length():
+        levels = table(mu,v,alpha,limit)
     individual,up=model.root_bounds(mu,v);ell=witnesses(levels,depth)
     low=max(0,int(mu.sum())*A+int(((A-alpha)*np.maximum(ell,individual)).sum()))
     high=int((mu+up).sum())*A
@@ -87,5 +110,5 @@ def replay(d,a,sol):
         optimal_policy_proved=True,optimal_value_interval_closed=lo==hi,policy='Minimal causal fixed point of the full cyclic oblique reflection map.',
         model_scope='All times, all admissible adapted controls of the paper Section 7 Case I diffusion. Costs of the finite renewal networks are separate.',
         upper_source='Feasible full-cycle regulator obtained by the nonnegative inverse of I-P acting on independent scalar regulators; discounted Brownian passage transforms bounded above.',
-        lower_source='Simple, independently weighted predecessor chains in the physical cycle; scalar passage transforms rounded below with exact integer arithmetic.',
+        lower_source='Cyclic predecessor sums with nonnegative covariance cross terms omitted only in the variance lower bound. Scalar passage transforms rounded down.',
         finite_renewal_intervals=finite_network(a))

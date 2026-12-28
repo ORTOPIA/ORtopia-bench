@@ -255,6 +255,13 @@ def separate_verdict(report, packet, direction, pid):
                     report.update(category=category, feasibility_passed=False, format_passed=True,
                                   reason=f"{item.get('name', item['kind'])}: violation {amount} exceeds tolerance {tol}")
                     break
+    bound=report.get("details")
+    if (accepted is False and isinstance(bound,dict) and bound.get("partial_infeasibility") is True
+            and bound.get("method")=="zonal_positions"
+            and bound["minimum_violation"]>bound["constraint_tolerance"]):
+        category="constraint_violation"
+        report.update(category=category,feasibility_passed=False,check_completed=True,
+                      reason="Zonal net energy positions contradict accepted bids and demand")
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

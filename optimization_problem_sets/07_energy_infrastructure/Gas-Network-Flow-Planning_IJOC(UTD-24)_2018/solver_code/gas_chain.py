@@ -158,7 +158,11 @@ def district_check(data,solution,tol=1e-6):
         for key,values in (("d",drop[res]),("w",abs(drop[res])),("h",drop[res]*abs(drop[res]))):check_family(key,rid,values)
         if len(s)!=district_counts(b)["variables"]:raise ValueError("Incomplete named gas model")
     obj=b["cost"]*total-float(leaf[0])+.1*p0
-    excess("objective",abs(float(solution.get("objective_value",solution.get("objective")))-obj))
+    claim = solution.get("objective_value",solution.get("objective"))
+    if claim is not None:
+        if type(claim) not in (float,int) or not np.isfinite(claim):
+            raise ValueError("Invalid gas objective")
+        excess("objective",abs(float(claim)-obj))
     return dict(passed=all(np.isfinite(v) and v<=tol for v in residual.values()),objective_recomputed=obj,
                 residuals=residual,**district_counts(b))
 

@@ -76,7 +76,57 @@ def check(pid, instance, solution, scratch):
         return {"passed": False, "problem_id": pid, "error": f"{type(exc).__name__}: {exc}"}
 
 
+def _check_sparse_policy(data,row):
+    # A finite closed policy with discounted transitions has a unique value.
+    # Check every exported Bellman equality exactly. No optimality claim is
+    # made for states/actions outside the submitted policy's support.
+    from fractions import Fraction as F
+    def q(x):
+        if type(x) not in (str,int,float):raise ValueError('Expected numeric value')
+        return F(str(x))
+    k=data['k'];cap=q(data['capacity']);gamma=q(data['gamma'])
+    law=[(q(r['d']),q(r['prob'])) for r in data['demand']]
+    if not 0<gamma<1 or sum(prob for _,prob in law)!=1 or any(p<=0 or x<0 for x,p in law):
+        raise ValueError('Discount or demand law')
+    if row['instance_id']!=data['instance_id']:raise ValueError('Wrong instance')
+    def action(r):return (r['r'],q(r['u']),q(r['z']))
+    table={}
+    for a in row['certificate']['policy']:
+        key=(a['t'],q(a['x']))
+        if key in table or type(key[0])!=int:raise ValueError('Duplicate policy state or nonintegral age')
+        table[key]=(action(a),q(a['value']))
+    root=(data['t0'],q(data['x0']))
+    if table[root][0]!=action(row['initial_decision']):raise ValueError('Conflicting initial action')
+    fresh=(0,F(0));claim=(action(row['fresh_decision']),q(row['fresh_value']))
+    if table.setdefault(fresh,claim)!=claim:raise ValueError('Inconsistent fresh decision')
+    frontier=[fresh,root];seen=set()
+    while frontier:
+        state=frontier.pop()
+        if state in seen:continue
+        if state not in table:raise ValueError('Missing positive-probability state')
+        seen.add(state)
+        t,x=state;(r,u,z),v=table[state];age=t*(1-r)
+        if type(r)!=int or r not in (0,1) or not 0<=t<=k or x<0:raise ValueError('Invalid reset or state')
+        if age>=k or u<0 or z!=x*(1-r)+u or z>cap:
+            return dict(passed=False,feasibility_passed=False,reason=f'Purchase or reset deadline at {state}')
+        if r and z!=claim[0][2]:raise ValueError('Reset target disagrees with fresh action')
+        expected=q(data['c_u'])*u+q(data['c_r'])*r*x
+        for demand,prob in law:
+            child=(age+1,max(F(0),z-demand))
+            if child not in table:raise ValueError('Missing demand branch')
+            frontier.append(child)
+            expected+=prob*(q(data['p'])*max(F(0),demand-z)+q(data['q'][age])*min(z,demand)+gamma*table[child][1])
+        if expected!=v:raise ValueError('Incorrect discounted policy value at '+str(state))
+    if seen!=set(table) or table[root][1]!=q(row['objective']):raise ValueError('Support or initial cost mismatch')
+    return dict(passed=True,feasibility_passed=True,optimality_passed=None,objective_verified=True,
+                objective_exact=str(table[root][1]),objective=float(table[root][1]),
+                verification_scope='Reachable states and exact discounted policy value',states_checked=len(seen))
+
+
 def _verify(instance, solution, scratch, row, wrapped):
+    if (not strict_mode() and 'actions_by_age' not in row and isinstance(row.get('certificate'),dict)
+            and 'policy' in row['certificate'] and _read(instance).get('mesh_encoding')=='integer_half_lots_v1'):
+        return _check_sparse_policy(_read(instance),row)
     sys.path.insert(0, str(SOLVER / "source"))
     from publication_check import check as verify
     public = {"instance_sha256", "objective_sense", "status", "objective_value", "objective_exact",

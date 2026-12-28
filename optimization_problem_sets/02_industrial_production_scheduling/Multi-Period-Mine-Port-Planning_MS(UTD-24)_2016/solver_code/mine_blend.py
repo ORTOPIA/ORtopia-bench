@@ -88,11 +88,20 @@ def mine_values(data,b,ix,nv,candidate):
     names=candidate.get('decision_values',candidate.get('variables'))
     if not isinstance(names,dict) or len(names)!=nv:raise ValueError('Incomplete native mine plan')
     v=np.empty(nv);p=data['mine_population'];ms=[f'm{i}' for i in range(b['n'])];C=p['candidates'];P=p['ports'];L=p['grades']
+    # A complete table identifies the time origin unambiguously. Never
+    # infer missing dispatches from a partial or mixed-origin table.
+    zero = f'r[{P[0]},{L[0]},export,{ms[0]},{C[0]},0,0]' in names
+    last = f'r[{P[0]},{L[0]},export,{ms[0]},{C[0]},{b["T"]},{b["T"]}]' in names
+    if zero == last:
+        raise ValueError("Missing or ambiguous origin for mine time coordinates")
+    base = 0 if zero else 1
+    if any(type(val) not in (float,int) for val in names.values()):
+        raise ValueError("Expected numeric mine decisions")
     for i,j in np.ndindex(ix['s'].shape):v[ix['s'][i,j]]=names[f's[{ms[i]},{C[j]}]']
     for i,j,l,a,k in np.ndindex(ix['r'].shape):
-        t,tp=b['win'][k];v[ix['r'][i,j,l,a,k]]=names[f'r[{P[a]},{L[l]},export,{ms[i]},{C[j]},{t+1},{tp+1}]']
+        t,tp=b['win'][k];v[ix['r'][i,j,l,a,k]]=names[f'r[{P[a]},{L[l]},export,{ms[i]},{C[j]},{t+base},{tp+base}]']
     for key,fam in [('zp','zplus'),('zm','zminus'),('dp','dplus'),('dm','dminus')]:
-        for a,l,t in np.ndindex(ix[key].shape):v[ix[key][a,l,t]]=names[f'{fam}[{P[a]},{L[l]},export,Fe,{t+1}]']
+        for a,l,t in np.ndindex(ix[key].shape):v[ix[key][a,l,t]]=names[f'{fam}[{P[a]},{L[l]},export,Fe,{t+base}]']
     return v
 
 def mine_validate_vector(b,ix,v,objective):
@@ -104,7 +113,11 @@ def mine_validate_vector(b,ix,v,objective):
     add('one production candidate',abs(s.sum(axis=1)-1));add('material balance',abs(prod-s[:,:,None,None]*b['prod']));add('receiving capacity',qty.sum(axis=1)-b['cap']);add('upper chemical deviation',abs(zp-chem+b['hi']*qty));add('lower chemical deviation',abs(zm-b['lo']*qty+chem));add('positive upper',abs(dp-np.maximum(0.,zp)));add('positive lower',abs(dm-np.maximum(0.,zm)));rep['domains']=float(max(0.,-s.min(),s.max()-1,abs(s-np.rint(s)).max(),-r.min(),-dp.min(),-dm.min()));obj=float(-b['T']*.5*(s*b['revenue']).sum()+b['weight']*(dp+dm).sum());rep['objective']=abs(objective-obj);return dict(passed=bool(np.isfinite(v).all() and max(rep.values())<1.e-5),variables=v.size,constraints=rows,objective_recomputed=obj,residuals=rep,period_inbound=qty.sum(axis=1).tolist(),method='All native candidate, dated shipment, reception, blend and both exact positive-part conditions')
 
 def mine_check(data,candidate):
-    b=mine_arrays(data);ix,nv=mine_layout(b);v=mine_values(data,b,ix,nv,candidate);return mine_validate_vector(b,ix,v,candidate['objective_value'])
+    b=mine_arrays(data);ix,nv=mine_layout(b);v=mine_values(data,b,ix,nv,candidate)
+    value = candidate.get("objective_value",candidate.get("objective"))
+    if value is None:
+        value = float(mine_cost(b,ix,nv) @ v)
+    return mine_validate_vector(b,ix,v,value)
 
 def solve_mine_population(data,limit=3600,reference=None,return_reference=False):
     import os,time,numpy as np,gurobipy as gp

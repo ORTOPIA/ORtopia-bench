@@ -102,7 +102,14 @@ def verify(d,a,s):
     if worst>5e-5:return dict(passed=False,bellman_violation=worst)
     h=d['hires'];p=d['probes'];earned=0;acts=[];markets=[]
     for i in range(T):
-        point,opt=exact_market(d,a,T-i,h,p,s['online_primal'][i],s['online_dual'][i])
+        row=s['online_primal'][i]
+        target=(T-i)*a['public'].astype(np.float64)/d['public_denominator']
+        errs=abs(row.sum(axis=1)-target)
+        if np.any(errs>5e-5):
+            j=int(errs.argmax())
+            return dict(passed=False,feasibility_passed=False,
+                        reason=f'LP type mass at step {i}, type {j}: {row[j].sum():.12g} != {target[j]:.12g}')
+        point,opt=exact_market(d,a,T-i,h,p,row,s['online_dual'][i])
         probed,hire,reward,action=choose(d,a,i,point);markets.append(str(opt))
         acts.append([h,p,action,hire,reward]);h-=hire;p-=probed;earned+=reward
         if min(h,p)<0:return dict(passed=False)

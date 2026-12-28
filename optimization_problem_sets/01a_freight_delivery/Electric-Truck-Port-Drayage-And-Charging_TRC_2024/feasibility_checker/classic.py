@@ -78,6 +78,9 @@ class CandidateMismatch(ValueError):
 def _compact_trips(data, raw, verifier):
     """Expand travel and charging times, without choosing stops, jobs or times."""
     plans = raw.get("plans")
+    if isinstance(plans,dict) and plans and all(isinstance(v,dict) and set(v)=={'trips'}
+                                               and isinstance(v['trips'],list) for v in plans.values()):
+        plans={vid:v['trips'] for vid,v in plans.items()}
     if not isinstance(plans,dict) or not plans or not all(isinstance(v,list) for v in plans.values()):
         return raw
     vehicles = {v["id"]:v for v in data["vehicles"]}
@@ -107,10 +110,18 @@ def _compact_trips(data, raw, verifier):
             if not isinstance(charge,dict) or not set(charge)<=set(path[1:]) or len(set(path))!=len(path):
                 raise ValueError("Invalid charge locations or repeated stop")
             arrived, bits = [], dict.fromkeys(path,0)
-            for a,b,start in zip(path,path[1:],departures):
+            for key_soc in ('departure_energy','arrival_energy'):
+                if key_soc in row and (not isinstance(row[key_soc],list) or len(row[key_soc])!=len(departures)):
+                    raise ValueError("Invalid energy coordinates")
+            for index,(a,b,start) in enumerate(zip(path,path[1:],departures)):
                 edge = roads[a,b]
                 end = start + edge["travel_time"]
                 use = edge["energy_consumption_empty" if job is None else "energy_consumption_loaded"]
+                for key_soc,expected in (('departure_energy',energy),('arrival_energy',energy-use)):
+                    if key_soc in row:
+                        value=row[key_soc][index]
+                        if type(value) not in (int,float) or not abs(value-expected)<=1.e-8:
+                            raise ValueError("Reported vehicle energy disagrees with the submitted route")
                 append({"kind":"travel","from":a,"to":b,"start":start,"end":end,"trip":t,
                         "loaded":job is not None,"energy_before":energy,"energy_after":energy-use})
                 energy -= use

@@ -18,6 +18,15 @@ def check(instance_path, solution_path):
             report = json.load(stream)
         if result.returncode and report.get("passed") is True:
             return {"passed": False, "error": "The verifier did not complete successfully"}
+        if report.get('passed'):
+            from fractions import Fraction as F
+            for item in report.get('checks',[]):
+                if item.get('test')=='Rational workload feedback, HJB and lift':
+                    report.update(objective_exact=item['value_exact'],objective=float(F(item['value_exact'])),
+                                  verification_scope='Rational feedback and physical class decisions')
+                if item.get('capacity_multiplier_verified') is False:
+                    report.update(passed=False,feasibility_passed=True,optimality_passed=None,
+                                  reason='Price and demand decisions feasible; reported SKU capacity multiplier is inconsistent')
         return report
 
 import math

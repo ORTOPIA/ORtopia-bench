@@ -91,7 +91,7 @@ def public_check(instance, solution, row, scratch):
     except (TypeError, ValueError, ArithmeticError) as exc:
         return dict(passed=False, feasible=True, state="incorrect_evaluation", check_completed=True,
                     reason=str(exc), verification_scope=scope, objective_verified=False,
-                    objective_value=objective)
+                    objective_value=objective, recomputed_evaluation=value)
     if value is None and submitted is not None or objective is None and claim is not None:
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
@@ -141,8 +141,30 @@ def evaluate(d, v, instance, solution, scratch):
     import numpy as np
     check_fields(v, {"kind"}, {"fitted_policy", "fitted_policy_sha256", "action_encoding"})
     if v["kind"] == "no_substitution":
-        need(v.keys() == {"kind"}, "Unexpected substitution parameters")
+        need(v.get("fitted_policy") is None and v.get("fitted_policy_sha256") is None
+             and v.get("action_encoding", "0 = no substitution") == "0 = no substitution",
+             "A no-substitution policy cannot carry fitted actions or a conflicting encoding")
         need(d["standby_count"] >= 0 and d["target_buses"] > 0, "Invalid fleet")
+        if ("diagnostic_epochs" not in d and
+                (d["target_buses"],d.get("scheduled_reference_buses"),d["standby_count"]) == (1,1,1)):
+            from bus_stats import TEST_PATHS, content_hash, encode, moments
+            import physical
+            config = physical.configuration(d)
+            seed = 308410000 + int(content_hash(encode(config)),16) % 1000000
+            noise = physical.make_noise(config,seed,TEST_PATHS)
+            noise.setflags(write=False)
+            # The physical simulator uses -1 for idle and 0 for the first
+            # vehicle. The typed no-substitution decision never dispatches.
+            def idle(state):
+                return np.full(TEST_PATHS,-1,dtype=int)
+            run = physical.simulate(config,noise,idle,trace=False)
+            costs = np.asarray(run["costs"])
+            actions = np.asarray(run["actions"])
+            need(costs.shape == (TEST_PATHS,5) and np.isfinite(costs).all() and np.min(costs)>=0
+                 and actions.shape == (60,TEST_PATHS) and np.all(actions == -1), "Invalid idle simulation")
+            r = moments(costs.sum(axis=1))
+            return ("Held-out four-hour simulation of empty standby matching",
+                    {"mean":r["mean"],"ci95":r["ci95"]},r["mean"])
         return "Empty standby matching at every decision epoch", None, None
     support(v["kind"] == "paper_adp" and "diagnostic_epochs" not in d,
             "A multi-vehicle controller needs an observable matching at every decision epoch")

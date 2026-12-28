@@ -98,13 +98,37 @@ def public_check(instance, solution, row, scratch):
                     need(close((1-prior)*pair[0]+prior*pair[1],named),
                          f"Reported expected profit conflicts with {field}")
         if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-            compare(value, submitted["value"])
+            if (submitted.get("value_type") == "interval_vector" and isinstance(value,dict)
+                    and "environments" in value):
+                rows, claims = value["environments"], submitted["value"]
+                need(type(claims) is list and len(claims)==len(rows), "Wrong profit environment count")
+                def interval(bounds):
+                    need(type(bounds) is list and len(bounds)==2 and
+                         all(type(x) in (int,float) and math.isfinite(x) for x in bounds),
+                         "Expected finite endpoints")
+                    lo,hi = (Q(str(x)) for x in bounds)
+                    need(lo <= hi,"Reversed evaluation interval")
+                    return lo,hi
+                for i,(r,c) in enumerate(zip(rows,claims)):
+                    need(type(c) is dict and {"profit"} <= c.keys() <= {"profit","regret"},
+                         f"Unknown interval fields for environment {i}")
+                    lo,hi = interval(c["profit"])
+                    need(lo <= Q(r["value"]) <= hi, f"Profit interval excludes environment {i} value")
+                    if "regret" in c:
+                        interval(c["regret"])
+                if any("regret" in c for c in claims):
+                    return dict(passed=None,feasible=True,state="partial_evaluation",check_completed=True,
+                                verification_scope=scope,objective_verified=False,recomputed_evaluation=value,
+                                profit_intervals_verified=True,
+                                reason="Profit intervals verified. Regret claims require separate optimal-profit bounds.")
+            else:
+                compare(value, submitted["value"])
         if objective is not None and claim is not None:
             need(close(objective, claim), "Incorrect objective value")
     except (TypeError, ValueError, ArithmeticError) as exc:
         return dict(passed=False, feasible=True, state="incorrect_evaluation", check_completed=True,
                     reason=str(exc), verification_scope=scope, objective_verified=False,
-                    objective_value=objective)
+                    objective_value=objective, recomputed_evaluation=value)
     if value is None and submitted is not None or objective is None and claim is not None:
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",

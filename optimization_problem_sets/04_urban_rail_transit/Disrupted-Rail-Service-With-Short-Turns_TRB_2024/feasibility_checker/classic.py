@@ -92,6 +92,75 @@ def _equal(a, b, name, tolerance=1e-06, mismatch=ValueError):
     elif a != b:
         raise mismatch(name + ': value differs')
 
+def _service_rows(data,plan,module):
+    # The train, ordered station list, departure and visit times are all
+    # submitted decisions. Replay only the deterministic OD and FIFO state.
+    import numpy as np
+    z=data['completed_model_data'];T=z['T0_s'];offset=z['fleet_by_side'][0]
+    def same(left,right,label):
+        x=np.asarray(left,float);y=np.asarray(right,float)
+        if x.shape!=y.shape or not np.isfinite(x).all() or not np.allclose(x,y,atol=1.e-5,rtol=0):
+            raise CandidateMismatch(label)
+    def vehicle(train):
+        if type(train)!=int or not 0<=train<sum(z['fleet_by_side']):raise ValueError('Invalid train identity')
+        return f'0-{train}' if train<offset else f'1-{train-offset}'
+    jobs=[];records={};endpoints=[]
+    if not all(len(plan[name])==2 for name in ('services','train_ids','eta_s')):
+        raise ValueError('Require both directions')
+    for agent,services in enumerate(plan['services']):
+        same(plan['train_ids'][agent],[v['train_id'] for v in services],'Vehicle assignment aliases')
+        same(plan['eta_s'][agent],[v['eta_s'] for v in services],'Timetable aliases')
+        for k,row in enumerate(services):
+            phase={'initial':'partial','regular':'regular','loop':'loop'}[row.get('kind',row['route'])]
+            path=row['route'] if 'kind' in row else row['stations']
+            times=row['times_s'] if 'kind' in row else row['tau_s']
+            if row['direction']!=agent or row['k']!=k or len(path)!=len(times) or not path:
+                raise ValueError('Incomplete service trajectory')
+            eta=row['eta_s']
+            last=services[k-1]['eta_s'] if k else T-100
+            if k or row.get('headway_s') is not None:
+                # Legacy public service tables measure the first interval
+                # from the disruption time, not from the last normal train.
+                same(row['headway_s'],eta-(last if k else T),'Departure interval')
+            if 'headways_s' in plan:same(plan['headways_s'][agent][k],row['headway_s'],'Headway aliases')
+            job=dict(id=len(jobs),agent=agent,phase=phase,vehicle=vehicle(row['train_id']),path=path,
+                     times=times,eta=eta,headway=eta-last,origin=times[0],previous_eta=last)
+            if phase=='partial':job['initial_index']=k
+            if phase!='regular':
+                job['turn_interval']=[eta-z['turn_s']-z['dwell_s'],eta-z['dwell_s']]
+            records[job['id']]=row;jobs.append(job)
+        endpoints.append(jobs[-1])
+    ready={f'{r}-{index}':T-stagger for r in (0,1)
+           for index,stagger in enumerate(z['depot_initial_stagger_s'][r],z['initial_disrupted_counts'][r])}
+    for j in sorted(jobs,key=lambda j:(j['phase']!='partial',j['times'][0],j['agent'],j['eta'])):
+        if j['phase']!='partial':j['ready']=ready[j['vehicle']]
+        target=0 if j['path'][-1]==0 else 1
+        ready[j['vehicle']]=j['times'][-1]+z['depot_shunt_s'][target]
+    base_jobs=module.baseline(data);baseline=module.evaluate(data,base_jobs,normal=True)
+    original={(j['agent'],j['eta']):j for j in base_jobs}
+    res=module.evaluate(data,jobs,details=True)
+    queues=np.array(z['initial_queues'],float)
+    loads={j['id']:[] for j in jobs}
+    for event in res['events']:
+        queues[event['direction'],event['station']]=event['left_queue']
+        loads[event['job']].append(sum(event['load']))
+    for j in jobs:
+        row=records[j['id']];counts=loads[j['id']]
+        if 'loads' in row:same(row['loads'],counts,'Service OD load')
+        if 'arc_loads' in row:
+            same(row['arc_loads'],[q for q,u,v in zip(counts,j['path'],j['path'][1:]) if u!=v],'Segment OD load')
+    same(plan['final_queues'],queues,'Final OD queue')
+    if 'recovery_eta_s' in plan:same(plan['recovery_eta_s'],[j['eta'] for j in endpoints],'Terminal service')
+    if 'recovery_indices' in plan:
+        same(plan['recovery_indices'],[z['baseline_eta_s'][j['agent']].index(j['eta']) for j in endpoints],'Baseline index')
+    if 'waiting_cost' in plan:same(plan['waiting_cost'],res['waiting_cost'],'Passenger wait cost')
+    if 'operating_cost' in plan:same(plan['operating_cost'],res['energy_cost']+res['nonenergy_cost'],'Operating cost')
+    res['jobs']=jobs
+    res['termination']=[dict(agent=r,job=j['id'],eta=j['eta'],
+        baseline_left=baseline['left'][original[r,j['eta']]['id']],actual_left=res['left'][j['id']])
+        for r,j in enumerate(endpoints)]
+    return res
+
 def check_special(context):
     """Return a newly computed report, or None for other problem families."""
     pid = context['problem_id']
@@ -105,6 +174,8 @@ def check_special(context):
         module = load(solver)
         module._active_deadline = math.inf
         sol = result['solution']
+        if 'jobs' not in sol and 'services' in sol:
+            sol=_service_rows(data,sol,module)
         report = module.check_complete(data, sol['jobs'], sol, module.baseline, module.evaluate, module.validate)
         _equal(result['objective_value'], sol['reward'], 'top-level objective')
         if not isinstance(report, dict) or type(report.get('passed')) is not bool:

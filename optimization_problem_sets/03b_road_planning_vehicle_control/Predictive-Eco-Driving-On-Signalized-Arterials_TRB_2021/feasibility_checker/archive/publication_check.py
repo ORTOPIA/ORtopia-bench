@@ -45,7 +45,21 @@ def verify_grid(case,res):
     from fractions import Fraction as Q
     from math import isqrt,isfinite
     if res.get('instance_id',case['instance_id'])!=case['instance_id']:raise ValueError('incorrect case')
-    n,mu,g,x0,v0,tau,jam=grid_parameters(case);var=res.get('variables',res);raw=var['u'];low=Q(case['u_min']);high=Q(case['u_max']);dt=Q(case['delta_t'])
+    n,mu,g,x0,v0,tau,jam=grid_parameters(case);var=res.get('variables',res);low=Q(case['u_min']);high=Q(case['u_max']);dt=Q(case['delta_t'])
+    if 'u' not in var and var.get('free_control_indices_zero_based')==[]:
+        lo_idx=var['lower_bound_control_indices_zero_based']
+        hi_idx=var['upper_bound_control_indices_zero_based']
+        if (not isinstance(lo_idx,list) or not isinstance(hi_idx,list)
+            or len(lo_idx)+len(hi_idx)!=n-1
+            or any(type(j)!=int for j in lo_idx+hi_idx)
+            or sorted(lo_idx+hi_idx)!=list(range(n-1))
+            or var.get('stages',n)!=n or var.get('encoding')=='constant_acceleration_runs'):
+            raise ValueError('Bound indices must partition the nonterminal controls')
+        raw=[None]*n
+        for j in lo_idx:raw[j]=low
+        for j in hi_idx:raw[j]=high
+        raw[-1]=var['terminal_control']
+    else:raw=var['u']
     if var.get('encoding')=='constant_acceleration_runs':
         runs=[(count,Q(a)) for count,a in raw]
     else:runs=[(1,Q(a)) for a in raw]

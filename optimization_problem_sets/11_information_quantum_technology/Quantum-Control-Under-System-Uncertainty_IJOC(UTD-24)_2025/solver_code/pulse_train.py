@@ -120,9 +120,15 @@ def pulse_check(d,sol,tol=2e-6):
     loss=np.asarray(loss);tau=float(sol["risk_threshold"]);r=np.asarray(sol["risk_excess"],float)
     if r.shape!=p.shape or not np.isfinite(r).all() or not np.isfinite(tau):return dict(passed=False,reason="Invalid submitted risk threshold or excess")
     delta=u.sum(axis=0)-1;value=float(d["alpha"]*(p@loss)+(1-d["alpha"])*(tau+p@r/d["eta"])+d["theta"]*(delta@delta))
-    claimed=float(sol.get("objective_value",sol.get("objective")))
-    err=max(float((-r).max()),float((loss-tau-r).max()),abs(claimed-value))
-    return dict(passed=bool(np.isfinite(claimed) and err<=tol),max_violation=err,objective_recomputed=value,scenario_losses=loss.tolist(),
+    # Score metadata cannot repair or invalidate a CVaR constraint.
+    if not np.isfinite(value) or not np.isfinite(loss).all():
+        return dict(passed=False,error="Nonfinite Euler propagation")
+    excess_error = max(0.,float((-r).max()),float((loss-tau-r).max()))
+    claims = [sol[k] for k in ("objective_value","objective") if sol.get(k) is not None]
+    valid = all(type(v) in (float,int) and np.isfinite(v) and abs(v-value)<=tol for v in claims)
+    return dict(passed=bool(excess_error<=tol and valid),
+                feasibility_passed=bool(excess_error<=tol),objective_verified=bool(valid),
+                constraint_tolerance=tol,max_violation=excess_error,objective_recomputed=value,scenario_losses=loss.tolist(),
                 variables_lower_bound=2*n+8*len(p)*n,constraints_lower_bound=8*len(p)*n,
                 method="All submitted control bounds, each complex Euler product, the three scenario trace losses and CVaR epigraph were independently evaluated.")
 

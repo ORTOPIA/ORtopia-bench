@@ -61,7 +61,21 @@ def check(instance_path,solution_path):
     except (ValueError,KeyError,TypeError) as exc:
         return dict(passed=False,state="rejected",check_completed=True,optimization_executed=False,violations=[str(exc)])
     submission=read(solution_path)
+    vars=submission['variables']
+    if 'worst_case_law' not in vars and 'probabilities_f64z' in vars:
+        # Recover only a deterministic score from the submitted weights;
+        # all probabilities, moments and the independent lower bound are
+        # still evaluated by the same validation code below.
+        from moment_market import moment_unpack, moment_atoms
+        import numpy as np
+        q=vars['model_variables']['q']
+        weights=moment_unpack(data,vars);axes=moment_atoms(data,q)
+        gross=float(weights@(axes['price']*np.minimum(q,axes['demand'])))
+        vars['worst_case_law']=dict(probabilities_f64z=vars['probabilities_f64z'],
+                                    gross_revenue=vars.get('gross_revenue',gross))
     report=moment_reference_check(data,outer,submission)
+    if report.get('passed') and report['details']['inner_optimal_at_submitted_Q']:
+        report.update(objective=outer['retailer_profit'],objective_verified=True)
     if report['passed'] and submission.get('status')=='OPTIMAL_IMPLICIT_EXACT':
         from exact_sharing import exact_sharing
         native=module('05_solver.py','m9_exact')

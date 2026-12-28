@@ -39,7 +39,7 @@ def _candidate(instance, solution):
     if not any(key in raw for key in ("schema_version", "contract_sha256", "representation", "template")):
         return raw, False
     fields = {"schema_version", "problem_id", "instance_sha256", "decisions"}
-    if raw.get("schema_version") == "benchmark.template.v1":
+    if raw.get("schema_version") in ("benchmark.template.v1", "benchmark.solution.v1"):
         if not fields <= raw.keys() <= fields | {"instructions"}:
             raise ValueError("Fill the template and remove its blank marker")
     else:
@@ -109,11 +109,29 @@ def support(ok, message):
 
 def public(instance, solution, row, scratch):
     from fractions import Fraction as Q
-    if "certificate" in row or "regimes" in row or "realized_sales" in row:
+    if "realized_sales" in row or ("certificate" in row and "regimes" not in row):
         return None
     data = _read(instance)
     actions = row["actions"]
     regime = row["selected_regime"]
+    if "regimes" in row:
+        # Only the selected contracts are decisions. Certificates for
+        # alternative menus do not certify optimality in public mode.
+        rec = row["regimes"][regime]
+        if "forecast" in actions:
+            labels = {"N":"N"} if regime=="N" else {"H":"H","L":"L"}
+            require_public(actions["forecast"] is (regime=="F") and actions["accept"] == labels,
+                           "Inconsistent selected menu")
+            if "contracts" in actions and actions["contracts"] != rec["contracts"]:
+                raise ValueError("Conflicting selected contracts")
+            if "actions" in rec and rec["actions"] != actions:
+                raise ValueError("Conflicting acceptance")
+            actions = {}
+            for label, term in rec["contracts"].items():
+                require_public(term.get("intended_signal",label)==label,"Wrong signal")
+                actions[label]={k:term[k] for k in ("q","r","t")}
+        elif "actions" in rec and rec["actions"]!=actions or "contracts" in rec and rec["contracts"]!=actions:
+            raise ValueError("Conflicting selected contracts")
     require_public(regime in ("N","F") and set(actions) == ({"N"} if regime=="N" else {"H","L"}),
                    "Wrong forecasting regime or contract labels")
     require_public(row.get("instance_id", data["instance_id"]) == data["instance_id"], "Instance identity")
@@ -123,8 +141,12 @@ def public(instance, solution, row, scratch):
         return Q(str(value))
     choices = {name:{key:q(x) for key,x in a.items()} for name,a in actions.items()}
     if data.get("grid_sales_layout") == "original-finite-demand-sales-v1":
-        from publication_check import grid_contract_values
-        obj = grid_contract_values(data, choices)
+        from publication_check import ContractViolation, grid_contract_values
+        try:
+            obj = grid_contract_values(data, choices)
+        except ContractViolation as exc:
+            return dict(passed=False,feasibility_passed=False,reason=str(exc),
+                        verification_scope="Exact rational IC and IR; no tolerance")
     else:
         from publication_verifier import evaluate
         laws = {}

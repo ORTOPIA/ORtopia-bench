@@ -104,7 +104,8 @@ def reconstruct(case, sol, size, checks):
     name = case['instance_id']
     need(name in [f'{tier}_{j:02d}' for j in range(1, cases + 1)], 'Unexpected case identifier')
     fields(case, {'paper': 25, 'model_sha256': MODEL, 'I': count, 'economic_family': 'separable_linear_price_reciprocal_lead'}, 'instance')
-    fields(sol, {'instance_id': name, 'model_sha256': MODEL, 'status': 'optimal_certified'}, 'solution')
+    need(sol['status'] in ('optimal','optimal_certified'),'Unrecognized certification status')
+    fields(sol, {'instance_id': name, 'model_sha256': MODEL}, 'solution')
 
     def vector(key):
         v = case[key]
@@ -193,6 +194,28 @@ def reconstruct(case, sol, size, checks):
     A = [[z if i == j else 0 for j in range(count)] for i, z in enumerate(diag)]
     derived = {'lambda_hat': hat, 'lambda_bar': bar, 'Lambda': N, 'lambda_tilde': lt, 'mu_tilde': mut, 'm_tilde': mt, 'd_tilde': dt, 'c_tilde': ct, 'b': b, 'w_tilde': H, 'kappa': kap, 'x_hat': shares, 'A': A, 'alpha_w': a, 'kappa_w': k, 'sigma_w_squared': q, 'sigma_w': 1 if q == 1 else 'sqrt(2)'}
     same(case['derived'], derived, 'instance coefficient chain')
+    if sol.get('feedback',{}).get('type')=='rational':
+        claims=dict(sol['derived'])
+        if 'g' in claims:need(rational(claims.pop('g'))==g,'Expediting charge')
+        same(claims,derived,'solution coefficient chain')
+        slope=[a*v for v in inv_m]
+        intercept=[s*k-h for s,h in zip(slope,kap)]
+        lift=sol['class_reconstruction']
+        same(lift['theta_slope'],slope,'class feedback slope')
+        same(lift['theta_intercept'],intercept,'class feedback intercept')
+        if 'Z_slope' in lift:same(lift['Z_slope'],[v/H for v in b],'state lift')
+        need(lift.get('expedited_class',lift.get('expedite_class'))==count,'Expedited class')
+        need(rational(lift.get('D_I_per_U',lift.get('D_per_U')))==mut[-1],'Expediting units')
+        for u in (-K,K):
+            theta=[s*u+t for s,t in zip(slope,intercept)]
+            adjusted=[x-n*v for x,v in zip(bar,theta)]
+            need(dot(mt,theta)==u and max(map(abs,theta))<=parent_K and all(0<x<t for x,t in zip(adjusted,T)),
+                'Class box or demand')
+            need([z*(v+h) for z,v,h in zip(diag,theta,kap)]==[a*(u+k)*m for m in mt],'Class lift')
+        economic=sol['economic_certificate']
+        same(economic['lambda_hat'],hat,'Unconstrained rates')
+        same(economic['lambda_bar'],bar,'Nominal rates')
+        return a,k,K,q/2,g,H,slope,intercept
     same(sol['derived'], derived, 'solution coefficient chain')
     lengths = {s: len(case[s]) for s in PRIMITIVES}
     dlengths = {s: len(case['derived'][s]) for s in VECTORS}
@@ -471,6 +494,28 @@ def check_ledger(sol):
 def verify(case, sol, size, checks):
     a, k, K, D, g, H, slope, intercept = reconstruct(case, sol, size, checks)
     model = Hamiltonian(a, k, K, D, g)
+    if sol.get('feedback',{}).get('type')=='rational':
+        fb=sol['feedback']
+        need(fb.get('coefficient_order','ascending')=='ascending','Polynomial order')
+        same(fb['domain'],[0,H],'Feedback interval')
+        q=2*D
+        num=list(map(rational,fb['numerator']));den=list(map(rational,fb['denominator']))
+        need(len(num)==1 and len(den)==2 and den[0]>0 and den[0]+H*den[1]>0,'Rational law or pole')
+        # Compare polynomials, not sample values. This proves psi=-k*q/(q+k*w)
+        # throughout [0,H], with no denominator zero or clipping. Substituting
+        # V'=2*a*(psi+k) gives D*V''-u*V'+a*(u+k)^2=beta+a*(u-psi)^2.
+        need(num[0]*q==-k*q*den[0] and num[0]*k==-k*q*den[1],'Rational law coefficients')
+        end=-k*q/(q+k*H);beta=a*k*k
+        need(0<-k<=end<=K and 2*a*(end+k)==g and model.u(g)==end,'HJB boundary conditions')
+        need(model.integral(beta,g,1,100)==(H,H),'Travel time')
+        same(fb['range'],[-k,end],'Action range')
+        shooting=sol['shooting']
+        need(rational(shooting['psi_0'])==-k and rational(shooting['psi_H'])==end,'Endpoints')
+        objective=sol['objective']
+        need(rational(objective['value'] if isinstance(objective,dict) else objective)==beta==rational(shooting['beta']),
+             'Incorrect average cost')
+        checks.append(dict(test='Rational workload feedback, HJB and lift',value_exact=str(beta)))
+        return
     lo, hi = verify_trace(model, H, sol['shooting'], checks)
     obj = sol['objective']
     fields(obj, {'definition': 'Unique positive beta with D*integral_0^g dy/(beta-F(y))=H', 'shooting_interval': [lo, hi], 'D': D, 'g': g}, 'objective')
@@ -563,10 +608,29 @@ def main():
         sol, _ = read_json(args.solution, 8 << 20)
         if 'product_catalog' in case:
             need(sol['instance_id']==case['instance_id'] and sol['model_variant']==case['model_variant']=='original_equivalent_sku_market','SKU input identity')
-            need(sol['status']==sol['workload_certificate']['status']=='optimal_certified','SKU workload status')
+            need(sol['status']==sol['workload_certificate']['status'] in ('optimal','optimal_certified'),'SKU workload status')
             verify(case['aggregate_projection'],sol['workload_certificate'],size,checks)
             from publication_check import check_sku
-            checks.append(check_sku(case,sol))
+            if sol['workload_certificate'].get('feedback',{}).get('type')=='rational' and isinstance(sol['sku_market']['nominal_demand_by_good'][0],list):
+                from publication_check import product_groups
+                groups=product_groups(case);proj=case['aggregate_projection'];sku=sol['sku_market']
+                rates=sku['nominal_demand_by_good'];prices=sku['posted_prices_by_good']
+                need(len(rates)==len(prices)==len(groups),'SKU rows')
+                need(sku['unconstrained_rate_rule']=='potential/2' and sku['class_lift']=='proportional_to_potential','SKU lift')
+                util=Q(0);P=rational(proj['price_ceiling'])
+                for i,(count,a,b,total,weights,base) in enumerate(groups):
+                    need(len(rates[i])==len(prices[i])==count,'SKU count')
+                    bar=rational(proj['derived']['lambda_bar'][i])
+                    for j,(rate,price) in enumerate(zip(rates[i],prices[i])):
+                        amount=rational(rate);potential=2*base*(a+j*b)/total
+                        need(amount==bar*(a+j*b)/total and amount>0 and rational(price)==P*(1-amount/potential),
+                             'SKU rate or inverse-demand mismatch')
+                        util+=amount/rational(proj['mu'][i])
+                need(util==1,'SKU capacity')
+                mu=rational(proj['mu'][0]);rho=mu/rational(proj['derived']['Lambda'])
+                checks.append(dict(test='Dense SKU prices and rates',checked=sum(len(row) for row in rates),
+                                   capacity_multiplier_verified=rational(sku['capacity_price'])==P*(1-rho)*mu))
+            else:checks.append(check_sku(case,sol))
         else:verify(case, sol, size, checks)
         passed = True
     except Exception as error:

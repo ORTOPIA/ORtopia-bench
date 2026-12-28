@@ -65,8 +65,11 @@ def _stock(pid, d, sol):
         choices = np.broadcast_to(choices, (len(weights),))
     if choices.shape != (len(weights),):
         raise ValueError(f'decision must have shape ({len(weights)},) or (1,)')
-    if np.any(choices != choices[0]):
-        raise ValueError('P0466 requires a single second-stage decision')
+    differing = np.flatnonzero(choices != choices[0])
+    if differing.size:
+        j = int(differing[0])
+        return dict(passed=False, feasibility_passed=False, objective=None,
+                    reason=f'Single second-stage decision violated at {start} and {start+j}: {choices[0]} != {choices[j]}')
     bins = {}
     earned = 0
     for j, weight in enumerate(weights):

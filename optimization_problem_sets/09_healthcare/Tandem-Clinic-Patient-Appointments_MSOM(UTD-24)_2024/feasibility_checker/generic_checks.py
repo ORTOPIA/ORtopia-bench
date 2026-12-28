@@ -162,11 +162,31 @@ def audit_capture(ctx, invoke, candidate, case_index=0):
             actual = {'variables': model.NumVars, 'linear': model.NumConstrs, 'quadratic': model.NumQConstrs, 'general': model.NumGenConstrs, 'sos': model.NumSOS}
             if actual != expected[case_index]:
                 raise ValueError('Rebuilt model counts differ from reviewed execution: ' + str(actual) + ' != ' + str(expected[case_index]))
+        projected=[]
+        raw=candidate.get('decision_values')
+        if (isinstance(raw,dict) and not ctx.get('name_map') and not ctx.get('export_values')
+                and not ctx.get('strict_names') and not model.IsMultiObj and not model.NumQConstrs
+                and not model.NumGenConstrs and not model.NumQNZs and not model.NumSOS
+                and not model.NumPWLObjVars and len(raw)<model.NumVars):
+            # Isolated boundary binaries do not occur in the constraints
+            # or objective. Project only these Cartesian factors, retaining
+            # *all* original rows. No candidate decision is assigned here.
+            columns=model.getVars()
+            absent=[v for v in columns if v.VarName not in raw]
+            if (len(absent)+len(raw)==len(columns) and len({v.VarName for v in columns})==len(columns)
+                    and all(v.VType=='B' and v.LB==0 and v.UB==1 and v.Obj==0
+                            and model.getCol(v).size()==0 for v in absent)):
+                projected=[v.VarName for v in absent]
+                model.remove(absent)
+                model.update()
         values, source = candidate_values(ctx, model, candidate, case_index)
         if isinstance(values, dict) and set(values) != {v.VarName for v in model.getVars()}:
             raise ValueError('Missing or unknown candidate variable names')
         checked = ctx['audit_model'](model, values=values)
         checked['decision_source'] = source
+        if projected:
+            checked['isolated_binary_projection']=dict(count=len(projected),names=projected[:100],
+                all_original_rows_retained=True,values_assigned=False)
         if checked['passed']:
             checked['objective_recomputed'] = objective_value(model, values)
         if ctx.get('export_values'):

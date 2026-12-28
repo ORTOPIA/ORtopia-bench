@@ -85,7 +85,11 @@ def public_check(instance, solution, row, scratch):
     claim = row.get("objective_value")
     try:
         if value is not None and isinstance(submitted, dict) and submitted.get("value") is not None:
-            compare(value, submitted["value"])
+            if (submitted.get("value_type") == "scalar" and type(submitted["value"]) in (int,float)
+                    and isinstance(value, dict) and set(value) == {"value","value_decimal"}):
+                need(close(value["value_decimal"], submitted["value"]), "Incorrect scalar cost")
+            else:
+                compare(value, submitted["value"])
         if objective is not None and claim is not None:
             need(close(objective, claim), "Incorrect objective value")
     except (TypeError, ValueError, ArithmeticError) as exc:

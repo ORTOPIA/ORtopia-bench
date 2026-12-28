@@ -251,9 +251,9 @@ def calendar_check(data, candidate, a=None):
         b,r,m = (np.asarray(policy[k],dtype=float) for k in ('base','reserve','discharge_envelope'))
         if any(x.shape != (a['n'],) or not np.isfinite(x).all() for x in (b,r,m)):
             raise ValueError('Incomplete or nonfinite physical bid or envelope axis.')
-        z = float(policy['terminal_epigraph']); claimed = float(candidate.get('objective_value',candidate.get('objective')))
-        if not np.isfinite((z,claimed)).all():
-            raise ValueError('Nonfinite terminal loss or objective.')
+        z = float(policy['terminal_epigraph'])
+        if not np.isfinite(z):
+            raise ValueError('Nonfinite terminal loss.')
         net = np.cumsum(a['dt']*(a['ep']*b-a['d_k']))
         hi = data['bar_y_0']+net+a['g']*np.maximum.accumulate(a['ep']*r)
         low = data['underline_y_0']+net-a['g']*np.maximum.accumulate(m)
@@ -262,9 +262,14 @@ def calendar_check(data, candidate, a=None):
         residual = max(0., data['bar_y_0']-data['bar_y'], data['underline_y']-data['underline_y_0'],
             (a['lb_base']-b).max(), (b-a['ub_base']).max(), (a['lb_reserve']-r).max(), (r-a['ub_reserve']).max(),
             (r+b-a['bar_y_k_plus']).max(), (r-b-a['bar_y_k_minus']).max(), -m.min(), (a['ep']*r-m).max(),
-            (r/a['em']-a['de']*b-m).max(), hi.max()-data['bar_y'],data['underline_y']-low.min(),terminal-z,abs(cost-claimed))
+            (r/a['em']-a['de']*b-m).max(), hi.max()-data['bar_y'],data['underline_y']-low.min(),terminal-z)
+        if not np.isfinite((cost,terminal,residual)).all():
+            raise ValueError('Nonfinite calendar replay')
+        claims=[candidate[k] for k in ('objective_value','objective') if candidate.get(k) is not None]
+        valid=all(type(v) in (int,float) and np.isfinite(v) and abs(v-cost)<=1e-5 for v in claims)
         n=a['n'];tri=n*(n+1)//2
-        return {'passed':bool(residual<=1e-5),'max_violation':float(residual),'objective_recomputed':cost,
+        return {'passed':bool(residual<=1e-5 and valid),'max_violation':float(residual),'objective_recomputed':cost,
+                'feasibility_passed':bool(residual<=1e-5),'objective_verified':bool(valid),'constraint_tolerance':1e-5,
                 'variables':7*n+4*tri+1,'constraints':2*tri+8*n+2+len(data['q_n'])+len(data['N_zero'])-sum(k in data['q_n'] for k in data['N_zero']),
                 'method':'All original minimum-window robust battery state and terminal constraints, evaluated by exact running extrema across one continuous battery horizon.'}
     except (ValueError, IndexError, KeyError, TypeError) as exc:

@@ -235,6 +235,12 @@ def measured_objective(report):
 def separate_verdict(report, packet, direction, pid):
     category = report.get("category") or report.get("state")
     accepted = report["passed"]
+    # Only explicit post-decoding row failures from this verifier count.
+    evidence = report.get("evidence")
+    if (accepted is False and isinstance(evidence,dict)
+            and evidence.get("error") in ('Moment and normalization rows', 'Negative original primal')):
+        category="constraint_violation"
+        report.update(category=category, feasibility_passed=False, reason=evidence["error"])
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

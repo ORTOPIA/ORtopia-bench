@@ -71,7 +71,7 @@ def _folder_grade(pid, d, a, sol):
         _fields(p, 'seed observations pilot', 'bin_bits dual_price')
         k = _scalar(p['observations'], 1, d['measurement_time'] // 8)
         params = dict(seed=_scalar(p['seed'], 0, 2 ** 30), observations=k, pilot=_scalar(p['pilot'], 8 * k, d['measurement_time'] - 1), bin_bits=_scalar(p.get('bin_bits', 12), 1, 12), dual_price=_scalar(p.get('dual_price', 0), 0, d['payoff_denominator'] - 1))
-        lower, _, _ = math_bounds(d, folder, params)
+        lower, _, _ = math_bounds(d, folder, params,details=False)
         return _result(lower, maximize=True, kind='policy_reward_lower_bound')
 
 def _grade(pid, d, a, sol):

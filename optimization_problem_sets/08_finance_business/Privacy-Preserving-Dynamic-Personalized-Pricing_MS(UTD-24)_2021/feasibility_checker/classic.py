@@ -70,6 +70,14 @@ def check(pid,instance,solution,scratch):
     data=json.loads(raw)
     submitted=json.loads(solution.read_bytes())
     digest=hashlib.sha256(raw).hexdigest()
+    # Older completed forms use the solution label. Only accept that
+    # alias for an unambiguous, fully bound decision envelope.
+    if submitted.get('schema_version')=='benchmark.solution.v1':
+        if set(submitted)!={'schema_version','problem_id','instance_sha256','decisions'}:
+            return dict(passed=False,reason='Unexpected solution envelope fields')
+        submitted=dict(submitted,schema_version='benchmark.template.v1')
+    if set(submitted)=={'problem_id','instance_sha256','decisions'}:
+        submitted=dict(submitted,schema_version='benchmark.template.v1')
     if submitted.get('schema_version')=='benchmark.template.v1':
         if submitted.get('instance_sha256')!=digest or submitted.get('problem_id')!=pid or not isinstance(submitted.get('decisions'),dict):
             return dict(passed=False,reason='Invalid identity or decisions')

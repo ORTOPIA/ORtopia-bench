@@ -25,6 +25,42 @@ def _compact_counterexample(d, rows):
     branches={(r['sigma'],r['w_min']):r for r in rows}
     if set(branches)!={(k,w) for k in (1,-1) for w in (0,1)}:
         return incomplete('Dispatch histories require distinct signs +/-1 and floors 0/1')
+    if ('parked_fleet' in d and not d.get('open_exit_legs') and not any(v['tour'] for v in d['fleet'])):
+        from check_events43 import verify
+        from math import isclose
+        eq=lambda x,y:isclose(float(x),float(y),abs_tol=1e-10,rel_tol=0)
+        for sign in (1,-1):
+            trace=branches[sign,0]
+            if not trace.get('p2') or any(x.get('moves')!=[] or x['W']!=[[0,0],[0,0]] for x in trace['p2']):
+                continue
+            # Rebuild a deterministic no-relocation history solely to test
+            # the submitted prefix. Require independent route/option checks,
+            # and never extrapolate after the first differing action.
+            reference=World(d,sign,0).run()
+            if (reference['halt'] or reference['relocation_movements'] or
+                    len(reference['relocations'])!=len(trace['p2'])):continue
+            if any(not eq(stage['time'],source['time']) or stage['epoch']!=source['epoch']
+                   or stage['W']!=source['result']['optimum']['W'] or stage['y']!=source['idle']
+                   for stage,source in zip(trace['p2'],reference['relocations'])):continue
+            if not verify(d,reference).get('passed'):continue
+            rides={(r['job'],r['action']):r for r in reference['riding_events']}
+            for j,(event,row) in enumerate(zip(trace['events'],reference['dispatches'])):
+                if (event['id']!=row['request'] or event['origin']!=row['origin'] or event['destination']!=row['destination']
+                        or not eq(event['time'],row['time']) or event['induced'] is not False):break
+                mode=event['mode'].lower()
+                costs={choice['mode']:choice['score'] for choice in row['menu']}
+                if mode!=row['mode']:
+                    if mode not in costs or costs[mode]<=row['score']:break
+                    return dict(passed=False,feasibility_passed=False,category='constraint_violation',
+                                reason=f"Event {j+1} {event['id']}, sign={sign}, W_min=0: {mode.upper()} costs {float(costs[mode])}, mandatory minimum {row['mode'].upper()} costs {float(row['score'])}",
+                                verification_scope='Registered dispatch rule with matching physical prefix')
+                ride=event['ride']
+                if (not (event['vehicle']==ride['vehicle']==row['assigned'])
+                        or event.get('entry')!=row['entry'] or event.get('exit')!=row['exit']
+                        or ride['origin']!=row['selected_ride_origin'] or ride['destination']!=row['selected_ride_destination']
+                        or row['actual_inserted_route']!=[(row['request'],'p'),(row['request'],'d')]
+                        or not eq(ride['pickup'],rides[row['request'],'p']['t'])
+                        or not eq(ride['dropoff'],rides[row['request'],'d']['t'])):break
     if 'parked_fleet' in d or d.get('open_exit_legs') or any(v['tour'] for v in d['fleet']):
         return incomplete('Nonempty initial tours or reserved fleet need full event certificates')
 
@@ -103,6 +139,12 @@ def check(pid,instance,solution,scratch):
     data=json.loads(raw)
     submitted=json.loads(solution.read_bytes())
     digest=hashlib.sha256(raw).hexdigest()
+    # Older completed forms use the solution label. Only accept that
+    # alias for an unambiguous, fully bound decision envelope.
+    if submitted.get('schema_version')=='benchmark.solution.v1':
+        if set(submitted)!={'schema_version','problem_id','instance_sha256','decisions'}:
+            return dict(passed=False,reason='Unexpected solution envelope fields')
+        submitted=dict(submitted,schema_version='benchmark.template.v1')
     if submitted.get('schema_version')=='benchmark.template.v1':
         if submitted.get('instance_sha256')!=digest or submitted.get('problem_id')!=pid or not isinstance(submitted.get('decisions'),dict):
             return dict(passed=False,reason='Invalid identity or decisions')

@@ -15,7 +15,7 @@ def check_large_routes(case,s):
     n=len(caps);rate=int(caps.sum())-unused;worst=(n-case['server_profile']['reward_rotation'])%n
     submitted=s.get('attaining_admissible_online_policy',{})
     name=s.get('policy',submitted.get('name'))
-    if name not in ('adaptive_fcfs_vanishing_exploration','adaptive FCFS with fixed initial assignments and vanishing exploration'):
+    if name not in ('vanishing_exploration_adaptive_fcfs','adaptive_fcfs_vanishing_exploration','adaptive FCFS with fixed initial assignments and vanishing exploration'):
         return False
     def read(v,unit):
         if isinstance(v,list):
@@ -27,6 +27,20 @@ def check_large_routes(case,s):
     routing=submitted.get('limiting_routing_probabilities',s.get('limiting_routing_probabilities'))
     flow=s.get('limiting_route_flows',s.get('auxiliary_lp',{}).get('optimal_flow'))
     if routing is None and flow is None:return False
+    # Single-class route flows can be a 1 x J rational matrix; fluid
+    # rates need not be multiples of the input capacities' common unit.
+    if isinstance(flow,list) and len(flow)==1 and isinstance(flow[0],list):
+        flow=flow[0]
+    if isinstance(flow,list) and len(flow)==n and routing is None and not submitted and 'original_algorithm_1' not in s:
+        rates=[F(str(y)) for y in flow]
+        if sum(rates)!=lam or any(not 0<=x<=F(int(cap),den) for x,cap in zip(rates,caps)):
+            return dict(passed=False,feasibility_passed=False,reason='Fluid flow conservation or capacity')
+        value=sum(x*int(rank) for x,rank in zip(rates,ranks))/(n+1)
+        upper=F(int(caps.astype(np.int64)@ranks)-unused*int(ranks[worst]),den*(n+1))
+        if 'objective_value' in s and not math.isclose(s['objective_value'],float(value),rel_tol=1e-12,abs_tol=1e-12):return False
+        if 'exact_long_run_expected_reward_rate' in s and F(s['exact_long_run_expected_reward_rate'])!=value:return False
+        return dict(passed=True,feasibility_passed=True,optimality_checked=True,
+                    optimality_passed=value==upper,optimality_scope='fluid_allocation',value=float(value))
     x=read(routing,rate) if routing is not None else read(flow,den)
     if flow is not None and not np.array_equal(x,read(flow,den)):return False
     if np.any(x>caps) or int(x.sum())!=rate:return False

@@ -251,6 +251,16 @@ def separate_verdict(report, packet, direction, pid):
                     report.update(category=category, feasibility_passed=False, format_passed=True,
                                   reason=f"{item.get('name', item['kind'])}: violation {amount} exceeds tolerance {tol}")
                     break
+    # A malformed payload or score mismatch alone has no feasibility implication.
+    if accepted is False and report.get("check_completed") is True:
+        replay = report.get("details")
+        if isinstance(replay, dict) and replay.get("passed") is False and not replay.get("error"):
+            violation = None
+            if replay.get("violation") in ('maximum waiting time', 'requested pickup time'):
+                violation = replay["violation"]
+            if violation:
+                category = "constraint_violation"
+                report.update(category=category, feasibility_passed=False, reason=violation)
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

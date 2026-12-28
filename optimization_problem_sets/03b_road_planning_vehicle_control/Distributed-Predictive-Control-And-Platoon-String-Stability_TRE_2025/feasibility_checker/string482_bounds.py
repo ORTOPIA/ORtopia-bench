@@ -53,7 +53,13 @@ def certified(d,a,b,cache=None):
 
 def replay(d,a,sol):
     if sol is None:return dict(passed=False)
-    low,high,extra=certified(d,a,sol['block_control256'])
+    b=sol['block_control256']
+    if b.dtype.kind in 'iu' and b.shape==(len(a['assumed_block_accel128']),) and np.all(abs(b.astype('i8'))<=256):
+        total=terminal_total(a)
+        if b.sum()!=total:
+            return dict(passed=False,feasibility_passed=False,
+                        reason=f'Terminal CSS requires sum(block_control256)={total}, received {int(b.sum())}')
+    low,high,extra=certified(d,a,b)
     return dict(passed=True,objective=high/DEN,upper_bound=high/DEN,lower_bound=low/DEN,lower_ticks=low,upper_ticks=high,denominator=DEN,
          upper_source='Admissible full-horizon feedforward accelerations, exact integer dynamics and terminal CSS with outward-rounded original weighted state norms.',
          lower_source='Source state norm dominates twice the speed error; a telescoping sign dual bounds total tracking and effort over every continuous admissible plan, plus fixed initial CSS cost.',

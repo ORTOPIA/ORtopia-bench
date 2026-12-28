@@ -251,6 +251,21 @@ def separate_verdict(report, packet, direction, pid):
                     report.update(category=category, feasibility_passed=False, format_passed=True,
                                   reason=f"{item.get('name', item['kind'])}: violation {amount} exceeds tolerance {tol}")
                     break
+    # A malformed payload or score mismatch alone has no feasibility implication.
+    if accepted is False and report.get("check_completed") is True:
+        replay = report.get("details")
+        if isinstance(replay, dict) and replay.get("passed") is False and not replay.get("error"):
+            violation = None
+            rows = replay.get("residuals")
+            if isinstance(rows, dict) and replay.get("method")=='all stochastic rail order balances, coach and train capacities, onboard propagation and per-station handling limits':
+                for name, residual in rows.items():
+                    if (name in ('eq2_coach_activation', 'eq7_orders', 'eq8_baggage', 'eq9_reserved', 'eq10_origin', 'eq11_midway', 'eq11_terminal', 'eq12_freight', 'eq13_station_origin', 'eq13_station_midway', 'eq13_station_terminal', 'domains') and type(residual) in (int,float)
+                            and math.isfinite(residual) and residual>1e-5):
+                        violation = f"{name}: residual {residual} exceeds tolerance 1e-5"
+                        break
+            if violation:
+                category = "constraint_violation"
+                report.update(category=category, feasibility_passed=False, reason=violation)
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

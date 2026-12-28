@@ -54,6 +54,25 @@ def check_solution(data,result):
         if not ok:errors.append(label)
     def eq(a,b,label):check(math.isfinite(a) and math.isfinite(b) and abs(a-b)<=tol,label)
     def integer(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and abs(v-round(v))<=tol
+    named=bool(tt and 'train_id' in tt[0] and 'id' not in tt[0])
+    if named:
+        # The fixed-route-only encoding names trains by source IDs. Do not
+        # infer any unreported transport choice or demand-responsive service.
+        if any(set(t)&{'id','arrival','departure'} for t in tt):raise ValueError('Mixed timetable encodings')
+        tt=[dict(t,id=t['train_id'],arrival=t['arrivals'],departure=t['departures']) for t in tt]
+        indices={t['id']:i for i,t in enumerate(tt)}
+        translated=[]
+        for row in solutions:
+            if (set(row)&{'scenario','drt'} or not ('direct_trips' in row or 'drt_trips' in row)
+                    or row.get('direct_trips',[])!=[] or row.get('drt_trips',[])!=[]):
+                raise ValueError('Require explicitly empty direct services')
+            assignments=[]
+            for x in row['assignments']:
+                if x['mode'] not in ('fixed','train') or set(x)&{'passenger','service'}:
+                    raise ValueError('Mixed service encodings')
+                assignments.append(dict(x,mode='FLS',passenger=x['passenger_id'],service=indices[x['train_id']]))
+            translated.append(dict(row,scenario=row['scenario_id'],drt=[],assignments=assignments))
+        solutions=translated
     check(len(tt)==len(d['train_order_ids']) and [t['id'] for t in tt]==d['train_order_ids'],'complete ordered timetable')
     # TeX chooses a finite grid covering every permitted all-stop timetable and
     # every constructed DRT trip. This bound is derived from input parameters,
@@ -73,6 +92,10 @@ def check_solution(data,result):
             stops[i][u] = abs(dwell - d['dwells'][i]) <= tol
             check(stops[i][u] or (0 < u < S - 1 and abs(dwell) <= tol),
                   'prescribed dwell or skipped intermediate station')
+            if named:
+                if 'shift' in t:eq(t['shift'],shift,'reported departure shift')
+                if 'dwells' in t:eq(t['dwells'][u],dwell,'reported dwell')
+                if 'stops' in t:eq(t['stops'][u],int(stops[i][u]),'reported stop')
             if u:eq(a,t['departure'][u-1]+d['running_time'],'running dynamics')
             if i:check(b-tt[i-1]['departure'][u]>=d['headway']-tol,'headway')
     # e,z,g,h are uniquely reconstructed indicator arrays from these checked
@@ -94,6 +117,7 @@ def check_solution(data,result):
             eq(q['duration'],(q['destination']-q['origin'])*d['running_time'],'DRT correct forward duration')
             check(integer(q['formation']) and 1<=q['formation']<=d['max_formation'],'DRT formation one-hot domain')
         loads=[[0]*(S-1) for _ in tt];drloads=[0]*len(drt);pa=0.
+        board=[[0]*S for _ in tt];alight=[[0]*S for _ in tt]
         for pid,p in groups.items():
             a=assign[pid];u,v,at,n=p['origin'],p['destination'],p['arrival'],p['size'];opts=[]
             for i,t in enumerate(tt):
@@ -106,26 +130,47 @@ def check_solution(data,result):
             earliest=min(o[0] for o in opts);choices=[o for o in opts if o[0]==earliest];check(len(choices)==1,'strict unique earliest service')
             dep,mode,idx,ride=choices[0];check((a['mode'],a['service'])==(mode,idx),'earliest service assignment');eq(a['wait'],dep-at,'waiting equality');eq(a['ride'],ride,'ride equality')
             if mode=='FLS':
+                if named and 'departure' in a:eq(a['departure'],dep,'reported departure')
+                board[idx][u]+=n;alight[idx][v]+=n
                 for u0 in range(u,v):loads[idx][u0]+=n
             else:drloads[idx]+=n
             pa+=d['value_time']*(d['wait_weight']*(dep-at)+d['ride_weight']*ride)*n
         events=collections.defaultdict(lambda:collections.Counter());op=0.
         for i,t in enumerate(tt):
-            check(r['loads'][i]==loads[i],'FLS onboard conservation');check(all(x<=d['capacity']*forms[i][u]+tol for u,x in enumerate(loads[i])),'FLS capacity')
+            if named:
+                if 'boarding' in r:check(r['boarding'][i]==board[i],'reported boarding')
+                if 'alighting' in r:check(r['alighting'][i]==alight[i],'reported alighting')
+                if 'loads' in r:check(r['loads'][i] in (loads[i],loads[i]+[0]),'FLS onboard conservation')
+            else:check(r['loads'][i]==loads[i],'FLS onboard conservation')
+            check(all(x<=d['capacity']*forms[i][u]+tol for u,x in enumerate(loads[i])),'FLS capacity')
             op+=sum((.55+.35*x)*d['running_time'] for x in forms[i][:-1])
             for u in range(1,S-1):events[u][t['arrival'][u]]+=forms[i][u-1];events[u][t['departure'][u]]-=forms[i][u]
         for i,q in enumerate(drt):
             eq(q['passengers'],drloads[i],'DRT passenger conservation');check(drloads[i]<=d['capacity']*q['formation']+tol,'DRT capacity');op+=(.55+.35*q['formation'])*q['duration'];events[q['origin']][q['departure']]-=q['formation'];events[q['destination']][q['departure']+q['duration']]+=q['formation']
-        inv={r['station']:r['events'] for r in r['inventory']};check(set(inv)==set(range(1,S-1)),'all intermediate inventories')
+        inv=None
+        if not named or 'inventory' in r:
+            inv={entry['station']:entry['events'] for entry in r['inventory']}
+            check(set(inv)==set(range(1,S-1)),'all intermediate inventories')
         for u in range(1,S-1):
             cur=d['initial_units'][u];check(0<=cur<=d['depot_capacity'][u],'initial inventory bounds');rows=[]
             for t,change in sorted(events[u].items()):
                 cur+=change;check(0<=cur<=d['depot_capacity'][u],'inventory balance/capacity at every net event');rows.append([t,cur])
-            check(inv[u]==rows,'reported inventory follows exact arrivals/departures')
-        obj=d['zeta_pa']*pa+d['zeta_op']*op;eq(r['passenger_cost'],pa,'passenger objective');eq(r['operator_cost'],op,'operator objective');eq(r['objective'],obj,'scenario objective');expected+=sc['probability']*obj
+            if inv is not None:check(inv[u]==rows,'reported inventory follows exact arrivals/departures')
+        obj=d['zeta_pa']*pa+d['zeta_op']*op
+        if named:
+            if 'passenger_cost' in r:eq(r['passenger_cost'],d['zeta_pa']*pa,'passenger objective')
+            if 'operator_cost' in r:eq(r['operator_cost'],op,'operator objective')
+            if 'operating_cost' in r:eq(r['operating_cost'],d['zeta_op']*op,'operator objective')
+            if 'objective' in r:eq(r['objective'],obj,'scenario objective')
+        else:
+            eq(r['passenger_cost'],pa,'passenger objective');eq(r['operator_cost'],op,'operator objective');eq(r['objective'],obj,'scenario objective')
+        expected+=sc['probability']*obj
     eq(result['objective'],expected,'expected objective')
     grid=None
     if d.get('indexed_arrivals'):
         grid=verify_grid_decisions(d,tt,upper)
         check(grid['passed'],'arrival prefix and event decisions satisfy every minute-indexed equality')
-    return {'passed':not errors,'errors':errors[:50],'checked':count,'arrival_indicator_validation':grid,'derived_finite_grid_upper':upper,'objective_recomputed':expected,'scope':'all timetable/grid indicator completion, integer formation/binary service choice, unique earliest service, passenger/load conservation, every intermediate inventory event, full expected objective'}
+    claims={'operator objective','passenger objective','scenario objective','expected objective'}
+    physical=[x for x in errors if x not in claims]
+    return {'passed':not errors,'feasibility_passed':True if not physical else None,
+            'objective_verified':not bool(claims.intersection(errors)),'constraint_errors':physical[:20],'errors':errors[:50],'checked':count,'arrival_indicator_validation':grid,'derived_finite_grid_upper':upper,'objective_recomputed':expected,'scope':'all timetable/grid indicator completion, integer formation/binary service choice, unique earliest service, passenger/load conservation, every intermediate inventory event, full expected objective'}

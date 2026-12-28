@@ -255,6 +255,14 @@ def separate_verdict(report, packet, direction, pid):
                     report.update(category=category, feasibility_passed=False, format_passed=True,
                                   reason=f"{item.get('name', item['kind'])}: violation {amount} exceeds tolerance {tol}")
                     break
+    numeric=report.get("details")
+    if (accepted is False and report.get("check_completed") is True and isinstance(numeric,dict)
+            and "max_constraint_violation" in numeric and "constraint_tolerance" in numeric):
+        v=numeric["max_constraint_violation"];tol=numeric["constraint_tolerance"]
+        if math.isfinite(v) and 0<=tol<v:
+            category="constraint_violation"
+            report.update(category=category,feasibility_passed=False,format_passed=True,
+                          reason=f"Numerical constraint residual {v} exceeds tolerance {tol}")
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

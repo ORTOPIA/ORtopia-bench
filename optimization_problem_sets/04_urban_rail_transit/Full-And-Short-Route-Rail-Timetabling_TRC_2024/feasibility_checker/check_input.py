@@ -231,6 +231,33 @@ def measured_objective(report):
 def separate_verdict(report, packet, direction, pid):
     category = report.get("category") or report.get("state")
     accepted = report["passed"]
+    # A malformed payload or score mismatch alone has no feasibility implication.
+    if accepted is False and report.get("check_completed") is True:
+        replay = report.get("details")
+        if isinstance(replay, dict) and replay.get("passed") is False and not replay.get("error"):
+            violation = None
+            if replay.get("method")=="current_model_direct_candidate_check":
+                sub = replay.get("details")
+                if (isinstance(sub,dict) and sub.get("complete_for_tex_model") is True
+                        and "turn_min" in sub.get("violations", [])):
+                    violation = "Turnaround below the minimum time"
+            elif replay.get("method")=="full-common-timetable-and-realized-OD-boarding-replay":
+                # Older physical timetable checks serialized a list of row names once.
+                import ast
+                for group in replay.get("violations", []):
+                    if not isinstance(group,str) or len(group)>8192:
+                        continue
+                    rows=[group]
+                    if group.startswith("["):
+                        try: rows=ast.literal_eval(group)
+                        except (ValueError,SyntaxError,RecursionError):continue
+                    for label in ("deadhead_start","deadhead_end","service_start","service_end"):
+                        if isinstance(rows,list) and label in rows:
+                            violation=f"Physical timetable mismatch: {label}"
+                            break
+            if violation:
+                category = "constraint_violation"
+                report.update(category=category, feasibility_passed=False, reason=violation)
     detail = report.get("reason") or report.get("error") or ""
     if "feasibility_passed" not in report:
         if accepted is True:

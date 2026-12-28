@@ -41,11 +41,15 @@ def grid_reference(d):
     return np.concatenate(([0],np.cumsum(steps,dtype=np.int64)))
 
 
-def certified_grid_result(d,position):
+def certified_grid_result(d,position,unit=2**20):
     from fractions import Fraction as F
     import numpy as np
-    n=d["N"];unit=2**20
+    n=d["N"]
+    if type(unit)!=int or unit<8 or unit>2**32 or unit&(unit-1):
+        raise ValueError('Unsupported dyadic scale')
     ref=grid_reference(d)
+    if max(abs(int(ref.min())),abs(int(ref.max())))*(unit//8)>2**53:
+        raise ValueError('Scaled reference outside exact range')
     if position.shape!=(n,) or position.dtype.kind!="i" or abs(int(position.min()))>2**53 or abs(int(position.max()))>2**53:raise ValueError("Invalid scaled positions")
     if position[0]!=0:raise ValueError("First position must match measured state")
     delta=np.diff(position)
@@ -186,6 +190,23 @@ def cert(ip,sp):
     if d.get("trajectory_encoding")=="grid_eighths_v1":
         submission=read(sp)
         if submission.get("input_sha256")!=sha(ip):raise ValueError("Input hash mismatch")
+        if 'positions' in submission and 'position_increment_le64' not in submission:
+            import numpy as np
+            if (submission['instance_id']!=case or len(submission['positions'])!=n
+                    or len(submission['desired_speed'])!=n):raise ValueError('Physical trajectory dimensions')
+            # Scale the submitted binary64 values exactly; never snap them
+            # to the registered companion's coarser 2**20 grid.
+            x=[F(v)-base for v in submission['positions']]
+            u=[F(v) for v in submission['desired_speed']]
+            if u[-1]!=0 or any(b-a!=2*v for a,b,v in zip(x,x[1:],u)):
+                raise ValueError('Trajectory and control consistency')
+            unit=max(8,max(v.denominator for v in x))
+            if unit>2**32 or unit&(unit-1) or any(unit%v.denominator or abs(v)*unit>2**53 for v in x):
+                raise ValueError('Unsupported coordinate scale')
+            obj,gap=certified_grid_result(d,np.asarray([int(v*unit) for v in x],dtype=np.int64),unit=unit)
+            return dict(passed=True,feasibility_passed=True,objective=float(obj),objective_exact=str(obj),
+                        absolute_gap=str(gap),objective_lower_bound=str(obj-gap),controls_verified=n,
+                        objective_sense='min',optimality_passed=True if not gap else None)
         return check_grid_qp(d,submission)
     ref=list(map(F,d['reference_positions']));q=list(map(F,d['Q_diagonal']));r=list(map(F,d['R_diagonal']));D=[x-base for x in ref]
     assert min(q)>0 and min(r)>0

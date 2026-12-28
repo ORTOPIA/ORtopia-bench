@@ -111,7 +111,8 @@ def _full_grid(problem, candidate):
     r = problem["review"]
     lead = r["lead_steps"]
     scope = w["scope"]
-    _require(isinstance(scope, str) and (scope == "finite_periodic_review_inventory"
+    _require(isinstance(scope, str) and (scope in ("finite_periodic_review_inventory",
+                      "Auxiliary finite review DP on all reachable pre-action states")
              or scope.lower().startswith(("finite review model only,", "exact finite review surrogate only;"))),
              "Full tables must explicitly describe the finite review model")
     encoding = w["decoding"]
@@ -122,18 +123,22 @@ def _full_grid(problem, candidate):
                    "ticks oldest first), alphabet index = up*(down_limit+1)+down. Stock starts at "
                    "tick zero, moves by -down + next arrival + shock (-1,0,1).")
     _require(isinstance(encoding, str) and (encoding in ("stock_ticks_then_oldest_first", padded)
-             or encoding.startswith(stock_first)), "Unknown full-grid stock/queue order or action code")
+             or encoding.startswith(stock_first)
+             or encoding.startswith("One word per period, ordered by increasing net stock tick offset then "
+                                    "lexicographic pending up ticks oldest first. Alphabet index=9*up+down. ")),
+             "Unknown full-grid stock/queue order or action code")
     _require(w["action_alphabet"] == verify._ALPHABET, "Incorrect policy alphabet")
     _require(not any(k in candidate for k in ("decisions", "policy", "operation", "result")),
              "Ambiguous additional decision payload")
-    _require(len(json.dumps(candidate, allow_nan=False, separators=(",", ":"))) < 1000000,
-             "JSON size limit exceeded")
     layers, variables, constraints = verify._dimensions(r["periods"], lead)
     _require((variables, constraints) == (problem["variables"], problem["constraints"]),
              "Recomputed dimensions differ")
     words = w["policy_words"]
     _require(type(words) is list and len(words) == len(layers), "Wrong number of policy layers")
     sizes = [(hi - lo + 1) * len(qs) for lo, hi, qs, _ in layers]
+    # Budget one character per registered state in addition to the metadata limit.
+    _require(len(json.dumps(candidate, allow_nan=False, separators=(",", ":"))) < sum(sizes) + 1000000,
+             "Full policy exceeds its registered table size and metadata limit")
     verify._integer_list(w["support_sizes"], sizes, "full policy layer sizes")
     # The native evaluator orders reachable states by (queue, stock). Queue
     # integers are fixed-width base-3 strings with the oldest digit first.

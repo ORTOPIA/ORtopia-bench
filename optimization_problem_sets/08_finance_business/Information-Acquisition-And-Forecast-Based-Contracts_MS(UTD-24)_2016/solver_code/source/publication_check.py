@@ -5,7 +5,45 @@ import subprocess
 import sys
 import tempfile
 
+def constant_endpoint_menus(data,sol):
+    from fractions import Fraction as Q
+    import math
+    n,*_=_menu_parameters(data)
+    if (sol['instance_id']!=data['instance_id'] or sol['mathematical_model_sha256']!=data['mathematical_model_sha256']
+            or len(data['page_18'])!=len(sol['page_18'])):raise ValueError('Wrong menu identity or study count')
+    values=[]
+    for case,report in [(data,sol),*zip(data['page_18'],sol['page_18'])]:
+        if case.get('parameter_id')!=report.get('parameter_id') or case['parameters']!=report['parameters']:
+            raise ValueError('Wrong study setting')
+        par=case['parameters']
+        m,s,e=map(Q,(par['mu_theta'],par['sigma_theta'],par['sigma_epsilon']))
+        k=Q(par['information_cost']['k']);rho=Q(par['operations_costs']['rho'])
+        act=report['actions'];menu=act['menu']
+        if (menu['kind']!=FREE_ENDPOINT_KIND or len(menu['alpha_knots'])!=n
+                or any(type(x) not in (int,float) or x!=1 for x in menu['alpha_knots'])
+                or par['information_cost']['family']!='reciprocal' or par['operations_costs']['family']!='normal_tail_inverse'
+                or min(s,k,rho)<=0 or e!=0):raise ValueError('Not a constant unit commission with zero signal noise')
+        # U(x)=anchor+x-m is affine. Every report ties, and every
+        # alternative information precision w has expected utility
+        # anchor-k*(1/w-1), maximized at w=1. Check all implemented terms.
+        anchor=Q(str(menu['U_m']))
+        if (anchor<0 or act['w']!=1 or act['effort']!=1 or Q(str(act['beta']))!=anchor-m-Q(1,2)
+                or not math.isclose(float(act['q']),float(m+1-rho*s),rel_tol=0,abs_tol=1e-12)):
+            raise ValueError('Implementation of the constant contract')
+        value=m+Q(1,2)-rho*s-anchor
+        if not math.isclose(float(report['objective']),float(value),rel_tol=0,abs_tol=1e-12):
+            raise ValueError('Producer value does not match the constant menu')
+        values.append(value)
+    return dict(passed=True,feasibility_passed=True,optimality_passed=None,
+                objective=float(values[0]),objective_exact=str(values[0]),study_settings_checked=len(values),
+                verification_scope='Constant commission IC and ex ante IR including all study rows')
+
+
 def check(instance_path, solution_path):
+    data=json.loads(Path(instance_path).read_bytes());sol=json.loads(Path(solution_path).read_bytes())
+    if ('free_endpoint_menu' in data and isinstance(sol.get('actions'),dict)
+            and 'menu' in sol['actions'] and 'commissions' not in sol['actions']):
+        return constant_endpoint_menus(data,sol)
     with tempfile.TemporaryDirectory() as directory:
         report_path = Path(directory) / "verification.json"
         command = [sys.executable, "-B", str(Path(__file__).with_name('check_feasibility.py')),
