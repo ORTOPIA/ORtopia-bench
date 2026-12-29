@@ -64,9 +64,9 @@ def grade310(x, d):
         travel[i] += s[k] * y
         sent[i, k] += y
         recv[j, k] += y
-        v += 6 * w[b[j][1]] * (99000 - x['meter'][i][j]) * y
+        v += 6 * w[b[j][1]] * (x['norm'] - x['setup'] - x['meter'][i][j]) * y
     req(all((y <= x['truck'] + 1e-06 for y in travel.values())), 'truck capacity')
     req(all((v <= a[i][1][k] + 1e-06 for (i, k), v in sent.items())), 'supply')
     req(all((v <= b[j][2] + 1e-06 for (j, k), v in recv.items())), 'demand')
-    den = 1200000 * sum((3 * q * w[g] for _, g, q in b))
+    den = 12 * x['norm'] * sum((3 * q * w[g] for _, g, q in b))
     return v / den

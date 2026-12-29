@@ -1,117 +1,117 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
 import math
+def evaluate(x,d):
+ y=x['native_window'];L=x['legs'];F=x['aircraft'];paths=x['paths']
+ N=len(L);nf=len(F);E=y['E_undirected'];R=L+y['terminal_slots']
+ assert len(R)==N+2*len(paths) and len(y['chains'])==len(paths)
+ assert E[:len(x['swap_pairs'])]==x['swap_pairs']
+ succ=y['n'];count=len(R)
+ assert len(succ)==count and all(type(i)==int and 0<=i<count for i in succ),'successor outside L'
+ assert sorted(k for c in y['chains']for k in c)==list(range(count))
+ for j,u in enumerate(paths):
+  a,b=N+2*j,N+2*j+1;c=y['chains'][j]
+  assert c==u['legs']+[a,b] and [succ[k]for k in c]==c[1:]+[a]
+  assert u['next_origin']==R[c[-3]]['dest']
+  for i in (a,b):
+   q=R[i]
+   assert q['dep']==q['arr']==u['next_dep'] and q['original']==u['next_fleet']
+   assert q['dist']==q['noncruise']==q['base_time']==0 and q['marker'] and q['tail']==u['tail']
+ assert len(y['psg'])==count and all(y['psg'][i]==F[r['original']]['seats']for i,r in enumerate(R))
+ assert set(d)=={'values'};sol=d['values'];used=set()
+ def val(k):
+  u=sol[k];used.add(k)
+  assert type(u)in (float,int) and math.isfinite(u),k
+  return u
+ def eq(a,b,why):
+  assert abs(a-b)<=1e-5,(why,a,b)
+ def le(a,b,why):
+  assert a<=b+1e-6,(why,a,b)
+ def binary(k):
+  u=val(k);assert u==0 or u==1,k
+  return u
+ index=range(nf)
+ z=[[binary('z[%d,%d]'%(i,k))for k in index]for i in range(count)]
+ assert all(sum(r)==1 for r in z)
+ turns=[x['turn_minutes']]*N+[0]*(count-N)
+ ub=[x['delay_cap']]*N+[0]*(count-N)
+ adj=[{}for _ in R];swaps=[0]*count;paid=0
+ for i,j,h in E:
+  assert i<N and j<N and i!=j and j not in adj[i] and i not in adj[j]
+  assert L[i]['dest']==L[j]['dest'] and L[i]['tail']!=L[j]['tail']
+  assert succ[i]<N and succ[j]<N
+  assert abs(L[i]['arr']-L[j]['arr'])<=30 and h==250+abs(L[i]['arr']-L[j]['arr'])
+  a=binary('x[%d,%d]'%(i,j));b=binary('x[%d,%d]'%(j,i))
+  assert a==b,'directed swap symmetry'
+  adj[i][j]=a;adj[j][i]=b;paid+=h*(a+b);swaps[i]+=a;swaps[j]+=b
+  assert z[succ[j]][R[i]['original']]>=a and z[succ[i]][R[j]['original']]>=a,'receiving fleet'
+ for c in y['chains']:
+  assert z[c[0]][R[c[0]]['original']]==1 and sum(swaps[i]for i in c)<=1,'first fleet or path swaps'
+ ell=[];time=[];old=[];burn=[];delay=spill=0;termfuel=0
+ for i,r in enumerate(R):
+  o=r['original'];e=[];t=[];fired=i<N and r['observed_dep_delay']>=x['disruption_threshold_minutes']
+  if fired:eq(val('ell_scalar[%d]'%i),r['observed_dep_delay'],'prescribed scalar')
+  if i>=N:v0=y['nominal_marker_speed'][o]
+  else:v0=r['dist']/r['base_time']
+  assert v0>0
+  dist=r['dist'];coeff=F[o]['coeff']
+  old.append(dist*(coeff[0]*v0**2+coeff[1]*v0+coeff[2]/v0**2+coeff[3]/v0**3))
+  assert swaps[i]<=1
+  for k in index:
+   assert abs(z[succ[i]][k]-z[i][k])<=swaps[i],'assignment consistency'
+   u=z[i][k]
+   a,v,tm,q,U,H2,H3,B=(val('%s[%d,%d]'%(tag,i,k))for tag in ('ell','v','t','q','U','R','H','B'))
+   assert min(a,v,tm,q,U,H2,H3)>=0
+   le(a,ub[i]*u,'departure bound');le(v0*u,v,'speed lower');le(v,v0*x['upper_speed_factor']*u,'speed upper')
+   eq(v*q,u,'reciprocal');eq(U,v*v,'square');eq(H2,q*q,'inv square');eq(H3,H2*q,'inv cube')
+   if not u:eq(q,0,'inactive reciprocal')
+   eq(v*tm,dist*u,'distance')
+   a1,a2,a3,a4=F[k]['coeff']
+   eq(B,dist*(a1*U+a2*v+a3*H2+a4*H3),'fuel graph')
+   e.append(a);t.append(tm);burn.append(B)
+   if i>=N:termfuel+=B
+  ell.append(e);time.append(t)
+  A=val('A[%d]'%i);D=val('D[%d]'%i);s=val('s[%d]'%i)
+  eq(A,r['dep']-r['arr']+sum(e[k]+t[k]+r['noncruise']*z[i][k] for k in index),'arrival')
+  eq(D,max(A,0),'positive part')
+  assert D>=0 and s>=0
+  le(s,y['psg'][i]-sum(F[k]['seats']*z[i][k]for k in index),'printed passenger bound')
+  delay+=D;spill+=s
+ for i,r in enumerate(R):
+  m=succ[i];o=r['original']
+  for k in [i,*adj[i]]:
+   g=R[k];f=g['original']
+   left=R[m]['dep']*z[m][f]+ell[m][f]+(g['arr']+ub[k]+turns[k])*(1-z[m][f])
+   right=(g['dep']+turns[k]+g['noncruise'])*z[k][f]+ell[k][f]+time[k][f]
+   le(right,left,('own or partner turn',i,k))
+  for f in index:
+   if f!=o:
+    le((r['dep']+turns[i]+r['noncruise'])*z[i][f]+ell[i][f]+time[i][f], R[m]['dep']*z[m][f]+ell[m][f],('other turn',i,f))
+ base=math.fsum(old);excess=math.fsum(burn)-base
+ le(x['kappa']*excess,x['extra_emissions_cap_fraction']*x['kappa']*base,'emissions')
+ assert set(sol)==used,'missing or extraneous variable'
+ score=x['delay_price']*delay+(x['fuel_price']+x['kappa']*x['carbon_price'])*excess+paid+x['spill_price']*spill
+ return dict(value=score,row_count=count,real_flights=N,auxiliary_terminal_slots=count-N,all_successors_internal=True,variables=len(used),directed_swaps=len(E)*2,positive_pairs=sum(swaps)//2,turn_rows=count*nf+2*len(E),terminal_fuel=termfuel,swap_charge=paid,arrival_delay=delay,incremental_fuel=excess,passenger_component=spill,optimality_checked=False)
 
 def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'P0179-BTS-NEXT-SERVICE') != 'P0179-BTS-NEXT-SERVICE':
-        return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
-    decisions = packet.get('decisions')
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {'passed': False, 'category': 'format_error', 'reason': 'Supply a nonempty decisions object or list'}
-    if not __debug__:
-        return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
-    model = json.loads(instance.read_bytes())
+    import hashlib,json,math
+    if not __debug__:raise RuntimeError("Assertions must be enabled.")
+    raw=instance.read_bytes()
     try:
-        value = check_P0179(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError('Nonfinite objective')
-    except Unknown as exc:
-        return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError, Invalid) as exc:
-        return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'Unchanged fleet without swaps, including timing, fuel and emissions', 'optimality_checked': False, 'value': score}
-from fractions import Fraction as F
-
-class Unknown(Exception):
-    pass
-
-class Invalid(Exception):
-    pass
-
-def require(c, label):
-    if not c:
-        raise Invalid(label)
-
-def number(x):
-    if type(x) not in (int, float, str) or len(str(x)) > 100:
-        raise Unknown('non-scalar')
-    n = float(F(str(x)))
-    known(math.isfinite(n), 'non-finite')
-    return n
-
-def near(x, y, eps=1e-06):
-    return abs(x - y) <= eps
-
-def known(c, label):
-    if not c:
-        raise Unknown(label)
-
-def check_P0179(x, d):
-    legs = x['legs']
-    fleets = x['aircraft']
-
-    def coord(i):
-        return str(i) if 'A[0]' in d else f'f_{i}' if 'A[f_0]' in d else f'f_{i}_{i}' if 'A[f_0_0]' in d else f"f_{i}_{legs[i]['original']}"
-    pathkeys = {v: f'f_{n}_{j}' for n, path in enumerate(x['paths']) for j, v in enumerate(path['legs'])}
-    single = 'z[f_0_0]' in d
-    edges = [[] for i in legs]
-    succ = {}
-    zbase = 0
-    znew = 0
-    delays = 0
-    nextturn = []
-    for path in x['paths']:
-        for it, i in enumerate(path['legs']):
-            j = path['legs'][it + 1] if it + 1 < len(path['legs']) else None
-            succ[i] = (j, legs[j]['dep'] if j != None else path['next_dep'])
-    for i, j, cost in x['swap_pairs']:
-        for k, l in ((i, j), (j, i)):
-            key = f'x[{coord(k)},{coord(l)}]'
-            if key not in d:
-                key = f'x[{pathkeys[k]},{pathkeys[l]}]'
-            known(d[key] == 0, 'nonzero swap branch')
-            edges[k].append(l)
-    for i, r in enumerate(legs):
-        orig = r['original']
-        label = coord(i)
-        for k in range(len(fleets)):
-            key = f'f_{i}_{k}' if single else f'{label},{k}'
-            vals = [float(d[f'{tag}[{key}]']) for tag in ('z', 'ell', 'v', 't', 'q', 'U', 'R', 'H', 'B')]
-            known(all(map(math.isfinite, vals)), 'non-finite')
-            if orig != k:
-                require(max(map(abs, vals)) <= 1e-06, 'inactive fleet must have zero speed, delay and fuel')
-                continue
-            z, w, v, t, q, u, rr, h, b = vals
-            dist = r['dist']
-            tb = r['base_time']
-            base = dist / tb
-            require(near(z, 1) and -1e-06 <= w <= x['delay_cap'] + 1e-06 and (base - 1e-06 <= v <= base * x['upper_speed_factor'] + 1e-06), 'fleet, delay or speed')
-            c = fleets[k]['coeff']
-            basefuel = dist * (c[0] * base ** 2 + c[1] * base + c[2] / base ** 2 + c[3] / base ** 3)
-            newfuel = dist * (c[0] * u + c[1] * v + c[2] * rr + c[3] * h)
-            require(max((abs(a) for a in (t * v - dist, v * q - 1, u - v * v, rr - q * q, h - q ** 3, newfuel - b))) <= 1e-05, 'fuel or reciprocal identities')
-            A = number(d[f'A[{label}]'])
-            D = number(d[f'D[{label}]'])
-            spill = number(d[f's[{label}]'])
-            require(near(A, w + t - tb) and near(D, max(0, A)) and near(spill, 0), 'arrival, delay or spill')
-            if r['observed_dep_delay'] >= x['disruption_threshold_minutes']:
-                require(near(number(d[f'ell_scalar[{label}]']), r['observed_dep_delay']), 'disruption data')
-            nextturn.append((w, t))
-            delays += D
-            zbase += basefuel
-            znew += newfuel
-    require(znew <= zbase * (1 + x['extra_emissions_cap_fraction']) + 1e-05, 'emission limit')
-    for i, r in enumerate(legs):
-        j, dep = succ[i]
-        dep += nextturn[j][0] if j != None else 0
-        for k in [i] + edges[i]:
-            w, t = nextturn[k]
-            r2 = legs[k]
-            rhs = dep if r2['original'] == r['original'] else r2['arr'] + x['delay_cap'] + x['turn_minutes']
-            require(r2['dep'] + x['turn_minutes'] + r2['noncruise'] + w + t <= rhs + 1e-06, 'turnaround')
-    m = x['fuel_price'] + x['kappa'] * x['carbon_price']
-    return delays * x['delay_price'] + m * (znew - zbase)
+        packet=json.loads(solution.read_bytes())
+        if pid!='P0179' or packet['pid']!=pid or packet['instance_sha256']!=hashlib.sha256(raw).hexdigest():
+            raise ValueError("Wrong instance or candidate digest")
+        if packet['scope']!='native':raise ValueError('Wrong model scope')
+        r=evaluate(json.loads(raw),packet['decisions'])
+        assert isinstance(r,dict) and 'value'in r
+        if r['value'] is not None:assert math.isfinite(float(r['value']))
+        if 'native'=='batch':assert r['value'] is None and int(r['row_count'])>0
+        json.dumps(r,allow_nan=False)
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError) as exc:
+        return {'passed':False,'category':'invalid_candidate','reason':str(exc)[:320]or 'Invalid original-model submission'}
+    r=dict(r)
+    if 'native'=='blocked':
+        assert r['value'] is None
+        r.update(passed=False,category='certified_conflict',certificate_checked=True,optimality_checked=False,scope='model inconsistency certificate')
+    else:
+        r.update(passed=True,category='verified',scope='native')
+        r.setdefault('optimality_checked',False)
+    return r

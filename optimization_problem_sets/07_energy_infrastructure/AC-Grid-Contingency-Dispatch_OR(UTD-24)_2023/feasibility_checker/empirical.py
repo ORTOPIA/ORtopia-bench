@@ -67,6 +67,10 @@ def sample(root, name, limit):
         raise ValueError('Malformed decision shard ' + name) from exc
 
 def evaluate(T, S, root):
+    penalty = T["penalty_per_squared_MW"]
+    assert type(penalty) in (int, Dec) and Dec(penalty).is_finite() and penalty > 0
+    penalty = float(penalty)
+    assert math.isfinite(penalty) and penalty > 0
     getcontext().prec = 75
     assert type(S) is dict
     # The legacy representation is unmodified. A new, explicit policy derives
@@ -291,9 +295,9 @@ def evaluate(T, S, root):
             sl2 = np.maximum(0, np.sqrt(tp * tp + tq * tq) - lim[:, 1])
             if k is None:
                 base_mismatch = dict(base_total_abs_P_imbalance_MW=float(sum(abs(sp))), base_total_abs_Q_imbalance_Mvar=float(sum(abs(sq))), base_total_terminal_overload=float(sum(sl1) + sum(sl2)))
-            exact_hi = 100 * (sum((np.abs(sp) + 5 * node_err) ** 2) + sum((np.abs(sq) + 5 * node_err) ** 2) + sum((sl1 + 15 * err + 1e-07) ** 2) + sum((sl2 + 15 * err + 1e-07) ** 2))
+            exact_hi = penalty * (sum((np.abs(sp) + 5 * node_err) ** 2) + sum((np.abs(sq) + 5 * node_err) ** 2) + sum((sl1 + 15 * err + 1e-07) ** 2) + sum((sl2 + 15 * err + 1e-07) ** 2))
             upper.append(float(exact_hi) * (1 + 1e-09) + 1e-05)
-            penalties.append(100 * (sp @ sp + sq @ sq + sl1 @ sl1 + sl2 @ sl2))
+            penalties.append(penalty * (sp @ sp + sq @ sq + sl1 @ sl1 + sl2 @ sl2))
             flow_count += e - (k is not None)
     assert len(upper) == N and flow_count == e * e and (T['one_line_outage_per_branch_row'] == [z[0] for z in lines])
     cost = sum((p * d(z[8]) + d(z[9]) for p, z in zip(active, gens)))

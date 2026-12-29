@@ -56,9 +56,15 @@ def evaluate(x, dec):
     init = x['initial_pos_m_speed_m_s']
     W = x['disturbance_replay_m_s2']
 
+    pl,ph=params['position_limits_m']
+    vl,vh=params['speed_limits_m_s']
+    al,ah=params['acceleration_limits_m_s2']
+    assert pl<ph and 0<=vl<vh and al<0<ah
+    assert params['standstill_gap_m']>0 and Q(params['time_headway_s'])>0
+    assert np.max(np.abs(np.array(W)))<=0.03+1e-12
     def envelope(p, v, g, actual):
         m = 0 if actual else 1
-        assert abs(p) <= 500 - 0.1 * m + 1e-09 and 0.15 * m - 1e-09 <= v <= 36 - 0.15 * m + 1e-09 and (g >= 5 + 0.2 * m - 1e-09)
+        assert pl + 0.1*m - 1e-09 <= p <= ph - 0.1*m + 1e-09 and vl + 0.15 * m - 1e-09 <= v <= vh - 0.15 * m + 1e-09 and (g >= params["standstill_gap_m"] + 0.2 * m - 1e-09)
     val = 0
     res = 0.0
     for b in range(B):
@@ -81,7 +87,7 @@ def evaluate(x, dec):
                 gap = (s[i - 1] * x['beta'] if i else 0.0) - s[i]
                 val += math.sqrt(params['Q'] * gap ** 2) + abs(u) + np.linalg.norm(state[i] - np.array([init[i][0] + j * dt * init[i][1], init[i][1]]))
                 act = u + K @ (actual[i] - state[i])
-                assert -2.72 - 1e-09 <= u <= 1.72 + 1e-09 and -3.0 <= act <= 2.0
+                assert al+0.28 - 1e-09 <= u <= ah-0.28 + 1e-09 and al <= act <= ah
                 state[i] += dt * np.array([state[i, 1], u])
                 actual[i] += dt * np.array([actual[i, 1], act + W[b][i][j]])
     assert res < 1e-08

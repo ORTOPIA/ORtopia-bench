@@ -1,12 +1,1 @@
-{
-  "benchmark": {
-    "type": "optimal",
-    "sense": "max",
-    "value": "4222463/1023775",
-    "evidence": {
-      "source": "verification.json#verified_global_maximum_at_S0",
-      "basis": "verification.json 的 verified_global_maximum_at_S0 等于 verified_upper_bound。"
-    },
-    "note": "仅针对给定初始状态 S0。"
-  },
-  "problem_id":"P0460","instance_id":"P0460-OHIO-CW-2013-PALLETS","instance_sha256":"3bb21a65f571e9cd8ca2be33e040594ab6bef61f5b79d19942eb71966bc3f0aa","decisions":{"rule":"At each station sort cohorts oldest first. Fill direct movement first, then at O send remaining pallets by O-R up to capacity. Hold any residue. At R hold any residue after direct movement.","probability_weighted_release_envelope_by_phase":["19/50","0","0","19/50","0"]}}
+{"decisions":{"rule":"At each station sort cohorts oldest first. Fill direct movement first, then at O send remaining pallets by O-R up to capacity. Hold any residue. At R hold any residue after direct movement.","probability_weighted_release_envelope_by_phase":["199/500","0","0","199/500","0"]},"instance_id":"P0460-OHIO-CW-2013-PALLETS","problem_id":"P0460","instance_sha256":"5a218fb557f4a0b63be11e5ebfe37b7a4c626a6f39855f25caf317a1fbc9c355","benchmark":{"type":"optimal","sense":"max","value":18.592404007756784}}

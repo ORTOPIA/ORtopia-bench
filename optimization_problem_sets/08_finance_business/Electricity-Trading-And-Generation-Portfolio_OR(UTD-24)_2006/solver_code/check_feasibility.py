@@ -8,7 +8,7 @@ CASES = {
     'small': ('I003', 'data_instances/small/I003/instance.json', '1de70fede061477776c4278fae3ed854ac91737aadf0988da7d578c45cd30808', None),
     'medium': ('I002', 'data_instances/medium/I002/instance.json', '44b9e424ff2dca309851dc646a020bff7cfc86ecbb1d90d2fb77670acd116bb5', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '44c15fdd1b2463fcc1d43d47322c018e7ca3e8cf26acee5afe14073724772cf6', 'ddbd31740282b923cf34f7d8cb5f5b88a6efc226bacb86e46d1280d732d660e0'),
-    'real': ('P0169-Carville-four-full-weeks', 'data_instances/real/P0169-Carville-four-full-weeks/instance.json', '79c31eca27e610abfd6a6d5ac4d0927ff45823349e83ac0db4a2bc9b463ce595', None),
+    'real': ('P0169-Carville-four-full-weeks', 'data_instances/real/P0169-Carville-four-full-weeks/instance.json', '62b46113968eebd24298d1f0c26a6da695cefc34faa646759f0b868615ce17d7', None),
 }
 REGISTERED = ('44c15fdd1b2463fcc1d43d47322c018e7ca3e8cf26acee5afe14073724772cf6', 'ddbd31740282b923cf34f7d8cb5f5b88a6efc226bacb86e46d1280d732d660e0')
 ROUTE = 'replay'

@@ -91,6 +91,8 @@ def grade87(x, d):
         assert len(seq) == len(pairs)
         req(all(((i, j) in pairs or (j, i) in pairs for i, j in itertools.combinations(range(5), 2) if a[i] == a[j] or r[i] == r[j])), 'resource order')
         seq = next((v for v in itertools.permutations(range(5)) if all((v.index(i) < v.index(j) for i, j in pairs))))
-    ns = _replay_math1(x=x, I=range(5), J=range(3), M=x['M'], tail=len(x['durations']) // 4, a=a, r=r, seq=seq, s=s)
+    tail = len(x['durations']) * (1 - F(x['gamma']))
+    assert 0 < tail <= len(x['durations']) and tail.denominator == 1
+    ns = _replay_math1(x=x, I=range(5), J=range(3), M=x['M'], tail=int(tail), a=a, r=r, seq=seq, s=s)
     v = ns['replay'](a, r, seq, s)[0]
     return v / ns['tail']

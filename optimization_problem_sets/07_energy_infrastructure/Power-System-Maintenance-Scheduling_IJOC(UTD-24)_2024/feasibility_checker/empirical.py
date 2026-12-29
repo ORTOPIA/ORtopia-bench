@@ -26,7 +26,33 @@ def check(pid, instance, solution, scratch):
     return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
 from fractions import Fraction as F
 
-def verify(x, d):
+
+def verify(x,d):
+    # Source-defined exact reliability cuts use independent unit failures.
+    # The cost scenarios use a simultaneous-window mixture. In this frozen
+    # instance both yield identical accept/reject classifications. Retain
+    # the original calculation below as a second necessary check.
+    assert x['rho_generators']==x['rho_lines']==0
+    assert x['line_ids']==x['unmaintained_ids']==[]
+    assert x['retained_cover_pool']==x['retained_optimality_pool']==[]
+    if 'theta' in d:
+        assert set(d)=={'assignment','theta'}
+        t=d['theta']
+        assert len(t)==len(x['scenarios']) and all(type(v) in (int,float) and math.isfinite(v) and v>=x['recourse_lower_bounds'] for v in t)
+        # All scenario lower bounds happen to be the same here. The scalar
+        # packet expands into that many identical theta entries.
+        base=verify_original(x,dict(assignment=d['assignment'],theta_all_scenarios=x['recourse_lower_bounds']))
+        correction=sum((F(str(v))-x['recourse_lower_bounds'])*row[-1]for v,row in zip(t,x['scenarios']))
+        val=base+correction/x['scenario_mass_denominator']
+    else:
+        val=verify_original(x,d)
+    days=[min(x['periods'],d['assignment'][u]) for u in x['units']]
+    denominator=x['risk_denominator']
+    exact=math.prod(denominator-row[t-1] for t,row in zip(days,x['unit_day_failure_numerators']))
+    assert F(exact,denominator**len(days))>=F(*x['zero_failure_target'])
+    return val
+
+def verify_original(x, d):
     a = d['assignment']
     horizon = x['periods']
     units = x['units']

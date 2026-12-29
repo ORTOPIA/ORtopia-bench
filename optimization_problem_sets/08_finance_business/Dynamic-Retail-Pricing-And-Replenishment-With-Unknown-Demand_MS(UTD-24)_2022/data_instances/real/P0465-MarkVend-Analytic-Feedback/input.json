@@ -1,0 +1,69 @@
+{
+  "problem": "P0465 (1)-(2)",
+  "T": 52,
+  "initial": 17,
+  "unit_cost": 44,
+  "setup": 100,
+  "hold": 4,
+  "backlog": 60,
+  "price_scale": 85,
+  "units": "cents per two weeks; normalize prices and money by price_scale for paper (1)-(2)",
+  "intercept": "265/14",
+  "slope": "-1003/70",
+  "noise": [
+    [
+      "-39/14",
+      "-25/14"
+    ],
+    [
+      "-311/70",
+      "-289/70"
+    ],
+    [
+      "31/14",
+      "45/14"
+    ],
+    [
+      "45/14",
+      "59/14"
+    ],
+    [
+      "-25/14",
+      "-11/14"
+    ],
+    [
+      "31/14",
+      "45/14"
+    ],
+    [
+      "-25/14",
+      "-11/14"
+    ],
+    [
+      "9/10",
+      "19/10"
+    ],
+    [
+      "-11/10",
+      "-1/10"
+    ],
+    [
+      "-41/10",
+      "-31/10"
+    ],
+    [
+      "-21/10",
+      "-11/10"
+    ],
+    [
+      "39/10",
+      "49/10"
+    ]
+  ],
+  "law": "independent uniform mixtures of equal probability, continuous",
+  "demand_bounds": [
+    "11/70",
+    "834/35"
+  ],
+  "oracle": "unknown to controller. Evaluated by environment only. The comparison bound may use full information."
+}

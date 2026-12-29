@@ -7,7 +7,7 @@ from pathlib import Path
 from struct import Struct
 
 # Digest of ordered binary SHA-256 digests of the three source tables per day.
-SOURCE = "1ff491216b0d2e01699fc8cddb085c4f653b02306ea677929a2c856c0604ac6f"
+SOURCE = "3430a2cb43af9bb50f0911883ecfe1318ee0077f1124bcf6576454cbe135c22b"
 EVENT = Struct("<qQIIIB")
 
 
@@ -110,6 +110,8 @@ def replay(data, bits, state, info, signatures):
 
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     header = json.loads(instance.read_bytes())
     try:
         p = json.loads(solution.read_bytes())

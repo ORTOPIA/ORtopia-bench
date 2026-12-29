@@ -69,6 +69,13 @@ def g0169(x, d):
     total = 0
     H = [16, 8]
     b = num(x['b'])
+    ck(x['a'] in [0,'0'] and not x['other_fuels'] and not x['all_initial_gas_long_positions'] and not x['all_other_power_forward_limits_and_prices'], 'portfolio domain')
+    ck(len(x['periods']) == 4 and len(x['U0']) == 4 and len(x['available']) == len(x['forced']) == 40, 'horizon')
+    ck(all(v in (0,1) for a in ('available','forced','U0') for v in x[a]),'binary boundary')
+    ck(x['L'] == 2 and x['l'] == 2 and num(x['alpha']) >= 0,'commitment and liquidity domain')
+    for a in x['periods']:
+        ck(len(a['blocks']) == 10 and [r['H'] for r in a['blocks']]==H*5, 'hours')
+        ck(all(a['blocks'][i]['date']==a['blocks'][i+1]['date'] for i in range(0,10,2)), 'days')
     for t, p in enumerate(x['periods'], 1):
         start = list(map(num, p['initial_short']))
         caps = list(map(num, p['additional_strip_sale_cap']))
@@ -96,6 +103,11 @@ def g0169(x, d):
             pay.append(-5 * H[e] * num(p['strip_prices'][e]) * sales[e])
             eq(val('ZP', t, e + shift), pay[e], 'power payment')
         eq(val('ZG', t), outlay, 'gas payment')
+        for e in range(2):
+            # All prior delivery trades and all long trades have zero bounds.
+            stock = sum(num(a['initial_short'][e]) for a in x['periods'][t-1:])
+            between(sales[e],0,num(x['alpha'])*stock,'joint weekly liquidity (7)')
+            between(start[e]+sales[e],0,start[e]+caps[e],'forward holding upper')
         profit = []
         cons = 0
         ids = lambda k: (t, k) if 'U[1,1]' in d else (t, k, 1) if 'U[4,10,1]' in d else (1, t, k)
@@ -122,6 +134,8 @@ def g0169(x, d):
         eq(gas, cons, 'gas consumed')
         obj = sum(profit) - sum(pay)
         ck(obj >= num(p['PT']) - 1e-06, 'margin')
+        verify('profit',obj,t)
+        for j,u in enumerate(profit,1):verify('contribution',u,t,j)
         total += obj
         for j in range(0, 10, 2):
             ck(sum(profit[j:j + 2]) - sum(pay) / 5 >= -num(x['ML']) - 1e-06, 'daily margin')

@@ -1,13 +1,1 @@
-{
-  "benchmark": {
-    "type": "bounds",
-    "sense": "min",
-    "lower_bound": "40.2724349",
-    "upper_bound": "40.2903534",
-    "display": "[40.2724349, 40.2903534]",
-    "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
-    }
-  },
-  "problem_id":"P0514","instance_id":"empirical_01","instance_sha256":"f7a2798d4b24bad1caa361072e87365be72f7a6dcdea3a93d278221b9d39608e","sense":"min","lower_bound":"40.2724349","upper_bound":"40.2903534"}
+{"problem_id":"P0514","instance_id":"empirical_01","instance_sha256":"a22d3bed674d1ad36b02c32a3927487d373549a0fed1a27b8d28a1e464425d5e","decisions":{"policy":"observed_stock_equal_shortfall","day1":["93/20","25648379207/6137856000","6868291397/1575936000","528914969/124416000"],"day2_target":["611395567/132710400","25136891207/6137856000","6736963397/1575936000","518546969/124416000"]},"benchmark":{"type":"bounds","sense":"min","lower_bound":"40843036177978326997016180909/56082845722204198010880000","upper_bound":"70517536621685965445385484116793340271560073542897326808684512415436515847974313053/96656817632795888327192454480945733123022411555176033482908368896000000000000000","relative_gap":0.0017899343929861354,"guarantee":"policy_upper_bound"}}

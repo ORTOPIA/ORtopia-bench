@@ -1,12 +1,1 @@
-{
-  "benchmark": {
-    "type": "bounds",
-    "sense": "max",
-    "lower_bound": "54008.57922278",
-    "upper_bound": "54008.57922596",
-    "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
-    }
-  },
-  "problem_id":"P0446","instance_id":"bts_bet_anc_sea_20261208","instance_sha256":"1edd143f4703fcc323f4e39b965a3ed867c39711c8dce8ccedba2e64ce523bb6","sense":"max","lower_bound":"54008.57922278","upper_bound":"54008.57922596"}
+{"decisions":{"policy":"Accept available itinerary iff quoted fare exceeds the opportunity cost from the previous stored value layer. Reject ties.","lower_expected_USD":"54008.57922278","upper_expected_USD":"54008.57922596","certified_max_policy_loss_USD":"0.00000318","optimum_rounded_USD":"54008.58","always_accept_lower_USD":"54003.11809484","always_accept_upper_USD":"54003.11809802","certified_min_gain_over_always_accept_USD":"5.46112476","global_optimality_proven":false,"scope":"All history-adapted feasible policies of the published calibrated continuous-offer model."},"problem_id":"P0446","instance_id":"bts_bet_anc_sea_20261208","instance_sha256":"1edd143f4703fcc323f4e39b965a3ed867c39711c8dce8ccedba2e64ce523bb6","benchmark":{"type":"bounds","sense":"max","lower_bound":"2700428961139/50000000","upper_bound":"1350214480649/25000000","relative_gap":5.887953443253557e-11,"feasible_value":54008.57922278}}

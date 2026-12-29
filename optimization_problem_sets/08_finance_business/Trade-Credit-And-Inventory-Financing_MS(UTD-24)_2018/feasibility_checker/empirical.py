@@ -1,187 +1,120 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
-import math
-
-def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'P0440-real-contract-network-v2') != 'P0440-real-contract-network-v2':
-        return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
-    decisions = packet.get('decisions')
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {'passed': False, 'category': 'format_error', 'reason': 'Supply a nonempty decisions object or list'}
-    if not __debug__:
-        return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
-    model = json.loads(instance.read_bytes())
-    try:
-        value = _candidate_score(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError('Nonfinite objective')
-    except NotImplementedError as exc:
-        return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
+"""Full original (7) with internal-cash, bank-only and trade-credit responses."""
 from fractions import Fraction as F
 from collections import Counter
-import re
-number = re.compile('-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*|\\.[0-9]+)?')
-
-def bisect_zero(f, left, right):
-    for _ in range(55):
-        mid = (left + right) / 2
-        if f(mid) > 0:
-            left = mid
-        else:
-            right = mid
-    return (left + right) / 2
-
-def response(row, wc, wt, ab, at):
-    k = row['shape']
-    rate = k / float(F(row['volume']))
-    K = rate * float(F(row['K']))
-    c = float(F(row['c']))
-    cash_gap = float(1 - wc)
-    trade_gap = float(1 - wt)
-    discount = float((wt - wc) / wt)
-    wc, wt = (float(wc), float(wt))
-
-    def tail(x):
-        term = s = 1.0
-        for j in range(1, k):
-            term *= x / j
-            s += term
-        return math.exp(-x) * s
-    fact = math.factorial(k)
-
-    def cdf(x):
-        if x >= k:
-            return 1 - tail(x)
-        term = total = math.exp(-x) * x ** k / fact
-        j = k
-        while term > total * 1e-16:
-            j += 1
-            term *= x / j
-            total += term
+import math
+def response(r,K0,ab,at,w_c,w_t):
+    c0=F(r['c']);wc0=F(w_c);wt0=F(w_t);mu=F(r['volume']);K0=F(K0)
+    assert 0<c0<=wc0<=wt0<=1 and K0>0 and mu>0 and 0<=ab<=1 and 0<=at<=1
+    k=r['shape'];assert type(k)==int and k>=1
+    wc,wt,c=map(float,(wc0,wt0,c0))
+    rate=float(k/mu);K=float(K0*k/mu);gap=float(1-wc0);discount=float(1-wc0/wt0)
+    fact=math.factorial(k)
+    # Thresholds and quantities in the root search use rate-one Erlang units.
+    def tail(v):
+        term=math.exp(-v);total=term
+        for j in range(1,k):
+            term*=v/j;total+=term
         return total
+    def cdf(v):
+        if v>=k:return 1-tail(v)
+        term=total=math.exp(-v)*v**k/fact
+        j=k
+        while term>total*1e-16:
+            j+=1;term*=v/j;total+=term
+        return total
+    def xf(v):return math.exp(-v)*v**k/(fact//k)
+    def phi(v):return tail(v)-ab*xf(v)
+    def integral(v):return k*cdf(v)-xf(v)+v*tail(v)
+    def loan(v):return (1-ab)*integral(v)+ab*v*tail(v)
+    def root(fn,l,h):
+        assert fn(l)>=-1e-12 and fn(h)<=1e-12
+        for _ in range(55):
+            v=(l+h)/2
+            if fn(v)>0:l=v
+            else:h=v
+        return (l+h)/2
+    if wc0==1:
+        q=qc=b=t=0.;mode='cash'
+    elif cdf(K/wc)>=gap:
+        q=qc=root(lambda u:gap-cdf(u),0,K/wc);b=t=0.;mode='cash'
+        assert abs(tail(q)-wc)<1.e-9 and wc*q<=K+1.e-9
+    else:
+        high=2.*k
+        while discount-cdf(high)-ab*xf(high)>0:high*=2
+        b0=root(lambda u:discount-cdf(u)-ab*xf(u),0,high) if discount else 0.
+        def surplus(u):
+            q0=(K+loan(u))/wc
+            return (gap-cdf(q0))*tail(u)-ab*xf(u)*tail(q0)
+        # Compare the bank-only solution against the marginal trade threshold,
+        # using (2), (5) and (69), not an unnamed threshold alias.
+        if surplus(b0)<=0 and b0>0:
+            b=t=root(surplus,0,b0);q=qc=(K+loan(b))/wc;mode='bank'
+            assert abs(tail(q)*(1-ab*xf(b)/tail(b))-wc)<1.e-9 and phi(b)+1.e-9>=wc/wt
+        else:
+            b=b0;qc=(K+loan(b))/wc
+            def margin(y):
+                t0=b+wt*(y-qc)
+                return float(1-wt0)+wt*cdf(t0)-cdf(y) if y<k else tail(y)-wt*tail(t0)
+            hi=max(2*qc,2.*k)
+            while margin(hi)>0:hi*=2
+            q=root(margin,qc,hi);t=b+wt*(q-qc);mode='mixed'
+            assert abs(phi(b)-wc/wt)<1.e-9 and abs(tail(q)-wt*tail(t))<1.e-9
+            C=(K+loan(b))/phi(b)-b
+            assert abs((t+C)*tail(t)-q*tail(q))<1.e-8
+        assert abs(wc*qc-K-loan(b))<1.e-8 and abs(t-b-wt*(q-qc))<1.e-8
+        principal=loan(b)
+        if principal>0:
+            rb=b/principal-1
+            assert rb>=-1.e-8 and abs((1+rb)*principal-b)<1.e-8
+    assert 0<=qc<=q+1.e-8 and 0<=b<=t+1.e-8 and t<=q+1.e-8
+    value=(-c*q+wc*qc+(1-at)*(integral(t)-integral(b)-(t-b)*tail(t))+(t-b)*tail(t))/rate
+    if mode!='cash':
+        alt=(K+integral(t)-c*q-ab*(integral(b)-b*tail(b))-at*(integral(t)-integral(b)-(t-b)*tail(t)))/rate
+        assert math.isclose(alt,value,rel_tol=1.e-9,abs_tol=1.e-8)
+    return [mode,q/rate,qc/rate,b/rate,t/rate,value]
+def evaluate(x,d):
+    o=x['original_credit']
+    ab,at=map(float,map(F,[o['alpha_b'],o['alpha_t']]))
+    assert x['problem_id']=='P0440' and type(d) is list and len(d)==len(x['rows'])==len(o['K'])>0
+    modes=Counter();nonzero=0
+    for i,(r,k,z) in enumerate(zip(x['rows'],o['K'],d)):
+        assert type(z) is list and len(z)==8
+        v=response(r,k,ab,at,z[0],z[1])
+        assert v[0]==z[2] and all(type(a)in (int,float) and math.isfinite(a) and math.isclose(a,t,abs_tol=1.e-8,rel_tol=1.e-9) for a,t in zip(z[3:],v[1:])),('retailer response or (7)',i)
+        modes[z[2]]+=1;nonzero+=int(z[5]>0)
+    return dict(value=None,row_count=len(d),objective_column='decisions[i][7] = normalized profit at p=1',branches=dict(modes),positive_bank_threshold=nonzero)
 
-    def discount_residual(x):
-        return discount - cdf(x) - ab * math.exp(-x) * x ** k / (fact // k)
+def _check_rows(pid, instance, solution, scratch):
+    import hashlib,json,math
+    if not __debug__:raise RuntimeError("Assertions must be enabled.")
+    raw=instance.read_bytes()
+    try:
+        packet=json.loads(solution.read_bytes())
+        if pid!='P0440' or packet['pid']!=pid or packet['instance_sha256']!=hashlib.sha256(raw).hexdigest():
+            raise ValueError("Wrong instance or candidate digest")
+        if packet['scope']!='batch':raise ValueError('Wrong model scope')
+        r=evaluate(json.loads(raw),packet['decisions'])
+        assert isinstance(r,dict) and 'value'in r
+        if r['value'] is not None:assert math.isfinite(float(r['value']))
+        if 'batch'=='batch':assert r['value'] is None and int(r['row_count'])>0
+        json.dumps(r,allow_nan=False)
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError) as exc:
+        return {'passed':False,'category':'invalid_candidate','reason':str(exc)[:320]or 'Invalid original-model submission'}
+    r=dict(r)
+    if 'batch'=='blocked':
+        assert r['value'] is None
+        r.update(passed=False,category='certified_conflict',certificate_checked=True,optimality_checked=False,scope='model inconsistency certificate')
+    else:
+        r.update(passed=True,category='verified',scope='batch')
+        r.setdefault('optimality_checked',False)
+    return r
 
-    def bank(x):
-        term = s = 1.0
-        integral_tail = float(k)
-        for j in range(1, k):
-            term *= x / j
-            s += term
-            integral_tail += (k - j) * term
-        factor = math.exp(-x)
-        S = factor * s
-        I = k - factor * integral_tail
-        phi = S - ab * x * term * factor
-        return (S, I, phi, (1 - ab) * I + ab * x * S)
-
-    def score(q, qc, b, t):
-        St, It, _, _ = bank(t)
-        Ib = bank(b)[1]
-        return row['price'] * (wc * qc - c * q + (1 - at) * (It - Ib) + at * (t - b) * St) / rate
-    if cash_gap == 0:
-        return ('cash', 0.0)
-    if cdf(K / wc) >= cash_gap:
-        q = bisect_zero(lambda z: cash_gap - cdf(z), 0.0, K / wc)
-        require(abs(cdf(q) - cash_gap) < 1e-10 and wc * q <= K + 1e-09, 'cash response residual')
-        return ('cash', row['price'] * (wc - c) * q / rate)
-
-    def residual(b):
-        S, _, phi, B = bank(b)
-        q = (K + B) / wc
-        return (cash_gap - cdf(q)) * S - ab * b ** k * math.exp(-b) * tail(q) / (fact // k)
-    b0 = 0.0 if discount == 0 else bisect_zero(discount_residual, 0.0, 100.0)
-    if residual(b0) <= 0:
-        b = bisect_zero(residual, 0.0, b0)
-        S, _, phi, B = bank(b)
-        q = (K + B) / wc
-        require(abs(residual(b)) < 1e-09 and b <= q + 1e-09 and (phi + 1e-09 >= wc / wt), 'bank response residual')
-        return ('bank', score(q, q, b, b))
-    b = b0
-    _, _, phi, B = bank(b)
-    qc = (K + B) / wc
-
-    def mixed(q):
-        t = b + wt * (q - qc)
-        return trade_gap + wt * cdf(t) - cdf(q) if q < k else tail(q) - wt * tail(t)
-    require(mixed(qc) >= -1e-10 and mixed(100.0) < 0, 'trade bracket')
-    q = bisect_zero(mixed, qc, 100.0)
-    t = b + wt * (q - qc)
-    require(abs(mixed(q)) < 1e-09 and abs(phi - wc / wt) < 1e-09 and (b <= t + 1e-09) and (t <= q + 1e-09), 'trade response residual')
-    return ('mixed', score(q, qc, b, t))
-
-def ledger(a, r, w, t):
-    A = F(r['acquisition'])
-    terms = a['pooled_terms']
-    weight = r['price'] * F(r['volume'])
-    return ((w - A, t - A), {('cash_budget', r['site']): weight * (w - F(terms['cash_factor']) * A), ('deferred_premium', r['site']): weight * (F(terms['premium_floor']) - t + w), ('trade_ceiling', r['sku']): weight * (t - F(terms['trade_factor']) * A), ('cash_floor', r['sku']): weight * (F(terms['cash_floor']) * A - w)})
-
-def exact(x):
-    if type(x) is int:
-        require(abs(x) <= 10 ** 24, 'oversized integer')
-        return F(x)
-    if type(x) is F:
-        return x
-    require(type(x) is str and len(x) <= 64 and number.fullmatch(x), 'expected decimal, integer or rational')
-    q = F(x)
-    require(q.denominator <= 10 ** 18 and abs(q) <= 10 ** 24, 'number outside transport range')
-    return q
-
-def limits(a):
-    return (F(a['cash_spread']), F(a['trade_spread']))
-
-def assess(a, r, x, i):
-    require(type(x) is list and len(x) == 2, f'row {i} needs two quotes')
-    w, t = map(exact, x)
-    require(F(r['c']) <= w <= t <= 1, f'quote order or domain {i}')
-    y, z = ledger(a, r, w, t)
-    mode, value = response(r, w, t, float(F(a['alpha_b'])), float(F(a['alpha_t'])))
-    return (y, z, value, {mode: 1})
-
-def require(ok, msg):
-    if not ok:
-        raise ValueError(msg)
-
-def evaluate(a, rows, E, X):
-    from collections import defaultdict
-    totals = defaultdict(F)
-    counts = Counter()
-    metrics, profits = ([], [])
-    diag = Counter()
-    for i, (r, x) in enumerate(zip(rows, X)):
-        features, resource, value, info = assess(a, r, x, i)
-        for key, amount in resource.items():
-            totals[key] += amount
-            counts[key] += 1
-        metrics.append(features)
-        profits.append(float(value))
-        diag.update(info)
-    gaps = limits(a)
-    bound = [0] * len(gaps)
-    for i, j in E:
-        for k, g in enumerate(gaps):
-            d = abs(metrics[i][k] - metrics[j][k])
-            require(d <= g, f'link {k} {i} {j}')
-            bound[k] += int(d == g)
-    active = Counter()
-    pools = Counter()
-    for key, amount in totals.items():
-        if counts[key] < 2:
-            continue
-        require(amount <= 0, 'pool ' + str(key))
-        kind = key[0]
-        active[kind] += int(amount == 0)
-        pools[kind] += 1
-    return (2 * len(rows), len(rows) + 2 * len(E), math.fsum(profits), dict(summary=dict(diag), binding_links=bound, pool_rows=pools, binding_pools=active, distinct_contracts=len({str(x) for x in X}), objective_unit='cents'))
-
-def _candidate_score(a, decisions):
-    require(type(decisions) is list and len(decisions) == len(a['rows']), 'missing or extra decisions')
-    return evaluate(a, a['rows'], a['edges'], decisions)[2]
+def check(pid, instance, solution, scratch):
+    import json
+    verdict = _check_rows(pid, instance, solution, scratch)
+    if verdict.get('passed') is True:
+        # _check_rows has independently validated every objective column.
+        decisions = json.loads(solution.read_bytes())['decisions']
+        verdict['verified_components'] = [r[7] for r in decisions]
+        verdict['objective_verified'] = True
+    return verdict

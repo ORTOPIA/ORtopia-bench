@@ -1,71 +1,106 @@
 {
-  "problem": "P0001",
-  "K": 3,
-  "N": 3,
-  "T": [
-    13,
-    30,
-    70
+ "problem": "P0001",
+ "K": 3,
+ "N": 3,
+ "T": [
+  13,
+  30,
+  70
+ ],
+ "D": [
+  [
+   [
+    1,
+    11,
+    22
+   ],
+   [
+    9,
+    5,
+    24
+   ],
+   [
+    2,
+    8,
+    20
+   ]
   ],
-  "D": [
-    [
-      [
-        1,
-        11,
-        22
-      ],
-      [
-        9,
-        5,
-        24
-      ],
-      [
-        2,
-        8,
-        20
-      ]
-    ],
-    [
-      [
-        2,
-        5,
-        9
-      ],
-      [
-        2,
-        6,
-        9
-      ],
-      [
-        3,
-        5,
-        9
-      ]
-    ],
-    [
-      [
-        3,
-        6,
-        18
-      ],
-      [
-        4,
-        4,
-        20
-      ],
-      [
-        3,
-        6,
-        45
-      ]
-    ]
+  [
+   [
+    2,
+    5,
+    9
+   ],
+   [
+    2,
+    6,
+    9
+   ],
+   [
+    3,
+    5,
+    9
+   ]
   ],
-  "costs_times_two": {
-    "W": 6,
-    "L": 3,
-    "I": 20,
-    "R": 10,
-    "O": 30
-  },
-  "cost_source": "Paper section 6.1.1: W=3, I=10, O=15 and recoverable-time cost ratio 1/2; planning study units per minute, not hospital wages. All three observed stations ordered registration/vitals/doctor."
+  [
+   [
+    3,
+    6,
+    18
+   ],
+   [
+    4,
+    4,
+    20
+   ],
+   [
+    3,
+    6,
+    45
+   ]
+  ]
+ ],
+ "costs_times_two": {
+  "W": 71.07438016528926,
+  "L": 39.80165289256199,
+  "I": 108.53333333333333,
+  "R": 70.22106666666667,
+  "O": 162.8
+ },
+ "cost_source": "US opportunity cost per ambulatory visit and mean RN wage, overtime premium for eligible work. Valuation proxies from a survey on waiting and a time-motion study of documentation.",
+ "session_days": [
+  "2021-06-12",
+  "2021-06-19",
+  "2021-06-21"
+ ],
+ "station_minutes_by_day": [
+  [
+   12,
+   24,
+   66
+  ],
+  [
+   7,
+   16,
+   27
+  ],
+  [
+   10,
+   16,
+   83
+  ]
+ ],
+ "local_revision": {
+  "version": "v6",
+  "purpose": "门诊等待调查与护理工时研究分别估算两类可利用时间",
+  "source_instance": "e3321648aaf98847fca0df3e90160a930e78a23a23ef95c0bb683a482add0b9d"
+ },
+ "wage_inputs": {
+  "visit_minutes": 121,
+  "visit_cents": 4300,
+  "rn_cents_per_hour": 3256,
+  "overtime_multiple": 1.5,
+  "patient_unproductive_share": 0.56,
+  "documentation_share": 0.353
+ }
 }

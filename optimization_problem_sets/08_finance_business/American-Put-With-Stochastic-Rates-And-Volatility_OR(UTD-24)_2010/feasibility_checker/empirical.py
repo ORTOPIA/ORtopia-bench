@@ -50,6 +50,20 @@ def n(v):
 
 def c0534(x, d):
     H = x['sessions']
+    rho = Fraction(x.get('stock_variance_shock_correlation','-1/2'))
+    req(-1 < rho < 1, 'positive eight-way transitions')
+    req(H==5 and len(x['law']['discount_ticks'])==len(x['law']['stock_jump_ticks'])==2**H,'full horizon')
+    req(all(0<a<x['law']['grid'] for a in x['law']['stock_jump_ticks'][1:]),'bounded up/down')
+    req(all(a>0 for a in x['law']['discount_ticks'][1:]),'positive discount')
+    if 'stock_variance_shock_correlation' in x and 'exercise' in d:
+        rows=d['exercise']
+        req(len(rows)==H+1 and all(len(row)==8**i and all(type(v)==int and v in (0,1) for v in row)for i,row in enumerate(rows)),'binary history table')
+        for i,row in enumerate(rows[:-1]):
+            for h,a in enumerate(row):
+                if a:
+                    for j in range(i+1,H+1):
+                        m=8**(j-i)
+                        req(not any(rows[j][h*m:(h+1)*m]),'only one exercise per history')
     A = x['law']
     q = A['grid']
     B = A['discount_ticks']
@@ -93,6 +107,6 @@ def c0534(x, d):
                 s = j // 4
                 b = j // 2 % 2
                 g = j % 2
-                nxt.append((8 * i + j, z * (1 + (2 * s - 1) * J[v] / q), k * B[r] / q, 2 * r + b, 2 * v + g, w * (3 if s != g else 1) / 16))
+                nxt.append((8 * i + j, z * (1 + (2 * s - 1) * J[v] / q), k * B[r] / q, 2 * r + b, 2 * v + g, w * (1 + (1 if s == g else -1) * float(rho)) / 8))
         states = nxt
     return obj

@@ -1,119 +1,257 @@
 {
-  "K": 192,
-  "T": 120,
-  "case_id": "P0012-Ontario-fig7-one-recovery-pair-20261213",
-  "case_keys": [
-    "fig7-row01",
-    "fig7-row02",
-    "fig7-row03",
-    "fig7-row04",
-    "fig7-row05",
-    "fig7-row06",
-    "fig7-row07",
-    "fig7-row08",
-    "fig7-row09",
-    "fig7-row11",
-    "fig7-row12",
-    "fig7-row13",
-    "fig7-row14",
-    "fig7-row15",
-    "fig7-row16",
-    "fig7-row17"
+ "K": 199,
+ "T": 120,
+ "case_id": "P0012-Ontario-fig7-one-recovery-pair-20261213",
+ "case_keys": [
+  "fig7-row01",
+  "fig7-row02",
+  "fig7-row03",
+  "fig7-row04",
+  "fig7-row05",
+  "fig7-row06",
+  "fig7-row07",
+  "fig7-row08",
+  "fig7-row09",
+  "fig7-row11",
+  "fig7-row12",
+  "fig7-row13",
+  "fig7-row14",
+  "fig7-row15",
+  "fig7-row16",
+  "fig7-row17"
+ ],
+ "fixed_capacity": [
+  10,
+  6
+ ],
+ "patients": [
+  [
+   9,
+   11
   ],
-  "fixed_capacity": [
-    3,
-    2
+  [
+   13,
+   21
   ],
-  "patients": [
-    [
-      9,
-      11
-    ],
-    [
-      13,
-      21
-    ],
-    [
-      16,
-      29
-    ],
-    [
-      4,
-      14
-    ],
-    [
-      8,
-      27
-    ],
-    [
-      11,
-      14
-    ],
-    [
-      7,
-      12
-    ],
-    [
-      8,
-      14
-    ],
-    [
-      11,
-      15
-    ],
-    [
-      26,
-      33
-    ],
-    [
-      76,
-      27
-    ],
-    [
-      18,
-      17
-    ],
-    [
-      10,
-      14
-    ],
-    [
-      48,
-      35
-    ],
-    [
-      30,
-      42
-    ],
-    [
-      27,
-      22
-    ]
+  [
+   16,
+   29
   ],
-  "problem_id": "P0012",
-  "relative_cost": {
-    "construction_per_day": [
-      25,
-      9
-    ],
-    "integer_objective_scale": 6,
-    "overtime_per_hour": [
-      4,
-      2
-    ],
-    "scaled_capacity": [
-      150,
-      54
-    ],
-    "scaled_per_slot_overtime": [
-      2,
-      1
-    ]
-  },
-  "source_duration_scope": "Published bar endpoints digitized on 5-minute grid. Staffing stress scenario: one pair of six recovery bays and a floor-proportional share of ten observed theatres; their capacity fees are payable even when some are unused. Resources within a stage are interchangeable in the frozen model. Not an estimate of hospital dollar costs. Equipment weights match the original P0012 paper's computational baseline; shift ends at 18:00 under the 08:00 hospital core schedule. Must transfer with zero delay in the optimized model; elective subset, not the full hospital day.",
-  "stages": [
-    "OR",
-    "primary PACU"
+  [
+   4,
+   14
   ],
-  "time_unit_minutes": 5
+  [
+   8,
+   27
+  ],
+  [
+   11,
+   14
+  ],
+  [
+   7,
+   12
+  ],
+  [
+   8,
+   14
+  ],
+  [
+   11,
+   15
+  ],
+  [
+   26,
+   33
+  ],
+  [
+   76,
+   27
+  ],
+  [
+   18,
+   17
+  ],
+  [
+   10,
+   14
+  ],
+  [
+   48,
+   35
+  ],
+  [
+   30,
+   42
+  ],
+  [
+   27,
+   22
+  ]
+ ],
+ "problem_id": "P0012",
+ "relative_cost": {
+  "unit": "USD capacity-equivalent",
+  "capacity_usd_per_min": [
+   36.5,
+   12.16
+  ],
+  "construction_per_day": [
+   21900.0,
+   7296.0
+  ],
+  "nurses": [
+   2.5,
+   0.5
+  ],
+  "nursing_wage": 32.56,
+  "overtime_per_hour": [
+   122.1,
+   24.42
+  ]
+ },
+ "source_duration_scope": "Figure 7. Observed occupied resources only. Regular 08-18. Capacity cost is a time-based service equivalent, not building depreciation.",
+ "stages": [
+  "OR",
+  "primary PACU"
+ ],
+ "time_unit_minutes": 5,
+ "duration_minutes": {
+  "fig7-row01": [
+   45,
+   55
+  ],
+  "fig7-row02": [
+   65,
+   105
+  ],
+  "fig7-row03": [
+   80,
+   145
+  ],
+  "fig7-row04": [
+   20,
+   70
+  ],
+  "fig7-row05": [
+   40,
+   135
+  ],
+  "fig7-row06": [
+   55,
+   70
+  ],
+  "fig7-row07": [
+   35,
+   60
+  ],
+  "fig7-row08": [
+   40,
+   70
+  ],
+  "fig7-row09": [
+   55,
+   75
+  ],
+  "fig7-row11": [
+   130,
+   165
+  ],
+  "fig7-row12": [
+   380,
+   135
+  ],
+  "fig7-row13": [
+   90,
+   85
+  ],
+  "fig7-row14": [
+   50,
+   70
+  ],
+  "fig7-row15": [
+   240,
+   175
+  ],
+  "fig7-row16": [
+   150,
+   210
+  ],
+  "fig7-row17": [
+   135,
+   110
+  ]
+ },
+ "local_revision": {
+  "version": "v6",
+  "purpose": "按公开单位分钟成本估算日资源费，按护理用工估算额外时隙费用",
+  "source_instance": "9b3a5316e89ac8619d77171a8aff7257da464e5157b1568a460625f0ff20db64"
+ },
+ "source_rooms": [
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   1,
+   6
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   9,
+   2
+  ],
+  [
+   11,
+   4
+  ],
+  [
+   13,
+   2
+  ],
+  [
+   15,
+   3
+  ],
+  [
+   15,
+   3
+  ],
+  [
+   17,
+   5
+  ],
+  [
+   18,
+   4
+  ]
+ ]
 }

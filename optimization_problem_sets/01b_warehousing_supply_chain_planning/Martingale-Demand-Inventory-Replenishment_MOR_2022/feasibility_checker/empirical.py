@@ -36,10 +36,11 @@ def evaluate(c, s):
     freq = {int(x): n for x, n in c['weekly_sales_histogram'].items()}
     U = max(freq)
     mu = F(sum((x * n for x, n in freq.items())), sum(freq.values()))
-    b = c['backlog_unit_cost']
+    b = F(c['backlog_unit_cost'])
+    assert b>0 and c['periods']==2 and c['holding']==1
     x = F(s['first'])
     k = F(s['switch'])
-    assert 0 <= k <= U and 0 <= x <= U
+    assert 0 <= k <= U and 0 <= F(c['initial_stock']) <= x <= U
     points = []
     for d in sorted({F(0), x, k, F(U)}):
         y = max(x - d, 0) if d <= k else F(U)

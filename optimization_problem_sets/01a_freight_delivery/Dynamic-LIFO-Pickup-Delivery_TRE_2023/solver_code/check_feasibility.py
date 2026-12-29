@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '9c1154d8c64a707d5e78389c52842377d55aff59c7d83c8925ad3b932dba802c', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '5c2eae2203a53bb69f121a8b1f785c207bffff6f91df58e1c0a39aa8650ce45d', None),
     'large': ('I003', 'data_instances/large/I003/instance.json', '681c19e60d47809db0b2a57a2c107f30b33c5c5766c653cbe9e6746bd2029d6e', None),
-    'real': ('P0278-ICAPS3000-1-FULL-FIRST-DISPATCH', 'data_instances/real/P0278-ICAPS3000-1-FULL-FIRST-DISPATCH/instance.json', '976b33fd25f86f186ee0fd2c7bb5027ed25a6dd1fe8ca17c3fb7f83ef40216c8', None),
+    'real': ('P0278-ICAPS3000-1-FULL-FIRST-DISPATCH', 'data_instances/real/P0278-ICAPS3000-1-FULL-FIRST-DISPATCH/instance.json', '04cfc1b30c9520d5a21b9f39716b15dd51a6c9043b27ada075865c11cf62de57', None),
 }
 REGISTERED = ('681c19e60d47809db0b2a57a2c107f30b33c5c5766c653cbe9e6746bd2029d6e', None)
 ROUTE = 'cli'

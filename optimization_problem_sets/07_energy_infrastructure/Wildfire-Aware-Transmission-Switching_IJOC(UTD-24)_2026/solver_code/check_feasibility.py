@@ -8,7 +8,7 @@ CASES = {
     'small': ('I003', 'data_instances/small/I003/instance.json', 'b051f42d1df051a153ae716dcb1d8b5002b69fe0f9b574a1b5a909f4f6a2b54e', None),
     'medium': ('I002', 'data_instances/medium/I002/instance.json', '000c66bb4d7d31db7cdf391fb4513e9faec80e209490943b74dfd9040d07a73a', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', 'c18f907ef3f627b2c6e096490abc59675bc07553635c4b3294a146db517b9ed7', '50fe487bb1153b666f4ff7d1f84c51a9926d0c2a1c97dce05108601b3830e04c'),
-    'real': ('P0201-Southern-Chile-Switching', 'data_instances/real/P0201-Southern-Chile-Switching/instance.json', '570ede208ca20d723469446bcc91885c6210972dc1f1d44d377c0aa51983a7e0', None),
+    'real': ('P0201-Southern-Chile-Switching', 'data_instances/real/P0201-Southern-Chile-Switching/instance.json', '8364607b44e4dd74c1874c8fc257ac94b1d1db499cdd4c1c90b634826fa3675b', None),
 }
 REGISTERED = ('c18f907ef3f627b2c6e096490abc59675bc07553635c4b3294a146db517b9ed7', '50fe487bb1153b666f4ff7d1f84c51a9926d0c2a1c97dce05108601b3830e04c')
 ROUTE = 'replay'

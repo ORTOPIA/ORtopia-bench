@@ -1,0 +1,80 @@
+{
+  "admission_seconds": 900,
+  "initial_taxis_per_station": 10,
+  "parking_capacity_per_zone": 20,
+  "car_mm_per_second": "22202000/4357",
+  "historical_speed_samples": [
+    {
+      "ref": "A28830",
+      "distance_m": 2063,
+      "secs": 508
+    },
+    {
+      "ref": "A28841",
+      "distance_m": 2119,
+      "secs": 373
+    },
+    {
+      "ref": "A28845",
+      "distance_m": 1123,
+      "secs": 161
+    },
+    {
+      "ref": "A28878",
+      "distance_m": 2826,
+      "secs": 513
+    },
+    {
+      "ref": "A28879",
+      "distance_m": 2319,
+      "secs": 340
+    },
+    {
+      "ref": "A28881",
+      "distance_m": 1595,
+      "secs": 358
+    },
+    {
+      "ref": "A28891",
+      "distance_m": 1699,
+      "secs": 356
+    },
+    {
+      "ref": "A28898",
+      "distance_m": 2375,
+      "secs": 449
+    },
+    {
+      "ref": "A28916",
+      "distance_m": 2046,
+      "secs": 337
+    },
+    {
+      "ref": "A28921",
+      "distance_m": 1359,
+      "secs": 365
+    },
+    {
+      "ref": "A28922",
+      "distance_m": 1543,
+      "secs": 363
+    },
+    {
+      "ref": "A28927",
+      "distance_m": 1135,
+      "secs": 234
+    }
+  ],
+  "walk_mm_per_second": "12500/9",
+  "passenger_capacity": 4,
+  "gamma": "1/2",
+  "beta_per_second": "48/4357",
+  "theta": "1/1000",
+  "eta": "19/20",
+  "b": 0,
+  "road_search_seconds": 600,
+  "station_k": 2,
+  "relocation_interval_seconds": 900,
+  "modeled_zone_centers": "unweighted mean of three within-bin coordinate centroids, nearest common network vertex",
+  "study_fleet": "Counterfactual service design: 10 idle vehicles initially assigned to each of two actual rail stops, consistent with the range 10\u201330 initially deployed per zone reported by Ma et al. This is not a reconstruction of RideAustin vehicle identities, dispatch availability or historical responses."
+}

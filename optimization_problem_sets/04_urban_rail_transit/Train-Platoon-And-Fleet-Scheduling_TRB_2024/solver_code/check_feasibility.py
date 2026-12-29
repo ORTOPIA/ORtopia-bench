@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '586ad56c1c5de0e6208ef0a05fcf70141cabe1678e1221276beebc0a1468713c', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '8a560428793e221c00b96753d85221b1ccc565db5e5d4ebedefca0c3461f6633', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '7339ed3f50224b38bf42f406a2f95ecf70d2fd73085e4dcdb046516c99e7be16', '055107d1280ded7e87e7341b5b28372c0c8024e7d12bd74b624f106cb6738a6c'),
-    'real': ('P0151-DLR-BANK-LEWISHAM-2023', 'data_instances/real/P0151-DLR-BANK-LEWISHAM-2023/instance.json', 'b593c0d46b53e0378b4af6d2f51fc6657ffa20761d6c01b12ee9c15247a3fcdc', None),
+    'real': ('P0151-DLR-BANK-LEWISHAM-2023', 'data_instances/real/P0151-DLR-BANK-LEWISHAM-2023/instance.json', 'f706f29121671f8939bbb39431c500b02dbe009f989f9aacd2fc484078e81866', None),
 }
 REGISTERED = ('7339ed3f50224b38bf42f406a2f95ecf70d2fd73085e4dcdb046516c99e7be16', '055107d1280ded7e87e7341b5b28372c0c8024e7d12bd74b624f106cb6738a6c')
 ROUTE = 'replay'

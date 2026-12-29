@@ -4,6 +4,11 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not __debug__:return dict(passed=False,reason='Run without -O')
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0004-LaDe-Shanghai-peak-robust' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0004-LaDe-Shanghai-peak-robust') != 'P0004-LaDe-Shanghai-peak-robust':
@@ -36,7 +41,7 @@ def verify(x, candidate):
     assert x['orders'] == m * q and m == N * x['tau']
     A = {i: moment(x['arrival'][str(h)]) for i, (h, t) in enumerate(x['position'], 1)}
     S = {i: moment(x['service'][t]) for i, (h, t) in enumerate(x['position'], 1)}
-    assert all((a > 0 and b > 0 for a, b in A.values())) and sum((u[0] for u in A.values())) == 41700
+    assert all((a > 0 and b > 0 for a, b in A.values())) and sum((u[0] for u in A.values())) == F(x['calibration']['fitted_span'])
     B = {j: list(range((j - 1) * q + 1, j * q + 1)) for j in range(1, m + 1)}
     T = {j: F(x['beta_m'], x['speed_mps'][j - 1]) for j in B}
 

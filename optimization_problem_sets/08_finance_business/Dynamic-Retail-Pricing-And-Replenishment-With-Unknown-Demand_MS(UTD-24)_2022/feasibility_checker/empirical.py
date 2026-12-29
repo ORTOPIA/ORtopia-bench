@@ -4,6 +4,8 @@ import math
 
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}
@@ -16,7 +18,12 @@ def check(pid, instance, solution, scratch):
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
     model = json.loads(instance.read_bytes())
     try:
-        value = evaluate(model, decisions)
+        if 'service_panel' in model:
+            law=get_panel(model,instance)
+            if isinstance(decisions,dict) and 'cycles' in decisions:
+                value=pairs(model,decisions,law)[0]
+            else:value=evaluate(model,decisions,law)
+        else:value=evaluate(model,decisions)
         if value is None:
             return {"passed":None,"feasibility_passed":True,"category":"objective_unavailable","reason":"Verified for every history within public demand bounds. Supply registered input.json via --empirical-dir for expected average cents."}
         score = float(value)
@@ -94,9 +101,9 @@ def oracle(model):
         raise NotImplementedError('Demand law and public instance disagree')
     return (F(data['intercept']), F(data['slope']), [tuple(map(F, z)) for z in data['noise']])
 
-def evaluate(model, d):
+def evaluate(model, d, registered_panel=None):
     plan = actions(model, d)
-    law = oracle(model)
+    law = registered_panel if registered_panel is not None else oracle(model)
     if law is None:
         for t in range(1, len(plan)):
             maximum = max((y for _, y in plan[t - 1][1]))
@@ -147,3 +154,71 @@ def evaluate(model, d):
         assert total == 1
         previous = following
     return gain / model['T']
+
+def get_panel(model,path):
+    file=path.with_name('oracle465.json')
+    if not file.is_file():raise NotImplementedError('Missing registered environment in case directory')
+    raw=file.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!='9ea0ce1e34984aa5696d509eb310b056a06d835719158f92f8b5d19849eb320f':raise NotImplementedError('Registered panel integrity failure')
+    rec=json.loads(raw)
+    assert set(rec)==set(model)|{'intercept','slope','noise'} and all(rec[k]==v for k,v in model.items())
+    A,B=F(rec['intercept']),F(rec['slope'])
+    law=[tuple(map(F,row))for row in rec['noise']]
+    assert len(law)>=12 and B<0 and all(a<b for a,b in law)and sum(a+b for a,b in law)==0
+    l,h=map(F,model['demand_bounds'])
+    assert l==A+B+min(a for a,b in law)>0 and h==A+max(b for a,b in law)
+    assert model['T']>=52 and min(model[k]for k in ['hold','backlog','setup','unit_cost'])>0
+    return A,B,law
+
+def pairs(model,decisions,dist):
+    # First order to y every other period; second order to z only if d>cut,
+    # otherwise carry forward y-d. No future information enters either decision.
+    assert set(decisions)=={'cycles'} and type(decisions['cycles'])==list and len(decisions['cycles'])*2==model['T']
+    A,B,noise=dist
+    K,C,H,G,S=[F(model[k])for k in ['setup','unit_cost','hold','backlog','price_scale']]
+    def bounds(p):
+        assert 0<=p<=1
+        return [(A+B*p+l,A+B*p+h)for l,h in noise]
+    def positive(v):return max(v,F(0))
+    def excess_one(y,a,b):return (positive(y-a)**2-positive(y-b)**2)/(2*(b-a))
+    def excess_two(y,a,b,u,v):
+        return (positive(y-a-u)**3-positive(y-a-v)**3-positive(y-b-u)**3+positive(y-b-v)**3)/(6*(b-a)*(v-u))
+    N=len(noise)
+    Y=maximum=F(model['initial'])
+    profit=F(0);orders=F(0)
+    cache={}
+    for i,row in enumerate(decisions['cycles']):
+        assert set(row)=={'target','price','cut','carry_price','refill_price','refill_to'}
+        y,p,c,p0,p1,z=key=tuple(number(row[k])for k in ['target','price','cut','carry_price','refill_price','refill_to'])
+        if y<maximum:raise ValueError('First leg orders below possible carryover')
+        if i or y>maximum:profit-=K;orders+=1
+        profit-=C*(y-Y)
+        if key not in cache:
+            low,high=map(F,model['demand_bounds'])
+            assert low<c<high
+            second=[bounds(p0),bounds(p1)]
+            val=qty=extra=mass=F(0);peak=None
+            for a,b in bounds(p):
+                sell=(a+b)/2;over=excess_one(y,a,b)
+                val+=(S*p*sell-H*over-G*(over+sell-y))/N
+                for buy,(l,h)in enumerate(((a,min(b,c)),(max(c,a),b))):
+                    if h<=l:continue
+                    if buy and z<y-l:raise ValueError('Refill below carried inventory')
+                    y0=y-(l+h)/2
+                    branch=(h-l)/(b-a)/N
+                    mass+=branch
+                    if buy:
+                        val-=branch*(C*(z-y0)+K)
+                        extra+=branch
+                    avg=z if buy else y0
+                    for u,v in second[buy]:
+                        high=(z if buy else y-l)-u
+                        peak=high if peak is None else max(peak,high)
+                        left=excess_one(z,u,v) if buy else excess_two(y,l,h,u,v)
+                        net=avg-(u+v)/2
+                        qty+=branch*net/N
+                        val+=branch*(S*(p1 if buy else p0)*(u+v)/2-H*left-G*(left-net))/N
+            assert mass==1 and peak is not None
+            cache[key]=(val,qty,extra,peak)
+        val,Y,extra,maximum=cache[key];profit+=val;orders+=extra
+    return profit/model['T'],orders

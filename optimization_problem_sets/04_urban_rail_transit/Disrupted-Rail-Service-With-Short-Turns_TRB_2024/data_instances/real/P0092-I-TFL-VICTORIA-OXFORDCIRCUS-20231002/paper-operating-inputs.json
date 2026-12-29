@@ -1,0 +1,83 @@
+{
+  "cost": {
+    "admissible_headways_s": [
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500
+    ],
+    "minimum_safety_headway_s": 100,
+    "maximum_headway_s": 500,
+    "short_turning_time_s": 180,
+    "cost_parameters": {
+      "passenger_waiting_time_gbp_per_h": 9.41,
+      "energy_price_gbp_per_kwh": 0.1077,
+      "short_turning_cost_gbp_per_train": 63.18,
+      "distance_based_operating_cost_gbp_per_m": 0.0003046,
+      "time_based_operating_cost_gbp_per_s": 0.001929
+    },
+    "mass_parameters": {
+      "train_tare_mass_metric_tons": 197.3,
+      "passenger_with_belongings_metric_tons": 0.08
+    }
+  },
+  "energy_kwh_per_ton": [
+    0.1103144,
+    0.1566064,
+    0.0726103,
+    0.0911574,
+    0.09577,
+    0.1050973,
+    0.0849089,
+    0.0708547,
+    0.0621434,
+    0.194084,
+    0.1814007,
+    0.2589014,
+    0.0898055,
+    0.1078618,
+    0.1102689
+  ],
+  "distance_m": [
+    1460,
+    1770,
+    800,
+    1190,
+    1090,
+    1140,
+    900,
+    760,
+    740,
+    2450,
+    1930,
+    3150,
+    1050,
+    1370,
+    1450
+  ],
+  "stations": [
+    "BXN",
+    "SKW",
+    "VXL",
+    "PCO",
+    "VIC",
+    "GPK",
+    "OXC",
+    "WRR",
+    "EUS",
+    "KSX",
+    "HAI",
+    "FPK",
+    "SVS",
+    "TMH",
+    "BLR",
+    "WWL"
+  ],
+  "capacity": 1128,
+  "energy_status": "Inherited per-ton calibrated operating coefficients; not measured by operator."
+}

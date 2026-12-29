@@ -62,8 +62,16 @@ def parameters(d):
         h0,h1=reach_bounds(n,high)
         E.append((v,c,low,high,rate,(l0,l1,(l0+h0)//2,(l1+h1+1)//2)))
         (J if c in J else W)[c].append(i)
-    assert gamma(len(d['segments']))==d['gamma_revenue']
-    assert all(gamma(len(J[c]))==gd==gr for c,_,_,gd,gr in d['guaranteed'])
+    if 'risk_envelope' in d:
+        assert d['risk_envelope']=='symmetric_week_support'
+        assert d['page_slots']==1 and d['knots']==[0,1]
+        assert set(J).isdisjoint(W) and all(len(seg)==3 and seg[0]>1 and 0<seg[1]<seg[2] for seg in d['segments'])
+        assert all((c in W and type(rate)==int and rate>=0 and rate%2==0)or(c in J and rate==None)for v,c,rate in d['pairs'])
+        assert type(d['gamma_revenue'])==int and 1<=d['gamma_revenue']<=len(d['segments'])
+        assert all(type(gd)==type(gr)==int and 1<=gd<=len(J[c]) and 1<=gr<=len(J[c]) for c,_,_,gd,gr in d['guaranteed'])
+    else:
+        assert gamma(len(d['segments']))==d['gamma_revenue']
+        assert all(gamma(len(J[c]))==gd==gr for c,_,_,gd,gr in d['guaranteed'])
     return d['segments'], E, J, W, D, R, B
 
 def native(d):
@@ -77,12 +85,13 @@ def native(d):
     for i,z in enumerate(E):byv[z[0]].append(i)
     p=[col(('p',i),1) for i in range(len(E))]
     m={i:col(('m',i),upper(E[i][4]*(E[i][3]-E[i][2])//2)) for c in W for i in W[c]}
-    x=col(('x',),max(sum(box[m[i]] for i in es if i in m) for es in byv),-gamma(V))
+    x=col(('x',),max(sum(box[m[i]] for i in es if i in m) for es in byv),-d['gamma_revenue'])
     h={c:col(('h',c),upper(B[c]),1) for c in W}
     md={i:col(('md',i),(E[i][3]-E[i][2]+1)//2) for c in J for i in J[c]}
     mr={i:col(('mr',i),upper(E[i][5][3])) for c in J for i in J[c]}
     hd={c:col(('hd',c),max(box[md[i]] for i in J[c])) for c in J}
     hr={c:col(('hr',c),max(box[mr[i]] for i in J[c])) for c in J}
+    gdgr={c:(a,b)for c,_,_,a,b in d['guaranteed']}
     def rows():
         for es in byv:yield 11,0,[(x,-S)]+[(m[i],S) for i in es if i in m]
         for c,es in W.items():
@@ -90,10 +99,10 @@ def native(d):
             for i in es:yield 13,0,[(m[i],S),(p[i],-E[i][4]*(E[i][3]-E[i][2])//2)]
             yield 14,B[c],[(h[c],S)]
         for c,es in J.items():
-            g=gamma(len(es))
-            yield 15,-D[c],[(hd[c],g*S)]+[(md[i],S) for i in es]+[(p[i],-(E[i][2]+E[i][3])*S//2) for i in es]
+            gd,gr=gdgr[c]
+            yield 15,-D[c],[(hd[c],gd*S)]+[(md[i],S) for i in es]+[(p[i],-(E[i][2]+E[i][3])*S//2) for i in es]
             for i in es:yield 16,0,[(hd[c],-S),(md[i],-S),(p[i],(E[i][3]-E[i][2])*S//2)]
-            yield 17,-R[c],[(hr[c],g*S)]+[(mr[i],-S) for i in es]
+            yield 17,-R[c],[(hr[c],gr*S)]+[(mr[i],-S) for i in es]
             for i in es:
                 lo=E[i][5][0];mean=E[i][5][2+0]
                 yield 18,0,[(hr[c],-S),(mr[i],S),(p[i],-lo)]

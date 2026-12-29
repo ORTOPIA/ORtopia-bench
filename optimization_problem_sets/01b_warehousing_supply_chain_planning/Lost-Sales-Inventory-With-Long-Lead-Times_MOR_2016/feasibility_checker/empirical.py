@@ -56,6 +56,14 @@ def n(v):
     return q
 
 def c0490(x, d):
+    req(x['lead_weeks']==3 and x['initial_inventory']==0 and x['initial_pipeline'] in ([],[0,0,0]),'opening stock or receipts')
+    req(x['first_charged_week']==4 and x['last_charged_week']==x['order_weeks']+3,'charge horizon')
+    if 'initial_state' in d:
+        req(d['initial_state']==[0]*4,'incorrect opening state')
+    if isinstance(d.get('table'),list):
+        req(all(len(row)==6 for row in d['table']),'state columns')
+        req(len({tuple(row[:5]) for row in d['table']})==len(d['table']),'duplicate state')
+
     if 'table' in d and isinstance(d['table'], list):
         T = {tuple(r[:5]): r[5] for r in d['table']}
         before = True

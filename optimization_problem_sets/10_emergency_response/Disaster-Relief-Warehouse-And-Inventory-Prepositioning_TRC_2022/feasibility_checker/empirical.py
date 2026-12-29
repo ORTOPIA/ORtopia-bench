@@ -82,13 +82,13 @@ def envelope(d, v):
     bound = []
     for h, (i, j, c, nom, V) in enumerate(d['roads']):
         a, b = v['policy'][2 * h:2 * h + 2]
-        if 2 * a + b > min(nom, V[0]) + eps:
+        if d['volume'][0] * a + d['volume'][1] * b > min(nom, V[0]) + eps:
             return math.inf
         O[2 * i] += a
         O[2 * i + 1] += b
         I[2 * j] += a
         I[2 * j + 1] += b
-        pay[j] += c * (2 * a + b)
+        pay[j] += c * (d['volume'][0] * a + d['volume'][1] * b)
         bound.append(max((-v['tau'][h] * u for u in V[:2])))
     for i, r in enumerate(d['sites']):
         worst = -math.inf
@@ -112,7 +112,7 @@ def envelope(d, v):
 
 def primal(d, v):
     for i, r in enumerate(d['sites']):
-        need(2 * v['stock'][2 * i] + v['stock'][2 * i + 1] <= r['S'] * v['open'][i] + 2e-06, 'storage')
+        need(d['volume'][0] * v['stock'][2 * i] + d['volume'][1] * v['stock'][2 * i + 1] <= r['S'] * v['open'][i] + 2e-06, 'storage')
     least = [v['delta'][0]]
     for i, r in enumerate(d['sites']):
         least.extend([min(v['occurrence'][i], 0), min((t * v['gamma'][i] for t in r['rho'][:2]))])

@@ -4,6 +4,10 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0007-REAL45-R3' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0007-REAL45-R3') != 'P0007-REAL45-R3':
@@ -55,12 +59,11 @@ def audit7(x, d):
             gram = cl['payload_grams']
             loads[trip] += gram
             lane_loads[cl['lane'], trip] += gram
-            category = {'pool-0': 1, 'pool-1': 2}.get(trucks[trip]['id'], 0)
-            toll += gram * x['transfer_gate_cost_per_kg'][category]
+            toll += cl['earliness_charge_per_piece'][cl['eligible'].index(trip)]
     require(pieces == x['source_pieces'], 'Missing pieces')
     for t, w in loads.items():
         require(w <= trucks[t]['payload_limit_grams'], 'Shared truck capacity', t, w)
     for (lane, t), w in lane_loads.items():
         require(w <= trucks[t]['payload_limit_grams'], 'Lane capacity', lane, t, w)
     fixed = sum((trucks[t]['fixed_cost'] for t in loads))
-    return fixed + D(toll) / 1000
+    return fixed + toll

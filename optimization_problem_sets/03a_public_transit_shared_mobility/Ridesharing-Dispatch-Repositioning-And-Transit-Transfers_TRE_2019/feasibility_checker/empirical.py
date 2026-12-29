@@ -3,6 +3,8 @@ import json
 import math
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
@@ -33,11 +35,14 @@ def check(pid, instance, solution, scratch):
         model['_edges'] = gzip.decompress(materials['drive-edges.csv.gz'])
         model['_osm'] = json.loads(gzip.decompress(materials['osm-20160813-roads.json.gz']))
         results = replay(model, decisions)
+        if 'lookahead_calibration' in model:
+            assert all(r['served']==r['scheduled'] and not r['halt'] for r in results.values()), 'Incomplete new scenario'
+
     except NotImplementedError as exc:
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'Four modeled branches including the documented halt condition, excluding a guarantee of complete service', 'optimality_checked': False, 'verified_components': {
+    return {'passed': True, 'category': 'verified', 'scope': 'All requests completed on every dispatch and P2 branch' if 'lookahead_calibration' in model else 'Four modeled branches including the documented halt condition, excluding a guarantee of complete service', 'optimality_checked': False, 'verified_components': {
                 k: {'完成时间': v['last_passenger_time'], '已服务': v['served'],
                     '计划': v['scheduled'], '各次P2目标': [r.get('objective') for r in v['P2_certificates']]}
                 for k, v in results.items()},
@@ -118,6 +123,20 @@ def p2(d, row, floor):
 def replay(packet, submission):
     data = packet
     params = data['_params']
+    if 'lookahead_calibration' in data:
+        record=data['lookahead_calibration']
+        ids=record['history_units']
+        assert ids and ids==sorted(set(ids)) and min(ids)>=0 and max(ids)<len(data['history'])
+        ar=sum(len(data['history'][j]['arrivals']) for j in ids)
+        times=[q['duration'] for j in ids for q in data['history'][j]['completed']]
+        N=len(data['station_ids'])*params['initial_taxis_per_station']
+        lam=F(ar,N*len(ids)*params['relocation_interval_seconds'])
+        mu=F(len(times),sum(times))
+        assert 0<lam<mu
+        beta=mu*lam/(2*(mu-lam))
+        assert record==dict(history_units=ids,arrivals=ar,completed=len(times),duration=sum(times),fleet=N,rate_per_vehicle=str(lam),mu=str(mu),beta_per_second=str(beta))
+        params=dict(params,beta_per_second=str(beta))
+
     routing = data['_routing']
     speed = F(params['car_mm_per_second'])
     walk_speed = F(params['walk_mm_per_second'])

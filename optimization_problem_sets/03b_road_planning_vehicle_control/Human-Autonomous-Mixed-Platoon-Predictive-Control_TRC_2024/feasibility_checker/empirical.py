@@ -74,7 +74,9 @@ def c0479(x, d):
     p = np.vstack([np.zeros(na), np.cumsum(v[:-1], axis=0)]) * dt + arr(x['start_mm'][:na]) / 1000
     equal(d['v'], v, 'speed dynamics')
     equal(d['p'], p, 'position dynamics')
-    req(np.min(v) >= -EPS and np.max(v) <= 40 + EPS and (np.min(-np.diff(p, axis=1)) >= x['delta'] - EPS), 'speed or AV spacing')
+    speed_lo,speed_hi = vec(x['velocity'])
+    req(0 <= speed_lo < speed_hi, 'ordered finite nonnegative speed bounds')
+    req(np.min(v) >= speed_lo-EPS and np.max(v) <= speed_hi+EPS and (np.min(-np.diff(p, axis=1)) >= x['delta'] - EPS), 'speed or AV spacing')
     h = arr(x['lag_mm']) / 1000
     hist = h.tolist()
     K = n(x['K'])

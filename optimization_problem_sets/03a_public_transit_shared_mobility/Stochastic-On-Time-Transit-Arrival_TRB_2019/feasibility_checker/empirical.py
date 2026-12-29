@@ -87,7 +87,7 @@ def verify(case, sol):
 
     def certificate(case, eps):
         T = int(case['deadline_seconds'])
-        assert T == 600 and set(case['lines']) == {'71', '73'}
+        assert T > 0 and set(case['lines']) == {'71', '73'}
         law = {i: make_law(obj, T) for i, obj in case['lines'].items()}
         low = high = Q(0)
         by_line = {}
@@ -109,13 +109,14 @@ def verify(case, sol):
     expected = 'At the first observed arrival i at elapsed time t, board iff H_j(t) F_i(T-t) >= integral from t to T of f_j(s) F_j(T-s) ds. When only one line remains, board it upon arrival. Alight at the common destination. Ties: board.'
     if sol['policy'] != expected:
         raise NotImplementedError('Only the conditional two-line boarding rule is supported')
-    assert case['deadline_seconds'] == sol['deadline_seconds'] == 600
+    T = case['deadline_seconds']
+    assert T == sol['deadline_seconds'] and type(T) is int and T > 0
     first_bus = Q(0)
     for i, j in [('71', '73'), ('73', '71')]:
-        fi, _, ri, _ = make_law(case['lines'][i], 600)
-        _, hj, _, _ = make_law(case['lines'][j], 600)
+        fi, _, ri, _ = make_law(case['lines'][i], T)
+        _, hj, _, _ = make_law(case['lines'][j], T)
         one = Q(0)
-        for k in range(600):
+        for k in range(T):
             first_bus += fi[k] * (2 * hj[k] * ri[k] + hj[k + 1] * ri[k] + hj[k] * ri[k + 1] + 2 * hj[k + 1] * ri[k + 1]) / 6
             one += fi[k] * (ri[k] + ri[k + 1]) / 2
         assert Q(sol['only_line'][i]) == one

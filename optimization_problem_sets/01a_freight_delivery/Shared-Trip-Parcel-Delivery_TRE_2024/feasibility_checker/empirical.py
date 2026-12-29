@@ -63,26 +63,26 @@ def _replay_math1(x, trips, name):
     n = len(x['postal'])
     m = len(x['drivers'])
     k = x['van_count']
-    assert (n, m, k) == (24, 118, 3)
-    assert x['van_slots'] == 5 and x['private_slots'] == 2 and (x['extension'] == 45) and (x['van_limit'] == 1320) and (x['stop_seconds'] == 180)
-    assert [x[key] for key in ('detour_rate', 'parcel_fee', 'vehicle_metre', 'vehicle_fixed')] == [6, 10000, 5, 30000]
+    assert (n, m)==(24,118) and k>0
+    assert all(x[k]>0 for k in ('van_slots','private_slots','extension','van_limit','stop_seconds','travel_speed_kmh'))
+    assert [x[key] for key in ('detour_rate', 'parcel_fee', 'vehicle_metre', 'vehicle_fixed')] == [abs(x[k]) for k in ('detour_rate','parcel_fee','vehicle_metre','vehicle_fixed')]
 
     def sec(d):
-        return math.ceil(9 * d / 50)
+        return math.ceil(18*d/(5*x['travel_speed_kmh']))
     for who, seq in trips:
         assert 0 <= who <= m and len(seq) == len(set(seq)) and all((0 < i <= n for i in seq))
         counts[who] += 1
         seen.extend(seq)
-        assert 1 <= len(seq) <= (5 if who == m else 1 if name == 'one_parcel' else 2)
+        assert 1 <= len(seq) <= (x['van_slots'] if who == m else 1 if name=='one_parcel' else x['private_slots'])
         t = max((60 * x['ready'][j - 1] for j in seq))
         if who == m:
             tail = x['metres'][seq[-1]][0]
-            deadline = 79200
+            deadline = x['van_limit']*60
         else:
             g = x['drivers'][who]
             t = max(t, g['start_min'] * 60 + sec(g['to_hub']))
             tail = g['terminal'][seq[-1]]
-            deadline = (g['finish_min'] + 45) * 60
+            deadline = (g['finish_min'] + x['extension']) * 60
             pairs += int(len(seq) > 1)
         dist = tail
         for u, b in zip([0] + seq, seq):
@@ -90,9 +90,9 @@ def _replay_math1(x, trips, name):
             dist += d
             t += sec(d)
             assert t <= 60 * x['due'][b - 1]
-            t += 180
+            t += x['stop_seconds']
         assert t + sec(tail) <= deadline
-        cost = 30000 + 5 * dist if who == m else 6 * (dist + g['to_hub'] - g['direct']) + 10000 * len(seq)
+        cost = x['vehicle_fixed']+x['vehicle_metre']*dist if who==m else x['detour_rate']*(dist+g['to_hub']-g['direct'])+x['parcel_fee']*len(seq)
         total += cost
     assert sorted(seen) == list(range(1, n + 1)) and counts[m] <= k and all((counts[i] <= 1 for i in range(m)))
     return locals()

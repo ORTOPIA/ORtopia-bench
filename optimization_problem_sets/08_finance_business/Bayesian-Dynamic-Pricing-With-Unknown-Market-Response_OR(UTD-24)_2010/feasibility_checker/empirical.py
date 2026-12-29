@@ -47,7 +47,7 @@ def integrate(f, a, b, tol=1e-08):
     fb = f(b)
     return step(a, b, fa, fm, fb, (b - a) * (fa + 4 * fm + fb) / 6, tol, 26)
 
-def evaluate(case, sol):
+def constant(case, sol):
     """Charge one constant price at positive inventory and stop at stockout."""
     if set(sol) - {'positive_stock_price_USD', 'policy', 'policy_value_USD', 'status', 'candidate_prices', 'search_seconds', 'full_policy_upper_USD'}:
         raise NotImplementedError('Use one scalar positive_stock_price_USD')
@@ -72,3 +72,49 @@ def evaluate(case, sol):
     if 'policy_value_USD' in sol:
         assert abs(v - sol['policy_value_USD']) < 1e-05
     return v
+
+def kernel(discounts,step):
+    # exp((diag(-discounts) + superdiag(1))*step) by Taylor recursion.
+    n=len(discounts)
+    expB=[[float(i==j) for j in range(n)] for i in range(n)]
+    v=[row[:] for row in expB]
+    for k in range(1,180):
+        limit=0.
+        for i in range(n):
+            for j in range(n-1,i-1,-1):
+                r=step/k*(-discounts[j]*v[i][j]+(v[i][j-1] if j>i else 0))
+                v[i][j]=r;expB[i][j]+=r;limit=max(limit,abs(r))
+        if limit<1e-16 and k>n:return expB
+    raise ArithmeticError('Matrix convergence')
+def posterior(c,s):
+    assert set(s)=={'policy','exposure_cutoffs','prices_by_exposure_and_sales','policy_value_USD'}
+    assert s['policy']=='gamma_exposure_and_sales'
+    discount=c['alpha_per_day'];shape=c['gamma_shape'];br=c['gamma_rate_days'];C=c['inventory'];m=c['wtp_exponential_mean_USD']
+    counts=c['evidence']['daily_entries']
+    assert m==c['evidence']['displayed_USD'] and math.isclose(shape/br,sum(counts)/len(counts)) and math.isclose(shape/br**2,statistics.variance(counts)-shape/br)
+    assert discount>0 and min(C,m,shape,br)>0
+    boundaries=[0.]+s['exposure_cutoffs'];p=s['prices_by_exposure_and_sales']
+    assert boundaries==sorted(set(boundaries)) and all(math.isfinite(a) for a in boundaries)
+    assert len(p)==len(boundaries) and all(len(row)==C and all(type(v) in (float,int) and math.isfinite(v) and v>=0 for v in row) for row in p)
+    widths=[b-a for a,b in zip(boundaries,boundaries[1:])]
+    d=[[discount*math.exp(price/m) for price in row] for row in p]
+    mats=[kernel(r,z) for r,z in zip(d,widths)]
+    def gamma(y):
+        if y==0:return 0.
+        rate=y/br
+        out=[0.]*C
+        for h in range(len(p)-1,-1,-1):
+            v=[0.]*(C+1)
+            for j in range(C-1,-1,-1):v[j]=rate/(rate+d[h][j])*(p[h][j]+v[j+1])
+            if h==len(p)-1:
+                out=v[:C]
+            else:
+                factor=math.exp(-rate*widths[h]);matrix=mats[h]
+                out=[v[i]+factor*sum(rate**(j-i)*matrix[i][j]*(out[j]-v[j]) for j in range(i,C)) for i in range(C)]
+        return out[0]*math.exp((shape-1)*math.log(y)-y-math.lgamma(shape))
+    return sum(integrate(gamma,j,j+1,1e-10) for j in range(150))
+def evaluate(case,sol):
+    if 'prices_by_exposure_and_sales' not in sol:return constant(case,sol)
+    value=posterior(case,sol)
+    assert abs(value-sol['policy_value_USD'])<1e-5
+    return value

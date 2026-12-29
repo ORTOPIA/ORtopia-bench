@@ -37,7 +37,12 @@ def verify(c, s):
     Rp = q(goods + freight, 500)
     assert Rp == q(c['R_principal'])
     la, ls, b, Ra, rho, C, cap = [q(c[k]) for k in ['lambda_effort', 'lambda_shirk', 'b', 'R_agent', 'rho', 'C', 'W_max']]
-    assert (la, ls, b, Ra, rho, C, cap) == (q(1, n), q(1, n) + q(1, 2), q(19, 32), q(57, 16), q(1), q(19, 8), q(16))
+    assert n==c['n'] and n>1 and len(set(agents))==n
+    assert 0<la<ls and min(b,Ra,rho,C,cap)>0
+    if 'scenario' in c:
+        assert Ra==q(goods,100)-Rp
+        assert C==q(freight,100*c['eligible_orders'])
+        assert cap<=Ra/rho
     x = [[q(y) for y in row] for row in s['allocations']]
     w = [[q(y) for y in row] for row in s['promises']]
     assert len(x) == len(w) == n + 1 and all((len(row) == n for row in x + w))

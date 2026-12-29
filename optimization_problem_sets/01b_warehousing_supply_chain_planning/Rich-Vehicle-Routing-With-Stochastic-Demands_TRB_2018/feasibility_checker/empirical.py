@@ -52,8 +52,12 @@ def evaluate(par, s, base):
     H = 10 * par['shift_seconds']
     bs = 10 * par['bin_service_seconds']
     un = 10 * par['unload_seconds']
-    assert (cap, K, H, bs, un) == (20000, 2, 162000, 1800, 7200)
-    assert (par['fixed_eur'], F(par['per_km_eur']), par['per_hour_eur'], par['emergency_eur'], par['overflow_eur']) == (18, F(3, 5), 24, 90, 45)
+    assert (cap, K, H) == (20000, 2, 162000)
+    assert all(type(q) is int and q > 0 for q in [bs,un]) and par['disposal_occurrences_per_truck']==22
+    assert par['depot_and_disposal_lat_lon'] == [39.31963,-8.92405] and 0 <= F(par['psi']) <= 1
+    assert par['forecast'] == 'independent draws from each bin-specific nonnegative uncensored daily increment histogram'
+    fixed, km, hour, emergency, overflow = (F(par[a+'_eur']) for a in ['fixed','per_km','per_hour','emergency','overflow'])
+    assert min(fixed,km,hour,emergency,overflow)>0
     assert par['periods'] == [0] and par['regular_level_fraction'] == [1] and (par['visit_patterns'] == [[], [0]]) and (not par['terminal_regular_visits'])
     picked = set()
     loads = []
@@ -75,10 +79,10 @@ def evaluate(par, s, base):
         means.append(sum((k * v for k, v in dist.items())))
         volume.append(point['capacity_l'] * f // 100)
         if f == 100:
-            off.append(F(45 + 90))
-            on.append(F(45))
+            off.append(overflow + emergency)
+            on.append(overflow)
         else:
-            off.append(135 * sum((v for k, v in dist.items() if k >= room)))
+            off.append((overflow + emergency) * sum((v for k, v in dist.items() if k >= room)))
             on.append(F(0))
         positive_risk += off[-1] > on[-1]
         must.append(room < means[-1])
@@ -108,7 +112,7 @@ def evaluate(par, s, base):
         end = p['capacity_l'] * (100 - p['fill_pct'] - means[i]) / 100 + (volume[i] if i + 1 in picked else 0)
         assert end >= 0 and (not must[i] or i + 1 in picked)
         inventory.append(end)
-    rc = 18 * len(truck_times) + sum(truck_times) * F(1, 1500) + total_dm * F(3, 50000)
+    rc = fixed * len(truck_times) + sum(truck_times) * hour / 36000 + total_dm * km / 10000
     risk = sum((on[i] if i + 1 in picked else off[i] for i in range(n)))
     objective = rc + risk
     if 'objective_eur' in s:

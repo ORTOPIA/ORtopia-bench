@@ -61,7 +61,15 @@ def evaluate(d,w):
      for k in range(n):
       assert out[i,k]==O[i]*int((i,k) in x) and inc[i,k]==dst[k] # M6,M7
     fix=5*M*sum(f[k] for k in H);spoke=sum(D[i][k]*(15*O[i]+10*I[i]) for i,k in x)
-    intercept=sum(D[k][l]*5*M*[0,10,30,70][s] for k,l,s in z)
-    transport=sum((5-s)*D[k][l]*v for (i,k,l,s),v in yr.items())
+    from fractions import Fraction
+    rates=list(map(Fraction,d['slope_fifths']))
+    B=list(map(Fraction,d['intercept_flow_units']))
+    assert len(rates)==len(B)==len(limits)==4 and rates[0]==5 and B[0]==0 and rates[-1]>0
+    assert all(type(v)==int and v>0 for v in limits) and limits[-1]==sum(O)
+    for t in (1,2,3):
+        assert rates[t]<rates[t-1] and limits[t]>limits[t-1]
+        assert (B[t]-B[t-1])*5*M==(rates[t-1]-rates[t])*limits[t-1]
+    intercept=sum(D[k][l]*5*M*B[s] for k,l,s in z)
+    transport=sum(rates[s]*D[k][l]*v for (i,k,l,s),v in yr.items())
     upper=fix+spoke+intercept+transport
     return upper/d['cost_ticks_per_benchmark_unit']

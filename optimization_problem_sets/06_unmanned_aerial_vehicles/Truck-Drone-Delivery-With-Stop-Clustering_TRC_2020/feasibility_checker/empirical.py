@@ -4,6 +4,10 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0085-REAL45-R3' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0085-REAL45-R3') != 'P0085-REAL45-R3':
@@ -73,7 +77,11 @@ def audit85(x, d):
     for i, j in enumerate(a):
         mass, r = (loc[i]['product_mass_g'], loc[i]['one_way_range_miles'])
         if i:
-            require(r == (8 if mass <= 450 else 6 if mass <= 900 else 4), 'Mass range', i)
+            ref = x['aircraft_reference']
+            payload = D(ref['load_g'])
+            km = D(ref['empty_km']) - D(ref['empty_km']-ref['loaded_km'])*D(mass)/payload
+            expected = int(km * 500000000 / mile)
+            require(0 <= mass <= payload and abs(float(r)*1000000-expected) < 1.e-6, 'Mass range', i)
         squared = sum((D(h) ** 2 for h in legs(i, j)))
         require(squared <= (r * mile) ** 2, 'Flight range', i, j)
         flight_m += 2 * squared.sqrt()

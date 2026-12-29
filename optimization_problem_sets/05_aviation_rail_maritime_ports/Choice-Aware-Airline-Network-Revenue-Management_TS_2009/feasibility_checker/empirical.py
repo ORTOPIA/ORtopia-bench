@@ -4,6 +4,8 @@ import math
 
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}
@@ -66,7 +68,7 @@ def evaluate(a,s):
     lower=F(0);premium=F(0);expected=F(0);unconstrained=F(0);used=Counter();load=Counter()
     gross={};children=defaultdict(list);parent={};single={};numprod=0
     for g,(route,edges) in actual.items():
-        legs=":".join(route.split(":")[:2]);weights=F(10,quarter[legs])
+        legs=":".join(route.split(":")[:2]);weights=F(10,quarter[legs])*(value(a["request_weights"][g]) if "request_weights" in a else 1)
         pp,ww,rr=prefix[route];mass=ww[-1]*weights
         full=rr[-1]*weights;gross[g]=full
         q=value(quotas[g]);assert 0<=q<=mass

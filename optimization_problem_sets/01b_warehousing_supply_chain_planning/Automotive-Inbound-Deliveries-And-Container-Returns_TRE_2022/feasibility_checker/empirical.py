@@ -62,6 +62,14 @@ def _replay_math1(x, z):
     V = F(x['vehicle_volume'])
     W = x['vehicle_mass']
     quarter = F(1, 4)
+    assert x['periods']==4 and x['events']==[1,2,4] and x['gate']>=1 and x['express']>=1
+    assert len(x['ltl_borders'])==len(x['ces_borders'])==5
+    assert x['ltl_borders'][0]==0 and x['ces_borders'][:2]==[0,0]
+    assert x['ltl_borders']==sorted(set(x['ltl_borders'])) and x['ces_borders'][1:]==sorted(set(x['ces_borders'][1:]))
+    assert F(x.get('frequency_fee',2))>=0
+    assert len(x['ces_fees'])==4 and x['ces_fees'][0]==0 and min(x['ces_fees'][1:])>=0
+    assert min(F(x[c]) for c in ('ftl_price','arrival_fee','min_volume','ltl_min','safety'))>0
+    assert set(x['storage'])=={h for a in x['vendors'] for h in a['dock_volumes']}
     entries = [0] * 4
     courier = [0] * 4
     cube = [0] * 4
@@ -81,17 +89,18 @@ def _replay_math1(x, z):
         assert 0 < m < 200000 and 0 < r < 200000 and (0 < e <= d)
         U = min(V / d, W / m)
         B = min(V / e, W / r)
-        mn = quarter / d
+        mn = F(x['min_volume']) / d
+        assert len(v['ltl_rates'])==4 and min(map(F,v['ltl_rates']))>0
         for weight in (m, r):
-            zero = sum((weight < k for k in (250, 1500, 7500)))
+            zero = sum((weight < k for k in x['ltl_borders'][1:-1]))
             rv -= 8 * zero
             rr -= 8 * zero
-        if m > 6000 or d < quarter:
+        if m > 4*x['ces_borders'][-1] or d < F(x['min_volume']):
             rv -= 1 + 4 * 6
             rr -= 4 * (3 + 1 + 3) + 1 + 4
 
         def base(n, t):
-            return n * 20 + t * 2 + F(v['inventory'] * (4 - t), 2 * t)
+            return n * F(x['arrival_fee']) + t * F(x.get('frequency_fee',2)) + F(v['inventory'] * (4 - t), 2 * t)
 
         def freight(h):
             return min((h * F(rate) for lo, hi, rate in zip(x['ltl_borders'], x['ltl_borders'][1:], v['ltl_rates']) if lo <= h <= hi))
@@ -103,7 +112,7 @@ def _replay_math1(x, z):
         n = len(pos)
         count[mde + str(n)] += 1
         assert mde in ('D', 'L', 'C') and len(q) == 4 and (abs(sum(q) - 1) <= 1e-09) and (min(q) >= 0) and (s0 >= 0)
-        assert t in [1, 2, 4] and t <= sum((u >= quarter for u in q))
+        assert t in x['events'] and t <= sum((u >= quarter for u in q))
         assert n == 1 or sorted(((i + 2) % 4 for i in pos)) == pos, 'cycle'
         if mde == 'L' and n != 1:
             assert sum(q[:2]) <= sum(q[2:])
@@ -112,26 +121,26 @@ def _replay_math1(x, z):
             y = s0 + sum(q[:k + 1]) - (k + 1) * quarter
             assert y >= -1e-09
             for h, f in v['dock_volumes'].items():
-                stock[k][h] += F(f) * (y + F(1, 8))
+                stock[k][h] += F(f) * (y + F(x['safety']))
             if not u:
                 continue
             if mde == 'L':
-                assert u >= quarter and m * u >= 25, 'LTL minimum'
+                assert u >= quarter and m * u >= F(x['ltl_min']), 'LTL minimum'
                 cube[k] += u * d
                 mass[k] += u * m
                 c += freight(u * m) + freight(u * r)
             elif mde == 'D':
                 assert u >= mn
                 entries[k] += math.ceil(u / U)
-                c += 1500 * (math.ceil(u / U) + math.ceil(u / B))
+                c += F(x['ftl_price']) * (math.ceil(u / U) + math.ceil(u / B))
             else:
-                assert u >= mn and u * m <= 1500 + 1e-07
+                assert u >= mn and u * m <= x['ces_borders'][-1] + 1e-07
                 courier[k] += 1
-                c += min((p for top, p in zip((250, 750, 1500), (80, 160, 260)) if u * m <= top + 1e-07))
+                c += min((p for top, p in zip(x['ces_borders'][2:], x['ces_fees'][1:]) if u * m <= top + 1e-07))
         total += c
     gates = [entries[i] + max(math.ceil(cube[i] / V), math.ceil(mass[i] / W)) for i in range(4)]
     peak = max((v / F(x['storage'][k]) for st in stock for k, v in st.items()))
-    assert max(gates) <= x['gate'] and max(courier) <= 1 and (peak <= 1)
+    assert max(gates) <= x['gate'] and max(courier) <= x['express'] and (peak <= 1)
     return locals()
 
 def g0183(x, d):

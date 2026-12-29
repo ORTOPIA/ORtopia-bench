@@ -1,65 +1,169 @@
 {
-  "topic": "P0023",
-  "instance": "I011",
-  "domain": "Conditional replanning of the second reported UK cataract theatre session for its eight known attendees. A single room and a full-time overtime-eligible NHS nursing resource are valued at its basic minute rate.",
-  "L": 240,
-  "n": 8,
-  "k": 8,
-  "p": [
-    16,
-    32,
-    16,
-    15,
-    20,
-    20,
-    23,
-    17
+ "topic": "P0023",
+ "instance": "I011",
+ "domain": "Prospective cataract planning. Eight observed surgery times plus one median-duration booking. Eight attendees among nine bookings.",
+ "L": 240,
+ "n": 9,
+ "k": 8,
+ "p": [
+  16,
+  32,
+  16,
+  15,
+  20,
+  20,
+  23,
+  17,
+  19
+ ],
+ "W": [
+  11,
+  11,
+  11,
+  11,
+  11,
+  11,
+  11,
+  11,
+  11
+ ],
+ "c_idle": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "c_overtime": 1.5,
+ "M": 481,
+ "big_M_note": "The published native formulation uses M=481 minutes (2L+1).",
+ "actual_gaps_not_forced": [
+  3,
+  4,
+  10,
+  5,
+  0,
+  2,
+  0
+ ],
+ "baseline_wait_reference": "Policy for this replanning exercise only: limit each ready attendee's queue to the longest published anaesthetic-room-to-theatre interval in the previous session. This interval can include preparation. It is not a contractual guarantee or a measured queue-only statistic.",
+ "baseline_previous_week_waits": [
+  1,
+  2,
+  11,
+  2,
+  6,
+  1,
+  8,
+  9
+ ],
+ "attendance_scope": "Conditional attendance cardinality estimated from 246 of 264 listed patients. No individual absence inferred.",
+ "service_scope": "Eight theatre intervals from entry to exit. Additional booking at median case duration rounded up to whole minutes.",
+ "pay_scope": "One full-time, bands 1–7, non-public-holiday NHS employee with an approved, paid extension beyond contracted weekly hours, no time off in lieu. Cost unit is the employee's basic wage per minute.",
+ "attendance_calibration": {
+  "listed": 264,
+  "attended": 246,
+  "not_attended": 18,
+  "procedure_timestamps": [
+   [
+    "13:39",
+    "13:55"
+   ],
+   [
+    "13:58",
+    "14:30"
+   ],
+   [
+    "14:34",
+    "14:50"
+   ],
+   [
+    "15:00",
+    "15:15"
+   ],
+   [
+    "15:20",
+    "15:40"
+   ],
+   [
+    "15:40",
+    "16:00"
+   ],
+   [
+    "16:02",
+    "16:25"
+   ],
+   [
+    "16:25",
+    "16:42"
+   ]
   ],
-  "W": [
-    11,
-    11,
-    11,
-    11,
-    11,
-    11,
-    11,
-    11
+  "citation": "https://www.eyenews.uk.com/features/ophthalmology/post/how-effective-is-nurse-led-telephone-preassessment-for-cataract-surgery"
+ },
+ "local_revision": {
+  "version": "v6",
+  "source_instance": "c4bb74bb244e7ca98223bfbe2dae391ff63b9f34c207f77b45d126fb3d4b3341",
+  "purpose": "保留全部八个手术时长，再加一个按样本中位时长向上取整的预约位。外部同术种 264 人中 246 人到诊，九个预约位预计到诊八人。按原式重建全部变量并逐行检验约束。"
+ },
+ "session_record_v4": {
+  "week1_transfer_minutes": [
+   1,
+   2,
+   11,
+   2,
+   6,
+   1,
+   8,
+   9
   ],
-  "c_idle": [
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
+  "week2_times": [
+   [
+    "13:39",
+    "13:55"
+   ],
+   [
+    "13:58",
+    "14:30"
+   ],
+   [
+    "14:34",
+    "14:50"
+   ],
+   [
+    "15:00",
+    "15:15"
+   ],
+   [
+    "15:20",
+    "15:40"
+   ],
+   [
+    "15:40",
+    "16:00"
+   ],
+   [
+    "16:02",
+    "16:25"
+   ],
+   [
+    "16:25",
+    "16:42"
+   ]
+  ]
+ },
+ "session_record": {
+  "begin": "13:30",
+  "end": "17:30",
+  "source_pages": [
+   24,
+   25
   ],
-  "c_overtime": 1.5,
-  "M": 481,
-  "big_M_note": "The published native formulation uses M=481 minutes (2L+1).",
-  "actual_gaps_not_forced": [
-    3,
-    4,
-    10,
-    5,
-    0,
-    2,
-    0
-  ],
-  "baseline_wait_reference": "Policy for this replanning exercise only: limit each ready attendee's queue to the longest published anaesthetic-room-to-theatre interval in the previous session. This interval can include preparation. It is not a contractual guarantee or a measured queue-only statistic.",
-  "baseline_previous_week_waits": [
-    1,
-    2,
-    11,
-    2,
-    6,
-    1,
-    8,
-    9
-  ],
-  "attendance_scope": "The list enumerates theatre entrants only. Condition on all eight known entrants; no non-attendance rate or future realization claimed.",
-  "service_scope": "Elapsed theatre entry to exit; intervening time is separate. Prices measure nursing time only, not whole theatre operating costs.",
-  "pay_scope": "One full-time, bands 1–7, non-public-holiday NHS employee with an approved, paid extension beyond contracted weekly hours, no time off in lieu. Cost unit is the employee's basic wage per minute."
+  "raw_sha256": "89a5a4065535af6afbc02d6de579e423af953f843b9d3b79b3a03ab7604ebc7f",
+  "unit": "minute"
+ }
 }

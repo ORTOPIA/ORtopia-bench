@@ -54,6 +54,12 @@ def check(pid, instance, solution, scratch):
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
     model = json.loads(instance.read_bytes())
     try:
+        if isinstance(decisions, dict) and "dispatch_sale_kg" in decisions:
+            _verify_policy = _certificate_checker()
+            result = _verify_policy(instance, decisions)
+            return dict(passed=True, category="verified", feasibility_passed=True,
+                        scope="Average reward/cost optimality certificate",
+                        optimality_checked=True, objective_verified=True, value=result["value"])
         value = evaluate(model, decisions)
         score = float(value)
         if not math.isfinite(score):
@@ -64,3 +70,54 @@ def check(pid, instance, solution, scratch):
         return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
     return {"passed": True, "category": "verified", "scope": "empirical primal constraints",
             "optimality_checked": False, "value": score}
+
+
+def _certificate_checker():
+    from hashlib import sha256
+    from fractions import Fraction as Q
+    from itertools import combinations, product
+    from pathlib import Path
+    from collections import Counter
+    import json, sys
+    def det(rows):
+     if not rows:return 1
+     return sum((-1)**i*c*det([r[:i]+r[i+1:] for r in rows[1:]]) for i,c in enumerate(rows[0]))
+    def _verify_policy(path,decisions):
+     if not __debug__:raise RuntimeError('Assertions required')
+     data=path.read_bytes(); x=json.loads(data)
+     def frac(k):return Q(x[k])
+     L=20
+     U,V,C=x['supplier_buffer_kg'],x['customer_buffer_kg'],x['shipment_kg']
+     demand={int(k):Q(n,sum(x['demand_days'].values())) for k,n in x['demand_days'].items()}
+     supply=dict(zip(x['supply_kg'],map(Q,x['supply_probabilities']),strict=True))
+     assert all(t%L==0 for t in (U,V,C,*x['initial_kg'],*supply,*demand))
+     assert sum(supply.values())==sum(demand.values())==1 and min(*supply.values(),*demand.values())>0
+     truck=frac('fixed_dispatch_cost')+2*frac('one_way_distance_in_route_units')*frac('variable_cost_per_route_unit')
+     assert x['vehicles']==1 and truck>0
+     normals=[[1,0,0,0],[0,1,0,0],[1,1,0,0],[0,0,1,0],[0,0,0,1],[0,0,1,1],[0,-1,0,1],[1,1,-1,-1]]
+     dd=Counter(det(m) for m in combinations(normals,4))
+     assert sum(dd.values())==70 and set(dd)=={-1,0,1}
+     d=decisions
+     def point(key):return tuple(map(int,key.split(',')))
+     H={point(k):Q(v) for k,v in d['bias'].items()}
+     pol={point(k):tuple(v) for k,v in d['dispatch_sale_kg'].items()}
+     g=Q(d['average_cost'])
+     assert set(H)==set(pol)==set(product(range(0,U+1,L),range(0,V+1,L))) and tuple(x['initial_kg']) in H
+     solved=set(); count=0
+     for (A,B),bias in H.items():
+      for sell in range(0,A+1,L):
+       for send in range(0,min(A-sell,C,V-B)+1,L):
+        count+=1
+        payoff=truck*(send>0)-frac('external_sale_per_kg')*sell
+        for dem,pd in demand.items():
+         for arr,pa in supply.items():
+          u=A-sell-send+arr;v=B+send-dem
+          aa=min(U,u);bb=max(v,0)
+          payoff+=pd*pa*(frac('holding_supplier')*aa+frac('holding_customer')*bb+frac('lost_sale')*(bb-v)-frac('external_sale_per_kg')*(u-aa)+H[aa,bb])
+        assert payoff>=g+bias
+        if pol[A,B]==(send,sell):
+         assert payoff==g+bias
+         solved.add((A,B))
+     assert solved==set(H)
+     return dict(independent_pass=True,states=len(solved),actions=count,determinants=dict(dd),value=float(g))
+    return _verify_policy

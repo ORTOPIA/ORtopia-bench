@@ -1,0 +1,1 @@
+{"decisions":{"sequence":[6,8,12,14,15,11,0,-1,7,13,10,5,0,4,3,2,9],"recovery_skip":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"problem_id":"P0470","instance_id":"P0470-SP-Clock-Optimal","instance_sha256":"a5447b5ca38aaedf2d5f12459b1156a6bf1e3df32304b6b5ba99a82359075565","benchmark":{"type":"reference","sense":"min","value":355.69009166666666}}

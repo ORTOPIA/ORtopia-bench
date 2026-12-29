@@ -4,6 +4,11 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not __debug__:return dict(passed=False,reason='Run without -O')
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0027-Manhattan-five-hub-peak' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0027-Manhattan-five-hub-peak') != 'P0027-Manhattan-five-hub-peak':
@@ -46,7 +51,7 @@ def verify(c, d):
     assert len(picks) == len(R)
     sol = {'links': links}
     bus = sorted((k for k, v in arcs.items() if 'tau' in v))
-    assert len(bus) == 20 and len(N) == 10 and (len(H) == 5) and (fare == 17400) and (c['transfer_limit'] == 2) and (c['adoption_ratio'] == '3/2')
+    assert len(bus) == 20 and len(N) == 10 and (len(H) == 5) and (fare == round(29000*(1-F(c['time_calibration']['theta'])))) and (c['transfer_limit'] == 2) and (len(c['may_od_seconds'])==90)
 
     def edge(a, b):
         return str(a) + '-' + str(b)
@@ -114,11 +119,11 @@ def verify(c, d):
                 base += g * int(p)
                 profiles.add((o, d, -1))
                 continue
-            s = voter['outside_seconds']
+            s = F(voter['limit_seconds'])
             k = 0
             count = 0
             for t, pg, X in allowed(o, d):
-                if 120 * t > 3 * s * 1000000:
+                if 60 * t > s * 1000000:
                     continue
                 k += 1
                 cnt += 1

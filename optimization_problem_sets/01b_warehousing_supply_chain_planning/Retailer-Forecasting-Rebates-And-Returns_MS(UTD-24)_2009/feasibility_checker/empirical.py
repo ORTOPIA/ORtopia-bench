@@ -1,129 +1,113 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
-import math
+"""Independent rebate contracts. No network constraints, support caps on decisions, or pooled balances."""
+from fractions import Fraction as F
+def curve(r):
+    h,l=r['H'],r['L'];high=sum(y for _,y in h);low=sum(y for _,y in l)
+    assert min(high,low)>0
+    for tree in (h,l):assert all(type(d) is int and d>=0 and type(n) is int and n>0 for d,n in tree)
+    a=F(high,high+low);b=1-a
+    seq=sorted(set([0]+[u for u,n in h+l]))
+    def mean(q,t,m):return F(sum(n*min(u,q)for u,n in t))/m
+    def sale(q):
+        H=mean(q,h,high);L=mean(q,l,low)
+        return H,L,a*H+b*L
+    for q in seq:
+        assert low*sum(n for u,n in h if u<=q)<=high*sum(n for u,n in l if u<=q),'conditional CDF ordering'
+    return F(r['p']),F(r['c']),a,b,seq,sale
+def upper(z,k,plans=False):
+    p,c,a,b,seq,sale=z
+    assert p>0 and c>0 and k>=0
+    # N: any non-negative r implies ex ante rent >=
+    # max(0, a*p*Delta(q)-k/b). This bound is attained at r=0.
+    # F: IC4 implies u_H-u_L >= p*Delta(q_L)+k/a. Combined
+    # with IR2 this gives rent >= a*p*Delta(q_L).
+    N=[];A=[];B=[];last=None
+    def single(q):
+        H,L,Y=sale(q);rent=max(F(0),a*p*(H-L)-k/b)
+        N.append((p*Y-c*q-rent,q,p*Y-rent))
+    for q in seq:
+        H,L,Y=sale(q);g=a*b*p*(H-L)
+        single(q)
+        if last is not None and last[1]<k<g:
+            single(last[0]+(q-last[0])*(k-last[1])/(g-last[1]))
+        last=q,g
+        A.append((a*(p*H-c*q),q))
+        B.append((b*(p*L-c*q)-a*p*(H-L),-q))
+    # Each bound is piecewise affine, nonincreasing above support;
+    # q is never constrained to the listed breakpoints in evaluate().
+    N0,qn,tn=max(N);(ha,qh),(lb,nql)=max(A),max(B);ql=-nql
+    Fbound=ha+lb-k
+    if not plans:return N0,Fbound
+    if Fbound<=N0:return ['N',qn,0,tn],N0,Fbound
+    H,L,_=sale(qh);H2,L2,_=sale(ql)
+    assert qh>ql and H>L,('strict F bound needs a menu',qh,ql,H,L)
+    uh=p*(H2-L2)+k/a
+    rh=max(0,(uh+k/b)/(H-L)-p)
+    return ['F',qh,rh,(p+rh)*H-uh,ql,0,p*L2],N0,Fbound
+def verify_plan(z,k,d):
+    p,c,a,b,seq,sale=z
+    def plan(y):
+        q,r,t=map(F,y);assert min(q,r,t)>=0
+        S=sale(q)
+        return ([(p+r)*v-t for v in S],[t-c*q-r*v for v in S])
+    if d[0]=='N':
+        assert len(d)==4
+        u,v=plan(d[1:])
+        assert u[2]>=0 and u[2]>=a*max(0,u[0])+b*max(0,u[1])-k,'N IR or IC'
+        return v[2]
+    assert d[0]=='F' and len(d)==7
+    h,payH=plan(d[1:4]);l,payL=plan(d[4:7])
+    assert h[0]>=l[0] and l[1]>=h[1] and min(h[0],l[1])>=0,'IC1,IC2,IR1,IR2'
+    net=a*h[0]+b*l[1]-k
+    assert net>=max(h[2],l[2],0),'IC3,IC4,IR3'
+    return a*payH[0]+b*payL[1]
+def evaluate(x,d):
+    assert x['problem_id']=='P0471' and set(d)=={'contracts','certify'} and type(d['certify']) is bool
+    assert type(d['contracts']) is list and len(d['contracts'])==len(x['rows'])>0
+    k=F(x['forecast_cost']);assert k>=0
+    count=0
+    for i,(row,item) in enumerate(zip(x['rows'],d['contracts'])):
+        z=curve(row)
+        assert type(item) is list and len(item) in (5,8)
+        assert F(item[-1])==verify_plan(z,k,item[:-1]),('manufacturer profit',i)
+        if d['certify']:
+            n,f=upper(z,k)
+            assert F(item[-1])==max(n,f) and item[0]==('F' if f>n else 'N'),('bound or tie selection',i)
+            # Strict F winners submitted as literal two regions of T^r.
+            if item[0]=='F':assert F(item[1])>F(item[4])
+        count+=item[0]=='F'
+    return dict(value=None,row_count=len(x['rows']),objective_column='last entry of each contract, exact cents',forecast=count,no_forecast=len(x['rows'])-count,optimality_checked=d['certify'])
+
+def _check_rows(pid, instance, solution, scratch):
+    import hashlib,json,math
+    if not __debug__:raise RuntimeError("Assertions must be enabled.")
+    raw=instance.read_bytes()
+    try:
+        packet=json.loads(solution.read_bytes())
+        if pid!='P0471' or packet['pid']!=pid or packet['instance_sha256']!=hashlib.sha256(raw).hexdigest():
+            raise ValueError("Wrong instance or candidate digest")
+        if packet['scope']!='batch':raise ValueError('Wrong model scope')
+        r=evaluate(json.loads(raw),packet['decisions'])
+        assert isinstance(r,dict) and 'value'in r
+        if r['value'] is not None:assert math.isfinite(float(r['value']))
+        if 'batch'=='batch':assert r['value'] is None and int(r['row_count'])>0
+        json.dumps(r,allow_nan=False)
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError) as exc:
+        return {'passed':False,'category':'invalid_candidate','reason':str(exc)[:320]or 'Invalid original-model submission'}
+    r=dict(r)
+    if 'batch'=='blocked':
+        assert r['value'] is None
+        r.update(passed=False,category='certified_conflict',certificate_checked=True,optimality_checked=False,scope='model inconsistency certificate')
+    else:
+        r.update(passed=True,category='verified',scope='batch')
+        r.setdefault('optimality_checked',False)
+    return r
 
 def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'P0471-real-contract-network-v2') != 'P0471-real-contract-network-v2':
-        return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
-    decisions = packet.get('decisions')
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {'passed': False, 'category': 'format_error', 'reason': 'Supply a nonempty decisions object or list'}
-    if not __debug__:
-        return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
-    model = json.loads(instance.read_bytes())
-    try:
-        value = _candidate_score(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError('Nonfinite objective')
-    except NotImplementedError as exc:
-        return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
-from fractions import Fraction as F
-from collections import Counter
-import re
-number = re.compile('-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*|\\.[0-9]+)?')
-
-def exact(x):
-    if type(x) is int:
-        require(abs(x) <= 10 ** 24, 'oversized integer')
-        return F(x)
-    if type(x) is F:
-        return x
-    require(type(x) is str and len(x) <= 64 and number.fullmatch(x), 'expected decimal, integer or rational')
-    q = F(x)
-    require(q.denominator <= 10 ** 18 and abs(q) <= 10 ** 24, 'number outside transport range')
-    return q
-
-def ledger(a, r, q, rate, paid):
-    terms = a['pooled_terms']
-    v = F(r['volume'])
-    ref = F(r['reference_rebate'])
-    return ((q / v, rate / ref), {('volume_floor', r['site']): v * F(terms['inventory_floor']) - q, ('volume_cap', r['site']): q - v * F(terms['inventory_cap']), ('rate_floor', r['sku']): v * (ref * F(terms['min_rebate']) - rate), ('rate_cap', r['sku']): v * (rate - ref * F(terms['max_rebate'])), ('payout', 0): paid - v * ref * F(terms['payout_factor'])})
-
-def contract(row, x, k, i, detail=False):
-    require(type(x) is list and len(x) in (4, 7), f'contract fields {i}')
-    h, l = (row['H'], row['L'])
-    mH, mL = (sum((n for d, n in h)), sum((n for d, n in l)))
-    lam = F(mH, mH + mL)
-    scale = max((z[0] for z in h + l))
-    p, c = (row['p'], F(row['c']))
-
-    def plan(z):
-        q, r, t = map(exact, z)
-        require(0 <= q <= scale and min(r, t) >= 0 and (q != 0 or r == t == 0), f'contract domain {i}')
-        H = sum((n * min(F(d), q) for d, n in h)) / mH
-        L = sum((n * min(F(d), q) for d, n in l)) / mL
-        N = lam * H + (1 - lam) * L
-        utility = [(p + r) * s - t for s in (H, L, N)]
-        profit = [t - c * q - r * s for s in (H, L, N)]
-        return (utility, profit, q, r, [r * z for z in (H, L, N)])
-    if x[0] == 'N' and len(x) == 4:
-        u, s, q, r, T = plan(x[1:])
-        require(u[2] >= 0, f'N IR {i}')
-        require(u[2] >= lam * max(u[0], 0) + (1 - lam) * max(u[1], 0) - k, f'N IC {i}')
-        return (s[2], q, r, T[2]) if detail else (s[2], q / scale, r / p)
-    require(x[0] == 'F' and len(x) == 7, f'mode {i}')
-    a, A, qa, ra, ta = plan(x[1:4])
-    b, B, qb, rb, tb = plan(x[4:])
-    require(qa > qb, f'forecast quantity order {i}')
-    prior = lam * a[0] + (1 - lam) * b[1] - k
-    slacks = (a[0] - b[0], b[1] - a[1], a[0], b[1], prior - a[2], prior - b[2], prior)
-    for label, t in zip(('IC1', 'IC2', 'IR1', 'IR2', 'IC3', 'IC4', 'IR3'), slacks):
-        require(t >= 0, f'forecast {label} {i}')
-    if detail:
-        return tuple((lam * v + (1 - lam) * u for v, u in zip((A[0], qa, ra, ta[0]), (B[1], qb, rb, tb[1]))))
-    return (lam * A[0] + (1 - lam) * B[1], lam * qa + (1 - lam) * qb, lam * ra + (1 - lam) * rb)
-
-def limits(a):
-    return (F(a['quantity_gap']), F(a['rebate_gap']))
-
-def assess(a, r, x, i):
-    value, q, rate, paid = contract(r, x, a['forecast_cost'], i, True)
-    y, z = ledger(a, r, q, rate, paid)
-    return (y, z, value, {x[0]: 1, 'payout': float(paid), 'inventory': float(q), 'demand': float(F(r['volume']))})
-
-def require(ok, msg):
-    if not ok:
-        raise ValueError(msg)
-
-def evaluate(a, rows, E, X):
-    from collections import defaultdict
-    totals = defaultdict(F)
-    counts = Counter()
-    metrics, profits = ([], [])
-    diag = Counter()
-    for i, (r, x) in enumerate(zip(rows, X)):
-        features, resource, value, info = assess(a, r, x, i)
-        for key, amount in resource.items():
-            totals[key] += amount
-            counts[key] += 1
-        metrics.append(features)
-        profits.append(float(value))
-        diag.update(info)
-    gaps = limits(a)
-    bound = [0] * len(gaps)
-    for i, j in E:
-        for k, g in enumerate(gaps):
-            d = abs(metrics[i][k] - metrics[j][k])
-            require(d <= g, f'link {k} {i} {j}')
-            bound[k] += int(d == g)
-    active = Counter()
-    pools = Counter()
-    for key, amount in totals.items():
-        if counts[key] < 2:
-            continue
-        require(amount <= 0, 'pool ' + str(key))
-        kind = key[0]
-        active[kind] += int(amount == 0)
-        pools[kind] += 1
-    return (3 * len(rows), 2 * len(E), math.fsum(profits), dict(summary=dict(diag), binding_links=bound, pool_rows=pools, binding_pools=active, distinct_contracts=len({str(x) for x in X}), objective_unit='cents'))
-
-def _candidate_score(a, decisions):
-    require(type(decisions) is list and len(decisions) == len(a['rows']), 'missing or extra decisions')
-    return evaluate(a, a['rows'], a['edges'], decisions)[2]
+    import json
+    verdict = _check_rows(pid, instance, solution, scratch)
+    if verdict.get('passed') is True:
+        # _check_rows has independently validated every objective column.
+        decisions = json.loads(solution.read_bytes())['decisions']
+        verdict['verified_components'] = [r[-1] for r in decisions['contracts']]
+        verdict['objective_verified'] = True
+    return verdict

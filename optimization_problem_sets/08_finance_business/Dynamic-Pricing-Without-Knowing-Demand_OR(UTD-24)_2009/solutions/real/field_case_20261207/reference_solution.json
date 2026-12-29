@@ -1,0 +1,1 @@
+{"problem_id":"P0522","instance_id":"field_case_20261207","instance_sha256":"3c5b245544b45f8ef5a08d6af31ff43061bacd75d9e291acb793f71addc672d9","decisions":{"optimal":false,"policy_price_cents":149,"lower":0,"regret_upper":0.376368722},"benchmark":{"type":"reference","sense":"min","value":0.37636872129649623}}

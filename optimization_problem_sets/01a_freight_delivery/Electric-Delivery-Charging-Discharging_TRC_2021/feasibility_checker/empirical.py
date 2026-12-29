@@ -65,7 +65,19 @@ def check_P0363(x, d):
     K = m['K']
     dest = m['destination']
     known(c == x['customers'] and K == 40 and (not x['V_s']), 'model data')
-    known(all((d[f'{a}[{node},{t},{k}]'] == 0 for k in range(1, K + 1) for a in 'rd' for node in (0, dest) for t in m['T'])), 'nonzero daytime trades')
+    require(m['delta']==x['delta_seconds'] and len(m['T'])==x['periods'],'periods')
+    dt=m['delta']
+    def exchange(k,i,arrival,soc):
+        charge=sale=payout=last=0
+        for t in m['T']:
+            r=d[f'r[{i},{t},{k}]'];a=d[f'd[{i},{t},{k}]']
+            require(r in (0,1) and a in (0,1) and r+a<=1,'trade binary or exclusivity')
+            if not (r+a):continue
+            require(arrival<=(t-1)*dt+1e-6,'trade before arrival')
+            charge+=dt*r;sale+=dt*a;last=t*dt
+            require(charge<=B-soc+1e-6 and sale<=soc+1e-6 and -1e-6<=soc+charge-sale<=B+1e-6,'trade energy bounds')
+            payout+=r*m['P_re'][str(t)]-a*m['P_dis'][str(t)]
+        return soc+charge-sale,payout,last
     arcs = {k: {} for k in range(1, K + 1)}
     seen = []
     for key, v in d.items():
@@ -88,10 +100,15 @@ def check_P0363(x, d):
             require(m['e'][str(i)] <= val('tau', i) <= m['l'][str(i)] and -1e-06 <= val('b', i) * unit <= B + 1e-06 and (0 <= val('u', i) <= m['Q']), 'time, battery or load bounds')
         while True:
             require(near(load, val('u', last)) and near(soc, unit * val('b', last), 1e-05), 'payload or battery')
+            if last in (0,dest):
+                require(last or abs(val('tau',0))<1e-6,'initial time')
+                soc,bill,end=exchange(k,last,val('tau',last),soc)
+                cost+=bill
             if last == dest:
                 break
             require(last in arcs[k], 'disconnected route')
             nxt = arcs[k].pop(last)
+            if not last:require(end+m['t']['0'][str(nxt)]<=val('tau',nxt)+1e-6,'depot time')
             a = str(last)
             b = str(nxt)
             if nxt != dest:

@@ -38,7 +38,8 @@ def check(pid, instance, solution, scratch):
         decisions = packet.get("decisions")
         require(isinstance(decisions, dict) and decisions, "Missing decision variables")
         model = json.loads(instance.read_bytes())
-        folder = Path(environ.get("ORTOPIA_EMPIRICAL_DIR") or instance.parent)
+        folder = (Path(environ["ORTOPIA_EMPIRICAL_DIR"]) if environ.get("ORTOPIA_EMPIRICAL_DIR")
+                  else _coefficient_folder(instance, scratch))
         score = verify(model, decisions, folder)
     except (Incomplete, OSError) as exc:
         return {"passed": None, "check_completed": False, "category": "incomplete",
@@ -107,3 +108,47 @@ def verify(model, decisions, folder):
     require(cover.min() == 1 and cover.max() == 1, "Every vertex must belong to exactly one selected club")
     return score
 
+
+
+def _coefficient_folder(instance, scratch):
+    import hashlib
+    import lzma
+    from pathlib import Path
+    import shutil
+    source = instance.parent
+    target = Path(scratch) / 'coefficients'
+    target.mkdir(exist_ok=True)
+    for name, digest in DIGESTS.items():
+        if (source / name).is_file():
+            shutil.copyfile(source / name, target / name)
+            continue
+        spec = _PACKED.get(name)
+        if spec is None:
+            return source
+        decoder = lzma.LZMADecompressor(memlimit=128 * 1024**2)
+        count = 0
+        h = hashlib.sha256()
+        with (target / name).open('wb') as output:
+            for part, size, checksum in spec['parts']:
+                path = source / part
+                if not path.is_file() or path.stat().st_size != size:
+                    raise ValueError('Missing or truncated coefficient part ' + part)
+                raw = path.read_bytes()
+                if hashlib.sha256(raw).hexdigest() != checksum:
+                    raise ValueError('Coefficient checksum mismatch: ' + part)
+                while True:
+                    chunk = decoder.decompress(raw, max_length=4 * 1024**2)
+                    raw = b''
+                    count += len(chunk)
+                    if count > spec['size']:
+                        raise ValueError('Unexpected coefficient length')
+                    h.update(chunk)
+                    output.write(chunk)
+                    if decoder.needs_input or decoder.eof:
+                        break
+        if (not decoder.eof or decoder.unused_data or count != spec['size']
+                or h.hexdigest() != digest):
+            raise ValueError('Invalid coefficients for ' + name)
+    return target
+
+_PACKED = {'upper_neighbors.u32': {'size': 930821808, 'sha256': '2faf0906a23960dbb88c2798bd0de3af31bc92d9874c9aada3bb35360842d796', 'parts': [['upper_neighbors.u32.xz.part0001', 44040192, '3bea1c44bdf391ed996ba3d0a96815528ddea582da70d6d0c9c131538c76cd91'], ['upper_neighbors.u32.xz.part0002', 44040192, '6d7ac487a78c210b5d5507500f2593872bae6280c7646cc1e3b998cfa76adab0'], ['upper_neighbors.u32.xz.part0003', 44040192, 'dba41eaf8e77f7b35350b35a5f183edfe448760a2338ab197125ecb42beb0e74'], ['upper_neighbors.u32.xz.part0004', 44040192, '2042391fb16f3b3093e920f8db5316a1018cea1bcecf4c2beb5e3ca066a9894b'], ['upper_neighbors.u32.xz.part0005', 44040192, '8381a44f8ddd1d6a30f2b5674fc54ef42ae43573f7472b60bb20a71c3023d62f'], ['upper_neighbors.u32.xz.part0006', 44040192, '60143b919700dbf5762f693bf76533ac46f0c864355bebed782ec17aa012f8c9'], ['upper_neighbors.u32.xz.part0007', 44040192, '10713ea7bb940b97919a136a607df2010184534fb6b57697591b08d201d4ddf7'], ['upper_neighbors.u32.xz.part0008', 44040192, 'aa8752fbc2d358d9307b7364351fb6cdc7e888e16a88127b5e519e57c3731f76'], ['upper_neighbors.u32.xz.part0009', 26164640, '40d09c084ffa7182d2246f551e89653d7c3451b5a282b3fc8a79dfca028fba14']]}, 'upper_offsets.u32': {'size': 856020072, 'sha256': '87efae5dce4aa36d8bf91cb648a52694d07a4ba792aa4c51c7e85c4a59b8cd58', 'parts': [['upper_offsets.u32.xz', 41863928, '7a756c16e6459c1bd91071a8d862990519f05d23abc09b660fd74cd8095eec62']]}}

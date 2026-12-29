@@ -1,17 +1,1 @@
-{
-  "discount": "9/10",
-  "gain_slope_relative": "1/2",
-  "loss_slope_relative": "1/8",
-  "memory": "1/2",
-  "price_cap_ratio": "7/5",
-  "reference_price_cents": 225,
-  "reference_units": 237,
-  "reference_weeks": 41,
-  "store": 2,
-  "upc": "1800063070",
-  "week_range": [
-    91,
-    399
-  ],
-  "weeks": 305
-}
+{"discount": "3600000/3603731", "gain_slope_relative": "3874641/1000000", "loss_slope_relative": "323397/500000", "memory": "48/73", "price_cap_ratio": "23/15", "reference_price_cents": 225, "reference_units": 237, "reference_weeks": 41, "store": 2, "upc": "1800063070", "week_range": [91, 399], "weeks": 305, "base_slope": "264593/200000"}

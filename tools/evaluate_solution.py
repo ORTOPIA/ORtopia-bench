@@ -337,6 +337,15 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
             return dict(score, gap_reason="zero_component_reference")
         score.update(gap=max(gaps), gap_kind="max_component")
         if meta.get("type") == "reference":
+            # Non-ordered objectives have no scalar direction of improvement.
+            # Compare the verified equilibrium or branch values component by component.
+            if report.get("scale") == "real" and (
+                (pid == "P0475" and direction == "equilibrium" and meta.get("comparison") == "equilibrium")
+                or (pid == "P0495" and direction == "multi" and meta.get("comparison") == "by_branch")
+            ):
+                return dict(score, reference_passed=all(
+                    x == y for x, y in component_pairs(components, targets)
+                ))
             score["reference_passed"] = all(
                 meets_reference(x, y, direction)
                 for x, y in component_pairs(components, targets)

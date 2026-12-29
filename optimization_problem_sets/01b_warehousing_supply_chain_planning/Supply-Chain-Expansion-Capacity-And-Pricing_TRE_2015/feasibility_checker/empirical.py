@@ -17,6 +17,10 @@ def check(pid, instance, solution, scratch):
     try:
         import hashlib
         for name, key in [('supply/coefficients.json', '_supply'), ('menu/week-index.json', '_weeks'), ('menu/menu-v1.bin.gz', '_menu')]:
+            if key == '_supply':
+                source = model['model_inputs']['supply']
+                assert source in ('supply/coefficients.json','supply184.json')
+                name = source
             file = instance.parent / name
             if not file.is_file():
                 return {'passed': None, 'reason': 'Missing registered data ' + name}

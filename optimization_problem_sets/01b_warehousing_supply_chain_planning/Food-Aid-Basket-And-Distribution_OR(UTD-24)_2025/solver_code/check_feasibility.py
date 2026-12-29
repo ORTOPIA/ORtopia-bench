@@ -8,7 +8,7 @@ CASES = {
     'small': ('I003', 'data_instances/small/I003/instance.json', '03a78b65e1dda9521dce19e08fec252995fa3ab5d0d3e8d07b2fc8a7ef6da6fa', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '9782fa59b1fcff9d471bf4cb9f9b2ead4bb48f08a0db8696a8fd96c35c871853', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '33b51341929f266e4921b13e890954920c9ffccd5613c7f6c5e447d6e578e2f9', '088c5fb8c01821c839a7ccc5e56bd38118e60a8e3756587c5a88867c299d42f6'),
-    'real': ('P0024-Syria-five-market-grain-quality-2020', 'data_instances/real/P0024-Syria-five-market-grain-quality-2020/instance.json', 'ce03b29255b66a0a82782d8e4c676bf453fce023e34b8d42e856f09186dc26d2', None),
+    'real': ('P0024-Syria-five-market-grain-quality-2020', 'data_instances/real/P0024-Syria-five-market-grain-quality-2020/instance.json', '0ae92b66b0d733509e4435dfa8fb8aeb6a9f1203c5089a17db31f0d200d253d3', None),
 }
 REGISTERED = ('33b51341929f266e4921b13e890954920c9ffccd5613c7f6c5e447d6e578e2f9', '088c5fb8c01821c839a7ccc5e56bd38118e60a8e3756587c5a88867c299d42f6')
 ROUTE = 'replay'

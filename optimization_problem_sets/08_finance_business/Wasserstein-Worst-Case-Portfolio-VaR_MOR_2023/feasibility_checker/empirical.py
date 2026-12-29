@@ -33,10 +33,10 @@ def verify(c, s):
     from statistics import NormalDist
     if not all((text in s['optimal_law'] for text in ('transport every y in [a,q) to q', 'leave the rest unchanged', 'integral_a^q (q-y) phi_m,sigma(y)dy=theta', 'Strict quantile'))):
         raise NotImplementedError('Unsupported transport rule')
-    assert c['portfolio'] == [1] and c['norm'] == 'absolute' and (c['alpha'] == '1/20') and (c['W1_radius'] == '1/10000')
+    assert c['portfolio'] == [1] and c['norm'] == 'absolute' and 0<F(c['alpha'])<1 and F(c['W1_radius'])>0
     sd = math.sqrt(vreturn)
     mu = -float(mreturn)
-    z = NormalDist().inv_cdf(0.95)
+    z = NormalDist().inv_cdf(1 - F(c['alpha']))
     theta = float(F(c['W1_radius']))
     assert math.isclose(s['loss_mean'], mu, rel_tol=1e-12) and math.isclose(s['loss_sd'], sd, rel_tol=1e-12)
     normal = NormalDist()
@@ -47,7 +47,7 @@ def verify(c, s):
     left = a
     right = a + 1
     while transport(right) < theta:
-        right *= 2
+        right = a + 2*(right-a)
     for _ in range(80):
         middle = (left + right) / 2
         if transport(middle) > theta:

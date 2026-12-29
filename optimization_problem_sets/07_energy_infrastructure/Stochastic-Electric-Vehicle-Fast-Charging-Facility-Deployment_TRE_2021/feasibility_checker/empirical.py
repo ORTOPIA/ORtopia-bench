@@ -131,37 +131,95 @@ def check0493(x, dec):
                 q = sum((a for a, o in zip(row, od) if o['origin_m'] <= l and o['destination_m'] >= r), start=Decimal(0))
                 z += costs(r - l, R(r - l) * 60 / (1000 * scens[t]['kmh']), q, q, q * (1 - prop))
             return z
+
+        def select_endpoint(total, only_B, flexible):
+            # Literal (23): integral[0,q_a] t_a(q_a) dq = q_a t_a(q_a).
+            # Only the *negative* expected minimum over printed P^w remains.
+            # All ODs have both spines in P^w. The y flags restrict feasible path flow
+            # through (21), not the path set in the printed objective.
+            if not flexible:
+                return 0
+            # Common access and egress cancel in the time difference, and add a constant
+            # to the expected minimum. Branch normals use their two actual split links.
+            phi = R(P['phi'])
+            variance = Decimal(0)
+            for b in (0,1):
+                length = j2-j1+extra*b
+                left = P['markers_m'][4+b]-j1
+                assert 0 < left < length
+                for h in (left,length-left):
+                    variance += (phi*times[b]*h/length)**2
+            std = variance.sqrt()
+            coeff = Decimal('.15') / cap**4
+            def TT(j,flow):
+                return times[j]*(1+coeff*(flow**4+6*cen[j]**2*flow))
+            # g=E min(A+e_A,B+e_B), z=(B-A)/std. For u=q_B and q_A=total-u,
+            # g'' = Phi(z) A'' + Phi(-z) B'' - pdf(z) (A'-B')^2 / std.
+            # If |z|<=1 both CDFs exceed .1, since pdf<=.4. Fallback is fail-closed.
+            assert std > 0 and TT(1,total)-TT(0,0) < std and TT(0,total)-TT(1,0) < std
+            norm = sum(times[b]*coeff*(4*total**3+6*cen[b]**2) for b in (0,1))
+            lower = Decimal('.1') * min(times)*12*coeff*total**2/2 - Decimal('.4')*norm**2/std
+            assert lower > 0
+            # Strict convexity: no interior point of [only_B,only_B+flexible]
+            # can maximize g. Compute endpoint values in a 56-digit decimal context.
+            def g(u):
+                A=TT(0,total-u)
+                B=TT(1,u)
+                z=(B-A)/std
+                assert abs(z)<1
+                c=Decimal('0.398942280401432677939946059934381868475858631164934657666')
+                # Phi(z) = .5 + c sum_k (-1/2)^k z^(2k+1)/(k! (2k+1)).
+                # For |z|<1 the remainder after k=48 is < 1/(2^49 49!) < 1e-75.
+                term=z
+                integral=term
+                for k in range(1,49):
+                    term *= -z*z/(2*k)
+                    integral += term/(2*k+1)
+                return (A+B)/2+(A-B)*c*integral-std*c*(-z*z/2).exp()
+            diff=g(only_B+flexible)-g(only_B)
+            assert abs(diff)>Decimal('1e-40'), 'Endpoints not separated to verification precision'
+            return int(diff>0)
         invest = port * sum(dec['u']) + fixed * sum(dec['x'])
         close(invest, dec['investment_cost'])
         val = invest
         for t, line in enumerate(lines):
             assert np.shape(line['y']) == np.shape(line['f']) == (52, 2, 2)
+            only_B=flexible=Decimal(0)
+            for i in range(N):
+                for cls, dem in enumerate((ev[t][i], rows[t][i] - ev[t][i])):
+                    flags=line['y'][i][cls]
+                    assert all(type(v) is int and v in (0,1) for v in flags) and sum(flags)>=1
+                    if flags==[1,1]:
+                        flexible+=dem
+                    elif flags[1]:
+                        only_B+=dem
+                    if cls==0:
+                        for b,opened in enumerate(flags):
+                            if opened and predecessors(mask,i,b) is None:
+                                raise ConstraintViolation('EV depletion on enabled branch')
+            endpoint=select_endpoint(sum(rows[t]),only_B,flexible)
             z = [Decimal(0)] * K
             B = gasB = Decimal(0)
             for i in range(N):
                 for cls, dem in enumerate((ev[t][i], rows[t][i] - ev[t][i])):
                     selected = line['y'][i][cls]
                     assert all(type(v) is int and v in (0, 1) for v in selected)
-                    # One enabled path fixes the lower-level flow by conservation.
-                    # Either A or B may be enabled separately for each class.
-                    if selected == [1, 1]:
-                        raise NotImplementedError('Two enabled routes require a stochastic split-equilibrium check')
-                    assert sum(selected) == 1
+                    used=endpoint if sum(selected)==2 else selected[1]
                     for b in (0, 1):
                         f = line['f'][i][cls][b]
                         if type(f) not in (int, float) or not math.isfinite(f):
                             raise ValueError('Expected a finite numeric path flow')
-                        if not (0 <= f <= float(sum(rows[t])) * selected[b]) or abs(float(selected[b] * dem) - f) > 1e-14:
+                        if not (0 <= f <= float(sum(rows[t])) * selected[b]) or abs(float(int(b==used) * dem) - f) > 1e-14:
                             raise ConstraintViolation(
                                 f'Path flow violates route availability or demand at scenario {t}, OD {i}, class {cls}, branch {b}')
                     if cls == 0:
-                        v = predecessors(mask, i, selected[1])
+                        v = predecessors(mask, i, used)
                         assert v is not None
                         for k, w in enumerate(v):
                             z[k] += w * dem
                     if cls == 1:
-                        gasB += dem * selected[1]
-                    B += dem * selected[1]
+                        gasB += dem * used
+                    B += dem * used
             assert len(line['queue']) == K
             qc = Decimal(0)
             for k, (w, n, q) in enumerate(zip(z, dec['u'], line['queue'])):

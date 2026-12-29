@@ -46,7 +46,7 @@ def verify411(x, d):
         assert all((type(k) == int for k in (i, j, q))) and q > 0 and (0 <= i < len(orders)) and (0 <= j < len(paths))
         _, _, a, b, vol, price, t, h, f = orders[i]
         assert h >= 0 and f >= 0
-        cost = 2 * len(paths[j]) + f * ((a != src[j]) + (b != dest[j])) + h * abs(t - when[j])
+        cost = int(x['cost_formula'].split(' = ')[1].split(' *')[0]) * len(paths[j]) + f * ((a != src[j]) + (b != dest[j])) + h * abs(t - when[j])
         revenue += q * (price - cost)
         shipped[i] += q
         use.update({e: q for e in paths[j]})

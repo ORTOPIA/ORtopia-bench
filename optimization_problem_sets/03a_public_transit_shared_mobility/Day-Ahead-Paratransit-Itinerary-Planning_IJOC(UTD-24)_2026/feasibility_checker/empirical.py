@@ -4,6 +4,11 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not __debug__:return dict(passed=False,reason='Run without -O')
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0015-GoDurham-Friday-peak' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0015-GoDurham-Friday-peak') != 'P0015-GoDurham-Friday-peak':
@@ -69,7 +74,7 @@ def _replay_math1():
             check(sum((x[i] for i in rosters if r in rosters[i])) == 1)
         total_prob = F(0)
         f = F(d['adhoc_fixed_cost'])
-        assert f == 10
+        assert f == F(d['pickup_calibration']['hourly_rate_USD']) * d['pickup_calibration']['median_seconds'] / 3600
         for w, sc in d['scenarios'].items():
             live, ns, tt = (sc['live'], sc['ns'], sc['duties'])
             wt = F(sc['probability'])

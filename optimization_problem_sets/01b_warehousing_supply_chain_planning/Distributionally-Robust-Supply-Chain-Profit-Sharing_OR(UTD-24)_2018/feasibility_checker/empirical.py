@@ -1,131 +1,93 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
+"""Model M, objective (21). Every row is one separate maximization over alpha."""
+from fractions import Fraction as F
 import math
+def data(r):
+    p,d,p2,d2,pd=map(F,r['moments'])
+    f=F(r['f']);s2=d2-d*d;v=p2-p*p
+    assert min(p,d,p2,d2,pd,f)>=0 and s2>0 and v>=0 and v*s2>=(pd-p*d)**2
+    # On this input h'(w)>0 for h=-(w-f)Q'/Q. Verify the sufficient
+    # inequality from these moments instead of assuming FOC sufficiency.
+    assert 9*max(p/2-f,0)**2<8*p2/4
+    s=math.sqrt(s2);p,d,p2,d2,pd,f=map(float,(p,d,p2,d2,pd,f))
+    U=(p+(pd*d-s*math.sqrt(p2*d2-pd*pd))/d2)/2
+    assert U>f
+    beta=p2/4
+    def state(w):
+        a=p/2-w
+        t=math.sqrt(beta-a*a);q=d+s*a/t
+        pi=a*d-s*t+pd/2
+        assert q>0 and pi>=-1.e-7
+        h=(w-f)*s*beta/(q*t**3)
+        return h,pi,q
+    assert state(f)[0]==0 and abs(state(U)[1])<1.e-7
+    # dPiS/dw = Q (1-gamma-h). For alpha<=0, h'>0 follows directly.
+    # For alpha>0, beta-alpha^2-3(w-f)alpha =
+    # beta+2alpha^2-3(p/2-f)alpha>0 by the checked bound above.
+    def supplier(g):
+        if g==1:return f
+        if state(U)[0]<=1-g:return U
+        lo,hi=f,U
+        for _ in range(54):
+            w=(lo+hi)/2
+            if state(w)[0]<1-g:lo=w
+            else:hi=w
+        return (lo+hi)/2
+    return p/2,f,U,state,supplier
+def evaluate(x,d):
+    assert x['problem_id']=='P0456' and type(d) is list and len(d)==len(x['rows'])>0
+    interior=corner=diff=0
+    for i,(r,entry) in enumerate(zip(x['rows'],d)):
+        assert type(entry) is list and len(entry)==5 and all(type(a) in (int,float) and math.isfinite(a)for a in entry)
+        a,w0,q,gamma22,obj=entry
+        M,f,U,state,supplier=data(r)
+        no_share=supplier(0)
+        assert math.isclose(w0,no_share,abs_tol=1.e-9,rel_tol=1.e-11)
+        assert M-no_share<=a<=M-f,('alpha outside (21)',i)
+        w=M-a;h,pi,Q=state(w)
+        assert math.isclose(q,Q,abs_tol=1.e-9,rel_tol=1.e-10)
+        assert abs(gamma22-(1-h))<1.e-9 and math.isclose(h*pi,obj,rel_tol=1.e-10,abs_tol=1.e-9)
+        # Theorem 4 specifies separate endpoints. Do not replace (21)
+        # or (22) at a boundary by those endpoint conventions.
+        if a==M-no_share:
+            corner+=1;diff+=int(abs(gamma22)>1.e-8);g=0.
+        elif a==M-f:
+            corner+=1;g=1.
+        else:
+            interior+=1;g=1-h
+        assert -1.e-9<=g<=1+1.e-9 and abs(supplier(g)-w)<1.e-7
+    return dict(value=None,row_count=len(d),objective_column='decisions[i][4] = retailer equation (21)',interior=interior,endpoints=corner,endpoint_formula_conflicts=diff)
+
+def _check_rows(pid, instance, solution, scratch):
+    import hashlib,json,math
+    if not __debug__:raise RuntimeError("Assertions must be enabled.")
+    raw=instance.read_bytes()
+    try:
+        packet=json.loads(solution.read_bytes())
+        if pid!='P0456' or packet['pid']!=pid or packet['instance_sha256']!=hashlib.sha256(raw).hexdigest():
+            raise ValueError("Wrong instance or candidate digest")
+        if packet['scope']!='batch':raise ValueError('Wrong model scope')
+        r=evaluate(json.loads(raw),packet['decisions'])
+        assert isinstance(r,dict) and 'value'in r
+        if r['value'] is not None:assert math.isfinite(float(r['value']))
+        if 'batch'=='batch':assert r['value'] is None and int(r['row_count'])>0
+        json.dumps(r,allow_nan=False)
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError) as exc:
+        return {'passed':False,'category':'invalid_candidate','reason':str(exc)[:320]or 'Invalid original-model submission'}
+    r=dict(r)
+    if 'batch'=='blocked':
+        assert r['value'] is None
+        r.update(passed=False,category='certified_conflict',certificate_checked=True,optimality_checked=False,scope='model inconsistency certificate')
+    else:
+        r.update(passed=True,category='verified',scope='batch')
+        r.setdefault('optimality_checked',False)
+    return r
 
 def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'P0456-real-contract-network-v2') != 'P0456-real-contract-network-v2':
-        return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
-    decisions = packet.get('decisions')
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {'passed': False, 'category': 'format_error', 'reason': 'Supply a nonempty decisions object or list'}
-    if not __debug__:
-        return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
-    model = json.loads(instance.read_bytes())
-    try:
-        value = _candidate_score(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError('Nonfinite objective')
-    except NotImplementedError as exc:
-        return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
-from fractions import Fraction as F
-from collections import Counter
-import re
-number = re.compile('-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*|\\.[0-9]+)?')
-
-def response(row, gamma):
-    p, d, p2, d2, pd = [float(F(z)) for z in row['moments']]
-    f = float(F(row['f']))
-    sig = math.sqrt(d2 - d * d)
-    beta = p2 / 4
-    U = (p + (pd * d - sig * math.sqrt(p2 * d2 - pd * pd)) / d2) / 2
-    require(f >= p / 4 - 1e-12 and U > f and (sig > 0) and (p2 > p * p), 'invalid response interval')
-
-    def state(w):
-        a = p / 2 - w
-        h = math.sqrt(beta - a * a)
-        q = d + sig * a / h
-        profit = pd / 2 + d * a - sig * h
-        L = sig * beta / h ** 3
-        return ((1 - gamma) * q - (w - f) * L, q, profit)
-    top, qtop, ptop = state(U)
-    require(qtop > 0 and abs(ptop) < 1e-07, 'invalid participation endpoint')
-    if gamma == 1:
-        w = f
-    elif top >= 0:
-        w = U
-    else:
-        lo, hi = (f, U)
-        for _ in range(55):
-            mid = (lo + hi) / 2
-            if state(mid)[0] > 0:
-                lo = mid
-            else:
-                hi = mid
-        w = (lo + hi) / 2
-    derivative, q, profit = state(w)
-    require(q > 0 and profit >= -1e-07 and (w == f and derivative <= 1e-08 or (w == U and derivative >= -1e-08) or abs(derivative) <= 1e-08), 'supplier optimality residual')
-    return ((1 - gamma) * max(0.0, profit) if w != U else 0.0, q, f < w < U)
-
-def ledger(a, r, x):
-    terms = a['pooled_terms']
-    w = F(r['volume'])
-    y = x - F(r['cost_share'])
-    return ((y,), {('portfolio', 0): w * (x - F(a['mean_share_cap'])), ('site_cap', r['site']): w * (y - F(terms['site_cap'])), ('supplier_floor', r['sku']): w * (F(terms['supplier_floor']) - y)})
-
-def exact(x):
-    if type(x) is int:
-        require(abs(x) <= 10 ** 24, 'oversized integer')
-        return F(x)
-    if type(x) is F:
-        return x
-    require(type(x) is str and len(x) <= 64 and number.fullmatch(x), 'expected decimal, integer or rational')
-    q = F(x)
-    require(q.denominator <= 10 ** 18 and abs(q) <= 10 ** 24, 'number outside transport range')
-    return q
-
-def limits(a):
-    return (F(a['max_gap']),)
-
-def assess(a, r, x, i):
-    x = exact(x)
-    require(0 <= x <= 1, f'profit share {i}')
-    profit, q, interior = response(r, float(x))
-    y, z = ledger(a, r, x)
-    return (y, z, profit, dict(interior_prices=int(interior), capacity=q, share_units=float(x * F(r['volume'])), units=float(F(r['volume']))))
-
-def require(ok, msg):
-    if not ok:
-        raise ValueError(msg)
-
-def evaluate(a, rows, E, X):
-    from collections import defaultdict
-    totals = defaultdict(F)
-    counts = Counter()
-    metrics, profits = ([], [])
-    diag = Counter()
-    for i, (r, x) in enumerate(zip(rows, X)):
-        features, resource, value, info = assess(a, r, x, i)
-        for key, amount in resource.items():
-            totals[key] += amount
-            counts[key] += 1
-        metrics.append(features)
-        profits.append(float(value))
-        diag.update(info)
-    gaps = limits(a)
-    bound = [0] * len(gaps)
-    for i, j in E:
-        for k, g in enumerate(gaps):
-            d = abs(metrics[i][k] - metrics[j][k])
-            require(d <= g, f'link {k} {i} {j}')
-            bound[k] += int(d == g)
-    active = Counter()
-    pools = Counter()
-    for key, amount in totals.items():
-        if counts[key] < 2:
-            continue
-        require(amount <= 0, 'pool ' + str(key))
-        kind = key[0]
-        active[kind] += int(amount == 0)
-        pools[kind] += 1
-    return (len(rows), len(E) + 1, math.fsum(profits), dict(summary=dict(diag), binding_links=bound, pool_rows=pools, binding_pools=active, distinct_contracts=len({str(x) for x in X}), objective_unit='cents'))
-
-def _candidate_score(a, decisions):
-    require(type(decisions) is list and len(decisions) == len(a['rows']), 'missing or extra decisions')
-    return evaluate(a, a['rows'], a['edges'], decisions)[2]
+    import json
+    verdict = _check_rows(pid, instance, solution, scratch)
+    if verdict.get('passed') is True:
+        # _check_rows has independently validated every objective column.
+        decisions = json.loads(solution.read_bytes())['decisions']
+        verdict['verified_components'] = [r[4] for r in decisions]
+        verdict['objective_verified'] = True
+    return verdict

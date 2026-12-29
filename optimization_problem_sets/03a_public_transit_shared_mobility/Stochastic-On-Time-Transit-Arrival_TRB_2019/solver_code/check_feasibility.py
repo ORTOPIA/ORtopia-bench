@@ -8,7 +8,7 @@ CASES = {
     'small': ('I003', 'data_instances/small/I003/instance.json', 'c41624ad26f468a65e4c05242098f0da602817dc82b550fc63076e165abae259', None),
     'medium': ('I004', 'data_instances/medium/I004/instance.json', '5a8a96293937d8277e2b59d036554dc6ae87735dd8ea5e22b0e6323baa9df470', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '5eb76c7290b70e5aca2043cc0a5ea0e938d9c68e40efc1c7451dcf4e640fd526', '2eb04400bb4a0aa57a02178e415d4b30ccb1346709d8561ef7f59112e3836eea'),
-    'real': ('empirical_01', 'data_instances/real/empirical_01/instance.json', '9482297de042c10d78ef56167847033cbb699426826584e164e23ce73b7158ce', None),
+    'real': ('empirical_01', 'data_instances/real/empirical_01/instance.json', 'e08ea18ae206e94109757ef8798cb700fdf1fa181be211eff64987083cd53617', None),
 }
 REGISTERED = ('5eb76c7290b70e5aca2043cc0a5ea0e938d9c68e40efc1c7451dcf4e640fd526', '2eb04400bb4a0aa57a02178e415d4b30ccb1346709d8561ef7f59112e3836eea')
 ROUTE = 'replay'

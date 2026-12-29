@@ -4,6 +4,8 @@ import math
 
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}

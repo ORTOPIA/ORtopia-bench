@@ -27,15 +27,17 @@ def check(pid, instance, solution, scratch):
 from fractions import Fraction as F
 
 def verify(c, s):
-    rate = F(c['reference_units'], c['reference_weeks'])
-    price = F(c['reference_price_cents'], 100)
+    eta = float(F(c['elasticity_at_reference']))
+    assert eta > 0
+    rate = float(F(c['reference_units'], c['reference_weeks']))*math.exp(eta-1)
+    price = float(F(c['reference_price_cents'], 100))/eta
     size = c['inventory']
     t = c['horizon_weeks']
     poly = [F(1)]
     for n in range(1, size + 1):
         old = poly
         poly = [F(1)] + [rate * v / (j + 1) for j, v in enumerate(old)]
-        assert all((j * poly[j] == rate * old[j - 1] for j in range(1, n + 1)))
+        assert all(math.isclose(j*poly[j],rate*old[j-1],rel_tol=1e-14) for j in range(1,n+1))
     total = sum((v * t ** i for i, v in enumerate(poly)))
     prior = sum((v * t ** i for i, v in enumerate(old)))
     assert abs(s['initial_price'] - float(price) * (1 + math.log(total / prior))) < 1e-10

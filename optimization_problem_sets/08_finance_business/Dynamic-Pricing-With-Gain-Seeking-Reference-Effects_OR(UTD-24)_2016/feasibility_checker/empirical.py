@@ -38,27 +38,30 @@ def evaluate(c, s):
     assert type(s['prices']) is list and len(s['prices']) == 2 and all((type(q) in (str, int, float) for q in s['prices']))
     p = F(c['reference_price_cents'], 100)
     q = F(c['reference_units'], c['reference_weeks'])
-    a = q / p
-    U = F(7, 5) * p
-    g = F(9, 10)
+    a = F(c["base_slope"]) if "base_slope" in c else q/p
+    U = F(c["price_cap_ratio"]) * p
+    g = F(c["discount"])
+    m = F(c["memory"])
+    gp,lp=F(c["gain_slope_relative"]),F(c["loss_slope_relative"])
+    assert 0<=m<1 and 0<=g<1 and gp>lp>=0 and a>0 and q>0 and 0<=p<=U
     r = p
     total = 0
     offers = list(map(F, s['prices']))
     assert len(offers) == 2 and min(offers) >= 0 and (max(offers) <= U)
-    b = 2 * q
-    assert b - (a + a / 8) * U >= 0 and U >= b / (2 * a)
-    rstar = b + a * U / 2
-    peak = rstar / (2 * (a + a / 2))
+    b = q + a*p
+    assert b - (a + a * lp) * U >= 0 and U >= b / (2 * a)
+    rstar = b + a * U * gp
+    peak = rstar / (2 * (a + a * gp))
     assert 0 <= peak <= U
-    cap = (rstar * peak - (a + a / 2) * peak * peak) / (1 - g)
+    cap = (rstar * peak - (a + a * gp) * peak * peak) / (1 - g)
     for i in range(400):
         y = offers[i % 2]
-        eta = a / 2 if r > y else a / 8
+        eta = a * gp if r > y else a * lp
         total += g ** i * y * (b - a * y + eta * (r - y))
-        r = (r + y) / 2
+        r = m*r+(1-m)*y
     if 'value' in s:
         assert total <= F(s['value']) <= total + g ** 400 * cap
     from reference499_verify import cycle_revenue
-    exact = cycle_revenue(offers, p, F(1, 2), g, b, a, a/2, a/8)
+    exact = cycle_revenue(offers, p, m, g, b, a, a*gp, a*lp)
     assert total <= exact <= total + g**400 * cap
     return exact

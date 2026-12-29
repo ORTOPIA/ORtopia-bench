@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '0c06485cceccb099f15fc8da65634ca9545fa2f3919cecb0763304b9e7149a3b', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '6d44971d1c2521122a81c83df7ede0a6301aa74ddc9c4f833e79cfe2046d4d61', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', 'f3a66974494840bdce15efb3f31b34c5cccd0c0415583fca11435accaa52ee90', '4363b888dea444bf61549a4c41eda829114e014c3a9184c839f9a16cb35ad544'),
-    'real': ('P0015-GoDurham-Friday-peak', 'data_instances/real/P0015-GoDurham-Friday-peak/instance.json', '1b06eb89d1ba9b4c4dfb94126edebf467c4825b6c3515451b4890ff998abcc19', None),
+    'real': ('P0015-GoDurham-Friday-peak', 'data_instances/real/P0015-GoDurham-Friday-peak/instance.json', '3cb2753e412956b092248043f2b4f510b42671835ecf2bfdf07a41c77b5d75a1', None),
 }
 REGISTERED = ('f3a66974494840bdce15efb3f31b34c5cccd0c0415583fca11435accaa52ee90', '4363b888dea444bf61549a4c41eda829114e014c3a9184c839f9a16cb35ad544')
 ROUTE = 'replay'

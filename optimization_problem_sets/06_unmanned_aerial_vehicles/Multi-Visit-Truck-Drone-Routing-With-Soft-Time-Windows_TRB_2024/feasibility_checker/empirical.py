@@ -27,7 +27,7 @@ def check(pid, instance, solution, scratch):
 from fractions import Fraction as F
 
 def verify(a, s):
-    assert [a[k] for k in ['n', 'flight_kmh', 'truck_g', 'payload_g', 'K', 'truck_cost_km', 'flight_cost_min', 'deployment', 'early', 'late', 'late_depot', 'launch_min', 'retrieve_min', 'truck_min', 'air_min', 'battery_min', 'M']] == [15, 50, 30000, 2000, 3, 2, 1, 45, 1, 2, 4, 2, 2, 5, 2, 24, 1000000]
+    assert a['n']==15 and a['K']==3 and a['M']==1000000 and all(a[k]>0 for k in ('payload_g','truck_g','deployment','truck_cost_km'))
     Z = 150000000
     M = 1000000 * Z
     speed = a['speeds_kmh']
@@ -35,8 +35,8 @@ def verify(a, s):
     def mat(p):
         return [row + [row[0]] for row in p] + [p[0] + [p[0][0]]]
     R = mat(a['truck_m'])
-    Flt = mat([[u * 3 for u in row] for row in a['flight_mm']])
-    travel = [mat([[d * (Z // 1000 // v) for d, v in zip(row, t)] for row, t in zip(a['truck_m'], s)]) for s in speed]
+    Flt = mat([[u * (60 * Z // 1000000 // a["flight_kmh"]) for u in row] for row in a['flight_mm']])
+    travel = [mat([[d * (60 * Z // 1000 // v) for d, v in zip(row, t)] for row, t in zip(a['truck_m'], s)]) for s in speed]
     lo, hi = [list(map(lambda x: x * Z, t)) for t in zip(*a['window_min'])]
     D = a['delivery_g']
     C = range(1, 16)
@@ -45,7 +45,7 @@ def verify(a, s):
     O = range(16)
     G = a['eligible']
     A = [(i, j) for i in O for j in J if i != j]
-    assert G == [i for i in C if D[i] <= 2000] and hi[0] == 450 * Z
+    assert G == [i for i in C if D[i] <= a['payload_g']] and hi[0] > 0
 
     def blank():
         return [0] * 17
@@ -99,11 +99,11 @@ def verify(a, s):
             assert out(f, i) - int(i in z) <= out(y, i) and inc(f, i) - int(i in z) <= inc(y, i)
             if i in G:
                 assert 2 * int(i in z) <= inc(f, i) + out(f, i)
-        assert z <= set(G) and sum((D[i] * (inc(X, i) + int(i in z)) for i in C)) <= 30000
+        assert z <= set(G) and sum((D[i] * (inc(X, i) + int(i in z)) for i in C)) <= a['truck_g']
         assert len(route) <= 15 * int(bool(route))
-        assert 0 <= min(w) <= max(w) <= 2000 and 0 <= min(e) <= max(e) <= 24 * Z
+        assert 0 <= min(w) <= max(w) <= a['payload_g'] and 0 <= min(e) <= max(e) <= a['battery_min'] * Z
         for i in O:
-            assert e[i] <= 24 * Z * (2 - out(y, i) - sum(((i, j) in f for j in G)))
+            assert e[i] <= a['battery_min'] * Z * (2 - out(y, i) - sum(((i, j) in f for j in G)))
         for i, j in A:
             if j in G:
                 m = 2 - int((i, j) in f) - int(j in z)
@@ -111,8 +111,8 @@ def verify(a, s):
                 assert abs(e[i] + Flt[i][j] + 2 * Z - e[j]) <= M * m
             if i in G:
                 m = 2 - inc(y, j) - int((i, j) in f)
-                assert w[i] <= 1000000 * m and e[i] + Flt[i][j] - M * m <= 24 * Z
-        base = sum((R[i][j] * (Z // 500) for i, j in X)) + sum((Flt[i][j] for i, j in f)) + 2 * Z * len(z) + 45 * Z * bool(route)
+                assert w[i] <= 1000000 * m and e[i] + Flt[i][j] - M * m <= a['battery_min'] * Z
+        base = sum((R[i][j] * (Z // 500) for i, j in X)) + sum((Flt[i][j] for i, j in f)) + 2 * Z * len(z) + a['deployment'] * Z * bool(route)
         return (truck, flights, ret, launch, X, y, f, z, base)
 
     def reconstruct(P, scenario, depart, no_wait=False):
@@ -130,7 +130,7 @@ def verify(a, s):
                 if u and (not no_wait):
                     left = [lo[u]]
                     right = [hi[u]]
-                    offset = (7 + 2 * (u in ret)) * Z
+                    offset = (a['truck_min']+2 + 2 * (u in ret)) * Z
                     prev = u
                     for node in flights.get(u, []):
                         offset += Flt[prev][node]
@@ -139,14 +139,14 @@ def verify(a, s):
                         offset += 2 * Z
                         prev = node
                     adj = sorted(left + right + right)[len(left) - 1]
-                    if hat[u] > adj + 5 * Z:
+                    if hat[u] > adj + a['truck_min'] * Z:
                         adj = lo[u]
                     wait[truck[i - 1]] = max(0, adj - tau[u])
                     tau[u] += wait[truck[i - 1]]
                     phi[u] = tau[u]
                 elif u:
                     phi[u] = tau[u]
-                bar[u] = max(hat[u], tau[u] + 5 * Z) if u else 0
+                bar[u] = max(hat[u], tau[u] + a['truck_min'] * Z) if u else 0
                 start = (bar[u] if u else phi[0]) + 2 * Z * ((u in ret) + (u in flights))
                 tau[nxt] = start + travel[scenario][u][nxt]
                 if u in flights:
@@ -159,9 +159,9 @@ def verify(a, s):
                         v = t
                     hat[launch[u]] = now + Flt[v][launch[u]]
             for u in C:
-                bar[u] = max(tau[u] + 5 * Z, hat[u])
+                bar[u] = max(tau[u] + a['truck_min'] * Z, hat[u])
             back = max(0, hat[16] - hi[0], tau[16] - hi[0])
-            total += 4 * back
+            total += a['late_depot'] * back
             alltimes.append((tau, hat, bar, wait, back))
         for j in C:
             de = max(0, lo[j] - phi[j])
@@ -174,7 +174,7 @@ def verify(a, s):
                 assert abs(phi[i] - tau[i]) <= M * (1 - sum((j == i for k, j in X)))
                 if i in G:
                     assert abs(phi[i] - hat[i]) <= M * (1 - int(i in z))
-                assert 0 <= bar[i] == max(tau[i] + 5 * Z, hat[i]) < M
+                assert 0 <= bar[i] == max(tau[i] + a['truck_min'] * Z, hat[i]) < M
             for i, j in A:
                 hit = int((i, j) in f)
                 road = int((i, j) in X)
@@ -183,7 +183,7 @@ def verify(a, s):
                 fire = sum(((i, k) in f for k in G))
                 if i in G:
                     assert abs(phi[i] + 2 * Z + Flt[i][j] - hat[j]) <= M * (2 - hit - int(i in z))
-                service = 5 * Z * bool(i)
+                service = a['truck_min'] * Z * bool(i)
                 if j in G:
                     assert abs(bar[i] + 4 * Z + Flt[i][j] - hat[j]) <= M * (3 - alone - hit - arrival)
                     assert abs(phi[i] + service + 2 * Z + Flt[i][j] - hat[j]) <= M * (2 - alone - hit + arrival)

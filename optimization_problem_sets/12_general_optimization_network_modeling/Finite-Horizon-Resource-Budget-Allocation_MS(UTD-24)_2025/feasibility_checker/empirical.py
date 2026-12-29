@@ -53,4 +53,4 @@ def c0453(x, d):
     for a in sorted({r[3] for r in R}):
         for k, cap in enumerate(x['capacity']):
             req(sum((r[k + 5] * u for u, r in zip(v, R) if r[3] <= a < r[4])) <= cap * (1 + 1e-09), 'resource overload')
-    return sum(((r[7] + 1) * (r[4] - r[3]) / (12 * (E - B)) * (4 * min(t, 0.5) + 2 * max(0, t - 0.5)) / 3 for r, t in zip(R, v)))
+    return sum(a * min(t,0.5) + b * max(0, t-0.5) for (a,b),t in zip(x['utility']['slopes'],v))

@@ -1,0 +1,1 @@
+{"decisions":{"priority":["PS","NE"],"discipline":"work-conserving preemptive resume, FIFO within class","infinite_horizon_expected_discounted_cost":6.918431699466287},"problem_id":"P0504","instance_id":"empirical_01","instance_sha256":"abc8579dfa1d37fccfac7cb4b5fa3666f8b2dec3f4e75e57cf6f4304d92ef2ba","benchmark":{"type":"optimal","sense":"min","value":6.918431699466284}}

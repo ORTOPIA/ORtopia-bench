@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', 'd28e022dab06ffaf903f8ba70ea206353384d2187bca48cbfc8fb5d2908ff204', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '84ad0205c7b7467e53b8d25c563ad7ff652b1dabc812da876e7ec70cc2b07aea', None),
     'large': ('I003', 'data_instances/large/I003/instance.json', 'a8badbdc8b7f355301d5204130151ff62efe76746b4df957769816fd628c23dc', None),
-    'real': ('P0310-Tainan-shelter-stock-allocation', 'data_instances/real/P0310-Tainan-shelter-stock-allocation/instance.json', '511cbd4ae034a385bfd90abc4ac67e0c05aa27159d3dc2d4aa344fae613f3baf', None),
+    'real': ('P0310-Tainan-shelter-stock-allocation', 'data_instances/real/P0310-Tainan-shelter-stock-allocation/instance.json', 'f82137bfbfb2cbe94657209debcc2ce7b4baf0b7a000664e94e4593de8c478af', None),
 }
 REGISTERED = ('a8badbdc8b7f355301d5204130151ff62efe76746b4df957769816fd628c23dc', None)
 ROUTE = 'cli'

@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', 'f0926d3c89c42f4334d4c03067da1fc248388ac715f04f7da3589a30fa05f21c', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', 'e4c9e0a499e4c9506b182f18e7fffc3416d8b68fdcb71f6052719688ce8eb756', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '700cb63d6004cf0c03f8ce03c7e1b62958c3b661a5a1160d4071110d204b6ed9', '120dce063392448e38c48a73295b69c6ec1ef75a3192a4aaa924e2dc8a5591e9'),
-    'real': ('criteo_ad_delivery', 'data_instances/real/criteo_ad_delivery/instance.json', '5a6bb6a432be0ba13d100ae6e6e0a76042e80b5bed06884c0e10d8f6adb7d41c', None),
+    'real': ('criteo_ad_delivery', 'data_instances/real/criteo_ad_delivery/instance.json', 'e76d14f889227c2f04c8758f47f0769f3454c0676d9a4eb4f23c1380abee872b', None),
 }
 REGISTERED = ('700cb63d6004cf0c03f8ce03c7e1b62958c3b661a5a1160d4071110d204b6ed9', '120dce063392448e38c48a73295b69c6ec1ef75a3192a4aaa924e2dc8a5591e9')
 ROUTE = 'replay'

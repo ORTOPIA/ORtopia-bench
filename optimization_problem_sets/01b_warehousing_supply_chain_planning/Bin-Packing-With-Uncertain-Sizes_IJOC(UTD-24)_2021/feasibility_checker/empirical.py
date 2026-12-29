@@ -48,4 +48,9 @@ def evaluate(case,sol):
         for w,total in enumerate(loads[j]):
             M=case["big_m_by_window"][w]
             assert total+(M-cap[j])*((q>>w)&1)<=M
-    return len(x)
+    from fractions import Fraction
+    cost=case['cost']
+    assert cost['each_active_host']==1 and cost['each_assignment']==0
+    assert case['risk']['probability_numerators']==[1]*h and case['risk']['probability_denominator']==h
+    copied=sum(max(i[3]) for i,j in zip(case['items'],y) if i[2]!=case['bins'][j][0])
+    return len(x) * cost['each_active_host'] + len(y)*cost['each_assignment'] + Fraction(copied,case['physical_capacity'])

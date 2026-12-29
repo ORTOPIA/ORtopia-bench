@@ -39,7 +39,9 @@ def check0077(x, dec):
     dest = np.array([z[2] for z in c])
     obs = np.array([[float(Q(v)) for v in z[-1]] for z in c])
     mu = np.mean(obs, axis=1)
-    Sigma = 0.5 * (np.cov(obs) + np.diag(mu))
+    mix=Q(x.get('sample_covariance_weight','1/2'))
+    assert 0<mix<1
+    Sigma=float(mix)*np.cov(obs)+float(1-mix)*np.diag(mu)
     D = np.linalg.cholesky(Sigma)
     S = np.eye(64)[h].T
     total = S @ obs
@@ -57,5 +59,6 @@ def check0077(x, dec):
     YY[0] -= YY[1:].sum(axis=0)
     close(np.max(abs(y - YY)), 0, 1e-07)
     rho = float(Q(x['rho']))
-    assert x['gamma'] == 1
-    return base @ mu + rho * np.linalg.norm(y[0]) + u @ (obs.max(axis=1) - mu) + l @ (mu - obs.min(axis=1)) + v @ (total.max(axis=1) - S @ mu) + w @ (S @ mu - total.min(axis=1))
+    gamma=Q(x['gamma'])
+    assert gamma >= 1 and math.isfinite(float(gamma))
+    return float(gamma-1) * mu.sum() * a + base @ mu + rho * np.linalg.norm(y[0]) + u @ (obs.max(axis=1) - mu) + l @ (mu - obs.min(axis=1)) + v @ (total.max(axis=1) - S @ mu) + w @ (S @ mu - total.min(axis=1))

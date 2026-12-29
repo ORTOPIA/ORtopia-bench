@@ -65,15 +65,16 @@ def c0431(x, d):
     N = len(x['scenarios'])
     req(Counter(order) == Counter(dict(enumerate(x['roster_counts']))), 'visit type counts')
     req(len(slots) == len(order) and slots == sorted(slots) and (slots[0] >= 0) and (slots[-1] <= T), 'appointment order or horizon')
-    need(x['beta'] == [1, 4] and x['p'] == 1, 'unsupported beta')
+    num, den = x['beta']
+    need(0 < num <= den and x['p'] == 1, 'unsupported beta')
 
     def tail(v):
-        a, b = divmod(N, 4)
+        a, b = divmod(N*num, den)
         z = sorted(v, reverse=True)
-        return (sum(z[:a]) * 4 + z[a] * b) / N
+        return (sum(z[:a]) * den + (z[a] * b if b else 0)) / (N*num)
     fin = [0] * N
     for j, k in enumerate(order):
         wait = [max(u - slots[j], 0) for u in fin]
-        req(tail(wait) + 4 * x['wasserstein_seconds'] <= x['planning_tolerances_seconds'][k] + EPS, 'robust wait at position ' + str(j))
+        req(tail(wait) + den / num * x['wasserstein_seconds'] <= x['planning_tolerances_seconds'][k] + EPS, 'robust wait at position ' + str(j))
         fin = [slots[j] + w + z['durations_seconds'][j][k] for w, z in zip(wait, x['scenarios'])]
     return tail([max(u - T, 0) for u in fin])

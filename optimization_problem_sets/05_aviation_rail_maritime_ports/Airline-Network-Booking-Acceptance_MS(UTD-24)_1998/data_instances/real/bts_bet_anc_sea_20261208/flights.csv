@@ -1,0 +1,3 @@
+date,flight,tail,origin,dest,scheduled_departure,scheduled_arrival,departure,arrival
+2024-10-16,44,N512AS,BET,ANC,1254,1405,1254,1412
+2024-10-16,84,N512AS,ANC,SEA,1515,1946,1514,1931

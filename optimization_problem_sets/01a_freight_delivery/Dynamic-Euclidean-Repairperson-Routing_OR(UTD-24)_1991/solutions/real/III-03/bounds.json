@@ -1,18 +1,1 @@
-{
-  "benchmark": {
-    "type": "bounds",
-    "sense": "min",
-    "lower_bound": 1.0321545384999997,
-    "upper_bound": 1.0403611413000002,
-    "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
-    }
-  },
-  "problem_id": "P0527",
-  "instance_id": "III-03",
-  "instance_sha256": "e9a8b0bdc1d2f150b3ef8c1891749362b1c5f96908c2d5123be1d8925f6be7ef",
-  "sense": "min",
-  "lower_bound": 1.0321545384999997,
-  "upper_bound": 1.0403611413000002
-}
+{"decisions":{"FCFS_wait_before_dispatch_hours":0.012648122091252536,"arrival_rate":"19/273","bound_unit":"hours per work order","case_sha256":"a5a33dfd22488a0a731ed1cfab06e9c4606c17e97d92ba9fd28360294fed5ed0","cycle_load":0.03057154223194196,"feasible_upper_bound_hours":0.39521911409090577,"global_lower_bound_hours":0.3917366411653067,"id":"III-03","mean_service_hours":"743/2280","method":"FCFS complete round trip, exact M/G/1. Lower bound adds the residual nonpreemptive service workload seen before the new job. See residual527.py and proof.json.","midpoint_one_way_travel_mean_hours":0.05669379901719705,"midpoint_one_way_travel_second_moment":0.0037656652129089466,"second_service_moment_hours_squared":"1126/4275","status":"stable feasible online policy evaluated exactly in steady state; optimum bracketed"},"instance_id":"III-03","problem_id":"P0527","instance_sha256":"a5a33dfd22488a0a731ed1cfab06e9c4606c17e97d92ba9fd28360294fed5ed0","benchmark":{"type":"bounds","sense":"min","lower_bound":"3917366411653067/10000000000000000","upper_bound":"19760955704545527/50000000000000000","relative_gap":0.008811499245461148,"feasible_value":0.39521911409090577}}

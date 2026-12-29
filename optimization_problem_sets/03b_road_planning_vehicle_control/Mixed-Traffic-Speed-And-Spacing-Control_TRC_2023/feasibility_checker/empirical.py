@@ -43,7 +43,10 @@ def evaluate(inst, cert):
     table = observations()
     n, p, t = inst["horizon"], inst["past"], inst["train_samples"]
     w = t - p - n + 1
-    assert inst["weights"] == dict(velocity=1, spacing=1, acceleration=1, coefficient=1, past_output=1)
+    weights = {name:Fraction(val) for name,val in inst["weights"].items()}
+    assert set(weights)=={"velocity","spacing","acceleration","coefficient","past_output"}
+    assert min(weights.values())>0
+    row_weights={"vf":weights["velocity"],"sf":weights["spacing"],"uf":weights["acceleration"],"vp":weights["past_output"],"sp":weights["past_output"]}
     assert len(table) + 1 == inst["measured_sample_count"]  # one row per transition
     units = inst["scale"]
     reg = units**2
@@ -116,19 +119,21 @@ def evaluate(inst, cert):
         if name in ("up", "ep", "couple", "ef"):
             assert residual == 0, "Past input or coupling equality violated"
         else:
-            assert residual == reg*dual[k], "Inconsistent lifted residual"
-            residual_cost += residual**2
+            assert row_weights[name]*residual == reg*weights["coefficient"]*dual[k], "Inconsistent lifted residual"
+            residual_cost += row_weights[name]*residual**2
         if name in bounds:
             lo, hi = bounds[name]
             assert lo*gd <= value <= hi*gd, "Acceleration or spacing bound violated"
     for k, b in active:
         assert k[0] in bounds and b in bounds[k[0]] and lhs[k] == b*gd, "Invalid active bound"
         assert actdual[k] >= 0 if b == bounds[k[0]][0] else actdual[k] <= 0
-    return Fraction(residual_cost + reg*norm2, reg*gd*gd)
+    return Fraction(residual_cost + reg*weights["coefficient"]*norm2, reg*gd*gd)
 
 
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}

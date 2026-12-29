@@ -29,7 +29,7 @@ def verify(ins, sol):
     points = ins['coordinates_e5']
     early = set(ins['early'])
     anchors = [0, *sorted(early)]
-    assert ins['waiting_unit_minutes'] == 1 and ins['service_minutes'] == 8
+    assert ins['waiting_unit_minutes'] == 1 and ins['service_minutes'] > 0 and ins.get('metres_per_minute',200)>0
 
     def time_arc(a, b):
         if a == b:
@@ -37,7 +37,8 @@ def verify(ins, sol):
         lat0, lon0 = points[a]
         lat1, lon1 = points[b]
         meters100 = 111 * abs(lat0 - lat1) + 84 * abs(lon0 - lon1)
-        return -(-meters100 // 20000) + 8 * (a != 0)
+        unit=100*ins.get('metres_per_minute',200)
+        return -(-meters100 // unit) + ins['service_minutes'] * (a != 0)
     seen_rules = {}
 
     def rule(state, action):

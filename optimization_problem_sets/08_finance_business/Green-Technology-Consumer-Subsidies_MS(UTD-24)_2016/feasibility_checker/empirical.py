@@ -1,85 +1,81 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
 import math
 
+def evaluate(x,d):
+    assert set(d)=={'fixed_price','quantity_ray','theorem_test','economic','proportional'} and d['quantity_ray']=='q=-t, t>0'
+    assert d['theorem_test']=='z fixed, r=p-z, p tends to infinity'
+    P=d['fixed_price']
+    assert type(P) in (int,float) and math.isfinite(P) and P<=0
+    rows=x['markets']
+    assert len(rows)==len(d['economic']) and sum(v[6]for v in rows)==x['target']
+    high_r=high_p=bad=0;least=math.inf
+    for i,(row,reply)in enumerate(zip(rows,d['economic'])):
+        n=row[6];c,b,m,a=row[-4:]
+        assert c>0 and n>0 and m>a>0 and b>a/c
+        # Fixed P<=0 and q=-t imply P min(q,D)-c q >= (c-P)t.
+        # This holds at every r and for every shock. The response problem
+        # has no finite optimum on the literal unconstrained real domain.
+        least=min(least,c-P)
+        # Geometric contradiction in the global theorem: uniform density
+        # is positive; at fixed z, nonnegative subsidy permits arbitrarily
+        # large p-c. Positive curvature anywhere defeats (9). A concave
+        # strictly decreasing y cannot be positive on an unbounded domain.
+        assert 2*a*c*c>0 and (m-a)**2>4*a*m
+        # Economic illustration, not the certified original. One real
+        # nonnegative firm quantity, no price or subsidy cap. Extend the
+        # decreasing linear demand smoothly and positively after y=a.
+        r,p,q,s,spend,profit=reply
+        assert all(type(z) in (float,int)and math.isfinite(z)for z in reply)
+        assert r>0 and p>c and q>0 and s>0 and p-r<c+(m-a)/b
+        y=m+b*(r+c-p)
+        assert y>=a and abs(y-a*(c/p)**2-b*(p-c))<1e-9
+        assert abs(q-n*(y+a-2*a*c/p))<1e-8
+        assert abs(s-n*(y-a*(c/p)**2))<1e-8 and abs(s-n)<1e-8
+        assert abs(spend-r*s)<1e-5 and abs(profit-(p*s-c*q))<1e-5 and profit>0
+        assert 0<(m-a)/(2*b)<(m-a)/b
+        # For A=m+br, (A-a)^2>4aA holds and grows for all r>=0.
+        # A strictly decreasing derivative on the linear part and the
+        # strict upper bound aA/b beyond it prove global best response.
+        high_r+=r>x['domain']['rebate'][1];high_p+=p>x['domain']['price'][1]
+        bad+=m>=1
+    # A second construction meets y(c)<Gamma market by market and preserves the total target.
+    assert len(d['proportional'])==len(rows)
+    factor=x['target']/math.fsum(v[6]*v[-2]for v in rows)
+    assert factor>1 and abs(math.fsum(q[3]for q in d['proportional'])-x['target'])<1e-8
+    for row,reply in zip(rows,d['proportional'],strict=True):
+        n=row[6];c,b,m,a=row[-4:];goal=m*factor
+        r,p,q,s,spend,profit=reply
+        assert all(type(z)in(float,int)and math.isfinite(z)for z in reply)
+        assert r>0 and p>c and q>0 and s>n*m and p-r<c+(m-a)/b
+        y=m+b*(r+c-p)
+        assert y>a and abs(y-a*(c/p)**2-b*(p-c))<1e-9
+        assert abs(q-n*(y+a-2*a*c/p))<1e-8
+        assert abs(s-n*(y-a*(c/p)**2))<1e-8 and abs(s-n*goal)<1e-8
+        assert abs(spend-r*s)<1e-5 and abs(profit-(p*s-c*q))<1e-5 and profit>0
+        assert -2*b+2*a*c*c/p**3<0
+    assert least>0
+    return dict(value=None,row_count=len(rows),unbounded_supplier_rows=len(rows),minimum_linear_gain=least,illustration_only=True,economic_rows=len(rows),fails_yc_target=bad,above_old_subsidy_limit=high_r,above_old_price_limit=high_p,no_government_score=True,allocation_ratio=factor,conditional_target_strict=len(rows),conditional_target_total=x['target'])
+
 def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'P0473-R2-MASS-LINK') != 'P0473-R2-MASS-LINK':
-        return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
-    decisions = packet.get('decisions')
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {'passed': False, 'category': 'format_error', 'reason': 'Supply a nonempty decisions object or list'}
-    if not __debug__:
-        return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
-    model = json.loads(instance.read_bytes())
+    import hashlib,json,math
+    if not __debug__:raise RuntimeError("Assertions must be enabled.")
+    raw=instance.read_bytes()
     try:
-        value = _candidate_score(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError('Nonfinite objective')
-    except NotImplementedError as exc:
-        return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
-from collections import defaultdict, Counter
-
-def resp(r, row):
-    c, b, m, a = row[-4:]
-    lo = c
-    hi = min(32300, r + c + (m - a) / b)
-    for _ in range(43):
-        p = (lo + hi) * 0.5
-        if m + b * r - 2 * b * (p - c) - a * (c / p) ** 2 > 0:
-            lo = p
-        else:
-            hi = p
-    p = (lo + hi) * 0.5
-    mu = m + b * (r + c - p)
-    return (p, mu + a - 2 * a * c / p, mu - a * (c / p) ** 2)
-
-def need(ok, why):
-    if not ok:
-        raise ValueError(why)
-
-def arithmetic(d, v):
-    X = v['rebate']
-    Y = v['price']
-    Q = v['quantity']
-    tight = 0
-    for i, j, k in d['edges']:
-        need(abs(X[i] - X[j]) <= k + 1e-06, 'rebate linkage')
-        tight += abs(X[i] - X[j]) > k - 0.001
-    groups = defaultdict(list)
-    nums = Counter()
-    out = []
-    capped = 0
-    profit = 0
-    for i, row in enumerate(d['markets']):
-        p, q, s = resp(X[i], row)
-        need(abs(Y[i] - p) <= 1e-05 and abs(Q[i] - q) <= 1e-08, 'not lower optimum ' + str(i))
-        n = row[6]
-        z = row[0] // 4
-        groups[z].append(n * s)
-        nums[z] += n
-        out.append(X[i] * n * s)
-        capped += int(p > 32299.99999)
-        profit += n * (p * s - row[7] * q)
-    for g, u in groups.items():
-        need(math.fsum(u) >= d['period_floor'] * nums[g] - 1e-06, 'period sales')
-    N = math.fsum((math.fsum(u) for u in groups.values()))
-    need(N >= d['target'] - 1e-06, 'total sales')
-    return (math.fsum(out), dict(tight_edges=tight, interior=len(X) - capped, capped=capped, sales=N, profit=profit))
-
-def _candidate_score(d, v):
-    need(type(v) is dict and set(v) == set(d['fields']), 'Wrong decisions')
-    for key, count in d['fields'].items():
-        values = v[key]
-        need(type(values) is list and len(values) == count, 'length ' + key)
-        rule = d['domain'].get(key, [0, 1000000000.0])
-        for t in values:
-            need(type(t) in (int, float) and (len(rule) < 3 or type(t) == int), 'type ' + key)
-            need(rule[0] <= t <= rule[1] and math.isfinite(t), 'domain ' + key)
-    return arithmetic(d, v)[0]
+        packet=json.loads(solution.read_bytes())
+        if pid!='P0473' or packet['pid']!=pid or packet['instance_sha256']!=hashlib.sha256(raw).hexdigest():
+            raise ValueError("Wrong instance or candidate digest")
+        if packet['scope']!='blocked':raise ValueError('Wrong model scope')
+        r=evaluate(json.loads(raw),packet['decisions'])
+        assert isinstance(r,dict) and 'value'in r
+        if r['value'] is not None:assert math.isfinite(float(r['value']))
+        if 'blocked'=='batch':assert r['value'] is None and int(r['row_count'])>0
+        json.dumps(r,allow_nan=False)
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError) as exc:
+        return {'passed':False,'category':'invalid_candidate','reason':str(exc)[:320]or 'Invalid original-model submission'}
+    r=dict(r)
+    if 'blocked'=='blocked':
+        assert r['value'] is None
+        r.update(passed=False,category='certified_conflict',certificate_checked=True,optimality_checked=False,scope='model inconsistency certificate')
+    else:
+        r.update(passed=True,category='verified',scope='blocked')
+        r.setdefault('optimality_checked',False)
+    return r

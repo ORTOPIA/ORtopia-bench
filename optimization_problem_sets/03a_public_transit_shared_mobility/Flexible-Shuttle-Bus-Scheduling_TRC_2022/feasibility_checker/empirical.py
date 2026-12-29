@@ -76,6 +76,14 @@ def c0270(x, d):
     now = x['now']
     M = x['big_M']
     turn = x['turnaround']
+    fast = n(x['max_mps'])
+    slow = n(x['min_mps'])
+    req(0<slow<=fast and all(v>0 for v in x['segment_metres']), 'speed bounds')
+    req(len(x['segment_metres'])==6 and x['stops']==7 and x['trips']==2, 'fixed dimension')
+    req([(z['mode'],z['index']) for z in car]==[('travelling',2),('dwelling',0),('idle',0)], 'initial positions')
+    req(all(v['boarded']==([i,0,v['desired']] if i<2 else None) for i,v in enumerate(groups)),'initial riders')
+    wait,ride,fee=map(n,x['weights'])
+    req(min(wait,ride,fee,x['boarding'],x['alighting'],x['max_dwell'])>0,'positive coefficients')
     cost = 0
     assigned = {}
     routes = []
@@ -101,7 +109,7 @@ def c0270(x, d):
         if l == 4:
             req(a[0] >= max(now, veh['last_terminal'] + turn) - EPS, 'idle vehicle')
         if l == 0:
-            req(now + veh['remaining'] / 10 - EPS <= a[2] <= now + veh['remaining'] / 4 + EPS, 'remaining distance')
+            req(now + veh['remaining'] / fast - EPS <= a[2] <= now + veh['remaining'] / slow + EPS, 'remaining distance')
         for p in ps:
             req(0 <= p < len(groups) and p not in assigned, 'passenger service')
             z = groups[p]
@@ -120,10 +128,10 @@ def c0270(x, d):
                 close(a[i], veh['arrived'], 'park arrival')
                 req(b[i] >= now - EPS, 'park departure')
             dwell = b[i] - a[i]
-            req(max(12 * board, 8 * leave) - EPS <= dwell <= (x['max_dwell'] if park or board + leave else 0) + EPS, 'dwell')
+            req(max(x['boarding'] * board, x['alighting'] * leave) - EPS <= dwell <= (x['max_dwell'] if park or board + leave else 0) + EPS, 'dwell')
             if i < 6:
-                req(200 - EPS <= a[i + 1] - b[i] <= 500 + EPS, 'leg speed')
-        cost += veh['vehicle_trip_cost'] * active
+                req(x['segment_metres'][i] / fast - EPS <= a[i + 1] - b[i] <= x['segment_metres'][i] / slow + EPS, 'leg speed')
+        cost += fee * veh['vehicle_trip_cost'] * active
         routes.append((a, b, first))
     req(len(assigned) == len(groups), 'unserved passenger')
     for i, z in enumerate(groups):
@@ -142,5 +150,5 @@ def c0270(x, d):
             for k in range(start, 7):
                 for v, stop in [(h, j)] + ([(b, o)] if i >= 2 else []):
                     req(abs(v - a0[k]) <= M * (2 - (l == r0) - (stop == k)) + EPS, 'finite timing link')
-        cost += z['count'] * (h - b + 2 * (b - e))
+        cost += z['count'] * (ride * (h - b) + wait * (b - e))
     return cost

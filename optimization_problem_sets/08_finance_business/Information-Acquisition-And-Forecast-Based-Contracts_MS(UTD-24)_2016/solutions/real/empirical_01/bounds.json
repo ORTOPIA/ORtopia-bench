@@ -1,18 +1,1 @@
-{
-  "benchmark": {
-    "type": "optimal",
-    "sense": "max",
-    "lower_bound": "45729900021169933/2000000000000000",
-    "upper_bound": "45729900021171169/2000000000000000",
-    "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "全局最优值的数值包围区间。"
-    }
-  },
-  "problem_id": "P0472",
-  "instance_id": "empirical_01",
-  "instance_sha256": "5047de52b48dcfe29ba438ec0cf6e89feca7eb32faba80bcf4f3c8494683cd01",
-  "sense": "max",
-  "lower_bound": "45729900021169933/2000000000000000",
-  "upper_bound": "45729900021171169/2000000000000000"
-}
+{"problem_id":"P0472","instance_id":"empirical_01","instance_sha256":"68680c49650fb46daeb78030848c8c3ac3718f1c2fa361d018e0ec4b615d95b1","decisions":{"menu":"smooth_truthful_erf","spread":0.04267193084045721,"intercept":-0.019838578825498,"induced_sigma":0.7189922433341821,"expected_principal_profit":25.889519329312037},"benchmark":{"type":"bounds","sense":"max","lower_bound":"12944759664656017/500000000000000","upper_bound":"12944761420382969/500000000000000","relative_gap":1.356322556372973e-07,"feasible_value":25.88951932931204}}

@@ -4,6 +4,8 @@ import math
 
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}
@@ -126,6 +128,10 @@ def calendar(i, out):
     return value
 
 def evaluate(i, out, root):
+    assert i['truck_count']==1 and i['delivery_revenue']==0
+    assert i['shift_minutes']==i['minutes']+i['stem_minutes'] and i['minutes']>0
+    assert 0<i['discount']<1 and i['shortage_cost_per_kg']>0 and i['holding_cost_per_kg']>=0
+    assert all(len(r['daily_kg'])==35 and min(r['daily_kg'])>=0 and r['trip_cost']>=0 and i['minutes']/2<r['trip_minutes']<=i['minutes'] and 0<=r['initial_kg']<=r['capacity_kg'] for r in i['customers'])
     if 'delivery_calendar' in out:
         return calendar(i, out)
     assert set(out) <= {'problem', 'first_customer', 'delivery_kg', 'lookahead_reward', 'runner_up_score', 'alternative_customer_or_idle_count', 'policy', 'discounted_optimum_lower', 'discounted_optimum_upper', 'global_optimality_proved', 'feasible_bound_policy', 'iterations', 'calendar_lower', 'relaxation_upper'}
@@ -180,12 +186,12 @@ def evaluate(i, out, root):
         states = [(np.maximum(0, grid - z), int(k)) for z, k in zip(u, counts)]
         S = sum((k * np.maximum(z - grid, 0) for z, k in zip(u, counts)))
         future = sum((k * mix[m] for m, k in states)) / 35
-        net = a * future - S / 35
+        net = a * future - i['shortage_cost_per_kg'] * S / 35
         w0 = net - h * grid
         w1 = np.maximum(w0, ahead(net, min(truck, C[j]) + 1) - v['trip_cost'] - h * grid)
         maxres = max(maxres, float(np.max(abs(o - w0))), float(np.max(abs(p - w1))))
         maxabs = max(maxabs, float(abs(o).max()), float(abs(p).max()))
-    no_stage = -h * x.sum() - np.maximum(U - x[:, None], 0).sum() / 35
+    no_stage = -h * x.sum() - i['shortage_cost_per_kg'] * np.maximum(U - x[:, None], 0).sum() / 35
     base = np.stack([B[f'v0_{k}'][np.maximum(x[k] - U[k], 0)] for k in range(n)])
     gain = np.stack([(B[f'v1_{k}'] - B[f'v0_{k}'])[np.maximum(x[k] - U[k], 0)] for k in range(n)])
     scores = [(float(no_stage + a * np.mean(base.sum(axis=0) + gain.max(axis=0))), -1, 0)]
@@ -196,7 +202,7 @@ def evaluate(i, out, root):
         if not len(qs):
             continue
         other = [k for k in range(n) if k != j]
-        const = float(-h * (x.sum() - x[j]) - np.maximum(U[other] - x[other, None], 0).sum() / 35) - v['trip_cost']
+        const = float(-h * (x.sum() - x[j]) - i['shortage_cost_per_kg'] * np.maximum(U[other] - x[other, None], 0).sum() / 35) - v['trip_cost']
         off = base[other].sum(axis=0)
         alt = gain[other].max(axis=0)
         vec = np.zeros(len(qs))
@@ -206,7 +212,7 @@ def evaluate(i, out, root):
         for day, req in enumerate(U[j]):
             stock = np.maximum(0, y - req)
             left = np.maximum(0, req - y)
-            vec += -left + a * (off[day] + v0[stock] + np.maximum(alt[day], v1[stock] - v0[stock]))
+            vec += -i['shortage_cost_per_kg'] * left + a * (off[day] + v0[stock] + np.maximum(alt[day], v1[stock] - v0[stock]))
         vec = const - h * y + vec / 35
         for k in np.argsort(vec)[-2:]:
             scores.append((float(vec[k]), v['id'], int(qs[k])))

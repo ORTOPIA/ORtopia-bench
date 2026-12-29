@@ -4,6 +4,10 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0011-SP-cargo-cycle-single-plug' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0011-SP-cargo-cycle-single-plug') != 'P0011-SP-cargo-cycle-single-plug':
@@ -142,8 +146,8 @@ def _replay_math1(x, z):
     U = reg('u', N, 10 ** 15)
     T = reg('arr', N, 10 ** 15)
     G = reg('begin', N, 10 ** 15)
-    assert x['vehicles'] == x['sessions'] == 2 and x['speed'] == 5 and (x['charge_rate'] == 20)
-    assert x['lambda_distance'] == 1 and x['lambda_wait'] == 5
+    assert x['vehicles'] == x['sessions'] == 2 and x['speed'] == 5 and (x['charge_rate'] == '200/27')
+    assert x['lambda_distance'] == 1 and x['lambda_wait'] == x['speed']
     srv = x['service'] + [0]
     latest = x['latest'] + [x['latest'][-1]]
     val['y', 0] = B
@@ -163,10 +167,10 @@ def _replay_math1(x, z):
             val['x', (i, j)] = 1
             dist = r(i, j)
             total += dist
-            dur += 4 * dist
+            dur += 200 * dist
             y -= dist
             assert y >= 0
-            trace.append([ix(j), dur, B - y, dur + (B - y if j in F else 20 * srv[j])])
+            trace.append([ix(j), dur, B - y, dur + (135 * (B - y) if j in F else 1000 * srv[j])])
             if j == 19:
                 assert load == 0
                 val['arr', 19] = val['begin', 19] = max(dur, val['arr', 19])
@@ -178,11 +182,11 @@ def _replay_math1(x, z):
             val['arr', j] = val['begin', j] = dur
             load += q[j]
             if j in F:
-                charges.append([dur, dur + B - y])
-                dur += B - y
+                charges.append([dur, dur + 135 * (B - y)])
+                dur += 135 * (B - y)
                 y = B
             else:
-                dur += 20 * srv[j]
+                dur += 1000 * srv[j]
             i = j
     assert sorted(used) == sorted(A)
     for i, j in product(N, N):
@@ -206,10 +210,10 @@ def _replay_math1(x, z):
             row(14, Y[j], Y[i] - r(i, j) + M * (1 - X[i, j]))
         if i in [0] + F:
             row(15, Y[j], B - r(i, j) + M * (1 - X[i, j]))
-        v = G[i] + (B - Y[i] if i in F else 20 * srv[i]) + 4 * r(i, j)
-        row(22 if i in F else 20, v, T[j] + 20 * M * (1 - X[i, j]))
+        v = G[i] + (135 * (B - Y[i]) if i in F else 1000 * srv[i]) + 200 * r(i, j)
+        row(22 if i in F else 20, v, T[j] + 1000 * M * (1 - X[i, j]))
         if j in A:
-            row(23 if i in F else 21, T[j], v + 20 * M * (1 - X[i, j]))
+            row(23 if i in F else 21, T[j], v + 1000 * M * (1 - X[i, j]))
     for i in A:
         row(7, U[i], C)
         row(12, sum((Z[i, k] for k in K)), 1)
@@ -220,7 +224,7 @@ def _replay_math1(x, z):
     for i in N:
         row(16, Y[i], B)
         row(19, 0, G[i])
-        row(19, G[i], 20 * latest[i])
+        row(19, G[i], 1000 * latest[i])
         fixed.add(('w', (i, i)))
     for k in K:
         for i in O:
@@ -232,17 +236,17 @@ def _replay_math1(x, z):
         for i in P:
             row(13, Z[i, k], Z[i + n, k], True)
     for i in P:
-        row(17, G[i] + 20 * srv[i], T[i + n])
+        row(17, G[i] + 1000 * srv[i], T[i + n])
         fixed.update([('x', (i + n, i)), ('x', (0, i + n)), ('x', (i, 19))])
     for i, j in product(N, N):
-        row(24, T[j] - T[i], 20 * M * W[i, j])
+        row(24, T[j] - T[i], 1000 * M * W[i, j])
         if i == j:
             continue
         row(25, W[i, j] + W[j, i], 1, True)
         if i in O and j in O and (x['site_ids'][i] == x['site_ids'][j]):
-            row(26, 20 * M * (W[i, j] - 1), G[j] - G[i] - 20 * srv[i])
+            row(26, 1000 * M * (W[i, j] - 1), G[j] - G[i] - 1000 * srv[i])
         if i in F and j in F:
-            row(27, 20 * M * (W[i, j] - 1), G[j] - G[i] - (B - Y[i]))
+            row(27, 1000 * M * (W[i, j] - 1), G[j] - G[i] - (135 * (B - Y[i])))
     obj = sum((r(i, j) * val['x', (i, j)] for i, j in product(I, J)))
     assert obj == total and sum((val['begin', i] - val['arr', i] for i in A)) == 0
     return locals()

@@ -4,6 +4,11 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not __debug__:return dict(passed=False,reason='Run without -O')
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0025-REAL45-R3' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0025-REAL45-R3') != 'P0025-REAL45-R3':
@@ -17,7 +22,7 @@ def check(pid, instance, solution, scratch):
     try:
         import hashlib
         raw = instance.with_name('demand-vectors.u8.gz').read_bytes()
-        if hashlib.sha256(raw).hexdigest() != 'a3b11473dac506a3b42746ce9aee8f09' + 'cba13a80c7ad97f80c5e5b509a14a8b3':
+        if hashlib.sha256(raw).hexdigest() != '00ecf53a015db777867b51affc54736010dc8d1ecdfd4b08cd12f11a78c784b5':
             return {'passed': None, 'reason': 'Unrecognized empirical demand vectors'}
         model['_demand'] = raw
         value = doctors(model, decisions)
@@ -42,21 +47,8 @@ def doctors(x, d):
         assert r[i] in (0, 1) and (y[i] == -1 or (y[i] in x['people'][i]['regular_sites'] and (not r[i]))) and x['people'][i]['available']
     src = np.frombuffer(gzip.decompress(x['_demand']), np.uint8).reshape(-1, k)
     call = d['calls']
-    if type(call) is list:
-        if len(call) != len(src) or any(type(row) is not list or len(row) != n for row in call):
-            raise ValueError('Full calls must have one row per scenario and one column per person')
-        if any(type(a) is not int for row in call for a in row):
-            raise ValueError('Assignments must be integer site indices')
-        full = np.asarray(call)
-        if full.dtype.kind not in 'iu':
-            raise ValueError('Site indices outside integer range')
-        if np.any(full[:,np.asarray(r)==0] != -1):
-            raise ValueError('Nonreserve worker assigned to an on-call shift')
-        ids = [i for i, flag in enumerate(r) if flag]
-        q = full[:,ids]
-    else:
-        ids = call['columns']
-        q = np.asarray(call['rows'])
+    ids = call['columns']
+    q = np.asarray(call['rows'])
     assert q.dtype.kind in 'iu' and all((type(v) is int for v in y + r + ids))
     assert np.all((q >= -1) & (q < k)) and ids == [i for i, t in enumerate(r) if t] and (q.shape == (len(src), sum(r)))
     for a, b in x['priority_pairs']:

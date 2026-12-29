@@ -43,7 +43,9 @@ def evaluate(a, x):
     cap = a["module_capacity"]
     u = a["maintenance_per_slot_cents"]
     alpha,lam = Q(a["alpha"]),Q(a["risk_weight"])
-    assert alpha == Q(19,20) and lam == Q(1,2)
+    assert 0 < alpha < 1 and 0 <= lam <= 1
+    assert type(u) is int and u>0 and len(cap)==M and all(type(k) is int and k>0 for k in cap)
+    assert all(type(q["frequency"]) is int and q["frequency"]>0 for q in a["leaves"])
     assert len(x["leaves"]) == L, "Missing or extra scenario decisions"
     assert type(x["eta"]) is int, "Expected a CVaR threshold in cents"
     def stage(demand,xi,yi,prior):
@@ -68,11 +70,12 @@ def evaluate(a, x):
     H=sum(freq);assert H==a['pooled_hours']
     def risk(y):
         # Direct finite-distribution tail integral, including fractional atom at VaR.
-        remaining=H;tail=0
+        remaining=(1-alpha)*H;tail=0
         for idx in sorted(range(L),key=lambda j:y[j],reverse=True):
-            take=min(remaining,20*freq[idx]);tail+=take*y[idx];remaining-=take
+            take=min(remaining,freq[idx]);tail+=take*y[idx];remaining-=take
             if not remaining:break
-        return Q(sum(k*c for k,c in zip(freq,y))+tail,2*H)
+        assert not remaining
+        return (1-lam)*Q(sum(k*c for k,c in zip(freq,y)),H)+lam*tail/((1-alpha)*H)
     eta=x['eta'];objective=rc+lam*eta+(1-lam)*Q(sum(f*v for f,v in zip(freq,vals)),H)+lam/(1-alpha)*Q(sum(f*q[2] for f,q in zip(freq,x['leaves'])),H)
 
     assert objective == rc+risk(vals), "Threshold disagrees with the direct tail integral"
@@ -83,6 +86,8 @@ def evaluate(a, x):
 
 
 def check(pid, instance, solution, scratch):
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
     packet = json.loads(solution.read_bytes())
     if not isinstance(packet, dict):
         return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}

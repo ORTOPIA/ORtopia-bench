@@ -30,8 +30,9 @@ def verify(c, s):
     m = c['transition_counts']
     p0, p1 = [F(n[1], sum(n)) for n in m]
     w = p0 / (1 + p0 - p1)
-    v = max(w, 1 - w)
+    pay = [(1-w)*F(c['reward'][0][k])+w*F(c['reward'][1][k]) for k in (0,1)]
+    v = max(pay)
     assert type(s['action']) is int and s['action'] in (0, 1)
     assert list(map(F, s['stationary'])) == [1 - w, w]
     assert abs(p1 - p0) < 1 and s['strict_threshold_decision'] == (v > F(1, 2))
-    return w if s['action'] == 1 else 1 - w
+    return pay[s['action']]

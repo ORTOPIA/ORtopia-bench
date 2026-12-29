@@ -4,6 +4,10 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0010-Meituan-courier-drone-relays' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0010-Meituan-courier-drone-relays') != 'P0010-Meituan-courier-drone-relays':
@@ -58,7 +62,7 @@ def _replay_math1(x, tr, v, name):
     tr = v['ground']
     air = v['flights']
     k = len(air)
-    assert len(tr) == 3 and 0 < k <= 4 and (len({a[0] for a in air}) == len({a[3] for a in air}) == k)
+    assert len(tr) == 3 and 0 <= k <= 4 and (len({a[0] for a in air}) == len({a[3] for a in air}) == k)
     assert all((0 <= o < 18 and 0 <= a <= 1 and (0 <= q <= 1) and (0 <= d <= 3) for o, a, q, d in air))
     assert name != 'nearest_only' or all((not a + q for _, a, q, _ in air))
     acts = [(4 * o + a, 4 * o + 2 + q, d) for o, a, q, d in air]
@@ -67,7 +71,7 @@ def _replay_math1(x, tr, v, name):
     power = [0] * 4
     for i, j, d in acts:
         power[d] = flight(d, i, j)
-    assert (max(duty) <= 600 or name == 'unlimited_duty') and (max(power) <= 300 or name == 'unlimited_battery')
+    assert (max(duty) <= x['ground_budget'] or name == 'unlimited_duty') and (max(power) <= x['battery'] or name == 'unlimited_battery')
     ct = [0] * 72
     dt = [0] * 72
     for _ in range(20):
@@ -85,8 +89,8 @@ def _replay_math1(x, tr, v, name):
         if old == ct:
             break
     assert old == ct and all((0 <= ct[u] <= l[u] and 0 <= dt[u] <= H for u in jobs))
-    viol = max([dt[j] - ct[j] for j in Y])
-    obj = 1800 * k - sum(duty) - 2 * sum(power)
+    viol = max([dt[j] - ct[j] for j in Y],default=0)
+    obj = sum(x['reward'][o] for o,a,q,d in air) - x['costC']*sum(duty) - x['costD']*sum(power)
     return locals()
 
 def grade10(x, d):

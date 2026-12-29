@@ -1,18 +1,1 @@
-{
-  "benchmark": {
-    "type": "bounds",
-    "sense": "max",
-    "lower_bound": 3310.27900203673,
-    "upper_bound": 3311.5409798087117,
-    "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
-    }
-  },
-  "problem_id": "P0511",
-  "instance_id": "empirical_01",
-  "instance_sha256": "14ec9c804930278a57100b71ee26b954ea33746720a99931d4100d07a832868c",
-  "sense": "max",
-  "lower_bound": 3310.27900203673,
-  "upper_bound": 3311.5409798087117
-}
+{"decisions":{"family":"reserve_with_repair_exit_v1","jump":5.589841611494349,"reserve":82.3220737127004,"profit_up":107034.5475108793,"profit_down":106902.36133118754,"principal_profit":107034.5475108793},"instance_id":"empirical_01","problem_id":"P0511","instance_sha256":"47eda296c46eec0ca632758f997958aa78f357a08d7f5bc92eb5b5e20f8b3d53","benchmark":{"type":"bounds","sense":"max","lower_bound":"1070345475108793/10000000000","upper_bound":"10736620315856619/100000000000","relative_gap":0.003098585040060823,"feasible_value":107034.5475108793}}

@@ -93,7 +93,7 @@ def _replay_math1(I, Y, N, G, D, W, P):
                 continue
             base = F(2 * D[i][j], 20000)
             alts = []
-            if base * 89 <= 44800:
+            if base * F(P['kg_km']) <= F(P['tank_kg']) * (1 - F(P['reserve'])):
                 alts = [(base, {i: base})]
             else:
                 for k in N:
@@ -101,15 +101,15 @@ def _replay_math1(I, Y, N, G, D, W, P):
                         continue
                     first = F(D[i][j] + D[j][k], 20000)
                     last = F(D[k][i], 20000)
-                    if 89 * max(first, last) <= 44800:
+                    if F(P['kg_km']) * max(first, last) <= F(P['tank_kg']) * (1 - F(P['reserve'])):
                         alts.append((first + last, {k: first, i: last}))
             alts.sort(key=lambda v: v[0])
             r = next((a for a, z in enumerate(alts) if all((X[k] for k in z[1]))), None)
             w0 = int(r == None)
-            lam = 3000 if w0 else alts[r][0]
+            lam = F(P['penalty_km']) if w0 else alts[r][0]
             add('fallback' + prefix, w0)
             add('lambda' + prefix, lam)
-            a = int(lam <= base * F(6, 5))
+            a = int(lam <= base * (1 + F(P['gamma'])))
             phi.append(a)
             add('phi' + prefix, a)
             ll = psi = 0
@@ -132,18 +132,18 @@ def _replay_math1(I, Y, N, G, D, W, P):
                     add('pi' + tag + '_' + str(k), pi)
                     add('psi' + tag + '_' + str(k), val)
                     check(val <= pi)
-                    check(val <= 3000 * X[k])
-                    check(val >= pi - 3000 * (1 - X[k]))
+                    check(val <= F(P['M_km']) * X[k])
+                    check(val >= pi - F(P['M_km']) * (1 - X[k]))
                 check(lenkm >= lam - pi_sum)
                 trips.append((j, tag, lenkm, fuel, use))
             check(total == 1)
-            box(3000 >= lam)
-            check(ll + 3000 * w0 <= lam - psi)
-            check(ll + 3000 * (w0 + a - 1) <= base * F(6, 5))
-            check(base * F(6, 5) <= ll + 3000 * (w0 + a))
+            box(F(P['penalty_km']) >= lam)
+            check(ll + F(P['penalty_km']) * w0 <= lam - psi)
+            check(ll + F(P['penalty_km']) * (w0 + a - 1) <= base * (1 + F(P['gamma'])))
+            check(base * (1 + F(P['gamma'])) <= ll + F(P['penalty_km']) * (w0 + a))
         shares = [F(y, sum(W[i])) for y in W[i]]
         mean = sum((p * z for p, z in zip(shares, phi)))
-        threshold = F(9, 10)
+        threshold = F(P['aspiration'])
         u = int(mean >= threshold)
         v = X[i] * u
         add('u%d' % i, u)
@@ -190,7 +190,7 @@ def _replay_math1(I, Y, N, G, D, W, P):
             left += intensity * lenkm
             for k, leg in parts.items():
                 need[k] += intensity * leg * F(89, 10000)
-    check(99 * left >= right)
+    check((1 - F(P['target'])) * left >= F(P['target']) * right)
     return locals()
 
 def grade34(x, d):
@@ -254,11 +254,11 @@ def grade34(x, d):
     for ix, (a, b, physical) in enumerate(x['circuits']):
         power = var(f'p_line[{a},{b}]', f'p_line[{ix}]', f'p_flow[{ix}]', f'p_edge[{ix}]', f'p[{a},{b}]')
         u = var(f'u_line[{a},{b}]', f'u_line[{ix}]', f'u_edge[{ix}]', f'u[{a},{b}]')
-        coeff = sum((380 ** 2 * num(z) / (0.25 * num(k)) for z, k in physical))
+        coeff = sum((380 ** 2 * num(z) / (num(x['P']['xkm']) * num(k)) for z, k in physical))
         req(eq(power, coeff * (theta[a] - theta[b]), 1e-05) and abs(power) <= u + 1e-06, 'power flow or capacity')
         eff[a] += power
         eff[b] -= power
-        bill += 5590 * crf * u * sum((380 ** 2 * num(z) / 0.25 for z, k in physical)) / coeff
+        bill += 5590 * crf * u * sum((380 ** 2 * num(z) / num(x['P']['xkm']) for z, k in physical)) / coeff
     for m in G:
         h = var(f'ph[{m}]', f'p_h[{m}]')
         imp = var(f'pimp[{m}]', f'p_i[{m}]')
@@ -271,7 +271,7 @@ def grade34(x, d):
             received[i] += f
             ship += f
             bill += 365 * 0.007 * f * x['deliver_dm'][m][i] / 10000
-        req(min(h, imp, pc, z) >= -1e-06 and pc <= z + 1e-06 and (h <= num(x['hydro_mw'][m]) / 100 + 1e-06), 'generation capacity')
+        req(min(h, imp, pc, z) >= -1e-06 and pc <= z + 1e-06 and (h <= num(x['hydro_mw'][m]) * num(x['P']['run_share']) + 1e-06), 'generation capacity')
         req(eq(eff[m] + pc, h + imp) and eq(24 * pc, ship / 20), 'node balance')
         bill += 420000 * crf * z + 365 * 24 * (10.92 * h + 66.3 * imp)
     for i in N:

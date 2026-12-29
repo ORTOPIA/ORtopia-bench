@@ -4,6 +4,10 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0001-RFID-three-station-consecutive-clinic-days' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0001-RFID-three-station-consecutive-clinic-days') != 'P0001-RFID-three-station-consecutive-clinic-days':
@@ -43,11 +47,13 @@ def num(x):
     return a
 
 def eq(x, y, tol=1e-06):
-    return abs(num(x) - float(y)) <= tol + 1e-10 * abs(float(y))
+    return abs(num(x) - num(y)) <= tol + 1e-10 * abs(num(y))
 
 def grade1(x, d):
+    c = x['costs_times_two']
     K = x['K']
     N = x['N']
+    T = x['T']
     y = d.get('values', {})
 
     def val(k, *idx):
@@ -62,21 +68,27 @@ def grade1(x, d):
         for i in idx:
             a = a[i]
         return num(a)
-    from clinic_replay import replay
-    result = replay(x, [[val('a', i, j) for j in range(N)] for i in range(K)])
-    if set(d) == {'a'}:
-        return float(result['q'].mean())
-    for w in range(len(x['D'])):
-        for i, j in product(range(K), range(N)):
-            for key in ('s', 'r', 'v'):
-                if (key == 'r' and not j or key == 'v' and not i) and 'scenarios' not in d:
-                    continue
-                req(eq(val(key, w, i, j), result[key][w,i,j]), key)
-        for j in range(N):
-            req(eq(val('f', w, j), result['f'][w,j]), 'finish')
-        if 'scenarios' in d:
-            for key in 'WLIRO':
-                if key in d['scenarios'][w]:
-                    for idx, expected in enumerate(result[key][w]):
-                        req(eq(val(key, w, idx), expected), key)
-    return float(result['q'].mean())
+    cost = 0
+    for i, j in product(range(K), range(N)):
+        a = val('a', i, j)
+        req(max(val('a', i - 1, j) if i else 0, val('a', i, j - 1) if j else 0) - 1e-06 <= a <= T[j] + 1e-06 and (i + j > 0 or eq(a, 0)), 'appointment')
+        for w, D in enumerate(x['D']):
+            u = val('s', w, i, j)
+            r = v = a
+            if j:
+                prev = val('s', w, i, j - 1) + D[i][j - 1]
+                r = max(a, prev)
+                req(eq(val('r', w, i, j), r), 'ready')
+                cost += c['L'] * (r - prev)
+            if i:
+                prev = val('s', w, i - 1, j) + D[i - 1][j]
+                v = max(a, prev)
+                req(eq(val('v', w, i, j), v), 'machine')
+                cost += c['R'] * (v - prev)
+            req(u >= max(r, v) - 1e-06, 'service')
+            cost += c['W'] * (u - r) + c['I'] * (u - v)
+            if i == K - 1:
+                f = val('f', w, j)
+                req(f >= max(T[j], u + D[i][j]) - 1e-06, 'finish')
+                cost += c['O'] * (f - T[j])
+    return cost / (2 * len(x['D']))

@@ -1,11 +1,1 @@
-{
-  "benchmark": {
-    "type": "optimal",
-    "sense": "min",
-    "value": "-25539/34360",
-    "evidence": {
-      "source": "verification.json → objective",
-      "basis": "原档 optimality_proven，目标与界相等"
-    }
-  },
-  "problem_id":"P0542","instance_id":"IV-09","instance_sha256":"c656e806118e27a1068a670c465b129fa6390c7772b37fdc6c382fad296cd493","decisions":{"decision":["25539/34360","8821/34360"],"endpoints_at_floor_and_ceiling":[["16321/88210","1/20"],["16473/86665","7647807/148890470"]],"invariant_interval":["1/20","25539/34360"]}}
+{"problem_id":"P0542","instance_id":"IV-09","instance_sha256":"f06a40a38bf9b63e758f83f3554b0421714cbd303b8d10d9afaf76a9ba3a0b88","decisions":{"decision":["312400113/1718000000","1405599887/1718000000"],"endpoints_at_floor_and_ceiling":[["722120927/4410500000","159347/1000000"],["728846151/4333250000","1218655102029/7444523500000"]],"invariant_interval":["159347/1000000","312400113/1718000000"]},"benchmark":{"type":"optimal","sense":"min","value":-0.1818394138533178}}

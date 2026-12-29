@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '781ce6d784eb61e43f90b57a251df577f1f4b9e61009ba9d725560c44b974496', None),
     'medium': ('I004', 'data_instances/medium/I004/instance.json', 'a9d5dc861a6eefafaa3d4ad866e4d6864ab8988c6fbd36c5480b3047be09ef71', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', 'cb65aa6f2cdf3deb22b4bc4d812e0ac3e53aa163f967f35912603cfcb88e45de', 'ce50baf11d43e12351f6898cc8a910433f0e4702f60bafe6d585643dd1393fbd'),
-    'real': ('P0479-Vicolungo-Full-GP', 'data_instances/real/P0479-Vicolungo-Full-GP/instance.json', 'c2d1356819fc0cbda5d600824af3522028f0cb6305b63b9c60ea4d967dfe3db4', None),
+    'real': ('P0479-Vicolungo-Full-GP', 'data_instances/real/P0479-Vicolungo-Full-GP/instance.json', 'cb970d3f14708465df2cd093774ddc30635ea383531759df59c2b34c52314982', None),
 }
 REGISTERED = ('cb65aa6f2cdf3deb22b4bc4d812e0ac3e53aa163f967f35912603cfcb88e45de', 'ce50baf11d43e12351f6898cc8a910433f0e4702f60bafe6d585643dd1393fbd')
 ROUTE = 'replay'

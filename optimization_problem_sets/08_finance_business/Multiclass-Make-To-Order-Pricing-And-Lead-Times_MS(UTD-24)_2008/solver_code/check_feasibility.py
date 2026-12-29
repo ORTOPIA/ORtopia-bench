@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '651e003a8bc0d884fd6ec8e45f0505b21fa57bdf913b836c74ec9bf8bf2cb1c0', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', 'e6730a266e12ba0039882cbcd3b336727287aa0d3b4e0aa7301818b5443db9ea', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '292c83b5ef2bc2e30c64675bb7e508df1f3353f761f901e72668d8eb71677faa', '260f637b2dcf3bdd73737d7188a4099b6f4112990fbef0060d96b2cdb52af9dc'),
-    'real': ('contract_milling_workload', 'data_instances/real/contract_milling_workload/instance.json', '7dcf20c2bb0824c1805eb6fc45260a722734945c4c2a30eb4debaa1d665755e2', None),
+    'real': ('contract_milling_workload', 'data_instances/real/contract_milling_workload/instance.json', '41ccead7321855ed260d22bd8a12676fabf37b14ab5702c7cc846f3023852bdd', None),
 }
 REGISTERED = ('292c83b5ef2bc2e30c64675bb7e508df1f3353f761f901e72668d8eb71677faa', '260f637b2dcf3bdd73737d7188a4099b6f4112990fbef0060d96b2cdb52af9dc')
 ROUTE = 'replay'

@@ -29,6 +29,17 @@ def require(ok,reason):
 def size(d):
     return d['dimension']*len(d['groups'])
 
+
+def continuous(v):
+    # Exact decimal or a/b serialization of any finite real-valued design entry.
+    # Keep integers unchanged so legacy query streams retain integer arithmetic.
+    if type(v) is int:
+        return v
+    require(type(v) in (str, float, Fraction), 'invalid continuous number')
+    if type(v) is float:
+        require(math.isfinite(v), 'nonfinite coordinate')
+    return Fraction(str(v))
+
 def verify_schedule(d,x,batches):
     m=d['dimension']
     z=d['max_tick']
@@ -104,8 +115,8 @@ class Oracle:
                 g=row[0]
                 require(type(g)is int and last<g<self.n,'query group order')
                 last=g
-                w=tuple(row[1:])
-                require(all(type(a)is int and 0<=a<=d['max_tick'] for a in w)and sum(w)==d['max_tick'],'query simplex')
+                w=tuple(continuous(v) for v in row[1:])
+                require(all(0<=a<=d['max_tick'] for a in w)and sum(w)==d['max_tick'],'query simplex')
                 require(w!=base[g],'redundant patch')
                 totals=[a+b-c for a,b,c in zip(totals,w,base[g])]
                 score+=self.group_loss(g,w)-self.group_loss(g,base[g])
@@ -118,20 +129,23 @@ class Oracle:
             key=tuple(x)
             require(key not in self.seen,'repeated query')
             self.seen.add(key)
-            require(type(item[2])is int and item[2]==score,'oracle response mismatch')
+            require(continuous(item[2])==score,'oracle response mismatch')
             self.points.append((key,tuple(totals),score))
 
 
 def evaluate(d,x,batches):
     require(type(x) is list and len(x) == size(d), "Decision vector length")
-    require(all(type(v) is int and 0 <= v <= d["max_tick"] for v in x), "Integer decision range")
+    x = [continuous(v) for v in x]
+    require(all(0 <= v <= d["max_tick"] for v in x), "Continuous decision range")
     value, _ = verify_schedule(d, x, batches)
     return value
 
 
 
 def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
+    import os
+    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
+    packet = json.loads(solution.read_bytes(), parse_float=Fraction)
     if not isinstance(packet, dict):
         return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}
     if packet.get("instance_id", 'P0537-AIRFOIL-FREQUENCY-GATED-ENSEMBLE-v2') != 'P0537-AIRFOIL-FREQUENCY-GATED-ENSEMBLE-v2':

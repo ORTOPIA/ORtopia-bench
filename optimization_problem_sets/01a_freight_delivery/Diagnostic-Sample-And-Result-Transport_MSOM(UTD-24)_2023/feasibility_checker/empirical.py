@@ -4,6 +4,11 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not __debug__:return dict(passed=False,reason='Run without -O')
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0008-NHLS-TAMBO-5YR' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0008-NHLS-TAMBO-5YR') != 'P0008-NHLS-TAMBO-5YR':
@@ -49,15 +54,33 @@ def check_P0008(x, d):
             i, j, t = (idx[i], idx[j], int(t))
             require(i != j and a == 1 and (1 <= t <= T) and (n not in (i, j) or 0 in (i, j)), 'arc validity')
             arcs[t].add((i, j))
+    compact = d if 'tour_by_type' in d else None
+    if compact is not None:
+        require(set(d)=={'tour_by_type','overrides'} and set(d['tour_by_type'])==set(x['day_type']) and set(d['overrides'])<={str(i) for i in range(1,T+1)}, 'tour encoding')
     prev = [[0] * 15 for _ in range(n)]
     z = 0
     for t, (_, kind) in enumerate(x['days'], 1):
         rule = x['day_type'][kind]
         R = rule['R_km']
         H = rule['H']
-        v = [d.get(f'visit[{i},{t}]', 0) for i in names]
-        g = [d.get(f'g[{i},{t}]', 0) for i in names]
-        h = [d.get(f'h[{i},{t}]', 0) for i in names]
+        if compact is not None:
+            paths = compact['overrides'].get(str(t),compact['tour_by_type'][kind])
+            require(isinstance(paths,list),'tour list')
+            seen=set()
+            v=[0]*(n+1);g=[row[0] for row in D];h=[0]*(n+1)
+            v[0]=int(bool(paths))
+            for path in paths:
+                require(isinstance(path,list) and path and (n not in path or path==[n]),'empty or mixed tour')
+                last=dist=0
+                for step,j in enumerate(path):
+                    require(type(j)==int and 1<=j<=n and j not in seen,'repeated or unknown stop')
+                    seen.add(j);arcs[t].add((last,j));dist+=D[last][j];last=j
+                    v[j]=1;h[j]=step;g[j]=dist
+                arcs[t].add((last,0))
+        else:
+            v = [d.get(f'visit[{i},{t}]', 0) for i in names]
+            g = [d.get(f'g[{i},{t}]', 0) for i in names]
+            h = [d.get(f'h[{i},{t}]', 0) for i in names]
         a = arcs[t]
         out = Counter((i for i, j in a))
         ins = Counter((j for i, j in a))
@@ -75,15 +98,21 @@ def check_P0008(x, d):
         for i in range(n):
             old = prev[i]
             ps = old[8:]
-            fs = [d.get(f'{k}[{names[i]},{t},{j}]', 0) for k, m in [('flow', 8), ('stock', 7)] for j in range(1, m + 1)]
+            if compact is not None:
+                flow=[rule['u'][i],ps[0]*v[i],old[1],ps[2]*v[n],old[3],ps[4]*v[n],old[5],ps[6]*v[i]]
+                fs=flow+[ps[k]+flow[k]-flow[k+1] for k in range(7)]
+            else:
+                fs = [d.get(f'{k}[{names[i]},{t},{j}]', 0) for k, m in [('flow', 8), ('stock', 7)] for j in range(1, m + 1)]
             f = fs[:8]
             s = fs[8:]
-            require(min(fs) >= 0 and all((int(a) == a for a in fs)) and (f[0] == rule['u'][i]) and (f[2:7:2] == old[1:6:2]), 'stage flow or lag')
+            require(min(fs) >= 0 and all(int(a)==a for a in fs) and (f[0] == rule['u'][i]) and (f[2:7:2] == old[1:6:2]), 'stage flow or lag')
             for k, w in [(1, v[i]), (3, v[n]), (5, v[n]), (7, v[i])]:
                 require(f[k] <= M * w and f[k] <= ps[k - 1] and (f[k] >= ps[k - 1] - M * (1 - w)), 'visit and inventory')
             require(all((s[k] == ps[k] + f[k] - f[k + 1] for k in range(7))), 'stock balance')
             inv += sum(s)
             prev[i] = fs
         z += inv
-    require(km <= x['budget_km'] and first <= x['first_week_budget_km'], 'mileage budget')
-    return (z + 7 * inv) / T
+    require(km <= x['budget_km'], 'five_year')
+    require(first <= x['first_week_budget_km'], 'first_week')
+    from fractions import Fraction
+    return z/T + sum(float(Fraction(x['rho_k'][k])) * row[8+k] for row in prev for k in range(7))

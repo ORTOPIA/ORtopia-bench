@@ -107,9 +107,12 @@ def verify(c, d):
         return (sum(cost), actions, cost)
 
     def batch(seed, n, threshold):
-        noise = np.random.Generator(np.random.PCG64(seed)).standard_normal((1440, n, 2)) * c['sigma']
+        noise = np.random.Generator(np.random.PCG64(seed)).standard_normal((c['steps'], n, 2)) * c['sigma']
         return [eval_one(noise[:, i, :], threshold) for i in range(n)]
-    assert c['N'] == 2 and c['M'] == 1 and (c['epochs'] * delta == c['steps'] == 1440)
+    assert c['N'] == 2 and c['M'] == 1 and (c['epochs'] * delta == c['steps'] and c['steps']>=1440 and c['epochs']>=60 and type(delta)==int and delta>0)
+    assert c['initial_state']['tau_R']==[0.] and c['initial_state']['y_R']==[0.]
+    if c.get('reachability_all_locations') or c['steps']!=1440:
+        assert E*delta >= H and E*(1-lam*B*L)>0
     costs = batch(50202, 64, threshold)
     assert all((len(actions) == c['epochs'] and math.isfinite(cost) for cost, actions, _ in costs))
     return math.fsum((cost for cost, _, _ in costs)) / len(costs)

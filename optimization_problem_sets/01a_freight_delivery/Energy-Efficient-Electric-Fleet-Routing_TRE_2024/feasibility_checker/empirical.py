@@ -59,7 +59,7 @@ def _replay_math1(Fr, x, z):
     assert list(map(len, d)) == [22] * 22 and all((d[i][i] == 0 and all((d[i][j] == d[j][i] > 0 for j in range(22) if i != j)) for i in range(22)))
     assert all((d[i][k] <= d[i][j] + d[j][k] for i, j, k in itertools.product(range(22), repeat=3)))
     assert n == 19 and len(fleet) == 3 and (sum(weights) > sum((a['capacity'] for a in fleet)) - min((a['capacity'] for a in fleet)))
-    assert x['period_begin'] == [0, 7200] and x['speed_mps'] == [6, 5] and (x['mWh_per_m'] == [16, 20]) and (x['preparation'] == 240)
+    assert x['period_begin'][0]==0<x['period_begin'][1] and len(x['period_begin'])==len(x['speed_mps'])==len(x['mWh_per_m'])==2 and min(x['speed_mps']+x['mWh_per_m']+[x['preparation']])>0
     assert min((v for v in pow if v)) > 0 and min((v for v in pow if v)) >= max((v['charger'] for v in fleet))
     assert all((a['initial'] == a['battery'] and a['reserve'] < a['terminal'] < a['battery'] for a in fleet))
     v = [n, *weights, *s, *pow, *itertools.chain(*d)]
@@ -88,7 +88,7 @@ def _replay_math1(Fr, x, z):
                 hits.append(a)
                 Q += weights[a - 1]
             assert Q <= car['capacity'] and B + c <= car['battery']
-            h = int(T >= 7200)
+            h = int(T >= x['period_begin'][1])
             times[h] += 1
             tau = math.ceil(d[a][b] / x['speed_mps'][h])
             work = s[a] + tau
@@ -98,12 +98,12 @@ def _replay_math1(Fr, x, z):
             A += work
             B += c - cost
             assert car['reserve'] <= B <= car['battery']
-            T += work + int(c > 0) * 240 + Fr(18 * c, 5 * w)
+            T += work + int(c > 0) * x['preparation'] + Fr(18 * c, 5 * w)
             assert T <= car['back']
         assert Fr((car['terminal'] - B) * 18, 5 * w) <= car['off'] - T
         for j, c in enumerate(top):
             if c:
-                others = sum((Fr(18 * a, 5 * w) + 240 for i, a in enumerate(top) if i != j and a))
+                others = sum((Fr(18 * a, 5 * w) + x['preparation'] for i, a in enumerate(top) if i != j and a))
                 assert Fr(18 * c, 5 * w) <= car['back'] - car['start'] - A - others
                 assert c <= max(0, car['terminal'] - car['initial'] + L - sum(top) + c)
         assert car['initial'] - B + sum(top) == L

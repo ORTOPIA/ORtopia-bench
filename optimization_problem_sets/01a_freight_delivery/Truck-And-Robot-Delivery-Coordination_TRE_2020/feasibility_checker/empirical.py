@@ -37,7 +37,7 @@ def evaluate(inst,sol):
     n=len(nodes)-1
     svc=Fraction(sum(r['planned_service_seconds'] for r in nodes[1:]),n)
     assert svc==Fraction(**inst['service_seconds'])
-    assert (inst['truck_kmh'],inst['robot_kmh'],inst['load_seconds'],inst['unload_seconds'],inst['robot_capacity_parcels'])==('21.6','3.6',60,60,1)
+    assert inst['robot_capacity_parcels']==1 and all(Decimal(inst[k]).is_finite() and Decimal(inst[k])>0 for k in ('truck_kmh','robot_kmh','load_seconds','unload_seconds'))
     ops=sol['operations']
     served=Counter()
     starts=set()
@@ -65,7 +65,7 @@ def evaluate(inst,sol):
         ds=Decimal(svc.numerator)/Decimal(svc.denominator)
         for o in ops:
             s,e,H,R=o['start'],o['end'],o['truck_internal'],o['robot']
-            T=elapsed([s]+H+[e],6000)+ds*(len(H)+int(e>0))
-            B=(elapsed([s]+R+[e],1000)+ds+120) if R else Decimal(0)
+            T=elapsed([s]+H+[e],Decimal(inst['truck_kmh'])*1000000/3600)+ds*(len(H)+int(e>0))
+            B=(elapsed([s]+R+[e],Decimal(inst['robot_kmh'])*1000000/3600)+ds+inst['load_seconds']+inst['unload_seconds']) if R else Decimal(0)
             witness+=max(T,B)
         return witness

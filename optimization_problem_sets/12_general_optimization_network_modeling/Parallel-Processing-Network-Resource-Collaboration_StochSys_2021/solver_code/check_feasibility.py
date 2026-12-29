@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '5384c6b7b04e693210c60fd62b19a8274fb0e34e8354112a214f00407b2c3e98', None),
     'medium': ('I004', 'data_instances/medium/I004/instance.json', '51dc4497c11fbe012e450525b2bc82473c0d540584e0226adb1553ad13ecca67', None),
     'large': ('I003', 'data_instances/large/I003/instance.json', '0e0586f8c023544b37144a8205c138efe00b0f4fb97e72c0edaba6034e3676d1', None),
-    'real': ('empirical_01', 'data_instances/real/empirical_01/instance.json', '4830f1d06886ae54ac9a9bf46b180e362ede3b244a56ccc906ea467cbdf96667', None),
+    'real': ('empirical_01', 'data_instances/real/empirical_01/instance.json', 'abc8579dfa1d37fccfac7cb4b5fa3666f8b2dec3f4e75e57cf6f4304d92ef2ba', None),
 }
 REGISTERED = ('2002f28a6dbbe16a9bcaa2a08ec77ea43c8795f53688e09ddb140568f951927b', None)
 ROUTE = 'cli'

@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '40b5669ae26ef652c2da9af0c445eab95266257c852ac3f5e307d81124907cad', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '2c35f9686e3ef0e713014e5c2596757b6049617a74891702e9c3e305faa557de', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '6e25d15918ea4d1c206e66864c5f429318fae88e76b3e826d6b1a3b01694cb10', '4c4484981007abc78588a401501fb300fabc6298093466240152c0e9d7314431'),
-    'real': ('P0072-Curitiba-two-airframes', 'data_instances/real/P0072-Curitiba-two-airframes/instance.json', 'bebb33cee9f502f08be02201352d3ad31e2b4018645c9b48b8265d6fda6c5d0a', None),
+    'real': ('P0072-Curitiba-two-airframes', 'data_instances/real/P0072-Curitiba-two-airframes/instance.json', 'e31f67f5d41303facfe27a4c60c6b007f485863f8616e6545a37673e84032e49', None),
 }
 REGISTERED = ('6e25d15918ea4d1c206e66864c5f429318fae88e76b3e826d6b1a3b01694cb10', '4c4484981007abc78588a401501fb300fabc6298093466240152c0e9d7314431')
 ROUTE = 'replay'

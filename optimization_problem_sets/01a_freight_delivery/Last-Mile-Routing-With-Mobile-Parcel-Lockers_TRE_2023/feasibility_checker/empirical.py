@@ -46,7 +46,7 @@ def evaluate(a, out):
         for pos, (u, clock) in enumerate(seq[1:], 1):
             loc = ts[u]['site'] if u else hub
             leg = D[prev][loc]
-            assert type(clock) is int and clock >= ready + leg
+            assert type(clock) is int and clock >= ready + leg / a["speed_quarter_km_per_minute"]
             distance += leg
             prev = loc
             ready = clock
@@ -66,7 +66,9 @@ def evaluate(a, out):
     assert sorted(visits) == list(ts)
     k = len(last_return)
     assert 1 <= k <= a['fleet_limit']
-    objective = distance + penalty + k * a['fixed_cost']
+    wf,wd,wp=a['weights']
+    assert min(wf,wd,wp)>0 and a['speed_quarter_km_per_minute']>0
+    objective = wd*distance + wp*penalty + wf*k*a['fixed_cost']
     if 'objective' in out:
         assert out['objective'] == objective
     return objective

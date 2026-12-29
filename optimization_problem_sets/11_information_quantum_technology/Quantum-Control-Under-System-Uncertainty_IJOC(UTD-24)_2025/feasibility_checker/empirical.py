@@ -64,7 +64,12 @@ def enclosure(case,sol):
     for tag in ('blue','red'):
         assert rs[tag]>=0 and abs(rs[tag]-max(0,sol['loss'][tag]-z))<=F(1,10**14)
     assert abs(sol['F_C']-(z+sum(rs.values())))<=F(1,10**14)
-    def obj(xs):return sum(xs)/4+max(xs)/2+case['theta']*penalty
+    assert case['weights']=={'blue':F(1,2),'red':F(1,2)} and case['eta']==F(1,2)
+    assert case['target']=='-i sigma_x' and case['initial']=='identity'
+    assert case['H0']=='pi * sigma_z rad/us' and case['H1']=='-0.1*pi * sigma_x rad/us'
+    alpha=case['alpha']
+    assert 0<=alpha<=1 and case['theta']>=0
+    def obj(xs):return alpha*sum(xs)/2+(1-alpha)*max(xs)+case['theta']*penalty
     lo,hi=obj(lows),obj(highs)
     # The archived display uses binary64. The exact guarantee uses lo and hi.
     assert lo-F(1,10**13)<=sol['objective']<=hi+F(1,10**13)
@@ -73,22 +78,5 @@ def enclosure(case,sol):
 def evaluate(case,sol):
     case=json.loads(json.dumps(case),parse_float=F)
     sol=json.loads(json.dumps(sol),parse_float=F)
-    if isinstance(sol.get("states"),list):
-        names = list(case["scenarios"])
-        if names != ["blue","red"] or len(sol["states"]) != 2 or len(sol["control"]) != 1:
-            raise ValueError("Unrecognized control or scenario axes")
-        def flatten(state):
-            if not (len(state)==2 and all(len(row)==2 for row in state)
-                    and all(len(z)==2 for row in state for z in row)):
-                raise ValueError("Expected two by two complex states")
-            return state[0]+state[1]
-        def named(vals):
-            return dict(zip(names,vals,strict=True))
-        if set(sol)!={"states","control","risk_threshold","risk_excess","scenario_losses",
-                      "CVaR","SOS1_penalty","objective_value"}:
-            raise ValueError("Inconsistent scenario fields")
-        sol = dict(control=sol["control"][0],states=named([[flatten(s) for s in history] for history in sol["states"]]),
-                   loss=named(sol["scenario_losses"]),zeta=sol["risk_threshold"],r=named(sol["risk_excess"]),
-                   F_L=sol["SOS1_penalty"],F_C=sol["CVaR"],objective=sol["objective_value"])
     lo,hi=enclosure(case,sol)
     return (lo+hi)/2

@@ -1,14 +1,1 @@
-{
-  "benchmark": {
-    "type": "bounds",
-    "sense": "min",
-    "lower_bound": 662624,
-    "upper_bound": 669092
-  },
-  "problem_id": "P0094",
-  "instance_id": "P0094-REAL45-R3",
-  "instance_sha256": "cdbc345ddfb523c50b552fba7d78e60ec51bb1386791aa815ec4262f64071c5e",
-  "sense": "min",
-  "lower_bound": 662624,
-  "upper_bound": 669092
-}
+{"decisions":{"trips":[{"vehicle":0,"stops":[1,4,70,74],"service_starts":[3090,3938,36540,38640],"depart":569,"back":41814,"slots":[1163,1176]},{"vehicle":1,"stops":[2,17,15],"service_starts":[3630,15300,16213],"depart":1818,"back":18457,"slots":[514,526]},{"vehicle":2,"stops":[3,22,37,47,43,51,69,83],"service_starts":[5250,18240,24000,27000,28713,29158,36540,43380],"depart":4937,"back":44367,"slots":[1234,1245]},{"vehicle":3,"stops":[5,8,9,11,10,21,20,29,39,52,54,64,63,67],"service_starts":[8571,9854,11013,11715,13230,18240,18706,21960,25020,29760,30643,34020,34799,35940],"depart":7218,"back":36708,"slots":[1021,1034]},{"vehicle":4,"stops":[7,6,19,23,48,46,50,60,58,72,68],"service_starts":[10535,11190,15360,18240,27480,29466,29985,31500,32528,37800,38746],"depart":10077,"back":39268,"slots":[1092,1104]},{"vehicle":5,"stops":[12,27,33,30,40,42,38,45,59,57,55],"service_starts":[15330,21240,23940,24817,25751,27315,27878,28590,31260,31799,33093],"depart":14419,"back":33778,"slots":[940,951]},{"vehicle":6,"stops":[13,14,24,65,84,82],"service_starts":[15275,16290,18540,34080,43440,44125],"depart":14641,"back":45549,"slots":[1278,1291]},{"vehicle":7,"stops":[16,18,32],"service_starts":[16650,17330,23640],"depart":16296,"back":24397,"slots":[679,689]},{"vehicle":1,"stops":[26],"service_starts":[20653],"depart":20588,"back":21132,"slots":[588,591]},{"vehicle":1,"stops":[25,28,35,31,34,61,56,71,75,79,77,80,81],"service_starts":[22770,23093,23940,24758,25835,31740,32415,37680,39480,41040,42292,43529,44097],"depart":21411,"back":45504,"slots":[1265,1277]},{"vehicle":7,"stops":[41,36,49,44,53,73],"service_starts":[25503,27090,27717,28653,30180,38340],"depart":25084,"back":39560,"slots":[1105,1117]},{"vehicle":5,"stops":[62,66,78,76],"service_starts":[35010,36097,40560,41467],"depart":34805,"back":42353,"slots":[1178,1187]}]},"problem_id":"P0094","instance_id":"P0094-REAL45-R3","instance_sha256":"a985f5b824e149bc19bfaf66070592e9d890ae156918086bf116b223654f1d9b","benchmark":{"type":"bounds","sense":"min","lower_bound":"502262","upper_bound":"506323","relative_gap":0.008020571848405069,"feasible_value":506323.0}}

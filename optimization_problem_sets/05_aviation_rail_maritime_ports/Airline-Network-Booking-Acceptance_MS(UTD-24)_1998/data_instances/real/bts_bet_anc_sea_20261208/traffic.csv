@@ -1,0 +1,3 @@
+origin,dest,aircraft_type,configuration,departures,seats,passengers
+ANC,SEA,614,1,103,16386,14261
+BET,ANC,614,1,41,6525,4777

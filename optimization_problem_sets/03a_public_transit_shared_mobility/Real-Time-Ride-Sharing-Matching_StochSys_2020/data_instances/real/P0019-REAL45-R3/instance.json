@@ -1,1 +1,710 @@
-{"case_id":"P0019-NAMMA-KORAMANGALA-3x3","problem_id":"P0019","ward":"b_186","horizon_local_clock":["08:45","09:15"],"initial_idle_by_type":[18,23,28],"driver_types":3,"rider_types":3,"match_reward":[[10,13,15],[14,9,12],[11,15,8]],"period_hours":["1/4","1/4"],"rider_rate_per_hour":[[93,74,84],[131,158,139]],"new_driver_rate_per_hour":[0,0,0],"exit_hazard_per_driver_hour":["1/2","1/2","1/2"],"pickup_minutes":[[4,5,8],[7,4,6],[5,8,4]],"patience_minutes":[0,4,6,9],"patience_probabilities":[[["1/263","2358/6575","1179/2630","2489/13150"],["1/263","1441/6575","6681/13150","3537/13150"],["1/263","917/6575","5109/13150","6157/13150"]],[["1/118","1053/2950","1053/2360","2223/11800"],["1/118","1287/5900","5967/11800","3159/11800"],["1/118","819/5900","4563/11800","5499/11800"]]]}
+{
+ "case_id": "P0019-NAMMA-3WARDS",
+ "problem_id": "P0019",
+ "horizon_local_clock": [
+  "08:00",
+  "10:00"
+ ],
+ "initial_idle_by_type": [
+  99,
+  267,
+  284
+ ],
+ "driver_types": 3,
+ "rider_types": 3,
+ "match_reward": [
+  [
+   14653,
+   14439,
+   12776
+  ],
+  [
+   14653,
+   14439,
+   12776
+  ],
+  [
+   14653,
+   14439,
+   12776
+  ]
+ ],
+ "period_hours": [
+  "1",
+  "1"
+ ],
+ "rider_rate_per_hour": [
+  [
+   "244",
+   "272",
+   "425/3"
+  ],
+  [
+   "1372/3",
+   "1276/3",
+   "607/3"
+  ]
+ ],
+ "new_driver_rate_per_hour": [
+  [
+   "73/3",
+   "106/3",
+   "86/3"
+  ],
+  [
+   "178/3",
+   "289/3",
+   "170/3"
+  ]
+ ],
+ "exit_hazard_per_driver_hour": [
+  "1/7",
+  "1/7",
+  "1/7"
+ ],
+ "patience_probabilities": [
+  [
+   [
+    "1/143",
+    "53/143",
+    "161/13585",
+    "58/95"
+   ],
+   [
+    "1/215",
+    "139/430",
+    "1393/71810",
+    "109/167"
+   ],
+   [
+    "1/85",
+    "82/255",
+    "5/129",
+    "27/43"
+   ]
+  ],
+  [
+   [
+    "11/532",
+    "101/266",
+    "43/1862",
+    "113/196"
+   ],
+   [
+    "1/181",
+    "63/181",
+    "755/34209",
+    "118/189"
+   ],
+   [
+    "3/368",
+    "113/368",
+    "477/12788",
+    "90/139"
+   ]
+  ]
+ ],
+ "wards": [
+  "Ejipura",
+  "Koramangala",
+  "Adugodi"
+ ],
+ "pickup_time_units": [
+  [
+   1,
+   3,
+   3
+  ],
+  [
+   3,
+   1,
+   2
+  ],
+  [
+   2,
+   2,
+   1
+  ]
+ ],
+ "patience_units": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "local_revision": {
+  "version": "v6",
+  "source_instance": "2233828bfa19280251d5d0b77ace03025cc0c253206aa472dffde2998e02be07",
+  "purpose": "保留三个区域、两个时段和四档耐心。用分区分时段预订率、完单率和三日最低完单率估计三个递减接受阈值。同区为一档。跨区按两地可用空车量区分，外区供给较少者为最长档。"
+ },
+ "ward_receipts": [
+  {
+   "ward_number": "b_185",
+   "date_created": "2023-07-25",
+   "hour_created": 8,
+   "no_of_completed_rides": 60,
+   "total_earnings": 8534
+  },
+  {
+   "ward_number": "b_185",
+   "date_created": "2023-07-25",
+   "hour_created": 9,
+   "no_of_completed_rides": 94,
+   "total_earnings": 13994
+  },
+  {
+   "ward_number": "b_185",
+   "date_created": "2023-07-31",
+   "hour_created": 8,
+   "no_of_completed_rides": 58,
+   "total_earnings": 9440
+  },
+  {
+   "ward_number": "b_185",
+   "date_created": "2023-07-31",
+   "hour_created": 9,
+   "no_of_completed_rides": 113,
+   "total_earnings": 16111
+  },
+  {
+   "ward_number": "b_185",
+   "date_created": "2023-08-01",
+   "hour_created": 8,
+   "no_of_completed_rides": 60,
+   "total_earnings": 8773
+  },
+  {
+   "ward_number": "b_185",
+   "date_created": "2023-08-01",
+   "hour_created": 9,
+   "no_of_completed_rides": 112,
+   "total_earnings": 15971
+  },
+  {
+   "ward_number": "b_186",
+   "date_created": "2023-07-25",
+   "hour_created": 8,
+   "no_of_completed_rides": 85,
+   "total_earnings": 13272
+  },
+  {
+   "ward_number": "b_186",
+   "date_created": "2023-07-25",
+   "hour_created": 9,
+   "no_of_completed_rides": 115,
+   "total_earnings": 16160
+  },
+  {
+   "ward_number": "b_186",
+   "date_created": "2023-07-31",
+   "hour_created": 8,
+   "no_of_completed_rides": 95,
+   "total_earnings": 14221
+  },
+  {
+   "ward_number": "b_186",
+   "date_created": "2023-07-31",
+   "hour_created": 9,
+   "no_of_completed_rides": 118,
+   "total_earnings": 16676
+  },
+  {
+   "ward_number": "b_186",
+   "date_created": "2023-08-01",
+   "hour_created": 8,
+   "no_of_completed_rides": 109,
+   "total_earnings": 16132
+  },
+  {
+   "ward_number": "b_186",
+   "date_created": "2023-08-01",
+   "hour_created": 9,
+   "no_of_completed_rides": 118,
+   "total_earnings": 15947
+  },
+  {
+   "ward_number": "b_187",
+   "date_created": "2023-07-25",
+   "hour_created": 8,
+   "no_of_completed_rides": 49,
+   "total_earnings": 6172
+  },
+  {
+   "ward_number": "b_187",
+   "date_created": "2023-07-25",
+   "hour_created": 9,
+   "no_of_completed_rides": 88,
+   "total_earnings": 11726
+  },
+  {
+   "ward_number": "b_187",
+   "date_created": "2023-07-31",
+   "hour_created": 8,
+   "no_of_completed_rides": 54,
+   "total_earnings": 7652
+  },
+  {
+   "ward_number": "b_187",
+   "date_created": "2023-07-31",
+   "hour_created": 9,
+   "no_of_completed_rides": 74,
+   "total_earnings": 9439
+  },
+  {
+   "ward_number": "b_187",
+   "date_created": "2023-08-01",
+   "hour_created": 8,
+   "no_of_completed_rides": 67,
+   "total_earnings": 8381
+  },
+  {
+   "ward_number": "b_187",
+   "date_created": "2023-08-01",
+   "hour_created": 9,
+   "no_of_completed_rides": 90,
+   "total_earnings": 10545
+  }
+ ],
+ "calibration": {
+  "shift_survey_n": 200,
+  "above_8h_pct": 45,
+  "from_6_to_8h_pct": 41.5,
+  "shift_hours": 7,
+  "inflow": "preceding hour completed rides in origin ward as a proxy for returning supply, independently resampled",
+  "patience": "Ordinal thresholds from booking/quote, completion/quote, and minimum daily completion/quote. Proxies, not measured wait times.",
+  "observed": [
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-07-25",
+    "hour_created": 7,
+    "no_of_search_request": 48,
+    "search_for_quotes": 41,
+    "search_which_got_quotes": 30,
+    "no_of_ride_booking": 30,
+    "no_of_completed_rides": 22,
+    "total_earnings": 2838,
+    "no_of_cancelled_rides": 8,
+    "conversion_rate": 0.4583,
+    "booking_cancellation_rate": 0.2667,
+    "quote_acceptance_rate": 0.7317
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-07-25",
+    "hour_created": 8,
+    "no_of_search_request": 264,
+    "search_for_quotes": 251,
+    "search_which_got_quotes": 96,
+    "no_of_ride_booking": 96,
+    "no_of_completed_rides": 60,
+    "total_earnings": 8534,
+    "no_of_cancelled_rides": 36,
+    "conversion_rate": 0.2273,
+    "booking_cancellation_rate": 0.375,
+    "quote_acceptance_rate": 0.3825
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-07-25",
+    "hour_created": 9,
+    "no_of_search_request": 572,
+    "search_for_quotes": 529,
+    "search_which_got_quotes": 153,
+    "no_of_ride_booking": 148,
+    "no_of_completed_rides": 94,
+    "total_earnings": 13994,
+    "no_of_cancelled_rides": 54,
+    "conversion_rate": 0.1643,
+    "booking_cancellation_rate": 0.3649,
+    "quote_acceptance_rate": 0.2892
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-07-31",
+    "hour_created": 7,
+    "no_of_search_request": 73,
+    "search_for_quotes": 64,
+    "search_which_got_quotes": 39,
+    "no_of_ride_booking": 39,
+    "no_of_completed_rides": 25,
+    "total_earnings": 3225,
+    "no_of_cancelled_rides": 14,
+    "conversion_rate": 0.3425,
+    "booking_cancellation_rate": 0.359,
+    "quote_acceptance_rate": 0.6094
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-07-31",
+    "hour_created": 8,
+    "no_of_search_request": 252,
+    "search_for_quotes": 240,
+    "search_which_got_quotes": 95,
+    "no_of_ride_booking": 94,
+    "no_of_completed_rides": 58,
+    "total_earnings": 9440,
+    "no_of_cancelled_rides": 36,
+    "conversion_rate": 0.2302,
+    "booking_cancellation_rate": 0.383,
+    "quote_acceptance_rate": 0.3958
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-07-31",
+    "hour_created": 9,
+    "no_of_search_request": 487,
+    "search_for_quotes": 452,
+    "search_which_got_quotes": 196,
+    "no_of_ride_booking": 195,
+    "no_of_completed_rides": 113,
+    "total_earnings": 16111,
+    "no_of_cancelled_rides": 82,
+    "conversion_rate": 0.232,
+    "booking_cancellation_rate": 0.4205,
+    "quote_acceptance_rate": 0.4336
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-08-01",
+    "hour_created": 7,
+    "no_of_search_request": 52,
+    "search_for_quotes": 47,
+    "search_which_got_quotes": 38,
+    "no_of_ride_booking": 38,
+    "no_of_completed_rides": 26,
+    "total_earnings": 3395,
+    "no_of_cancelled_rides": 12,
+    "conversion_rate": 0.5,
+    "booking_cancellation_rate": 0.3158,
+    "quote_acceptance_rate": 0.8085
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-08-01",
+    "hour_created": 8,
+    "no_of_search_request": 274,
+    "search_for_quotes": 241,
+    "search_which_got_quotes": 95,
+    "no_of_ride_booking": 94,
+    "no_of_completed_rides": 60,
+    "total_earnings": 8773,
+    "no_of_cancelled_rides": 34,
+    "conversion_rate": 0.219,
+    "booking_cancellation_rate": 0.3617,
+    "quote_acceptance_rate": 0.3942
+   },
+   {
+    "ward_number": "b_185",
+    "ward_name": "Ejipura",
+    "date_created": "2023-08-01",
+    "hour_created": 9,
+    "no_of_search_request": 427,
+    "search_for_quotes": 391,
+    "search_which_got_quotes": 183,
+    "no_of_ride_booking": 178,
+    "no_of_completed_rides": 112,
+    "total_earnings": 15971,
+    "no_of_cancelled_rides": 66,
+    "conversion_rate": 0.2623,
+    "booking_cancellation_rate": 0.3708,
+    "quote_acceptance_rate": 0.468
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-07-25",
+    "hour_created": 7,
+    "no_of_search_request": 68,
+    "search_for_quotes": 55,
+    "search_which_got_quotes": 44,
+    "no_of_ride_booking": 43,
+    "no_of_completed_rides": 29,
+    "total_earnings": 3745,
+    "no_of_cancelled_rides": 14,
+    "conversion_rate": 0.4265,
+    "booking_cancellation_rate": 0.3256,
+    "quote_acceptance_rate": 0.8
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-07-25",
+    "hour_created": 8,
+    "no_of_search_request": 287,
+    "search_for_quotes": 254,
+    "search_which_got_quotes": 127,
+    "no_of_ride_booking": 126,
+    "no_of_completed_rides": 85,
+    "total_earnings": 13272,
+    "no_of_cancelled_rides": 41,
+    "conversion_rate": 0.2962,
+    "booking_cancellation_rate": 0.3254,
+    "quote_acceptance_rate": 0.5
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-07-25",
+    "hour_created": 9,
+    "no_of_search_request": 529,
+    "search_for_quotes": 483,
+    "search_which_got_quotes": 182,
+    "no_of_ride_booking": 182,
+    "no_of_completed_rides": 115,
+    "total_earnings": 16160,
+    "no_of_cancelled_rides": 67,
+    "conversion_rate": 0.2174,
+    "booking_cancellation_rate": 0.3681,
+    "quote_acceptance_rate": 0.3768
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-07-31",
+    "hour_created": 7,
+    "no_of_search_request": 90,
+    "search_for_quotes": 75,
+    "search_which_got_quotes": 50,
+    "no_of_ride_booking": 50,
+    "no_of_completed_rides": 36,
+    "total_earnings": 4076,
+    "no_of_cancelled_rides": 14,
+    "conversion_rate": 0.4,
+    "booking_cancellation_rate": 0.28,
+    "quote_acceptance_rate": 0.6667
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-07-31",
+    "hour_created": 8,
+    "no_of_search_request": 269,
+    "search_for_quotes": 248,
+    "search_which_got_quotes": 136,
+    "no_of_ride_booking": 136,
+    "no_of_completed_rides": 95,
+    "total_earnings": 14221,
+    "no_of_cancelled_rides": 41,
+    "conversion_rate": 0.3532,
+    "booking_cancellation_rate": 0.3015,
+    "quote_acceptance_rate": 0.5484
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-07-31",
+    "hour_created": 9,
+    "no_of_search_request": 419,
+    "search_for_quotes": 373,
+    "search_which_got_quotes": 172,
+    "no_of_ride_booking": 169,
+    "no_of_completed_rides": 118,
+    "total_earnings": 16676,
+    "no_of_cancelled_rides": 51,
+    "conversion_rate": 0.2816,
+    "booking_cancellation_rate": 0.3018,
+    "quote_acceptance_rate": 0.4611
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-08-01",
+    "hour_created": 7,
+    "no_of_search_request": 70,
+    "search_for_quotes": 61,
+    "search_which_got_quotes": 55,
+    "no_of_ride_booking": 54,
+    "no_of_completed_rides": 41,
+    "total_earnings": 5695,
+    "no_of_cancelled_rides": 13,
+    "conversion_rate": 0.5857,
+    "booking_cancellation_rate": 0.2407,
+    "quote_acceptance_rate": 0.9016
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-08-01",
+    "hour_created": 8,
+    "no_of_search_request": 341,
+    "search_for_quotes": 314,
+    "search_which_got_quotes": 167,
+    "no_of_ride_booking": 166,
+    "no_of_completed_rides": 109,
+    "total_earnings": 16132,
+    "no_of_cancelled_rides": 57,
+    "conversion_rate": 0.3196,
+    "booking_cancellation_rate": 0.3434,
+    "quote_acceptance_rate": 0.5318
+   },
+   {
+    "ward_number": "b_186",
+    "ward_name": "Koramangala",
+    "date_created": "2023-08-01",
+    "hour_created": 9,
+    "no_of_search_request": 457,
+    "search_for_quotes": 420,
+    "search_which_got_quotes": 189,
+    "no_of_ride_booking": 189,
+    "no_of_completed_rides": 118,
+    "total_earnings": 15947,
+    "no_of_cancelled_rides": 71,
+    "conversion_rate": 0.2582,
+    "booking_cancellation_rate": 0.3757,
+    "quote_acceptance_rate": 0.45
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-07-25",
+    "hour_created": 7,
+    "no_of_search_request": 61,
+    "search_for_quotes": 48,
+    "search_which_got_quotes": 36,
+    "no_of_ride_booking": 36,
+    "no_of_completed_rides": 27,
+    "total_earnings": 3094,
+    "no_of_cancelled_rides": 9,
+    "conversion_rate": 0.4426,
+    "booking_cancellation_rate": 0.25,
+    "quote_acceptance_rate": 0.75
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-07-25",
+    "hour_created": 8,
+    "no_of_search_request": 147,
+    "search_for_quotes": 131,
+    "search_which_got_quotes": 78,
+    "no_of_ride_booking": 78,
+    "no_of_completed_rides": 49,
+    "total_earnings": 6172,
+    "no_of_cancelled_rides": 29,
+    "conversion_rate": 0.3333,
+    "booking_cancellation_rate": 0.3718,
+    "quote_acceptance_rate": 0.5954
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-07-25",
+    "hour_created": 9,
+    "no_of_search_request": 223,
+    "search_for_quotes": 201,
+    "search_which_got_quotes": 125,
+    "no_of_ride_booking": 123,
+    "no_of_completed_rides": 88,
+    "total_earnings": 11726,
+    "no_of_cancelled_rides": 35,
+    "conversion_rate": 0.3946,
+    "booking_cancellation_rate": 0.2846,
+    "quote_acceptance_rate": 0.6219
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-07-31",
+    "hour_created": 7,
+    "no_of_search_request": 67,
+    "search_for_quotes": 51,
+    "search_which_got_quotes": 42,
+    "no_of_ride_booking": 42,
+    "no_of_completed_rides": 31,
+    "total_earnings": 4039,
+    "no_of_cancelled_rides": 11,
+    "conversion_rate": 0.4627,
+    "booking_cancellation_rate": 0.2619,
+    "quote_acceptance_rate": 0.8235
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-07-31",
+    "hour_created": 8,
+    "no_of_search_request": 169,
+    "search_for_quotes": 146,
+    "search_which_got_quotes": 86,
+    "no_of_ride_booking": 84,
+    "no_of_completed_rides": 54,
+    "total_earnings": 7652,
+    "no_of_cancelled_rides": 30,
+    "conversion_rate": 0.3195,
+    "booking_cancellation_rate": 0.3571,
+    "quote_acceptance_rate": 0.589
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-07-31",
+    "hour_created": 9,
+    "no_of_search_request": 203,
+    "search_for_quotes": 174,
+    "search_which_got_quotes": 104,
+    "no_of_ride_booking": 104,
+    "no_of_completed_rides": 74,
+    "total_earnings": 9439,
+    "no_of_cancelled_rides": 30,
+    "conversion_rate": 0.3645,
+    "booking_cancellation_rate": 0.2885,
+    "quote_acceptance_rate": 0.5977
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-08-01",
+    "hour_created": 7,
+    "no_of_search_request": 49,
+    "search_for_quotes": 45,
+    "search_which_got_quotes": 40,
+    "no_of_ride_booking": 40,
+    "no_of_completed_rides": 28,
+    "total_earnings": 3353,
+    "no_of_cancelled_rides": 12,
+    "conversion_rate": 0.5714,
+    "booking_cancellation_rate": 0.3,
+    "quote_acceptance_rate": 0.8889
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-08-01",
+    "hour_created": 8,
+    "no_of_search_request": 171,
+    "search_for_quotes": 148,
+    "search_which_got_quotes": 91,
+    "no_of_ride_booking": 90,
+    "no_of_completed_rides": 67,
+    "total_earnings": 8381,
+    "no_of_cancelled_rides": 23,
+    "conversion_rate": 0.3918,
+    "booking_cancellation_rate": 0.2556,
+    "quote_acceptance_rate": 0.6149
+   },
+   {
+    "ward_number": "b_187",
+    "ward_name": "Adugodi",
+    "date_created": "2023-08-01",
+    "hour_created": 9,
+    "no_of_search_request": 260,
+    "search_for_quotes": 232,
+    "search_which_got_quotes": 139,
+    "no_of_ride_booking": 138,
+    "no_of_completed_rides": 90,
+    "total_earnings": 10545,
+    "no_of_cancelled_rides": 48,
+    "conversion_rate": 0.3462,
+    "booking_cancellation_rate": 0.3478,
+    "quote_acceptance_rate": 0.5991
+   }
+  ]
+ }
+}

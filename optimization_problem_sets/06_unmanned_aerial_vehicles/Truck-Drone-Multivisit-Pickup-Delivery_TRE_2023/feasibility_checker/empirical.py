@@ -28,12 +28,12 @@ from fractions import Fraction as F
 import collections
 
 def verify(a, s):
-    assert [a[k] for k in ['K', 'n', 'truck_g', 'payload_g', 'battery_s', 'BR_s', 'power', 'drone_g', 'flight_denominator_g_mm_per_s', 'speed_kmh', 'deployment', 'truck_cost_km', 'flight_cost_millis_per_s', 'M']] == [3, 14, 65000, 2000, 1500, 90, 1, 6000, 90000000, 20, 40, 2, 6, 1000000]
-    sec = 90000000
+    assert a['n']==14 and a['K']==3 and a['M']==1000000 and all(a[k]>0 for k in ('payload_g','truck_g','deployment','truck_cost_km'))
+    sec = a['flight_denominator_g_mm_per_s']
     M = 1000000
-    Q = 65000
-    W = 2000
-    E = 1500 * sec
+    Q = a['truck_g']
+    W = a['payload_g']
+    E = a['battery_s'] * sec
     n = 14
     end = n + 1
     N = list(range(n + 2))
@@ -74,9 +74,9 @@ def verify(a, s):
             for truck, drone in route:
                 j = truck[-1] or end
                 first = i
-                clock = max(clock, s2[i]) + rec * 90 * sec if rec else clock
+                clock = max(clock, s2[i]) + rec * a['BR_s'] * sec if rec else clock
                 if i:
-                    clock = max(clock, s1[i] + (tu[i] + rec * 90) * sec)
+                    clock = max(clock, s1[i] + (tu[i] + rec * a['BR_s']) * sec)
                 b1[i] = clock
                 if drone:
                     b2[i] = clock
@@ -85,7 +85,7 @@ def verify(a, s):
                     uclock = clock
                     for t in drone + [j]:
                         x2[p, t] += 1
-                        flight = (6000 + w[p]) * L[p, t]
+                        flight = (a['drone_g'] + w[p]) * L[p, t]
                         edge[p, t] = flight
                         uclock += flight
                         s2[t] = uclock
@@ -97,7 +97,7 @@ def verify(a, s):
                             en[t] = uclock - clock
                             wd[t] = wd[p] - dem[t]
                             w[t] = w[p] + pick[t] - dem[t]
-                            b1[t] = 90 * sec
+                            b1[t] = a['BR_s'] * sec
                         p = t
                     ret = w[drone[-1]]
                 else:
@@ -113,7 +113,7 @@ def verify(a, s):
                 for t in truck:
                     t = t or end
                     (x1 if drone else x0)[p, t] += 1
-                    s1[t] = b1[p] + R[p, t] * (sec * 9 // 50)
+                    s1[t] = b1[p] + R[p, t] * (sec * 36 // (10*a['speed_kmh']))
                     if t != end:
                         pos += 1
                         l[t] = pos
@@ -167,23 +167,23 @@ def verify(a, s):
                 assert en[i] <= E * (2 - out(tr, i) - out(x2, i)) and abs(wd[i] - w[i]) <= W * (2 - out(tr, i) - out(x2, i))
                 if not i:
                     continue
-                assert b1[i] >= s1[i] + sec * (tu[i] * z1[i] + 90 * a0)
+                assert b1[i] >= s1[i] + sec * (tu[i] * z1[i] + a['BR_s'] * a0)
                 if i in D:
                     assert abs(b2[i] - s2[i] - sec * du[i]) <= mn * (1 - z2[i])
-                assert b2[i] >= s2[i] + 90 * sec - mn * (3 - inc(x1, i) - a0 - a1)
+                assert b2[i] >= s2[i] + a['BR_s'] * sec - mn * (3 - inc(x1, i) - a0 - a1)
                 assert s2[i] >= b2[i] - mn * (3 - inc(x0, i) - a0 - a1)
-                assert b2[i] >= s1[i] + 90 * sec * a0 - mn * (2 - z1[i] - a1)
-                assert b1[i] >= s2[i] + 90 * sec - mn * (2 - z1[i] - a0)
+                assert b2[i] >= s1[i] + a['BR_s'] * sec * a0 - mn * (2 - z1[i] - a1)
+                assert b1[i] >= s2[i] + a['BR_s'] * sec - mn * (2 - z1[i] - a0)
                 assert hv[i] <= E * flags[i] and -mn * (1 - flags[i]) <= s1[i] - s2[i] <= mn * flags[i]
                 assert abs(hv[i] - s1[i] + s2[i]) <= mn * (1 - flags[i])
             assert sum(((z1[u] + z2[u]) * dem[u] for u in C)) - w[0] * sum((x2[0, q] for q in D)) <= v[0] <= cap * sum((tr[0, q] for q in C))
             for i, j in A:
                 f = x2[i, j]
                 e = edge[i, j]
-                eg = (6000 + w[i]) * L[i, j]
-                assert abs(s1[j] - b1[i] - R[i, j] * (sec * 9 // 50)) <= mn * (1 - tr[i, j])
+                eg = (a['drone_g'] + w[i]) * L[i, j]
+                assert abs(s1[j] - b1[i] - R[i, j] * (sec * 36 // (10*a['speed_kmh']))) <= mn * (1 - tr[i, j])
                 assert abs(s2[j] - b2[i] - e) <= mn * (1 - f)
-                assert 0 <= e <= E * f and eg - max(L.values()) * 8000 * (1 - f) <= e <= eg
+                assert 0 <= e <= E * f and eg - max(L.values()) * (a['drone_g']+W) * (1 - f) <= e <= eg
                 if i in D:
                     assert en[i] + e + hv[j] * z1[j] - mn * (2 - f - inc(tr, j)) <= E
                     assert wd[i] <= W * (2 - f - inc(tr, j))
@@ -202,7 +202,7 @@ def verify(a, s):
                         if u != j:
                             assert abs(diff - w[u]) <= M * (2 + leave - x2[u, j] - x1[i, j]), (k, i, j, u, diff, w[u], v, w)
                             assert abs(diff - w[u] + w[j]) <= M * (3 - x2[u, j] - leave - tr[i, j])
-            total += 2 * sec * sum((tr[t] * R[t] for t in A)) + 6 * (sum(edge.values()) + sec * sum((du[t] * z2[t] for t in D)) + sum(hv)) + 40000 * sec * paid
+            total += a['truck_cost_km'] * sec * sum((tr[t] * R[t] for t in A)) + a['flight_cost_millis_per_s'] * (sum(edge.values()) + sec * sum((du[t] * z2[t] for t in D)) + sum(hv)) + 1000 * a['deployment'] * sec * paid
         assert all((used[i] == 1 for i in C)) and max(events.values()) <= 1 and all((v <= 1 or a == (0, end) for a, v in arcs.items()))
         return (total, peak, [str(F(t, sec)) for t in hover])
     plans = s['plans']

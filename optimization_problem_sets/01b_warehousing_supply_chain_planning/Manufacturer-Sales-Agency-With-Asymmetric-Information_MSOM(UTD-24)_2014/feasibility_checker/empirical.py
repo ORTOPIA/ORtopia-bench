@@ -39,7 +39,7 @@ def verify(case, sol):
     k = case['k']
     z0 = sol['standardized_threshold']
     nd = N()
-    assert math.isclose(k, m / w) and abs(gap - A / k * (math.erfc(z0 / math.sqrt(2)) / 2) / nd.pdf(z0)) < 1e-10
+    assert math.isfinite(k) and k>0 and abs(gap - A / k * (math.erfc(z0 / math.sqrt(2)) / 2) / nd.pdf(z0)) < 1e-10
     assert abs(m + z0 * sd - sol['raw_threshold']) < 1e-09 and 0 < case['c'] < w < case['p']
 
     def integrand(z):

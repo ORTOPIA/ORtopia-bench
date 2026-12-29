@@ -4,6 +4,10 @@ import math
 
 def check(pid, instance, solution, scratch):
     packet = json.loads(solution.read_bytes())
+    import hashlib
+    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0012-Ontario-one-recovery-pair' or packet.get('template'):
+        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
+
     if not isinstance(packet, dict):
         return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
     if packet.get('instance_id', 'P0012-Ontario-one-recovery-pair') != 'P0012-Ontario-one-recovery-pair':
@@ -86,5 +90,5 @@ def grade12(x, d):
         starts = [integ(t[0]) for t in starts]
     fn = _replay_math1()['verify_schedule']
     z = fn(j, x['T'], x['K'], x['fixed_capacity'], starts, d['assignment'])
-    a = {'fixed_scaled': x['fixed_capacity'][0] * 150 + x['fixed_capacity'][1] * 54}
-    return (a['fixed_scaled'] + z['overtime_scaled']) / 6
+    cost=x['relative_cost']
+    return sum(v*f+e*t*x['time_unit_minutes']/60 for v,f,e,t in zip(x['fixed_capacity'],cost['construction_per_day'],z['extra_slots'],cost['overtime_per_hour']))

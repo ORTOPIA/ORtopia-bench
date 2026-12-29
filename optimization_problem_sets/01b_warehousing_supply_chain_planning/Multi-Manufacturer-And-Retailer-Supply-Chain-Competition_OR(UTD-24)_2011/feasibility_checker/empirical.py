@@ -64,6 +64,11 @@ def verify(i, d, components=None):
         base = Counter()
         purchases = Counter()
         bx = {g: r[k] for g, r in i['county_reference_cents'].items()}
+        if 'reference_convention' in i:
+            assert i['reference_convention']=='unadjusted_consumer_price_index'
+            # Risk adjustment enters q=v/eta-a. Thus pre-risk inverse demand
+            # uses a=2*reference and market thresholds are 2*eta*reference.
+            bx={g:eta*value for g,value in bx.items()}
         multiplier = {g: R(z) for g, z in point['county_order_multiplier'].items()}
         assert set(bx) == set(multiplier)
         for row in shops:

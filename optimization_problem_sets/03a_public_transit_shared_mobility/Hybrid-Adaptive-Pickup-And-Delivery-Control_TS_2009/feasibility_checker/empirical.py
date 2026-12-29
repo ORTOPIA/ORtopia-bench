@@ -3367,7 +3367,11 @@ def verify(x, s):
             budget -= t
         return vertex(a)
 
+    boarding=x['transfer_delay_s']
+    assert type(boarding)is int and boarding>=0
     def advance(pos, load, stops):
+        # No first stop is reached before the sole new information event in this registered instance.
+        assert not boarding or not stops or leg(pos,stops[0][0])>x['tau_s']
         left = x['tau_s']
         for j, (target, delta) in enumerate(stops):
             t = leg(pos, target)
@@ -3390,7 +3394,7 @@ def verify(x, s):
     def cost(pos, load, route):
         elapsed = total = 0
         for zone, delta in route:
-            elapsed += leg(pos, zone)
+            elapsed += leg(pos, zone)+(boarding if delta>0 else 0)
             total += elapsed * (x['waiting_weight'] - 1 if delta > 0 else 1)
             load += delta
             assert 0 <= load <= x['capacity_in_booking_units']

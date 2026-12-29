@@ -23,7 +23,7 @@ def check(pid, instance, solution, scratch):
         return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
         return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'First-stage dispatch and all second-stage observations using the registered terminal rule', 'optimality_checked': False, 'value': score}
+    return {'passed': True, 'category': 'verified', 'scope': 'First-stage dispatch and all second-stage observations under the submitted Markov dispatch', 'optimality_checked': False, 'value': score}
 from fractions import Fraction as F
 from collections import Counter
 
@@ -31,13 +31,14 @@ def verify(J, S):
     areas = J['areas']
     n = len(areas)
     ks = J['equipment']
-    assert ks == ['C114', 'C214'] and J['loaded_handling_premium_cents'] == [0, 5000]
-    premium = 5000
-    assert J['cents_per_empty_car_mile'] == 120 and J['weekly_car_miles'] == 1400
+    assert ks == ['C114', 'C214'] and len(J['loaded_handling_premium_cents'])==2 and J['loaded_handling_premium_cents'][0]==0
+    premium=J['loaded_handling_premium_cents'][1]
+    unit=J['cents_per_empty_car_mile'];week=J['weekly_car_miles']
+    assert unit>0 and week>0 and premium>=0
     mat = J['distance_miles']
 
     def lag(i, j):
-        return max(1, (mat[i][j] + 1399) // 1400)
+        return max(1, (mat[i][j] + week-1) // week)
     market = [(areas.index(m[0]), areas.index(m[1]), m[3]) for m in J['market_table']]
     dem = [dict(z['loads']) for z in J['weeks']]
     assert all((len(m) == len(z['loads']) and all((i >= 0 and i < len(market) and (q > 0) for i, q in m.items())) for m, z in zip(dem, J['weeks'])))
@@ -46,7 +47,12 @@ def verify(J, S):
     asset = [tuple(v) for v in J['initial_fleet']]
     fleet = sum(map(sum, asset))
     cheap = sum((v[0] for v in asset))
-    if not all((rule in S['terminal_policy'] for rule in ('descending published credit', 'ascending market index', 'C114 cars before C214', 'stop each class at nonpositive net credit', 'Park remaining cars at their origin'))):
+    explicit='recourse' in S
+    consistent={};first_map={}
+    if explicit:
+        assert set(S['recourse'])==set(map(str,I))
+        assert all(set(t)==set(map(str,J2))for t in S['recourse'].values())
+    if not explicit and not all((rule in S['terminal_policy'] for rule in ('descending published credit', 'ascending market index', 'C114 cars before C214', 'stop each class at nonpositive net credit', 'Park remaining cars at their origin'))):
         raise NotImplementedError('Only the registered terminal dispatch policy is supported')
     score = 0
     nodes = []
@@ -56,6 +62,10 @@ def verify(J, S):
     for z, sol in zip(I, S['first_stage'], strict=True):
         assert sol['draw'] == z
         req = dem[z]
+        if explicit:
+            key=tuple(sorted(req.items()))
+            if key in first_map:assert first_map[key]==sol['actions']
+            first_map[key]=sol['actions']
         used = Counter()
         moved = Counter()
         ledger = Counter()
@@ -76,7 +86,7 @@ def verify(J, S):
                 loaded += q
             else:
                 assert kind == 'E' and m == -1
-                base -= 120 * mat[i][to] * q
+                base -= unit * mat[i][to] * q
                 if i != to:
                     empty += q
                 else:
@@ -93,18 +103,41 @@ def verify(J, S):
             ret = 0
             assigned = 0
             future = Counter({(i, k, delay - 1): v for (i, k, delay), v in ledger.items() if delay > 1})
-            for m in sorted(dem[z2], key=lambda m: (-market[m][2], m)):
-                i, to, credit = market[m]
-                rem = dem[z2][m]
-                for k in (0, 1):
-                    take = min(rem, stocks[i][k]) if credit > k * premium else 0
-                    if take:
-                        ret += take * (credit - k * premium)
-                        stocks[i][k] -= take
-                        rem -= take
-                        assigned += take
-                        future[to, k, lag(i, to)] += take
-                        pass
+            key=(tuple(sorted(ledger.items())),tuple(sorted(dem[z2].items())))
+            if explicit:
+                acts=S['recourse'][str(z)][str(z2)]
+                if key in consistent:assert consistent[key]==acts,'different policy at the same observed state'
+                consistent[key]=acts
+                demand=Counter();usedrows=set()
+                for typ,i,k,to,m,q in acts:
+                    assert all(type(v)==int for v in (i,k,to,m,q)) and q>0 and 0<=i<n and 0<=to<n and k in (0,1)
+                    assert (typ,i,k,to,m) not in usedrows
+                    usedrows.add((typ,i,k,to,m))
+                    stocks[i][k]-=q
+                    assert stocks[i][k]>=0,'premature reuse of rolling stock'
+                    future[to,k,lag(i,to)]+=q
+                    if typ=='L':
+                        assert m in dem[z2] and market[m][:2]==(i,to)
+                        demand[m]+=q
+                        assert demand[m]<=dem[z2][m]
+                        ret+=q*(market[m][2]-k*premium);assigned+=q
+                    else:
+                        assert typ=='E' and m==-1 and i!=to
+                        ret-=q*unit*mat[i][to]
+                # unlisted stock is the diagonal empty (parking) movement
+            else:
+                for m in sorted(dem[z2], key=lambda m: (-market[m][2], m)):
+                    i, to, credit = market[m]
+                    rem = dem[z2][m]
+                    for k in (0, 1):
+                        take = min(rem, stocks[i][k]) if credit > k * premium else 0
+                        if take:
+                            ret += take * (credit - k * premium)
+                            stocks[i][k] -= take
+                            rem -= take
+                            assigned += take
+                            future[to, k, lag(i, to)] += take
+                            pass
             for i, (a, b) in enumerate(stocks):
                 for k, q in enumerate((a, b)):
                     assert q >= 0

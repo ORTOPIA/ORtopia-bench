@@ -35,12 +35,17 @@ def verify(c, sol):
     hi = c['upper_Wh'] * 2
     E = c['energy_Wh'] * 2
     bounds = [2 * x for x in c['bands_Wh']]
-    weights = [48, 52, 58, 79]
+    weights = [100*F(t)for t in c['bands_SGD_per_kWh']]
+    beta = 100*F(c['charging_SGD_per_kWh'])
+    base = F(c['fixed_SGD'])
+    assert len(weights)==len(bounds)-1==4 and min(weights)>0 and beta>0 and base>0
+    if c.get('currency') is not None:
+        assert c['currency']=='CNY' and c['fixed_CNY']==c['fixed_SGD'] and c['charging_CNY_per_kWh']==c['charging_SGD_per_kWh'] and c['bands_CNY_per_kWh']==c['bands_SGD_per_kWh']
     data = {}
     for i in vs:
         for j in range(i + 1, n):
             a, b = (trips[i]['end_terminal'], trips[j]['start_terminal'])
-            data[i, j] = (4 * c['road_m'][a][b], 10 * (trips[j]['start'] - trips[i]['end'] - 300) - c['road_deciseconds'][a][b])
+            data[i, j] = (4 * c['road_m'][a][b], 10 * (trips[j]['start'] - trips[i]['end'] - c['terminal_min_seconds']) - c['road_deciseconds'][a][b])
     drive = [2 * t['energy_Wh'] for t in trips]
     pull = [4 * c['road_m'][0][t['start_terminal']] for t in trips]
     x = {}
@@ -89,7 +94,7 @@ def verify(c, sol):
             if name != 'pull':
                 costs += w * s
         row('band_sum', sum(ss) == Q)
-    costs = sum(start.values()) * 200 * 200000
+    costs = sum(start.values()) * base * 200000
     for i in vs:
         incoming = start.get(i, 0) + sum((x.get((k, i), 0) for k in range(i)))
         outgoing = end.get(i, 0) + sum((x.get((i, j), 0) for j in range(i + 1, n)))
@@ -120,7 +125,7 @@ def verify(c, sol):
         row('charge_gate', ch <= M * a)
         row('billing_upper', bill <= ch)
         row('billing_lower', bill >= ch - M * (1 - a))
-        costs += 30 * bill
+        costs += beta * bill
         B('charge', ch, pre[j] + D, post[i], a)
         B('deadhead', a * D, pre[j] + D, pre[j], a)
     return F(costs, 200000)

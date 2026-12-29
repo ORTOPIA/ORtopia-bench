@@ -2,7 +2,36 @@
 import json
 import math
 
+def alternating_cost(x,z):
+    # A cycle starts with an empty system and consists of the time to
+    # the first arrival and the ensuing busy period. Its duration can
+    # correlate with the cost within the cycle. The next cycle is fresh.
+    assert set(z)=={'rule','discipline','order','homogeneous_costs','cycle_discount','infinite_horizon_expected_discounted_cost'}
+    assert x['initial']==[0,0] and x['r']==1 and x['incidence_matrix']==[[1,1]]
+    assert len(z['order'])==2 and len(z['homogeneous_costs'])==2
+    assert sorted(z['order'])==['NE','PS']
+    values=[]
+    for i in range(2):
+        priority=[z['order'][i],z['order'][1-i]]
+        submitted=dict(priority=priority,discipline=z['discipline'],infinite_horizon_expected_discounted_cost=z['homogeneous_costs'][i])
+        values.append(evaluate(x,submitted))
+    mu=x['mu_per_minute'][0];lam=x['actual_load']*mu;discount=x['discount_per_min']
+    assert min(mu,lam,discount)>0
+    cycle=z['cycle_discount']
+    idle=lam/(lam+discount)
+    busy=cycle/idle
+    assert 0<busy<1 and 0<cycle<1
+    # First-step conditioning: B(d)=(mu+lambda*B(d)^2)/(mu+lambda+d).
+    assert abs(busy*(mu+lam+discount)-mu-lam*busy*busy)<1e-12
+    # Let V0,V1 be constant-priority values. One cycle earns expected
+    # discounted cost (1-C)Vi. Alternate by solving the two renewal rows.
+    alt=(values[0]+cycle*values[1])/(1+cycle)
+    assert abs(alt-z['infinite_horizon_expected_discounted_cost'])<=1e-8
+    return alt
+
+
 def evaluate(c, s):
+    if s.get("rule")=="alternate_after_every_busy_period":return alternating_cost(c,s)
     if s["discipline"] != "work-conserving preemptive resume, FIFO within class":
         raise NotImplementedError("Supply a preemptive-resume priority policy")
     tally = c["observed"]["calls"]

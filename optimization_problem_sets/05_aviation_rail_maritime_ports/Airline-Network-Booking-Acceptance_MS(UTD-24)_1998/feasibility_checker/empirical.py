@@ -19,7 +19,7 @@ def check(pid, instance, solution, scratch):
         # An explicit asset directory is authoritative. Otherwise read the
         # decision attachments shipped next to this submission only.
         root = Path(os.environ.get("ORTOPIA_EMPIRICAL_DIR") or solution.parent)
-        value = evaluate(model, decisions, root)
+        value = evaluate(model, decisions, root, instance.parent)
         if value is None:
             return {"passed":None, "feasibility_passed":True, "category":"objective_unavailable", "reason":"Itinerary capacity and nonanticipativity verified. Supply fare-histogram.csv next to the submission or via --empirical-dir for expected revenue."}
         score = float(value)
@@ -126,11 +126,11 @@ def integral(points, S, mult):
         return mult * (cash - 2 * cost * prob)
     return weighted_gain
 
-def evaluate(sp, d, root):
+def evaluate(sp, d, root, inputs):
     T = sp['periods']
     S = sp['cell_units_per_cent']
     a, b = sp['capacities']
-    groups = fares(root, sp)
+    groups = fares(inputs, sp)
     if set(d) == {'thresholds_cents'}:
         return check_thresholds(sp, d, groups)
     if 'policy' not in d or type(d['policy']) is not str or set(d) - {'policy', 'lower_expected_USD', 'upper_expected_USD', 'certified_max_policy_loss_USD', 'optimum_rounded_USD', 'always_accept_lower_USD', 'always_accept_upper_USD', 'certified_min_gain_over_always_accept_USD', 'global_optimality_proven', 'scope'}:

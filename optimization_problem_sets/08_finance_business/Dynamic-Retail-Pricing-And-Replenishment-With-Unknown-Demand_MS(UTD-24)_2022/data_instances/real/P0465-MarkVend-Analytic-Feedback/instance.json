@@ -1,16 +1,1 @@
-{
-  "problem": "P0465 (1)-(2)",
-  "T": 52,
-  "initial": 17,
-  "unit_cost": 44,
-  "setup": 100,
-  "hold": 4,
-  "backlog": 60,
-  "price_scale": 85,
-  "units": "cents per two weeks; normalize prices and money by price_scale for paper (1)-(2)",
-  "demand_bounds": [
-    "11/70",
-    "834/35"
-  ],
-  "oracle": "unknown to controller. Evaluated by environment only. The comparison bound may use full information."
-}
+{"problem": "P0465 (1)-(2)", "T": 54, "initial": 17, "unit_cost": 44, "setup": 64, "hold": 9, "backlog": 31, "price_scale": 85, "units": "cents per two weeks; normalize prices and money by price_scale for paper (1)-(2)", "demand_bounds": ["166741/153660", "96003211/4456140"], "oracle": "unknown to controller. Evaluated by environment only. The comparison bound may use full information.", "service_panel": "MarkVend POS 28832 SKU 5902; 54 observed fortnight blocks over a multi-year sample, repeated iid law. First-price support and public bounds, conditionally unknown environment."}
