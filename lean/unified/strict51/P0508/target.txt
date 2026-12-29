@@ -1,0 +1,3 @@
+∀ m : P508Model, ∀ e : P508Expectation,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p508Param)
+      (p508Candidate m e)

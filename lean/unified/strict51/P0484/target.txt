@@ -1,0 +1,2 @@
+∀ m : P484Model, ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p484Par)
+    (p484Candidate m)

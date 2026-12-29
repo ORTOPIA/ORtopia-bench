@@ -67,7 +67,43 @@ def _error(pid, exc):
     }
 
 
-def evaluate_bytes(pid, raw, lean, validate_only=False, interface="default"):
+def evaluate_bytes(pid, raw, lean, validate_only=False, interface="default", *, replay_proofs=None, original=None):
+    """Public byte API, shared by the CLI, batch evaluator and Python callers.
+
+    Keep certificate priority local to this invocation. Do not change process-wide
+    settings when a service evaluates simultaneous requests.
+    """
+    from unified import supplement
+    if interface not in ("default", "r20", "revised"):
+        raise ValueError("Unknown interface")
+    if replay_proofs is not None and not isinstance(replay_proofs, bool):
+        raise TypeError("replay_proofs must be a boolean")
+    from unified import scope_notes
+    snapshot = bytes(raw)
+    identity = scope_notes.submission_id.set(supplement.digest(snapshot))
+    policy = supplement.prefer_installed.set(replay_proofs)
+    try:
+        import proof_limits
+        if lean is None and not validate_only:
+            lean = os.environ.get("LEAN_BIN") or shutil.which("lean")
+        with proof_limits.proof_window():
+            receipt = _current_bytes(pid, snapshot, lean, validate_only, interface)
+            if original is not None and receipt.get("submission_sha256"):
+                from unified import source32
+                try:
+                    source32.attach(receipt, bytes(original), snapshot)
+                except (OSError, ValueError, RecursionError) as exc:
+                    receipt.update(manuscript_status="source-audit-error", source_error=str(exc)[:500])
+            if not validate_only and lean:
+                from unified import completion
+                receipt = completion.enrich(pid, snapshot, lean, receipt)
+            return receipt
+    finally:
+        supplement.prefer_installed.reset(policy)
+        scope_notes.submission_id.reset(identity)
+
+
+def _current_bytes(pid, raw, lean, validate_only, interface):
     """Check an immutable snapshot. Never reopen the submission during a proof."""
     from unified import automatic
     actual = selected_interface(pid, interface)
@@ -85,7 +121,7 @@ def evaluate_bytes(pid, raw, lean, validate_only=False, interface="default"):
     return automatic.attach(receipt, pid, raw)
 
 
-def evaluate_one(pid, source, lean, validate_only, interface="default"):
+def evaluate_one(pid, source, lean, validate_only, interface="default", *, original=None, replay_proofs=None):
     try:
         with source.open("rb") as f:
             raw = f.read(128001)
@@ -94,21 +130,27 @@ def evaluate_one(pid, source, lean, validate_only, interface="default"):
         receipt = dict(_error(pid, exc), requested_interface=interface,
                        interface=selected_interface(pid, interface))
         return automatic.attach(receipt, pid, b"")
-    return evaluate_bytes(pid, raw, lean, validate_only, interface)
+    return evaluate_bytes(pid, raw, lean, validate_only, interface, original=original, replay_proofs=replay_proofs)
 
 
 def batch_report(receipts, missing, interface="default"):
     from unified.automatic import EDITION
+    from unified.completion import summary
     from unified.business import EDITION as business_edition
     errors = [r["problem"] for r in receipts if r["stage"] in ERROR_STAGES
               or r.get("automatic_check", {}).get("verdict") == "error"]
     return {
         "interface": interface,
         "scoring_edition": EDITION,
+        **summary(receipts),
         "scoring_criterion": "PlanGraph.Strict.AllFeasible",
         "business_criterion": "BusinessDecision.Effective",
         "business_edition": business_edition,
         "primary_counts": "business_counts",
+        "joint_graph_counts": dict(Counter(
+            r.get("unified_check", {}).get("graph", "not-graded") for r in receipts)),
+        "proof_extension_counts": dict(Counter(
+            r.get("unified_check", {}).get("proof", "not-run") for r in receipts)),
         "business_counts": dict(Counter(
             r.get("business_check", r.get("automatic_check", {})).get("verdict", "not-run")
             for r in receipts
@@ -180,6 +222,24 @@ def write_receipt(path, result):
         os.link(tmp.name, path)
     finally:
         Path(tmp.name).unlink(missing_ok=True)
+
+
+def load_interface_map(path, folders, alternatives):
+    def pairs(values):
+        out = dict(values)
+        if len(out) != len(values):
+            raise ValueError("Repeated ID in interface map")
+        return out
+
+    profiles = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=pairs)
+    if not isinstance(profiles, dict):
+        raise ValueError("Expected a JSON object mapping problem IDs to interfaces")
+    for pid, mode in profiles.items():
+        if pid not in folders or mode not in ("default", "r20"):
+            raise ValueError("Invalid interface for " + pid)
+        if mode == "r20" and pid not in alternatives:
+            raise ValueError("No r20 interface for " + pid)
+    return profiles
 
 
 def main():
@@ -257,6 +317,8 @@ def main():
     )
     parser.add_argument("--lean", default=os.getenv("LEAN_BIN") or shutil.which("lean"))
     parser.add_argument("--out", type=Path, help="Write a JSON receipt instead of printing it")
+    parser.add_argument("--restored-schema", action="store_true",
+                        help="With --schema, show the separate, versioned supplementary contract")
     parser.add_argument(
         "--replay-proofs",
         action="store_true",
@@ -270,14 +332,22 @@ def main():
         help="default uses the original 250 contracts. r20 selects 40 alternate contracts. "
         "revised uses those 40 contracts and the other 210 original contracts.",
     )
+    parser.add_argument(
+        "--interface-map", type=Path, metavar="JSON",
+        help="Per-problem interface overrides for a mixed batch, chosen before grading.",
+    )
     args = parser.parse_args()
+    if args.interface_map and (not args.batch or args.interface != "default"):
+        parser.error("--interface-map requires --batch and the default interface")
+    if args.restored_schema and not args.schema:
+        parser.error("--restored-schema requires --schema")
+    profiles = {}
     if args.receipts and not args.batch:
         parser.error("--receipts requires --batch")
     if (args.example or args.export_examples) and args.interface != "r20":
         parser.error("--example and --export-examples require --interface r20")
     if args.interface != "default" and (
-        args.replay_proofs
-        or args.audit_library
+        args.audit_library
         or args.capabilities
         or args.verify_routes
         or args.verify_adaptations
@@ -324,10 +394,7 @@ def main():
         return 2 if failed else 0
     if args.replay_proofs and (args.validate_only or not (args.batch or args.model)):
         parser.error("--replay-proofs requires a model or --batch and runs Lean")
-    if args.replay_proofs:
-        from whole import reviewed_proofs
-
-        reviewed_proofs.REPLAY_FIRST = True
+    # Each invocation (including each worker) has its own proof priority.
     folders = judge.problem_folders()
     if args.interface == "r20":
         from unified import r20
@@ -384,7 +451,14 @@ def main():
         result = structured20.example(args.problem)
         failed = False
     elif args.schema:
-        result = schema_for(args.problem, args.interface)
+        if args.restored_schema:
+            from unified import restore5
+            try:
+                result = restore5.schema(args.problem)
+            except (KeyError, ValueError) as exc:
+                parser.error(str(exc))
+        else:
+            result = schema_for(args.problem, args.interface)
         failed = False
     elif args.input:
         result = input_bundle(args.problem, folders[args.problem], args.lang or "en")
@@ -403,6 +477,14 @@ def main():
             if missing and args.require_all:
                 parser.error("Missing submissions: " + ", ".join(missing))
             pairs = [(p.stem, p) for p in files]
+            if args.interface_map:
+                from unified import r20
+                try:
+                    profiles = load_interface_map(args.interface_map, folders, r20.supported())
+                    if args.out and args.interface_map.resolve() == args.out.resolve():
+                        raise ValueError("Output must not overwrite the interface map")
+                except (OSError, ValueError) as error:
+                    parser.error(str(error))
         elif args.model:
             pairs = [(args.problem, args.model)]
         else:
@@ -437,13 +519,9 @@ def main():
 
         def grade(pair):
             pid, path = pair
-            result = evaluate_one(pid, path, args.lean, args.validate_only, args.interface)
-            if originals and result.get("submission_sha256"):
-                from unified import source32
-                try:
-                    source32.attach(result, originals[pid].read_bytes(), path.read_bytes())
-                except (OSError, ValueError, RecursionError) as exc:
-                    result.update(manuscript_status="source-audit-error", source_error=str(exc)[:500])
+            result = evaluate_one(pid, path, args.lean, args.validate_only, profiles.get(pid, args.interface),
+                                  original=originals[pid].read_bytes() if originals else None,
+                                  replay_proofs=args.replay_proofs)
             if args.receipts:
                 write_receipt(args.receipts / f"{pid}.json", result)
             return result
@@ -457,7 +535,10 @@ def main():
         except OSError as exc:
             parser.error(f"Cannot publish batch receipt ({exc})")
         result = batch_report(receipts, missing, args.interface) if args.batch else receipts[0]
-        failed = any(r["stage"] in ERROR_STAGES or r.get("manuscript_status") == "source-audit-error"
+        if args.interface_map:
+            result.update(interface="explicit-map", criterion="mixed", interface_overrides=profiles)
+        from unified.completion import has_extension_error
+        failed = any(has_extension_error(r) or r["stage"] in ERROR_STAGES or r.get("manuscript_status") == "source-audit-error"
                      or r["automatic_check"]["verdict"] == "error"
                      for r in receipts)
     data = json_bytes(result, compact=args.example)

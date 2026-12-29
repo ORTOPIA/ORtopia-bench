@@ -359,6 +359,9 @@ theorem verifiedPilot : ∀ p, PlanGraph.Equivalent
                          original=lambda: _pilot_text(pid, aligned, supplemental=False))
         from unified.real31 import inspect_domains
         inspect_domains(pid, compiler, work, aligned, verdict, base)
+        if aligned:
+            from unified import supplement
+            verdict = supplement.formula(pid, work, compiler, base, verdict, "Candidate")
         # The operator dictionary is part of the strict quantifier over p.
         # Keep a real-arithmetic certificate independent of this refutation.
         operator = base.get("nonarithmetic_counterexample", {})
@@ -814,8 +817,10 @@ def _native(pid, doc, base, lean):
                 base.update(receipt, judge_sha256=check["gate_sha256"],
                             judge_log_sha256=check["audit_sha256"])
                 return receipt["whole"]
-        return _check(compiler, work, _native_text(profile, rows, pid), base,
-                      original=lambda: _native_text(profile, rows, pid, supplemental=False))
+        verdict = _check(compiler, work, _native_text(profile, rows, pid), base,
+                         original=lambda: _native_text(profile, rows, pid, supplemental=False))
+        from unified import supplement
+        return supplement.formula(pid, work, compiler, base, verdict, "Predicates")
 
 
 def evaluate(pid, raw, lean):

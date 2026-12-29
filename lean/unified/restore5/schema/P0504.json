@@ -1,0 +1,276 @@
+{
+  "problem": "P0504",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "WholeReference.Parameter.nJob": {
+      "owner": "WholeReference.Parameter",
+      "name": "nJob",
+      "type": "Nat",
+      "aliases": [
+        "作业类别数",
+        "nJob",
+        "n job"
+      ],
+      "parent": false,
+      "meaning": "作业类别数"
+    },
+    "WholeReference.Parameter.nResource": {
+      "owner": "WholeReference.Parameter",
+      "name": "nResource",
+      "type": "Nat",
+      "aliases": [
+        "资源种类数",
+        "nResource",
+        "n resource"
+      ],
+      "parent": false,
+      "meaning": "资源种类数"
+    },
+    "WholeReference.Parameter.Omega": {
+      "owner": "WholeReference.Parameter",
+      "name": "Omega",
+      "type": "Type",
+      "aliases": [
+        "随机样本空间",
+        "Omega",
+        "omega"
+      ],
+      "parent": false,
+      "meaning": "随机样本空间"
+    },
+    "WholeReference.Parameter.events": {
+      "owner": "WholeReference.Parameter",
+      "name": "events",
+      "type": "MeasurableSpace Omega",
+      "aliases": [
+        "可测事件结构（WholeReference.Parameter.events）",
+        "字段（WholeReference.Parameter.events）",
+        "events"
+      ],
+      "parent": false,
+      "meaning": "可测事件结构（WholeReference.Parameter.events）"
+    },
+    "WholeReference.Input.scale": {
+      "owner": "WholeReference.Input",
+      "name": "scale",
+      "type": "Nat",
+      "aliases": [
+        "规模参数（WholeReference.Input.scale）",
+        "系统缩放参数",
+        "scale"
+      ],
+      "parent": false,
+      "meaning": "规模参数（WholeReference.Input.scale）"
+    },
+    "WholeReference.Input.discount": {
+      "owner": "WholeReference.Input",
+      "name": "discount",
+      "type": "ℝ",
+      "aliases": [
+        "折现率",
+        "discount"
+      ],
+      "parent": false,
+      "meaning": "折现率"
+    },
+    "WholeReference.Input.holding": {
+      "owner": "WholeReference.Input",
+      "name": "holding",
+      "type": "((Fin p.nJob) → ℝ)",
+      "aliases": [
+        "在制作业持有成本",
+        "holding"
+      ],
+      "parent": false,
+      "meaning": "在制作业持有成本"
+    },
+    "WholeReference.Input.needs": {
+      "owner": "WholeReference.Input",
+      "name": "needs",
+      "type": "((Fin p.nResource) → ((Fin p.nJob) → Prop))",
+      "aliases": [
+        "作业资源需求关系",
+        "needs"
+      ],
+      "parent": false,
+      "meaning": "作业资源需求关系"
+    },
+    "WholeReference.Input.heavy": {
+      "owner": "WholeReference.Input",
+      "name": "heavy",
+      "type": "((Fin p.nResource) → Prop)",
+      "aliases": [
+        "重载资源标志",
+        "heavy"
+      ],
+      "parent": false,
+      "meaning": "重载资源标志"
+    },
+    "WholeReference.Input.initial": {
+      "owner": "WholeReference.Input",
+      "name": "initial",
+      "type": "((Fin p.nJob) → (p.Omega → Int))",
+      "aliases": [
+        "初始状态（WholeReference.Input.initial）",
+        "初始作业量",
+        "initial"
+      ],
+      "parent": false,
+      "meaning": "初始状态（WholeReference.Input.initial）"
+    },
+    "WholeReference.Input.arrivals": {
+      "owner": "WholeReference.Input",
+      "name": "arrivals",
+      "type": "((Fin p.nJob) → (p.Omega → (ℝ → Int)))",
+      "aliases": [
+        "累计到达（WholeReference.Input.arrivals）",
+        "作业到达过程",
+        "arrivals"
+      ],
+      "parent": false,
+      "meaning": "累计到达（WholeReference.Input.arrivals）"
+    },
+    "WholeReference.Input.completions": {
+      "owner": "WholeReference.Input",
+      "name": "completions",
+      "type": "((Fin p.nJob) → (p.Omega → (ℝ → Int)))",
+      "aliases": [
+        "作业完成过程",
+        "completions"
+      ],
+      "parent": false,
+      "meaning": "作业完成过程"
+    },
+    "WholeReference.Input.renewalTime": {
+      "owner": "WholeReference.Input",
+      "name": "renewalTime",
+      "type": "((Fin p.nJob) → (p.Omega → (Int → ℝ)))",
+      "aliases": [
+        "更新时刻",
+        "renewalTime",
+        "renewal time"
+      ],
+      "parent": false,
+      "meaning": "更新时刻"
+    },
+    "WholeReference.Input.measurable": {
+      "owner": "WholeReference.Input",
+      "name": "measurable",
+      "type": "((p.Omega → ℝ) → Prop)",
+      "aliases": [
+        "可测性条件",
+        "measurable"
+      ],
+      "parent": false,
+      "meaning": "可测性条件"
+    },
+    "WholeReference.Input.continuousPath": {
+      "owner": "WholeReference.Input",
+      "name": "continuousPath",
+      "type": "((ℝ → ℝ) → Prop)",
+      "aliases": [
+        "样本路径连续性",
+        "continuousPath",
+        "continuous path"
+      ],
+      "parent": false,
+      "meaning": "样本路径连续性"
+    },
+    "WholeReference.Input.increasesAt": {
+      "owner": "WholeReference.Input",
+      "name": "increasesAt",
+      "type": "((ℝ → ℝ) → (ℝ → Prop))",
+      "aliases": [
+        "增长时点判定",
+        "increasesAt",
+        "increases at"
+      ],
+      "parent": false,
+      "meaning": "增长时点判定"
+    },
+    "WholeReference.Input.law": {
+      "owner": "WholeReference.Input",
+      "name": "law",
+      "type": "@Measure p.Omega p.events",
+      "aliases": [
+        "联合概率测度（WholeReference.Input.law）",
+        "概率律（WholeReference.Input.law）",
+        "law"
+      ],
+      "parent": false,
+      "meaning": "联合概率测度（WholeReference.Input.law）"
+    },
+    "WholeReference.Plan.service": {
+      "owner": "WholeReference.Plan",
+      "name": "service",
+      "type": "((Fin p.nJob) → (p.Omega → (ℝ → ℝ)))",
+      "aliases": [
+        "累计服务时间",
+        "service"
+      ],
+      "parent": false,
+      "meaning": "累计服务时间"
+    }
+  },
+  "structures": {
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.nJob",
+        "WholeReference.Parameter.nResource",
+        "WholeReference.Parameter.Omega",
+        "WholeReference.Parameter.events"
+      ]
+    },
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.scale",
+        "WholeReference.Input.discount",
+        "WholeReference.Input.holding",
+        "WholeReference.Input.needs",
+        "WholeReference.Input.heavy",
+        "WholeReference.Input.initial",
+        "WholeReference.Input.arrivals",
+        "WholeReference.Input.completions",
+        "WholeReference.Input.renewalTime",
+        "WholeReference.Input.measurable",
+        "WholeReference.Input.continuousPath",
+        "WholeReference.Input.increasesAt",
+        "WholeReference.Input.law"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.service"
+      ]
+    }
+  },
+  "variants": {},
+  "constructors": {},
+  "type_notation": {
+    "WholeReference.Value": "(_ : Parameter) := ℝ≥0∞"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.service"
+    ]
+  },
+  "reference_modules": {
+    "WholeReference.lean": "891de4488539000fec7782bb14c60aeb0284c280ed1f08532571df16f9997f12"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

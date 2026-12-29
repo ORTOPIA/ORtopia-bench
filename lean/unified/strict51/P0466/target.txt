@@ -1,0 +1,3 @@
+∀ m : PricingCompletion,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model 0)
+      (pricingCandidate m)

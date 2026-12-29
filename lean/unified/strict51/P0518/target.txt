@@ -1,0 +1,2 @@
+∀ m : PricingResidual,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model prm) (pricingCandidate m)

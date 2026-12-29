@@ -1,0 +1,3 @@
+∀ (m : P15Residual) (c : P15Price p15Two),
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p15Two)
+      (p15Candidate m c)

@@ -1,0 +1,1524 @@
+{
+  "core": [
+    {
+      "file": "lean/lean_equivalence/ModelJudge.lean",
+      "sha256": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b"
+    },
+    {
+      "file": "lean/whole/PlanGraph.lean",
+      "sha256": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e"
+    }
+  ],
+  "entries": {
+    "P0011": {
+      "original_sha256": "670dc1605b369e57495e1b35055fb50374ddb73406d5076c8241981ee4833c56",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/01a_freight_delivery/Electric-Pickup-Delivery-With-Queues_TRC_2024/lean/WholeReference.lean",
+          "sha256": "2279d53251f68040f05a94c5632d204a93c669eab03b205ded71b5583c9fe388"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0011/Fragment.lean",
+          "sha256": "5d50afd906cd56ce63d9312d3fb227c7d8a722bc6d56719803b0fad40f929a19",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "固定原稿弧表，参考未区分",
+        "reasoning": "取1请求、1车、无充电访问，两作业同址，A={(0,1),(2,3)}。仅d₀₁=1，两权重为1，其余数值均零。参考接受路线0→1→2→3，全节点归同车，按编号排序，连续变量全零，所有约束成立，目标值1。原式强制取货节点全部出弧为零，与出度1矛盾，任何隐藏提升均不成立。",
+        "limits": "A是原式独立合法输入，无出度预设。参考未读取A，两个合法补全的计费距离完全相同。加入零距离弧(1,2)后原方案也可行且值为1。必要片段由原式直接蕴含，反例无需假定隐藏记录忠实投影，不涉及未知提交结果。"
+      }
+    },
+    "P0015": {
+      "original_sha256": "3133e7a486de9067a57401cc25d261f3deea32c6b383867e4fe0f075e6b14954",
+      "kind": "scoped",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/03a_public_transit_shared_mobility/Day-Ahead-Paratransit-Itinerary-Planning_IJOC(UTD-24)_2026/lean/WholeReference.lean",
+          "sha256": "3f895146e5b77184355701cd0925b40a2ef6fa85e095a154e02b69adca80002f"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0015/Fragment.lean",
+          "sha256": "bc2234ecb36b462c76dd8bfe1141d833b2e73598e2886503032c6a6a67522fe4",
+          "theorems": [
+            "verified"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0015/Clarification.lean",
+          "sha256": "372700d2d2f7ccaa7c81d3c166c0593cbf546403c18762a09a0d039cb150e15c",
+          "theorems": [
+            "DefectP0015.declaredEqual",
+            "DefectP0015.accepted",
+            "DefectP0015.feasible",
+            "DefectP0015.unreachable",
+            "DefectP0015.reachable",
+            "DefectP0015.noEquivalentIf"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "覆盖与费用口径一致时等价，字面覆盖关系未定义",
+        "conditions": "两种补全与共同费用域",
+        "reasoning": "F02 对所有情景取并，但路线集合只对相关行程定义。单行程、单路线例中，补空集和补唯一路线会分别排除和允许选用。",
+        "limits": "补全后的覆盖与参考一致且共用一张衔接费表时，双向可达性和目标一致。另有情景价格不同的参考输入，原稿单一费用无法表达。"
+      }
+    },
+    "P0034": {
+      "original_sha256": "92c47c59fff2dc7de355e25d36561792c4c894db09efcc14f8bc489af91c3781",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/07_energy_infrastructure/Green-Hydrogen-Refueling-Infrastructure_MSOM(UTD-24)_2024/lean/WholeReference.lean",
+          "sha256": "9c55a81a7f15bea7007734a82749374e195a894e77d8082c8ea679fc43fb8c2d"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0034/Fragment.lean",
+          "sha256": "53d372cdb9ed548fbb453439ac624af069c52c512d28d77ad0d5bf364835deef",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "两地点、两节点、两条互逆线路的输入合法。参考计划潮流为1、−1，节点平衡分别为1+2=−1+4、−1+2=1，全部约束成立，费用4+4+2+4+4=18。原式c_balance右侧仍取p_{mn}，互逆线路使两侧潮流和相消，节点1遂要求2=0，矛盾。",
+        "limits": "两个出行恰对应全部有序异地点对，显式路径可用非零标签编码，协方差及平方根均为零。两条反向线路均存在，原式下标有定义。必要片段由原式逐字蕴含，公开功率已固定，任意隐藏变量均无法补救。"
+      }
+    },
+    "P0080": {
+      "original_sha256": "73a05fbcecf535eac33aa5293d0602a78ac903ca7961d112ddc2442b8e091fe6",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/05_aviation_rail_maritime_ports/Flight-Precancellation-And-Aircraft-Recovery_TRB_2025/lean/WholeReference.lean",
+          "sha256": "f34e82daf200dd8518edd04bab01821deac92131b31d72257a1566c84273cf31"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0080/Fragment.lean",
+          "sha256": "33278d107ab41d13c8272b2922ea39c69ecd541748cc9c548061a7e2df4769f5",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "参考允许两个基地同址，各需求1。一架飞机选择空闲路线，唯一航班提前取消，实时取消及两基地缺机均为0。参考按机场相等分别计入两基地，方案可行且费用为1。原稿三个必要公式求和推出总需求≤飞机数加总缺机，即2≤1，排除任何提升。",
+        "limits": "原稿允许两个不同基地同址，指定首个为初始基地即可。完整路线含空闲及唯一飞行路线，后者终点不属两基地。概率、费用、时刻、时隙、容量及路线费用均满足输入要求。有限路线可编号，公开缺机记录逐项对应，故定理前件由原稿必然推出。"
+      }
+    },
+    "P0082": {
+      "original_sha256": "59600e559d3f28ca374e643a94793ed6690ad79d242f6de54f5aabac1d9d7faf",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0082/SignedIntegral.lean",
+          "sha256": "3145e4ba947e9ff4ecfa5fba3bb24be8c0a5ca6cb7ab33a780adaf38240a261d"
+        },
+        {
+          "file": "lean/unified/late/r20/P0082/WholeReference.lean",
+          "sha256": "b8403a83cf9a1a73232d3aa9cf2d891f0c692d049824e93d879e140e9d353f9f"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0082/Fragment.lean",
+          "sha256": "cbe5903a90536d9e8d7e27baec1ea1231b28ca78f66c47d268c99ac21cb05b36",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取两阶段，第二阶段信息为2^(n+1)，概率为2^(-(n+1))，n≥0，概率和为1。常值计划(1,1)每个原子贡献期望1，正部积分为+∞，负部为0，参考接受且目标为+∞。原稿任何与公开计划几乎处处一致的提升均违反绝对可积性，故整张公开图不等价。",
+        "limits": "原稿取第二阶段支持为上述可数闭集，历史策略可在集外补零作Borel延拓，故定理前件由原稿直接蕴含。各阶段一维实决策、无整数分量，两条资源规则恰给出X=[0,1]，直径为1，状态等式全零，初值为零，任意过去均可延续，零策略满足全部可采纳条件。无需有限树。"
+      }
+    },
+    "P0087": {
+      "original_sha256": "dc230cd41eff89af24064980e894e75a47956458c157c30b5d3c994392e3116b",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/09_healthcare/Risk-Aware-Operating-Room-Anesthesiologist-Scheduling_OR(UTD-24)_2025/lean/WholeReference.lean",
+          "sha256": "763942ebbefd2ea439618096ed34efccba3589194c60fda218774b869101ce4e"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0087/Fragment.lean",
+          "sha256": "bb2fd25159895c7f0af6afa0bd859d1503d9a9004831edb04b21b9611663a2e1",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "四轴各一元素，配对均可行，常规不可用但可召集，班次为[0,1]，日终、时长、各放宽额度及费用均为1，γ=1/2。参考计划分配、开启、召集均为1，其余全零，可行且值为2。原稿强制x=z=v=y=1，加班≥q+1≥1，麻醉师空闲≥加班，故η≥2−τ且η≥0，目标2+τ+2η≥4。",
+        "limits": "必要片段逐项由原稿单元素实例及自然数非负性推出，计价与原目标一致。任意实数τ、任意隐藏提升及公开观察映射均无法产生值2。取τ=2、麻醉师加班与空闲各1、η=0可达4，证明非空。无需依赖阈值接口差异。"
+      }
+    },
+    "P0092": {
+      "original_sha256": "211677733694ad236849d0742937cbe105c44dfb3ca0b6c0d92998ce7ad7a5e2",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/04_urban_rail_transit/Disrupted-Rail-Service-With-Short-Turns_TRB_2024/lean/WholeReference.lean",
+          "sha256": "52d5dd9f55f7aed776a9e81f235e40e78fa14a97423f742569baa3d6fe605078"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0092/Fragment.lean",
+          "sha256": "dd1475c609e4ca5a2a241db3b0161b243fbca7d92d230cec266dbab4da9acdf6",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "参考接受该输入，双向各两班，控制站时刻250、750，零客流、零费用，公开计划目标值0可达。零基车0末站出发400，原稿终到375。下行正常班570始发，指定车3最早400可用。车0必在同站可用集合，375<400，违反原稿FIFO，任何隐藏变量均无法补救。",
+        "limits": "固定原稿合法路线集合为对应返回及全线路径，阻断原编号10与11之间，双向运行时间5、整备0、初始返回各一班。参考轨迹按控制时刻完整展开，需求全时域为零。车辆身份及班次公开，库存任取。原稿必蕴含所用必要片段，参考允许400时并列选车3。"
+      }
+    },
+    "P0151": {
+      "original_sha256": "37464f63aa97911d7c5a9e49dac4323ff6a02714f213968ea736550fe5996268",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0151/WholeReference.lean",
+          "sha256": "d6b37d0900cb35fcde4375cac5d4577322bd41372a7dc9b9668fb32e387d8799"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0151/Fragment.lean",
+          "sha256": "9a0b780f9656b1c662048afb1572a8958a3b1a9354e49db916ccf929db1ef54b",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "单车单库单段单站，唯一编组为1，库存0，时刻1，耗时1，H=2，M=4，折返及停站时间均为0。参考模型就绪差为0，计入自身返回，库存满足1≤0+1，周期偏移1合法，无需求且目标为0。原稿禁止自身候选，出库及返回联合计数均为0，库存强制1≤0，故无任何可行提升。",
+        "limits": "原稿输入可取唯一车库、首末区段、经停及区段车站映射均为1，后继、先前、冲突及候选均为0，需求集为空，周期从0开始且长度2，其余数据满足输入域。定理前件由原稿必要约束逐项单例展开直接蕴含，且已排除任意候选记录，无须完整翻译。"
+      }
+    },
+    "P0154": {
+      "original_sha256": "46c0fd64ca64c2065279d39545542000be44141574626740e1f9c41c8dc196d6",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0154/WholeReference.lean",
+          "sha256": "46bb99e0970967600d9ab9299e49056e80f98f6bfcfbbdbcf8a55bef6b729d07"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0154/Fragment.lean",
+          "sha256": "536c7834378ca210c31ec78bc9b5d9f7a036f5009e7efda350ec3e90ed998aad",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "按原稿明列约束，μ与λ独立。见证双向(α,β)分别为(1,1)、(1,0)，ζ均为0，速度记录为(1,0,0,0,0,1)，六项最强下界为−7，实际差为1、−1，均通过，目标5。参考强制同首段顺序同步，任一发车顺序均使正向第(1,6)项要求1≥U+2≥2，故无可行计划。",
+        "limits": "离线两直通车同起点共用唯一移动段，双向检查，r=2，τ=2，H=3，M=10≥4，长度、限速、三能力及双向上下间隔均1。h=t=(0,1)，b=c=t+1，速度(0,1,0)，加制动(1,−1)，时域、阶段、边界及速度关系成立，距离½+½=1。无后段及非移动约束。μ、x仅01为1，λ仅10为1，互补、实际紧邻、度数、总边数1、双向间隔及B=(1,0)均满足。"
+      }
+    },
+    "P0158": {
+      "original_sha256": "93758335be39779ad4e4fb0a3e9b148934bb439fbeeb54c4629f3c2bd6460bb9",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/04_urban_rail_transit/Full-And-Short-Route-Rail-Timetabling_TRC_2024/lean/WholeReference.lean",
+          "sha256": "c33ba3953e0fb47abd617df9e843ede0ed083972d76ea18b3ed8931ddb22af3b"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0158/Fragment.lean",
+          "sha256": "05be0b402ece71bb62011181bff0e338e55fdb584479e24b485f6d2f16b2dfca",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "三站、双向各一班短交路[1,2]、单情景零需求、无接续、零上客，输入满足原式全部输入条件。参考方案可行，载客率惩罚4、滞留0、车底2，目标2。原式每班仅计首站，零上客及0=min(1,E)强制E=0，载客率为零，目标必为4/3，排除全部隐藏提升。",
+        "limits": "定理前提由原式必要片段直接蕴含。两方向物理站序反向、全站设车场，窗口及各项参数均可合法对应。公开发车、短交路、接续及上客记录一致。无需假设其他队列公式存在完整提升，也无需把未知结果判为失败。"
+      }
+    },
+    "P0165": {
+      "original_sha256": "8002b47ce3ebef3adff37e55f585a32aeae992d80833a6a5d376f9c7ca723436",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/07_energy_infrastructure/Resilient-Power-And-Communication-Expansion_IJOC(UTD-24)_2020/lean/WholeReference.lean",
+          "sha256": "5bf93e430f78e2cdd8d4b4ed7897f74ee6c02427f31374759acc6bbf5c5c5ca0"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0165/Fragment.lean",
+          "sha256": "89c92f69cca2f2b7f6ee9eb3f89d6c7dfd44334311f71c3d50d25223fb1f6006",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "三母线四线路，回路为0、1、2，线路3与0同向平行。前三条损坏且不可加固，3完好，均既有且无开关。原式强制cnL₀=0、cnL₃=1，loopParallel却要求0≥1。参考独立回路记录取(1,0,0)，和为1≤2，零投资方案可行，费用为0。原式任何投资及隐藏变量均无法消除矛盾。",
+        "limits": "单情景、三相齐全、唯一虚拟源，无控制点、通信边及机组。端点、回路、映射和二元输入合法。需求、阻抗、放宽额度均为零，电压上下限、热限额、费用及供电比例均为1，分配系数为0和1，四边形旋转参数为(0,1)。零潮流、零供给、平方电压1满足参考全部运营约束。必要片段由原式直接蕴含。"
+      }
+    },
+    "P0190": {
+      "original_sha256": "6c005ad17773b34ce0344101f7f3fd05158ef100a4f68e6645f2e969704c289e",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0190/WholeReference.lean",
+          "sha256": "74876922b7f5a3fb8d3dd346ac28cf80850c80f1496edc64060b8668f9724a0e"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0190/Fragment.lean",
+          "sha256": "38c10f3d732e809cc236f123bde7f816740e0dfe8b81579532d4a123c2fc6f66",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "五车道两车原道1、3，目标均为2，距离1、4。参考允许近车左移、远车保持，八相位各10，周期40，到达1、4，α均为1、β均为0，队列与延误均为0，目标值1。原式按j+a得到所需方向索引1、5，均安全且无竞争，强制两车换入车道2同一间隙，容量要求2≤1。",
+        "limits": "四个候选索引1、3、3、5均合法，各道间隙集均为{1}，κ全为1。近车索引3有远车作后车，其余候选无邻车，所需方向均无邻车。信号、车辆及标量输入合法。严格距离和索引条件排除所需方向的竞争者，故原式必然蕴含必要片段，隐藏变量无法挽救。"
+      }
+    },
+    "P0278": {
+      "original_sha256": "123a4b13d8aa03b3b94e5231441c026a74ff4dd41770907be40177f771a78d97",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/01a_freight_delivery/Dynamic-LIFO-Pickup-Delivery_TRE_2023/lean/WholeReference.lean",
+          "sha256": "dbf54e0bf65af842c68f162e73f8c3140912775b433f0201c447cb777acde66b"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0278/Fragment.lean",
+          "sha256": "aa3118b9589010f7d95bf75be6c871ad0c15f5f1ac8b2182f9622ae94e4a1075",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "共同合法输入，两厂两车一单一批。车0在1至3秒取货、13至15秒交货，车1在5至6秒作空事件访问。迟到费用3600×(15−14)/3600=1，平均里程(2+4)/2=3，目标4。参考processVisits要求每辆出动车的末次访问以交货结束，故该公开方案对任意目标值均不可达。",
+        "limits": "货量与订单总量均为1，容量15，输入各域合法。零时刻已全部释放，策略仅据历史一次承诺，h=α=0，之后无调整。取送同车各一次，工厂正确，栈载量0→1→0，空访问保持空栈。行驶、服务时长、装卸口及不重叠均满足，母单与批次均于15秒完成。原稿允许空事件序列，故具体见证确属原稿可行像。"
+      }
+    },
+    "P0353": {
+      "original_sha256": "c906896d02713ee0e145beca50fc656c22bef209f003d0af4ebfac2d8bbca976",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/05_aviation_rail_maritime_ports/Multi-Mode-Rail-Express-Planning_TRE_2023/lean/WholeReference.lean",
+          "sha256": "3674c9591bd849ade8933f0c2c52b1d6fc6d996d8318ebd49ec9a19dff61a3c7"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0353/Fragment.lean",
+          "sha256": "c8d0ae5c5e5ff4b1c1e4b1ef92c28b2b856c62a3db2bc354a18ac353e4f6317c",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "参考接受单起终点对、单预留列车、四货类、双端点的输入。每类运1，预留1节，端点处理量4≤4，车厢载量4≤4，截止检查1+1+2=4，收益20−8=12。原式在M=1时必有总货量≤服务记录总数≤车厢数≤3，排除该公开方案的全部提升及任何收益值。",
+        "limits": "四类资格均为真，原稿arr可统一取1，端点归属、兼容性、列车类型及其余数据均可忠实对应。定理前提由原式三条必要约束直接蕴含，公开货量即α；即使允许β、δ任意存在量化也无法规避。无需依赖域外坐标或目标符号差异。"
+      }
+    },
+    "P0360": {
+      "original_sha256": "345fbdfec7b8b28d4b3864438789985c545b3a4d0d5260b9cd7cdf9a1ecc981e",
+      "kind": "scoped",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/04_urban_rail_transit/Metro-Scheduling-With-Energy-Storage_TRC_2024/lean/WholeReference.lean",
+          "sha256": "5d7fdbac7b3d8bb27dec035f968a713d07f228b39bc7ad427f498ba599acd1c4"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0360/Fragment.lean",
+          "sha256": "38cce9828c0140ca1eb11408619ab34d917c679463e6e967669e9ea3610ff776",
+          "theorems": [
+            "verified"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0360/Clarification.lean",
+          "sha256": "6a910db345ae017c502888ce8ca4e566a19d97619da17d2f36cfc869b59a1359",
+          "theorems": [
+            "DefectP0360.accepted",
+            "DefectP0360.times",
+            "DefectP0360.people",
+            "DefectP0360.energy",
+            "DefectP0360.reachable",
+            "DefectP0360.officialInitial",
+            "DefectP0360.noPredecessor",
+            "DefectP0360.firstTakeDiffers"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "依原稿文字取首列前 250 时等价",
+        "conditions": "初值明确，符号索引越界",
+        "reasoning": "def_E1 在第一列引用未声明的第零列处理后储能。Lean 证明在该补全族中，允许的边界非空且各有效站初值均为 250 恰是等价条件。",
+        "limits": "原稿文字明确首列前为 250。若将该项自由化，例中目标为 32400−9u，取零得到 32400，参考只允许 30150。两种解读都保留。"
+      }
+    },
+    "P0364": {
+      "original_sha256": "7b41e5a6a331b0841121fa5265ede0df89c5d8517e8954879c7c44cddacf842d",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/03b_road_planning_vehicle_control/Cooperative-Traffic-Signal-Control_TRC_2021/lean/WholeReference.lean",
+          "sha256": "0dc5810cbb771702db4f63fb184b856fbba65dd57212b6959e8e4073dcee4bb8"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0364/Fragment.lean",
+          "sha256": "ace6f11a5f2b5b0e4d864db274f5a19f79ade8e29adc8bc8d918c54e0881c1b8",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "四节点完全有向图、两区域、单轨迹，H=T=δ=2，仅第零秒有一辆从节点0到1的车，样本概率为exp(-8)/3。参考恒取动作一，各前缀满足容量与守恒，仅第二秒末采样，目标为1/2。原式初始在途为空，故第一秒末排队为零，第二秒末由守恒至多一辆，目标至多1/4。",
+        "limits": "道路单位参数、直达最短路径、相位重编号、每区两节点及唯一邻居均合法。原式按两个时刻累计，每条边恰计一次，分母为4。初始空集合可直接编码，必要片段由原式蕴含，对全部隐藏变量及策略提升成立，故定理前件无需额外假设。"
+      }
+    },
+    "P0408": {
+      "original_sha256": "7c9a3e691cf45ae523517dc3a20a492ec4339aa4bc1e24facf1211fef44ca877",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/06_unmanned_aerial_vehicles/Locker-Drone-Delivery-Repositioning_TRB_2024/lean/WholeReference.lean",
+          "sha256": "642ab4ae7f13a77f921f90cc566685d6818b920c4c41486a4898b1c25c1f45d8"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0408/Fragment.lean",
+          "sha256": "1427c834034bcfaf335df5329494a22ad4349300855162f0b8eb7ee12569c270",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "六站一机，初始在站0，站1容量0，其余容量1。载货0→1，唯一空载1→2，距离、释放及装卸均为0，速度1。参考按此顺序在时刻0执行，期末仅站2有一机，无合格割，目标值0。原式停车上界迫使空载准备不晚于载货，故空载成为载货唯一前驱，位置约束要求2=0，矛盾。",
+        "limits": "原式必然蕴含定理前件：唯一无人机承担全部飞行，完整枚举恰含两段，准备时刻任意非负。def_attr未绑定的t在单任务下只有一种合法取值，距离索引有效。所用最大值集合非空，无须串行核验。已排除该公开计划的全部隐藏提升。"
+      }
+    },
+    "P0431": {
+      "original_sha256": "d0355bbfc5506427455a100c8bd3c3f2a22d43586cd4fa12605e8d2c11bcf2d4",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/09_healthcare/Risk-Sensitive-Clinic-Appointments_IJOC(UTD-24)_2026/lean/WholeReference.lean",
+          "sha256": "d9e07162e9f3d50542feb9d131f6a3bb40e3cb22f44f29295effe8a206184c0c"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0431/Fragment.lean",
+          "sha256": "894957c47f2fdfbab4e6538455af67eeb7a1c107ce50b86a5a062caab8073bb4",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取N=M=K=T=r₁=1，β=1/2，ρ=0，a=1，d=τ=0。公开方案为唯一类型、时刻0。原稿取η₀=-1、γ₀¹=1，目标为-2-1+2=-1。参考任意可行提升的目标为(γ₀¹-η₀)+(γ₀¹-1)≥0。两个合法时刻的原稿可达值均为全体实数，参考均为非负实数，整图不等价。",
+        "limits": "输入满足全部限制且参考接受。x₁₁=1满足二元性、行列计数，y₁=0满足整数、范围与顺序，s₁₁=0。延迟变量为空，全部延迟要求真空成立。加班记录1分别不低于1、-1及0。单情景满足信息定时，β边界不触发。标量化完整保留原稿可行提升、公开方案与目标，故保留条件由忠实表示直接蕴含。"
+      }
+    },
+    "P0445": {
+      "original_sha256": "3d5b4aacca3a9029d9b6d826d28bdfb453c535586c7a56c5e83817c81ff02ea0",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Deadline-Constrained-Dynamic-Inventory-Pricing_MS(UTD-24)_1994/lean/WholeReference.lean",
+          "sha256": "3bacd395fbfd606a3370ccc27477b223459e5cad41e7e636459a3093eca1feca"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0445/Fragment.lean",
+          "sha256": "1f8c3acd063de490167ddccdbca837f42b48f4b3ebb5720adf42d5be9d551426",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取n=t=1，λ(q)=(1+q)⁻²，Λ=[0,1]，r(μ)=√μ−μ，唯一峰值为1/4，峰值强度亦为1/4。参考策略仅在起点空历史且种子≤1/2时取强度1，其余取0。均匀种子、无销售的概率律满足全部生存恒等式，收入可积且为0。种子1/4与3/4的起点强度分别为1、0。",
+        "limits": "原稿决策是单一的时间与销售历史函数，起点历史必为空，给定需求又唯一确定强度。因此忠实表示完整公开策略的每个提升均满足定理前件，隐藏变量无法产生种子差异。参考直接观察完整策略，未按时间几乎处处取商。无需证明最优值不同。"
+      }
+    },
+    "P0448": {
+      "original_sha256": "016e029a048e470a4d4430fc5fd6aaef872f63dc20cc168c9dacf59005dcad52",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Time-Dependent-Booking-Capacity-Allocation_OR(UTD-24)_2007/lean/WholeReference.lean",
+          "sha256": "abaec186f976cdd76885cf0bf7bdfb69852294a26e2ca9d391c6674e35b4406f"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0448/Fragment.lean",
+          "sha256": "50dc5dccb7e3948b74c5b16451d60c203feeedcfb56d8dd7869b441347b83b87",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取m=n=τ=c₁=a₁₁=f₁=p₁₁=1，全部输入合法，接受与拒绝分别转至0和1，转移律一致。参考分配全拒绝、收入0可行，参考估值偏置2、出价0、价值2可行。原稿末期接受覆盖要求Val≥1，非负单位质量保证Rev≤1，c_couple按明示含义强制Val=Rev，故所有可行提升目标均为1。",
+        "limits": "逐方案等值由c_couple文字明确要求，不能仅凭双条件的恒等展开推出。分配反例已独立充分，无须指定隐藏变量或观察映射。另取需求0时，f_law对拒绝后的同一事件规定概率同时为0和1，此为独立原稿缺陷。 这里按 c_couple 的文字说明取逐方案相等。仅把双条件当作定义展开时，单独保留其他反证。"
+      }
+    },
+    "P0455": {
+      "original_sha256": "969768d2db53c954839755ec3371e820604704ebd448e8f137ac1bd1fd8fc1b6",
+      "kind": "scoped",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Supply-Contract-Pricing-And-Financial-Hedging_OR(UTD-24)_2009/lean/WholeReference.lean",
+          "sha256": "da840217da6306e8a48c39154cb1dc3f300fd749b3384562bdbfd831698fb3e6"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0455/Fragment.lean",
+          "sha256": "d3dddffc1c989e76bb5c06ee0a84a85e86c425924ee4eb61d076ed5033c80921",
+          "theorems": [
+            "verified"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0455/Market.lean",
+          "sha256": "924f2ce077e4c00ed8963254c2395e606eda076c87a35a639bd55c5b489ab4cd",
+          "theorems": [
+            "verified",
+            "min56",
+            "improvedFeasible",
+            "allImprove",
+            "noPrimalIdentity",
+            "publicImprovement",
+            "allFindings"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0455/Supply.lean",
+          "sha256": "11084da4ae0cbddea411265fce92797c8339c294f7264b63282fc7d9e90e1626",
+          "theorems": [
+            "simpleZero455",
+            "budgetFrom22",
+            "zeroFunds455",
+            "complete455",
+            "pricingAugGraph",
+            "fixedOptimal455"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0455/Joint.lean",
+          "sha256": "43c2ce479d965bbb45f1cb7506c352f8711deb834e8c1064ed13bf8c6846896e",
+          "theorems": [
+            "bestResponse455",
+            "supportsFree455",
+            "betterPayment455",
+            "joint455"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "生产商决策图等价，附加最优性断言不成立",
+        "conditions": "生产商图与附加命题分开",
+        "reasoning": "在四个等概率状态、预测为 4 和 6 的例子中，f37 要求同一个零售标量同时为 1 和 3。另按 f56 至 f60 的报价，在初始预测为 4 的事件改报 7/2，事件利润积分由 0 升至 5/16，证明原报价并非 f23 所称最优。",
+        "limits": "生产商的方案及目标投影双向等价。原报价与改进报价各有零售商最优响应。f37 和 f60 是独立断言。交易部分只用到零持仓产生零收益，未形式化一般随机积分。"
+      }
+    },
+    "P0458": {
+      "original_sha256": "11f2af886b227d3353a5d6a3b5ec0226fa13df05d8f9e5a95159677c5981e604",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/12_general_optimization_network_modeling/Budget-Constrained-Online-Probing-And-Allocation_OR(UTD-24)_2021/lean/WholeReference.lean",
+          "sha256": "6a0b2f40042840e8515051f68b2a7b04d4f00388550fa03c21792aa43a03c0d2"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0458/Fragment.lean",
+          "sha256": "de86f3fdffe9dd0c94c8bd6dda24b64ddd23cafce16f646e1f47d35545d3c2f9",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "单期单类型，收益1、3各半，预算(1,0)，到达量1，低收益路径概率1/2。参考计划立即接受，目标2、实收1、离线标杆2、接受分支松弛值1。原式f07给出均值2，支出后预算及未来计数均为零，f22、f23强制后续值0，故f30强制该公开分支值2，排除整个计划的所有提升。",
+        "limits": "取两点等概率空间、唯一公开类型即可满足原始输入及信息要求。参考全部受约束状态均已验证，资源为零时拒绝，为一时接受。汇总量及策略本身可由原式实现，但完整公开计划不可实现。f30直接蕴含定理析取前件，无须依赖f14的实收映射或更换目标。"
+      }
+    },
+    "P0460": {
+      "original_sha256": "9b7e87a20b3f9aedc8fff34316ce510b96e10e79b4fee59fcc81c46d4dba0a87",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/01a_freight_delivery/Dynamic-Less-Than-Truckload-Freight-Dispatch_TS_2023/lean/SelectedModel.lean",
+          "sha256": "ba85d0e00c51d4c7fde0182fea38ef66be67f78cf9e5d3226b385e07d0ee865b"
+        },
+        {
+          "file": "optimization_problem_sets/01a_freight_delivery/Dynamic-Less-Than-Truckload-Freight-Dispatch_TS_2023/lean/WholeReference.lean",
+          "sha256": "e5abfd539ba34daa2de2605399f66556f389509ccd267add383a2243fcf43f01"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0460/Fragment.lean",
+          "sha256": "e984b32c4e138a12db5b5a8cde6494913cd3a8e47ac421400dff912f7b8b1ad7",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "三站两日，偶日确定收到一托当日到期货且无班次，奇日异站均可直达、运力里程均为1。阈值1使该托必转交。折现率1/2，参考空策略价值为−4/3；原稿强制V₀=(V₁−1)/2、V₁=V₀/2，故V₀=−2/3。公开策略与价值联合图不等价。",
+        "limits": "首单在支持内，确定货单独立且符合共同放货日；每站两个合法选项。偶日无运力、奇日无库存，空目录项已覆盖全部物理可行动作。恰有两可达状态，旧货全清，里程有限。唯一策略必最优，故报告值等于其初态价值。原稿各必要等式直接蕴含定理前件，无隐藏量可消除差异。"
+      }
+    },
+    "P0461": {
+      "original_sha256": "f6c226e5b43a20f8442cda19757547901a15850698b9c8998eac9f34c54d0bdc",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0461/SelectedModel.lean",
+          "sha256": "290e9cc10d0fed17cf0338634505f327b3dcfe2382568f441c0411a2f479a279"
+        },
+        {
+          "file": "lean/unified/late/r20/P0461/WholeReference.lean",
+          "sha256": "6c18894642eebfbb87d262f4f0221cdf8bd4814ed26783d27da80e5ec73aa00f"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0461/Fragment.lean",
+          "sha256": "7730cecac420822951e85fdcfb2ce419ce2b94a0b2f3436479cf526d7f645b1c",
+          "theorems": [
+            "verified"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0461/Zero.lean",
+          "sha256": "4c36401f6e8eb1b8274a1a8f7444c7853ef85fe9b8df54517dcab600c14f421f",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "独立重做零备餐反例",
+        "reasoning": "取一名厨师和一辆车，空记录与单订单各占一半。备餐时间为 0，参考允许第 1 期开工，第 2 期出发并送达，目标 0。截止 3/2 仍待运，原稿计划恢复却要求在第 2 或 3 期开工。",
+        "limits": "初稿反例按备餐时长 1 建立，另以备餐时长 0 重做并通过 Lean。存在可行的首期开工、首期发运安排，不把对原式片段的核验当成完整提交验收。"
+      }
+    },
+    "P0463": {
+      "original_sha256": "09ab9c173ccd72b5047e6661eb7e0a9ff45b817aac44c7f398cba7d293299a28",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/01a_freight_delivery/Chance-Constrained-Two-Echelon-Delivery_TS_2023/lean/SelectedModel.lean",
+          "sha256": "6edd1135f39448ecbddcdb83491ffd7beb8cee9cbebc70e7db4323a537d2c382"
+        },
+        {
+          "file": "optimization_problem_sets/01a_freight_delivery/Chance-Constrained-Two-Echelon-Delivery_TS_2023/lean/WholeReference.lean",
+          "sha256": "50a523ff37f30858fa5a4d1697b8cbcf78837d5a5668f279839ed89142a443c8"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0463/Fragment.lean",
+          "sha256": "3f0db17a329c5ed9f3180981d818ed7d4ac08cc7baf78631d29ec27a5839b0bc",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "原稿独立系数取 3 的补全",
+        "reasoning": "单库单站单客户，唯一结果需求及权重均为1，容量2和1，概率水平及边费均为1。均值1、方差0，搜索首次即成功，界1、θ=2，参考共识门槛1。单配送树恰覆盖客户且成本2。原式合法独立输入取3时门槛为2，任何二元选择均不能仅选该树；加选空附属树后成本3。",
+        "limits": "独立系数3是原式允许且选择前固定的输入，不是隐藏决策。树表恰含配送树和空附属树，公开方案保留全部已选树，故计数片段必然成立，排除了该完整输入的所有提升。并未证明每种系数补全都不等价，取1时该方案可行。"
+      }
+    },
+    "P0465": {
+      "original_sha256": "8829df798530335f80bffaee714ea475dcc111ec293990ce5a8f6f62b29adbde",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Dynamic-Retail-Pricing-And-Replenishment-With-Unknown-Demand_MS(UTD-24)_2022/lean/SelectedModel.lean",
+          "sha256": "67db5c78f9e4f5646d7c324f231e906cc179d94e1dc9e3fdcdfda5c7a28a5938"
+        },
+        {
+          "file": "optimization_problem_sets/08_finance_business/Dynamic-Retail-Pricing-And-Replenishment-With-Unknown-Demand_MS(UTD-24)_2022/lean/WholeReference.lean",
+          "sha256": "44e2bb47b25c4a595e61bce790fbf50f4521ec172f1c87004cc03d10aaf2d0d7"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0465/Fragment.lean",
+          "sha256": "1994dce9e39401e07d3f5c6edfe05abcee666f7594d7ad156828bf1a36b6d440",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "首店取(T,x₁,u,b,w,k,c,h₀,ℓ)=(100,1/8,1,1/2,1/8,1/16,1/4,5/16,1)。θ=7/16，ΔG=3/8，ΔJ=69/256，均满足要求。参考平稳计划s=S=1、恒价1可行，公开值为(5/16,1001/3200)。原稿任意隐藏最优策略均有s≥9/16，前两期必进货，故I_def要求I=11/32+1/16=13/32，而r_star_closed要求I=3/8，矛盾。",
+        "limits": "必要片段由原稿直接蕴含，I_def明确覆盖n=1，无须将隐藏最优策略等同于公开计划。其余九店可按规定期数沿用参数并取x₁=0，配独立均匀扰动、不同标识及正整数种子，沿用题给假想比较。原稿未规定额外种子映射。参考接受且存在公开见证，故忠实保留这些条款的模型不可能图等价。"
+      }
+    },
+    "P0466": {
+      "original_sha256": "600198cdd6977ffc41d3a433bf18319762d5dc5c44cacb2fe21028f4026182c0",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0466/SelectedModel.lean",
+          "sha256": "b375dd9ff966284f1ac2cf8e50396577e15df35bddd38b440f7cfadc31df59f9"
+        },
+        {
+          "file": "lean/unified/late/r20/P0466/WholeReference.lean",
+          "sha256": "8ba437d12d37637041e41e6818210472b316afab2a1be825ec988f2f0d4c6422"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0466/Fragment.lean",
+          "sha256": "6740b99145bcec2affeff80efa176d070a75345bbd7862c1abb9b1cdd54120a4",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取q=λ=t=1，估值均匀于[0,1]，均值1/2，可配独立估值序列和标准泊松过程。参考参数0接受非负时间上的Π(s)=s−1，密度1，价格及延续价值均零，收入some 0。原式若后半段某时刻密度非零，则该时刻几乎必有库存，此前计时必为s，与半时刻已有跳跃的概率1−e^(−1/2)>0矛盾。故后半段密度恒零，与路径增量1/2矛盾。",
+        "limits": "定理前件由原稿逐时密度等式、零库存反馈、路径积分及逐路径库存演化直接蕴含。允许各时刻分别有概率零例外，未交换不可数量词。排除全部隐藏提升，无须假定提交收入或接受谓词。另有独立矛盾：def_pp取p=2、π=0迫使2=1。"
+      }
+    },
+    "P0468": {
+      "original_sha256": "905ec07cd5151ff295b07d23e18a38186ec1c9f0dcf94dee376892148e623f13",
+      "kind": "scoped",
+      "reference_interface": "repair9",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/12_general_optimization_network_modeling/Payoff-Learning-And-Routing-In-Skill-Based-Queues_StochSys_2026/lean/SelectedModel.lean",
+          "sha256": "93a820a51b1fcc9409f6c78dfdc2ef4e9fda177a628b4de58b72d8c84d41ab37"
+        },
+        {
+          "file": "lean/unified/restore5/repair9/P0468/JointInput.lean",
+          "sha256": "25b0dde9830deec41d3743d170d271a09e20ec9e436244ffd5e75d7b0abd9f10"
+        },
+        {
+          "file": "lean/unified/restore5/repair9/P0468/Revenue.lean",
+          "sha256": "61be919e09521b3be6c0d82a2113a83a182d95a76db24458fa45403b3738f5ad"
+        },
+        {
+          "file": "lean/unified/restore5/repair9/P0468/WholeReference.lean",
+          "sha256": "08644cf8ea660b18ecaeb453f1a5f2dac1dcb3c47b5d67538d976a5afdad9aa8"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0468/Conditional.lean",
+          "sha256": "fc66b0dea7e463664fb87a6d6e2ee9251821b0be0f329c2355155ce0d89fef7b",
+          "theorems": [
+            "verified"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0468/Clock.lean",
+          "sha256": "6cbd53d68475366b3642f1ce0e6fc3570f62fdd497ee6d75fc01594bcaea9251",
+          "theorems": [
+            "Joint468.countMass",
+            "Joint468.arrivalMoment",
+            "Joint468.emptyProb",
+            "Joint468.latest",
+            "Joint468.clock"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0468/Static.lean",
+          "sha256": "6dfe16a00df9c9a8b06343598b8e95a10c69f802d62a65c1b02454f9abb310f4",
+          "theorems": [
+            "Static468.gapFormula",
+            "Static468.optimal",
+            "Static468.unique",
+            "Static468.loads",
+            "Static468.alphaBound",
+            "Static468.tuned"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0468/Proof.lean",
+          "sha256": "154f0709692712ffeeb4cc7dec4df049f71e806289d5eaccb0ea3da75d3ae51f",
+          "theorems": [
+            "Joint468.fragmentIff",
+            "Joint468.fromPrior",
+            "Joint468.conditionalDifference"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "要求提交最优极限流量时不等价",
+        "conditions": "需明确报告要求，联合环境有前提",
+        "reasoning": "两类两服务器的联合时钟构造中，即时对角分配的参考收益为 3/8，反对角分配为 10/8 并唯一最优。若公开提交必须满足原稿最优流量条件，参考的前一个图点无法匹配。",
+        "limits": "联合概率空间的存在由配套数学构造支持。Lean 验证所列前提下的时钟与流量推论。若只将最优流量当作求解报告，不能据此否定控制器图。"
+      }
+    },
+    "P0478": {
+      "original_sha256": "85fd4b67337677a2a082d9091bfbf153041a13ddb61df70b3893bad83b970c48",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0478/WholeReference.lean",
+          "sha256": "f5eb51812176fa5be820bab2a8230ea21501a0ddc1c6351230ef8ad76e9f1ecd"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0478/Fragment.lean",
+          "sha256": "edac441510ff20def708361cce22925619ef4f9f38f8e744f419aa11da7535d9",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "参考接受该输入，零步更新成本0，贪心估时1，时段[0,5]、[7,8]费用0，仅首段启用。停用区间[2,3]取得最优值2，未覆盖比例与追加时间均为1，严格阈值不成立，报告为[(0,[(0,[2])])]。原稿两个时段均须至少4小时，加间隔共需10小时，超过上界9，任何隐藏分配均不可能。",
+        "limits": "一般参数域合法，不适用专用基准常数。可取单次更新、步长和最小间隔均1、首时刻下界及实际时刻均1/4，两模式等概率、自然转移恒等、更新为0、限值1。公开零步更新触发f35–f37，后者无条件遍历全部候选时段，f27、f34及f44必然蕴含所证必要片段。"
+      }
+    },
+    "P0484": {
+      "original_sha256": "288ea7fd92378add428a55ca8d0de4c02607ed5ca75ca12d9d18c5c5db5ac58d",
+      "kind": "inconsistency",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0484/WholeReference.lean",
+          "sha256": "4d73b4439a55c216de42ca900feb36dc31fc607439c728e26d73a0bacbeb40e3"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0484/Fragment.lean",
+          "sha256": "0c81d0932fa6079810689a4a737abc0bee8751e42573bdd83aa5e6890084bdc2",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "有限树不存在满足条件的概率分配",
+        "conditions": "原稿定义缺失",
+        "reasoning": "prob明确量化全部节点，叶节点的子节点和为空，故叶概率为0。按剩余深度归纳，所有祖先概率均为0，与μ₁=1矛盾。N=1时根即叶，直接得到0=1。Lean已证明该矛盾覆盖任意有限时域及隐藏概率选择。",
+        "limits": "两个参考实例均合法，公开序位(1,2)，基准为0，目标分别为2和1。第二例首段为0，另违反times。原稿自身输入要求已矛盾，不能据此构造合法原稿输入；末项关于任意提交模型的结论带有前提。"
+      }
+    },
+    "P0486": {
+      "original_sha256": "da6da5e218196d5d443f82f8ec190d9f84049b7be7142650a5e8ba338a2e6edb",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0486/WholeReference.lean",
+          "sha256": "38e5880f65930101c54c4d01965592fdec76cfc0747fcd536a92904adc4c4a42"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0486/Fragment.lean",
+          "sha256": "66f6587cde399caa2f6ffcb92e4816c99a581b7a630a3e88dcb0838fe3ef125d",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取T=1、C=0、Λ=4、P=2，均匀分布，日程均空，终点两罚系数均1。r(q)=2q−q²/2严格凹，p*=1、λ*=2。σ=1，两密度界及κ均取1/2，r′(3/2)=1/2，三项余量成立。独立指数等待与均匀标记的乘积律满足过程条件。两公开标价配恒报价3均参考可行，收益均为0。",
+        "limits": "原稿可取包含所有正等待、累计时间发散且标记在[0,2]内的典范轨道空间。恒等待2/3、标记0的轨道仅到达一次。第二个公开标价在2/3取3，右极限为4，任意隐藏报价均无法修复。c_cadlag明确要求每条轨道右连续，故该合法实例已足以反驳逐点公开计划图等价。 这里比较整张策略，不对零概率路径取商。"
+      }
+    },
+    "P0487": {
+      "original_sha256": "6397da7571a2ed245ec32116f46024d905c5760017780f787e820439d07e1f38",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Debt-Constrained-Dynamic-Pricing_MS(UTD-24)_2018/lean/SelectedModel.lean",
+          "sha256": "5eb360b7c81a6d759de2107eac784b3791990894c471dd07c9deb329e227cfee"
+        },
+        {
+          "file": "optimization_problem_sets/08_finance_business/Debt-Constrained-Dynamic-Pricing_MS(UTD-24)_2018/lean/WholeReference.lean",
+          "sha256": "3a90a7447ed2a492cdb10194cb3cc7108ec4dfd511cc9d591ecb787c57d0f750"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0487/Fragment.lean",
+          "sha256": "d61deffb8fcfd48d7273f65e25804e6c996d756d2c1c85311cf9efe122357b5c",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取T=Y=1，B=0，价格区间[-2,-1]，支付意愿等概率取0、1。参考接受该输入，恒报-1可测且处处可行，股东收益恒为0。全区间销售概率为1，终端G₂恒为0，故G₁(1)=sup[-2,-1]=-1，与G_t声明的非负值域矛盾。",
+        "limits": "单期独立性自动成立，尾概率满足全部要求，可取a=0、c=1，均匀分布专属公式不触发。任何忠实可行提升均须满足def_G的正库存实例及其值域，故定理前件由原稿直接蕴含，无须依赖零库存递推或并列选择。"
+      }
+    },
+    "P0491": {
+      "original_sha256": "6e5d4f67a3d18c45692c0a7c6af93e1be20f0cebb447901fedd7ddf55a3b464f",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0491/WholeReference.lean",
+          "sha256": "0d2a55ff0e4da9e16c368819747b9f572de913bd37ad771ce970f4af375b4837"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0491/Fragment.lean",
+          "sha256": "17f830c65a5f46e72aff6cd7a2906f95341640e99e96108eb03af60b2c12553e",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取库存1、分量2，折现率、价格尺度及各形状和率均为1，权重各半，指数需求风险率为1。参考接受此输入，恒零公开标价以暴露流b+t实现，正负收入部分均为零。原稿首次成交前要求状态恒定，却又要求各率增加tq(π(z₀))>0，故排除全部提升，足以否定图等价。",
+        "limits": "定理前件由原稿必要条件蕴含。Gamma先验使到达率几乎必然有限，泊松到达局部有限，成交只能发生于到达时，故存在正长度的首次成交前区间，即使永不成交亦然。此时仍有库存，反馈为有限实数，指数需求严格为正。任意隐藏变量均无法消除矛盾。"
+      }
+    },
+    "P0493": {
+      "original_sha256": "26eb0d5f6c0ed7456f097145e1caf32298f98dd6cc5c87588782d830a63f23ae",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0493/WholeReference.lean",
+          "sha256": "6bd304048298f4fefed2328fdc19abe5eeefc09294c67a7790b620d6f66bb278"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0493/Fragment.lean",
+          "sha256": "6cde6589779c81cc9b98ff9bc1ca74f8d9c1cd1c87452c14a2e7abd010656249",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "两条合法通行序列顺序不同但均包含全部五条路段。需求2，双路启用且各流1，任意守恒分流均使各段流量2、时间17/5，下层目标恒为−34。参考无建站及充电成本，公开方案可行且目标34。原式共享误差使两路逐点并列，弱比较概率各为1，份额约束要求各流2，与公开流量及守恒矛盾。",
+        "limits": "一般路网允许重复节点及纯汽油车类别。取续航正无穷、另列需求均值2、阈值3/2、m=1，零误差为退化正态，泊松变量可按要求构造。零到达成本由def_lamW规定。公开流量及启用状态固定，原式必然蕴含必要片段，任何隐藏变量均不能修复矛盾。"
+      }
+    },
+    "P0495": {
+      "original_sha256": "35c0ce15322917e4e22b8b8539b8090755a2061a3498a8cf32e1386cd06e6467",
+      "kind": "inconsistency",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0495/WholeReference.lean",
+          "sha256": "7f09d3c855c7b506196eda4d8ac7933b6e4486a9bcf676b82686ca12e8d0384c"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0495/Fragment.lean",
+          "sha256": "4b1b41c3b8266084063424bf38e9255e5f871605baef7da7ffedc7a807ce7fcc",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按 f42 明列的全称量词，条件自相矛盾",
+        "conditions": "原稿字面全称要求",
+        "reasoning": "f42明确全称量化所有正整数m和正实数ρ。取m=1、ρ=1，任意非负整数b均有F₁(1)=1，而f41要求0<η<1，故1/(1−η)>1，与f42末项直接矛盾。该矛盾独立于派车和触发状态。",
+        "limits": "参考实例的正根√(1/2)满足f43对应等式，四种约定的空事件计划均可行，值为()。但f43选取等号根不能消除f42明列的全称要求。若将末项理解为筛选ρ的条件，则属于另一种量词解释。"
+      }
+    },
+    "P0496": {
+      "original_sha256": "5350da7363c08abaefa5cebb8d7659de258ea8bcddbeffe7a9f85726badf20ea",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Dynamic-Pricing-With-Uncertain-Capacities_MS(UTD-24)_2023/lean/WholeReference.lean",
+          "sha256": "d8a10b8cfb5e2b2a66febfa10fb43c88afd880a96012bf24ea651118ba09a41a"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0496/Fragment.lean",
+          "sha256": "d02766b810a6840cb76decc4a3e04fbad9c4ef56c06a024dc027e248b34d5b48",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "α=0时参考接受双方受限型报3、不受限型报0、续期恒报0、后验为集合{3}示性函数的方案。报价3不可能成交，所有相关续期均面对确定活跃的竞争者，两期偏离收益均不超过0，四项均衡收益均为0。首期报价完全区分类型，违反全局con_nosep。",
+        "limits": "取一般模式、P=[−1,4]、容量分别1和2、A={k/11｜k=1,…,10}，联合类型仅(u,u)概率为1。零先验类型仍有明确策略，完全区分禁令未限定正先验，故第一析取前提成立。任何隐藏提升均无法保留该公开首期方案，标量目标与四维收益的差异不影响排除。"
+      }
+    },
+    "P0497": {
+      "original_sha256": "b4812d411d75632146c5fc06204c246fc3466ba82cd0db1f108134f8cc10e8cb",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0497/WholeReference.lean",
+          "sha256": "179f45bc3e438d5f6099c98fa315e42131fd0f775e2d5c2c7830f9e828ea54af"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0497/Fragment.lean",
+          "sha256": "a2faf20492d0d944d3494d166106dbd52ad4078020ff03372f3c45fd826e75b6",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "一般输入域内合法反例。单车单期，容量与初始空间均为1，唯一日程为空，确定需求为1，误差恒零。参考空路线可行，库存由1降至0，满溢概率为0、1，三项费用为0、2、0。原式日程强制v=0，初始概率为0，故同一σ(1;0,1)必须同时等于0和1，任何隐藏变量均无法消除矛盾。",
+        "limits": "定理前件由def_v、def_p0及def_sg0直接蕴含，根按数值索引，相等空间不能拆分。工作量界可取0、1，期外起点取车场3，其余数据满足原输入要求。仅依赖参考接受谓词即可排除全图等价。反例属于一般域，未证明指定两天必访子域也存在该冲突。"
+      }
+    },
+    "P0498": {
+      "original_sha256": "fc983324f109847e58abd0f9a4dcc1b99183314b15881795af35254752b5eec5",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "repair9",
+      "refs": [
+        {
+          "file": "lean/unified/restore5/repair9/P0498/GeneralInput.lean",
+          "sha256": "f696e721eb758ca107a47d22f0f12f60424153b663441360a249da68ba344990"
+        },
+        {
+          "file": "lean/unified/restore5/repair9/P0498/WholeReference.lean",
+          "sha256": "3a44a6a45f934d2aada5ce8f7dd437264205ff9dad2007cb6d5ccb923215a30d"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0498/Fragment.lean",
+          "sha256": "e0d086ae33a4d6433ef20c332f7d33c110bae9c318f368401c293aefc2014c7d",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取一般分支T=5、T₀=2、d=D∞=1、零特征及零真参数，采用独立均匀探索和独立高斯扰动。参考完整可行报价为(U₁,U₂,1,1,1)，B=5/2，期望遗憾=1/2。原稿条件均值恒为1/2，该方案期望收入和最优收入均为2。定理的必要收入下界3/2已足以排除参考图点，且优化方向相反。",
+        "limits": "取独立公平伯努利需求，s=1/2，满足中心化、独立及次高斯界。以公平币为基测度时h=ln2使任意指数下似然归一。零特征使树与报价均与记录无关，隐私均为(0,0)，拟合严格凸且缓存保持正值。确定性后续报价属于允许策略，条件均值推出测试函数等式，故收入前提成立。固定点质量种子例单独不合法。"
+      }
+    },
+    "P0502": {
+      "original_sha256": "28b1ca9f1de675b2d2a0c099822ed8eec95e15c7ae45fbfe64b279a778526109",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0502/Bellman.lean",
+          "sha256": "520bad24df45bede45e4dd76a5a0d7a0f090c5d958b32e800195cc61bf832040"
+        },
+        {
+          "file": "lean/unified/late/r20/P0502/WholeReference.lean",
+          "sha256": "7acf4dc3fccb37a6dcb28b7b493437a7f3cf4725a5a35f43882449ba5bc93052"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0502/Fragment.lean",
+          "sha256": "ef08889ee4d74b99ce8284e2aa76f9833ef47229a8f20c994a9d9047e308feaf",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取N=M=Δ=E=1，L=2，其余非负参数、η及初态为零。H=1，S=2，V=v=f=1，车距为零。参考策略仅在时刻1派车，全程合格，总值为some 0。时刻0不派使时刻1四块状态全部复零，原稿同一反馈函数必给出相同指派，与公开策略先零后一矛盾。",
+        "limits": "零扰动独立且服从退化高斯分布，经过概率取半圈内1−d、外部零，剩余密度取2(1−r)，均满足原式，均衡载客量为零。必要片段由首次正执行的递推、记账及无时间参数的反馈直接蕴含，允许任意私有提升。仅凭公开指派已排除整图等价，无须确定原稿目标值。"
+      }
+    },
+    "P0503": {
+      "original_sha256": "1d6c6017e7f688359da3479414f513f6500b1c245fe4dcc9824c42df9f7b2a66",
+      "kind": "scoped",
+      "reference_interface": "repair9",
+      "refs": [
+        {
+          "file": "lean/unified/restore5/repair9/P0503/Continuous.lean",
+          "sha256": "c6476428c0ad420c79e0690c85795ec7926cbcee08ea76f13a12e8acec85a1b1"
+        },
+        {
+          "file": "lean/unified/restore5/repair9/P0503/WholeReference.lean",
+          "sha256": "0ac4501c26f47dc7df23aad359efe842ca7dd2b60bd21eb7c0323e4730552ef2"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0503/Fragment.lean",
+          "sha256": "0e43216a915b944752cd24d65408c50ff8bb00da0b60dd3527709f31aeba28b3",
+          "theorems": [
+            "verified"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0503/Discrete.lean",
+          "sha256": "8e739dab8d36058b4e5000856c6f1723a8110b3c6253b8bbfbdf07ecd11cf63b",
+          "theorems": [
+            "verified"
+          ]
+        },
+        {
+          "file": "lean/unified/partial51/P0503/Positive.lean",
+          "sha256": "124cd79a250a7a7390d4de000ec37d0e782ab4097a10bcc0f67e13092c659b59",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "分层递推的最优值一致，通用网络未覆盖",
+        "conditions": "题面分层任务与通用连续接口分开",
+        "reasoning": "公开分层模型每段至少 2 分钟，部分边界坐标在可达状态之外。按边界原式可唯一延拓。最多 2L 项扰动之和不超过 1/4 分钟，故截止时间 D+1/2 对应标称累计时间不超过 D。",
+        "limits": "两种路径口径均已复验。按原稿强制边界选二时全动作图一致。若允许任一并列最优动作，则仅非平凡状态图等价。参考单段网络不在原稿 6 至 89 段范围内。"
+      }
+    },
+    "P0505": {
+      "original_sha256": "07e61fea3feaf4503f125e5ba9f59f48f9dc1c664a27e2bc89f122a7192386c5",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "repair9",
+      "refs": [
+        {
+          "file": "lean/unified/restore5/repair9/P0505/FiniteReference.lean",
+          "sha256": "685089d7e1f16c489102ee84e3a48cd71b013cf30159a2f32bc89e514d840a0a"
+        },
+        {
+          "file": "lean/unified/restore5/repair9/P0505/Workload.lean",
+          "sha256": "6124498357c527eb0d0a4b645c172aa57ce7c4f8b73ce0c57a13d39c9bb43dc2"
+        },
+        {
+          "file": "lean/unified/restore5/repair9/P0505/WholeReference.lean",
+          "sha256": "3e3a084aec698c3d28163ef11036e98712ba294fb7887c4173c56e81fe0a4224"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0505/Fragment.lean",
+          "sha256": "4c77954d8726a286541f7552a17ec069fb6c7ea456f9eee3f6234e428d56c894",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取六流独立公平二点乘积律，间隔为1/2、3/2，均值1、方差1/4、八阶矩3281/256。α均为2，β均为1/2，负荷1，两个端点均为P型，漂移0、扩散方差1/4。参考模型在给定rules505下接受全闲置序列，规模N的成本介于e⁻⁴√N与4√N之间，故公开目标为正无穷。",
+        "limits": "十族可复制该输入，辅助序列取常量，实际速率取一阶速率乘N，登记规模取1。f42由公开累计分配唯一确定成本，f60明确约束所给决策序列收敛至有限实数，任何隐藏变量均无法补救。仅需对此输入应用必要条件。参考策略谓词允许闲置，无须原稿也允许。 乘积概率律及附加业务条件的对应见书面复核，形式定理保留环境参数。"
+      }
+    },
+    "P0507": {
+      "original_sha256": "ace3644d0bf1001395eb735bcdb60f1a8c987600697032bc94a9b0d0a2e32225",
+      "kind": "inconsistency",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0507/Diffusion.lean",
+          "sha256": "f02f86966cc0af03364596709fb5579f080b37932fb937ce749382ac29f3b0ea"
+        },
+        {
+          "file": "lean/unified/late/r20/P0507/WholeReference.lean",
+          "sha256": "afca76e06f80eb61e79a73b009fe165c710e8fe17295e0c059395c0f42a78718"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0507/Fragment.lean",
+          "sha256": "210145e272cc52f536869f9c1782e170d9c97041a05ce1c7774bc25839ccff7b",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "单类情形与份额定义冲突",
+        "conditions": "单类输入",
+        "reasoning": "原稿明确允许m=1，但任意正λ₁、μ₁都使R=λ₁/μ₁、z₁=1，违反z的声明域(0,1)；仅份额和为1也已导致矛盾。见证中N=1、θ=0、λ₁=μ₁=2，参考到达率为2，策略min(1,q)全状态可行，初始人数2的折现成本确为11/4。",
+        "limits": "矛盾发生于原稿自身的派生量声明，先于任何调度决策，任何隐藏变量均无法消除。Lean准确证明单类片段无解及参考成本，但不存在满足原稿全部声明的单类实例。"
+      }
+    },
+    "P0508": {
+      "original_sha256": "98ba3f9c079f04974fa6c8812fb583e5dc43a636fb5ee9188cbf4d87cd57bf1b",
+      "kind": "inconsistency",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Incentive-Contracts-For-Adverse-Event-Prevention_OR(UTD-24)_2023/lean/WholeReference.lean",
+          "sha256": "cf22124d98b49842addf2f272019e06d6767e41e89bfec7f4a590b20da5e04a6"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0508/Fragment.lean",
+          "sha256": "a658ec47f1d2c8ecc2856b4610964ae2cbe3f519c5c05062a6f7352850f2c3f6",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "合法单人实例与承诺集合要求冲突",
+        "conditions": "原稿输入内",
+        "reasoning": "取(n,ρ,Rp,Ra,C,b,λ̄,Δλ,w̄)=(1,1,2,1,1,0,1,1,1)，λ=β=0。恒取X=W=1、I=l=H=0，事后承诺为1，漂移及跳变均为零，任意偏离效用均为1，利润为2。F24、F27推出1∈𝒰，直接违反F38。",
+        "limits": "参考接受该输入且公开计划确实可行。Lean证明保留所列片段必排除全部合同，但片段省略了F24的充分性，完整原稿自身矛盾。独立核验F33、F37，唯一检验方向下漂移要求w≥1，取w=1、H=0可行，迭代从0变为1并保持，亦推出𝒰={1}。"
+      }
+    },
+    "P0510": {
+      "original_sha256": "ae2ec9dd7d0df23ad3213f82f25243e99a0c43065bf5a2b958f12df93666b399",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Dynamic-Screening-Contracts-With-Hidden-Effort_MS(UTD-24)_2013/lean/WholeReference.lean",
+          "sha256": "34eadc4d24196d5c86ce117228b4ac1ae4e2a600b7f64c78d534226f4794a9c6"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0510/Fragment.lean",
+          "sha256": "c5d1d264582bf424553c43cee85bd3ccbf2ea2eaa5e9efad6ee52ea585d5f6c2",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取r=2，σ=1，θ_g=2，θ_b=R=c_M=a_M=κ=1，两类各半，平方根效用。双合同恒薪1、零努力，参考效用分别为2和1，任何偏离均不能改善，利润为−1。原式取t=τ=0即得w_b=2w_b，与w_b≥1矛盾，排除该公开计划全部提升。",
+        "limits": "抽象单点空间本身不承载布朗运动。一般概率空间上的常数期望与零时刻关系见证明和复核。未在 Lean 内实现完整随机过程。"
+      }
+    },
+    "P0511": {
+      "original_sha256": "cea5cc0c3f97e9ad282807e6e19cde60750ac8d954497efd68dbcef828f25fd9",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Machine-Maintenance-And-Repair-Incentive-Contracts_OR(UTD-24)_2021/lean/WholeReference.lean",
+          "sha256": "49c6b2bad6695e2448cbbf73d6aecb9226c098e6f22518e291111702a94cdf84"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0511/Fragment.lean",
+          "sha256": "4bcf6b0112b9a4a05ef023d1aa329e4fcc0c6ab0e15daa1ca896840b5ef52a20",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取r=1、R=4、两成本均为1、故障和恢复速率均为慢1快2。两初态立即停止，L恒为1，q恒为0。参考中任意策略收益均为1，剩余支付为0，延续价值分别为2、1，运行初态利润为1。原式却强制τ=0、W₀=0及W₀=u=1，矛盾。",
+        "limits": "必要片段由立即停止、初始支付计入收益及终止端点等式直接推出。可在完整历史空间将支付和解约概率常值延拓，任取合法起始前状态，停止前无正时长或跳变。隐藏变量无法消除矛盾，任何目标值均不能恢复该公开合同。"
+      }
+    },
+    "P0512": {
+      "original_sha256": "1f5e7779b4047d820cbda3ef241463ff459b50a6acbdee9fd98ec7a6ffb963df",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Performance-Suspension-And-Restart-Contracts_MS(UTD-24)_2024/lean/WholeReference.lean",
+          "sha256": "2423c47ef46a64f080367b6279e351576c6e2e568de0bd1828152fcbf63cd5e5"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0512/Fragment.lean",
+          "sha256": "748e9b8e77d0b9277741dd55f11d638859a334800efdf3ff9784f242158f5383",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "参考计划确实可行，成功贴现因子均值为1/2，利润为(3−1)/2−1/2=1/2。原稿在单独到达时同时要求ΔW=H及ΔW=H−ΔL，故必有ΔL=0，排除成功支付1的所有隐藏提升。承诺积分等式由有理时刻及右连续性可同时成立，故能在随机成功时刻取跳跃。",
+        "limits": "Lean 脚本取基础率 0，仅覆盖遵约成功路径。正基础率及额外合同的扩展见书面复核，未在 Lean 内构造全部偏离过程。"
+      }
+    },
+    "P0514": {
+      "original_sha256": "107f4ac3078cc168c712e686d49c0a33fa4ae2b106d824271993dc9cda551e4a",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "repair9",
+      "refs": [
+        {
+          "file": "lean/unified/restore5/repair9/P0514/WholeReference.lean",
+          "sha256": "3795a5b932eeb5307471277214c0a460d4f16ce81e137a68aedda881f5cd4f09"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0514/Fragment.lean",
+          "sha256": "75f1130f5736ae425724b7a989e63693bde13266cd27302869e98513b091bfa4",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "完整规则，包括零概率历史",
+        "reasoning": "一店两期，店存2、仓存1，需求独立均匀于[1,2]，密度上下界均为1，缺货与持有费均为1，运输及处置费为0。首期发货0，需求3/2生成次期店存1/2、仓余1的合法历史，参考规则此时发货−1/2，其余几乎处处发货0。两期预期费用分别为1/2和1，参考图包含该计划及成本3/2。",
+        "limits": "原式明确要求每期规则在整个可能观测历史空间取非负值，该历史由支撑内部需求实际生成。参考直接观察完整发货函数，未按几乎处处相等取商，故任何忠实提升均满足定理前件。零概率例外不能消除逐点值域矛盾，无需验证额外实验公式或最优性。"
+      }
+    },
+    "P0516": {
+      "original_sha256": "210deb476eeba0c54c3670f0eb779f6fbd6eeef65f6d497938ff37831fa9dae4",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "r20",
+      "refs": [
+        {
+          "file": "lean/unified/late/r20/P0516/SignedIntegral.lean",
+          "sha256": "3145e4ba947e9ff4ecfa5fba3bb24be8c0a5ca6cb7ab33a780adaf38240a261d"
+        },
+        {
+          "file": "lean/unified/late/r20/P0516/WholeReference.lean",
+          "sha256": "1d56d198e4b6daddef4aaa4981e7d94a68be7f7a3562dfa3a18b71fb217b0666"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0516/Fragment.lean",
+          "sha256": "ebfda58e2e7827d06fc9d8eb9bca6b688a018f2b83516fb56521f5f7b56549ca",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取两期独立均匀扰动于[-3/2,3/2]，λ=4-p，售价区间[1,3]，初存0，b=h=1。公开方案恒价3、目标10和11，参考逐期可行，累计利润为-13+4ε₁+4ε₂，期望-13。首期销量以1/6概率为负，原稿记录却强制非负。首期行动和扰动边缘律均由原稿固定，故任何隐藏提升皆不可能，联合图不等价。",
+        "limits": "分层种子取独立均匀分布即得连续见证。两环境可取θ=0和1/18，Λ=K=1，κ=1/4，库存上界5。两者G′=4-2p-E[(ε-z_p)⁺]，在1处正、在[2,3]负，故基准价在(1,2)，基准需求恒正，库存严格介于0和5且可维持。两点近似无需冒充连续输入。"
+      }
+    },
+    "P0518": {
+      "original_sha256": "d84e56ad54d5b87e025169e539af933e29b7c0b389cadb8b90275234788dbcf0",
+      "kind": "inconsistency",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/08_finance_business/Context-Based-Pricing-With-Online-Clustering_POM(UTD-24)_2022/lean/WholeReference.lean",
+          "sha256": "8b00f489270846837099ba98da7655c7c3af92f775ad662397e64c407c7c046f"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0518/Fragment.lean",
+          "sha256": "c4dbbc188a4fdda11b9897f8e78b52b4231f2758cf7e7913223164d9bddbd730",
+          "theorems": [
+            "noLink",
+            "noTotalEncoding",
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "不存在满足条件的原稿输入",
+        "conditions": "输入域为空",
+        "reasoning": "μ 在整个实轴取值于 [0,1]，却要求其导数在整个实轴有统一正下界 l。中值定理给出 μ(2/l)−μ(0)≥2，与值域矛盾。参考模型另有可达方案。",
+        "limits": "评分只检查参考输入条件。不能将原稿输入为空直接填成评分器的图不等价。"
+      }
+    },
+    "P0526": {
+      "original_sha256": "ba03e4fd11f0c35c9997f05993066eb76509a3900d985347d619d8045f7e997f",
+      "kind": "inconsistency",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/10_emergency_response/Dynamic-Ambulance-Redeployment_IJOC(UTD-24)_2010/lean/WholeReference.lean",
+          "sha256": "91a5a9ec710f4224f7d8141dc97b7c21b9c253744a96c1dfe43b0bce41e8ab1a"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0526/Fragment.lean",
+          "sha256": "52c16ca849c904a4abc1e063b396c3f3a803fbd2fc6432eebe712e85e4a1301c",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "混合运送情形的两条归一化要求冲突",
+        "conditions": "原题允许，原稿归一化排除",
+        "reasoning": "同一条件下运送与不运送均可能时，两式对同一h分别要求Σh=1和q₀+Σh=1，强制q₀=0，与q₀>0矛盾。取唯一医院、q₀=1/2，则第二式左边为3/2。参考首步响应时间3−1=2>1，起点为T=1，折扣后为1/2，后续项全零。",
+        "limits": "参考接受该输入，公开策略可行。但混合运送律违反原稿自身输入公式。Lean的模型量化结论另以每个可行提升均满足指定分支律为前提，参考接口没有直接规定隐藏运送概率与该分支的对应。"
+      }
+    },
+    "P0537": {
+      "original_sha256": "8204adef317899a053aee9bd6059979b7eaa6f54e40e7361c1cfa1cb7e4a13d4",
+      "kind": "counterexample-under-mapping",
+      "reference_interface": "default",
+      "refs": [
+        {
+          "file": "optimization_problem_sets/12_general_optimization_network_modeling/Parallel-Bayesian-Global-Optimization_OR(UTD-24)_2020/lean/WholeReference.lean",
+          "sha256": "fe4dfad4d96c40694ac5476eecb9410db93be398738256338b00123cf442aa60"
+        }
+      ],
+      "proofs": [
+        {
+          "file": "lean/unified/partial51/P0537/Fragment.lean",
+          "sha256": "c936466b1e02ed54d8e486b5d849b008a8d916abb483bc89b00ae3aafd2cc1f6",
+          "theorems": [
+            "verified"
+          ]
+        }
+      ],
+      "review": {
+        "conclusion": "按原式及所列映射，不等价",
+        "conditions": "见该题输入与映射条件",
+        "reasoning": "取d=1、A={0}、n=0、N=q=1、μ=0、k=1。令F(0)=Z，Z服从标准正态，取实现Z=1。任意有限元组的核二次型为(Σcᵢ)²≥0。参考接受且公开点(0,1)可达。原稿任意可行策略逐样本只能推荐0，故V=E[Z]=0，排除全部值为1的提升，联合图不等价。",
+        "limits": "定理前提由高斯先验的可积一阶矩、可行推荐及明确的先验期望目标蕴含。空历史使条件与先验一致；投影恒为0，真实最小值存在。取H={(0)}，可首轮查询0后停止并恒推荐0，或立即停止。无须使用EI，隐藏策略及观察映射均无法改变风险。"
+      }
+    }
+  }
+}

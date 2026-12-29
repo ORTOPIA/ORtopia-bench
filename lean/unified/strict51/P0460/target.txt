@@ -1,0 +1,3 @@
+∀ m : FreightModel460,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model freightP460)
+      (freightCandidate460 m)

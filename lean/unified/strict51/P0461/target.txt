@@ -1,0 +1,3 @@
+∀ m : Residual461,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model par461)
+      (yourCandidate m)

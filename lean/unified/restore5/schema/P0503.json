@@ -1,0 +1,313 @@
+{
+  "problem": "P0503",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "TransitContinuous.Station.site": {
+      "owner": "TransitContinuous.Station",
+      "name": "site",
+      "type": "S",
+      "aliases": [
+        "车站（TransitContinuous.Station.site）",
+        "字段（TransitContinuous.Station.site）",
+        "site"
+      ],
+      "parent": false,
+      "meaning": "车站（TransitContinuous.Station.site）"
+    },
+    "TransitContinuous.Station.pending": {
+      "owner": "TransitContinuous.Station",
+      "name": "pending",
+      "type": "Finset I",
+      "aliases": [
+        "未到站的候选线路（TransitContinuous.Station.pending）",
+        "待处理（TransitContinuous.Station.pending）",
+        "pending"
+      ],
+      "parent": false,
+      "meaning": "未到站的候选线路（TransitContinuous.Station.pending）"
+    },
+    "TransitContinuous.Arrival.station": {
+      "owner": "TransitContinuous.Arrival",
+      "name": "station",
+      "type": "Station S I",
+      "aliases": [
+        "到站状态（TransitContinuous.Arrival.station）",
+        "字段（TransitContinuous.Arrival.station）",
+        "station"
+      ],
+      "parent": false,
+      "meaning": "到站状态（TransitContinuous.Arrival.station）"
+    },
+    "TransitContinuous.Arrival.line": {
+      "owner": "TransitContinuous.Arrival",
+      "name": "line",
+      "type": "I",
+      "aliases": [
+        "当前线路（TransitContinuous.Arrival.line）",
+        "字段（TransitContinuous.Arrival.line）",
+        "line"
+      ],
+      "parent": false,
+      "meaning": "当前线路（TransitContinuous.Arrival.line）"
+    },
+    "TransitContinuous.Input.origin": {
+      "owner": "TransitContinuous.Input",
+      "name": "origin",
+      "type": "Station S I",
+      "aliases": [
+        "起点（TransitContinuous.Input.origin）",
+        "origin"
+      ],
+      "parent": false,
+      "meaning": "起点（TransitContinuous.Input.origin）"
+    },
+    "TransitContinuous.Input.destination": {
+      "owner": "TransitContinuous.Input",
+      "name": "destination",
+      "type": "Station S I",
+      "aliases": [
+        "目的地（TransitContinuous.Input.destination）",
+        "destination"
+      ],
+      "parent": false,
+      "meaning": "目的地（TransitContinuous.Input.destination）"
+    },
+    "TransitContinuous.Input.deadline": {
+      "owner": "TransitContinuous.Input",
+      "name": "deadline",
+      "type": "ℝ",
+      "aliases": [
+        "准点截止时间（TransitContinuous.Input.deadline）",
+        "字段（TransitContinuous.Input.deadline）",
+        "deadline"
+      ],
+      "parent": false,
+      "meaning": "准点截止时间（TransitContinuous.Input.deadline）"
+    },
+    "TransitContinuous.Input.waitDensity": {
+      "owner": "TransitContinuous.Input",
+      "name": "waitDensity",
+      "type": "S → I → ℝ → ℝ",
+      "aliases": [
+        "连续候车时间密度（TransitContinuous.Input.waitDensity）",
+        "字段（TransitContinuous.Input.waitDensity）",
+        "waitDensity",
+        "wait density"
+      ],
+      "parent": false,
+      "meaning": "连续候车时间密度（TransitContinuous.Input.waitDensity）"
+    },
+    "TransitContinuous.Input.rideDensity": {
+      "owner": "TransitContinuous.Input",
+      "name": "rideDensity",
+      "type": "S → I → ℝ → ℝ",
+      "aliases": [
+        "连续乘车时间密度（TransitContinuous.Input.rideDensity）",
+        "字段（TransitContinuous.Input.rideDensity）",
+        "rideDensity",
+        "ride density"
+      ],
+      "parent": false,
+      "meaning": "连续乘车时间密度（TransitContinuous.Input.rideDensity）"
+    },
+    "TransitContinuous.Input.successor": {
+      "owner": "TransitContinuous.Input",
+      "name": "successor",
+      "type": "S → I → Arrival S I",
+      "aliases": [
+        "乘车到达的后继节点（TransitContinuous.Input.successor）",
+        "字段（TransitContinuous.Input.successor）",
+        "successor"
+      ],
+      "parent": false,
+      "meaning": "乘车到达的后继节点（TransitContinuous.Input.successor）"
+    },
+    "TransitContinuous.Input.available": {
+      "owner": "TransitContinuous.Input",
+      "name": "available",
+      "type": "Arrival S I → Act → Prop",
+      "aliases": [
+        "可选的即时连接（TransitContinuous.Input.available）",
+        "可用（TransitContinuous.Input.available）",
+        "available"
+      ],
+      "parent": false,
+      "meaning": "可选的即时连接（TransitContinuous.Input.available）"
+    },
+    "TransitContinuous.Observation.atArrival": {
+      "owner": "TransitContinuous.Observation",
+      "name": "atArrival",
+      "type": "Arrival S I",
+      "aliases": [
+        "当前到站记录（TransitContinuous.Observation.atArrival）",
+        "字段（TransitContinuous.Observation.atArrival）",
+        "atArrival",
+        "at arrival"
+      ],
+      "parent": false,
+      "meaning": "当前到站记录（TransitContinuous.Observation.atArrival）"
+    },
+    "TransitContinuous.Observation.remaining": {
+      "owner": "TransitContinuous.Observation",
+      "name": "remaining",
+      "type": "ℝ",
+      "aliases": [
+        "剩余时间（TransitContinuous.Observation.remaining）",
+        "字段（TransitContinuous.Observation.remaining）",
+        "remaining"
+      ],
+      "parent": false,
+      "meaning": "剩余时间（TransitContinuous.Observation.remaining）"
+    },
+    "TransitContinuous.Observation.elapsed": {
+      "owner": "TransitContinuous.Observation",
+      "name": "elapsed",
+      "type": "ℝ",
+      "aliases": [
+        "本站已等待时间（TransitContinuous.Observation.elapsed）",
+        "字段（TransitContinuous.Observation.elapsed）",
+        "elapsed"
+      ],
+      "parent": false,
+      "meaning": "本站已等待时间（TransitContinuous.Observation.elapsed）"
+    },
+    "WholeReference.Parameter.Site": {
+      "owner": "WholeReference.Parameter",
+      "name": "Site",
+      "type": "Type",
+      "aliases": [
+        "站点类型（WholeReference.Parameter.Site）",
+        "字段（WholeReference.Parameter.Site）",
+        "Site",
+        "site"
+      ],
+      "parent": false,
+      "meaning": "站点类型（WholeReference.Parameter.Site）"
+    },
+    "WholeReference.Parameter.Line": {
+      "owner": "WholeReference.Parameter",
+      "name": "Line",
+      "type": "Type",
+      "aliases": [
+        "线路类型（WholeReference.Parameter.Line）",
+        "字段（WholeReference.Parameter.Line）",
+        "Line",
+        "line"
+      ],
+      "parent": false,
+      "meaning": "线路类型（WholeReference.Parameter.Line）"
+    },
+    "WholeReference.Plan.choose": {
+      "owner": "WholeReference.Plan",
+      "name": "choose",
+      "type": "TransitContinuous.History p.Site p.Line → TransitContinuous.Observation p.Site p.Line → TransitContinuous.Act",
+      "aliases": [
+        "基于观察历史的动作（WholeReference.Plan.choose）",
+        "字段（WholeReference.Plan.choose）",
+        "choose"
+      ],
+      "parent": false,
+      "meaning": "基于观察历史的动作（WholeReference.Plan.choose）"
+    }
+  },
+  "structures": {
+    "TransitContinuous.Station": {
+      "signature": "(S I : Type) where",
+      "members": [
+        "TransitContinuous.Station.site",
+        "TransitContinuous.Station.pending"
+      ]
+    },
+    "TransitContinuous.Arrival": {
+      "signature": "(S I : Type) where",
+      "members": [
+        "TransitContinuous.Arrival.station",
+        "TransitContinuous.Arrival.line"
+      ]
+    },
+    "TransitContinuous.Input": {
+      "signature": "(S I : Type) where",
+      "members": [
+        "TransitContinuous.Input.origin",
+        "TransitContinuous.Input.destination",
+        "TransitContinuous.Input.deadline",
+        "TransitContinuous.Input.waitDensity",
+        "TransitContinuous.Input.rideDensity",
+        "TransitContinuous.Input.successor",
+        "TransitContinuous.Input.available"
+      ]
+    },
+    "TransitContinuous.Observation": {
+      "signature": "(S I : Type) where",
+      "members": [
+        "TransitContinuous.Observation.atArrival",
+        "TransitContinuous.Observation.remaining",
+        "TransitContinuous.Observation.elapsed"
+      ]
+    },
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.Site",
+        "WholeReference.Parameter.Line"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.choose"
+      ]
+    }
+  },
+  "variants": {
+    "TransitContinuous.Act": {
+      "signature": "| board | alight | wait deriving DecidableEq",
+      "members": [
+        "TransitContinuous.Act.board",
+        "TransitContinuous.Act.alight",
+        "TransitContinuous.Act.wait"
+      ]
+    }
+  },
+  "constructors": {
+    "TransitContinuous.Act.board": {
+      "type": "TransitContinuous.Act",
+      "signature": ""
+    },
+    "TransitContinuous.Act.alight": {
+      "type": "TransitContinuous.Act",
+      "signature": ""
+    },
+    "TransitContinuous.Act.wait": {
+      "type": "TransitContinuous.Act",
+      "signature": ""
+    }
+  },
+  "type_notation": {
+    "TransitContinuous.History": "(S I : Type) := List (Observation S I × Act)",
+    "WholeReference.Input": "(p : Parameter) := TransitContinuous.Input p.Site p.Line",
+    "WholeReference.Value": "(_ : Parameter) := ℝ"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.choose"
+    ]
+  },
+  "reference_modules": {
+    "Continuous.lean": "c6476428c0ad420c79e0690c85795ec7926cbcee08ea76f13a12e8acec85a1b1",
+    "WholeReference.lean": "0ac4501c26f47dc7df23aad359efe842ca7dd2b60bd21eb7c0323e4730552ef2"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

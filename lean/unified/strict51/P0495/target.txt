@@ -1,0 +1,3 @@
+∀ literal : Bool, ∀ m : P495Residual,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p495Parameter)
+      (p495Candidate literal m)

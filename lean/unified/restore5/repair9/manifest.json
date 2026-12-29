@@ -1,0 +1,341 @@
+{
+  "base_zip_sha256": "2b397721b1725a2f78147de4de370812590a59bc610d573844d95785ed37ed3e",
+  "problems": [
+    "P0468",
+    "P0488",
+    "P0498",
+    "P0503",
+    "P0504",
+    "P0505",
+    "P0514",
+    "P0522",
+    "P0528"
+  ],
+  "routes": {
+    "P0468": {
+      "sources": [
+        {
+          "file": "SelectedModel.lean",
+          "sha256": "93a820a51b1fcc9409f6c78dfdc2ef4e9fda177a628b4de58b72d8c84d41ab37"
+        },
+        {
+          "file": "JointInput.lean",
+          "sha256": "25b0dde9830deec41d3743d170d271a09e20ec9e436244ffd5e75d7b0abd9f10"
+        },
+        {
+          "file": "Revenue.lean",
+          "sha256": "61be919e09521b3be6c0d82a2113a83a182d95a76db24458fa45403b3738f5ad"
+        },
+        {
+          "file": "WholeReference.lean",
+          "sha256": "08644cf8ea660b18ecaeb453f1a5f2dac1dcb3c47b5d67538d976a5afdad9aa8"
+        }
+      ],
+      "tests": [
+        {
+          "file": "IntegrationTest.lean",
+          "sha256": "e564811c64ded891e688bfc327c8e7528cc59f66e1445931445b8fd38ca11495"
+        },
+        {
+          "file": "RevenueTest.lean",
+          "sha256": "e10ac2c6a2042db663427e8534d6bd418eb49d71f1b535e3d980d89d200bbe17"
+        },
+        {
+          "file": "Test.lean",
+          "sha256": "ced5aaa876d1243efafe5588fd7347f18093359266f634edcb956f42d58035ce"
+        }
+      ]
+    },
+    "P0488": {
+      "sources": [
+        {
+          "file": "WholeReference.lean",
+          "sha256": "73dbfd6750e8e072f366c9bd69bd209cc7ce546052748c92995053055c835aa8"
+        }
+      ],
+      "tests": [
+        {
+          "file": "IntegrationTest.lean",
+          "sha256": "38b1f63793de79d654fe3529819218e6a256d384c93d867de77f052610adfd86"
+        },
+        {
+          "file": "Test.lean",
+          "sha256": "b99c0dee9afc01cadab1a8858e6ed3665e4a7d37e2b39fe12eff16f2bbab40d6"
+        }
+      ]
+    },
+    "P0498": {
+      "sources": [
+        {
+          "file": "GeneralInput.lean",
+          "sha256": "f696e721eb758ca107a47d22f0f12f60424153b663441360a249da68ba344990"
+        },
+        {
+          "file": "WholeReference.lean",
+          "sha256": "3a44a6a45f934d2aada5ce8f7dd437264205ff9dad2007cb6d5ccb923215a30d"
+        }
+      ],
+      "tests": [
+        {
+          "file": "IntegrationTest.lean",
+          "sha256": "22aebed32c92931c030a499e6b9901afb2f8e72da098f0743dfb2dd721cccf64"
+        },
+        {
+          "file": "SelectedModel.lean",
+          "sha256": "f27081a3ecf0d7d0f05cf4b6e65eb74895e8dd04ea9cdb788ed8b8950fed7421"
+        },
+        {
+          "file": "Test.lean",
+          "sha256": "1cbd5d0c866dbfdbd2b2a96e844c70a0305d4215f026d45b413b15606de9108c"
+        }
+      ]
+    },
+    "P0503": {
+      "sources": [
+        {
+          "file": "Continuous.lean",
+          "sha256": "c6476428c0ad420c79e0690c85795ec7926cbcee08ea76f13a12e8acec85a1b1"
+        },
+        {
+          "file": "WholeReference.lean",
+          "sha256": "0ac4501c26f47dc7df23aad359efe842ca7dd2b60bd21eb7c0323e4730552ef2"
+        }
+      ],
+      "tests": [
+        {
+          "file": "IntegrationTest.lean",
+          "sha256": "ccf4f9e8a06beedb2cd8921b1d2a4fe0d1ea052fa662a057e8106feecf6647cc"
+        },
+        {
+          "file": "Test.lean",
+          "sha256": "00efc101b4ab0f063fe13bd58a59f13c8cb4890dc6909520fe4b650650af9360"
+        }
+      ]
+    },
+    "P0504": {
+      "sources": [
+        {
+          "file": "WholeReference.lean",
+          "sha256": "891de4488539000fec7782bb14c60aeb0284c280ed1f08532571df16f9997f12"
+        }
+      ],
+      "tests": [
+        {
+          "file": "Test.lean",
+          "sha256": "33a183a6514da2bcfc76517fc8fe19e4a07a3373bae2cde7f88d83a8f03158de"
+        }
+      ]
+    },
+    "P0505": {
+      "sources": [
+        {
+          "file": "FiniteReference.lean",
+          "sha256": "685089d7e1f16c489102ee84e3a48cd71b013cf30159a2f32bc89e514d840a0a"
+        },
+        {
+          "file": "Workload.lean",
+          "sha256": "6124498357c527eb0d0a4b645c172aa57ce7c4f8b73ce0c57a13d39c9bb43dc2"
+        },
+        {
+          "file": "WholeReference.lean",
+          "sha256": "3e3a084aec698c3d28163ef11036e98712ba294fb7887c4173c56e81fe0a4224"
+        }
+      ],
+      "tests": [
+        {
+          "file": "IntegrationTest.lean",
+          "sha256": "adb3421263748d0f5205cb108aff576fecd131e5beca9c8747de0465aa898e2c"
+        },
+        {
+          "file": "Test.lean",
+          "sha256": "fabb042a35c83f1114a0a0736dc6ee2097e54d67decdb07390f45cb82e40324c"
+        }
+      ]
+    },
+    "P0514": {
+      "sources": [
+        {
+          "file": "WholeReference.lean",
+          "sha256": "3795a5b932eeb5307471277214c0a460d4f16ce81e137a68aedda881f5cd4f09"
+        }
+      ],
+      "tests": [
+        {
+          "file": "Test.lean",
+          "sha256": "01777efc4daf0217dcb41ce10368e46584b10321680ff8665c6b25b661e174c8"
+        }
+      ]
+    },
+    "P0522": {
+      "sources": [
+        {
+          "file": "WholeReference.lean",
+          "sha256": "9f08eef8d828ed1c070dd4a46c32e29a407a7284c33910ebdb5f66129827f2a2"
+        }
+      ],
+      "tests": [
+        {
+          "file": "Test.lean",
+          "sha256": "3adb0d5fa4bc916e29bee170fbbf126e9dc9050027f842a0e7bc75d228b0dff7"
+        }
+      ]
+    },
+    "P0528": {
+      "sources": [
+        {
+          "file": "WholeReference.lean",
+          "sha256": "288d1de0cc9f55f7560e39aba8799f1b90ede1a9ed8c84256fa7e69a782ccfec"
+        }
+      ],
+      "tests": [
+        {
+          "file": "IntegrationTest.lean",
+          "sha256": "3124704aa759098a8a3d0a962a444e485df705c3cedf4e09d2ff7ad266b499f5"
+        },
+        {
+          "file": "Test.lean",
+          "sha256": "8f5ace418083b13fb4678a250343b06f29557ec8001af739970177ba9a36c080"
+        }
+      ]
+    },
+    "P0522default": {
+      "sources": [
+        {
+          "file": "WholeReference.lean",
+          "sha256": "90b899703d85564a789021d047fbcf0a45776625bcdf0f42aae0fa34023e80ae"
+        }
+      ],
+      "tests": [
+        {
+          "file": "Test.lean",
+          "sha256": "3adb0d5fa4bc916e29bee170fbbf126e9dc9050027f842a0e7bc75d228b0dff7"
+        }
+      ]
+    }
+  },
+  "labels": {
+    "*": {
+      "supply": "已知供给机制",
+      "capacity": "容量或供给抽样量",
+      "demandLow": "需求下界",
+      "demandHigh": "需求上界",
+      "densityLow": "密度下界",
+      "densityHigh": "密度上界",
+      "density": "每店需求密度",
+      "shutoff": "关断价格，空值表示正无穷",
+      "waitDensity": "连续候车时间密度",
+      "rideDensity": "连续乘车时间密度",
+      "deadline": "准点截止时间",
+      "choose": "基于观察历史的动作",
+      "successor": "乘车到达的后继节点",
+      "available": "可选的即时连接",
+      "pending": "未到站的候选线路",
+      "line": "当前线路",
+      "Site": "站点类型",
+      "Line": "线路类型",
+      "thetaStar": "隐藏真参数向量",
+      "phi": "实际报价与上下文的特征映射",
+      "original": "原网络输入",
+      "joint": "可选的到达与服务联合环境",
+      "process": "联合过程",
+      "duration": "服务时长",
+      "seed": "策略随机种子",
+      "stochastic": "随机分析算子",
+      "request": "队列或扩散问题类型",
+      "basis": "带滤过的概率空间",
+      "rules": "非抢占与阈值调度规则",
+      "decision": "对应问题的决策分支",
+      "initial": "初始状态",
+      "law": "联合概率测度",
+      "seedLaw": "定价扰动联合分布",
+      "typ": "顾客类型",
+      "right": "区间右端点",
+      "k": "区间到达数",
+      "left_nonneg": "左端点非负",
+      "ordered": "区间有序",
+      "probability": "概率测度条件",
+      "rates": "正到达及服务速率",
+      "arrival": "到达时刻",
+      "countMeas": "计数过程可测性",
+      "arrivalMeas": "到达时刻可测性",
+      "durationMeas": "服务时长可测性",
+      "increments": "独立泊松增量分布",
+      "survival": "服务时长联合生存函数",
+      "server": "服务台",
+      "slot": "服务序号",
+      "network": "排队网络参数",
+      "payoff": "实际服务的随机收益",
+      "controller": "适应历史的分配规则",
+      "limits": "各线路长期完成流量",
+      "periods": "期数",
+      "Context": "顾客上下文类型",
+      "cap": "拟合次数上限",
+      "context": "各期上下文",
+      "zeta": "指数族尺度因子",
+      "m": "累积母函数",
+      "h": "基础对数密度项",
+      "f": "需求连接函数",
+      "base": "需求基准测度",
+      "support": "需求支撑集",
+      "boundY": "需求绝对值上界",
+      "K": "导数范围参数",
+      "G": "尺度范围参数",
+      "explore": "探索阶段长度",
+      "rho": "正则化参数",
+      "gamma": "置信数据参数",
+      "eps1": "协方差隐私预算",
+      "delta1": "协方差隐私松弛",
+      "eps2": "拟合隐私预算",
+      "delta2": "拟合隐私松弛",
+      "firstRelease": "初始发布矩阵",
+      "uniform": "探索随机量",
+      "treeNoise": "树节点扰动",
+      "fitNoise": "拟合扰动",
+      "site": "车站",
+      "station": "到站状态",
+      "atArrival": "当前到站记录",
+      "remaining": "剩余时间",
+      "elapsed": "本站已等待时间",
+      "events": "可测事件结构",
+      "nServer": "服务台数",
+      "scale": "规模参数",
+      "arrivals": "累计到达",
+      "potential": "潜在服务过程",
+      "adapted": "非预见分配条件",
+      "integrateTo": "截至指定时刻的积分",
+      "allocation": "累计服务分配",
+      "queue": "队列参数",
+      "arrivalHat": "到达率二阶修正",
+      "ca2": "到达间隔平方变异系数",
+      "muHat": "服务速率二阶修正",
+      "cs2": "服务时长平方变异系数",
+      "lowEnd": "可行分配线段起点",
+      "highEnd": "可行分配线段终点",
+      "W": "随机基空间",
+      "info": "信息滤过",
+      "B": "布朗运动过程",
+      "standardBrownian": "标准布朗运动条件",
+      "ito": "伊藤随机积分",
+      "xi": "工作负荷控制",
+      "z": "反射后的工作负荷",
+      "regulator": "边界调节过程",
+      "nonPreemptive": "非抢占条件",
+      "followsModeAtEpochs": "按决策时刻执行阈值规则"
+    },
+    "P0468": {
+      "WholeReference.Input.horizon": "正评价时刻，空值使用长期极限"
+    },
+    "P0528": {
+      "WholeReference.Input.capacity": "固定车辆容量"
+    },
+    "P0505": {
+      "Workload505.Family.h": "单位持有成本",
+      "Workload505.Family.arrival": "到达速率",
+      "Workload505.Family.gamma": "折扣因子",
+      "Workload505.Family.queue": "各规模的队列输入"
+    },
+    "P0488": {
+      "WholeReference.Input.capacity": "供给抽样量，容量模型下为随机容量"
+    }
+  }
+}

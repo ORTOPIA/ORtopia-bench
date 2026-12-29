@@ -1,0 +1,3 @@
+∀ m : Candidate431,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model size431)
+      (yourCandidate m)

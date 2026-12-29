@@ -1,0 +1,2 @@
+∀ m : P465Model,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model ()) (p465Candidate m)

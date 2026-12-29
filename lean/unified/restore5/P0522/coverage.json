@@ -1,0 +1,224 @@
+{
+  "pid": "P0522",
+  "original_sha256": "a2069b428afa494cd6ba9d0f29f535f864e2a2928a2d7fc4ad23f4a197b665bf",
+  "model_sha256": "669cba61bd70a331efcbfbd7b623ad5e680bba125ded32287a4f573c7c905467",
+  "compiled_input_sha256": "1fff91c2f162a19fcea7317518e551ad0f5cfd69ad829be209cd4e380f14d14f",
+  "full_tree_sha256": "bb9e8d14b2c894e8ae6b68beb904dd0ea7bcbb2a0a7d964da54cceda1eddd78e",
+  "formulas": [
+    {
+      "id": "in_scalar",
+      "branch": "continuous",
+      "mapping": "model.json#in_scalar"
+    },
+    {
+      "id": "in_price",
+      "branch": "continuous",
+      "mapping": "model.json#in_price"
+    },
+    {
+      "id": "in_pinf",
+      "branch": "continuous",
+      "mapping": "model.json#in_pinf"
+    },
+    {
+      "id": "in_const",
+      "branch": "continuous",
+      "mapping": "model.json#in_const"
+    },
+    {
+      "id": "in_Lnonempty",
+      "branch": "continuous",
+      "mapping": "model.json#in_Lnonempty"
+    },
+    {
+      "id": "L_mono",
+      "branch": "continuous",
+      "mapping": "model.json#L_mono"
+    },
+    {
+      "id": "L_inv",
+      "branch": "continuous",
+      "mapping": "model.json#L_inv"
+    },
+    {
+      "id": "def_r",
+      "branch": "continuous",
+      "mapping": "实际报价乘需求率，按逆需求唯一性消去 γ。"
+    },
+    {
+      "id": "L_rconcave",
+      "branch": "continuous",
+      "mapping": "model.json#L_rconcave"
+    },
+    {
+      "id": "L_cap",
+      "branch": "continuous",
+      "mapping": "model.json#L_cap"
+    },
+    {
+      "id": "L_lip",
+      "branch": "continuous",
+      "mapping": "model.json#L_lip"
+    },
+    {
+      "id": "L_invlip",
+      "branch": "continuous",
+      "mapping": "model.json#L_invlip"
+    },
+    {
+      "id": "L_peak",
+      "branch": "continuous",
+      "mapping": "model.json#L_peak"
+    },
+    {
+      "id": "L_shut",
+      "branch": "continuous",
+      "mapping": "model.json#L_shut"
+    },
+    {
+      "id": "def_N",
+      "branch": "continuous",
+      "mapping": "model.json#def_N"
+    },
+    {
+      "id": "def_lamt",
+      "branch": "continuous",
+      "mapping": "sale 的条件速率，独立关断码为零。"
+    },
+    {
+      "id": "def_Lam",
+      "branch": "continuous",
+      "mapping": "sale 内的时间积分。"
+    },
+    {
+      "id": "def_D",
+      "branch": "continuous",
+      "mapping": "P_info、P_stock 和 obj 的时间变换泊松路径。"
+    },
+    {
+      "id": "P_single",
+      "branch": "continuous",
+      "mapping": "同一 post 贯穿所有曲线和样本，P_info 的生成事件跨曲线。"
+    },
+    {
+      "id": "P_price",
+      "branch": "continuous",
+      "mapping": "model.json#P_price"
+    },
+    {
+      "id": "P_info",
+      "branch": "continuous",
+      "mapping": "Necessary.necessaryInfo / actualNecessity / History522.infoNeeded / Pricing522.projectionKeeps"
+    },
+    {
+      "id": "P_path",
+      "branch": "continuous",
+      "mapping": "model.json#P_path"
+    },
+    {
+      "id": "P_stock",
+      "branch": "continuous",
+      "mapping": "model.json#P_stock"
+    },
+    {
+      "id": "P_nonempty",
+      "branch": "continuous",
+      "mapping": "model.json#P_nonempty"
+    },
+    {
+      "id": "def_J",
+      "branch": "continuous",
+      "mapping": "obj 中原曲线下的计数斯蒂尔切斯积分期望。"
+    },
+    {
+      "id": "def_PathD",
+      "branch": "continuous",
+      "mapping": "def_JD 内的路径域和累计强度库存界。"
+    },
+    {
+      "id": "def_JD",
+      "branch": "continuous",
+      "mapping": "model.json#def_JD"
+    },
+    {
+      "id": "JD_pos",
+      "branch": "continuous",
+      "mapping": "model.json#JD_pos"
+    },
+    {
+      "id": "def_R",
+      "branch": "continuous",
+      "mapping": "obj 的单曲线表达式。"
+    },
+    {
+      "id": "R_range",
+      "branch": "continuous",
+      "mapping": "model.json#R_range"
+    },
+    {
+      "id": "bound_salvage",
+      "branch": "continuous",
+      "mapping": "时间止于 T，收益只计销售；库存使用实数，计数在 def_N 中限于自然数。"
+    },
+    {
+      "id": "obj",
+      "branch": "continuous",
+      "mapping": "Submission.submitted.value / Pricing522.objectiveCoordinates"
+    },
+    {
+      "id": "def_V",
+      "branch": "continuous",
+      "mapping": "Pricing522.mainInf"
+    },
+    {
+      "id": "def_bounds",
+      "branch": "continuous",
+      "mapping": "Pricing522.boundReport"
+    },
+    {
+      "id": "def_lamd",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.demand"
+    },
+    {
+      "id": "def_b",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.batch"
+    },
+    {
+      "id": "def_rho",
+      "branch": "finite-tree",
+      "mapping": "Pricing522.rateProb / Pricing522.ordinaryAgreement / Pricing522.links / TwoCurvePricing.probability"
+    },
+    {
+      "id": "inst_sales",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.amount / TwoCurvePricing.revenue"
+    },
+    {
+      "id": "inst_info",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.Tree / TwoCurvePricing.valid / TwoCurvePricing.revenue"
+    },
+    {
+      "id": "inst_tree",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.Tree / TwoCurvePricing.valid"
+    },
+    {
+      "id": "def_Ri",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.revenue"
+    },
+    {
+      "id": "def_regI",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.regret"
+    },
+    {
+      "id": "def_Vinst",
+      "branch": "finite-tree",
+      "mapping": "TwoCurvePricing.value / Pricing522.finite / Pricing522.objectiveCoordinates / Pricing522.finiteInf"
+    }
+  ]
+}

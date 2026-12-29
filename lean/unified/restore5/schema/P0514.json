@@ -1,0 +1,328 @@
+{
+  "problem": "P0514",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "WholeReference.Parameter.nPeriod": {
+      "owner": "WholeReference.Parameter",
+      "name": "nPeriod",
+      "type": "Nat",
+      "aliases": [
+        "销售期数",
+        "nPeriod",
+        "n period"
+      ],
+      "parent": false,
+      "meaning": "销售期数"
+    },
+    "WholeReference.Parameter.nStore": {
+      "owner": "WholeReference.Parameter",
+      "name": "nStore",
+      "type": "Nat",
+      "aliases": [
+        "门店数",
+        "nStore",
+        "n store"
+      ],
+      "parent": false,
+      "meaning": "门店数"
+    },
+    "WholeReference.Parameter.Hist": {
+      "owner": "WholeReference.Parameter",
+      "name": "Hist",
+      "type": "Type",
+      "aliases": [
+        "观测历史空间",
+        "Hist",
+        "hist"
+      ],
+      "parent": false,
+      "meaning": "观测历史空间"
+    },
+    "WholeReference.Parameter.Omega": {
+      "owner": "WholeReference.Parameter",
+      "name": "Omega",
+      "type": "Type",
+      "aliases": [
+        "随机样本空间",
+        "Omega",
+        "omega"
+      ],
+      "parent": false,
+      "meaning": "随机样本空间"
+    },
+    "WholeReference.Input.demandLow": {
+      "owner": "WholeReference.Input",
+      "name": "demandLow",
+      "type": "ℝ",
+      "aliases": [
+        "需求下界（WholeReference.Input.demandLow）",
+        "字段（WholeReference.Input.demandLow）",
+        "demandLow",
+        "demand low"
+      ],
+      "parent": false,
+      "meaning": "需求下界（WholeReference.Input.demandLow）"
+    },
+    "WholeReference.Input.demandHigh": {
+      "owner": "WholeReference.Input",
+      "name": "demandHigh",
+      "type": "ℝ",
+      "aliases": [
+        "需求上界（WholeReference.Input.demandHigh）",
+        "字段（WholeReference.Input.demandHigh）",
+        "demandHigh",
+        "demand high"
+      ],
+      "parent": false,
+      "meaning": "需求上界（WholeReference.Input.demandHigh）"
+    },
+    "WholeReference.Input.densityLow": {
+      "owner": "WholeReference.Input",
+      "name": "densityLow",
+      "type": "ℝ",
+      "aliases": [
+        "密度下界（WholeReference.Input.densityLow）",
+        "字段（WholeReference.Input.densityLow）",
+        "densityLow",
+        "density low"
+      ],
+      "parent": false,
+      "meaning": "密度下界（WholeReference.Input.densityLow）"
+    },
+    "WholeReference.Input.densityHigh": {
+      "owner": "WholeReference.Input",
+      "name": "densityHigh",
+      "type": "ℝ",
+      "aliases": [
+        "密度上界（WholeReference.Input.densityHigh）",
+        "字段（WholeReference.Input.densityHigh）",
+        "densityHigh",
+        "density high"
+      ],
+      "parent": false,
+      "meaning": "密度上界（WholeReference.Input.densityHigh）"
+    },
+    "WholeReference.Input.density": {
+      "owner": "WholeReference.Input",
+      "name": "density",
+      "type": "Fin p.nStore → ℝ → ℝ",
+      "aliases": [
+        "每店需求密度（WholeReference.Input.density）",
+        "密度（WholeReference.Input.density）",
+        "density"
+      ],
+      "parent": false,
+      "meaning": "每店需求密度（WholeReference.Input.density）"
+    },
+    "WholeReference.Input.warehouse": {
+      "owner": "WholeReference.Input",
+      "name": "warehouse",
+      "type": "ℝ",
+      "aliases": [
+        "仓库初始库存",
+        "warehouse"
+      ],
+      "parent": false,
+      "meaning": "仓库初始库存"
+    },
+    "WholeReference.Input.disposal": {
+      "owner": "WholeReference.Input",
+      "name": "disposal",
+      "type": "ℝ",
+      "aliases": [
+        "处置成本",
+        "disposal"
+      ],
+      "parent": false,
+      "meaning": "处置成本"
+    },
+    "WholeReference.Input.holding": {
+      "owner": "WholeReference.Input",
+      "name": "holding",
+      "type": "((Fin p.nStore) → ℝ)",
+      "aliases": [
+        "持有成本",
+        "holding"
+      ],
+      "parent": false,
+      "meaning": "持有成本"
+    },
+    "WholeReference.Input.penalty": {
+      "owner": "WholeReference.Input",
+      "name": "penalty",
+      "type": "((Fin p.nStore) → ℝ)",
+      "aliases": [
+        "缺货惩罚",
+        "penalty"
+      ],
+      "parent": false,
+      "meaning": "缺货惩罚"
+    },
+    "WholeReference.Input.shipping": {
+      "owner": "WholeReference.Input",
+      "name": "shipping",
+      "type": "((Fin p.nStore) → ℝ)",
+      "aliases": [
+        "配送成本",
+        "shipping"
+      ],
+      "parent": false,
+      "meaning": "配送成本"
+    },
+    "WholeReference.Input.initial": {
+      "owner": "WholeReference.Input",
+      "name": "initial",
+      "type": "p.Hist",
+      "aliases": [
+        "初始状态（WholeReference.Input.initial）",
+        "初始观测历史",
+        "initial"
+      ],
+      "parent": false,
+      "meaning": "初始状态（WholeReference.Input.initial）"
+    },
+    "WholeReference.Input.opening": {
+      "owner": "WholeReference.Input",
+      "name": "opening",
+      "type": "(p.Hist → ((Fin p.nStore) → ℝ))",
+      "aliases": [
+        "各门店期初库存",
+        "opening"
+      ],
+      "parent": false,
+      "meaning": "各门店期初库存"
+    },
+    "WholeReference.Input.demand": {
+      "owner": "WholeReference.Input",
+      "name": "demand",
+      "type": "(p.Omega → ((Fin p.nPeriod) → ((Fin p.nStore) → ℝ)))",
+      "aliases": [
+        "门店需求",
+        "demand"
+      ],
+      "parent": false,
+      "meaning": "门店需求"
+    },
+    "WholeReference.Input.history": {
+      "owner": "WholeReference.Input",
+      "name": "history",
+      "type": "((p.Hist → ((Fin p.nStore) → ℝ)) → (p.Omega → (Nat → p.Hist)))",
+      "aliases": [
+        "观测历史",
+        "history"
+      ],
+      "parent": false,
+      "meaning": "观测历史"
+    },
+    "WholeReference.Input.advance": {
+      "owner": "WholeReference.Input",
+      "name": "advance",
+      "type": "(p.Hist → (((Fin p.nStore) → ℝ) → (((Fin p.nStore) → ℝ) → p.Hist)))",
+      "aliases": [
+        "历史更新算子",
+        "advance"
+      ],
+      "parent": false,
+      "meaning": "历史更新算子"
+    },
+    "WholeReference.Input.almostSure": {
+      "owner": "WholeReference.Input",
+      "name": "almostSure",
+      "type": "((p.Hist → ((Fin p.nStore) → ℝ)) → ((p.Omega → Prop) → Prop))",
+      "aliases": [
+        "几乎必然条件",
+        "almostSure",
+        "almost sure"
+      ],
+      "parent": false,
+      "meaning": "几乎必然条件"
+    },
+    "WholeReference.Input.expect": {
+      "owner": "WholeReference.Input",
+      "name": "expect",
+      "type": "((p.Hist → ((Fin p.nStore) → ℝ)) → ((p.Omega → ℝ) → ℝ))",
+      "aliases": [
+        "期望算子",
+        "expect"
+      ],
+      "parent": false,
+      "meaning": "期望算子"
+    },
+    "WholeReference.Plan.ship": {
+      "owner": "WholeReference.Plan",
+      "name": "ship",
+      "type": "(p.Hist → ((Fin p.nStore) → ℝ))",
+      "aliases": [
+        "仓库发往门店的数量",
+        "ship"
+      ],
+      "parent": false,
+      "meaning": "仓库发往门店的数量"
+    }
+  },
+  "structures": {
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.nPeriod",
+        "WholeReference.Parameter.nStore",
+        "WholeReference.Parameter.Hist",
+        "WholeReference.Parameter.Omega"
+      ]
+    },
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.demandLow",
+        "WholeReference.Input.demandHigh",
+        "WholeReference.Input.densityLow",
+        "WholeReference.Input.densityHigh",
+        "WholeReference.Input.density",
+        "WholeReference.Input.warehouse",
+        "WholeReference.Input.disposal",
+        "WholeReference.Input.holding",
+        "WholeReference.Input.penalty",
+        "WholeReference.Input.shipping",
+        "WholeReference.Input.initial",
+        "WholeReference.Input.opening",
+        "WholeReference.Input.demand",
+        "WholeReference.Input.history",
+        "WholeReference.Input.advance",
+        "WholeReference.Input.almostSure",
+        "WholeReference.Input.expect"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.ship"
+      ]
+    }
+  },
+  "variants": {},
+  "constructors": {},
+  "type_notation": {
+    "WholeReference.Value": "(_ : Parameter) := ℝ"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.ship"
+    ]
+  },
+  "reference_modules": {
+    "WholeReference.lean": "3795a5b932eeb5307471277214c0a460d4f16ce81e137a68aedda881f5cd4f09"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

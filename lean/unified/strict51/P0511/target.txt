@@ -1,0 +1,3 @@
+∀ m : P511Residual,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p511Parameter)
+      (p511Candidate m)

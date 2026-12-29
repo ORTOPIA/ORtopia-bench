@@ -1,0 +1,5 @@
+∀ (X D : Type)
+    (k : SourceKernel.Contract (WholeReference.Input RailLaw486.size) X
+      (WholeReference.Plan RailLaw486.size) (WholeReference.Value RailLaw486.size) D),
+      ¬ PlanGraph.Strict.AllFeasible (WholeReference.model RailLaw486.size)
+        (SourceKernel.executable (RailLaw486.interpret k) indexedSheet)

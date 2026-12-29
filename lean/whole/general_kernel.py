@@ -443,7 +443,13 @@ def _one(pid, work, compiler, interface, compiled):
             return {"problem": pid, "stage": "referee-resource-limit", "whole": "not-graded",
                     "reason": str(error)[:1000]}
         return {"problem": pid, "stage": "validation", "whole": "invalid-submission", "reason": str(error)}
-    receipt = _prove_current(pid, work, compiler, interface, compiled, options)
+    from unified import supplement
+    mode = supplement.module_kind(module, rules)
+    receipt = supplement.early(pid, work, compiler, mode)
+    if receipt is None:
+        receipt = _prove_current(pid, work, compiler, interface, compiled, options)
+        if mode:
+            supplement.extend(pid, work, compiler, receipt, kind=mode)
     if receipt.get("stage") == "lean":
         from unified import business_proofs, semantic32
         if module == "WholeReference" and rules == {"fixed": "WholeReference.model p"}:
@@ -458,6 +464,9 @@ def _one(pid, work, compiler, interface, compiled):
             receipt["semantic_check"] = interpreted
         if "business_attempt" not in receipt:
             business_proofs.attempt(pid, "default", work, compiler, receipt)
+        if mode == "Submission" and receipt.get("proof_extension"):
+            from unified import scope_notes
+            scope_notes.inspect(pid, work, compiler, receipt)
     return receipt
 
 
@@ -544,7 +553,7 @@ def _prove_current(pid, work, compiler, interface, compiled, options):
             proof_limits.mark_phase("exact-reformulation")
             try:
                 checked = reviewed_proofs.prove(pid, compiler, work, extensions + prefix,
-                                                 gold, compiled, exact_only=not reviewed_proofs.REPLAY_FIRST)
+                                                 gold, compiled, exact_only=not reviewed_proofs.replay_first())
             except (OSError, ValueError, subprocess.TimeoutExpired):
                 checked = None
             if checked is not None:

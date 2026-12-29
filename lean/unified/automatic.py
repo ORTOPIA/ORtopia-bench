@@ -196,4 +196,6 @@ def attach(r, pid, raw):
         from . import business
         r["business_check"] = business.assess(r, direct, reason)
         r["primary_check"] = "business_check"
+    from . import supplement
+    supplement.describe(r)
     return r

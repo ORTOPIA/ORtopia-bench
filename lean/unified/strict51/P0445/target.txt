@@ -1,0 +1,2 @@
+∀ m : P445Completion,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p445Par) (p445Candidate m)

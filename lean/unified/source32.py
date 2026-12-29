@@ -16,6 +16,7 @@ def _load(data):
         return obj
 
     obj = json.loads(data, object_pairs_hook=distinct)
+    json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
     if not isinstance(obj, dict):
         raise ValueError("Expected one model object")
     return obj

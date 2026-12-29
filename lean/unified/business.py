@@ -14,7 +14,7 @@ from . import business_proofs, interface35, model36, reform38, semantic39
 
 EDITION = "business-pairs-4"
 ROOT = Path(__file__).resolve().parents[2]
-INDEX_SHA = "95089cbeb134863f669d61c3f4777f5fa04a8a6536d98c78ff6e30405683e7b0"
+INDEX_SHA = "46475b30f7ce34f471b6f089dacc979b5e6aa6942c50558268d2c28af9ecd552"
 
 
 def _bytes(path):

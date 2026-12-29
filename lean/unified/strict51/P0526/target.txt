@@ -1,0 +1,5 @@
+∀ (X D : Type)
+    (k : SourceKernel.Contract (WholeReference.Input Ambulance526.param) X
+      (WholeReference.Plan Ambulance526.param) (WholeReference.Value Ambulance526.param) D),
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model Ambulance526.param)
+      (SourceKernel.executable (Ambulance526.interpret k) indexedSheet)

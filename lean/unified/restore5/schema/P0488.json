@@ -1,0 +1,307 @@
+{
+  "problem": "P0488",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "WholeReference.Parameter.outcomes": {
+      "owner": "WholeReference.Parameter",
+      "name": "outcomes",
+      "type": "Nat",
+      "aliases": [
+        "供需情景数",
+        "outcomes"
+      ],
+      "parent": false,
+      "meaning": "供需情景数"
+    },
+    "WholeReference.Parameter.leadPred": {
+      "owner": "WholeReference.Parameter",
+      "name": "leadPred",
+      "type": "Nat",
+      "aliases": [
+        "提前期减一",
+        "leadPred",
+        "lead pred"
+      ],
+      "parent": false,
+      "meaning": "提前期减一"
+    },
+    "WholeReference.Parameter.grid": {
+      "owner": "WholeReference.Parameter",
+      "name": "grid",
+      "type": "Nat",
+      "aliases": [
+        "网格规模",
+        "grid"
+      ],
+      "parent": false,
+      "meaning": "网格规模"
+    },
+    "WholeReference.Observation.opening": {
+      "owner": "WholeReference.Observation",
+      "name": "opening",
+      "type": "ℝ",
+      "aliases": [
+        "期初存量",
+        "opening"
+      ],
+      "parent": false,
+      "meaning": "期初存量"
+    },
+    "WholeReference.Observation.pipeline": {
+      "owner": "WholeReference.Observation",
+      "name": "pipeline",
+      "type": "Pipeline p",
+      "aliases": [
+        "在途订单",
+        "pipeline"
+      ],
+      "parent": false,
+      "meaning": "在途订单"
+    },
+    "WholeReference.Observation.receipt": {
+      "owner": "WholeReference.Observation",
+      "name": "receipt",
+      "type": "ℝ",
+      "aliases": [
+        "已到货量",
+        "receipt"
+      ],
+      "parent": false,
+      "meaning": "已到货量"
+    },
+    "WholeReference.Input.supply": {
+      "owner": "WholeReference.Input",
+      "name": "supply",
+      "type": "SupplyRule := .capacity",
+      "aliases": [
+        "已知供给机制（WholeReference.Input.supply）",
+        "字段（WholeReference.Input.supply）",
+        "supply"
+      ],
+      "parent": false,
+      "meaning": "已知供给机制（WholeReference.Input.supply）"
+    },
+    "WholeReference.Input.task": {
+      "owner": "WholeReference.Input",
+      "name": "task",
+      "type": "Task",
+      "aliases": [
+        "任务类别",
+        "task"
+      ],
+      "parent": false,
+      "meaning": "任务类别"
+    },
+    "WholeReference.Input.demand": {
+      "owner": "WholeReference.Input",
+      "name": "demand",
+      "type": "O p → ℝ",
+      "aliases": [
+        "各情景需求",
+        "demand"
+      ],
+      "parent": false,
+      "meaning": "各情景需求"
+    },
+    "WholeReference.Input.capacity": {
+      "owner": "WholeReference.Input",
+      "name": "capacity",
+      "type": "O p → ℝ",
+      "aliases": [
+        "供给抽样量，容量模型下为随机容量（WholeReference.Input.capacity）",
+        "各情景供应能力",
+        "capacity"
+      ],
+      "parent": false,
+      "meaning": "供给抽样量，容量模型下为随机容量（WholeReference.Input.capacity）"
+    },
+    "WholeReference.Input.mass": {
+      "owner": "WholeReference.Input",
+      "name": "mass",
+      "type": "O p → ℝ",
+      "aliases": [
+        "情景概率",
+        "mass"
+      ],
+      "parent": false,
+      "meaning": "情景概率"
+    },
+    "WholeReference.Input.upper": {
+      "owner": "WholeReference.Input",
+      "name": "upper",
+      "type": "ℝ",
+      "aliases": [
+        "订货上界",
+        "upper"
+      ],
+      "parent": false,
+      "meaning": "订货上界"
+    },
+    "WholeReference.Input.holding": {
+      "owner": "WholeReference.Input",
+      "name": "holding",
+      "type": "ℝ",
+      "aliases": [
+        "单位持有成本",
+        "holding"
+      ],
+      "parent": false,
+      "meaning": "单位持有成本"
+    },
+    "WholeReference.Input.lost": {
+      "owner": "WholeReference.Input",
+      "name": "lost",
+      "type": "ℝ",
+      "aliases": [
+        "单位缺货损失",
+        "lost"
+      ],
+      "parent": false,
+      "meaning": "单位缺货损失"
+    },
+    "WholeReference.Input.epochConstant": {
+      "owner": "WholeReference.Input",
+      "name": "epochConstant",
+      "type": "ℝ",
+      "aliases": [
+        "学习阶段长度常数",
+        "epochConstant",
+        "epoch constant"
+      ],
+      "parent": false,
+      "meaning": "学习阶段长度常数"
+    },
+    "WholeReference.Input.burn": {
+      "owner": "WholeReference.Input",
+      "name": "burn",
+      "type": "Nat",
+      "aliases": [
+        "预热期长度",
+        "burn"
+      ],
+      "parent": false,
+      "meaning": "预热期长度"
+    },
+    "WholeReference.Input.epochLength": {
+      "owner": "WholeReference.Input",
+      "name": "epochLength",
+      "type": "Nat → Nat",
+      "aliases": [
+        "各阶段时长",
+        "epochLength",
+        "epoch length"
+      ],
+      "parent": false,
+      "meaning": "各阶段时长"
+    }
+  },
+  "structures": {
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.outcomes",
+        "WholeReference.Parameter.leadPred",
+        "WholeReference.Parameter.grid"
+      ]
+    },
+    "WholeReference.Observation": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Observation.opening",
+        "WholeReference.Observation.pipeline",
+        "WholeReference.Observation.receipt"
+      ]
+    },
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.supply",
+        "WholeReference.Input.task",
+        "WholeReference.Input.demand",
+        "WholeReference.Input.capacity",
+        "WholeReference.Input.mass",
+        "WholeReference.Input.upper",
+        "WholeReference.Input.holding",
+        "WholeReference.Input.lost",
+        "WholeReference.Input.epochConstant",
+        "WholeReference.Input.burn",
+        "WholeReference.Input.epochLength"
+      ]
+    }
+  },
+  "variants": {
+    "WholeReference.Task": {
+      "signature": "| optimize | evaluateLearning deriving DecidableEq",
+      "members": [
+        "WholeReference.Task.optimize",
+        "WholeReference.Task.evaluateLearning"
+      ]
+    },
+    "WholeReference.SupplyRule": {
+      "signature": "where",
+      "members": [
+        "WholeReference.SupplyRule.randomYield",
+        "WholeReference.SupplyRule.capacity",
+        "WholeReference.SupplyRule.saturation",
+        "WholeReference.SupplyRule.proportional"
+      ]
+    }
+  },
+  "constructors": {
+    "WholeReference.Task.optimize": {
+      "type": "WholeReference.Task",
+      "signature": ""
+    },
+    "WholeReference.Task.evaluateLearning": {
+      "type": "WholeReference.Task",
+      "signature": ""
+    },
+    "WholeReference.SupplyRule.randomYield": {
+      "type": "WholeReference.SupplyRule",
+      "signature": ""
+    },
+    "WholeReference.SupplyRule.capacity": {
+      "type": "WholeReference.SupplyRule",
+      "signature": ""
+    },
+    "WholeReference.SupplyRule.saturation": {
+      "type": "WholeReference.SupplyRule",
+      "signature": "(alpha rho : ℝ)"
+    },
+    "WholeReference.SupplyRule.proportional": {
+      "type": "WholeReference.SupplyRule",
+      "signature": "(k : ℝ)"
+    }
+  },
+  "type_notation": {
+    "WholeReference.O": "(p : Parameter) := Fin p.outcomes",
+    "WholeReference.Pipeline": "(p : Parameter) := Fin (lead p) → ℝ",
+    "WholeReference.Plan": "(p : Parameter) := List (Observation p) → ℝ",
+    "WholeReference.Value": "(_ : Parameter) := ℝ × ℝ"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [
+      "WholeReference.Plan"
+    ],
+    "kind": "single",
+    "components": [
+      {
+        "path": [],
+        "type": "List (Observation p) → ℝ"
+      }
+    ]
+  },
+  "reference_modules": {
+    "WholeReference.lean": "73dbfd6750e8e072f366c9bd69bd209cc7ce546052748c92995053055c835aa8"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

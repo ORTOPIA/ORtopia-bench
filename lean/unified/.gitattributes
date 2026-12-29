@@ -2,3 +2,4 @@
 *.lean -text
 *.json -text
 *.py text eol=lf
+*target.txt -text

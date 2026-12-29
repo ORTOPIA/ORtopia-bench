@@ -1,0 +1,211 @@
+{
+  "P0012": {
+    "modules": [
+      {
+        "file": "Scope.lean",
+        "sha256": "e3ecedb49db02aa081f3b15237b074d8d2cb1634197591ff6c01266f75cbdc42",
+        "theorems": [
+          "witnessInSource",
+          "combinedWitness",
+          "verified"
+        ]
+      }
+    ],
+    "scope": "positive-fee input and arbitrary zero branch",
+    "submission": "6c891822ccb03d0b1e904a3cc65a78244ce37e8c28cdae058946c9782c6b0c7d"
+  },
+  "P0041": {
+    "modules": [
+      {
+        "file": "Extra.lean",
+        "sha256": "ee924986f3d7d696c178bc3533a02eee770e9cdf253238b12032db7c1795087d",
+        "theorems": [
+          "verified"
+        ]
+      }
+    ],
+    "scope": "positive energy-cap witness",
+    "submission": "45d0ba63ad1f78783694bcc8b0d91ccc1b1c82ca035d07ab849a161f5a033893"
+  },
+  "P0057": {
+    "modules": [
+      {
+        "file": "Source.lean",
+        "sha256": "a11cca0a0656a21e4f576718b6642a01317ecdff496124cd8f6ca5a2356491d8",
+        "theorems": [
+          "forgetCurve"
+        ]
+      },
+      {
+        "file": "Curve.lean",
+        "sha256": "4e18b63aca62f37c6b56f765512b85cdf1c35f7022abda1bddfbeda3569dad62",
+        "theorems": [
+          "Curve57.curveData",
+          "Curve57.liftCurve",
+          "Curve57.forcedCurve"
+        ]
+      },
+      {
+        "file": "Policy.lean",
+        "sha256": "0da5e997b800dbbfa129b54aab9d2a605e3ce2897c73dafdfd1df0b09bb756e1",
+        "theorems": [
+          "Policy57.statusLaw",
+          "Policy57.levelLaw",
+          "Policy57.exactFeasibility",
+          "Policy57.candidateIff",
+          "Policy57.within"
+        ]
+      },
+      {
+        "file": "Proof.lean",
+        "sha256": "69d46ea23a10a617530f6cfa1cd034c0eaac25eb9666e6b67218d154b5343ce3",
+        "theorems": [
+          "Joint57.asSubmitted",
+          "Joint57.agree",
+          "Joint57.project",
+          "Joint57.lift",
+          "Joint57.pointwise",
+          "verifiedOnInputImage",
+          "allSourceClauses",
+          "acceptedOnSource",
+          "verifiedIntersection",
+          "fullSourceOnly"
+        ]
+      }
+    ],
+    "scope": "equality restricted to the input image",
+    "submission": "7ae9a2ab72978583659f24aaf9589414a939a02debd438d2aeb03737f32f7938"
+  },
+  "P0208": {
+    "modules": [
+      {
+        "file": "Inside.lean",
+        "sha256": "d013cc4ad0b3ade0637e0574b0fdddfb6eed9c41b0a25bbdd7e3f909e043c89a",
+        "theorems": [
+          "actualInput",
+          "verified"
+        ]
+      }
+    ],
+    "scope": "input witness with no self loops",
+    "submission": "b9d501c157c68020ec55ddab79792a90206c0c4bcc7fdc7676372166fecd3273"
+  },
+  "P0439": {
+    "modules": [
+      {
+        "file": "Units.lean",
+        "sha256": "ea3df4260dccc87e477f13d51bc80b2131fb9d9d4a3e903bb3976db4eaf954d1",
+        "theorems": [
+          "witnessInput",
+          "normalization"
+        ]
+      }
+    ],
+    "scope": "input witness and normalization of units",
+    "submission": "6d98efb90d176cc48e14f804f24affb9ed717022e4ed4e6eb1c3aa86148a938b"
+  },
+  "P0490": {
+    "modules": [
+      {
+        "file": "Bound.lean",
+        "sha256": "4e0a591358e6a0741f8c49251781a2ee624c7a135ad0d104456b1f654216f525",
+        "theorems": [
+          "In490.referenceOnes",
+          "In490.canonical",
+          "In490.excluded",
+          "In490.everyAccepted",
+          "In490.everyOriginal",
+          "In490.noInputRestriction",
+          "actualData",
+          "originalRefutation",
+          "verified",
+          "ortopiaRoundTwoverified"
+        ]
+      },
+      {
+        "file": "Source.lean",
+        "sha256": "eb7be4661afed6ec82cf441dfb9241f5c83f4ac26e39dd2719bffd4d90ad389a",
+        "theorems": [
+          "sourceInput490"
+        ]
+      },
+      {
+        "file": "Paths.lean",
+        "sha256": "25174c32a95af8ea39c4b6682acf220a2b9368c0e623058a2fc74e5020bfa142",
+        "theorems": [
+          "Paths490.actualValue",
+          "Paths490.nextPhysical",
+          "Paths490.unchanged",
+          "Paths490.offDomain",
+          "Paths490.physicalMeasurable",
+          "Paths490.admissible",
+          "Paths490.equalContinuation",
+          "Paths490.sameCost",
+          "Paths490.normalizedOnes"
+        ]
+      },
+      {
+        "file": "Cost.lean",
+        "sha256": "4738ea8f755c272430bd07cda031b64d3e1f065f68a24051e1f50c3b2e4254df",
+        "theorems": [
+          "Paths490.concreteImage",
+          "Paths490.concreteCost",
+          "Paths490.concreteNormalizedCost"
+        ]
+      },
+      {
+        "file": "Image.lean",
+        "sha256": "9526e791650903e69dbb7666a2277256c429abecac6f054dd16ed5016f843427",
+        "theorems": [
+          "Paths490.allClauses",
+          "Paths490.exactSourceRefutation",
+          "Paths490.concreteDifference"
+        ]
+      }
+    ],
+    "scope": "policy extension and realized costs",
+    "submission": "1ed416c102ff43b9e727d7438fbb981810e138560b1891a34991c63ae0ce1b55"
+  },
+  "P0513": {
+    "modules": [
+      {
+        "file": "Extension.lean",
+        "sha256": "b4e4c90d5402240b7822b39243cbcbc3085abf72cebefa3a57da4ce58abb304a",
+        "theorems": [
+          "verified",
+          "sourceSlice",
+          "forEveryProbability",
+          "pulseConflict",
+          "sourceConflict",
+          "scalarInput",
+          "zeroIdentities"
+        ]
+      }
+    ],
+    "scope": "initial-value identities",
+    "submission": "c3869a346988cd42de605f3fad7ee66177e6f8516f9812c9b966acf30bfe9d25"
+  },
+  "P0534": {
+    "modules": [
+      {
+        "file": "Scope.lean",
+        "sha256": "e4bd41273b2edc366d34bdf1144e196e579d8b4264b035df29adb698812b9bea",
+        "theorems": [
+          "publicDomains",
+          "prefixMeas",
+          "prefixPointwise",
+          "onceIff",
+          "actionsIff",
+          "fullFiber",
+          "allGridReturns",
+          "samePrimal",
+          "everyOriginalInput",
+          "strictBoundary",
+          "verified"
+        ]
+      }
+    ],
+    "scope": "discrete grid, prefix policies and input domain",
+    "submission": "4f0146540cd105096bdac572dd5c554543741f66dbaa801022c2088add8eb1a7"
+  }
+}

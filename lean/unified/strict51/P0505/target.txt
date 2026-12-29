@@ -1,0 +1,5 @@
+∀ (o : Workload505.StochasticOps) (r : Workload505.PolicyRules Queue505)
+      (w : Workload505.Basis) {Ω X D : Type} [MeasurableSpace Ω]
+      (k : Fixed505.Primitive Ω → Strict505.Contract (Fixed505.par o r w) X D),
+    ¬ PlanGraph.Strict.AllFeasible
+      (WholeReference.model (Fixed505.par o r w)) (Fixed505.literal k)

@@ -1,0 +1,706 @@
+{
+  "problem": "P0505",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "FiniteReference.Parameter.nClass": {
+      "owner": "FiniteReference.Parameter",
+      "name": "nClass",
+      "type": "Nat",
+      "aliases": [
+        "类别数（FiniteReference.Parameter.nClass）",
+        "nClass",
+        "n class"
+      ],
+      "parent": false,
+      "meaning": "类别数（FiniteReference.Parameter.nClass）"
+    },
+    "FiniteReference.Parameter.nServer": {
+      "owner": "FiniteReference.Parameter",
+      "name": "nServer",
+      "type": "Nat",
+      "aliases": [
+        "服务台数（FiniteReference.Parameter.nServer）",
+        "字段（FiniteReference.Parameter.nServer）",
+        "nServer",
+        "n server"
+      ],
+      "parent": false,
+      "meaning": "服务台数（FiniteReference.Parameter.nServer）"
+    },
+    "FiniteReference.Parameter.Omega": {
+      "owner": "FiniteReference.Parameter",
+      "name": "Omega",
+      "type": "Type",
+      "aliases": [
+        "样本空间类型（FiniteReference.Parameter.Omega）",
+        "Omega",
+        "omega"
+      ],
+      "parent": false,
+      "meaning": "样本空间类型（FiniteReference.Parameter.Omega）"
+    },
+    "FiniteReference.Input.scale": {
+      "owner": "FiniteReference.Input",
+      "name": "scale",
+      "type": "Nat",
+      "aliases": [
+        "规模参数（FiniteReference.Input.scale）",
+        "字段（FiniteReference.Input.scale）",
+        "scale"
+      ],
+      "parent": false,
+      "meaning": "规模参数（FiniteReference.Input.scale）"
+    },
+    "FiniteReference.Input.discount": {
+      "owner": "FiniteReference.Input",
+      "name": "discount",
+      "type": "ℝ",
+      "aliases": [
+        "折现（FiniteReference.Input.discount）",
+        "discount"
+      ],
+      "parent": false,
+      "meaning": "折现（FiniteReference.Input.discount）"
+    },
+    "FiniteReference.Input.holding": {
+      "owner": "FiniteReference.Input",
+      "name": "holding",
+      "type": "((Fin p.nClass) → ℝ)",
+      "aliases": [
+        "持有（FiniteReference.Input.holding）",
+        "holding"
+      ],
+      "parent": false,
+      "meaning": "持有（FiniteReference.Input.holding）"
+    },
+    "FiniteReference.Input.arrivals": {
+      "owner": "FiniteReference.Input",
+      "name": "arrivals",
+      "type": "((Fin p.nClass) → (p.Omega → (ℝ → Int)))",
+      "aliases": [
+        "累计到达（FiniteReference.Input.arrivals）",
+        "字段（FiniteReference.Input.arrivals）",
+        "arrivals"
+      ],
+      "parent": false,
+      "meaning": "累计到达（FiniteReference.Input.arrivals）"
+    },
+    "FiniteReference.Input.potential": {
+      "owner": "FiniteReference.Input",
+      "name": "potential",
+      "type": "((Fin p.nClass) → ((Fin p.nServer) → (p.Omega → (ℝ → Int))))",
+      "aliases": [
+        "潜在服务过程（FiniteReference.Input.potential）",
+        "字段（FiniteReference.Input.potential）",
+        "potential"
+      ],
+      "parent": false,
+      "meaning": "潜在服务过程（FiniteReference.Input.potential）"
+    },
+    "FiniteReference.Input.adapted": {
+      "owner": "FiniteReference.Input",
+      "name": "adapted",
+      "type": "(((Fin p.nClass) → ((Fin p.nServer) → (p.Omega → (ℝ → ℝ)))) → (((Fin p.nClass) → (p.Omega → (ℝ → Int))) → (((Fin p.nClass) → ((Fin p.nServer) → (p.Omega → (ℝ → Int)))) → Prop)))",
+      "aliases": [
+        "非预见分配条件（FiniteReference.Input.adapted）",
+        "字段（FiniteReference.Input.adapted）",
+        "adapted"
+      ],
+      "parent": false,
+      "meaning": "非预见分配条件（FiniteReference.Input.adapted）"
+    },
+    "FiniteReference.Input.integrateTo": {
+      "owner": "FiniteReference.Input",
+      "name": "integrateTo",
+      "type": "(ℝ → ((ℝ → ℝ) → ℝ))",
+      "aliases": [
+        "截至指定时刻的积分（FiniteReference.Input.integrateTo）",
+        "字段（FiniteReference.Input.integrateTo）",
+        "integrateTo",
+        "integrate to"
+      ],
+      "parent": false,
+      "meaning": "截至指定时刻的积分（FiniteReference.Input.integrateTo）"
+    },
+    "FiniteReference.Input.integral": {
+      "owner": "FiniteReference.Input",
+      "name": "integral",
+      "type": "((ℝ → ℝ) → ℝ)",
+      "aliases": [
+        "积分（FiniteReference.Input.integral）",
+        "integral"
+      ],
+      "parent": false,
+      "meaning": "积分（FiniteReference.Input.integral）"
+    },
+    "FiniteReference.Input.expect": {
+      "owner": "FiniteReference.Input",
+      "name": "expect",
+      "type": "((p.Omega → ℝ) → ℝ)",
+      "aliases": [
+        "期望（FiniteReference.Input.expect）",
+        "expect"
+      ],
+      "parent": false,
+      "meaning": "期望（FiniteReference.Input.expect）"
+    },
+    "FiniteReference.Plan.allocation": {
+      "owner": "FiniteReference.Plan",
+      "name": "allocation",
+      "type": "((Fin p.nClass) → ((Fin p.nServer) → (p.Omega → (ℝ → ℝ))))",
+      "aliases": [
+        "累计服务分配（FiniteReference.Plan.allocation）",
+        "字段（FiniteReference.Plan.allocation）",
+        "allocation"
+      ],
+      "parent": false,
+      "meaning": "累计服务分配（FiniteReference.Plan.allocation）"
+    },
+    "Workload505.Family.queue": {
+      "owner": "Workload505.Family",
+      "name": "queue",
+      "type": "ℕ → Input p",
+      "aliases": [
+        "各规模的队列输入（Workload505.Family.queue）",
+        "字段（Workload505.Family.queue）",
+        "queue"
+      ],
+      "parent": false,
+      "meaning": "各规模的队列输入（Workload505.Family.queue）"
+    },
+    "Workload505.Family.gamma": {
+      "owner": "Workload505.Family",
+      "name": "gamma",
+      "type": "ℝ",
+      "aliases": [
+        "折扣因子（Workload505.Family.gamma）",
+        "字段（Workload505.Family.gamma）",
+        "gamma"
+      ],
+      "parent": false,
+      "meaning": "折扣因子（Workload505.Family.gamma）"
+    },
+    "Workload505.Family.h": {
+      "owner": "Workload505.Family",
+      "name": "h",
+      "type": "Fin p.nClass → ℝ",
+      "aliases": [
+        "单位持有成本（Workload505.Family.h）",
+        "字段（Workload505.Family.h）",
+        "h"
+      ],
+      "parent": false,
+      "meaning": "单位持有成本（Workload505.Family.h）"
+    },
+    "Workload505.Family.arrival": {
+      "owner": "Workload505.Family",
+      "name": "arrival",
+      "type": "Fin p.nClass → ℝ",
+      "aliases": [
+        "到达速率（Workload505.Family.arrival）",
+        "字段（Workload505.Family.arrival）",
+        "arrival"
+      ],
+      "parent": false,
+      "meaning": "到达速率（Workload505.Family.arrival）"
+    },
+    "Workload505.Family.arrivalHat": {
+      "owner": "Workload505.Family",
+      "name": "arrivalHat",
+      "type": "Fin p.nClass → ℝ",
+      "aliases": [
+        "到达率二阶修正（Workload505.Family.arrivalHat）",
+        "字段（Workload505.Family.arrivalHat）",
+        "arrivalHat",
+        "arrival hat"
+      ],
+      "parent": false,
+      "meaning": "到达率二阶修正（Workload505.Family.arrivalHat）"
+    },
+    "Workload505.Family.ca2": {
+      "owner": "Workload505.Family",
+      "name": "ca2",
+      "type": "Fin p.nClass → ℝ",
+      "aliases": [
+        "到达间隔平方变异系数（Workload505.Family.ca2）",
+        "字段（Workload505.Family.ca2）",
+        "ca2"
+      ],
+      "parent": false,
+      "meaning": "到达间隔平方变异系数（Workload505.Family.ca2）"
+    },
+    "Workload505.Family.mu": {
+      "owner": "Workload505.Family",
+      "name": "mu",
+      "type": "Mix p",
+      "aliases": [
+        "参数μ（Workload505.Family.mu）",
+        "mu"
+      ],
+      "parent": false,
+      "meaning": "参数μ（Workload505.Family.mu）"
+    },
+    "Workload505.Family.muHat": {
+      "owner": "Workload505.Family",
+      "name": "muHat",
+      "type": "Mix p",
+      "aliases": [
+        "服务速率二阶修正（Workload505.Family.muHat）",
+        "字段（Workload505.Family.muHat）",
+        "muHat",
+        "mu hat"
+      ],
+      "parent": false,
+      "meaning": "服务速率二阶修正（Workload505.Family.muHat）"
+    },
+    "Workload505.Family.cs2": {
+      "owner": "Workload505.Family",
+      "name": "cs2",
+      "type": "Mix p",
+      "aliases": [
+        "服务时长平方变异系数（Workload505.Family.cs2）",
+        "字段（Workload505.Family.cs2）",
+        "cs2"
+      ],
+      "parent": false,
+      "meaning": "服务时长平方变异系数（Workload505.Family.cs2）"
+    },
+    "Workload505.Family.lowEnd": {
+      "owner": "Workload505.Family",
+      "name": "lowEnd",
+      "type": "Mix p",
+      "aliases": [
+        "可行分配线段起点（Workload505.Family.lowEnd）",
+        "字段（Workload505.Family.lowEnd）",
+        "lowEnd",
+        "low end"
+      ],
+      "parent": false,
+      "meaning": "可行分配线段起点（Workload505.Family.lowEnd）"
+    },
+    "Workload505.Family.highEnd": {
+      "owner": "Workload505.Family",
+      "name": "highEnd",
+      "type": "Mix p",
+      "aliases": [
+        "可行分配线段终点（Workload505.Family.highEnd）",
+        "字段（Workload505.Family.highEnd）",
+        "highEnd",
+        "high end"
+      ],
+      "parent": false,
+      "meaning": "可行分配线段终点（Workload505.Family.highEnd）"
+    },
+    "Workload505.Basis.W": {
+      "owner": "Workload505.Basis",
+      "name": "W",
+      "type": "Type",
+      "aliases": [
+        "随机基空间（Workload505.Basis.W）",
+        "字段（Workload505.Basis.W）",
+        "W",
+        "w"
+      ],
+      "parent": false,
+      "meaning": "随机基空间（Workload505.Basis.W）"
+    },
+    "Workload505.Basis.events": {
+      "owner": "Workload505.Basis",
+      "name": "events",
+      "type": "MeasurableSpace W",
+      "aliases": [
+        "可测事件结构（Workload505.Basis.events）",
+        "字段（Workload505.Basis.events）",
+        "events"
+      ],
+      "parent": false,
+      "meaning": "可测事件结构（Workload505.Basis.events）"
+    },
+    "Workload505.Basis.law": {
+      "owner": "Workload505.Basis",
+      "name": "law",
+      "type": "@Measure W events",
+      "aliases": [
+        "联合概率测度（Workload505.Basis.law）",
+        "概率律（Workload505.Basis.law）",
+        "law"
+      ],
+      "parent": false,
+      "meaning": "联合概率测度（Workload505.Basis.law）"
+    },
+    "Workload505.Basis.probability": {
+      "owner": "Workload505.Basis",
+      "name": "probability",
+      "type": "@IsProbabilityMeasure W events law",
+      "aliases": [
+        "概率测度条件（Workload505.Basis.probability）",
+        "字段（Workload505.Basis.probability）",
+        "probability"
+      ],
+      "parent": false,
+      "meaning": "概率测度条件（Workload505.Basis.probability）"
+    },
+    "Workload505.Basis.info": {
+      "owner": "Workload505.Basis",
+      "name": "info",
+      "type": "Filtration Clock events",
+      "aliases": [
+        "信息滤过（Workload505.Basis.info）",
+        "字段（Workload505.Basis.info）",
+        "info"
+      ],
+      "parent": false,
+      "meaning": "信息滤过（Workload505.Basis.info）"
+    },
+    "Workload505.Basis.B": {
+      "owner": "Workload505.Basis",
+      "name": "B",
+      "type": "Process W ℝ",
+      "aliases": [
+        "布朗运动过程（Workload505.Basis.B）",
+        "字段（Workload505.Basis.B）",
+        "B",
+        "b"
+      ],
+      "parent": false,
+      "meaning": "布朗运动过程（Workload505.Basis.B）"
+    },
+    "Workload505.StochasticOps.standardBrownian": {
+      "owner": "Workload505.StochasticOps",
+      "name": "standardBrownian",
+      "type": "Basis → Prop",
+      "aliases": [
+        "标准布朗运动条件（Workload505.StochasticOps.standardBrownian）",
+        "字段（Workload505.StochasticOps.standardBrownian）",
+        "standardBrownian",
+        "standard brownian"
+      ],
+      "parent": false,
+      "meaning": "标准布朗运动条件（Workload505.StochasticOps.standardBrownian）"
+    },
+    "Workload505.StochasticOps.ito": {
+      "owner": "Workload505.StochasticOps",
+      "name": "ito",
+      "type": "(w : Basis) → Process w.W ℝ → Process w.W ℝ",
+      "aliases": [
+        "伊藤随机积分（Workload505.StochasticOps.ito）",
+        "字段（Workload505.StochasticOps.ito）",
+        "ito"
+      ],
+      "parent": false,
+      "meaning": "伊藤随机积分（Workload505.StochasticOps.ito）"
+    },
+    "Workload505.Control.xi": {
+      "owner": "Workload505.Control",
+      "name": "xi",
+      "type": "Process w.W (Mix p)",
+      "aliases": [
+        "工作负荷控制（Workload505.Control.xi）",
+        "字段（Workload505.Control.xi）",
+        "xi"
+      ],
+      "parent": false,
+      "meaning": "工作负荷控制（Workload505.Control.xi）"
+    },
+    "Workload505.Control.z": {
+      "owner": "Workload505.Control",
+      "name": "z",
+      "type": "Process w.W ℝ",
+      "aliases": [
+        "反射后的工作负荷（Workload505.Control.z）",
+        "字段（Workload505.Control.z）",
+        "z"
+      ],
+      "parent": false,
+      "meaning": "反射后的工作负荷（Workload505.Control.z）"
+    },
+    "Workload505.Control.regulator": {
+      "owner": "Workload505.Control",
+      "name": "regulator",
+      "type": "Process w.W ℝ",
+      "aliases": [
+        "边界调节过程（Workload505.Control.regulator）",
+        "字段（Workload505.Control.regulator）",
+        "regulator"
+      ],
+      "parent": false,
+      "meaning": "边界调节过程（Workload505.Control.regulator）"
+    },
+    "Workload505.PolicyRules.nonPreemptive": {
+      "owner": "Workload505.PolicyRules",
+      "name": "nonPreemptive",
+      "type": "Input p → Plan p → Prop",
+      "aliases": [
+        "非抢占条件（Workload505.PolicyRules.nonPreemptive）",
+        "字段（Workload505.PolicyRules.nonPreemptive）",
+        "nonPreemptive",
+        "non preemptive"
+      ],
+      "parent": false,
+      "meaning": "非抢占条件（Workload505.PolicyRules.nonPreemptive）"
+    },
+    "Workload505.PolicyRules.followsModeAtEpochs": {
+      "owner": "Workload505.PolicyRules",
+      "name": "followsModeAtEpochs",
+      "type": "Family p → ℕ → ℕ → Plan p → Prop",
+      "aliases": [
+        "按决策时刻执行阈值规则（Workload505.PolicyRules.followsModeAtEpochs）",
+        "字段（Workload505.PolicyRules.followsModeAtEpochs）",
+        "followsModeAtEpochs",
+        "follows mode at epochs"
+      ],
+      "parent": false,
+      "meaning": "按决策时刻执行阈值规则（Workload505.PolicyRules.followsModeAtEpochs）"
+    },
+    "WholeReference.Parameter.queue": {
+      "owner": "WholeReference.Parameter",
+      "name": "queue",
+      "type": "FiniteReference.Parameter",
+      "aliases": [
+        "队列参数（WholeReference.Parameter.queue）",
+        "字段（WholeReference.Parameter.queue）",
+        "queue"
+      ],
+      "parent": false,
+      "meaning": "队列参数（WholeReference.Parameter.queue）"
+    },
+    "WholeReference.Parameter.stochastic": {
+      "owner": "WholeReference.Parameter",
+      "name": "stochastic",
+      "type": "StochasticOps",
+      "aliases": [
+        "随机分析算子（WholeReference.Parameter.stochastic）",
+        "字段（WholeReference.Parameter.stochastic）",
+        "stochastic"
+      ],
+      "parent": false,
+      "meaning": "随机分析算子（WholeReference.Parameter.stochastic）"
+    },
+    "WholeReference.Parameter.rules": {
+      "owner": "WholeReference.Parameter",
+      "name": "rules",
+      "type": "PolicyRules queue",
+      "aliases": [
+        "非抢占与阈值调度规则（WholeReference.Parameter.rules）",
+        "字段（WholeReference.Parameter.rules）",
+        "rules"
+      ],
+      "parent": false,
+      "meaning": "非抢占与阈值调度规则（WholeReference.Parameter.rules）"
+    },
+    "WholeReference.Parameter.basis": {
+      "owner": "WholeReference.Parameter",
+      "name": "basis",
+      "type": "Basis",
+      "aliases": [
+        "带滤过的概率空间（WholeReference.Parameter.basis）",
+        "字段（WholeReference.Parameter.basis）",
+        "basis"
+      ],
+      "parent": false,
+      "meaning": "带滤过的概率空间（WholeReference.Parameter.basis）"
+    },
+    "WholeReference.Input.request": {
+      "owner": "WholeReference.Input",
+      "name": "request",
+      "type": "Request p.queue",
+      "aliases": [
+        "队列或扩散问题类型（WholeReference.Input.request）",
+        "字段（WholeReference.Input.request）",
+        "request"
+      ],
+      "parent": false,
+      "meaning": "队列或扩散问题类型（WholeReference.Input.request）"
+    },
+    "WholeReference.Plan.decision": {
+      "owner": "WholeReference.Plan",
+      "name": "decision",
+      "type": "Decision p",
+      "aliases": [
+        "对应问题的决策分支（WholeReference.Plan.decision）",
+        "字段（WholeReference.Plan.decision）",
+        "decision"
+      ],
+      "parent": false,
+      "meaning": "对应问题的决策分支（WholeReference.Plan.decision）"
+    }
+  },
+  "structures": {
+    "FiniteReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "FiniteReference.Parameter.nClass",
+        "FiniteReference.Parameter.nServer",
+        "FiniteReference.Parameter.Omega"
+      ]
+    },
+    "FiniteReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "FiniteReference.Input.scale",
+        "FiniteReference.Input.discount",
+        "FiniteReference.Input.holding",
+        "FiniteReference.Input.arrivals",
+        "FiniteReference.Input.potential",
+        "FiniteReference.Input.adapted",
+        "FiniteReference.Input.integrateTo",
+        "FiniteReference.Input.integral",
+        "FiniteReference.Input.expect"
+      ]
+    },
+    "FiniteReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "FiniteReference.Plan.allocation"
+      ]
+    },
+    "Workload505.Family": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "Workload505.Family.queue",
+        "Workload505.Family.gamma",
+        "Workload505.Family.h",
+        "Workload505.Family.arrival",
+        "Workload505.Family.arrivalHat",
+        "Workload505.Family.ca2",
+        "Workload505.Family.mu",
+        "Workload505.Family.muHat",
+        "Workload505.Family.cs2",
+        "Workload505.Family.lowEnd",
+        "Workload505.Family.highEnd"
+      ]
+    },
+    "Workload505.Basis": {
+      "signature": "where",
+      "members": [
+        "Workload505.Basis.W",
+        "Workload505.Basis.events",
+        "Workload505.Basis.law",
+        "Workload505.Basis.probability",
+        "Workload505.Basis.info",
+        "Workload505.Basis.B"
+      ]
+    },
+    "Workload505.StochasticOps": {
+      "signature": "where",
+      "members": [
+        "Workload505.StochasticOps.standardBrownian",
+        "Workload505.StochasticOps.ito"
+      ]
+    },
+    "Workload505.Control": {
+      "signature": "(p : Parameter) (w : Basis) where",
+      "members": [
+        "Workload505.Control.xi",
+        "Workload505.Control.z",
+        "Workload505.Control.regulator"
+      ]
+    },
+    "Workload505.PolicyRules": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "Workload505.PolicyRules.nonPreemptive",
+        "Workload505.PolicyRules.followsModeAtEpochs"
+      ]
+    },
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.queue",
+        "WholeReference.Parameter.stochastic",
+        "WholeReference.Parameter.rules",
+        "WholeReference.Parameter.basis"
+      ]
+    },
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.request"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.decision"
+      ]
+    }
+  },
+  "variants": {
+    "WholeReference.Request": {
+      "signature": "(q : FiniteReference.Parameter) where",
+      "members": [
+        "WholeReference.Request.fixed",
+        "WholeReference.Request.dispatch",
+        "WholeReference.Request.workload",
+        "WholeReference.Request.asymptotic"
+      ]
+    },
+    "WholeReference.Decision": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Decision.allocation",
+        "WholeReference.Decision.diffusion",
+        "WholeReference.Decision.policies"
+      ]
+    }
+  },
+  "constructors": {
+    "WholeReference.Request.fixed": {
+      "type": "WholeReference.Request",
+      "signature": "(system : FiniteReference.Input q)"
+    },
+    "WholeReference.Request.dispatch": {
+      "type": "WholeReference.Request",
+      "signature": "(system : FiniteReference.Input q)"
+    },
+    "WholeReference.Request.workload": {
+      "type": "WholeReference.Request",
+      "signature": "(family : Family q) (start : ℝ)"
+    },
+    "WholeReference.Request.asymptotic": {
+      "type": "WholeReference.Request",
+      "signature": "(family : Family q)"
+    },
+    "WholeReference.Decision.allocation": {
+      "type": "WholeReference.Decision",
+      "signature": "(x : FiniteReference.Plan p.queue)"
+    },
+    "WholeReference.Decision.diffusion": {
+      "type": "WholeReference.Decision",
+      "signature": "(u : Control p.queue p.basis)"
+    },
+    "WholeReference.Decision.policies": {
+      "type": "WholeReference.Decision",
+      "signature": "(x : ℕ → FiniteReference.Plan p.queue)"
+    }
+  },
+  "type_notation": {
+    "Workload505.Mix": "(p : Parameter) := Fin p.nClass → Fin p.nServer → ℝ",
+    "Workload505.Clock": ":= ℝ≥0",
+    "Workload505.Process": "(W A : Type) := Clock → W → A",
+    "WholeReference.Value": "(_ : Parameter) := EReal"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.decision"
+    ]
+  },
+  "reference_modules": {
+    "FiniteReference.lean": "685089d7e1f16c489102ee84e3a48cd71b013cf30159a2f32bc89e514d840a0a",
+    "Workload.lean": "6124498357c527eb0d0a4b645c172aa57ce7c4f8b73ce0c57a13d39c9bb43dc2",
+    "WholeReference.lean": "3e3a084aec698c3d28163ef11036e98712ba294fb7887c4173c56e81fe0a4224"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

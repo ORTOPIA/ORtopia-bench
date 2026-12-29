@@ -1,0 +1,309 @@
+{
+  "problem": "P0522",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "WholeReference.Parameter.Curve": {
+      "owner": "WholeReference.Parameter",
+      "name": "Curve",
+      "type": "Type",
+      "aliases": [
+        "需求曲线集合",
+        "Curve",
+        "curve"
+      ],
+      "parent": false,
+      "meaning": "需求曲线集合"
+    },
+    "WholeReference.Parameter.Omega": {
+      "owner": "WholeReference.Parameter",
+      "name": "Omega",
+      "type": "Type",
+      "aliases": [
+        "随机样本空间",
+        "Omega",
+        "omega"
+      ],
+      "parent": false,
+      "meaning": "随机样本空间"
+    },
+    "WholeReference.Input.horizon": {
+      "owner": "WholeReference.Input",
+      "name": "horizon",
+      "type": "ℝ",
+      "aliases": [
+        "销售期限",
+        "horizon"
+      ],
+      "parent": false,
+      "meaning": "销售期限"
+    },
+    "WholeReference.Input.inventory": {
+      "owner": "WholeReference.Input",
+      "name": "inventory",
+      "type": "ℝ",
+      "aliases": [
+        "初始库存",
+        "inventory"
+      ],
+      "parent": false,
+      "meaning": "初始库存"
+    },
+    "WholeReference.Input.low": {
+      "owner": "WholeReference.Input",
+      "name": "low",
+      "type": "ℝ",
+      "aliases": [
+        "最低售价",
+        "low"
+      ],
+      "parent": false,
+      "meaning": "最低售价"
+    },
+    "WholeReference.Input.high": {
+      "owner": "WholeReference.Input",
+      "name": "high",
+      "type": "ℝ",
+      "aliases": [
+        "最高售价",
+        "high"
+      ],
+      "parent": false,
+      "meaning": "最高售价"
+    },
+    "WholeReference.Input.shutoff": {
+      "owner": "WholeReference.Input",
+      "name": "shutoff",
+      "type": "Option ℝ",
+      "aliases": [
+        "关断价格，空值表示正无穷（WholeReference.Input.shutoff）",
+        "字段（WholeReference.Input.shutoff）",
+        "shutoff"
+      ],
+      "parent": false,
+      "meaning": "关断价格，空值表示正无穷（WholeReference.Input.shutoff）"
+    },
+    "WholeReference.Input.maxRate": {
+      "owner": "WholeReference.Input",
+      "name": "maxRate",
+      "type": "ℝ",
+      "aliases": [
+        "最大需求率",
+        "maxRate",
+        "max rate"
+      ],
+      "parent": false,
+      "meaning": "最大需求率"
+    },
+    "WholeReference.Input.lowerK": {
+      "owner": "WholeReference.Input",
+      "name": "lowerK",
+      "type": "ℝ",
+      "aliases": [
+        "正则参数下界",
+        "lowerK",
+        "lower k"
+      ],
+      "parent": false,
+      "meaning": "正则参数下界"
+    },
+    "WholeReference.Input.upperK": {
+      "owner": "WholeReference.Input",
+      "name": "upperK",
+      "type": "ℝ",
+      "aliases": [
+        "正则参数上界",
+        "upperK",
+        "upper k"
+      ],
+      "parent": false,
+      "meaning": "正则参数上界"
+    },
+    "WholeReference.Input.minPeak": {
+      "owner": "WholeReference.Input",
+      "name": "minPeak",
+      "type": "ℝ",
+      "aliases": [
+        "峰值下界",
+        "minPeak",
+        "min peak"
+      ],
+      "parent": false,
+      "meaning": "峰值下界"
+    },
+    "WholeReference.Input.demand": {
+      "owner": "WholeReference.Input",
+      "name": "demand",
+      "type": "(p.Curve → (ℝ → ℝ))",
+      "aliases": [
+        "需求率函数",
+        "demand"
+      ],
+      "parent": false,
+      "meaning": "需求率函数"
+    },
+    "WholeReference.Input.poisson": {
+      "owner": "WholeReference.Input",
+      "name": "poisson",
+      "type": "(p.Omega → (ℝ → ℝ))",
+      "aliases": [
+        "泊松过程",
+        "poisson"
+      ],
+      "parent": false,
+      "meaning": "泊松过程"
+    },
+    "WholeReference.Input.cadlag": {
+      "owner": "WholeReference.Input",
+      "name": "cadlag",
+      "type": "(ℝ → ((ℝ → ℝ) → Prop))",
+      "aliases": [
+        "右连续有左极限条件",
+        "cadlag"
+      ],
+      "parent": false,
+      "meaning": "右连续有左极限条件"
+    },
+    "WholeReference.Input.measurable": {
+      "owner": "WholeReference.Input",
+      "name": "measurable",
+      "type": "(ℝ → ((ℝ → ℝ) → Prop))",
+      "aliases": [
+        "可测性条件",
+        "measurable"
+      ],
+      "parent": false,
+      "meaning": "可测性条件"
+    },
+    "WholeReference.Input.integral": {
+      "owner": "WholeReference.Input",
+      "name": "integral",
+      "type": "(ℝ → ((ℝ → ℝ) → ℝ))",
+      "aliases": [
+        "时间积分",
+        "integral"
+      ],
+      "parent": false,
+      "meaning": "时间积分"
+    },
+    "WholeReference.Input.stieltjes": {
+      "owner": "WholeReference.Input",
+      "name": "stieltjes",
+      "type": "(ℝ → ((ℝ → ℝ) → ((ℝ → ℝ) → ℝ)))",
+      "aliases": [
+        "斯蒂尔切斯积分",
+        "stieltjes"
+      ],
+      "parent": false,
+      "meaning": "斯蒂尔切斯积分"
+    },
+    "WholeReference.Input.almostSure": {
+      "owner": "WholeReference.Input",
+      "name": "almostSure",
+      "type": "((p.Omega → Prop) → Prop)",
+      "aliases": [
+        "几乎必然条件",
+        "almostSure",
+        "almost sure"
+      ],
+      "parent": false,
+      "meaning": "几乎必然条件"
+    },
+    "WholeReference.Input.expect": {
+      "owner": "WholeReference.Input",
+      "name": "expect",
+      "type": "((p.Omega → ℝ) → ℝ)",
+      "aliases": [
+        "期望算子",
+        "expect"
+      ],
+      "parent": false,
+      "meaning": "期望算子"
+    },
+    "WholeReference.Input.benchmark": {
+      "owner": "WholeReference.Input",
+      "name": "benchmark",
+      "type": "(p.Curve → ℝ)",
+      "aliases": [
+        "已知需求基准收益",
+        "benchmark"
+      ],
+      "parent": false,
+      "meaning": "已知需求基准收益"
+    },
+    "WholeReference.Plan.post": {
+      "owner": "WholeReference.Plan",
+      "name": "post",
+      "type": "(p.Curve → (p.Omega → (ℝ → ℝ)))",
+      "aliases": [
+        "在线定价策略",
+        "post"
+      ],
+      "parent": false,
+      "meaning": "在线定价策略"
+    }
+  },
+  "structures": {
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.Curve",
+        "WholeReference.Parameter.Omega"
+      ]
+    },
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.horizon",
+        "WholeReference.Input.inventory",
+        "WholeReference.Input.low",
+        "WholeReference.Input.high",
+        "WholeReference.Input.shutoff",
+        "WholeReference.Input.maxRate",
+        "WholeReference.Input.lowerK",
+        "WholeReference.Input.upperK",
+        "WholeReference.Input.minPeak",
+        "WholeReference.Input.demand",
+        "WholeReference.Input.poisson",
+        "WholeReference.Input.cadlag",
+        "WholeReference.Input.measurable",
+        "WholeReference.Input.integral",
+        "WholeReference.Input.stieltjes",
+        "WholeReference.Input.almostSure",
+        "WholeReference.Input.expect",
+        "WholeReference.Input.benchmark"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.post"
+      ]
+    }
+  },
+  "variants": {},
+  "constructors": {},
+  "type_notation": {
+    "WholeReference.Value": "(_ : Parameter) := ℝ"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.post"
+    ]
+  },
+  "reference_modules": {
+    "WholeReference.lean": "9f08eef8d828ed1c070dd4a46c32e29a407a7284c33910ebdb5f66129827f2a2"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

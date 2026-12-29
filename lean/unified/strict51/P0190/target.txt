@@ -1,0 +1,3 @@
+∀ m : P190Residual,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p190Param)
+      (p190Candidate m)

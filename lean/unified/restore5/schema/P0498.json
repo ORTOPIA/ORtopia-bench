@@ -1,0 +1,440 @@
+{
+  "problem": "P0498",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "WholeReference.Parameter.periods": {
+      "owner": "WholeReference.Parameter",
+      "name": "periods",
+      "type": "Nat",
+      "aliases": [
+        "期数（WholeReference.Parameter.periods）",
+        "字段（WholeReference.Parameter.periods）",
+        "periods"
+      ],
+      "parent": false,
+      "meaning": "期数（WholeReference.Parameter.periods）"
+    },
+    "WholeReference.Parameter.dim": {
+      "owner": "WholeReference.Parameter",
+      "name": "dim",
+      "type": "Nat",
+      "aliases": [
+        "维度（WholeReference.Parameter.dim）",
+        "dim"
+      ],
+      "parent": false,
+      "meaning": "维度（WholeReference.Parameter.dim）"
+    },
+    "WholeReference.Parameter.Context": {
+      "owner": "WholeReference.Parameter",
+      "name": "Context",
+      "type": "Type",
+      "aliases": [
+        "顾客上下文类型（WholeReference.Parameter.Context）",
+        "字段（WholeReference.Parameter.Context）",
+        "Context",
+        "context"
+      ],
+      "parent": false,
+      "meaning": "顾客上下文类型（WholeReference.Parameter.Context）"
+    },
+    "WholeReference.Parameter.cap": {
+      "owner": "WholeReference.Parameter",
+      "name": "cap",
+      "type": "Nat",
+      "aliases": [
+        "拟合次数上限（WholeReference.Parameter.cap）",
+        "字段（WholeReference.Parameter.cap）",
+        "cap"
+      ],
+      "parent": false,
+      "meaning": "拟合次数上限（WholeReference.Parameter.cap）"
+    },
+    "WholeReference.Input.context": {
+      "owner": "WholeReference.Input",
+      "name": "context",
+      "type": "Contexts p",
+      "aliases": [
+        "各期上下文（WholeReference.Input.context）",
+        "字段（WholeReference.Input.context）",
+        "context"
+      ],
+      "parent": false,
+      "meaning": "各期上下文（WholeReference.Input.context）"
+    },
+    "WholeReference.Input.phi": {
+      "owner": "WholeReference.Input",
+      "name": "phi",
+      "type": "p.Context → ℝ → Vec p",
+      "aliases": [
+        "实际报价与上下文的特征映射（WholeReference.Input.phi）",
+        "参数φ（WholeReference.Input.phi）",
+        "phi"
+      ],
+      "parent": false,
+      "meaning": "实际报价与上下文的特征映射（WholeReference.Input.phi）"
+    },
+    "WholeReference.Input.thetaStar": {
+      "owner": "WholeReference.Input",
+      "name": "thetaStar",
+      "type": "Vec p",
+      "aliases": [
+        "隐藏真参数向量（WholeReference.Input.thetaStar）",
+        "字段（WholeReference.Input.thetaStar）",
+        "thetaStar",
+        "theta star"
+      ],
+      "parent": false,
+      "meaning": "隐藏真参数向量（WholeReference.Input.thetaStar）"
+    },
+    "WholeReference.Input.zeta": {
+      "owner": "WholeReference.Input",
+      "name": "zeta",
+      "type": "ℝ",
+      "aliases": [
+        "指数族尺度因子（WholeReference.Input.zeta）",
+        "字段（WholeReference.Input.zeta）",
+        "zeta"
+      ],
+      "parent": false,
+      "meaning": "指数族尺度因子（WholeReference.Input.zeta）"
+    },
+    "WholeReference.Input.m": {
+      "owner": "WholeReference.Input",
+      "name": "m",
+      "type": "ℝ → ℝ",
+      "aliases": [
+        "累积母函数（WholeReference.Input.m）",
+        "字段（WholeReference.Input.m）",
+        "m"
+      ],
+      "parent": false,
+      "meaning": "累积母函数（WholeReference.Input.m）"
+    },
+    "WholeReference.Input.h": {
+      "owner": "WholeReference.Input",
+      "name": "h",
+      "type": "ℝ → ℝ",
+      "aliases": [
+        "基础对数密度项（WholeReference.Input.h）",
+        "字段（WholeReference.Input.h）",
+        "h"
+      ],
+      "parent": false,
+      "meaning": "基础对数密度项（WholeReference.Input.h）"
+    },
+    "WholeReference.Input.f": {
+      "owner": "WholeReference.Input",
+      "name": "f",
+      "type": "ℝ → ℝ",
+      "aliases": [
+        "需求连接函数（WholeReference.Input.f）",
+        "字段（WholeReference.Input.f）",
+        "f"
+      ],
+      "parent": false,
+      "meaning": "需求连接函数（WholeReference.Input.f）"
+    },
+    "WholeReference.Input.base": {
+      "owner": "WholeReference.Input",
+      "name": "base",
+      "type": "Measure ℝ",
+      "aliases": [
+        "需求基准测度（WholeReference.Input.base）",
+        "字段（WholeReference.Input.base）",
+        "base"
+      ],
+      "parent": false,
+      "meaning": "需求基准测度（WholeReference.Input.base）"
+    },
+    "WholeReference.Input.support": {
+      "owner": "WholeReference.Input",
+      "name": "support",
+      "type": "Set ℝ",
+      "aliases": [
+        "需求支撑集（WholeReference.Input.support）",
+        "字段（WholeReference.Input.support）",
+        "support"
+      ],
+      "parent": false,
+      "meaning": "需求支撑集（WholeReference.Input.support）"
+    },
+    "WholeReference.Input.boundY": {
+      "owner": "WholeReference.Input",
+      "name": "boundY",
+      "type": "ℝ",
+      "aliases": [
+        "需求绝对值上界（WholeReference.Input.boundY）",
+        "字段（WholeReference.Input.boundY）",
+        "boundY",
+        "bound y"
+      ],
+      "parent": false,
+      "meaning": "需求绝对值上界（WholeReference.Input.boundY）"
+    },
+    "WholeReference.Input.K": {
+      "owner": "WholeReference.Input",
+      "name": "K",
+      "type": "ℝ",
+      "aliases": [
+        "导数范围参数（WholeReference.Input.K）",
+        "字段（WholeReference.Input.K）",
+        "K",
+        "k"
+      ],
+      "parent": false,
+      "meaning": "导数范围参数（WholeReference.Input.K）"
+    },
+    "WholeReference.Input.G": {
+      "owner": "WholeReference.Input",
+      "name": "G",
+      "type": "ℝ",
+      "aliases": [
+        "尺度范围参数（WholeReference.Input.G）",
+        "字段（WholeReference.Input.G）",
+        "G",
+        "g"
+      ],
+      "parent": false,
+      "meaning": "尺度范围参数（WholeReference.Input.G）"
+    },
+    "WholeReference.Input.explore": {
+      "owner": "WholeReference.Input",
+      "name": "explore",
+      "type": "Nat",
+      "aliases": [
+        "探索阶段长度（WholeReference.Input.explore）",
+        "字段（WholeReference.Input.explore）",
+        "explore"
+      ],
+      "parent": false,
+      "meaning": "探索阶段长度（WholeReference.Input.explore）"
+    },
+    "WholeReference.Input.rho": {
+      "owner": "WholeReference.Input",
+      "name": "rho",
+      "type": "ℝ",
+      "aliases": [
+        "正则化参数（WholeReference.Input.rho）",
+        "字段（WholeReference.Input.rho）",
+        "rho"
+      ],
+      "parent": false,
+      "meaning": "正则化参数（WholeReference.Input.rho）"
+    },
+    "WholeReference.Input.gamma": {
+      "owner": "WholeReference.Input",
+      "name": "gamma",
+      "type": "ℝ",
+      "aliases": [
+        "置信数据参数（WholeReference.Input.gamma）",
+        "字段（WholeReference.Input.gamma）",
+        "gamma"
+      ],
+      "parent": false,
+      "meaning": "置信数据参数（WholeReference.Input.gamma）"
+    },
+    "WholeReference.Input.eps1": {
+      "owner": "WholeReference.Input",
+      "name": "eps1",
+      "type": "ℝ",
+      "aliases": [
+        "协方差隐私预算（WholeReference.Input.eps1）",
+        "字段（WholeReference.Input.eps1）",
+        "eps1"
+      ],
+      "parent": false,
+      "meaning": "协方差隐私预算（WholeReference.Input.eps1）"
+    },
+    "WholeReference.Input.delta1": {
+      "owner": "WholeReference.Input",
+      "name": "delta1",
+      "type": "ℝ",
+      "aliases": [
+        "协方差隐私松弛（WholeReference.Input.delta1）",
+        "字段（WholeReference.Input.delta1）",
+        "delta1"
+      ],
+      "parent": false,
+      "meaning": "协方差隐私松弛（WholeReference.Input.delta1）"
+    },
+    "WholeReference.Input.eps2": {
+      "owner": "WholeReference.Input",
+      "name": "eps2",
+      "type": "ℝ",
+      "aliases": [
+        "拟合隐私预算（WholeReference.Input.eps2）",
+        "字段（WholeReference.Input.eps2）",
+        "eps2"
+      ],
+      "parent": false,
+      "meaning": "拟合隐私预算（WholeReference.Input.eps2）"
+    },
+    "WholeReference.Input.delta2": {
+      "owner": "WholeReference.Input",
+      "name": "delta2",
+      "type": "ℝ",
+      "aliases": [
+        "拟合隐私松弛（WholeReference.Input.delta2）",
+        "字段（WholeReference.Input.delta2）",
+        "delta2"
+      ],
+      "parent": false,
+      "meaning": "拟合隐私松弛（WholeReference.Input.delta2）"
+    },
+    "WholeReference.Input.firstRelease": {
+      "owner": "WholeReference.Input",
+      "name": "firstRelease",
+      "type": "Option (Mat p)",
+      "aliases": [
+        "初始发布矩阵（WholeReference.Input.firstRelease）",
+        "字段（WholeReference.Input.firstRelease）",
+        "firstRelease",
+        "first release"
+      ],
+      "parent": false,
+      "meaning": "初始发布矩阵（WholeReference.Input.firstRelease）"
+    },
+    "WholeReference.Input.seedLaw": {
+      "owner": "WholeReference.Input",
+      "name": "seedLaw",
+      "type": "Measure Seed",
+      "aliases": [
+        "定价扰动联合分布（WholeReference.Input.seedLaw）",
+        "字段（WholeReference.Input.seedLaw）",
+        "seedLaw",
+        "seed law"
+      ],
+      "parent": false,
+      "meaning": "定价扰动联合分布（WholeReference.Input.seedLaw）"
+    },
+    "WholeReference.Input.uniform": {
+      "owner": "WholeReference.Input",
+      "name": "uniform",
+      "type": "Seed → Time p → ℝ",
+      "aliases": [
+        "探索随机量（WholeReference.Input.uniform）",
+        "字段（WholeReference.Input.uniform）",
+        "uniform"
+      ],
+      "parent": false,
+      "meaning": "探索随机量（WholeReference.Input.uniform）"
+    },
+    "WholeReference.Input.treeNoise": {
+      "owner": "WholeReference.Input",
+      "name": "treeNoise",
+      "type": "Seed → Time p → Mat p",
+      "aliases": [
+        "树节点扰动（WholeReference.Input.treeNoise）",
+        "字段（WholeReference.Input.treeNoise）",
+        "treeNoise",
+        "tree noise"
+      ],
+      "parent": false,
+      "meaning": "树节点扰动（WholeReference.Input.treeNoise）"
+    },
+    "WholeReference.Input.fitNoise": {
+      "owner": "WholeReference.Input",
+      "name": "fitNoise",
+      "type": "Seed → Fin p.cap → Vec p",
+      "aliases": [
+        "拟合扰动（WholeReference.Input.fitNoise）",
+        "字段（WholeReference.Input.fitNoise）",
+        "fitNoise",
+        "fit noise"
+      ],
+      "parent": false,
+      "meaning": "拟合扰动（WholeReference.Input.fitNoise）"
+    },
+    "WholeReference.Plan.price": {
+      "owner": "WholeReference.Plan",
+      "name": "price",
+      "type": "Contexts p → Series p → Seed → Series p",
+      "aliases": [
+        "价格（WholeReference.Plan.price）",
+        "price"
+      ],
+      "parent": false,
+      "meaning": "价格（WholeReference.Plan.price）"
+    }
+  },
+  "structures": {
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.periods",
+        "WholeReference.Parameter.dim",
+        "WholeReference.Parameter.Context",
+        "WholeReference.Parameter.cap"
+      ]
+    },
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.context",
+        "WholeReference.Input.phi",
+        "WholeReference.Input.thetaStar",
+        "WholeReference.Input.zeta",
+        "WholeReference.Input.m",
+        "WholeReference.Input.h",
+        "WholeReference.Input.f",
+        "WholeReference.Input.base",
+        "WholeReference.Input.support",
+        "WholeReference.Input.boundY",
+        "WholeReference.Input.K",
+        "WholeReference.Input.G",
+        "WholeReference.Input.explore",
+        "WholeReference.Input.rho",
+        "WholeReference.Input.gamma",
+        "WholeReference.Input.eps1",
+        "WholeReference.Input.delta1",
+        "WholeReference.Input.eps2",
+        "WholeReference.Input.delta2",
+        "WholeReference.Input.firstRelease",
+        "WholeReference.Input.seedLaw",
+        "WholeReference.Input.uniform",
+        "WholeReference.Input.treeNoise",
+        "WholeReference.Input.fitNoise"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.price"
+      ]
+    }
+  },
+  "variants": {},
+  "constructors": {},
+  "type_notation": {
+    "WholeReference.Time": "(p : Parameter) := Fin p.periods",
+    "WholeReference.Vec": "(p : Parameter) := Fin p.dim → ℝ",
+    "WholeReference.Mat": "(p : Parameter) := Matrix (Fin p.dim) (Fin p.dim) ℝ",
+    "WholeReference.Series": "(p : Parameter) := Time p → ℝ",
+    "WholeReference.Contexts": "(p : Parameter) := Time p → p.Context",
+    "WholeReference.Seed": ":= ℕ → ℝ",
+    "WholeReference.Value": "(_p : Parameter) := ℝ"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.price"
+    ]
+  },
+  "reference_modules": {
+    "GeneralInput.lean": "f696e721eb758ca107a47d22f0f12f60424153b663441360a249da68ba344990",
+    "WholeReference.lean": "3a44a6a45f934d2aada5ce8f7dd437264205ff9dad2007cb6d5ccb923215a30d"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

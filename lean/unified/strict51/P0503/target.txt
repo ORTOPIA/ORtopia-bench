@@ -1,0 +1,3 @@
+∀ m : P503Model,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p503Par)
+      (p503Candidate m)

@@ -225,7 +225,7 @@ def check_ready(pid, work, compiler):
     from whole import reviewed_proofs
 
     strict = None
-    if not reviewed_proofs.REPLAY_FIRST:
+    if not reviewed_proofs.replay_first():
         proof_limits.mark_phase("r9-strict")
         source = "import PlanGraph\nimport GraphTransfer\nimport Submission\n" + options
         source += kernel._find(

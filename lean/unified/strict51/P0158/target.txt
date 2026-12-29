@@ -1,0 +1,3 @@
+∀ m : Rail158Model,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p158Param)
+      (rail158Candidate m)

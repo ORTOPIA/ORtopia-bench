@@ -1,0 +1,3 @@
+∀ m : Bus502Residual,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model bus502Param)
+      (bus502Candidate m)

@@ -1,0 +1,3 @@
+∀ m : Joint468.SubmissionModel Queue468.Ω,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model (q468_parameter Queue468.Ω))
+      (Bound.restrict m Delayed468.immediate)

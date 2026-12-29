@@ -1,0 +1,671 @@
+{
+  "problem": "P0468",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "LearningQueues.Parameter.order": {
+      "owner": "LearningQueues.Parameter",
+      "name": "order",
+      "type": "Nat",
+      "aliases": [
+        "网络规模",
+        "order"
+      ],
+      "parent": false,
+      "meaning": "网络规模"
+    },
+    "LearningQueues.Parameter.extraActions": {
+      "owner": "LearningQueues.Parameter",
+      "name": "extraActions",
+      "type": "Nat",
+      "aliases": [
+        "首个动作外的动作数",
+        "extraActions",
+        "extra actions"
+      ],
+      "parent": false,
+      "meaning": "首个动作外的动作数"
+    },
+    "LearningQueues.Input.algo": {
+      "owner": "LearningQueues.Input",
+      "name": "algo",
+      "type": "Algorithm",
+      "aliases": [
+        "学习算法类别",
+        "algo"
+      ],
+      "parent": false,
+      "meaning": "学习算法类别"
+    },
+    "LearningQueues.Input.arrival": {
+      "owner": "LearningQueues.Input",
+      "name": "arrival",
+      "type": "I p → ℝ",
+      "aliases": [
+        "到达时刻（LearningQueues.Input.arrival）",
+        "顾客到达率",
+        "arrival"
+      ],
+      "parent": false,
+      "meaning": "到达时刻（LearningQueues.Input.arrival）"
+    },
+    "LearningQueues.Input.service": {
+      "owner": "LearningQueues.Input",
+      "name": "service",
+      "type": "I p → ℝ",
+      "aliases": [
+        "服务器服务率",
+        "service"
+      ],
+      "parent": false,
+      "meaning": "服务器服务率"
+    },
+    "LearningQueues.Input.epsilon": {
+      "owner": "LearningQueues.Input",
+      "name": "epsilon",
+      "type": "ℝ",
+      "aliases": [
+        "负载裕量",
+        "epsilon"
+      ],
+      "parent": false,
+      "meaning": "负载裕量"
+    },
+    "LearningQueues.Input.alpha": {
+      "owner": "LearningQueues.Input",
+      "name": "alpha",
+      "type": "ℝ",
+      "aliases": [
+        "学习参数甲",
+        "alpha"
+      ],
+      "parent": false,
+      "meaning": "学习参数甲"
+    },
+    "LearningQueues.Input.beta": {
+      "owner": "LearningQueues.Input",
+      "name": "beta",
+      "type": "ℝ",
+      "aliases": [
+        "学习参数乙",
+        "beta"
+      ],
+      "parent": false,
+      "meaning": "学习参数乙"
+    },
+    "LearningQueues.Input.hzero": {
+      "owner": "LearningQueues.Input",
+      "name": "hzero",
+      "type": "ℝ",
+      "aliases": [
+        "初始采样参数",
+        "hzero"
+      ],
+      "parent": false,
+      "meaning": "初始采样参数"
+    },
+    "LearningQueues.Input.trueMean": {
+      "owner": "LearningQueues.Input",
+      "name": "trueMean",
+      "type": "Flow p",
+      "aliases": [
+        "真实匹配收益均值",
+        "trueMean",
+        "true mean"
+      ],
+      "parent": false,
+      "meaning": "真实匹配收益均值"
+    },
+    "LearningQueues.Input.basic": {
+      "owner": "LearningQueues.Input",
+      "name": "basic",
+      "type": "A p → Flow p",
+      "aliases": [
+        "基本可行流量方案",
+        "basic"
+      ],
+      "parent": false,
+      "meaning": "基本可行流量方案"
+    },
+    "LearningQueues.Input.tie": {
+      "owner": "LearningQueues.Input",
+      "name": "tie",
+      "type": "Nat → Log p → Finset (A p) → A p",
+      "aliases": [
+        "并列动作选择规则",
+        "tie"
+      ],
+      "parent": false,
+      "meaning": "并列动作选择规则"
+    },
+    "LearningQueues.JointInput.Window.typ": {
+      "owner": "LearningQueues.JointInput.Window",
+      "name": "typ",
+      "type": "I p",
+      "aliases": [
+        "顾客类型（LearningQueues.JointInput.Window.typ）",
+        "字段（LearningQueues.JointInput.Window.typ）",
+        "typ"
+      ],
+      "parent": false,
+      "meaning": "顾客类型（LearningQueues.JointInput.Window.typ）"
+    },
+    "LearningQueues.JointInput.Window.left": {
+      "owner": "LearningQueues.JointInput.Window",
+      "name": "left",
+      "type": "ℝ",
+      "aliases": [
+        "剩余（LearningQueues.JointInput.Window.left）",
+        "left"
+      ],
+      "parent": false,
+      "meaning": "剩余（LearningQueues.JointInput.Window.left）"
+    },
+    "LearningQueues.JointInput.Window.right": {
+      "owner": "LearningQueues.JointInput.Window",
+      "name": "right",
+      "type": "ℝ",
+      "aliases": [
+        "区间右端点（LearningQueues.JointInput.Window.right）",
+        "字段（LearningQueues.JointInput.Window.right）",
+        "right"
+      ],
+      "parent": false,
+      "meaning": "区间右端点（LearningQueues.JointInput.Window.right）"
+    },
+    "LearningQueues.JointInput.Window.k": {
+      "owner": "LearningQueues.JointInput.Window",
+      "name": "k",
+      "type": "ℕ",
+      "aliases": [
+        "区间到达数（LearningQueues.JointInput.Window.k）",
+        "字段（LearningQueues.JointInput.Window.k）",
+        "k"
+      ],
+      "parent": false,
+      "meaning": "区间到达数（LearningQueues.JointInput.Window.k）"
+    },
+    "LearningQueues.JointInput.Window.left_nonneg": {
+      "owner": "LearningQueues.JointInput.Window",
+      "name": "left_nonneg",
+      "type": "0 ≤ left",
+      "aliases": [
+        "左端点非负（LearningQueues.JointInput.Window.left_nonneg）",
+        "字段（LearningQueues.JointInput.Window.left_nonneg）",
+        "left_nonneg",
+        "left nonneg"
+      ],
+      "parent": false,
+      "meaning": "左端点非负（LearningQueues.JointInput.Window.left_nonneg）"
+    },
+    "LearningQueues.JointInput.Window.ordered": {
+      "owner": "LearningQueues.JointInput.Window",
+      "name": "ordered",
+      "type": "left ≤ right",
+      "aliases": [
+        "区间有序（LearningQueues.JointInput.Window.ordered）",
+        "字段（LearningQueues.JointInput.Window.ordered）",
+        "ordered"
+      ],
+      "parent": false,
+      "meaning": "区间有序（LearningQueues.JointInput.Window.ordered）"
+    },
+    "LearningQueues.JointInput.Process.law": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "law",
+      "type": "Measure Ω",
+      "aliases": [
+        "联合概率测度（LearningQueues.JointInput.Process.law）",
+        "概率律（LearningQueues.JointInput.Process.law）",
+        "law"
+      ],
+      "parent": false,
+      "meaning": "联合概率测度（LearningQueues.JointInput.Process.law）"
+    },
+    "LearningQueues.JointInput.Process.probability": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "probability",
+      "type": "IsProbabilityMeasure law",
+      "aliases": [
+        "概率测度条件（LearningQueues.JointInput.Process.probability）",
+        "字段（LearningQueues.JointInput.Process.probability）",
+        "probability"
+      ],
+      "parent": false,
+      "meaning": "概率测度条件（LearningQueues.JointInput.Process.probability）"
+    },
+    "LearningQueues.JointInput.Process.rates": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "rates",
+      "type": "∀ i, 0 < d.arrival i ∧ 0 < d.service i",
+      "aliases": [
+        "正到达及服务速率（LearningQueues.JointInput.Process.rates）",
+        "字段（LearningQueues.JointInput.Process.rates）",
+        "rates"
+      ],
+      "parent": false,
+      "meaning": "正到达及服务速率（LearningQueues.JointInput.Process.rates）"
+    },
+    "LearningQueues.JointInput.Process.count": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "count",
+      "type": "I p → ℝ → Ω → ℕ",
+      "aliases": [
+        "计数（LearningQueues.JointInput.Process.count）",
+        "count"
+      ],
+      "parent": false,
+      "meaning": "计数（LearningQueues.JointInput.Process.count）"
+    },
+    "LearningQueues.JointInput.Process.arrival": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "arrival",
+      "type": "I p → ℕ → Ω → ℝ",
+      "aliases": [
+        "到达时刻（LearningQueues.JointInput.Process.arrival）",
+        "字段（LearningQueues.JointInput.Process.arrival）",
+        "arrival"
+      ],
+      "parent": false,
+      "meaning": "到达时刻（LearningQueues.JointInput.Process.arrival）"
+    },
+    "LearningQueues.JointInput.Process.duration": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "duration",
+      "type": "I p → ℕ → Ω → ℝ",
+      "aliases": [
+        "服务时长（LearningQueues.JointInput.Process.duration）",
+        "时长（LearningQueues.JointInput.Process.duration）",
+        "duration"
+      ],
+      "parent": false,
+      "meaning": "服务时长（LearningQueues.JointInput.Process.duration）"
+    },
+    "LearningQueues.JointInput.Process.countMeas": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "countMeas",
+      "type": "∀ i t, Measurable (count i t)",
+      "aliases": [
+        "计数过程可测性（LearningQueues.JointInput.Process.countMeas）",
+        "字段（LearningQueues.JointInput.Process.countMeas）",
+        "countMeas",
+        "count meas"
+      ],
+      "parent": false,
+      "meaning": "计数过程可测性（LearningQueues.JointInput.Process.countMeas）"
+    },
+    "LearningQueues.JointInput.Process.arrivalMeas": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "arrivalMeas",
+      "type": "∀ i n, Measurable (arrival i n)",
+      "aliases": [
+        "到达时刻可测性（LearningQueues.JointInput.Process.arrivalMeas）",
+        "字段（LearningQueues.JointInput.Process.arrivalMeas）",
+        "arrivalMeas",
+        "arrival meas"
+      ],
+      "parent": false,
+      "meaning": "到达时刻可测性（LearningQueues.JointInput.Process.arrivalMeas）"
+    },
+    "LearningQueues.JointInput.Process.durationMeas": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "durationMeas",
+      "type": "∀ j n, Measurable (duration j n)",
+      "aliases": [
+        "服务时长可测性（LearningQueues.JointInput.Process.durationMeas）",
+        "字段（LearningQueues.JointInput.Process.durationMeas）",
+        "durationMeas",
+        "duration meas"
+      ],
+      "parent": false,
+      "meaning": "服务时长可测性（LearningQueues.JointInput.Process.durationMeas）"
+    },
+    "LearningQueues.JointInput.Process.paths": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "paths",
+      "type": "∀ᵐ ω ∂law, ∀ i, count i 0 ω = 0 ∧ (∀ n, 0 < arrival i n ω ∧ arrival i n ω < arrival i (n+1) ω) ∧ (∀ n, 0 < duration i n ω) ∧ (∀ t : ℝ, 0 ≤ t → ∀ n, n < count i t ω ↔ arrival i n ω ≤ t)",
+      "aliases": [
+        "路径（LearningQueues.JointInput.Process.paths）",
+        "paths"
+      ],
+      "parent": false,
+      "meaning": "路径（LearningQueues.JointInput.Process.paths）"
+    },
+    "LearningQueues.JointInput.Process.increments": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "increments",
+      "type": "∀ (m : ℕ) (a : Fin m → Window p), (∀ k l, k ≠ l → apart (a k) (a l)) → law {ω | ∀ k, count (a k).typ (a k).right ω - count (a k).typ (a k).left ω = (a k).k} = ENNReal.ofReal (∏ k, poissonMass d (a k))",
+      "aliases": [
+        "独立泊松增量分布（LearningQueues.JointInput.Process.increments）",
+        "字段（LearningQueues.JointInput.Process.increments）",
+        "increments"
+      ],
+      "parent": false,
+      "meaning": "独立泊松增量分布（LearningQueues.JointInput.Process.increments）"
+    },
+    "LearningQueues.JointInput.Process.survival": {
+      "owner": "LearningQueues.JointInput.Process",
+      "name": "survival",
+      "type": "∀ (m : ℕ) (idx : Fin m → I p × ℕ), Function.Injective idx → ∀ u : Fin m → ℝ, (∀ k, 0 ≤ u k) → law {ω | ∀ k, u k < duration (idx k).1 (idx k).2 ω} = ENNReal.ofReal (∏ k, Real.exp (-(d.service (idx k).1 * u k)))",
+      "aliases": [
+        "服务时长联合生存函数（LearningQueues.JointInput.Process.survival）",
+        "字段（LearningQueues.JointInput.Process.survival）",
+        "survival"
+      ],
+      "parent": false,
+      "meaning": "服务时长联合生存函数（LearningQueues.JointInput.Process.survival）"
+    },
+    "LearningQueues.JointInput.Revenue.Start.server": {
+      "owner": "LearningQueues.JointInput.Revenue.Start",
+      "name": "server",
+      "type": "I p",
+      "aliases": [
+        "服务台（LearningQueues.JointInput.Revenue.Start.server）",
+        "字段（LearningQueues.JointInput.Revenue.Start.server）",
+        "server"
+      ],
+      "parent": false,
+      "meaning": "服务台（LearningQueues.JointInput.Revenue.Start.server）"
+    },
+    "LearningQueues.JointInput.Revenue.Start.slot": {
+      "owner": "LearningQueues.JointInput.Revenue.Start",
+      "name": "slot",
+      "type": "ℕ",
+      "aliases": [
+        "服务序号（LearningQueues.JointInput.Revenue.Start.slot）",
+        "字段（LearningQueues.JointInput.Revenue.Start.slot）",
+        "slot"
+      ],
+      "parent": false,
+      "meaning": "服务序号（LearningQueues.JointInput.Revenue.Start.slot）"
+    },
+    "LearningQueues.JointInput.Revenue.Start.time": {
+      "owner": "LearningQueues.JointInput.Revenue.Start",
+      "name": "time",
+      "type": "ℝ",
+      "aliases": [
+        "时间（LearningQueues.JointInput.Revenue.Start.time）",
+        "time"
+      ],
+      "parent": false,
+      "meaning": "时间（LearningQueues.JointInput.Revenue.Start.time）"
+    },
+    "WholeReference.Parameter.network": {
+      "owner": "WholeReference.Parameter",
+      "name": "network",
+      "type": "LearningQueues.Parameter",
+      "aliases": [
+        "排队网络参数（WholeReference.Parameter.network）",
+        "字段（WholeReference.Parameter.network）",
+        "network"
+      ],
+      "parent": false,
+      "meaning": "排队网络参数（WholeReference.Parameter.network）"
+    },
+    "WholeReference.Parameter.Sample": {
+      "owner": "WholeReference.Parameter",
+      "name": "Sample",
+      "type": "Type",
+      "aliases": [
+        "样本类型（WholeReference.Parameter.Sample）",
+        "Sample",
+        "sample"
+      ],
+      "parent": false,
+      "meaning": "样本类型（WholeReference.Parameter.Sample）"
+    },
+    "WholeReference.Parameter.space": {
+      "owner": "WholeReference.Parameter",
+      "name": "space",
+      "type": "MeasurableSpace Sample",
+      "aliases": [
+        "空间（WholeReference.Parameter.space）",
+        "space"
+      ],
+      "parent": false,
+      "meaning": "空间（WholeReference.Parameter.space）"
+    },
+    "WholeReference.Environment.process": {
+      "owner": "WholeReference.Environment",
+      "name": "process",
+      "type": "Process b p.Sample",
+      "aliases": [
+        "联合过程（WholeReference.Environment.process）",
+        "字段（WholeReference.Environment.process）",
+        "process"
+      ],
+      "parent": false,
+      "meaning": "联合过程（WholeReference.Environment.process）"
+    },
+    "WholeReference.Environment.seed": {
+      "owner": "WholeReference.Environment",
+      "name": "seed",
+      "type": "p.Sample → ℝ",
+      "aliases": [
+        "策略随机种子（WholeReference.Environment.seed）",
+        "字段（WholeReference.Environment.seed）",
+        "seed"
+      ],
+      "parent": false,
+      "meaning": "策略随机种子（WholeReference.Environment.seed）"
+    },
+    "WholeReference.Environment.payoff": {
+      "owner": "WholeReference.Environment",
+      "name": "payoff",
+      "type": "Key p → p.Sample → Bool",
+      "aliases": [
+        "实际服务的随机收益（WholeReference.Environment.payoff）",
+        "字段（WholeReference.Environment.payoff）",
+        "payoff"
+      ],
+      "parent": false,
+      "meaning": "实际服务的随机收益（WholeReference.Environment.payoff）"
+    },
+    "WholeReference.Input.original": {
+      "owner": "WholeReference.Input",
+      "name": "original",
+      "type": "LearningQueues.Input p.network",
+      "aliases": [
+        "原网络输入（WholeReference.Input.original）",
+        "字段（WholeReference.Input.original）",
+        "original"
+      ],
+      "parent": false,
+      "meaning": "原网络输入（WholeReference.Input.original）"
+    },
+    "WholeReference.Input.joint": {
+      "owner": "WholeReference.Input",
+      "name": "joint",
+      "type": "Option (Environment p original)",
+      "aliases": [
+        "可选的到达与服务联合环境（WholeReference.Input.joint）",
+        "联合分布（WholeReference.Input.joint）",
+        "joint"
+      ],
+      "parent": false,
+      "meaning": "可选的到达与服务联合环境（WholeReference.Input.joint）"
+    },
+    "WholeReference.Input.horizon": {
+      "owner": "WholeReference.Input",
+      "name": "horizon",
+      "type": "Option ℝ",
+      "aliases": [
+        "正评价时刻，空值使用长期极限（WholeReference.Input.horizon）",
+        "规划期限（WholeReference.Input.horizon）",
+        "horizon"
+      ],
+      "parent": false,
+      "meaning": "正评价时刻，空值使用长期极限（WholeReference.Input.horizon）"
+    },
+    "WholeReference.Plan.controller": {
+      "owner": "WholeReference.Plan",
+      "name": "controller",
+      "type": "Option (Rule p)",
+      "aliases": [
+        "适应历史的分配规则（WholeReference.Plan.controller）",
+        "字段（WholeReference.Plan.controller）",
+        "controller"
+      ],
+      "parent": false,
+      "meaning": "适应历史的分配规则（WholeReference.Plan.controller）"
+    },
+    "WholeReference.Plan.limits": {
+      "owner": "WholeReference.Plan",
+      "name": "limits",
+      "type": "Option (LearningQueues.Flow p.network)",
+      "aliases": [
+        "各线路长期完成流量（WholeReference.Plan.limits）",
+        "字段（WholeReference.Plan.limits）",
+        "limits"
+      ],
+      "parent": false,
+      "meaning": "各线路长期完成流量（WholeReference.Plan.limits）"
+    }
+  },
+  "structures": {
+    "LearningQueues.Parameter": {
+      "signature": "where",
+      "members": [
+        "LearningQueues.Parameter.order",
+        "LearningQueues.Parameter.extraActions"
+      ]
+    },
+    "LearningQueues.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "LearningQueues.Input.algo",
+        "LearningQueues.Input.arrival",
+        "LearningQueues.Input.service",
+        "LearningQueues.Input.epsilon",
+        "LearningQueues.Input.alpha",
+        "LearningQueues.Input.beta",
+        "LearningQueues.Input.hzero",
+        "LearningQueues.Input.trueMean",
+        "LearningQueues.Input.basic",
+        "LearningQueues.Input.tie"
+      ]
+    },
+    "LearningQueues.JointInput.Window": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "LearningQueues.JointInput.Window.typ",
+        "LearningQueues.JointInput.Window.left",
+        "LearningQueues.JointInput.Window.right",
+        "LearningQueues.JointInput.Window.k",
+        "LearningQueues.JointInput.Window.left_nonneg",
+        "LearningQueues.JointInput.Window.ordered"
+      ]
+    },
+    "LearningQueues.JointInput.Process": {
+      "signature": "(d : Input p) (Ω : Type) [MeasurableSpace Ω] where",
+      "members": [
+        "LearningQueues.JointInput.Process.law",
+        "LearningQueues.JointInput.Process.probability",
+        "LearningQueues.JointInput.Process.rates",
+        "LearningQueues.JointInput.Process.count",
+        "LearningQueues.JointInput.Process.arrival",
+        "LearningQueues.JointInput.Process.duration",
+        "LearningQueues.JointInput.Process.countMeas",
+        "LearningQueues.JointInput.Process.arrivalMeas",
+        "LearningQueues.JointInput.Process.durationMeas",
+        "LearningQueues.JointInput.Process.paths",
+        "LearningQueues.JointInput.Process.increments",
+        "LearningQueues.JointInput.Process.survival"
+      ]
+    },
+    "LearningQueues.JointInput.Revenue.Start": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "LearningQueues.JointInput.Revenue.Start.server",
+        "LearningQueues.JointInput.Revenue.Start.slot",
+        "LearningQueues.JointInput.Revenue.Start.time"
+      ]
+    },
+    "WholeReference.Parameter": {
+      "signature": "where",
+      "members": [
+        "WholeReference.Parameter.network",
+        "WholeReference.Parameter.Sample",
+        "WholeReference.Parameter.space"
+      ]
+    },
+    "WholeReference.Environment": {
+      "signature": "(p : Parameter) (b : LearningQueues.Input p.network) where",
+      "members": [
+        "WholeReference.Environment.process",
+        "WholeReference.Environment.seed",
+        "WholeReference.Environment.payoff"
+      ]
+    },
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.original",
+        "WholeReference.Input.joint",
+        "WholeReference.Input.horizon"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.controller",
+        "WholeReference.Plan.limits"
+      ]
+    }
+  },
+  "variants": {
+    "LearningQueues.Algorithm": {
+      "signature": "| ucb | vanishing deriving DecidableEq",
+      "members": [
+        "LearningQueues.Algorithm.ucb",
+        "LearningQueues.Algorithm.vanishing"
+      ]
+    }
+  },
+  "constructors": {
+    "LearningQueues.Algorithm.ucb": {
+      "type": "LearningQueues.Algorithm",
+      "signature": ""
+    },
+    "LearningQueues.Algorithm.vanishing": {
+      "type": "LearningQueues.Algorithm",
+      "signature": ""
+    }
+  },
+  "type_notation": {
+    "LearningQueues.I": "(p : Parameter) := Fin p.order",
+    "LearningQueues.A": "(p : Parameter) := Fin (p.extraActions+1)",
+    "LearningQueues.Flow": "(p : Parameter) := I p → I p → ℝ",
+    "LearningQueues.Log": "(p : Parameter) := I p → I p → List Bool",
+    "WholeReference.Agent": "(p : Parameter) := LearningQueues.I p.network",
+    "WholeReference.Key": "(p : Parameter) := Agent p × Agent p × ℕ",
+    "WholeReference.Times": "(p : Parameter) := Agent p → ℕ → ℝ",
+    "WholeReference.Seen": "(p : Parameter) := ℝ × Times p × (Agent p → ℕ → ℝ × ℕ × ℕ)",
+    "WholeReference.Rule": "(p : Parameter) := ℝ → Seen p → Agent p → ℕ → Option (Start p.network)",
+    "WholeReference.Value": "(_p : Parameter) := ℝ"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.controller",
+      "WholeReference.Plan.limits"
+    ]
+  },
+  "reference_modules": {
+    "SelectedModel.lean": "93a820a51b1fcc9409f6c78dfdc2ef4e9fda177a628b4de58b72d8c84d41ab37",
+    "JointInput.lean": "25b0dde9830deec41d3743d170d271a09e20ec9e436244ffd5e75d7b0abd9f10",
+    "Revenue.lean": "61be919e09521b3be6c0d82a2113a83a182d95a76db24458fa45403b3738f5ad",
+    "WholeReference.lean": "08644cf8ea660b18ecaeb453f1a5f2dac1dcb3c47b5d67538d976a5afdad9aa8"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

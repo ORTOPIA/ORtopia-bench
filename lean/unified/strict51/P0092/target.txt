@@ -1,0 +1,2 @@
+∀ m : RailResidual,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model ()) (railCandidate m)

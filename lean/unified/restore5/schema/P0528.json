@@ -1,0 +1,405 @@
+{
+  "problem": "P0528",
+  "version": "whole-model-1",
+  "interface": "repaired",
+  "roots": {
+    "parameter": "WholeReference.Parameter",
+    "input": "WholeReference.Input p",
+    "plan": "WholeReference.Plan p",
+    "value": "WholeReference.Value p"
+  },
+  "fields": {
+    "WholeReference.Input.lengthRoad": {
+      "owner": "WholeReference.Input",
+      "name": "lengthRoad",
+      "type": "ℝ",
+      "aliases": [
+        "服务区长度",
+        "lengthRoad",
+        "length road"
+      ],
+      "parent": false,
+      "meaning": "服务区长度"
+    },
+    "WholeReference.Input.widthRoad": {
+      "owner": "WholeReference.Input",
+      "name": "widthRoad",
+      "type": "ℝ",
+      "aliases": [
+        "服务区宽度",
+        "widthRoad",
+        "width road"
+      ],
+      "parent": false,
+      "meaning": "服务区宽度"
+    },
+    "WholeReference.Input.capacity": {
+      "owner": "WholeReference.Input",
+      "name": "capacity",
+      "type": "ℝ",
+      "aliases": [
+        "固定车辆容量（WholeReference.Input.capacity）",
+        "接驳车容量",
+        "capacity"
+      ],
+      "parent": false,
+      "meaning": "固定车辆容量（WholeReference.Input.capacity）"
+    },
+    "WholeReference.Input.trunk": {
+      "owner": "WholeReference.Input",
+      "name": "trunk",
+      "type": "ℝ",
+      "aliases": [
+        "干线参数",
+        "trunk"
+      ],
+      "parent": false,
+      "meaning": "干线参数"
+    },
+    "WholeReference.Input.minHead": {
+      "owner": "WholeReference.Input",
+      "name": "minHead",
+      "type": "ℝ",
+      "aliases": [
+        "最短发车间隔",
+        "minHead",
+        "min head"
+      ],
+      "parent": false,
+      "meaning": "最短发车间隔"
+    },
+    "WholeReference.Input.maxHead": {
+      "owner": "WholeReference.Input",
+      "name": "maxHead",
+      "type": "ℝ",
+      "aliases": [
+        "最长发车间隔",
+        "maxHead",
+        "max head"
+      ],
+      "parent": false,
+      "meaning": "最长发车间隔"
+    },
+    "WholeReference.Input.walkSpeed": {
+      "owner": "WholeReference.Input",
+      "name": "walkSpeed",
+      "type": "ℝ",
+      "aliases": [
+        "步行速度",
+        "walkSpeed",
+        "walk speed"
+      ],
+      "parent": false,
+      "meaning": "步行速度"
+    },
+    "WholeReference.Input.busSpeed": {
+      "owner": "WholeReference.Input",
+      "name": "busSpeed",
+      "type": "ℝ",
+      "aliases": [
+        "公交行驶速度",
+        "busSpeed",
+        "bus speed"
+      ],
+      "parent": false,
+      "meaning": "公交行驶速度"
+    },
+    "WholeReference.Input.fixedLoss": {
+      "owner": "WholeReference.Input",
+      "name": "fixedLoss",
+      "type": "ℝ",
+      "aliases": [
+        "停站固定耗时",
+        "fixedLoss",
+        "fixed loss"
+      ],
+      "parent": false,
+      "meaning": "停站固定耗时"
+    },
+    "WholeReference.Input.alight": {
+      "owner": "WholeReference.Input",
+      "name": "alight",
+      "type": "ℝ",
+      "aliases": [
+        "人均下车时间",
+        "alight"
+      ],
+      "parent": false,
+      "meaning": "人均下车时间"
+    },
+    "WholeReference.Input.board": {
+      "owner": "WholeReference.Input",
+      "name": "board",
+      "type": "ℝ",
+      "aliases": [
+        "人均上车时间",
+        "board"
+      ],
+      "parent": false,
+      "meaning": "人均上车时间"
+    },
+    "WholeReference.Input.toTrunk": {
+      "owner": "WholeReference.Input",
+      "name": "toTrunk",
+      "type": "ℝ",
+      "aliases": [
+        "转入干线耗时",
+        "toTrunk",
+        "to trunk"
+      ],
+      "parent": false,
+      "meaning": "转入干线耗时"
+    },
+    "WholeReference.Input.toFeeder": {
+      "owner": "WholeReference.Input",
+      "name": "toFeeder",
+      "type": "ℝ",
+      "aliases": [
+        "转入接驳线耗时",
+        "toFeeder",
+        "to feeder"
+      ],
+      "parent": false,
+      "meaning": "转入接驳线耗时"
+    },
+    "WholeReference.Input.timeValue": {
+      "owner": "WholeReference.Input",
+      "name": "timeValue",
+      "type": "ℝ",
+      "aliases": [
+        "乘客时间价值",
+        "timeValue",
+        "time value"
+      ],
+      "parent": false,
+      "meaning": "乘客时间价值"
+    },
+    "WholeReference.Input.stopRate": {
+      "owner": "WholeReference.Input",
+      "name": "stopRate",
+      "type": "ℝ",
+      "aliases": [
+        "站点费用率",
+        "stopRate",
+        "stop rate"
+      ],
+      "parent": false,
+      "meaning": "站点费用率"
+    },
+    "WholeReference.Input.distanceRate": {
+      "owner": "WholeReference.Input",
+      "name": "distanceRate",
+      "type": "ℝ",
+      "aliases": [
+        "里程费用率",
+        "distanceRate",
+        "distance rate"
+      ],
+      "parent": false,
+      "meaning": "里程费用率"
+    },
+    "WholeReference.Input.fleetRate": {
+      "owner": "WholeReference.Input",
+      "name": "fleetRate",
+      "type": "ℝ",
+      "aliases": [
+        "车队费用率",
+        "fleetRate",
+        "fleet rate"
+      ],
+      "parent": false,
+      "meaning": "车队费用率"
+    },
+    "WholeReference.Input.pickup": {
+      "owner": "WholeReference.Input",
+      "name": "pickup",
+      "type": "(ℝ → (ℝ → ℝ))",
+      "aliases": [
+        "集客需求密度",
+        "pickup"
+      ],
+      "parent": false,
+      "meaning": "集客需求密度"
+    },
+    "WholeReference.Input.dropoff": {
+      "owner": "WholeReference.Input",
+      "name": "dropoff",
+      "type": "(ℝ → (ℝ → ℝ))",
+      "aliases": [
+        "送客需求密度",
+        "dropoff"
+      ],
+      "parent": false,
+      "meaning": "送客需求密度"
+    },
+    "WholeReference.Input.continuousArea": {
+      "owner": "WholeReference.Input",
+      "name": "continuousArea",
+      "type": "(ℝ → (ℝ → ((ℝ → (ℝ → ℝ)) → Prop)))",
+      "aliases": [
+        "区域连续性",
+        "continuousArea",
+        "continuous area"
+      ],
+      "parent": false,
+      "meaning": "区域连续性"
+    },
+    "WholeReference.Input.integral": {
+      "owner": "WholeReference.Input",
+      "name": "integral",
+      "type": "(ℝ → (ℝ → ((ℝ → ℝ) → ℝ)))",
+      "aliases": [
+        "线路积分",
+        "integral"
+      ],
+      "parent": false,
+      "meaning": "线路积分"
+    },
+    "WholeReference.Input.areaIntegral": {
+      "owner": "WholeReference.Input",
+      "name": "areaIntegral",
+      "type": "(ℝ → (ℝ → ((ℝ → (ℝ → ℝ)) → ℝ)))",
+      "aliases": [
+        "区域积分",
+        "areaIntegral",
+        "area integral"
+      ],
+      "parent": false,
+      "meaning": "区域积分"
+    },
+    "WholeReference.Input.finiteLine": {
+      "owner": "WholeReference.Input",
+      "name": "finiteLine",
+      "type": "(ℝ → ((ℝ → ℝ) → Prop))",
+      "aliases": [
+        "线路积分有限性",
+        "finiteLine",
+        "finite line"
+      ],
+      "parent": false,
+      "meaning": "线路积分有限性"
+    },
+    "WholeReference.Input.finiteArea": {
+      "owner": "WholeReference.Input",
+      "name": "finiteArea",
+      "type": "(ℝ → (ℝ → ((ℝ → (ℝ → ℝ)) → Prop)))",
+      "aliases": [
+        "区域积分有限性",
+        "finiteArea",
+        "finite area"
+      ],
+      "parent": false,
+      "meaning": "区域积分有限性"
+    },
+    "WholeReference.Plan.spacing": {
+      "owner": "WholeReference.Plan",
+      "name": "spacing",
+      "type": "(ℝ → ℝ)",
+      "aliases": [
+        "接驳线路间距",
+        "spacing"
+      ],
+      "parent": false,
+      "meaning": "接驳线路间距"
+    },
+    "WholeReference.Plan.headP": {
+      "owner": "WholeReference.Plan",
+      "name": "headP",
+      "type": "(ℝ → ℝ)",
+      "aliases": [
+        "集客方向发车间隔",
+        "headP",
+        "head p"
+      ],
+      "parent": false,
+      "meaning": "集客方向发车间隔"
+    },
+    "WholeReference.Plan.headD": {
+      "owner": "WholeReference.Plan",
+      "name": "headD",
+      "type": "(ℝ → ℝ)",
+      "aliases": [
+        "送客方向发车间隔",
+        "headD",
+        "head d"
+      ],
+      "parent": false,
+      "meaning": "送客方向发车间隔"
+    },
+    "WholeReference.Plan.stopGap": {
+      "owner": "WholeReference.Plan",
+      "name": "stopGap",
+      "type": "(ℝ → (ℝ → ℝ))",
+      "aliases": [
+        "沿线站距",
+        "stopGap",
+        "stop gap"
+      ],
+      "parent": false,
+      "meaning": "沿线站距"
+    }
+  },
+  "structures": {
+    "WholeReference.Input": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Input.lengthRoad",
+        "WholeReference.Input.widthRoad",
+        "WholeReference.Input.capacity",
+        "WholeReference.Input.trunk",
+        "WholeReference.Input.minHead",
+        "WholeReference.Input.maxHead",
+        "WholeReference.Input.walkSpeed",
+        "WholeReference.Input.busSpeed",
+        "WholeReference.Input.fixedLoss",
+        "WholeReference.Input.alight",
+        "WholeReference.Input.board",
+        "WholeReference.Input.toTrunk",
+        "WholeReference.Input.toFeeder",
+        "WholeReference.Input.timeValue",
+        "WholeReference.Input.stopRate",
+        "WholeReference.Input.distanceRate",
+        "WholeReference.Input.fleetRate",
+        "WholeReference.Input.pickup",
+        "WholeReference.Input.dropoff",
+        "WholeReference.Input.continuousArea",
+        "WholeReference.Input.integral",
+        "WholeReference.Input.areaIntegral",
+        "WholeReference.Input.finiteLine",
+        "WholeReference.Input.finiteArea"
+      ]
+    },
+    "WholeReference.Plan": {
+      "signature": "(p : Parameter) where",
+      "members": [
+        "WholeReference.Plan.spacing",
+        "WholeReference.Plan.headP",
+        "WholeReference.Plan.headD",
+        "WholeReference.Plan.stopGap"
+      ]
+    }
+  },
+  "variants": {},
+  "constructors": {},
+  "type_notation": {
+    "WholeReference.Parameter": ":= Unit",
+    "WholeReference.Value": "(_ : Parameter) := ENNReal"
+  },
+  "observation": {
+    "type": "WholeReference.Plan p",
+    "aliases": [],
+    "kind": "record",
+    "record": "WholeReference.Plan",
+    "coordinates": [
+      "WholeReference.Plan.spacing",
+      "WholeReference.Plan.headP",
+      "WholeReference.Plan.headD",
+      "WholeReference.Plan.stopGap"
+    ]
+  },
+  "reference_modules": {
+    "WholeReference.lean": "288d1de0cc9f55f7560e39aba8799f1b90ede1a9ed8c84256fa7e69a782ccfec"
+  },
+  "manifest_sha256": "9c7cf2a7446768d14d656b086b10d1d0a653f1e17c70b58eeb99f0d8a5ce9152",
+  "source_release": "v4.4-local-9"
+}

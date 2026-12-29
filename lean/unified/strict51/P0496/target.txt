@@ -1,0 +1,3 @@
+∀ (P : Set ℝ) (X D : Type) (k : History496.Residual X D),
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model ())
+      (SourceKernel.source (History496.mapped P k) namedSheet)

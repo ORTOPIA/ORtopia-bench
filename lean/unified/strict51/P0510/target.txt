@@ -1,0 +1,4 @@
+∀ (p : Parameter) (e : P510PublicEnvironment p)
+    (m : P510Residual p),
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p)
+      (p510ScreenCandidate p e m)

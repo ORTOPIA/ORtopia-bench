@@ -1,0 +1,3 @@
+∀ m : P478Model,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p478Grid)
+      (p478Candidate m)

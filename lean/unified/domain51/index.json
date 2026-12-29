@@ -1,0 +1,1363 @@
+{
+ "P0011": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "811be5554706f92ce4180cd9c00b1e18b5cf646f97b174126466fda55c06b519",
+   "Fragment.lean": "5d50afd906cd56ce63d9312d3fb227c7d8a722bc6d56719803b0fad40f929a19",
+   "Gate.lean": "d83b1a42227a8710dba3ea59ed53ee45165e5349d9d26b76d889912787d1abbd",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "a6f4a7c5905c94cd5a201d7ef4fe07e707a7e0bcdb9712ae06b5c4191b3bef37",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "2279d53251f68040f05a94c5632d204a93c669eab03b205ded71b5583c9fe388"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "a66a7a88acee6970f2002ed028046f9296ce098560320366ea415cc162145faa",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0015": {
+  "focus": "equivalent-on-stated-costs",
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "50110364aa4495c6710e5d999d7b56b9d9a0ab75df8e7fd8df94d2a446fd259e",
+   "Fragment.lean": "bc2234ecb36b462c76dd8bfe1141d833b2e73598e2886503032c6a6a67522fe4",
+   "Gate.lean": "f0fac6b9b943645fc276629112d93ad7bfa228929bc83ca03b627bedcaf0e680",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "cf258b231f0dec65189c1496441174fad8468e34248f28a70234a7e2bd5bfb47",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "3f895146e5b77184355701cd0925b40a2ef6fa85e095a154e02b69adca80002f"
+  },
+  "prior_kind": "scoped",
+  "proofs": [
+   {
+    "hash": "cb4dc8c69e089d1c4d88f5048bd44a7e8217775bbaa6d7ae97e1e4e200fcd633",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   },
+   {
+    "hash": "ad2ad6320666e71c64d2220be9bc3acd6364eaa99e6bbd7861445aaf18344ece",
+    "name": "Focus.lean",
+    "names": [
+     "Statement15.declaredUnion",
+     "Statement15.completionCriterion",
+     "Statement15.allPlans",
+     "Statement15.includingAcceptance",
+     "Statement15.incompatibleGloss",
+     "Statement15.enforcingBothFails",
+     "Statement15.bothAsDomainFails",
+     "Statement15.generatorUnion",
+     "Statement15.noLoops",
+     "Statement15.scenarioInterfaceDiffers"
+    ]
+   }
+  ],
+  "scope": "公共衔接费、活跃行程归属并集、符号表正式 K 集合及原稿费用边界下，接受条件、公开方案与目标双向对应。情景费用接口另有反例。"
+ },
+ "P0034": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "d84af2bf8442bf10016076e8ff8a9d3797460efeb419102d515f48c65d33bfc7",
+   "Fragment.lean": "53d372cdb9ed548fbb453439ac624af069c52c512d28d77ad0d5bf364835deef",
+   "Gate.lean": "58b0670e3c6eb08939c75d341a68d535e628ea8208ffe65baafbdc8bac63c8e2",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "2905ac8d71868dab049074a5096a43b8bc03fbdeba61413e9ea82086e869e427",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "9c55a81a7f15bea7007734a82749374e195a894e77d8082c8ea679fc43fb8c2d"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "d8dfcf470fd3729e95104e9b27b7601735449c92da6a0daa6347d38bc1148873",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0080": {
+  "kind": "public-pair",
+  "modules": {
+   "Bridge.lean": "8ca356b81d87522da1174573132ff17e927df19fd36de12d23e8c7758dc8c3fa",
+   "Fragment.lean": "33278d107ab41d13c8272b2922ea39c69ecd541748cc9c548061a7e2df4769f5",
+   "Gate.lean": "3dc6ad7cab67ef36e5a188a4c05cfba51d1382607837949667c4c6a5e160bb3d",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "3a98b2d90a547580fab4050b233bc6c654dd72ec94d750d7975c797204bd28c2",
+   "WholeReference.lean": "f34e82daf200dd8518edd04bab01821deac92131b31d72257a1566c84273cf31"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "27dda62ba76927644562eea0be04fb9a1b349c9f40c40b061d7564754398fe00",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0082": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "c9dcf1f724f726dba805704ca19abc035d1546cec9f24321d6d36977b68804bc",
+   "Fragment.lean": "cbe5903a90536d9e8d7e27baec1ea1231b28ca78f66c47d268c99ac21cb05b36",
+   "Gate.lean": "ee6849c93e05c30403916746a68a1c32aabbad32fd6440094df70876bd75c93d",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SignedIntegral.lean": "3145e4ba947e9ff4ecfa5fba3bb24be8c0a5ca6cb7ab33a780adaf38240a261d",
+   "Source.lean": "b4a7dbd5d6759223b6d8d983401676d2a1c02d776a1cea66636213b42d3c2565",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "b8403a83cf9a1a73232d3aa9cf2d891f0c692d049824e93d879e140e9d353f9f"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "ca2b93af55d4a47123b480acffa58c5ec42e57fb95383f7e9a69148fa9f23e62",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0087": {
+  "kind": "public-pair",
+  "modules": {
+   "Bridge.lean": "c2430c52222b01f24d533ff27793dbdd9337c92a73d64849822bee81485f3d93",
+   "Fragment.lean": "bb2fd25159895c7f0af6afa0bd859d1503d9a9004831edb04b21b9611663a2e1",
+   "Gate.lean": "82bcffb0613d19de1bfa02625245067f054200f592be1597d7e467ca92d5b2c7",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "a94e5a4459b6240db36edd14d816258289b3a9ae584eccde04dbd28819d1c9a1",
+   "WholeReference.lean": "763942ebbefd2ea439618096ed34efccba3589194c60fda218774b869101ce4e"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "3f01c5fb787ae5fca0a9a2a7159816bc5e70f968aa335b74cb1d485e225e4711",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0092": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "83246df1be8387597cc8e4c12e42b4f876995b4125499d4f2d28c559fab2e41b",
+   "Fragment.lean": "dd1475c609e4ca5a2a241db3b0161b243fbca7d92d230cec266dbab4da9acdf6",
+   "Gate.lean": "178e31292b066dd543c10e2d6ae5ebd1c2b88656ebbace679a8d6d8c4e4f1c8b",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "250c5b3539639435c61391785713eeaad84073d13e7beedfd5b04af81b08d5bc",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "52d5dd9f55f7aed776a9e81f235e40e78fa14a97423f742569baa3d6fe605078"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "d6141ff029d31dd0dd4ef759b17f6082557aea23f7db45b2e8eba193b4a6693f",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0151": {
+  "kind": "public-pair",
+  "modules": {
+   "Bridge.lean": "373e79c2644a076b0a88ec5feac31b11ac3bd9f456fe5034640c580ea8ac340e",
+   "Fragment.lean": "9a0b780f9656b1c662048afb1572a8958a3b1a9354e49db916ccf929db1ef54b",
+   "Gate.lean": "54485bcd090f857756805ab3ea9440294dc8069c5f37705e61399625760dea1f",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "eedd57a5afb93cc235d4bd8d46430b7b73f027358cc4da66efc0d3dcbb5c591e",
+   "WholeReference.lean": "d6b37d0900cb35fcde4375cac5d4577322bd41372a7dc9b9668fb32e387d8799"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "3730e4a1751520c06030a6c3339586fa173282ef2200ca67324a63d2e31c6501",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0154": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "024432349574e0f44b371f19a860a4b8245733099c431230fe838c23f6f69b8d",
+   "Fragment.lean": "536c7834378ca210c31ec78bc9b5d9f7a036f5009e7efda350ec3e90ed998aad",
+   "Gate.lean": "d945600145e5f67b62432c6d927a72a1afe490e1107a0c89ee5eaad99ae812e1",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "20128e79e31b8f78d5c3672206ac6f5fce5237530d6fdb2aec3ccf6f9ccaac87",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "46bb99e0970967600d9ab9299e49056e80f98f6bfcfbbdbcf8a55bef6b729d07"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "33b4cdfce0ed8973e28855fa652127886c60d7b2251d4455b0d55c0b4b2f22c6",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0158": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "60234e01e0c8f87b133370a327993ff9f9cfa771ea81ca1de1a8e5ff86a3af90",
+   "Fragment.lean": "05be0b402ece71bb62011181bff0e338e55fdb584479e24b485f6d2f16b2dfca",
+   "Gate.lean": "fe3b910f10a95d8b0e9fbf790f489ff1e4adfd9ee2228338197a5b4b54ab8d44",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "fa8dec6c9fe3aab44c7330499c6fc122bbab20eca0d959a4ac31b71590dc2d81",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "c33ba3953e0fb47abd617df9e843ede0ed083972d76ea18b3ed8931ddb22af3b"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "2603816bf42f60d973661d733342334cfdb7a7e3253aa5f41520cfa16fe774a3",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0165": {
+  "kind": "public-pair",
+  "modules": {
+   "Bridge.lean": "0b4a48242a1d065626ceb75e42c0351022c2a7f4669266f7308e718a109dd24c",
+   "Fragment.lean": "89c92f69cca2f2b7f6ee9eb3f89d6c7dfd44334311f71c3d50d25223fb1f6006",
+   "Gate.lean": "0604d2101164fa281b2acfcf21557e8c0d74acca78bcdcea84ed9c2a618d9800",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "00bba9040073c0406ee4237438cba133520e39ad6df034d0b0d15013b11ef8b9",
+   "WholeReference.lean": "5bf93e430f78e2cdd8d4b4ed7897f74ee6c02427f31374759acc6bbf5c5c5ca0"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "4b61077545f45c4ff9126ec7974f6deb27a3eabb164411430acdba786c5766ee",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0190": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "e0b8538001e7e91c3eecc25263bfb7ffa662924fa9bd99f35d19210829bfe080",
+   "Fragment.lean": "38c10f3d732e809cc236f123bde7f816740e0dfe8b81579532d4a123c2fc6f66",
+   "Gate.lean": "c08fe92ad8e4d6b74c906246fa4ccc9d0fd3412d43357a90c041bbdc77602c0b",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "ab41cb62effd3ccac814dcdf00da72a1c7b10efcff109e175bdf3ca19f58d0fd",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "74876922b7f5a3fb8d3dd346ac28cf80850c80f1496edc64060b8668f9724a0e"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "cc5332ac8b3af4e74481b7712858c37c25bd3d80153aa1424afc81348fd0361c",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0278": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "42edbb078d45adc317719df314e025ddc1a29633c16ff2976d172d6a8d1978cb",
+   "Fragment.lean": "aa3118b9589010f7d95bf75be6c871ad0c15f5f1ac8b2182f9622ae94e4a1075",
+   "Gate.lean": "ba413eee2e3bc6b7ddf3f1d2d31e38cfbe88080cee870105ba0fef30cab19216",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "61e3c017106dc48d8c955a3ee1b0188bdb86591ec24c221f755080758cc6208a",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "dbf54e0bf65af842c68f162e73f8c3140912775b433f0201c447cb777acde66b"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "6da0c5a801c656f0ed362926174a3fdcde57244a199a31117800d47634106a7d",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0353": {
+  "kind": "public-pair",
+  "modules": {
+   "Bridge.lean": "56108796ff5555760215a8b76c9168340f71504122ed58d92e87d9e01b87d962",
+   "Fragment.lean": "c8d0ae5c5e5ff4b1c1e4b1ef92c28b2b856c62a3db2bc354a18ac353e4f6317c",
+   "Gate.lean": "d38c85ca5eaf194ab024f0e378282f0a7cc01cdcb02d40ecadfe8ad184c94781",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "c158f855799273a25ec068f5c7ea05fed786e0ecc3afd39eea6a462346bd47ce",
+   "WholeReference.lean": "3674c9591bd849ade8933f0c2c52b1d6fc6d996d8318ebd49ec9a19dff61a3c7"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "0952ee1dade54377baca77c3a388d3eda49679fc269ef73d8d7f08ab281a1277",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0360": {
+  "focus": "different-on-six-train-domain",
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "1c5d102bf3c22942cf27153f7f318c38ee0a945bc9dfba1d6eeefa47891c3473",
+   "Fragment.lean": "38cce9828c0140ca1eb11408619ab34d917c679463e6e967669e9ea3610ff776",
+   "Gate.lean": "e57351c34cd5cf9206a83df0638588cf3efc9d27434b345e4affc90f11fd80ed",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "e89a579d808a338fb262327367559e53961592fda9c4bc0d33b64a79626df1c1",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "5d7fdbac7b3d8bb27dec035f968a713d07f228b39bc7ad427f498ba599acd1c4"
+  },
+  "prior_kind": "scoped",
+  "proofs": [
+   {
+    "hash": "311e55f2ae04858299ab43280773d05fb526993d7dd1f46854b6d3100e9a72c8",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   },
+   {
+    "hash": "69a6df4264d7aa2ecf9d982c7041feb7fbb6be65dd45992ce89bc8038094c9b0",
+    "name": "Focus.lean",
+    "names": [
+     "SixTrain360.exact_classification",
+     "SixTrain360.positive_witness",
+     "SixTrain360.six_domain_difference"
+    ]
+   }
+  ],
+  "scope": "参考数学稿允许六列车的逐列客流。原稿只用站级到达率，存在所有到达率为正的合规反例。可还原输入上的方案和目标等价。"
+ },
+ "P0364": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "30e90d810b6ea7a00d6e04773be6e62f7505a3ca9f9af12729cfdf62530d75a2",
+   "Fragment.lean": "ace6f11a5f2b5b0e4d864db274f5a19f79ade8e29adc8bc8d918c54e0881c1b8",
+   "Gate.lean": "a85d77ff5b27f4a4579df393503d3af65c8376eed5b79b1d32d596465ca9d4bd",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "24886fdb8e19ba674d048386e347e0e0eb10912e3637d9b13cf167164324a617",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "0dc5810cbb771702db4f63fb184b856fbba65dd57212b6959e8e4073dcee4bb8"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "c2017e1234e57756b1112b4042fbed9e87e9d4ffa9d444b1b24471d0db83e6bb",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0408": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "73e53256c848bd296612d521ed41349a81d6a6faa560dd11ed0e6a08e6c8569f",
+   "Fragment.lean": "1427c834034bcfaf335df5329494a22ad4349300855162f0b8eb7ee12569c270",
+   "Gate.lean": "bad023ac84793bf4dd20acd552119abf2fdffd6d648da5c9d1e8381b6e50624c",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "1ac8f1c990c995fb463c2e7367a51f1699f69c1c198c193c23b5518a151c964e",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "642ab4ae7f13a77f921f90cc566685d6818b920c4c41486a4898b1c25c1f45d8"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "37fdb339afb3ad8e072d4cee0cd07d88678fc725b82eb37fac616863e807e0e2",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0431": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "7c9196a33ee478941c8186c44737c4c5db1aadc88b538cc905099f560e671afe",
+   "Fragment.lean": "894957c47f2fdfbab4e6538455af67eeb7a1c107ce50b86a5a062caab8073bb4",
+   "Gate.lean": "090b273aa86f068b443e70347171b3063b7ecb8824fd3a5cc83d2bb20e685c6f",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "455ece750623c326bc6a9de18b16c97a79f616e964f99d524a19509e7e2370e2",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "d9e07162e9f3d50542feb9d131f6a3bb40e3cb22f44f29295effe8a206184c0c"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "6a9ca6030bd53b973a458cebe4767cd8e248dfe1d38415228ec72f92288b2333",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0445": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "37fac494d462429af071c1dd2546e1c201768ae46a70d36f7b906f63221351c7",
+   "Fragment.lean": "1f8c3acd063de490167ddccdbca837f42b48f4b3ebb5720adf42d5be9d551426",
+   "Gate.lean": "6726c49a17904a3049cc40796bddd8a9df04155671c0410a15ce835636ed4ed3",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "4016391ea0bf2b983df1aef234db3127cb64e4793f69893341042a876ef208df",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "3bacd395fbfd606a3370ccc27477b223459e5cad41e7e636459a3093eca1feca"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "af5b49930a2b6a74aa3d4fb21f7cad8bf984db25e9f4047a228e7cf67a09d459",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0448": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "63bf15a3fa328afd16da2a6a81149c366911bdf3c49027f589f6086fc4228eee",
+   "Fragment.lean": "50dc5dccb7e3948b74c5b16451d60c203feeedcfb56d8dd7869b441347b83b87",
+   "Gate.lean": "d201ad7bbeb6c54097c5a8a1fc4546b9d917c896a503dcd91c9d463d49b4123f",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "9863622b5a1fefe33fabc6e6db91352b39cf6e0789d0ef0551a15ea45885e706",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "abaec186f976cdd76885cf0bf7bdfb69852294a26e2ca9d391c6674e35b4406f"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "6c7d920ee34a06ad0090e1b318f9e3e851fedf770b0e5563ae0fa68ef4b60cbd",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0455": {
+  "focus": "equivalent-producer-with-separate-claims",
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "0375c50b1d36b5d384da77d1e41d33b96ed060839209ed4bf4872ec0598de390",
+   "Fragment.lean": "d3dddffc1c989e76bb5c06ee0a84a85e86c425924ee4eb61d076ed5033c80921",
+   "Gate.lean": "4f7a091137e63a0834924519660ee4efd5d3eaf35837140ab62a63b4aa84a1ac",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "cdf5487f47a3ad39834aed56cacf10dd2ba5572ef40486edc9046a10b01ff02e",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "da840217da6306e8a48c39154cb1dc3f300fd749b3384562bdbfd831698fb3e6"
+  },
+  "prior_kind": "scoped",
+  "proofs": [
+   {
+    "hash": "226ff333389e35b73e11eb5246900138fe8a7f66ec46356215ffc981729bbd12",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   },
+   {
+    "hash": "1933f6e983ec36220dcf02277a1c0dd2685faa0c5e1f3e829a716fd9be5c9822",
+    "name": "Focus.lean",
+    "names": [
+     "Domain455.completePricing",
+     "Domain455.completeRetailCounterexample",
+     "Domain455.completeThresholdCounterexample",
+     "Domain455.finiteProducer",
+     "Domain455.finiteRetail",
+     "Domain455.fundedBestResponse",
+     "Domain455.formula59",
+     "Domain455.retailAtZero"
+    ]
+   }
+  ],
+  "scope": "金融完备市场的生产商主模型等价。一般初始信息下 f37 与 f60 有反例。有限叶的正证需要单一初始预算及所列阈值条件。"
+ },
+ "P0458": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "ce468f9424aab696a2d0ebdc0f4837bdbc1c944f5c45a49c7169847b3dc51e8d",
+   "Fragment.lean": "de86f3fdffe9dd0c94c8bd6dda24b64ddd23cafce16f646e1f47d35545d3c2f9",
+   "Gate.lean": "bdfa78c8f80f7fd8d8aeee6c75abaf51da21019ea4451a41c91b8b43f2018738",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "8fdd14ea0060f266da8c03826aa4549b73c51f1c165337e5fa5f2555c6dd20dc",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "6a0b2f40042840e8515051f68b2a7b04d4f00388550fa03c21792aa43a03c0d2"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "3d9eeb34a371a94eaf5b4a39e5d47fbe0fa1e85a6a6a08850d800a5f4c58f347",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0460": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "0ec4c3fcefbfbad3f3e7239bbfb47857409d92ac3fb23145d63f09522b7c3dd6",
+   "Fragment.lean": "e984b32c4e138a12db5b5a8cde6494913cd3a8e47ac421400dff912f7b8b1ad7",
+   "Gate.lean": "695260d896a2b479dbaa6b3a453e60b28caae82dd7a392656a906d3255281806",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SelectedModel.lean": "ba85d0e00c51d4c7fde0182fea38ef66be67f78cf9e5d3226b385e07d0ee865b",
+   "Source.lean": "77711219de398ce252bd6ad6b0f1e02941e11dfdb2d63d29cbeb80789f43acba",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "e5abfd539ba34daa2de2605399f66556f389509ccd267add383a2243fcf43f01"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "c83e54a8361322b800851d1470f4a3970831f2f0985436791f6ab889ce15a0c5",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0461": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "ce3a690c58e6169f58bedfd2cea568e3320233e452f42e210d30540128c16d3c",
+   "Fragment.lean": "7730cecac420822951e85fdcfb2ce419ce2b94a0b2f3436479cf526d7f645b1c",
+   "Gate.lean": "822e8136ad279fe842c0620000be5179437551e50f88d4c70b03e5b64715b8dd",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SelectedModel.lean": "290e9cc10d0fed17cf0338634505f327b3dcfe2382568f441c0411a2f479a279",
+   "Source.lean": "bebf4e52c491bcf2f48e81b7eea74eeabe18597ade871fceae134acca96e8206",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "6c18894642eebfbb87d262f4f0221cdf8bd4814ed26783d27da80e5ec73aa00f"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "0744a7096dd553ad06b158165908d8713dfd87b4a470c2f5fc0954a9f4d5988e",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0463": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "fbb148a0da014a46bcbdb8feaf226ae8d90c86b0786e01b95eb64c18849c3107",
+   "Fragment.lean": "3f0db17a329c5ed9f3180981d818ed7d4ac08cc7baf78631d29ec27a5839b0bc",
+   "Gate.lean": "cb2fee4e0abc1737ce849b4ae3766cb1169600cfa122296951f279d8ec37e15f",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SelectedModel.lean": "6edd1135f39448ecbddcdb83491ffd7beb8cee9cbebc70e7db4323a537d2c382",
+   "Source.lean": "57a015a267d40ef0e4888fa47921c74022013535153e1d836089955c82469aba",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "50a523ff37f30858fa5a4d1697b8cbcf78837d5a5668f279839ed89142a443c8"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "134d4394b057d21143187415d77dc62c326084664a05e1667f79e1c2c4310877",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0465": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "a41e31b46b3693e91b5bcf1be0e2f592ee3214bb349059dd9fe03945a459e60b",
+   "Fragment.lean": "1994dce9e39401e07d3f5c6edfe05abcee666f7594d7ad156828bf1a36b6d440",
+   "Gate.lean": "0f0432ac1c7dd4aef856a39db9ca2927667e5b4abe85f5b0b6bfa4baa921cd50",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SelectedModel.lean": "67db5c78f9e4f5646d7c324f231e906cc179d94e1dc9e3fdcdfda5c7a28a5938",
+   "Source.lean": "8abec8b7a410e7d6cc8e5fbcb176ae11e22bfdf447e1c013d52c37b3f1aa9f84",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "44e2bb47b25c4a595e61bce790fbf50f4521ec172f1c87004cc03d10aaf2d0d7"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "d520ed1008f41b0bfd3282ea755333df8cb57a261af9185c949c65c8cd939f41",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0466": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "2c6dd80fcd6f9effafec72ecccfe98d4143360578cc2e3d43eae4ea48fc6b23b",
+   "Fragment.lean": "6740b99145bcec2affeff80efa176d070a75345bbd7862c1abb9b1cdd54120a4",
+   "Gate.lean": "a7ea61762f40bf9e9928b027c59344eb8cfd5a5d4c3ef36ab58984f75a3d7f72",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SelectedModel.lean": "b375dd9ff966284f1ac2cf8e50396577e15df35bddd38b440f7cfadc31df59f9",
+   "Source.lean": "731e1740a8fef597c86e934122243fa985912693089d3fd486d60ff7807f269b",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "8ba437d12d37637041e41e6818210472b316afab2a1be825ec988f2f0d4c6422"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "5959e64b65e5bd5a8b35d91b29b853406ab1df825974c710b67cb479290f27b0",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0468": {
+  "focus": "different-controller-sets",
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "f720738b3658b104c1b71c406c9aeb559f47a235c8a273512064a4dd96f4a072",
+   "Clock.lean": "6cbd53d68475366b3642f1ce0e6fc3570f62fdd497ee6d75fc01594bcaea9251",
+   "Conditional.lean": "fc66b0dea7e463664fb87a6d6e2ee9251821b0be0f329c2355155ce0d89fef7b",
+   "Delay.lean": "cb365988de7b6c716c99ec760798b2689d553629b0dea5b2128cff3f6b90f69b",
+   "Gate.lean": "33ddefb7ecd32d1cd33dd3d4fa40d42ee49f90024ff77b716366abf8194cd935",
+   "JointInput.lean": "25b0dde9830deec41d3743d170d271a09e20ec9e436244ffd5e75d7b0abd9f10",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Proof.lean": "154f0709692712ffeeb4cc7dec4df049f71e806289d5eaccb0ea3da75d3ae51f",
+   "Revenue.lean": "61be919e09521b3be6c0d82a2113a83a182d95a76db24458fa45403b3738f5ad",
+   "SelectedModel.lean": "93a820a51b1fcc9409f6c78dfdc2ef4e9fda177a628b4de58b72d8c84d41ab37",
+   "Source.lean": "0eec0f887a23f05df487a2f0d45ccd0b0c5878fa2affce2b01e64a50741d058b",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "Static.lean": "6dfe16a00df9c9a8b06343598b8e95a10c69f802d62a65c1b02454f9abb310f4",
+   "WholeReference.lean": "08644cf8ea660b18ecaeb453f1a5f2dac1dcb3c47b5d67538d976a5afdad9aa8"
+  },
+  "prior_kind": "scoped",
+  "proofs": [
+   {
+    "hash": "d2a932cafa00e62c63f53cb801f63ea7d086ba6b0df9f7314bf035f15e11fcd3",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   },
+   {
+    "hash": "3d4a6bcb9b95e59640eb68c32b6c09aefb23cb864691d310f7e1d488fdc65bad",
+    "name": "Focus.lean",
+    "names": [
+     "Policy468.network_iff",
+     "Policy468.two_evaluations",
+     "Policy468.positive_difference",
+     "Policy468.no_raw_lift",
+     "Policy468.unmodified_long",
+     "Policy468.unmodified_pointwise",
+     "Policy468.both_branches",
+     "Policy468.reference_allows_delay"
+    ]
+   }
+  ],
+  "scope": "联合分支可延迟开工，原稿 UCB 要求空闲即开工。逐时与长期判据都不能复现同一控制器。不能据此否定指定算法的最优性。"
+ },
+ "P0478": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "8e594c2987f367100b78afb331c82318804650fb75f5abb18cd695240893e183",
+   "Fragment.lean": "edac441510ff20def708361cce22925619ef4f9f38f8e744f419aa11da7535d9",
+   "Gate.lean": "f6bcebdb2c23a7dbb33cbb11f3e2cce1b7b51d249ef9e3873f969fab4358e4b4",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "09caf9825230f9478d66a05e44f8e58d0b54076b55850d6e53a64684fc5b9569",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "f5eb51812176fa5be820bab2a8230ea21501a0ddc1c6351230ef8ad76e9f1ecd"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "6516f300fa5aeb4ce83e20206a5a957271b7d7cce6b283eeba02b335491127f6",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0484": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "2bc58d1092eab8b7c0dff1de8a22a532e6691c4e92e9f1f7a806ee0f8ddddcc9",
+   "Fragment.lean": "0c81d0932fa6079810689a4a737abc0bee8751e42573bdd83aa5e6890084bdc2",
+   "Gate.lean": "5d1ac1de87b9dd09de69584c59d61cd91484209f73793baae3bc049752c9b457",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "14cb5a1809315858d3e4f0a444fe0438c47786fd4960b87504ed15fd58227b79",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "4d73b4439a55c216de42ca900feb36dc31fc607439c728e26d73a0bacbeb40e3"
+  },
+  "prior_kind": "inconsistency",
+  "proofs": [
+   {
+    "hash": "bb6a36620fb1a2d218e167ba896ec5bb708d9037446b4ce35f8f95c888863969",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0486": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Fragment.lean": "66f6587cde399caa2f6ffcb92e4816c99a581b7a630a3e88dcb0838fe3ef125d",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "5202497451ebb42dd0a04ddd1e75fee2657031a9212af703dbb9ac692b8fe9f5",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "38e5880f65930101c54c4d01965592fdec76cfc0747fcd536a92904adc4c4a42"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "de0e60ed617bd285fdbd533f2f6565dbb31d1139a21e2a10c5d1b617c404be47",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0487": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "5ab266218ebca766d0fcf4cb9a07ef3cdbafa698cbe3fac432eabfdda2f82c67",
+   "Fragment.lean": "d61deffb8fcfd48d7273f65e25804e6c996d756d2c1c85311cf9efe122357b5c",
+   "Gate.lean": "d7957020e93ec5130b066cd739e42344512e6efd8af2ab12508d0261bd995b40",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SelectedModel.lean": "5eb360b7c81a6d759de2107eac784b3791990894c471dd07c9deb329e227cfee",
+   "Source.lean": "1fd37bfa78cffa095f6cd0bf731e47dc3c819d5ea6880f93dc4cad22ed7e34d0",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "3a90a7447ed2a492cdb10194cb3cc7108ec4dfd511cc9d591ecb787c57d0f750"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "8aa53ccc9e6f6358c93ec5919046ab43dbaa972af6fd07d763108f3a910427eb",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0491": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "f49d05d88edee8e5581a967730cba06ec7f79e41c06728ae5628bd19abbadb77",
+   "Fragment.lean": "17f830c65a5f46e72aff6cd7a2906f95341640e99e96108eb03af60b2c12553e",
+   "Gate.lean": "a826d10864eb1b9cfc99d61f1dbd7535a7882baea7a2a675363dbbdb9c37c401",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "0f1c0370cb6316176a57057dc5252d307d05814e2674ddbb80c760c3c7428963",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "0d2a55ff0e4da9e16c368819747b9f572de913bd37ad771ce970f4af375b4837"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "ffcbeb3658b33a17e7732fa6e4a7f46bef3576959b2ef555011efca56609d00e",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0493": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "deaaba23850f4ea225807710f1795668f41464c10e37ec0af15749bde33aff53",
+   "Fragment.lean": "6cde6589779c81cc9b98ff9bc1ca74f8d9c1cd1c87452c14a2e7abd010656249",
+   "Gate.lean": "cdc3684b632c9c59ab01d3a92f717f30d57733046913e84409df5ff4fd6438cb",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "1119f833c3979654139bc859c4e749164e7be5afbfac5cbb76caa73371e99924",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "6bd304048298f4fefed2328fdc19abe5eeefc09294c67a7790b620d6f66bb278"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "5e654d69f71e0bb72cddd4ebd2f677a66c41a1a2cedb4e3ec3e85ba5f434be23",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0495": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "181a1e9a7995bd0347968896049d88ea900f834b093b0fa59d54716c88c038ec",
+   "Fragment.lean": "4b1b41c3b8266084063424bf38e9255e5f871605baef7da7ffedc7a807ce7fcc",
+   "Gate.lean": "b3356c933cb52e757fde269694bfe4c1773623c7cbcc291424bd78f8edd7e3dc",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "67ca1ddf4bf22b8153db9ac8da8a9d767b1843a750ff3deb21c93609a4740845",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "7f09d3c855c7b506196eda4d8ac7933b6e4486a9bcf676b82686ca12e8d0384c"
+  },
+  "prior_kind": "inconsistency",
+  "proofs": [
+   {
+    "hash": "e3ea15879869ae17e63376345428bb1df82a5d66b820c5a7bd94709ef4e4364d",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0496": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "a2ca55b2e04e65eb9d4c16477ed5a6e881fed00338c42408be856c379ada8d63",
+   "Fragment.lean": "d02766b810a6840cb76decc4a3e04fbad9c4ef56c06a024dc027e248b34d5b48",
+   "Gate.lean": "a483a5eb420a03d812ad9ec7cf021c115b804d6637fd57c073b5e0c820000ed3",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "674b1f0761046c5d1c4bb6ea24f454e62ead1f3e9d0a02e1249a4fb6245a4f48",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "d8a10b8cfb5e2b2a66febfa10fb43c88afd880a96012bf24ea651118ba09a41a"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "95c8808ff164e558884fa48dd5da02b7ea180feb375253b17a5d624f818cd68a",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0497": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "41c34893dbaff6fdacb416c8c72ad780e7afecfa110a4d990c93f1589f0fcfc7",
+   "Fragment.lean": "a2faf20492d0d944d3494d166106dbd52ad4078020ff03372f3c45fd826e75b6",
+   "Gate.lean": "3b62f7fddd51ac75373f7842c5b8a1d3019267cabceb31eea22f937c8b5470e2",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "6a030b5c757baf5590370788a83d0258e1b654b9bdd0a80a2587e78d0f4131bd",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "179f45bc3e438d5f6099c98fa315e42131fd0f775e2d5c2c7830f9e828ea54af"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "12b468bf1eb20d503546e03fb583015833409bf1139d5badff1f035554eda4dd",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0498": {
+  "kind": "objective-direction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "9c6dbd36d89e321ece89be43713c630f2f5529f3042f1fd4e82337a0e6b0fe9e",
+   "Fragment.lean": "e0d086ae33a4d6433ef20c332f7d33c110bae9c318f368401c293aefc2014c7d",
+   "Gate.lean": "edbc09042a22ab91439ff3585f41637089c5e3debba87f5559d7dca0397b88ea",
+   "GeneralInput.lean": "f696e721eb758ca107a47d22f0f12f60424153b663441360a249da68ba344990",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "10f8d3f4d0e00baff73d4b830950502da9fae3877174a97a9e9ffd7766ef94d9",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "3a44a6a45f934d2aada5ce8f7dd437264205ff9dad2007cb6d5ccb923215a30d"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "0ae98a9f753f1a67ad067e4297295a412737c5359f9f54da4a5e09b37fcfda5a",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0502": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bellman.lean": "520bad24df45bede45e4dd76a5a0d7a0f090c5d958b32e800195cc61bf832040",
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "ec735bb8131113b9a27fbb4ca6789700baf22c908ecfe0ee4785beb656d0d3c5",
+   "Fragment.lean": "ef08889ee4d74b99ce8284e2aa76f9833ef47229a8f20c994a9d9047e308feaf",
+   "Gate.lean": "47aae9c7929be2b2cbf2a73132689738d3463d59700a43b05c944b16e4801ea9",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "b3a8b873fdf60b2f6b2681846e0b314aa7eafe3510563ab755755078a04efa7d",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "7acf4dc3fccb37a6dcb28b7b493437a7f3cf4725a5a35f43882449ba5bc93052"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "0e416902f2a3354201937a1e9e4721283dba8b2ba692650f575f5406fa1711f9",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0503": {
+  "focus": "equivalent-layered-output",
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "d721789680908b0c67e098b65125507b383aef290c71c7df3b098976a8f8b02e",
+   "Continuous.lean": "c6476428c0ad420c79e0690c85795ec7926cbcee08ea76f13a12e8acec85a1b1",
+   "Fragment.lean": "0e43216a915b944752cd24d65408c50ff8bb00da0b60dd3527709f31aeba28b3",
+   "Gate.lean": "787eab9a57792e406ae1b03f5cd8c632204e7ffeb1dabc921579ae41c7c4ffc1",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "26b06bf47990578d4fa75d45841f80cbf32a13991bb8503b17613b1726cb7af1",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "0ac4501c26f47dc7df23aad359efe842ca7dd2b60bd21eb7c0323e4730552ef2"
+  },
+  "prior_kind": "scoped",
+  "proofs": [
+   {
+    "hash": "3110cb80ec92f5a6f25227d1f3a2c51fcdddf39e5121acb8d195b9480879fe68",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   },
+   {
+    "hash": "124cd79a250a7a7390d4de000ec37d0e782ab4097a10bcc0f67e13092c659b59",
+    "name": "Positive.lean",
+    "names": [
+     "verified"
+    ]
+   },
+   {
+    "hash": "764679e177517d09fe83e679e7c860644ca730529b9d489892c97042fcad616b",
+    "name": "Focus.lean",
+    "names": [
+     "Output503.ofFile",
+     "Output503.scaled",
+     "Output503.choiceExact",
+     "Output503.tenReports"
+    ]
+   }
+  ],
+  "scope": "题面十个两线路分层输入上，精确有理起点概率和可达非平凡状态动作的联合输出等价。一般连续网络不在此定理范围。"
+ },
+ "P0505": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "76999ddd835125ebc4408d10de582e39d7caa3cfef16d2bdcd3e262342f1bba1",
+   "FiniteReference.lean": "685089d7e1f16c489102ee84e3a48cd71b013cf30159a2f32bc89e514d840a0a",
+   "Fragment.lean": "4c77954d8726a286541f7552a17ec069fb6c7ea456f9eee3f6234e428d56c894",
+   "Gate.lean": "671d710591882e7eade4dbb2eea4a6f6af5cfedf64522f1fb56852e4321da8a1",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "a4809131f5094a3d3d27256cec422b689db1ea528fe2c973b3b15a8072bfa5b1",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "3e3a084aec698c3d28163ef11036e98712ba294fb7887c4173c56e81fe0a4224",
+   "Workload.lean": "6124498357c527eb0d0a4b645c172aa57ce7c4f8b73ce0c57a13d39c9bb43dc2"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "555a606958146306972bd3b1facf22a6ee7d947f32460f9f7aef7b066111b223",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0507": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "4f14e06120e9200281a8cc01177c3a4d9cd05e84b4646ecb86d5fb51e3d31175",
+   "Diffusion.lean": "f02f86966cc0af03364596709fb5579f080b37932fb937ce749382ac29f3b0ea",
+   "Fragment.lean": "210145e272cc52f536869f9c1782e170d9c97041a05ce1c7774bc25839ccff7b",
+   "Gate.lean": "26e205c4041f21accd3d74dd8fc53d6448f2b587996ef171266b6efaf24cb37a",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "4664917d72e74a9ff7bb55800e821f757df812b0e1ad8ee527d4104b109759a1",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "afca76e06f80eb61e79a73b009fe165c710e8fe17295e0c059395c0f42a78718"
+  },
+  "prior_kind": "inconsistency",
+  "proofs": [
+   {
+    "hash": "5c73e5e16737ac9b86de5098d6405d63827ab1a79fd56a767c9f2f6888923abd",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0508": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "d77471ddc3af0baf8a3de7d6b2952f0c4e3d5535e9ac548f245f5d400f14d6db",
+   "Fragment.lean": "a658ec47f1d2c8ecc2856b4610964ae2cbe3f519c5c05062a6f7352850f2c3f6",
+   "Gate.lean": "2c5e6cbce5a4caffdc784dfb62ecc5fc9af442d5075717788ca632d0527156a5",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "MainWitness.lean": "30ba711e9d38176cb3c33392afc5aa012ae2457fa94751b637d9ccc20c4abe88",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "7579a2e79f8e743f12eeea276fb003dc9e523d369429f5d90ffa4422554c6ace",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "cf22124d98b49842addf2f272019e06d6767e41e89bfec7f4a590b20da5e04a6"
+  },
+  "prior_kind": "inconsistency",
+  "proofs": [
+   {
+    "hash": "ea1d3d851846056b62a3e2610057f08fb84b9a75239f89d458d2824dcef3edf8",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0510": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "356e7c0f34c9a04947f4e12c25f4b289da7f687d627b5a61d860e474bc6f02a5",
+   "Fragment.lean": "c5d1d264582bf424553c43cee85bd3ccbf2ea2eaa5e9efad6ee52ea585d5f6c2",
+   "Gate.lean": "5f658102c538126cdf4d5d48dd52fbd6eef9e8d69572d79e3cfa29deee9593ae",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "6e369f3be13a9e26f6e30ce85534487b1fd154ef5082a23172fc14e3e6d7ac50",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "34eadc4d24196d5c86ce117228b4ac1ae4e2a600b7f64c78d534226f4794a9c6"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "2ecd8fefde083f8815edaec5fab6d635d5cb084677be054f29af65ac3d0e6505",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0511": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "c67f347921c333687d9090e43c164b8279e13d5c5976d5d86ee5d178d9f51120",
+   "Fragment.lean": "4bcf6b0112b9a4a05ef023d1aa329e4fcc0c6ab0e15daa1ca896840b5ef52a20",
+   "Gate.lean": "0d26ed566a12eae15b89973620be0dd178ae458bdd88aea47e3a505b8d5c0b21",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "2d748061460981f914839745fed1a9663cc83f9e0fd24718cf3157138fa2b78c",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "49c6b2bad6695e2448cbbf73d6aecb9226c098e6f22518e291111702a94cdf84"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "ae3b41d74f10182ccb3cdff2ff993692ef9c26265a82b870cd906dc446e65cef",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0512": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "67419f5aa6457d631f84f8c8cc2aa306e583f13886d044957b5d684adc3ae469",
+   "Fragment.lean": "748e9b8e77d0b9277741dd55f11d638859a334800efdf3ff9784f242158f5383",
+   "Gate.lean": "ad264776f26ffb3cbd06872b4eb99b46dcb6ba3c61807808734023b260455852",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "a0832643320856e603a9f1d9cef87a393e20d6096a6569aa34637647f80d1f15",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "2423c47ef46a64f080367b6279e351576c6e2e568de0bd1828152fcbf63cd5e5"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "4628d2e2f62168da6cdaca3b71984be4e0f34392e60e52bb6f91927dd1677946",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0514": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "955e07ef105ffc276109fcfc58b1d7629bd00364212cb5c5319fc729ee8483ec",
+   "Fragment.lean": "75f1130f5736ae425724b7a989e63693bde13266cd27302869e98513b091bfa4",
+   "Gate.lean": "d6180f30b340ca87834bb718f550f7bc8af5caa76b2867a0b99848b1090dba98",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "82f9f315fdda3fd5117051950ee27b85ffb7444fd9f7268c4f9a0855755a22fd",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "3795a5b932eeb5307471277214c0a460d4f16ce81e137a68aedda881f5cd4f09"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "4ce3a2df7e8f09d32abf95107a33e55b682f60e2f18eff360bbbfe718b14a505",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0516": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "5dd533d33531d8e2575b65cbbd1ec537bd894e85fb8d7da74b52d7c4f0374be6",
+   "Fragment.lean": "ebfda58e2e7827d06fc9d8eb9bca6b688a018f2b83516fb56521f5f7b56549ca",
+   "Gate.lean": "abae338ad634f858584b07b9d5fd8782fd1107e8d0bb34bd5470fbcb4737f391",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "SignedIntegral.lean": "3145e4ba947e9ff4ecfa5fba3bb24be8c0a5ca6cb7ab33a780adaf38240a261d",
+   "Source.lean": "2525962e887fd2d928a4e607138573eca9240dbb11a5f677d991a61213cd8fc5",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "1d56d198e4b6daddef4aaa4981e7d94a68be7f7a3562dfa3a18b71fb217b0666"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "6e1f13181b8603bff637261fd2520a80f6b337ab8fb293806a3273dfdb9ebc6a",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0518": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "30e7dac3b2eb0ecd3f46a31192e53a7a9fb3284da196b83ffe05a545bc8c3623",
+   "Fragment.lean": "c4dbbc188a4fdda11b9897f8e78b52b4231f2758cf7e7913223164d9bddbd730",
+   "Gate.lean": "c47948980689083f5c6f65e622adc8927ccb7be780ebbccf5eb0cfb94e20218f",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "fa6ed56f88b29bd26ebf8112791b2efe29287068b39cdd37cc93cb2bfdb89e00",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "8b00f489270846837099ba98da7655c7c3af92f775ad662397e64c407c7c046f"
+  },
+  "prior_kind": "inconsistency",
+  "proofs": [
+   {
+    "hash": "ea593a22840c7271841ad918afe352b64a49a5715d1f103957d31cb0c4b99167",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0526": {
+  "kind": "public-pair",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "34527b533bc8afae9a9b6a22d02430c77f54162dd2ceb839aef352f2f3b61521",
+   "Fragment.lean": "52c16ca849c904a4abc1e063b396c3f3a803fbd2fc6432eebe712e85e4a1301c",
+   "FullRecords.lean": "3ef413a257e8adf4a9a66cc48ecc89e8f53a5a60d3718a3f7768e17da088a866",
+   "Gate.lean": "9fed01c072f09e4776f71d6c7847e7c4ab97b4bd0c65218ebc755cdd16f95aae",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "RecordGate.lean": "2b46ec10c6928dce01cd13af30f6fd542d29a291c330938946722b53b1b0a2a7",
+   "Source.lean": "297d212315107cad4b7c58a03a9ede33562ed909b404b9330520e3cf9e002611",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "91a5a9ec710f4224f7d8141dc97b7c21b9c253744a96c1dfe43b0bce41e8ab1a"
+  },
+  "prior_kind": "inconsistency",
+  "proofs": [
+   {
+    "hash": "fce6c677441e1a143a728eafaf4c93850de96991107f4daedeff33ddc1641ea4",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ },
+ "P0537": {
+  "kind": "row-obstruction",
+  "modules": {
+   "Bound.lean": "d931032ae2853489145e7ac13a0ebdcc20306f698cee1de9607bc3f11d040d96",
+   "Bridge.lean": "172e8e1b7577239a1bd68986733141fda2a9bea8a96387cd3e45a3a35f45d418",
+   "Fragment.lean": "c936466b1e02ed54d8e486b5d849b008a8d916abb483bc89b00ae3aafd2cc1f6",
+   "Gate.lean": "9196df7e892b0dd69f9298e7a16ff627a798b15d96266cf22770deb8f60bb060",
+   "Link.lean": "e1ef887a56eb0ccf07f61bad5f214ff1574cd4a0125bbb290b542a809ff56c25",
+   "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+   "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+   "Source.lean": "6f716f40b695ea40d1bea9089e883ab85a5d8a724950cbd72ebe40656d227c90",
+   "SourceKernel.lean": "22589386a72e3fa7646f1cfa8fe6b83e5b8d88683a83f391a15e861708de6c58",
+   "WholeReference.lean": "fe4dfad4d96c40694ac5476eecb9410db93be398738256338b00123cf442aa60"
+  },
+  "prior_kind": "counterexample-under-mapping",
+  "proofs": [
+   {
+    "hash": "4af1f32b058787f56aa8c053c7c0039e44d6d8d19624254147b69d0e59de27d2",
+    "name": "ScopeWitness.lean",
+    "names": [
+     "scopeWitness"
+    ]
+   }
+  ]
+ }
+}

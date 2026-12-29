@@ -1,0 +1,3 @@
+∀ m : P448SheetModel,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model (p448Parameter true))
+      (p448SheetCandidate m)

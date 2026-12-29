@@ -1,0 +1,2 @@
+∀ (p : Parameter) (m : Original498 p),
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p) (yourCandidate p m)

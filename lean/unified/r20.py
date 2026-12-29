@@ -186,7 +186,12 @@ def _verify(pid, refs, model, lean, work, receipt):
         compiled_submission_sha256=late._hash((work / "Submission.lean").read_bytes()),
         reference_sha256=late._hash((work / "WholeReference.lean").read_bytes()),
     )
-    from . import live, r20_evidence, revised32
+    from . import live, r20_evidence, revised32, supplement
+    if not receipt.get("example_based"):
+        found = supplement.early(pid, work, compiler, "Submission", "r20")
+        if found:
+            receipt.update(found)
+            return
     semantic = revised32.check_ready(pid, work, compiler)
     if semantic is not None:
         receipt["semantic_check"] = semantic
@@ -397,7 +402,9 @@ def _dispatch(pid, raw, lean, validate_only):
         try:
             with tempfile.TemporaryDirectory(prefix="r20-model-") as tmp:
                 _verify(pid, refs, model, lean, Path(tmp), receipt)
-                from . import business_proofs
+                from . import business_proofs, supplement
+                if not receipt.get("example_based") and not receipt.get("proof_extension"):
+                    supplement.extend(pid, Path(tmp), lean, receipt, interface="r20")
                 business_proofs.attempt(pid, "r20", Path(tmp), lean, receipt)
                 business_proofs.bind_submission(receipt, raw)
         except subprocess.TimeoutExpired:

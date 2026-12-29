@@ -1,0 +1,26 @@
+{
+  "original": {
+    "ModelJudge": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "PlanGraph": "f4b5f885373295af7430b5facf87a119036e2ecb668e6f07ce9ea04ff1623a30",
+    "SelectedModel": "78368602ef107135542c224146cfb042395d54888caee4c02b41a58014308cc0",
+    "WholeReference": "ddeaf97c27f1ce41cfdd42b392bbb208a2d5dd190d873163a425e600a188bf84",
+    "InputContract": "ec05a032bfe76ad42b8d03ff65be9c37ca00a29ed4d9109d0196438ea0443958",
+    "Submission": "7e3892c911c79d4e41979c6f331d2bd26992893b50de90cc4e6857fada0077aa"
+  },
+  "sources": {
+    "ModelJudge": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "PlanGraph": "f4b5f885373295af7430b5facf87a119036e2ecb668e6f07ce9ea04ff1623a30",
+    "SelectedModel": "72793adc161f8649a43b0ca450fe3c87bd8d83620c2334cc253e840016cefbdc",
+    "WholeReference": "ddeaf97c27f1ce41cfdd42b392bbb208a2d5dd190d873163a425e600a188bf84",
+    "InputContract": "e4b1646dc9a3f0e8e1ec4d35d34ade991154ec1320c78861ffd4d630a0e0b633",
+    "Submission": "7e3892c911c79d4e41979c6f331d2bd26992893b50de90cc4e6857fada0077aa",
+    "CompleteReflection": "782f3d4429490c0e87b4b54afc84446646717f239514fbb977ac5490c3d93332",
+    "Charfun": "2b5664856e6f7dc22e4d27231e6de5fda6b9e8366a4161f48488367ac34cb4b9",
+    "Bridge": "948ee9fbef4d3bf3a42b0093ce09082711073323bc5533db7a4cd3f6c6359ddd",
+    "StrictGate": "95bd1a9c1a53921de6c2db87c3beac4a2090d6d65ca621fc85a00b56df65c4cd"
+  },
+  "binary": "047148940144e24e4705a3cb861e838be3fc2bc6eed0c536c3b27eb1bd6da800",
+  "mathlib_manifest": "f9b9ddba569f3390f938ed99d8b7d3a06a608e9fc5f7f2c92e508851468610da",
+  "bm_lock": "9638aae6f3d7178b7c4fedc46ec3b83265861fb77370eb332a8c2da94f596493",
+  "mathlib_revision": "6135ffb78e8bcd3fcc8ec02f3f82ea0b0737358b"
+}

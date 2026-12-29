@@ -1,0 +1,2 @@
+∀ m : Judge408,
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model par408) (candidate408 m)

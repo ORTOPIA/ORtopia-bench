@@ -10,6 +10,12 @@ import json
 HERE = Path(__file__).with_name("reformulation")
 REPLAY_FIRST = False
 
+
+def replay_first():
+    from unified.supplement import prefer_installed
+    current = prefer_installed.get()
+    return REPLAY_FIRST if current is None else current
+
 # Pin the precise auxiliary coordinates and their independent side conditions.
 # These fragments are appended to the current proof, never imported as results.
 COMPLETIONS = {

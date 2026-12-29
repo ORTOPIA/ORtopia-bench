@@ -1,0 +1,6 @@
+∀ (E X D : Type)
+    (k : SourceKernel.Contract (Market455.Original E) X (WholeReference.Plan p455Parameter)
+      (WholeReference.Value p455Parameter) D),
+    ¬ PlanGraph.Strict.AllFeasible (WholeReference.model p455Parameter)
+      (Market455.transport Market455.project
+        (SourceKernel.executable (Market455.interpret Market455.project k) indexedSheet))

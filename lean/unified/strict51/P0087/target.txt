@@ -1,0 +1,1 @@
+¬ PlanGraph.Strict.AllFeasible (WholeReference.model p087Size) (Strict087.candidate 0)
