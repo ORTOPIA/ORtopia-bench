@@ -34,10 +34,10 @@ class AutoTest(unittest.TestCase):
         result = self.sample(whole="different", strict_result="not-passed",
                              business_status="equivalent-under-interpretation")
         self.assertEqual(result["public_graph_verdict"], "fail")
-        self.assertEqual(result["verdict"], "undetermined")
+        self.assertEqual(result["verdict"], "fail")
         self.assertFalse(result["certifies_manuscript"])
-        self.assertEqual(result["business_status"], "equivalent-under-interpretation")
-        self.assertTrue(result["refutes_public_graph_only"])
+        self.assertEqual(result["business_status"], "different")
+        self.assertEqual(result["criterion"], "PlanGraph.Strict.AllFeasible")
 
     def test_unmodified_component(self):
         result = self.sample(example_based=True, edited_fields=["general.value"],

@@ -388,6 +388,9 @@ def _dispatch(pid, raw, lean, validate_only):
         try:
             with tempfile.TemporaryDirectory(prefix="r20-model-") as tmp:
                 _verify(pid, refs, model, lean, Path(tmp), receipt)
+                from . import business_proofs
+                business_proofs.attempt(pid, "r20", Path(tmp), lean, receipt)
+                business_proofs.bind_submission(receipt, raw)
         except subprocess.TimeoutExpired:
             return dict(
                 receipt,

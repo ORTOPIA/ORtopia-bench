@@ -158,8 +158,9 @@ class GeneralizationTests(unittest.TestCase):
                     self.assertEqual(res["submission_sha256"], sha256(raw).hexdigest())
                     self.assertEqual(res["whole"], strict, res)
                     self.assertEqual(res["contract_status"], contract, res)
-                    self.assertEqual(res["business_status"], business, res)
-                    if kind == "shifted":
+                    self.assertEqual(res["supplemental_evidence"]["business_status"], business, res)
+                    self.assertEqual(res["business_status"], strict, res)
+                    if kind in ("shifted", "epigraph"):
                         self.assertEqual(res["automatic_check"]["verdict"], "fail", res)
                         self.assertNotIn("recovery_scope", res["automatic_check"])
                     if kind == "score":

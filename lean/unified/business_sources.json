@@ -1,0 +1,1252 @@
+{
+ "P0001": [
+  "optimization_problem_sets/09_healthcare/Tandem-Clinic-Patient-Appointments_MSOM(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "028a78e02a62791cfc6279aee7fa037895b995e445f0ba380d7f647a3bf01cfc",
+  "0d358b1e080cdd929d1087e5aaa4b4d6a6bf470e0a83b33ba3c683625ceb0fa1"
+ ],
+ "P0004": [
+  "optimization_problem_sets/01a_freight_delivery/Crowdsourced-Last-Mile-Delivery_MSOM(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "920ba41c74054ba3ee410781249342de27bcef9fcebd490130e4ee9649da5a2a",
+  "deac45bce9d1c7b89752de21195a115fe27cf675d805d9893bd638a11c1400d4"
+ ],
+ "P0006": [
+  "optimization_problem_sets/02_industrial_production_scheduling/Uncertain-Supply-Demand-Production-Planning_IJOC(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e02b6721786bfbb073844d3b4c5d485168607244437f063bda5be00c4d1db48e",
+  "093af87ef5df5929fc7e762841eaeea4afd6a9ccfa581f4266abab9c37a535f7"
+ ],
+ "P0007": [
+  "optimization_problem_sets/01a_freight_delivery/Capacitated-Fixed-Charge-Freight-Routing_IJOC(UTD-24)_2010/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c672d83f2b9c98bdd737fab2ce1602606e9b95c70bada4a643d677a461b5088f",
+  "9444bda3cc01af2c922d24a3c56f212db5c5699fb7a28bcf337e919b3c787b84"
+ ],
+ "P0008": [
+  "optimization_problem_sets/01a_freight_delivery/Diagnostic-Sample-And-Result-Transport_MSOM(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "9fcf1b45cee17c4244b2ce21c240b96e6e1025314d718dbbab64b98860a3c597",
+  "9c0b82eee1b084c40ec4cde53e3d0387bcb6b53186ab8660df53e42db99f62fa"
+ ],
+ "P0009": [
+  "optimization_problem_sets/10_emergency_response/Hurricane-Relief-Supply-Planning_MSOM(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ebc93dcdfa06ddb6abf8fee12116bdde2f21787eac1c4b3907a0d161b0d49c8a",
+  "f11ad176458c36b1b1d52cf8de6f709ff23fe6ba1a12f28e841869c361640102"
+ ],
+ "P0010": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Courier-Drone-Relay-Delivery_TRB_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "96502ff15280aaae4361d6f99ef4ac0a3cf61eaa87d8f7db9ca0f2f506fa3b44",
+  "93e5c35293c47f1219ea9fa6c5d65b0ec2f86e793acfa56f06ec41b8549b3c9e"
+ ],
+ "P0011": [
+  "optimization_problem_sets/01a_freight_delivery/Electric-Pickup-Delivery-With-Queues_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1cbfafd40028dd6cdee784248d62d978738b90acdb3a3830f69d41944fee4bfe",
+  "9a8c20b7b3ae95204a876acdbc086fbf033f7b7c3e3130d92c0371ec08717421"
+ ],
+ "P0012": [
+  "optimization_problem_sets/09_healthcare/Surgery-And-Recovery-Room-Scheduling_MSOM(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "dabe839b512b70d0bdf581d8d68e123196a8817cbf4fde66e11310c5ac580157",
+  "e6042e0018530f880ee8f5a060753267e17085b3f4409475719388a8a2ae0125"
+ ],
+ "P0013": [
+  "optimization_problem_sets/07_energy_infrastructure/Electricity-Market-Generation-And-Storage_IJOC(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0fe4773590785837aebd61acb748e00d84fb0edd1dc57fad8b588ff57e3364bc",
+  "9b3e66e3314a6144a50e5ef7d62bd46762d4f062de6b52da0b2698707df4ab10"
+ ],
+ "P0015": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Day-Ahead-Paratransit-Itinerary-Planning_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "090bba88f13256c3cf41c4c02fb603ca4665cf9c5ccdaf345bd4594928d64559",
+  "6b522188343ef55736e153d5a08e5e635826a6bc0cf5ec2f7af186365834ff60"
+ ],
+ "P0018": [
+  "optimization_problem_sets/10_emergency_response/Opioid-Emergency-Drone-Base-Planning_OR(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "9ebc472716c5992c1d378c8b66f3c171e9327c9984517dbcaa4a70927b440fcf",
+  "2545b0cab06fc023f649675988704964165efaeb37b6defcb169f151f24cd584"
+ ],
+ "P0019": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Real-Time-Ride-Sharing-Matching_StochSys_2020/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "aad27220ffb2da0363ea2d28d5f9a4f7b0e90e4265ef153b547d621bec7d9786",
+  "a7fc6d61aaa7afb6633d07fd8f9601ee6561061a59f9667fc998da60aa2d39eb"
+ ],
+ "P0020": [
+  "optimization_problem_sets/02_industrial_production_scheduling/Car-Resequencing-With-Body-Storage_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "41d69d3f39996cbdb3d0cb28a7680d0f71f0cf9f776317cb646ace48937b5073",
+  "523f7a25a64c048a935eebff24ab22c6dc67d8ee80cc9158e29757af01ab75c9"
+ ],
+ "P0023": [
+  "optimization_problem_sets/09_healthcare/Patient-Appointments-With-Waiting-Guarantees_MSOM(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "5463983044701a641e539ff692918a16b023d83945bc7f17b620c084ea62163e",
+  "93d13be01acb12acadf30550d98e385cd228ba7641f582983a27ddc6f37e6593"
+ ],
+ "P0024": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Food-Aid-Basket-And-Distribution_OR(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4b3e3842c26def23a878e17c952517d62a5f2f004a40bc0e601a60a28ca79e8c",
+  "53d792027cf19a1f68df8da7435d62b35e5b2b7b4f421fd9c3806d486c57f82b"
+ ],
+ "P0025": [
+  "optimization_problem_sets/09_healthcare/Multi-Hospital-Anesthesiologist-Staffing_OR(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8b1e11cad42ff2a484618deb3aa6e5a21d6abc6571837d4c16072656f8d5782b",
+  "c7f1ec71b6e89b70c0801274b8b54a094cab5efddf15f66d75d4a58f175bcf91"
+ ],
+ "P0026": [
+  "optimization_problem_sets/07_energy_infrastructure/AC-Transmission-Line-Switching_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2b19e65650ab28e8794b60a38c8e1a741410db404ab093ee9666ff3f51efc66b",
+  "46bdfb66c7ff5d7f506cec6fd3e43d83da6aaf0399a6a64a10e2b7a20a43c59a"
+ ],
+ "P0027": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Adoption-Aware-Multimodal-Transit-Design_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fe77dca2d9840ae8373cceac5aa612a324a381325028254bfb0d3f344bba9d53",
+  "a80104f769039845485f2fc9200a1dc0afa840fee2d8c73529a923b210a29dfa"
+ ],
+ "P0028": [
+  "optimization_problem_sets/01a_freight_delivery/Competitive-Multimodal-Freight-Service-Pricing_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b33bd713ac37f0ddc6f60113d9d924a4a465e73b0d64eddca26691fc9b70fd4f",
+  "6554ff6e9b5545c233ee5ac7936f1fd3d513c0834e494a3e43e8401cabaad459"
+ ],
+ "P0029": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Bin-Packing-With-Uncertain-Sizes_IJOC(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4a014e4d7862c3014475a0debb03214b97487a490f05a908969f8a0655a70b55",
+  "55644ec4e3bc9804828877a00dac0ace39ffff3630e856e03f37a94138d6c652"
+ ],
+ "P0030": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Production-Distribution-With-Uncertain-Demand_OR(UTD-24)_2015/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0d7a6c70d1581d38fbc0fb80e2bd953a6de0964870232a7045da7076377095ec",
+  "70aa01e55301710724f1a0285e69817b9c333a24353ffc3d91786a791d0081a8"
+ ],
+ "P0034": [
+  "optimization_problem_sets/07_energy_infrastructure/Green-Hydrogen-Refueling-Infrastructure_MSOM(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "855ab86cbf1658517d703ee08e23015d55637db7d7e1dc477de93219298673c2",
+  "e6ac1e19706b4590ee38c550456f1cb710e21a132456b44b72c960a0ac884bc0"
+ ],
+ "P0035": [
+  "optimization_problem_sets/07_energy_infrastructure/Vehicle-To-Grid-Frequency-Regulation_MSOM(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "84028ef2850ef67e997d483ac8b9c59921c7d2bc176c5dacd7d731233a8719ed",
+  "f8374ebd14316fd77a8eef4a9320027bdcf46dd629c877e8d4130dce68e6325d"
+ ],
+ "P0036": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Inventory-Procurement-With-Demand-Risk_IJOC(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2112c63c1b55a8551f072536740ceb9c07702c6e22780ec6cb3b44de2fe395fd",
+  "230f7a693ef904e3e80e22fdda0259b2669bd3ea19cb8049b9353ed2b101dee2"
+ ],
+ "P0039": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Retail-Drone-Delivery-Network_POM(UTD-24)_2020/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "333306f367b03c1200325cf7299cb9979e877a2524b780cc1a70118b84514ce3",
+  "124b2a99ad8f7d2ee3639604a24fd8c8e8f12b91ff8575f38a364be3ea32ed0e"
+ ],
+ "P0041": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Drone-Multivisit-Pickup-Delivery_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "52dfc6786224e381f47324a8dd544b3066c5bf4b0a0f2a85579802a786786ded",
+  "02d0e23a12a4255ed66056862e7d38a3e7b2caefae9534d6cc3fb5e78b191c65"
+ ],
+ "P0044": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Cost-Uncertainty-And-Information-Acquisition_MS(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0bc2e74a2836b2e2c57599d8e2f9bc6635aee5669499de73ca383e9f6140f8c7",
+  "828b19e87560cfbd0b0d9fa1884769162c054173e65d21a649b2f718d25f1c06"
+ ],
+ "P0045": [
+  "optimization_problem_sets/08_finance_business/Constrained-Targeted-Marketing-Allocation_MktSci(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "93e8c456f6b86f5a68aabcd7e4adb64f72ef49c0be09e700e51501c905502a50",
+  "21e22605c6f0ef94f715753958b552282cf87efa9a25ac2e731f4c116abdb39d"
+ ],
+ "P0046": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Disrupted-Flight-And-Aircraft-Recovery_TRB_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "76fb8561a62eeec50dcb7805397c7895aaf399e10d23d4489aba4ade018b171a",
+  "9fb0708e3c82a53809107e937120e39cd31b0f22312bed4a306f2f560ee85eb6"
+ ],
+ "P0047": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Dial-A-Ride-With-Passenger-Transfers_TRC_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "3e531d6b5d54733d829af034254007c87083baa0ea35c8c465b2e5fc03ca6596",
+  "75beb1f23d01a1a404ca096ce94facc4e3c7be7f7b46cff0841063c36f64e18e"
+ ],
+ "P0048": [
+  "optimization_problem_sets/01a_freight_delivery/Clustered-Customer-Vehicle-Routing_OR(UTD-24)_2014/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1b4f57158227c76ef45a77dcc3ed8f12aa35adbb754bcf4cf47f7d8f041154a2",
+  "dbabe02b19d3b1b5b060b421a3e05de65c51264339d1443105f80ea406e899e8"
+ ],
+ "P0049": [
+  "optimization_problem_sets/11_information_quantum_technology/Noise-Aware-Quantum-Circuit-Mapping_IJOC(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6d65b67d4d0df919346c676996b5ee6dd934a84a11f3a94ab11d706e087de224",
+  "d7d61f780967d10fc37dfa33a757f3611eee547b92082e1774e9ed28219f01e4"
+ ],
+ "P0051": [
+  "optimization_problem_sets/01a_freight_delivery/Split-Pickup-Delivery-Routing_IJOC(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1302472f3770917ca1b763002ca8a35b6f77cd383c7f7f85f96561b66395de19",
+  "a7152ca6f9598818d14d730358f3104a41e17deb2c232d1bd86669bef36d7c85"
+ ],
+ "P0052": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Batteries-And-Charging_TRD_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d5c9259769ecb88aeb9efc4694f0bb98dec3f174723d8e1648bc429e1c695ee9",
+  "84358f4fa7d66ad5f5d45141ae48036fcae3f0173f1bb53a4fd66c66ae057b31"
+ ],
+ "P0053": [
+  "optimization_problem_sets/09_healthcare/Equitable-Opioid-Treatment-Facility-Funding_MSOM(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1ccc6f303c458866d85e9fd0de18b6b7d8180536c863ca316b8ae9a14cc05a71",
+  "28309cb829957c6be3acd145e95e311dc8f45adb0d387b84d423f868cafe1d86"
+ ],
+ "P0055": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Ridesharing-With-Time-Priced-Charging_TRE_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "01f848f8c82c50f2338960252b28e8de82f03a01a8d1f79047a3d8c5c365dad9",
+  "b955cb1361e515558f36a956d67ccbbe78db69ddc34d6c4d73f4e23fc9d023ac"
+ ],
+ "P0056": [
+  "optimization_problem_sets/11_information_quantum_technology/Quantum-Control-Under-System-Uncertainty_IJOC(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a637348aa121752ce0798f9159a71ee4ed8818aafd39719896993450d7b8c9c6",
+  "857034cab9f1f2c1570f28220fb03abec575165ffff11baf20f41f636eea7aa3"
+ ],
+ "P0057": [
+  "optimization_problem_sets/07_energy_infrastructure/Fuel-Constrained-Generator-Commitment_IJOC(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "49cbadbf003605624255a79730ce1a8c50ce2349babfbb8b532077dec7d9d8a6",
+  "7a2e085f800354a7a0fc6761271d3bdf6f77d84ad03b4d037b6a1566e572a242"
+ ],
+ "P0058": [
+  "optimization_problem_sets/11_information_quantum_technology/Cloud-Server-Deployment-Under-Uncertainty_MSOM(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "9ede6683aeec32cf342a333a35103f29c050cbe52f1a6069a8ff3d414c15cc4d",
+  "6ceff43ff3094ae599fea0c6d65a4f314bfd225de4dc8d3575a89ca1ec5d0f6e"
+ ],
+ "P0059": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Stochastic-Matching-With-Impatient-Participants_OR(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0e894e88092219b44a455e8e35a4df875c8758add2ae71f77364dbf2bd90992b",
+  "7806fd754339a3592a42f28302e89bd03bb80d7c692143e2dd0866d3cada0c23"
+ ],
+ "P0060": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Scenario-Based-Resource-Allocation_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "651a6e13a99608aff8bb966a270f6132f90826b5846b890fe7e60e25f3350114",
+  "cddaa16b6e9519bb2397ce3f316bccdc012532771448f8c3f2a54272b5b937c5"
+ ],
+ "P0062": [
+  "optimization_problem_sets/07_energy_infrastructure/Storage-Charging-And-Generation-Scheduling_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "932572a0d0f0f3dfe0b8809b02f5069be78cfaf24795dee3e9e81be0c16de033",
+  "b67f31fee2bd76d917a212cedba8dc3693f94204afa65f31530c07a6990962ea"
+ ],
+ "P0063": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Capacitated-Freight-Hub-Network-Design_OR(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6064f8309c6d98e3f516b86cd3b6bf8102d19afa59f3dd5860611220bc2623a3",
+  "16d30be78bebdc7206e240a1ae5dc470348e3a8e4f38e15bf0e61128af2f6825"
+ ],
+ "P0067": [
+  "optimization_problem_sets/01a_freight_delivery/Store-Delivery-Dispatch-And-Routing_MSOM(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "15b4cc376baa38bcef6d1eec093044323cc85e15d40f732df09884ef4d45fa32",
+  "c12c567faaef2044b5fe5cf86d66636f37e017af9d1b45204b2a03308facdbbf"
+ ],
+ "P0068": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Bike-Sharing-Rebalancing-Under-Uncertainty_TRB_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "3e454a00f3160e798a9a7298465a584ab13b5a99a20c87e5654b1762c4578ff4",
+  "631bb194cadb0f0af228c12a04ec27f6184c12b575f7da1f3745140ebdb00bd2"
+ ],
+ "P0069": [
+  "optimization_problem_sets/07_energy_infrastructure/Multi-Generator-Commitment-And-Reserves_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "98157a55a100570b01b6f424d1862781272f3fae9efa5269134f13c77371da49",
+  "d5abb1fdccbc79d3d4dec662484c39b7cd6cdac95ac0118f3cd1a21e7631ee79"
+ ],
+ "P0071": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Airport-And-Airspace-Traffic-Scheduling_OR(UTD-24)_1998/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4ceb000f2fdc135561e51651dcb8ff73c5c3278eec3f84fc012694f705cde4c0",
+  "af3ad8680644a7cf9e8573a038a3324056542cf3c66859f4ec6f4905217180c0"
+ ],
+ "P0072": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Two-Echelon-Truck-Drone-Delivery_TRB_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c43a0c7bdcb0771fef76e3447024e04e0ab761d9c97507c32f422ae41b271458",
+  "9041e53d144592e68848b3b4b808420a94492f6b157fd8410d5abae43d7fc3d6"
+ ],
+ "P0074": [
+  "optimization_problem_sets/08_finance_business/Market-Informed-Robust-Portfolio-Selection_OR(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8ce2ad9c62899cfc8433939068c80f40ab475c1cfe4fbc1fc033b234b4be5af9",
+  "975497222bba22284a685d36cbdd5ebffe7618095fbfb91a0b04d59c0af71b39"
+ ],
+ "P0075": [
+  "optimization_problem_sets/02_industrial_production_scheduling/Multiresource-Job-Shop-Scheduling_POM(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "98f4d7f703252b69629158e1689238c6556d90fc58f54d8272cc4e42e22e82df",
+  "b4a09004fb377d4faa238bea2f028572329682dc4df885065575aaa77fb8e669"
+ ],
+ "P0077": [
+  "optimization_problem_sets/04_urban_rail_transit/Transit-Disruption-Passenger-Rerouting_TRB_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "255bde6f94f84363f3f7d521bc3918d58a3c4bee1c1ed090905a7ec1ab1d1316",
+  "d1567064843a9871f473f201e028e247353caaec12823ba6eed0ced391eff313"
+ ],
+ "P0078": [
+  "optimization_problem_sets/07_energy_infrastructure/Security-Constrained-Unit-Commitment_IJOC(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "63edf2bfa9ccb575ece46afa419c093fe8a242d734af4b41d8643f48e540eead",
+  "00088b341fa07895e33f89392c0b412e2106a57eb65b47bd918573087b2e7ab9"
+ ],
+ "P0079": [
+  "optimization_problem_sets/02_industrial_production_scheduling/Uncertain-Processing-Time-Job-Scheduling_IJOC(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "26782b9c4e88fdfad0ed028426892bb6a4b4f5639c665f3e5ce90633eae2032d",
+  "5a18f28f8d230c45376bdab7bac18086e09f78bc3fc12e3effe340977fdf3cce"
+ ],
+ "P0080": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Flight-Precancellation-And-Aircraft-Recovery_TRB_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "41144d6161021475db68594e446f2d9b4796fd6db5871d795ec4d3f1da03287f",
+  "26d40dbadb08095d84fadfd3b6175d6641b362882730ccb0c02792b189b68b1b"
+ ],
+ "P0081": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Station-Feeder-Ridesharing-With-Service-Preferences_TRE_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c1aa565d8f83cd0beea712b930ceb628cbad6ea38a908ce457905fdc662b55b8",
+  "b165cf619f6463c36dfb97a47cfca4d5d789d62b711a5a42963114b922f2eea9"
+ ],
+ "P0082": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Multistage-Resource-Allocation-Under-Uncertainty_OR(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "5530a7a6e0e1e89646869ed5c9e2d745a9b2a46f69ca77385cca0c98ce7ffeee",
+  "0b0982a6c63a08ea2d274c2a8af91aa96bd3aefe9ae3b1cc151d2814f5faa0b1"
+ ],
+ "P0084": [
+  "optimization_problem_sets/01a_freight_delivery/Risk-Aware-Vehicle-Routing_MSOM(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2f4b892662adc6f82539494816a966ff9b381549c272a04984faab534fa2ab9a",
+  "a07a0d1026f3d6f38eb4d48a04dac86490a899de86d2d5400cd4e98155dabe25"
+ ],
+ "P0085": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Drone-Delivery-With-Stop-Clustering_TRC_2020/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "64087a59395bc7685110bfda00f86e7aa22f68eb12ab5326d6ae2ab767538cf2",
+  "aaff8cb36fbfb1ecf6d6227b6c8dc6590910ad08db8e764e31728549b96673d0"
+ ],
+ "P0087": [
+  "optimization_problem_sets/09_healthcare/Risk-Aware-Operating-Room-Anesthesiologist-Scheduling_OR(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "72c975bc607edb1e17bb76425c1fab70df1175847ca78c5f8e257315ea3599fa",
+  "71a379ce5506a7bb3ea5f780b72c23fcfa8823de74d908ff6ef09b51f7f9efa0"
+ ],
+ "P0092": [
+  "optimization_problem_sets/04_urban_rail_transit/Disrupted-Rail-Service-With-Short-Turns_TRB_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ffd7f88a0a6f2d86b247fc72d6ac91a7eac61b999d2a90b012d89a9005128dea",
+  "0eadcddd0540b5c96ce4e926d198636360ec27208429fca3fa72c45c4c30032f"
+ ],
+ "P0094": [
+  "optimization_problem_sets/01a_freight_delivery/Multitrip-Collection-With-Depot-Unloading-Queues_TRE_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "83c91dbcead9e0acc3a185a93d47ded883a99949b2ef145756fa3205cc703f13",
+  "2fd11ef75a132473c3cff6dcebab57e4c1a32cb397d3f05015e6d4777a6f1795"
+ ],
+ "P0095": [
+  "optimization_problem_sets/08_finance_business/Retail-Assortment-With-Overlapping-Product-Groups_POM(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "628efbfbd5605295c9ee7ee18a068adeb8bb9910ac73ed1072c2731f368d108f",
+  "421b4522c96a0645e63823402c59d66012458a88a01da9fcd3b3089069e913ef"
+ ],
+ "P0099": [
+  "optimization_problem_sets/11_information_quantum_technology/Interpretable-Binary-Classification-Rule-Selection_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "db0d8275c44b563c1391321ac0cd5eabf4862d9cc07257d48f7ee9dab7ef0efb",
+  "24eca001757d4ecbb5fdbd2689d75fafb020adb990956f2559be2a8d65a0c1c3"
+ ],
+ "P0104": [
+  "optimization_problem_sets/07_energy_infrastructure/Security-Constrained-AC-Power-Dispatch_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "872e8356e9135119d6bd7aeb4ebc327e9d53627564e4bfd14698668b71c8888b",
+  "99f18a35b4f82fc3617a7f172dbd6f05754c4669a7318c444d03e08aa409a85f"
+ ],
+ "P0110": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Booking-Based-Autonomous-Bus-Scheduling_TRE_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "16c777e1d55e85e021a37dd6eeaf22029719d949fd469d79f9450d7f67a1aa76",
+  "bb795de00941d30c2419bf571e4e539a1ccab4b87822eeafb62fc469eb9f3710"
+ ],
+ "P0111": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Driver-Choice-Ride-Dispatch-Menus_TRB_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1bc3ac961ff7aacd1cefc4d2e76d1a885cabf17a16ad9e37b0f748e2b5c332e2",
+  "ff7027d4431287fa085454876bb7e8715f2494043da14ff0aa5918064244f34f"
+ ],
+ "P0112": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Microtransit-Routing-With-Synchronized-Transfers_TRE_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0f7de9e9b5f2c434325027dd65279e60467f06bef097d8734c3bc62a0378cafa",
+  "fd6ea54c3d35a2cb1525a89a8983b05cabb424513d9fcbba0c0154912ab90ec7"
+ ],
+ "P0114": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Dispatch-And-Terminal-Charging_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1998f37da55baad365ced5b28052d77edcbd0c6b143fdfb3268ea385759bbbda",
+  "321c29a41e6cc7eb77864321cf3c062a3e786ec056ab5446372c4649b78dfc70"
+ ],
+ "P0115": [
+  "optimization_problem_sets/08_finance_business/Ridesharing-Pricing-And-Driver-Compensation_TRC_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "f3140ca7d5ff9b9a831e3dea42a74f084862e79c05f4cba4b251a9d15541c158",
+  "d9e7a005371c11386eff59e99f0130c5f76f578d05c029d460639255582522a6"
+ ],
+ "P0122": [
+  "optimization_problem_sets/01a_freight_delivery/Capacitated-Single-Depot-Vehicle-Routing_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b2341d2c519836c309012da79624ea7df082c51a322672a8f3b54d8a64c78b73",
+  "03782ffbea6305f44e415570204eb3f1a7e32067d3cc8778b9ff3e51150a197f"
+ ],
+ "P0123": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Fixed-Route-And-Demand-Responsive-Transit_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "41df2002b580fbc0050b1d2f4a6c3547b20760d5501e0950b44123e86ee7bef4",
+  "034815afbe0c440f4fdac5da58fe6c4c03ad54fadd65ef48d83399526f9ca042"
+ ],
+ "P0124": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Scheduling-And-Charger-Planning_TRC_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2f615eab3b4231f24657283f77b820422455aab9efb0fa039602adaafa14e72a",
+  "86e8c8cd7784e434f0e27a3430f2ca843bc29414e32cc8875dee095fa932dd1b"
+ ],
+ "P0145": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Drone-Delivery-With-Service-Rejection_TRE_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "68f30697b66a76b2118648c1df8856d5fa5379d0b6360f900a4ab70d3e0f0cba",
+  "78e44ab6df7ed130665d9a20cb5ddcc4f1a81d9dd1b40aaba634a6908def02b2"
+ ],
+ "P0148": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Charging-With-Battery-Degradation_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "73cada8c69fd15541a4b209263a91be2865d02742520d997b32bfcfd7b94931c",
+  "64f1ef0bf2457a1a7d9737f2b935602e6cf1d378ff7ed811bebccefcc1c3ecab"
+ ],
+ "P0151": [
+  "optimization_problem_sets/04_urban_rail_transit/Train-Platoon-And-Fleet-Scheduling_TRB_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b61aae282696e2d37c645929ab29f5d3e0b7be0a70432eaa19bfb66eeb6c0a71",
+  "31aa6a062620cb16126f55159138ae6594de107b779543e89d1e3170de377442"
+ ],
+ "P0152": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Demand-Responsive-Transit-Routing_TRD_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c53d3d014e0f5f915a4d6da59a36bbe096b2b22b824b6452473b993d03169451",
+  "ce6311ebc2b48a92780a43dfc386b57934575931e21f54838e630a4162418015"
+ ],
+ "P0154": [
+  "optimization_problem_sets/04_urban_rail_transit/Commuter-Metro-Train-Scheduling_TRC_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c2f977ec3b4bb285793bfff87e1e72c1bd6641531919bb7f4576b5e1aa304a43",
+  "48df5b152a0176a42a632bf6d9d5ece736023507aefb4fa1d9144ab4a4e43115"
+ ],
+ "P0158": [
+  "optimization_problem_sets/04_urban_rail_transit/Full-And-Short-Route-Rail-Timetabling_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6851c5cbd61ef058c2b0ee96ea211d60d5d25f0bdd58dce24343b5f5c9beb7f5",
+  "5316e73dc63f79ca90e89e155f9e0cbc6d21f35f458340dfc4725859dda5c104"
+ ],
+ "P0159": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Fast-Charging-Bus-Fleet-Electrification_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "001f4857c5730404d7403747d115833b55d36b30ea4774036a069065d57a9704",
+  "0d11e82038225319aefb9b9b145f21a661fda0b7703860dbff0c1e16974c9bb1"
+ ],
+ "P0160": [
+  "optimization_problem_sets/01a_freight_delivery/Energy-Efficient-Electric-Fleet-Routing_TRE_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b47798d200a4a2b74a7eb4a52428d9b21a0952aca3e1fc04887fc68577438f36",
+  "6ee7a57a73f31ef7d64be709210ba88dd5e293980416e499e36c21b9abf821bb"
+ ],
+ "P0161": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Shared-Urban-Air-Mobility-Scheduling_TRE_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "683b0f03681cc598f911993c9d5cbe42554bb0ccbf05d23ead4bd2701ca54f90",
+  "69891fb1487121b490fcb43596c2f2e629ad2e1bb7dc14ec31c8415f6c56b373"
+ ],
+ "P0163": [
+  "optimization_problem_sets/01a_freight_delivery/Electric-Truck-Port-Drayage-And-Charging_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c8660440d82200cfbb701455f26c186cc46760c689365ff8f44545187f0fba26",
+  "73f1924476c47e563c53f69a62ad4a0216be8038d90885a5569a4801d6952394"
+ ],
+ "P0164": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Drone-Relay-Charging-Network-Design_TRC_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1bf0dc3d8d061b6780701a4e26af69b2b842fe787c02e8f9c23edefd0c3cfdcf",
+  "b31e9fc7d6301ea74c41f573a4ae982bd6b57f0d944f9d44420d1dd73aae4586"
+ ],
+ "P0165": [
+  "optimization_problem_sets/07_energy_infrastructure/Resilient-Power-And-Communication-Expansion_IJOC(UTD-24)_2020/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1bdd18cf76b941fdd48e17c3da72465c9da2c835764f4b467cb6f544fcff5e3c",
+  "8a1a01c07ed9b6ac9e21525d9cb376a2ee4c457fde856312a2a00e796806c917"
+ ],
+ "P0167": [
+  "optimization_problem_sets/07_energy_infrastructure/Wind-Storage-And-Thermal-Generation-Scheduling_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "df387f779adc73f86079625a10f76a200e006676ada4e9cd2545bacc2ce48fec",
+  "d2c7f97bc2004fe9998f9efabe5a3937d055edce6d20cfcffd3cf36dcf065b3a"
+ ],
+ "P0168": [
+  "optimization_problem_sets/07_energy_infrastructure/Adaptive-Unit-Commitment-Under-Uncertain-Demand_OR(UTD-24)_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e4497e2a882ccbb325a47ff601f15749f483d4330a4a39e1fbdb79db1f177807",
+  "c7b523e2330e8ff377a0e1db52aadb88ec18052dd3030960f82835fac8c80403"
+ ],
+ "P0169": [
+  "optimization_problem_sets/08_finance_business/Electricity-Trading-And-Generation-Portfolio_OR(UTD-24)_2006/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e203a2261b11f5a6932f3b1efbda6a88e21fe724a809d49f46fc042bb6b74a54",
+  "8c874f50b6039bea4d8092cdfef02d31327bf9dbd2ceefe3f2da2c0084125a0e"
+ ],
+ "P0172": [
+  "optimization_problem_sets/09_healthcare/Veterans-HIV-Screening-And-Care-Planning_OR(UTD-24)_2015/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "296baa6b5ef0b8a3f364c87cdfaca1e7b993bfbfbbb38d2f53ea022ae895039f",
+  "c1894050de5441ebf35f24578da0404a0005928fc6b71b507228ea4c06930a57"
+ ],
+ "P0173": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Solar-And-Storage-Planning_TRD_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "745c3789da41b1bc245deb514e798847849a4fb4feadc60348ded4c063798a80",
+  "c13e9c639705e91a69ecbb6a25db0e4c898b312565e478a19516a5546566ad0a"
+ ],
+ "P0174": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Robot-And-Picker-Warehouse-Coordination_TS_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a41ea31d0500560e234b8d267f25394ae4c7e53324c67488d9f0cc8152cfcd55",
+  "6debe23551f0dff4f84ff49c293fc7bd3ae59554996afd5097100a68424adeb5"
+ ],
+ "P0176": [
+  "optimization_problem_sets/07_energy_infrastructure/AC-Power-Flow-And-Generation-Dispatch_IJOC(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4f59eecd1fa11c439f88e0a1b643e1632f9f38ac237b942db1e0534c07f6fc1d",
+  "53e0cc12dee4ab5a9319f3ac8d3a10539b01dc674c566e8892479d6e1cd15fa6"
+ ],
+ "P0177": [
+  "optimization_problem_sets/01a_freight_delivery/Truck-And-Robot-Delivery-Coordination_TRE_2020/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0d204504acd8ac09c6ff0e73de1a50616b0f122b56d6e987b55d4163fc287cb8",
+  "004fde66a20831f13b8a93f95afb5fbd3b3814bfcd5363b04767c20d76ea69e9"
+ ],
+ "P0179": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Aircraft-Recovery-With-Cruise-Speed-Control_OR(UTD-24)_2014/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d44febcc20f38c895de28dffe66b50681404cf9a0693185a4fe7dcf1633a7395",
+  "21ded56ca4b5ed0d4d6ef70ad793a56ab4b996db1a527e1ada3dc738c5e830a7"
+ ],
+ "P0181": [
+  "optimization_problem_sets/09_healthcare/Surgery-Scheduling-With-Expected-Overtime-Costs_OR(UTD-24)_2017/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6317cdd6d204f815859632c78dbcb874cfd8753f01149c29bb7365221eb0488e",
+  "063ef57d71c5d853167dc12223708120650f7aeda942cd2e41d2ecbe1c93fc9e"
+ ],
+ "P0182": [
+  "optimization_problem_sets/01a_freight_delivery/Plug-In-Hybrid-Delivery-Routing_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d6b625d8f015f371016dc2857a3123412fd5127cebc564268c299f3ef0b3bbac",
+  "8d6b8b2f671f001cd3d68b8e8abbcc5ccf28ea72c0c4f5aaac2dfaf517a4cd10"
+ ],
+ "P0183": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Automotive-Inbound-Deliveries-And-Container-Returns_TRE_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ff86cf019bf98e739aad9ff1bbf09087c8c7df0da2622f46ddd6227dfcfc20dc",
+  "4636d1a252d881f471749cd7e8bdf15d69222ac53a270db491946e7a3d6875a5"
+ ],
+ "P0184": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Supply-Chain-Expansion-Capacity-And-Pricing_TRE_2015/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d109f7dae5c29bf0fa41fbdd353eab85074968c28f6eb68dce4ea26d747f9a46",
+  "852fa908a1bc6afa833adcd9f4e68ba06573da9ded0ae7d0b6c1dafff40fa095"
+ ],
+ "P0189": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Supported-Drone-Delivery-Scheduling_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "5ea503c9d19680721808b7f09451a764dcdc947d70304d03936f86b6273036f2",
+  "c72a68c11698687529c0e116cfd7c89451247e8f44e63a00c07ab5e814391cb0"
+ ],
+ "P0190": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Mixed-Traffic-Intersection-And-Lane-Coordination_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "66a40cebb190462967185f0751ec5d4e2b55a676e429d255d02dc6d3b28cf882",
+  "612310c4ed4ac174116b1b8c713c1cea476429c809e974e9087ff867bd2a050c"
+ ],
+ "P0191": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Multi-Drone-Delivery_TRE_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4a19a056e3888dd1002f244340d9841f2d4c119c5b2cdf9221074be1eaf4198f",
+  "7937b9019050e37183b1b58b0c2aca1e3d9a8173211d40e1e4fdb2f4c91cfeb0"
+ ],
+ "P0193": [
+  "optimization_problem_sets/01a_freight_delivery/Shared-Trip-Parcel-Delivery_TRE_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e97d1cba225d94bace7f96f6e0b73ae68edc91f3f80009f7d84cf9b5e6d7d020",
+  "99a44bf4d639f0c21ffaa58443854f03ce2021e88fbc093c5fc24a2670de8803"
+ ],
+ "P0195": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Rail-Express-Capacity-Planning_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "7cfe5dcdf28baab0122856916ebef1770ec48733b90738feecd7516831f86caa",
+  "022149709dcd15e3874396b34b4e6dddb724ee0bcda93174354f8b87043ceacd"
+ ],
+ "P0197": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Nonconvex-Quadratic-Planning_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "bfe3da775482f8e36827e4c8b0a6e634a80a795070fdb63abad5eec1252e8717",
+  "6bd618c149875261c712dc9d0962496d1a1c045ff6a95d1a901a0611ba6db67a"
+ ],
+ "P0198": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Low-Diameter-Network-Clustering_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "f891adf4198f0e78533765b9422f57eb7ace4337d160eba557e2f1724b7c6ca5",
+  "a22f353f793de0228cb124deb3454456901497c2f57fa52ec130bad8560b8404"
+ ],
+ "P0199": [
+  "optimization_problem_sets/01a_freight_delivery/Resilient-Intermodal-Freight-Planning_TRE_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "5ed5607169e4f9d5333bc253e4f2de7c6958f5b1d4a9daf88c441c9deb392685",
+  "bf63563b968e99fb0a2cbe063b3063dd54ecec034c6e9c747d2b0a66ad1bd2b4"
+ ],
+ "P0201": [
+  "optimization_problem_sets/07_energy_infrastructure/Wildfire-Aware-Transmission-Switching_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c5a85712d0762c2e00880b68339c94ed5462a64819538f5c2c3d30315d46648b",
+  "b76c9f57f0acee6bb915bbd43f6af7f4635aae758a8a8515ab3bf8889adae298"
+ ],
+ "P0202": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Two-Story-Container-Port-Planning_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2771aaed61b143cb941f407c4e3a788ff4d3ae9a6ae5d22c9aaa634b0b1e377d",
+  "82accf22b575cdcd5368b412922678d408dd84f1bacb347a57d62de4e8d4970a"
+ ],
+ "P0204": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Green-Berth-And-Crane-Scheduling_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "997fb5acdd3a7656f505b605289f7c890f8de0d56bc67dbfd7f7206bd389c75e",
+  "67feb462f366611cea343c227aa6b7e06b44992cf4ba28969fcf16fde8ea7f44"
+ ],
+ "P0206": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Berth-Crane-Worker-Truck-Scheduling_TRE_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1ee0b96c0439197ea505ea85d5d4a2a0397e0021152f43a49e941f3578e6e5c6",
+  "fd0a131c3a09cbf6bba8dff0214067cf3ef74693bbb25ee68d4ae04e35467943"
+ ],
+ "P0208": [
+  "optimization_problem_sets/07_energy_infrastructure/Drinking-Water-Pump-Scheduling_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a6bc0844f3dc301c4cbb8d738ad9a045a336c8f03f821ba221fc67d659923cac",
+  "046f34d4103f2eb0ca7b1f9e0bbeeb5690ccc008612be4af70b393e9582f4f19"
+ ],
+ "P0209": [
+  "optimization_problem_sets/07_energy_infrastructure/Zonal-Power-Market-Clearing_OR(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "69fba6166153e1ed30b45f31c3b1ea0e581e0141ae87bb37323cd6a7c751e6ea",
+  "c2856eb05fb14d60efe791dfcc0743097bd79b8f1613ad756c362cf371cb85a3"
+ ],
+ "P0210": [
+  "optimization_problem_sets/07_energy_infrastructure/Power-Dispatch-With-Outage-Recourse_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "7c1bb82815ca21cbee2c0fe688f9b03a80aeb427af0fa247ee7a2912d0740c4f",
+  "7677d9c9bfde87eb4a8ed3d41d3762f6b31f8200ea3f91fd2a0639a38e19d4db"
+ ],
+ "P0213": [
+  "optimization_problem_sets/07_energy_infrastructure/Gas-Network-Flow-Planning_IJOC(UTD-24)_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "75367de3efec959eb0697bc48c73dfc0bcf6b4ee279d1e2fd3ea375b81d9e55b",
+  "cdd18df4affe62a2567e19854a2d85b763b8b81d39cc77b5bff6bf2a058a2a12"
+ ],
+ "P0214": [
+  "optimization_problem_sets/07_energy_infrastructure/Power-System-Maintenance-Scheduling_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "cbc1957fd245deb4ce8d29b64ccfe1fffaafcc3fb678e2e0ca6f405649bee1a4",
+  "f88c90ec45a232959d6be464f79affe249bfcfcf6812906bbbf2ef9bf64c7a3d"
+ ],
+ "P0215": [
+  "optimization_problem_sets/02_industrial_production_scheduling/Multi-Period-Mine-Port-Planning_MS(UTD-24)_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b33ab94a1633cdd10bc07e445b0ed1d60279fc9bc502025da05dfedc7cd7109b",
+  "29d58893d52b41dd135de2ae37403bbe41fa39fc3088dc10f92e247c48f664b0"
+ ],
+ "P0270": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Flexible-Shuttle-Bus-Scheduling_TRC_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "235170cd3e67c6a4052b42a872a0707295edca678c789a6d9b26eb5e4efd79c5",
+  "5abd51f92beaa97e1cadd2a53e9ea8997f85100b26fff522ef2c4c424381905d"
+ ],
+ "P0274": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Trip-Scheduling_TRC_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6cad83758525eb06ac2a931e250f0d5dcd06f2a89d840a1669b84bc580103175",
+  "d31d8e82df8d61a1ba34cba7d4f39a3dddde1c92e86a68009ece2be348d5f178"
+ ],
+ "P0278": [
+  "optimization_problem_sets/01a_freight_delivery/Dynamic-LIFO-Pickup-Delivery_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "dd7de7898ea11a1378690bc37f314707d1584d4e08d539611a6401dfb1105cfe",
+  "1d69cce41265d85b670a05dcd0812caa96b823f863fb6d8cc756e05329a9f70b"
+ ],
+ "P0279": [
+  "optimization_problem_sets/01a_freight_delivery/Public-Transit-Parcel-Delivery_TRB_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "191117ff29604fa2a0a43d21f6283a05b4c0e0464f6ec566a0b352ccf3ec55e5",
+  "db75bd813a9af24676005e3228e1937e41162bf3fc37bfaef6f3bff1af27c39c"
+ ],
+ "P0310": [
+  "optimization_problem_sets/10_emergency_response/Urgent-Relief-Supply-Allocation_TRE_2007/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "bc0e811bac553fe53ecfd6155559dd0053138494c7059f4743e1343b83cd513f",
+  "cfdf90cd2142fc28ccea8a11fa500d73f212b48f65b4f2d28e33e20119b81591"
+ ],
+ "P0322": [
+  "optimization_problem_sets/10_emergency_response/Relief-Delivery-And-Casualty-Evacuation_TRE_2012/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e0b648e6ce0582147687882fe34e5c9b5b39b2c5a830d1cab4af8a09a8d3754c",
+  "3df83bb9a58989f58189c5092e9d5e31edbe813a6db6396849cac2cbef4d1712"
+ ],
+ "P0331": [
+  "optimization_problem_sets/01a_freight_delivery/Locker-Delivery-With-Occasional-Couriers_TRE_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a5fea81c5d7a4492bfdec75f109b99963a981d94af5d5dc183a9f1711897d87c",
+  "511a5a8b76efc6d00c3f5ecd51fe46b338ddc482713b3f77e58a0050961024d0"
+ ],
+ "P0347": [
+  "optimization_problem_sets/01a_freight_delivery/Robot-Van-Parcel-Allocation_TRE_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "7344d9ce651a598656db01f7cf75072a5fe43d76fcfa9039d9f5aa580ee7f2d1",
+  "fc9a5f7b30f8984312abadb012993d238c4540b0bfa87282d5e52bd4d449e9cb"
+ ],
+ "P0348": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Charging-Scheduling_TRE_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "650f7e41ec1d1ac9dec99b9441d44f21cba6519673a682a84b15e090b99b4fe8",
+  "7421eee50da84b5d603b2ad524e7282f2a675082b9c8905810589e9af92809ce"
+ ],
+ "P0353": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Multi-Mode-Rail-Express-Planning_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "3cb3904e2b741d0803dbaa16dacae06c3eb87189c3343ed9671cf89dd92ab713",
+  "321cfcb5c8b03bc3b8524fc0b4ee09e53c1adad6c50a81254d5058264c30d973"
+ ],
+ "P0360": [
+  "optimization_problem_sets/04_urban_rail_transit/Metro-Scheduling-With-Energy-Storage_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "f65260a0fdd02b27b07928750c5abaaa3ab9bb9779889251ec41a9a3aaef3557",
+  "b2a3ff7f22734a04af63eb1ddaed336ab017d6afb6f521627f2eca452d802a72"
+ ],
+ "P0363": [
+  "optimization_problem_sets/01a_freight_delivery/Electric-Delivery-Charging-Discharging_TRC_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8a94647002d780b3d06d0efd9def17e04e615b9b56caa39cc3315eba8fbd6d54",
+  "be108abfacdd504ae110199e4db4f3001392e5878235bd68be389fb6f7a92329"
+ ],
+ "P0364": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Cooperative-Traffic-Signal-Control_TRC_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "88e7e32ede4740cf66072076ad7c07911d5f7fe6e954fabc165cbdecf15944fb",
+  "0b7bd2554620ffa8d6c92f234f9b5993ebf4ecd5bf903d173900ac56a785ce8c"
+ ],
+ "P0408": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Locker-Drone-Delivery-Repositioning_TRB_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "58f4d0beaf527e5828680d2eb7ccf5e8b9aeadc73ebb7c94ff40f128e8522869",
+  "e7708d93d84040b68891ddb869d3e532c7b6747e34c4c048850fc4f2d1bcf4b6"
+ ],
+ "P0409": [
+  "optimization_problem_sets/04_urban_rail_transit/Metro-Fleet-Timetable-Planning_TRB_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "cfad5c3cdcc0abf7d619a5f997e0a6a1f481e8208f2c001ca29530bfc4794734",
+  "0a62cbf5c7e10aeea44a8dc151f51cedb8774a54d4f5b2aa6d3ef7cbffd92973"
+ ],
+ "P0411": [
+  "optimization_problem_sets/01a_freight_delivery/Air-Cargo-Path-Allocation_TRB_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8631e57eae54f71df3ca5f2d4ce51bc9d7ab21aa7f6ced9bc5bbc7476b9abe1b",
+  "0cd8d179994ec691564453c06d1522547da3bcf43884437a5d2c007e1bb68ab9"
+ ],
+ "P0412": [
+  "optimization_problem_sets/04_urban_rail_transit/Passenger-Demand-Rail-Timetabling_TRB_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1470147f4e28813bfa798eb87cf538d18df938f681ca3a5e583a1f3a3f042a7b",
+  "47afd6a5313415ca9295bcb109c2dd07b3ee9e65323908fc560f38f37ed16986"
+ ],
+ "P0414": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Facility-Or-Route-Service_TRB_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "07f2a389f237bbb65a05e34df03a62fbb97afb300571f57b5a75db3ce80f90cb",
+  "d0b39719a44e1009d1c64d68536c8e1cbcd4df7b387da9025f806210dbdd7ebf"
+ ],
+ "P0415": [
+  "optimization_problem_sets/01a_freight_delivery/Time-Dependent-Pickup-Delivery_TRB_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1ccc0cc905e7528d1ed633316c6622aaca1f8981192a46e63879fc7b337dcff2",
+  "ed9ea688852cb46c65056707357aae634f8e3d003b4da157f9e7cbc08f9ba574"
+ ],
+ "P0416": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Extra-Freight-Train-Scheduling_TRB_2010/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fdf5f50b43f0c669575337cd866075196fcb3e93011da318d8767e0468c48320",
+  "2645e9982d189a873756fa8a4b25d78be94715929bce2a3481d2d6c1eeae990c"
+ ],
+ "P0427": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Representative-Scenario-Selection_MSOM(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "3682943e85bcb4cb6f9577687954cdad843bf8132892f920b3475c6cad086617",
+  "f011987b3c4b840019d6bd439d2a052f37041750422258252cc4ef31e77fdf26"
+ ],
+ "P0429": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Cycling-Network-Accessibility-Design_MSOM(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6f0b7e7d75167a0de0173abd039a1b1951e4d3c0790b0201e06a89a10fe52cc8",
+  "e2f838cd056f6cd3a7109a8af408ebf51168a09ad6ed30b99961935af07fff72"
+ ],
+ "P0431": [
+  "optimization_problem_sets/09_healthcare/Risk-Sensitive-Clinic-Appointments_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a3f0bd6097ab456e782903630ad85348a5980e6fd6260756f25cfd0f8f63bb0f",
+  "4aab5bda7d36eeaf236fb6c7d3aca8b50c6ef2fc8b36bac5022d01dbfe698f0f"
+ ],
+ "P0432": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Probabilistic-Service-Coverage_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "cb30d2b82178764af3a12ce0ebfc530dd77e6667e82c60beaa3648b877ae23a3",
+  "6c2190c18bf87473ceed34604fab5b35219fcba7c897a96cb31da14993b934be"
+ ],
+ "P0433": [
+  "optimization_problem_sets/01a_freight_delivery/Delivery-Route-Selection_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "5284e95001f8c0e39687e264e39458cfdae2fb04773aef057f988a7c25165b94",
+  "3d8cfc2fe1700076f3070b69989228ab179b070cd68595099ad22dd66014347d"
+ ],
+ "P0435": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e7eb98e9c83319d4a5bd3d5c50f1528c57693cea3a34408b7cc1619fc43b82e5",
+  "1907a4f8aed36326f17ec2e700e133deeb003bcffc7b6cbae12f8ac791e93632"
+ ],
+ "P0436": [
+  "optimization_problem_sets/07_energy_infrastructure/Distribution-Grid-Storage-And-Recovery_IJOC(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2fa5b21a627982dcabfbf665243a4a9d2256f0f4ebfd8d43f8fadcf59479c27b",
+  "55231f570b05983220dde89d61e7fbb3dad3236376f109b296adfdc67e131b70"
+ ],
+ "P0437": [
+  "optimization_problem_sets/09_healthcare/Combination-Chemotherapy-Dose-Scheduling_IJOC(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "62573fd345381af8676dffc5ae92ea2af287bada39074164eefa908a55090519",
+  "6f88c5b95268a1338f84b063fd06f3f25a25b80370952a1a8251e050dfb5ed08"
+ ],
+ "P0438": [
+  "optimization_problem_sets/07_energy_infrastructure/AC-Grid-Contingency-Dispatch_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8aceacb498205e00f741e6ef2f7923a95dd084c6d67e300f54c4436479aa1f7f",
+  "e79a0f92767033faa44f41e117a53182bbea3516deea1a5c0dda82b4cd0b3426"
+ ],
+ "P0439": [
+  "optimization_problem_sets/07_energy_infrastructure/AC-Grid-Regional-Contingency-Response_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "be86f850aec311d63fa5d9d59ee3078aed827c3e90eb99c3474d0c75c14dcdad",
+  "8a7a645dc8109c628bfc6c1918345ec74e4afad8d8ba4feb078786bb64907d46"
+ ],
+ "P0440": [
+  "optimization_problem_sets/08_finance_business/Trade-Credit-And-Inventory-Financing_MS(UTD-24)_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0305fa1138d580c7ffed7dba1264e27fefd10330b5b4729eeb213bf35025fe66",
+  "77260612ac31db62bb6bdbb70c88be04ebb5a36646e49f337eafd335e60c1ed2"
+ ],
+ "P0441": [
+  "optimization_problem_sets/08_finance_business/Purchase-Subsidies-And-Retail-Pricing_POM(UTD-24)_2017/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "aceea56b1aad121b87b5fdedcfe21e34bd7219f69212e3c8735e75f3832f0d30",
+  "c68d7d177207cc5ba76b8ae84a703c62d71ef349a991e81de351f7f173c9e8de"
+ ],
+ "P0442": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Mixed-Traffic-Speed-And-Spacing-Control_TRC_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e688b5205542a4b8a9b2cc537510f5807aead2b583e99b82b055a83288ed357c",
+  "2188f2acbb1acfa607cb21179ad8a115074ddd6dc71599c983cc4bd7d6bee125"
+ ],
+ "P0443": [
+  "optimization_problem_sets/01a_freight_delivery/Shipper-Choice-Freight-Network-Pricing_TRE_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2e3c635ab465b4727ce884216be964b9c1e6a9b2a6abe70020e309888a1294b7",
+  "de8825d0592f1fea3d60e735ed1ddc4f67d54dee1d14b2c9daf5b0ecbeeb67e5"
+ ],
+ "P0444": [
+  "optimization_problem_sets/01a_freight_delivery/Multitype-Fleet-Dispatch-And-Repositioning_IJOC(UTD-24)_2006/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "92c6a7b6e72dc0ab116e465c8df24ebc90893741f49cbeb7ec57bb910304ecaa",
+  "7f9e9a2190fb6eedbc69bdaa727312d684380423049a33b9e423dbcb17dd6c7f"
+ ],
+ "P0445": [
+  "optimization_problem_sets/08_finance_business/Deadline-Constrained-Dynamic-Inventory-Pricing_MS(UTD-24)_1994/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "52938284f7f821f8b9907955a27088ca78d1e3e74cdbde18d0c75f5462b926c3",
+  "7250b13232c60e511e09f3a36e3df0ceb2dd78af6f86a7da19aacd35528ab900"
+ ],
+ "P0446": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Airline-Network-Booking-Acceptance_MS(UTD-24)_1998/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d3a92bf348ba53935eeb578225b112415e05e12ef0866828b14b5cad54da526d",
+  "84e6b49803588a2921891a472f974f189485819a760f17bd85ffb882882ee612"
+ ],
+ "P0447": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Single-Leg-Airfare-Offer-Selection_MS(UTD-24)_2004/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ffd6f5c6c61622cbe1780554c27cba6079908b354a8bdcf0c653b89864dda79c",
+  "5287bd27d48e1a192e5634aede36b972d7a303f42a3cd1b3484787c7b00160c1"
+ ],
+ "P0448": [
+  "optimization_problem_sets/08_finance_business/Time-Dependent-Booking-Capacity-Allocation_OR(UTD-24)_2007/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "7443e9232eeaea330fd33791e6274138123bda7c18f153d265c06239df6c1c0d",
+  "601785461281435f54bef89c93515e4c0c030dd9225887613874fbed7eaee2f2"
+ ],
+ "P0449": [
+  "optimization_problem_sets/01a_freight_delivery/Freight-Dispatch-Repositioning-And-Emergency-Outsourcing_OR(UTD-24)_2007/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4a1f4d0b92bd8b15ce089f5a6ab7dc9e3b5c1b1f2530947f0be11870d4fc709a",
+  "1b0c08a4228847b074536e74024c32d2c5e5f4a2c86082510142dc183e2e984a"
+ ],
+ "P0450": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Choice-Aware-Airline-Network-Revenue-Management_TS_2009/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c34a6150f2e436630dfd0001e0374f4965c2ce5afc2912992371c5584ecf62fd",
+  "4e183e9990e341c1ffbb064b3fda05d6cc128867d7a14d8bc0c4c4ea8dbaaffd"
+ ],
+ "P0451": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Shared-Automated-Electric-Vehicle-Dispatch_TRE_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fe56b948795b429025d09dad7b184c9690267f7db5bf7505b5dc276fe91d133f",
+  "7c68e47ef8ab0325d97c8ff2e8435257408383de19509add91657ffceb1e23da"
+ ],
+ "P0452": [
+  "optimization_problem_sets/09_healthcare/Home-Care-Referral-And-Visit-Scheduling_TS_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1e0dfdecf57d4b00f18dc4f17ff8ce7af857613bf2379b8379144798d9493318",
+  "f9964a3b82cb1f0e212755df02a80b381be268585ed1a17fc9409108d53461f1"
+ ],
+ "P0453": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Finite-Horizon-Resource-Budget-Allocation_MS(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "17cbf77267a3ea5d95dd9799b0800a6686bed71f9661e848e594428320e202ba",
+  "25457d12a5c0f20c80372bd318a1b8a464910f1a313137f1ecbece237c777fa4"
+ ],
+ "P0454": [
+  "optimization_problem_sets/08_finance_business/Guaranteed-And-Spot-Advertising-Allocation_OR(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fca2662b3056c3261e975318d149174d1e80692e9bfdb3348b2294b1ecdea9de",
+  "1aad2975ea71f8c15d35d7b5e7ff4f0d7795b9b517e341a5e49ba6b5c0e5cfda"
+ ],
+ "P0455": [
+  "optimization_problem_sets/08_finance_business/Supply-Contract-Pricing-And-Financial-Hedging_OR(UTD-24)_2009/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4c94c1fd54271a8ad4e935e47a3290e36c511be66cbb62fb84edf00c4615c157",
+  "09c462d8720cd851b29382c69152d5a481acc564fd266147bab1773d1cf80b86"
+ ],
+ "P0456": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Distributionally-Robust-Supply-Chain-Profit-Sharing_OR(UTD-24)_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e6644b8800c41b96cd9cd3821d544d2d24f74fe15dadcfe21f8a59e93b8c02f9",
+  "82ee389d67963113de8e8c06fd8e80cc0f0a3073e9e939ffbf8fe26cd80c7a01"
+ ],
+ "P0457": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Martingale-Demand-Inventory-Replenishment_MOR_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "f8a3b11b08687a5df428363131357c2dc0c7d2b437b43241a2828447e50cf792",
+  "3efae4280f0bbcb8d111f253a804551bc9ebbb64cfed1d9824b909fdb6849044"
+ ],
+ "P0458": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Budget-Constrained-Online-Probing-And-Allocation_OR(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0e10763dfc93db520fe6bb3d2c0540acbf20b6a28e86d83df20d4f6856ddff1d",
+  "28a57329eb906f9a44df38b9e0438a8ea06aad7b61f4dd09470a7922234a3329"
+ ],
+ "P0459": [
+  "optimization_problem_sets/01a_freight_delivery/Stochastic-Request-Acceptance-And-Vehicle-Routing_TS_2019/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "764fd41d54ac2f043bdaee7c619abe9ef2b2f8e11f872ca0caf6f56d2890e4c3",
+  "b4d06cd5cf038098eace1cdffc144bf4414aed4fd730c0452464b5a88fd76b27"
+ ],
+ "P0460": [
+  "optimization_problem_sets/01a_freight_delivery/Dynamic-Less-Than-Truckload-Freight-Dispatch_TS_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "3d934b1ad8011c13cf60c0f5a0f2b499fcfc9f5e4c7c1a67c2864ef306d9c856",
+  "b0d566c3b81880d52826ad3d2edfd454ad6fd6ddc5519ff08bf143cd0e13f253"
+ ],
+ "P0461": [
+  "optimization_problem_sets/01a_freight_delivery/Ghost-Kitchen-Meal-Preparation-And-Delivery_TS_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b6f6585ebdfd1f57702eaaaf1aeafc0f85874f197215c4825b850fa15e7931f3",
+  "9353998f3b7050d0ebab0cb558e52398cb1ba4f9ecb8784a66c47163c8917f4b"
+ ],
+ "P0462": [
+  "optimization_problem_sets/01a_freight_delivery/Fair-Vehicle-Routing-With-Partial-Deliveries_TS_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "9ecfeefc4f2a7fa39924989fee46c3d65d390ad86b4b2c36ecc78f4ae14dd404",
+  "f3f15dae8c95111ebae8a87e09d17e8d0e9bfcd8ba77874ca26ddd1702ca91e1"
+ ],
+ "P0463": [
+  "optimization_problem_sets/01a_freight_delivery/Chance-Constrained-Two-Echelon-Delivery_TS_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fb0208b60cba2f4df3ebc346629fb89301453c42930418dc23ea5525b2218e49",
+  "5c9c5d63f66521fb7f06a3f59f276370abd3a6814231efb3b7d38d640801ae1a"
+ ],
+ "P0464": [
+  "optimization_problem_sets/10_emergency_response/Disaster-Relief-Warehouse-And-Inventory-Prepositioning_TRC_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d249963377f48513a85f3abf2cced777cd163ace935815d8a8a150503e463183",
+  "db0f9eb153a9a41a566a6747cd87af6ea83333acc8a935d86ed05fe078b50dcb"
+ ],
+ "P0465": [
+  "optimization_problem_sets/08_finance_business/Dynamic-Retail-Pricing-And-Replenishment-With-Unknown-Demand_MS(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "51572e1398a3c0f08206468a78e3a6ee03e0ab84323764ec15f62a8e074bba58",
+  "06ae9bfea5afffcd5c4be1645c93b449d997980a245183a87caa50f30a2172d6"
+ ],
+ "P0466": [
+  "optimization_problem_sets/08_finance_business/Single-Item-Dynamic-Pricing-With-Finite-Inventory_OR(UTD-24)_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "648abd22f2abd3ce08a1924a2fd7d24ebc4c5b914a9c2539a36db24ffd894ef9",
+  "bddd0122f39b47426715912f33abf07917c30d036302f6825948a42780454f17"
+ ],
+ "P0467": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Markov-Modulated-Multiclass-Queue-Control_StochSys_2019/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "46ff35614868c5aadf1dbfe8e68bbb2dd0b8cfbbf223c3cd6d48ace338afdb8e",
+  "30b3983eb7d4a79f5af1d20f8ec6d74589f52fe3dfbf9986ddb96cda68ced39c"
+ ],
+ "P0468": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Payoff-Learning-And-Routing-In-Skill-Based-Queues_StochSys_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "2f53cf340cd38dbd8ed002f54bed724407b50882a23d39521eb6b2fe638166b2",
+  "673d2185945b5810f101e6bc103b96db10d822ef86b4a9e35b0668cc654760b6"
+ ],
+ "P0469": [
+  "optimization_problem_sets/08_finance_business/Dynamic-Assortment-Selection-With-Outlier-Customers_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6cf9b6cdda9103f4e78a53ef954b7eb4cac686d7102edc49ba4da28278817808",
+  "c1059b2b980ab1ef86c45e7e15f321b470032ab485c6501999de708aeaae21c5"
+ ],
+ "P0470": [
+  "optimization_problem_sets/06_unmanned_aerial_vehicles/Multi-Visit-Truck-Drone-Routing-With-Soft-Time-Windows_TRB_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "09ea52bcaf4deeae8424284d92ed41914a28f3baeca16d60e15eec19261accce",
+  "48f1936830736e63061c334731f926468818f59465df7afaf8f95f42a7995f5f"
+ ],
+ "P0471": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Retailer-Forecasting-Rebates-And-Returns_MS(UTD-24)_2009/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "68a5a18b8e2e4332bd60c02736b358a281a4b2b2bb9503128dd3bbe36719f80f",
+  "dd31c53077db6aa3638de32e63f755bd67bb110659cc26c067fe9dae122d1275"
+ ],
+ "P0472": [
+  "optimization_problem_sets/08_finance_business/Information-Acquisition-And-Forecast-Based-Contracts_MS(UTD-24)_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "76cd58c09a18eac17b45e2e579954e8ba4212119d50aba0e28adc14866ba659f",
+  "47fd9af48a0eea73ae5f3ecc4cfae3f59d6cb2f2b90ed136ef970ed3b50380a3"
+ ],
+ "P0473": [
+  "optimization_problem_sets/08_finance_business/Green-Technology-Consumer-Subsidies_MS(UTD-24)_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1fc8a254bbdc072e18477dca227ac451fff08361e4d8d7784ad218209a54d341",
+  "9df6d5e1abea1d353adb2aa06988ec7334204bbf530b1fd582e920067e02cb56"
+ ],
+ "P0474": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Manufacturer-Sales-Agency-With-Asymmetric-Information_MSOM(UTD-24)_2014/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d4ea3a87af0718e36cc8f726059a0549178362ab015be16cebf3b40631716011",
+  "4aa1cc2f2481087eea1ff07755183826f6d8fd6a8e0ab3f809ebe1108699d1b6"
+ ],
+ "P0475": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Multi-Manufacturer-And-Retailer-Supply-Chain-Competition_OR(UTD-24)_2011/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ad741597a5301f1bc7623a3faa1fd159fb122f6e8740e87833bb15b2187e56f4",
+  "13ce62ad20afbf73c5bfb56c798eeedc145d78a34150df27963968c3085c599a"
+ ],
+ "P0476": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Chance-Constrained-Public-Transport-Trajectory-Planning_TRB_2020/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "dc8f9f47dbcdb5f140bcb19cb5440bfc4a056b61f2feae9b61e5f121f72888d0",
+  "aa8e5e08835d7276ac846daacdd302a8c48ff9f6b4af97873d5d34070d5b5748"
+ ],
+ "P0477": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Predictive-Eco-Driving-On-Signalized-Arterials_TRB_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d764923a29ec84863335d9e0c1bafe372d35c0a71f3165d995f46e816fde64c6",
+  "72b19f0512dc41884f9e5951c9962543fb299d92a9356e4ab0fbde459304f61b"
+ ],
+ "P0478": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Condition-Based-Railway-Infrastructure-Maintenance_TRC_2017/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fef11f886ee74dc7b6bab50976de4f17b6b56101c3231e4d3e7fca3823a305bc",
+  "0773d7021f8535b76260bd92a5e2739cf349b8744f48354d61e81a63a11d7842"
+ ],
+ "P0479": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Human-Autonomous-Mixed-Platoon-Predictive-Control_TRC_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c0b41bff04afddb97db627ff94eae185a4d719e08e4f037be696400035e0c6f1",
+  "c0064244bb4b082b675fd53c0bb89e6c8d12861124d2f427a23da738e7ce27cb"
+ ],
+ "P0480": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Koopman-Robust-Predictive-Control-For-Mixed-Platoons_TRC_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "636199908fdf5a58dd41b0b1a9699f9839f6dc45aaf38573eb828328911a2eef",
+  "a7ef7c34bb354f77c6da391fa6bead699f82db0611b6b65f0aac67102d3c98ea"
+ ],
+ "P0481": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Electric-Bus-Charging-And-Power-Flexibility_TRE_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a21069e01c53c98311d20fd9afc155802941413bc15a1bbcb65b90cb272ab522",
+  "11218355730a0c87b201722c7099413b05c0778a7d9d85d0328fd776f1ccef72"
+ ],
+ "P0482": [
+  "optimization_problem_sets/03b_road_planning_vehicle_control/Distributed-Predictive-Control-And-Platoon-String-Stability_TRE_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d957741f1a284c772fcbbbeccfd342098168e1c950669a7ddbe7576ea4eed18c",
+  "ac96e2635cb3dbf572c3ea023da80f24aeda09b643e0fa46fbf18aa0f7fe0dc1"
+ ],
+ "P0483": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Hybrid-Adaptive-Pickup-And-Delivery-Control_TS_2009/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "78ce61bb25859ac31d449abf72d468130ea082e6d9f30ee9566f2e7bb1e34d37",
+  "5fff329d8239f3f89f7256bebb871b99e594c9a29f865dc5e4723b51c7f8db91"
+ ],
+ "P0484": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Evolutionary-Dynamic-Pickup-And-Delivery-Control_TS_2015/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "aae8890afeb8a90be05b2b20ebf5922554d2d091c06f3973bd8e30b6da162637",
+  "ebb68840213dfd9710b55e2b9a912242df9fa828fc8fc7dbedaf4c4a78d6a678"
+ ],
+ "P0485": [
+  "optimization_problem_sets/08_finance_business/Multiclass-Make-To-Order-Pricing-And-Lead-Times_MS(UTD-24)_2008/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1db0a4c7a387ae62d7b6310d7200e2b2fa402b758296a2db67e7068d7efeafcf",
+  "ca0a4776d15939a85c3b163a53499e2fa758182d553dd3bdb89adc76ef2a1e8d"
+ ],
+ "P0486": [
+  "optimization_problem_sets/08_finance_business/Dynamic-Pricing-With-Financial-Milestones_MS(UTD-24)_2012/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fd7ca0395784489eb32f258a5ccd6735d713d00bfd2629392a90fa44c9589288",
+  "a6c4cdeb0d2f9ca6c5541904db5fa8a2d2c7bf010210accad536cc7a219ae52f"
+ ],
+ "P0487": [
+  "optimization_problem_sets/08_finance_business/Debt-Constrained-Dynamic-Pricing_MS(UTD-24)_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d03868432f289f398de98e814b383e852896ed37f724f0e2c455b043c559a4e3",
+  "a728ee168acb419baceb7a22e8f2911e17a0b465628ed27f4180d3f8912940ed"
+ ],
+ "P0488": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Lost-Sales-Inventory-With-Uncertain-Supply_MS(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "575e9ce23bf033b739cc904062f10cca956a1d02794ce83483b87889ec9522ae",
+  "b19ea3e80b40114dfdeb7a8c66d3a31ae971cca5c6b524fbd45df6bbfdad2eb2"
+ ],
+ "P0489": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Inventory-Management-With-Periodic-And-Controlled-Resets_MSOM(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "269cfe90a8e96dc30d6b13033fced799ff887f09017b196a3769ecf714b74c1b",
+  "89a8ad4043ca3da94e5b0f5717b7c7580c2c08c19c3f876e5374ba6f781e74be"
+ ],
+ "P0490": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Lost-Sales-Inventory-With-Long-Lead-Times_MOR_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1e0c9fd12af5adc616097efaa14746a36f5f3d35ea07e372e12e26b3f659b939",
+  "852c59df3d70f5c7d3c1faaf4cadaf14334605d236f2388c47ccbfda98da0c04"
+ ],
+ "P0491": [
+  "optimization_problem_sets/08_finance_business/Bayesian-Dynamic-Pricing-With-Unknown-Market-Response_OR(UTD-24)_2010/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0e700f254be2b20d5cca7122935487aceaeafb4ef812029b819a25d046bbce53",
+  "fc5564a5548fa3c1990cdb7f5b1b50b2d3b9319afa6c9c29443075394ab89802"
+ ],
+ "P0492": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Stochastic-Inventory-Routing-With-Direct-Deliveries_TS_2002/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "63a85b1c679bf43f4e1887e4df0eb10ec1fc473409d2015a4a6ca393f742653f",
+  "b3cf2eeb2b6841df9117d441952c7241f36548e6dbb8495989955b0643dd8f80"
+ ],
+ "P0493": [
+  "optimization_problem_sets/07_energy_infrastructure/Stochastic-Electric-Vehicle-Fast-Charging-Facility-Deployment_TRE_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0e3ad4718aff882e480ef09afa0dd73472be01d4e1f4480738a4010fbb518269",
+  "7ca6f0402eb387ac9de58465f01853b4d4a50ec61a38796620a632b2a8bc78d0"
+ ],
+ "P0494": [
+  "optimization_problem_sets/01a_freight_delivery/Last-Mile-Routing-With-Mobile-Parcel-Lockers_TRE_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b377d47c553ded3b799f7a8e48b7b30846c51576f3afe8c02f54bb45b14b7f23",
+  "cf32ed5513e99b461600f16f9ade793249be698430278e7a52fb67ad17b6a993"
+ ],
+ "P0495": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Ridesharing-Dispatch-Repositioning-And-Transit-Transfers_TRE_2019/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ac94f1d017d5c97166429fa50dad4d8dd58f22386e81afce94dc366ca1426c70",
+  "2ed38bba45337664d244e673701d13e4eec29aff7b2852c5ada6ee0533dc1000"
+ ],
+ "P0496": [
+  "optimization_problem_sets/08_finance_business/Dynamic-Pricing-With-Uncertain-Capacities_MS(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a36d268d22c6557d8bbd9288f91456058f79530c082211fe2552e0dbc845cd86",
+  "c2aee053a0aa658fe3bc7a3e9cb264386314582ecffdaa34eee3a5cc7c53f47a"
+ ],
+ "P0497": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Rich-Vehicle-Routing-With-Stochastic-Demands_TRB_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c621ec3f60752da0e2b5cd38a76d543194d48c77e9f61e0c67e399c404d8aa92",
+  "3a2c6fa074c93ef6c8b20e5ced87a199e348d2ac2bfe2ceb0321547c0e67bcca"
+ ],
+ "P0498": [
+  "optimization_problem_sets/08_finance_business/Privacy-Preserving-Dynamic-Personalized-Pricing_MS(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fb6aafb9dada92544df26a2e527625e617baec0d75481ca7a36a9d81f1ebaa5d",
+  "a748202e20bce8317582396c73dead31bbe283edfa4657009631352cce61c71d"
+ ],
+ "P0499": [
+  "optimization_problem_sets/08_finance_business/Dynamic-Pricing-With-Gain-Seeking-Reference-Effects_OR(UTD-24)_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1749fa6cfeec1f22205584b6daca06dec82e4b9770b2c916137af40c33d3ee0b",
+  "8dc8e2f7bba97071708083268ff0eff769b645cf9e341f36a3f2713c7c7a682c"
+ ],
+ "P0500": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Spatiotemporal-Customer-Vehicle-Matching_TRB_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ff9aeacc34ad631ca19d9ebe6143b4a6789929323bd9542c62128d87ef5ce627",
+  "4b3b1d8c787a126b0d50b0235911b886f1c302e91bd013b65001abb0aa924855"
+ ],
+ "P0501": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Stochastic-Hydrogen-Inventory-Routing_TRE_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "435a13a042df4f68ed7f4c6da683dfc76230004c10d9f3a20815abfbee3b83fc",
+  "b7d7078ef93be9dc67c1ee475bfb7feb66dfbbbfdfbd865bd4d5914ab6e216b9"
+ ],
+ "P0502": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Dynamic-Bus-Substitution-For-Bunching_TRB_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "e81cc83994a5dbd151f82f0a0d818f442811afe74012a626671e0dcb3fddbabf",
+  "a7a85fe39f0a30a7ae8fd4bf9a983f09d1c1e59ec24d34359adf8e61ad8556ff"
+ ],
+ "P0503": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Stochastic-On-Time-Transit-Arrival_TRB_2019/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "7f611136120b6cd4725fdf25160891c2a52b0d6b5c54fbe0ccab4cbb50b2eb18",
+  "b5ee18385c6eddf5b2d7156b16778a514053f9553d3a84250e2c973d92222c0b"
+ ],
+ "P0504": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Parallel-Processing-Network-Resource-Collaboration_StochSys_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0590b72df0a33b93cc391eaa1ed0012d5b000856f9526b289ade05962f1f7efc",
+  "8214a373d6f515bfafde7d2404a393164c5792099f88ee94d2c1189b9da84173"
+ ],
+ "P0505": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Heavy-Traffic-Switched-Parallel-Server-Control_StochSys_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "df16046a6848d78cdc1e1a97f24834ee9585b7493eb6d0f4c26a915f34ca0c19",
+  "d64b5e1fe375cdc01cc7c05185e0eadc1b08d260bf5e2d0d94d1fd69c58625e6"
+ ],
+ "P0506": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Brownian-Workload-Control-For-Parallel-Servers_StochSys_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1c3298c592b544e9a3137ee0c6fc0f3251dba1442887acab3b59526caa6695dc",
+  "496251514e27d0eb0b2340d98a49a95743df70673991c0fd4e0e267637c2b931"
+ ],
+ "P0507": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Multiclass-Halfin-Whitt-Queue-Scheduling_OR(UTD-24)_2004/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "01623907626154811ae8f58dcaf8a7728ad52503f7e92e439d14a2cffb376859",
+  "341187afede72738772d2fcb5723473270c83a07bb01b5d7101e2beccbb1ed96"
+ ],
+ "P0508": [
+  "optimization_problem_sets/08_finance_business/Incentive-Contracts-For-Adverse-Event-Prevention_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "1c38d43bac68faace8784e3ffa72b9874b53c2ec470b9c11157f0bf3c96893ed",
+  "ee40c2ce6250897d174b9493bbc3543c555d4de951cd6cecbab88cfa1196c34b"
+ ],
+ "P0509": [
+  "optimization_problem_sets/08_finance_business/Wait-Time-Based-Service-Pricing_MS(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a80fa2053afbdcc5d52329b90082a65ecba6b6842beabbd35e0101e9fc6c00c4",
+  "c7dcd2e97af4fd7128b777d2d28768fb4b302159700a249ab5b87aa704ef351e"
+ ],
+ "P0510": [
+  "optimization_problem_sets/08_finance_business/Dynamic-Screening-Contracts-With-Hidden-Effort_MS(UTD-24)_2013/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6a7cac910ee0929d2374a7666882ee82f77cc3276c505f1d5e54fb9d1a30518d",
+  "ec989d57ef0d965cd4423d0bec932b505644d8b18f6c6b96ae7a655c269efaec"
+ ],
+ "P0511": [
+  "optimization_problem_sets/08_finance_business/Machine-Maintenance-And-Repair-Incentive-Contracts_OR(UTD-24)_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a23d45ae806360705579376fbd989b6a94d105ee89185ab41cf2ba0e0223619b",
+  "ea2dc5e819a28c8e4d53a0e654286d5f9dcd81ff78cc43a3ab757e0b32354707"
+ ],
+ "P0512": [
+  "optimization_problem_sets/08_finance_business/Performance-Suspension-And-Restart-Contracts_MS(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "9912ce912cfb9f1c73e686f9f1aa09c9ec5c5789eaf78b7ef86db6359d2c9202",
+  "33035158a747c7da5f266c60b1d44b37a1dc6056a8f17e1d70b37bb2b699df35"
+ ],
+ "P0513": [
+  "optimization_problem_sets/08_finance_business/Continued-Effort-Incentive-Contracts_MS(UTD-24)_2018/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "24e29bda7ead871d4b813fda79288e66774b9e6a0b44ca067c6316af3f4d695e",
+  "cf80427cca1f26fff4193b98192e738383822246c84924f90635b570193e0be8"
+ ],
+ "P0514": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Censored-Demand-Warehouse-To-Store-Allocation_OR(UTD-24)_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "294c02ea68f2885309d1bd03fb5a9c6d57b8bcb9c35387e49a5cabdf02478c8b",
+  "60efbcc76891eaae39b1cd9f35bead12f462e6c69d33d5436432bdfc30c5453d"
+ ],
+ "P0515": [
+  "optimization_problem_sets/08_finance_business/Inventory-Constrained-Revenue-Management-Resolving_OR(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "ce60dc3bbb3712eec10994ff02ea362ca87a3d24ddfe381420d2852a239ddb52",
+  "e1da3f17729bd83e67b136587b509ba9f00e6926de7bb97605575495b4172901"
+ ],
+ "P0516": [
+  "optimization_problem_sets/08_finance_business/Joint-Pricing-And-Inventory-With-Censored-Demand_MS(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8f5bcdbca2f014c9616738b2ae26dfdaad096a2f318437e0a7512d7f88d7cd54",
+  "44e029ed37bf13de1a8c1a4aff5d3c0ceaface6498717a55dd8bd37752034507"
+ ],
+ "P0517": [
+  "optimization_problem_sets/08_finance_business/Price-Learning-Under-Finite-Inventories_OR(UTD-24)_2015/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "59d5a1e28a702a881bda5c1205eafac169ddd8fca0eb3242111842eb41589e80",
+  "74e8dc72cea530bb3d8a9197940ebddbc0334bb6d01a461799752d68a0cd206d"
+ ],
+ "P0518": [
+  "optimization_problem_sets/08_finance_business/Context-Based-Pricing-With-Online-Clustering_POM(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "81f4df6871644f7f21f50ee745abf4a21b79a20c2ba729467ea7aadb75fd7cd2",
+  "078cc3169e803b2159edb2738f7ed773a0b177792dbb11ec2f78f8e0c8e58e09"
+ ],
+ "P0519": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Lost-Sales-Projected-Inventory-Level-Control_OR(UTD-24)_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "daff0aee770b9b57cecb494b5fa4373def60710d1012bc261d9b290e77b01be6",
+  "d20baea694a87518b0da9e1ffe2e1cf0d1566bdd4a6f3fe78c19abf77b40e627"
+ ],
+ "P0520": [
+  "optimization_problem_sets/07_energy_infrastructure/Multistage-Stochastic-Capacity-Expansion_OR(UTD-24)_2009/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "36464caaf58821472581d8215d2f61d8616ff76e466901841d36253ede942ad0",
+  "d55e5cb0349be0ee8d1f9d11d17602a07e2e762417d5eaadc0a3a0d30af6d839"
+ ],
+ "P0521": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Risk-Averse-Multistage-Capacity-Planning_IJOC(UTD-24)_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fbec656ebd7eb69ed20dc15e61c4f6e8db8346829e293b679016dc2f82db2b1e",
+  "b2dfbd6407f62180a15b08edf5b61060886056b37e03050b9253ff191a593009"
+ ],
+ "P0522": [
+  "optimization_problem_sets/08_finance_business/Dynamic-Pricing-Without-Knowing-Demand_OR(UTD-24)_2009/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "aebe2ab66762245c8f3d7afe2c0ab99e5bab71c59bb41d8ec292de00246a56a0",
+  "c2919f90d499a43c429a38325aa192ccabbcb825c39bcec02d295cd0c1cb5f68"
+ ],
+ "P0523": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Constrained-Average-Cost-Brownian-Inventory_OR(UTD-24)_2008/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "0d36b2ddd295a1dcb8cadee03a53dcb9454828527aa672627d3197de61b9c502",
+  "c1c78e1391a99e9c0d2d4741242c52c6eec3b637d713485be627d5db702dc234"
+ ],
+ "P0524": [
+  "optimization_problem_sets/08_finance_business/Population-Staffing-and-Dynamic-Service-Allocation_OR(UTD-24)_2009/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "d9785743ffb2c9f700666ea53dc632a6a49443f326956e6b235aa009154fdbd4",
+  "eabdcd92c69561a5d8bb418ab42814737581791875b48e049252f46889177b72"
+ ],
+ "P0525": [
+  "optimization_problem_sets/05_aviation_rail_maritime_ports/Stochastic-Ship-Refueling_TRE_2017/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "57808035d88b83140bbf53c71c5bc27f7c64013a761c70da02ae2738d4ed3653",
+  "65c87a15d5ea6fcab75a1d75e76d886876dda8a0de3b536567bee83f7020e4e1"
+ ],
+ "P0526": [
+  "optimization_problem_sets/10_emergency_response/Dynamic-Ambulance-Redeployment_IJOC(UTD-24)_2010/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "7acbdec3c1f78b2a9cd4da613403fb29356ae14e906d4160330e94d4da9f2559",
+  "461eec5bf3bb2f0691775b277620350e4efc417303ddfc262591d32479a5eea9"
+ ],
+ "P0527": [
+  "optimization_problem_sets/01a_freight_delivery/Dynamic-Euclidean-Repairperson-Routing_OR(UTD-24)_1991/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "f4aba85cc737aace05c77ec2efc34046b55ad735bc7c4331e37fa756fb74eece",
+  "797c8257c2d0aea659dc70ab1cca7456fb77f6c7a0b02016bdc3b73f96bbe3f2"
+ ],
+ "P0528": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Feeder-Bus-Design-With-Heterogeneous-Demand_TRA_2024/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "6d0d5b416a70bd1c49efcd51b38b3000d129a33314215edfea98228be4372560",
+  "1549b70bb9d9d81c6d4db05f06f8d764ea185e214d2a8ed6fd01c065905439d6"
+ ],
+ "P0529": [
+  "optimization_problem_sets/03a_public_transit_shared_mobility/Bidirectional-Skip-Stop-Transit_TRB_2021/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b3121d8231c3b42234741e512ca46714f5c101396c24d843603b48379e3e046d",
+  "8522f6d7800a37dc766c2a787d57626541f4a4f547e78b4b0e8de70b7d341494"
+ ],
+ "P0530": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Reflected-Brownian-Network-Drift-Control_StochSys_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "30b11e3e0fc2928a6f2b0053958cdf8e5bcbd3c3a982ae3d3f3743f2e2dbc725",
+  "37c38256e8541cc82391394f371f35a5bdd5cf04971660015ed97a7b82660717"
+ ],
+ "P0531": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Brownian-Inventory-With-Positive-Lead-Time_MOR_2019/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4e67c7dfe1c1680de80ad21d32e57772521a4db9c7d034ee29fa685590dbcda7",
+  "695576322459bb0d0c62f112448f258692c5fe2f0ed9d1690a41ddb66d681db1"
+ ],
+ "P0532": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Distorted-Optimal-Transport_MOR_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8c005c8117052516d882432d638c819704ccbeb5d23aac7414e71ca459157f1f",
+  "a01591706cda87009050efc32a84fda85e1ab7b67dfa7aa6c8480735d875ac8e"
+ ],
+ "P0533": [
+  "optimization_problem_sets/08_finance_business/Wasserstein-Worst-Case-Portfolio-VaR_MOR_2023/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b93ad955ad15128eb256dc0ea27b6a22c52a7c8c9a99976f94a7cfa577a31df1",
+  "03cad594e741fc034964f1e2f6df91fa4e2015fb99b4fc58fa562b2fd811681e"
+ ],
+ "P0534": [
+  "optimization_problem_sets/08_finance_business/American-Put-With-Stochastic-Rates-And-Volatility_OR(UTD-24)_2010/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "4e4126933f63d541e8722e090f041b5b98f9c2daf960f065052b6ea332713251",
+  "3ed525a5289cd9eb2f80642b1bb3c9ddb2324dae0d99107ea260eeaf5788d62d"
+ ],
+ "P0535": [
+  "optimization_problem_sets/01b_warehousing_supply_chain_planning/Data-Driven-Newsvendor_OR(UTD-24)_2015/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "758e6b7da29bd5a9971c1fdfd30d49ea3575fddab19f87b0878cac4e09631d2b",
+  "04ff06db5513967a91c169902799a5f1b71bf00a355cafd87e534bda4b7f3261"
+ ],
+ "P0536": [
+  "optimization_problem_sets/09_healthcare/Sampling-Based-Appointment-Scheduling_OR(UTD-24)_2012/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "a575397dfa794fcf805ef08bef8a92d20956f0924a3e90a40dc6992307d38ef8",
+  "1f4342e2662c187c9b806add5fbae537e7279f8109efffd23ec3c9d0d62aa890"
+ ],
+ "P0537": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Parallel-Bayesian-Global-Optimization_OR(UTD-24)_2020/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "c580fdc0fef60fbc26e4d2511b73079c03bfa31b21215f1d4abf98bf99c51517",
+  "525e10f9f2c2946d1e5a464fe8b98538da746276177ef726362c9becfe476496"
+ ],
+ "P0538": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Blind-Stochastic-Games_MOR_2026/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "23b13100146f9e91e9fa4d2e759657d53789a2a97cb8b4ab5034c4e5f7b02302",
+  "5fe7db48fb5d68af383d891fdb0b687b2d65207866eaef1a22cdb51b9b72a0b8"
+ ],
+ "P0539": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Finite-Horizon-Undiscounted-DEC-POMDP_MOR_2002/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "fd2267bb2ced60a071e864032408eeefb7cfd0e543142f0630851010d5f7e75f",
+  "184e216594233ff396ddf7f91515265a87be317918c3149b23abc870321182dd"
+ ],
+ "P0540": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Partially-Observable-Total-Cost-Control_MOR_2016/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "8ab11e2ad636c80ca516056f50c6a204f5c38c1e71720e1ea14deaaf52cbd97c",
+  "5e2d3e27c4c4bb08a02678015340ed53bf9bfd5f1095489ce4acb0ebe4bd4a98"
+ ],
+ "P0541": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Risk-Sensitive-Partially-Observable-Control_MOR_2017/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "7dff4ecdb1919c6147884dac72f683bc3cdc71b327ab905264e069bea27e2dd8",
+  "b6ad868ae49e8fd3c4f272e367bf15a37f80498d42e0412cea3196098e92eacc"
+ ],
+ "P0542": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Robust-Initial-Configuration-Under-Switching_MOR_2025/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "b8681c5213768227d6cfc8c7935bc42488e98c2a125f44e346d1b982b4fed9ce",
+  "e9639030affc92d3089dcf77eac3388a26119ac4b84108651f4b93128fc4c016"
+ ],
+ "P0543": [
+  "optimization_problem_sets/12_general_optimization_network_modeling/Integer-Semidefinite-Optimization-With-Rank-At-Most-One_OR(UTD-24)_2022/problem_description/without_symbols/problem_statement_plain_CN.md",
+  "df68a14a4b7cf69d571ec50f020729918bdb8a556017f47dcdc36067aeca963a",
+  "7239bbb36fd8f283dcf22520993251139a07451d70b5c3553019b38644be57b3"
+ ]
+}

@@ -129,6 +129,9 @@ def _dispatch_plan(pid, raw, lean, *, validate_only=False):
     """Use the same proof search for every submission, including resubmissions."""
     result = _dispatch(pid, raw, lean, validate_only=validate_only)
     if not validate_only:
+        if "business_proof" in result:
+            from unified import business_proofs
+            business_proofs.bind_submission(result, raw)
         from whole import business_graph
         business_graph.classify(result)
         from unified import verdict32

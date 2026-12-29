@@ -133,6 +133,8 @@ def capabilities(pid=None):
     from . import gap31, observables31, real31_extra, r20_evidence, scoped31, semantic32, revised32
     from . import recovery35, domain36, real36, standard36, separation37, reform38
     from . import native39, r20semantic39, scoped39, transfer39
+    from . import business, business_proofs
+    business_routes = business_proofs.obligations()
     from whole import reviewed_proofs
     math_routes = {p: "numeric-domain" for p in real36.supported()}
     math_routes.update({p: "standard-operators" for p in standard36.supported()})
@@ -275,9 +277,15 @@ def capabilities(pid=None):
                 (witnesses.hints(key) or {}).get("rounds", []) if not pid or pid == key else []
             ),
         }
+        if key in business_routes:
+            spec = business_routes[key]
+            a["business_obligation"] = dict(interface=spec["interface"], claim=spec["claim"],
+                                            required=list(dict.fromkeys(spec["required"])))
         result[key] = a
     return {
         "schema": "ortopia-r30-v1",
+        "business_edition": business.EDITION,
+        "business_obligations": len(business_routes),
         "specialized_current_problems": len(
             set(direct)
             | set(raw_bridges)

@@ -1,4 +1,4 @@
-"""One public-model decision per live check, independent of manuscript scoring.
+"""Frozen public-graph diagnostic and source-level business assessment.
 
 Only the evaluator calls attach with its freshly computed result. There is no
 path for importing a label, a proof log or a receipt as a submission.
@@ -29,13 +29,13 @@ def _outcome(r, pid, raw):
     if variants is not None:
         if not isinstance(variants, dict) or not variants:
             return "error", "invalid-rule-evidence"
-        if result in ("equivalent", "different") and set(variants.values()) != {result}:
+        if (result in ("equivalent", "different") and
+                not all(x == result for x in variants.values())):
             return "undetermined", "rule-disagreement"
     if result in ("unknown", "convention-dependent"):
         return "undetermined", ("rule-disagreement" if result == "convention-dependent"
                                 else "no-complete-graph-proof")
-    # A submission may be correct after a special decoder or with narrower
-    # hypotheses. Preserve that conclusion separately in business_status.
+    # The joint graph covers all feasible decisions, not only optimal ones.
     if result == "equivalent" and r.get("strict_result") == "correct":
         return "pass", "equivalence-proved"
     if result == "different" and r.get("strict_result") == "not-passed":
@@ -43,7 +43,11 @@ def _outcome(r, pid, raw):
     return "error", "inconsistent-graph-evidence"
 
 
-def attach(r, pid, raw):
+EDITION = "all-feasible-pairs-1"
+
+
+def _diagnose(r, pid, raw):
+    """Retain the prior interpretation and proof details for audit only."""
     verdict, reason = _outcome(r, pid, raw)
     raw_verdict = verdict
     recovered = None
@@ -138,4 +142,58 @@ def attach(r, pid, raw):
     if r.get("example_based"):
         changes = r.get("scored_edited_fields", r.get("edited_fields"))
         r["automatic_check"]["unmodified_example"] = not changes
+    return r
+
+
+def attach(r, pid, raw):
+    """Grade the frozen public observation. Diagnostics cannot promote an answer.
+
+    PlanGraph.Strict.allFeasible_iff and refuted_iff justify using both kinds
+    of joint graph evidence. The source of evidence is the internal evaluator,
+    never the submission or a receipt supplied by a participant.
+    """
+    verdict, reason = _outcome(r, pid, raw)
+    direct = verdict
+    diagnostic = _diagnose(dict(r), pid, raw)["automatic_check"]
+    # A certified contradiction on an additional mandatory row still disqualifies
+    # a submission. Unchecked rows cannot be silently certified by a graph proof.
+    refuted = diagnostic.get("reason") == "same-input-counterexample" and (
+        diagnostic.get("verdict") == "fail")
+    if refuted and reason in ("equivalence-proved", "equivalence-refuted",
+                              "no-complete-graph-proof"):
+        verdict, reason = "fail", "same-input-counterexample"
+    elif verdict == "pass" and (r.get("mathematical_rows") or r.get("unscored_components")):
+        verdict = "undetermined"
+        reason = "unchecked-mathematical-rows" if r.get("mathematical_rows") else "unscored-components"
+
+    check = dict(edition=EDITION, target="all-feasible-public-pairs",
+                 criterion="PlanGraph.Strict.AllFeasible", public_graph_verdict=direct,
+                 interface=r["interface"], verdict=verdict, reason=reason,
+                 certifies_manuscript=False)
+    for key in ("allocation_rule", "scored_components", "unscored_components",
+                "unmodified_example", "policy_scope"):
+        if key in diagnostic:
+            check[key] = diagnostic[key]
+    if reason == "same-input-counterexample":
+        for key in ("criterion", "mathematical_check", "semantic_evidence"):
+            if key in diagnostic:
+                check[key] = diagnostic[key]
+    if r.get("stage") == "lean":
+        r["business_status"] = {"pass": "equivalent", "fail": "different"}.get(
+            verdict, "unresolved")
+        check["business_status"] = r["business_status"]
+        check["business_scope"] = "all-feasible-public-pairs"
+    # Keep supporting details isolated, without a second pass/fail label.
+    r["supplemental_evidence"] = {k: v for k, v in diagnostic.items()
+                                  if k not in ("verdict", "public_graph_verdict")}
+    r["supplemental_evidence"]["scoring"] = False
+    r["automatic_check"] = check
+    # Publish both questions. An unconverted graph mismatch alone does not
+    # refute the business contract. Never read a participant's verdict here.
+    r.pop("business_check", None)
+    r["primary_check"] = "automatic_check"
+    if r.get("stage") == "lean" and direct in ("pass", "fail", "undetermined"):
+        from . import business
+        r["business_check"] = business.assess(r, direct, reason)
+        r["primary_check"] = "business_check"
     return r

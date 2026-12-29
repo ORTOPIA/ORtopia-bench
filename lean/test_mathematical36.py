@@ -39,7 +39,8 @@ def example(pid):
 
 
 def outcome(r, raw=b"submitted"):
-    return automatic.attach(r, r["problem"], raw)["automatic_check"]
+    result = automatic.attach(r, r["problem"], raw)
+    return dict(result["automatic_check"], diagnostic=result["supplemental_evidence"])
 
 
 class MathematicalChecks(TestCase):
@@ -50,13 +51,13 @@ class MathematicalChecks(TestCase):
             self.assertEqual(r["whole"], "different")
             self.assertEqual(answer["public_graph_verdict"], "fail")
             self.assertFalse(answer["certifies_manuscript"])
-            proof = answer["mathematical_check"]
+            proof = answer["diagnostic"]["mathematical_check"]
+            self.assertEqual(answer["verdict"], "fail")
+            self.assertFalse(answer["diagnostic"]["scoring"])
             if proof["scope"] == "restricted-domain":
-                self.assertEqual(answer["verdict"], "undetermined")
-                self.assertEqual(answer["reason"], "restricted-proof-only")
+                self.assertEqual(answer["diagnostic"]["reason"], "restricted-proof-only")
             else:
-                self.assertEqual(answer["verdict"], "pass")
-                self.assertEqual(answer["reason"], "reference-mathematics-proved")
+                self.assertEqual(answer["diagnostic"]["reason"], "reference-mathematics-proved")
             self.assertEqual(outcome(r, b"other")["verdict"], "error")
             for key in ("lean_binding", "semantic_check"):
                 altered = deepcopy(r)
@@ -95,5 +96,5 @@ class MathematicalChecks(TestCase):
             module_sha256={"Traffic36.lean": traffic36.PIN}, audit_sha256={"Traffic36.lean": "7"*64})}
         self.assertEqual(outcome(r)["reason"], "same-input-counterexample")
         r["effective_check"]["fixed"]["theorems"].pop()
-        self.assertEqual(outcome(r)["verdict"], "undetermined")
+        self.assertEqual(outcome(r)["verdict"], "fail")
         self.assertEqual(outcome(r)["public_graph_verdict"], "fail")

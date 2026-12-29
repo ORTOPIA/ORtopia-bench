@@ -1,0 +1,395 @@
+{
+  "P0009": {
+    "interface": "default",
+    "claim": "Resolution0009.allPairs",
+    "required": [
+      "Resolution0009.allPairs",
+      "Business0009.exactCriterion",
+      "Domain36.feesSuffice",
+      "Domain37.separation",
+      "Resolution0009.ordinaryFees",
+      "Resolution0009.creditNotCharge"
+    ],
+    "note": "按救援机构向外支付费用解释，所有可行操作在各节点的当期合计支出非负，可允许零费用。由此推导整棵树各节点的后续总费用非负，逐计划保留原目标。题面未明列费率符号。若将激活补贴也视为合法，已有反例，不适用该通过结论。",
+    "modules": {
+      "Proof": "70a4417e1b5113aac9233cad9291de8d33b79e2ec25933fbc9d1b11925d1faa1",
+      "Upgrade": "485d1993a0a00228214a1d69d5e4a412c140ab394c78dc5cebd9352badaa6f70",
+      "Repair": "93f43c734558894ae19821393cb841be375b0a9d4fb5762d8b9f2f0283f1a306",
+      "Boundary": "24cb3f64f585590c09c3ee6c55202546c496266f2a480cb5f67f7b13300a99bc",
+      "Business": "7565724bbdde0ecea129953616cefbaf64389162a7c7d5b5b3d581f2129171bc",
+      "Resolution": "3c647ad217765327b67db3cfd73723e1d53692eb38858505d312cb1fb0ae483e"
+    }
+  },
+  "P0027": {
+    "interface": "default",
+    "claim": "Resolution0027.allPairs",
+    "required": [
+      "Resolution0027.allPairs",
+      "Domain36.defined_iff",
+      "Domain36.graph",
+      "R14separation",
+      "Resolution0027.table_iff"
+    ],
+    "note": "按式 (15) 的分段净流量必须在每个节点取唯一数值解释。Lean 证明这等价于起终点不同。对所有定义良好的行程，逐方案保留弧、标记和费用，不要求路径无环。若另允许起终点重合且有优先级，结论不同。",
+    "modules": {
+      "Proof": "3bc554dea80ec3404001e332eb458bf717c59380c9837d7bba46282f7e5752e1",
+      "Upgrade": "5f588d69075ade9440bf263919491b0c1be6a4053c13b160c84ad2109b9842be",
+      "Repair": "68d12b36f328172dd78c30203ab82c1292d80b9df977b4096006f3bd107bedfb",
+      "Business": "9cc8f94ea7260f16bba48526dc2c9e9109f69adf57e936320c746d8c2ccdc42b",
+      "Resolution": "fe129bd0d859ac4568bb8567238b81a321807fc6fd4bce5603ba281b652c826e"
+    }
+  },
+  "P0028": {
+    "interface": "default",
+    "claim": "Resolution0028.allPairs",
+    "required": [
+      "Resolution0028.allPairs",
+      "Business0028.exactCriterion",
+      "R14separation",
+      "Resolution0028.willingness",
+      "Resolution0028.everyPath"
+    ],
+    "note": "按时间价值与可靠性价值为节约时间、降低不可靠性的支付意愿解释。所需条件可弱化为等待边际费用和每条路径零等待时的广义时间费用非负。证明覆盖零流量、未选路径和所有频率选择。若允许负时间费用，则不沿用本结论。",
+    "modules": {
+      "Proof": "1371c705285d77beda5d5136ec4e795446da8930c188780dde475c1b1b6dcc77",
+      "Upgrade": "8e7f20355218edb2150caa46cc32e320d567caa7c653b3e27acdfc0e06728492",
+      "Repair": "76178f23c359d78bee84b1da10ee5d28fe32fc4ce502eb136ba43b5f945f2ff7",
+      "Business": "9d5cb254de02c40f32df7fab07c9918790bab1ce055e4d1355bde9bc5f6bc85e",
+      "Resolution": "ae0aaf2ece15a9cc835b8157be4bf68236dd86d58940a26867b9a294baa0d8da"
+    }
+  },
+  "P0072": {
+    "interface": "default",
+    "claim": "Business0072.arcGraph",
+    "required": [
+      "Business0072.arcGraph",
+      "Business0072.allNodePairs",
+      "Business0072.exactCriterion",
+      "Business0072.missingRoadBounds"
+    ],
+    "note": "按中文题面对所有允许的卡车弧保留时间约束，未选道路也保留，已证明逐对等价。若按公式把时间行扩到所有节点对，则采用原题明示的有效 M，须覆盖未列道路的残余上界。两个版本均已证明，后者不适用于任意正数 M。",
+    "modules": {
+      "Proof": "5d36e4d1fbeda8142a4d95108f483399d180a088e13192a6a9f3bb5494031d8d",
+      "Rows": "33732c33e30ee39cce70148866555041b426d5882ad14d6e2976401ac2b0d9d4",
+      "Repair": "9848bee2ce75b52a7e7812e6080779ad5947d70e3a5391277ac1d9ad79890075",
+      "Business": "ec7f039f0fa49490e060f8136631f8a82fadfa796fc39ee66fc5fcf61f1f6ae0",
+      "ValidBound": "58810d4c960794c03db61fc5cb164e158854644e3ec5ef200e4cb5c89f99a12f"
+    }
+  },
+  "P0080": {
+    "interface": "default",
+    "claim": "Business0080.allPairs",
+    "required": [
+      "Business0080.allPairs",
+      "FlightBridge.recov"
+    ],
+    "note": "就绪时间晚于时域的飞机在编码中放到没有航班的虚拟机场。还原后原航班、调机与取消决策及各方案的费用相同。只改变不可用飞机的表示。",
+    "modules": {
+      "Proof": "aa13d62c8ecfb175a9888bb6168efa35354772f14f8e7029cdff78d700f5e1eb",
+      "Repair": "df04c8a92932c27de48d85c92ed791335f08bf15cb3394ff957500ed3e60e144",
+      "Business": "7cb2aab63ef941a107ce85e9550a6cbbbf43671597173475f332f1fc37ecdb78"
+    }
+  },
+  "P0114": {
+    "interface": "default",
+    "claim": "Business0114.allPairs",
+    "required": [
+      "Business0114.allPairs"
+    ],
+    "note": "按题面把充后电量不超过 100% 施加到每辆车。没有线路也不能超充。原反例超过电量上限，排除后每一对计划和费用均可恢复。",
+    "modules": {
+      "Proof": "b53a132319076f376d6f0df960c91e9f329bc9870ee5229b2e35dd0dcd372f12",
+      "Upgrade": "6c0057beee0d19386b74bda93060d66f71a29b358e092c58f7eecaa9bb285dd4",
+      "Repair": "ec8ca511fa2ebe1f4792074d02a8d0c8959990b62b61dddaf9ae5aeee68c6a19",
+      "Business": "dbce1e0d69dfe771a2dc105b1371cec569d294fd1a0f70e0cc3ccf9177851bc2"
+    }
+  },
+  "P0124": {
+    "interface": "default",
+    "claim": "Business0124.allPairs",
+    "required": [
+      "Business0124.allPairs",
+      "R15.result"
+    ],
+    "note": "按题面每个充电站同时是车场。保留允许接续的能量与时间限制，包括允许但未选中的接续。只忽略不存在的接续时间字段。",
+    "modules": {
+      "Proof": "16a2fa489081fdcd5c5d53ad0fe0c82d6672d6833136e94ba9c8d8cb69066395",
+      "Upgrade": "46dd01ff4bfd5829bbd447cb3da33ef7b2aa62b79a57a0a12944cc8176a832bf",
+      "Repair": "9068071f83b41fcf361e79c7b0378be21f097ca9b55c2f87cb9f2207ee38e450",
+      "Business": "12ffedb82e714714298d34402d5238588395cfb01e4fa4f93082c0821e026b8e"
+    }
+  },
+  "P0159": {
+    "interface": "default",
+    "claim": "Business0159.allPairs",
+    "required": [
+      "Business0159.allPairs",
+      "Statement.extrema"
+    ],
+    "note": "充电需求按题面精确取最大值，历史项也参与。没有把历史数值取整或直接删掉分数输入，选中项与历史上界按同一规定核验。",
+    "modules": {
+      "Proof": "6bd5dd6680d64238a0be5b22644ada02ce0c07a056ee2cff8f530d7fbcf62247",
+      "Repair": "93d074bf693469e6f0f35de38833d6014de1e085ab94ba0163fe161b93ad75c1",
+      "Business": "2b6292d6fa093e3c0cce7441984f2c43a6102f45cb39a5fa079cf3a3a169215b"
+    }
+  },
+  "P0189": {
+    "interface": "default",
+    "claim": "Business0189.statementRows",
+    "required": [
+      "Business0189.statementRows",
+      "Business0189.allSchedules",
+      "Business0189.clocksUnchanged"
+    ],
+    "note": "题面保留任意起飞点、客户、回收点的同步要求，包括未同时选中的飞行。按这些行证明双向恢复，只清除非道路点上的卡车顺序占位。全部时钟和早晚到量不变。另证若 M 覆盖所有合法道路时刻，旧接口也成立。",
+    "modules": {
+      "Proof": "39a3ea6752e601eb2a4a0fdd6dc1f496c315931d8a2d9a24287798987c2c5082",
+      "Upgrade": "d628e8f64aaca88418cb44f7bfe0c56ead27725ceef0cd92971998849dfbf449",
+      "Repair": "bc926ce945af5f8e83d075084e095ebe4e80a86d352feaa29ed7dffa4ab53c03",
+      "Business": "1a317a2aa93242707509488157d3efbff0b3cdfaa0c6d69d36dafbc29486258a"
+    }
+  },
+  "P0360": {
+    "interface": "default",
+    "claim": "Resolution0360.allPairs",
+    "required": [
+      "Resolution0360.allPairs",
+      "Domain37.physicalGraph",
+      "Domain37.exactGraph",
+      "Domain37.separation",
+      "Resolution0360.byTableOrRange",
+      "Resolution0360.actual",
+      "Resolution0360.exactScope",
+      "Resolution0360.negativeExample"
+    ],
+    "note": "按列车的实际运行时长为非负秒数解释，允许负调整与未用负档位。普通区段调整范围内可选档位须对应非负时长。已证逐方案保留到达时间、能量和目标。旧反例运行时间为负 21 秒，下站反早到 1 秒。原式未单列这一物理条件。",
+    "modules": {
+      "Proof": "9e2a2d0312f50181a44c3b82b075cc578060d7da938a4adbe96fd7b4b220281a",
+      "Upgrade": "dd872c267a9c19ca43f8fc056b2cda758e4667f27480cf63ad8dfe1cab020059",
+      "Repair": "6efe5f2ca6003d1d71aa59ba353dd9b83968c9ed082ba7df395a3c684fbb2898",
+      "Boundary": "c8b6b57249bf1c3905a5c10f3ad668848cad71d210e7e771a3a0ba88e3f41083",
+      "Business": "fd5f365c76309f324264e67cb8bed21de4e0bb2e37fb511058af2628570dd6b9",
+      "Resolution": "abec62138ec60012ddffc58e9d0de4f0b700c5aa8c67cd9112eae26bd35b040e"
+    }
+  },
+  "P0412": {
+    "interface": "default",
+    "claim": "Resolution0412.allPairs",
+    "required": [
+      "Resolution0412.allPairs",
+      "Domain36.graph",
+      "Domain37.timing",
+      "Domain37.separation",
+      "Resolution0412.emptyAtEnd",
+      "Resolution0412.tiedRideInvalid"
+    ],
+    "note": "按至少一条线路、同刻先下后上且各事件阶段载客量均在零与容量间解释。已证不必要求相邻站严格错时，所有方案和相应费用可双向恢复。旧同刻反例在下车阶段出现负一名乘客。",
+    "modules": {
+      "Proof": "c6c0e746a3bc6b8eb682695579f8a893ef75b0a8396a068afbd043f52106af79",
+      "Upgrade": "e625a13743e06eae8d8e6ff2544b7f5ceecc0f0616b1696650a08028c8572298",
+      "Repair": "8d5ea7e86a8528bfb2569e708af7a40b4bfbdeb69aa80f2116cdff33d540882c",
+      "Boundary": "748991bfc627d855bfe59748517626e725704c2a9a2d886367569f17f66d2dc4",
+      "Business": "1bf52bdfddb3b03a41b7910371505675f32d6ce9d846cc673635457db38bd2d0",
+      "Resolution": "6c1cbd8e2b8b22b031ebbafcdbd074cd2abfce5f5dfcb60f472ccc8f0cc7fa82"
+    }
+  },
+  "P0445": {
+    "interface": "default",
+    "claim": "Business0445.allPairs",
+    "required": [
+      "Business0445.allPairs",
+      "R15.result"
+    ],
+    "note": "按题意策略是由时间和已观察销售历史决定的报价规则。保留该函数及其期望收入。没有把可独立决定报价的额外随机种子当作业务输入。",
+    "modules": {
+      "Proof": "8d1e8ac8d081c1e06ad6cf0d11d69c25670c2db2fff8bf49f7c3fd2960ebe867",
+      "Upgrade": "6f0a0493a1e96c7046c270f32044ad1f888ea53fa54c3e30e090d67b63412e74",
+      "Repair": "6c33b57f36cbf159b2b9952bdbed48f44bf31e2cb53852c45c186725a521dc6d",
+      "Business": "b7dbfdf31a3fe30b4391e29aa17365bbd854fc63c3888a612beb2f11c843bcee"
+    }
+  },
+  "P0446": {
+    "interface": "default",
+    "claim": "Business0446.allPairs",
+    "required": [
+      "Business0446.allPairs",
+      "Business0446.rawMismatch"
+    ],
+    "note": "累计容量有概率一要求，题面还逐状态规定每次选择必须符合当前库存。补上后一项后，对每个合法请求记录逐期恢复同一订座动作及收益，包括零概率记录。旧反例在零库存时接受了耗座请求。",
+    "modules": {
+      "Proof": "34b059a63ea790d1c98e118a20f30421bc01230a3c6e0f2f80278ae3a0e45e08",
+      "Witness": "1c210bf6a8d444468bd6694b71cbfd95512be8ff11222332b2ede7b0da3e154d",
+      "Business": "6d1f4eb174dfddb005d4a0580dc2036a895c9c94cc2672d6ea5361f493b18645"
+    }
+  },
+  "P0455": {
+    "interface": "default",
+    "claim": "Business0455.menuMismatch",
+    "required": [
+      "Business0455.menuMismatch",
+      "Business0455.rawMismatch"
+    ],
+    "note": "题面要求整个批发价菜单非负。在合法的两点概率分布下，提交接受一份在状态 2 报价为 −2 的菜单，参考侧无可行菜单能恢复该报价。状态 2 的概率为零，此结论依赖逐状态检查，不能用几乎处处相等替代。",
+    "modules": {
+      "Proof": "021e8f075d3b1ee10aefa63be819ff5585706fadbf7c0844ba4bbfed27d3727c",
+      "Upgrade": "454e017da56335206efb20f8e2405a6211ef8796a2298bca2377e2629887b773",
+      "Seal": "f9fff86b9e160135e40350d6ff799f5c18b747ea161ed5596052236af6de33df",
+      "Repair": "44e2cb1892ea328511ce28999fd5c11cf0fc22f49daae624435637c70b7501d2",
+      "Business": "363d554321fa65cc653cd74dcc7e22c24ec56ca56335f9667fc40fc36771e7ba"
+    }
+  },
+  "P0458": {
+    "interface": "default",
+    "claim": "Business0458.positiveType",
+    "required": [
+      "Business0458.positiveType"
+    ],
+    "note": "单期，两类概率各 1/2，资源与探测预算均为零。实际抽到第一类，提交的完整策略却可在第二类到达时选择接受。参考侧对第二类禁止该动作。差异涉及正概率类型上的业务动作，与附带的松弛字段无关。",
+    "modules": {
+      "Proof": "1316cdb5b652c26bdd25652ca45ec9cec74ffa6d9b9098b105a6dfdbe293b39a",
+      "Witness": "a86d65befa206f462b474cfb3f5545877bfd0b1867148d931dd32d7b740ab435",
+      "Business": "34d7e49ea4f077ecf5ace5c27999dc2a7e7108c1bdd21ef67fe06b785213b5e7"
+    }
+  },
+  "P0464": {
+    "interface": "default",
+    "claim": "Business0464.allPairs",
+    "required": [
+      "Business0464.allPairs",
+      "Business0464.rawMismatch"
+    ],
+    "note": "题面明示正常容量加上所有等级最坏负调整之和非负。原反例为 1−1−1，违反该条件。直接验证了提交的道路响应、端点取值、对偶界及全部费用，保留每项准备决策。",
+    "modules": {
+      "Proof": "ff8590d4b816f82b1bcb95a5fec29e97cc74b0a44101f5ce03a958511781207c",
+      "Upgrade": "8998cd4a25d69bf654a01834d12c5188d79943c9cb82a1fbce00e8dab5a544b8",
+      "Seal": "23e028e6b0b200821c8f9e79ffe1934bb1f97ec9bc8d9c08b321f9572c8d0b25",
+      "Repair": "ce3e15b301c62a24611653acbd6f70128100ba67cf61c586420323f0d4107a2d",
+      "Business": "6517ae5947b72ae2cf8d2c06474da44295271daf660fa05d8327471e86a080bf"
+    }
+  },
+  "P0467": {
+    "interface": "default",
+    "claim": "Business0467.allPairs",
+    "required": [
+      "Business0467.allPairs",
+      "Business0467.rawMismatch"
+    ],
+    "note": "按题面逐时可测的控制过程、非预见性、强解和成本积分有定义核验，直接证明提交保留整个控制和目标值。若另要求时间与样本联合可测，旧参考与提交有反例，不能沿用此判定。",
+    "modules": {
+      "Proof": "ea781a971b3b986173d29f8c01a84fb0cbf42c73485770565f5e4c89cbe4539f",
+      "Upgrade": "e45ae657422afa8b3603be853372c31c2e23886e1f6871682f69863d98ab0c6c",
+      "Seal": "23e028e6b0b200821c8f9e79ffe1934bb1f97ec9bc8d9c08b321f9572c8d0b25",
+      "Repair": "2e71bb52bf9a070c431b331b5ae4f4d5b303dab8bb195808e6816ce501728f5d",
+      "SectionsMap": "990b03758a71bc96c9a73c67010d625a9d37d29d98b1bd4c63a08075d59ffc18",
+      "Business": "4a703040af73a9549b6d92b05740e2c9052e0dd56c805f4c8de3ab3549144888"
+    }
+  },
+  "P0489": {
+    "interface": "default",
+    "claim": "Business0489.allPairs",
+    "required": [
+      "Business0489.allPairs",
+      "Business0489.rawMismatch"
+    ],
+    "note": "题面要求每天的购水、容量和到期排空均合规。已证明对每条非负需求路径、每一天，水量、水龄、排空动作和购水量逐项相等，期望折现费用一致。包括零概率的合法路径。",
+    "modules": {
+      "Proof": "cb0dc4c6bb91f203e6e91af655929da22e80db7997117282bef97aedd9645e90",
+      "Upgrade": "b5bc3c1ce4cee17603d7d9062a0f6a2a8a7b1ca679211e44d8ece1a0add6a368",
+      "Seal": "23e028e6b0b200821c8f9e79ffe1934bb1f97ec9bc8d9c08b321f9572c8d0b25",
+      "Repair": "328402f316bfa3be54bf2453ce85db45a50e32488317507dd051509b7214a8d0",
+      "Controller": "46b93065ff41536127e19564d871aee8edf2c97257cefc024f1e9b09e763441a",
+      "Business": "a864d05e01b1be92513368819458479f3662091de462db71a95d3d79c30098e2"
+    }
+  },
+  "P0496": {
+    "interface": "default",
+    "claim": "Business0496.interiorFailure",
+    "required": [
+      "Business0496.interiorFailure",
+      "Business0496.noAllPairs"
+    ],
+    "note": "任意严格介于 0 和 1 的先验下，均存在提交无法恢复的对称混同策略。取先验 1/2 即可。差异在特定历史下的第二期报价，不依赖先验端点。",
+    "modules": {
+      "Proof": "ae58e0274f94cbf8d34208ddfbacc95369b8407fdb329df18732139da2e64ea0",
+      "Bridge": "8def208e8452060c109741b9b4188c54719c63ada4004caffb3fd3a5a16ee9e5",
+      "Repair": "0e3a9d422f0c6a228827f1894b9dc8ba96d3f368c44f24e4f95dbb5010d32bb7",
+      "Business": "b70409e3d36ecad95a41284c0b048c7de8e0619ce3bf869073bafcf80b56eda4"
+    }
+  },
+  "P0501": {
+    "interface": "default",
+    "claim": "Business0501.allPairs",
+    "required": [
+      "Business0501.allPairs",
+      "R15.result"
+    ],
+    "note": "在题面离散日供需、真实概率律与期望费用有定义的口径下，按有限期望日均成本的普通极限评价，双向保持所有可行策略及数值。",
+    "modules": {
+      "Proof": "cc433536e692bd56686056715f6a2b623243b3fff833f8719ba938bee5374646",
+      "Upgrade": "bcdf321d41d4819182860d258f3f34913c7476ab0f8376980315962c356dfabf",
+      "Repair": "d1762377f6a713542dac582f70f495cdf57cd6bab8371105c5fe2d496324ed5c",
+      "Business": "dce41aedb5bca0d0103a44d47be4125fb50ef90cb27b9d2ff2f0370c03e46da8"
+    }
+  },
+  "P0506": {
+    "interface": "default",
+    "claim": "Business0506.missingSchedule",
+    "required": [
+      "Business0506.missingSchedule",
+      "Business0506.diffusionGraph",
+      "R15.standard36",
+      "Business0506.idleFeasible",
+      "Business0506.idleCost",
+      "Business0506.submittedDiffusion",
+      "Business0506.zeroControlImpossible"
+    ],
+    "note": "题面单列有限更新队列调度和折现持有成本。全空闲服务为可行有限调度，提交只报告扩散控制和扩散积分，没有独立的有限调度及其目标。缺项发生在完整任务层面，扩散部分仍已证明相符。",
+    "modules": {
+      "Proof": "f89febf5d208289d839b4bda2cedc5dcb41a607d3f2a650d92b2523eb19a6699",
+      "Repair": "1c2ddd7a10ea873c1703c355d5f681959ff526e04a182fd9f61f197bcdd170b2",
+      "Business": "8c99d1e399407c650ade567df829ef288916f5625c1e0838dab16866c41f474c",
+      "Resolution": "24b8a72e5da2c4fab156590e615f09d9e606afe52014c4917a9381de75a19da2"
+    }
+  },
+  "P0516": {
+    "interface": "r20",
+    "claim": "Business0516.allPairs",
+    "required": [
+      "Business0516.samePolicy",
+      "Business0516.allPairs",
+      "Stock39.dynamics"
+    ],
+    "note": "使用实际库存递推，逐历史要求报价在指定区间且目标库存不低于期初库存。直接证明同一个策略两侧可行性相同，目标值相等，无需截断价格或替换策略。",
+    "modules": {
+      "Recovery": "913fd20e19b37b4a5c5a5c62987cfddd17506a465de36582aae30f36d3308a93",
+      "Business": "71ecf80adeeb6ae9bd60770d1ee6a4fc55c66ff208002c3e582ed4e47aca6a3a"
+    }
+  },
+  "P0522": {
+    "interface": "r20",
+    "claim": "Resolution0522.Stockout.stockoutGap",
+    "required": [
+      "Resolution0522.Stockout.stockoutGap",
+      "Business0522.interval",
+      "Business0522.exactCriterion",
+      "Business0522.slack",
+      "Resolution0522.Stockout.regularDemand",
+      "Resolution0522.Stockout.allCurves",
+      "Resolution0522.Stockout.benchmarkOne",
+      "Resolution0522.Stockout.feedback",
+      "Resolution0522.Stockout.expected",
+      "Resolution0522.Stockout.positive",
+      "Resolution0522.Stockout.actual",
+      "Resolution0522.Stockout.upward",
+      "Resolution0522.Stockout.noPairs",
+      "Resolution0522.Stockout.noPairsPoisson",
+      "Resolution0522.Stockout.coverOfClass"
+    ],
+    "note": "采用论文售罄时最后一件按当时售价结算、随后停售的口径。库存和期限均为 1，常规价区间 [1,2]，有货报 1。真实最坏遗憾 exp(−1) 约为 0.367879，提交若能报告这个值，同一策略还可报告 1。若将严格过去和右连续同时逐路径施加在单一成交报价上，本反例不直接适用。",
+    "modules": {
+      "Recovery": "45f4e7f4db8ab0fc1804e7aa10495d1f5c2739e5e0499ec2b64f0391bd5ab9d9",
+      "Business": "fad37fde0e5625b6e93b9e20ef5ba74234487e2c46600a3f048e0141990a09ae",
+      "Resolution": "306bda3d402242325921913d0eecff98aadce924d99cd0a3ac9030297fcb51e6"
+    }
+  }
+}

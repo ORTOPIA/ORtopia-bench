@@ -38,14 +38,18 @@ class InterfaceTests(unittest.TestCase):
         r = live()
         old = deepcopy(r)
         decision = check(r)
-        self.assertEqual(decision["verdict"], "pass")
+        self.assertEqual(decision["verdict"], "fail")
         self.assertEqual(decision["public_graph_verdict"], "fail")
-        self.assertEqual(decision["reason"], "full-recovery-proved")
-        self.assertEqual({k: r[k] for k in old}, old)
+        self.assertEqual(decision["reason"], "equivalence-refuted")
+        self.assertEqual(r["supplemental_evidence"]["reason"], "full-recovery-proved")
+        self.assertFalse(r["supplemental_evidence"]["scoring"])
+        self.assertEqual(r["business_status"], "different")
+        self.assertEqual(r["recovery_proof"], old["recovery_proof"])
         counts = evaluate.batch_report([r], [])
         self.assertEqual(counts["whole_counts"], {"different": 1})
-        self.assertEqual(counts["recovery_counts"], {"public-plan-decoder": 1})
-        self.assertEqual(counts["automatic_counts"], {"pass": 1})
+        self.assertEqual(counts["recovery_counts"], {})
+        self.assertEqual(counts["supplemental_evidence_counts"], {"full-recovery-proved": 1})
+        self.assertEqual(counts["automatic_counts"], {"fail": 1})
 
     def test_stale_or_weaker_proofs_never_pass(self):
         for key, value in (
@@ -58,12 +62,14 @@ class InterfaceTests(unittest.TestCase):
             r["recovery_proof"][key] = value
             with self.subTest(key=key):
                 self.assertEqual(check(r)["public_graph_verdict"], "fail")
-                self.assertEqual(check(r)["verdict"], "undetermined")
+                self.assertEqual(check(r)["verdict"], "fail")
+            self.assertNotEqual(r["supplemental_evidence"]["reason"], "full-recovery-proved")
         for field in ("lean_binding", "recovery_proof", "effective_check"):
             r = live()
             r.pop(field)
             self.assertEqual(check(r)["public_graph_verdict"], "fail")
-            self.assertEqual(check(r)["verdict"], "undetermined")
+            self.assertEqual(check(r)["verdict"], "fail")
+            self.assertNotEqual(r["supplemental_evidence"]["reason"], "full-recovery-proved")
         self.assertEqual(check(live(), b"new")["verdict"], "error")
         for stage in ("valid-syntax", "referee-timeout", "invalid-submission",
                       "evaluator-error", "certificate-audit-error"):
@@ -87,14 +93,16 @@ class InterfaceTests(unittest.TestCase):
                          theorems=["R15.result", "R15.senses32", "R15.observed32",
                                    "R15.compared32", "R15.recovered35"])
             r["semantic_check"] = proof
-            self.assertEqual(check(r)["verdict"], "pass")
+            self.assertEqual(check(r)["verdict"], "fail")
+            self.assertEqual(r["supplemental_evidence"]["reason"], "full-recovery-proved")
             for field, val in [("scope", "domain-restricted"), ("scope", "alternative-reference"),
                                ("scope", "standard-interpretation"), ("scope", "retranslation"),
                                ("log_sha256", {}), ("theorems", proof["theorems"][:-1]),
                                ("recovery_claim", "other"), ("audited", False)]:
                 q = dict(r, semantic_check=dict(proof, **{field: val}))
                 self.assertEqual(check(q)["public_graph_verdict"], "fail")
-                self.assertEqual(check(q)["verdict"], "undetermined")
+                self.assertEqual(check(q)["verdict"], "fail")
+                self.assertNotEqual(q["supplemental_evidence"]["reason"], "full-recovery-proved")
 
     def test_old_receipt_does_not_suppress_check(self):
         with tempfile.TemporaryDirectory() as tmp:

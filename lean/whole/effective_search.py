@@ -108,8 +108,9 @@ def _replay(compiler, work, text, names):
 _SPECIAL = {"P0154", "P0448", "P0475", "P0495", "P0539"}
 
 
-SIGNED_PIN = "88f6ac33a6439ae9692e8e898f6d6935e6e10f22fed0de8c64ddec50baef1614"
-SIGNED_TARGETS = ("SignedColumns.roundTrip", "SignedColumns.value", "SignedColumns.recover")
+SIGNED_PIN = "3439b0cad6e3d1497a9e591bc2a7322f18aaa37d2b1145d45ab15c6c327804fd"
+SIGNED_TARGETS = ("SignedColumns.roundTrip", "SignedColumns.value", "SignedColumns.recover",
+                  "SignedColumns.primalSense", "SignedColumns.rawMismatch")
 
 
 def _signed_recovery(compiler, work, source, names):

@@ -445,7 +445,7 @@ def _one(pid, work, compiler, interface, compiled):
         return {"problem": pid, "stage": "validation", "whole": "invalid-submission", "reason": str(error)}
     receipt = _prove_current(pid, work, compiler, interface, compiled, options)
     if receipt.get("stage") == "lean":
-        from unified import semantic32
+        from unified import business_proofs, semantic32
         if module == "WholeReference" and rules == {"fixed": "WholeReference.model p"}:
             receipt["lean_binding"] = {
                 "compiled_submission_sha256": sha256((work / "Submission.lean").read_bytes()).hexdigest(),
@@ -453,9 +453,11 @@ def _one(pid, work, compiler, interface, compiled):
             }
         if "lean_binding" in receipt:
             counter41.attempt(pid, work, compiler, compiled, receipt)
-        interpreted = semantic32.check_ready(pid, work, compiler, interface)
+        interpreted = semantic32.check_ready(pid, work, compiler, interface, business_receipt=receipt)
         if interpreted is not None:
             receipt["semantic_check"] = interpreted
+        if "business_attempt" not in receipt:
+            business_proofs.attempt(pid, "default", work, compiler, receipt)
     return receipt
 
 

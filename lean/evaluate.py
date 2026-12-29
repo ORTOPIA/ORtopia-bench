@@ -98,10 +98,26 @@ def evaluate_one(pid, source, lean, validate_only, interface="default"):
 
 
 def batch_report(receipts, missing, interface="default"):
+    from unified.automatic import EDITION
+    from unified.business import EDITION as business_edition
     errors = [r["problem"] for r in receipts if r["stage"] in ERROR_STAGES
               or r.get("automatic_check", {}).get("verdict") == "error"]
     return {
         "interface": interface,
+        "scoring_edition": EDITION,
+        "scoring_criterion": "PlanGraph.Strict.AllFeasible",
+        "business_criterion": "BusinessDecision.Effective",
+        "business_edition": business_edition,
+        "primary_counts": "business_counts",
+        "business_counts": dict(Counter(
+            r.get("business_check", r.get("automatic_check", {})).get("verdict", "not-run")
+            for r in receipts
+        )),
+        "supplemental_evidence_counts": dict(Counter(
+            r["supplemental_evidence"]["reason"] for r in receipts
+            if r.get("supplemental_evidence") and r["supplemental_evidence"]["reason"]
+            != r.get("automatic_check", {}).get("reason")
+        )),
         "interface_counts": dict(Counter(r["interface"] for r in receipts)),
         "criterion": {
             "default": "lean-plan-1",
@@ -140,7 +156,7 @@ def batch_report(receipts, missing, interface="default"):
             if r.get("automatic_check", {}).get("scoped_match")
         )),
         "whole_counts": dict(Counter(r["whole"] for r in receipts)),
-        "business_counts": dict(Counter(r.get("business_status", "not-graded") for r in receipts)),
+        "business_status_counts": dict(Counter(r.get("business_status", "not-graded") for r in receipts)),
         "contract_counts": dict(Counter(r.get("contract_status", "not-graded") for r in receipts)),
         "manuscript_counts": dict(Counter(r.get("manuscript_status", "not-graded") for r in receipts)),
         "stage_counts": dict(Counter(r["stage"] for r in receipts)),
@@ -169,10 +185,9 @@ def write_receipt(path, result):
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="automatic_check.verdict checks the submitted model, including proved recoveries "
-               "and same-input counterexamples. A graph mismatch alone remains undetermined. "
-               "public_graph_verdict keeps the direct comparison. "
-               "A scoped_match alone does not pass. See auto_check.py --help for incoming files.",
+        epilog="Only a proof covering every feasible public plan paired with its exact value "
+               "on all reference inputs can pass. Counterexamples include nonoptimal pairs. "
+               "Supplemental interpretations do not override this verdict.",
     )
     parser.add_argument("problem", nargs="?", help="Problem ID, e.g. P0450")
     parser.add_argument("model", nargs="?", type=Path, help="UTF-8 JSON model")
@@ -334,7 +349,7 @@ def main():
         parser.error("--jobs must be positive")
     if not catalogue and args.problem not in folders:
         parser.error(
-            "Expected a registered whole-model problem ID. See --list for supported problem IDs."
+            "Expected a registered whole-model problem ID. See --list or lean/README.md for coverage."
         )
     if args.example or args.export_examples:
         from unified import structured20

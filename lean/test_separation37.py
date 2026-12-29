@@ -21,7 +21,7 @@ class SeparationTests(TestCase):
             with self.subTest(pid=pid):
                 r = example(pid)
                 check = r["semantic_check"]
-                self.assertEqual(outcome(r)["verdict"], "undetermined")
+                self.assertEqual(outcome(r)["verdict"], "fail")
                 src, names = sep.gate(pid)
                 self.assertIn("separates (WholeReference.model p) (_root_.submitted p)", src)
                 self.assertIn("Separation37.identitySafe", names)
@@ -37,11 +37,11 @@ class SeparationTests(TestCase):
                 for key in list(check["separation_proof"]):
                     alt = deepcopy(r)
                     del alt["semantic_check"]["separation_proof"][key]
-                    self.assertEqual(outcome(alt)["reason"], "restricted-proof-only", key)
+                    self.assertEqual(outcome(alt)["diagnostic"]["reason"], "restricted-proof-only", key)
                 for key in ("reference_sha256", "compiled_submission_sha256"):
                     alt = deepcopy(r)
                     alt["semantic_check"][key] = alt["lean_binding"][key] = "b" * 64
-                    self.assertEqual(outcome(alt)["reason"], "restricted-proof-only")
+                    self.assertEqual(outcome(alt)["diagnostic"]["reason"], "restricted-proof-only")
                 self.assertEqual(outcome(dict(r, whole="equivalent", strict_result="correct"))["verdict"], "pass")
 
     def test_failed_or_incomplete_proof_does_not_decide(self):
@@ -61,7 +61,7 @@ class SeparationTests(TestCase):
             with patch.object(basis.rows, "run_lean") as run:
                 self.assertIsNone(sep.prove(pid, None, None, check))
                 run.assert_not_called()
-        self.assertEqual(outcome(r)["reason"], "restricted-proof-only")
+        self.assertEqual(outcome(r)["diagnostic"]["reason"], "restricted-proof-only")
 
     def test_signed_transfer_requires_fresh_full_proof(self):
         src = sep.signed_source()

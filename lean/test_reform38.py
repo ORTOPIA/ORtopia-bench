@@ -16,7 +16,8 @@ def audit(names):
 
 
 def verdict(receipt):
-    return automatic.attach(dict(receipt), receipt["problem"], b"current")["automatic_check"]
+    result = automatic.attach(dict(receipt), receipt["problem"], b"current")
+    return dict(result["automatic_check"], diagnostic=result["supplemental_evidence"])
 
 
 class ReformulationTests(TestCase):
@@ -62,16 +63,18 @@ class ReformulationTests(TestCase):
                 else:
                     fixed.update(theorems=list(required), proof=pid + ".lean")
                 self.assertEqual(verdict(r)["public_graph_verdict"], "fail")
-                self.assertEqual(verdict(r)["verdict"], "undetermined")
+                self.assertEqual(verdict(r)["verdict"], "fail")
                 fixed["reformulation_proof"] = proof
                 result = verdict(r)
-                self.assertEqual(result["reason"], "valid-reformulation-proved")
+                self.assertEqual(result["diagnostic"]["reason"], "valid-reformulation-proved")
+                self.assertEqual(result["verdict"], "fail")
+                self.assertFalse(result["diagnostic"]["scoring"])
                 self.assertEqual(result["public_graph_verdict"], "fail")
                 self.assertFalse(result["certifies_manuscript"])
                 for key in proof:
                     changed = deepcopy(r)
                     del changed["effective_check"]["fixed"]["reformulation_proof"][key]
-                    self.assertNotEqual(verdict(changed)["verdict"], "pass", key)
+                    self.assertNotEqual(verdict(changed)["diagnostic"]["reason"], "valid-reformulation-proved", key)
                 for key in binding:
                     changed = deepcopy(r)
                     changed["lean_binding"][key] = "4" * 64

@@ -412,7 +412,7 @@ def _check(pid, work, compiler, root):
     return check
 
 
-def check_ready(pid, work, compiler, interface):
+def check_ready(pid, work, compiler, interface, *, business_receipt=None):
     """Return supplementary evidence only. Continue the raw search separately."""
     if pid not in _SCOPE or proof_limits.expired():
         return None
@@ -424,7 +424,12 @@ def check_ready(pid, work, compiler, interface):
     phase = proof_limits.current_phase()
     try:
         with proof_limits.attempt_window(720), tempfile.TemporaryDirectory(prefix="ortopia-semantic-") as tmp:
-            return _check(pid, Path(work), compiler, Path(tmp))
+            result = _check(pid, Path(work), compiler, Path(tmp))
+            if business_receipt is not None and result is not None:
+                from . import business_proofs
+                business_proofs.attempt(pid, "default", work, compiler, business_receipt,
+                                        root=Path(tmp), reuse=result)
+            return result
     except (OSError, RuntimeError, KeyError, ValueError, subprocess.TimeoutExpired):
         return None
     finally:

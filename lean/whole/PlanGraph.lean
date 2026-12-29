@@ -78,6 +78,36 @@ theorem obligations_iff_equivalent : Obligations a b ↔ Equivalent a b := by
   · intro d hd y hy
     exact (h.2 d hd (b.observe d y) (b.value d y)).mpr ⟨y, hy, rfl, rfl⟩
 
+namespace Strict
+
+/-- The two witnesses must match the *same* public decision and exact value.
+The decision map is the one already compiled into the model. Neither the
+reference domain nor a submitted output is repaired by the scorer. -/
+def AllFeasible (gold submission : Model I P V) : Prop :=
+  gold.sense = submission.sense ∧
+  TransfersOn gold.accepts gold submission ∧
+  TransfersOn gold.accepts submission gold
+
+/-- Existing proofs of the joint graph are reusable without reinterpreting
+any input, observation, or value. This includes every nonoptimal witness. -/
+theorem allFeasible_iff : AllFeasible a b ↔ Equivalent a b := by
+  constructor
+  · exact fun h => equivalentOfTransfers h.1 h.2.1 h.2.2
+  · intro h
+    have o := obligations_iff_equivalent.mpr h
+    exact ⟨o.sense, o.forward, o.backward⟩
+
+theorem refuted_iff : (¬ AllFeasible a b) ↔ (¬ Equivalent a b) :=
+  not_congr allFeasible_iff
+
+/-- A single missing pair in either direction is decisive, even when the
+two models share all optimal decisions and the same objective range. -/
+theorem missingPair (d : I) (hd : a.accepts d) (p : P) (v : V)
+    (bad : ¬ (Reachable a d p v ↔ Reachable b d p v)) : ¬ AllFeasible a b :=
+  fun h => bad ((allFeasible_iff.mp h).2 d hd p v)
+
+end Strict
+
 theorem equivalentSelf (m : Model I P V) : Equivalent m m :=
   ⟨rfl, fun _ _ _ _ => Iff.rfl⟩
 

@@ -2,7 +2,7 @@
 
 The inbox may contain files directly or one subdirectory per submitter/run.
 Only place completed files here (rename a temporary file to Pxxxx.json).
-Keep output private. The recovery-aware checker uses its own receipt directory.
+Keep output private. The strict all-pairs checker uses its own receipt directory.
 No network listener or source-language submissions are enabled.
 """
 
@@ -19,10 +19,9 @@ import sys
 import time
 
 import evaluate
+from unified.business import EDITION
 
 MAX_BYTES = 128000
-# A receipt from the coordinate-only checker must never suppress a fresh proof.
-EDITION = "reference-math-6"
 MODEL = re.compile(r"P[0-9]{4}\.json")
 
 
@@ -94,7 +93,7 @@ def _grade(job, interface, lean):
         receipt["submission_sha256"] = digest
     receipt["inbox_path"] = relative.as_posix()
     receipt["edition"] = EDITION
-    verdict = receipt["automatic_check"]["verdict"]
+    verdict = receipt.get("business_check", receipt["automatic_check"])["verdict"]
     dest.parent.mkdir(parents=True, exist_ok=True)
     evaluate.write_receipt(dest, receipt)
     return verdict

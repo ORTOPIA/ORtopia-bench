@@ -53,15 +53,17 @@ class DecisionTests(unittest.TestCase):
             r = deepcopy(self.receipt)
             r["effective_check"]["fixed"]["semantic39"][key] = bad
             with self.subTest(key=key):
-                self.assertEqual(self.decision(r)["verdict"], "undetermined")
+                self.assertEqual(self.decision(r)["verdict"], "fail")
+                self.assertNotIn("semantic_evidence", r["supplemental_evidence"])
         for key in ("lean_binding", "effective_check"):
             r = deepcopy(self.receipt)
             r.pop(key)
-            self.assertEqual(self.decision(r)["reason"], "public-graph-only")
+            self.assertEqual(self.decision(r)["reason"], "equivalence-refuted")
             self.assertEqual(self.decision(r)["public_graph_verdict"], "fail")
         r = dict(self.receipt, variants={"A": "different", "B": "different"})
-        self.assertEqual(self.decision(r)["verdict"], "undetermined")
-        self.assertEqual(evaluate.batch_report([r], [])["graph_only_undetermined"], 1)
+        self.assertEqual(self.decision(r)["verdict"], "fail")
+        self.assertNotIn("semantic_evidence", r["supplemental_evidence"])
+        self.assertEqual(evaluate.batch_report([r], [])["graph_only_undetermined"], 0)
 
     def test_no_audit_no_verdict(self):
         for log in ("", self.log*2, self.log.splitlines()[0],
