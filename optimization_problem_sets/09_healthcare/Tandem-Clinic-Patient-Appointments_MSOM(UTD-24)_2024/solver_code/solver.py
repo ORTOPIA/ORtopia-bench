@@ -40,6 +40,8 @@ def solve(data):
             cost = 0
             for ki, k in enumerate(patients):
                 gw = sum(s[k][n]-r[k][n] for n in stations)
+                for n in stations:
+                    max_error = max(max_error, abs(s[k][n]-max(r[k][n], v[k][n])))
                 gl = sum(r[k][n]-s[k][stations[ni-1]]-delta[k][stations[ni-1]]
                          for ni,n in enumerate(stations) if ni)
                 cost += p["C_W_k"][k]*gw+p["C_L_k"][k]*gl
@@ -48,6 +50,8 @@ def solve(data):
                     expected_v = a[k][n] if ki == 0 else max(a[k][n], s[patients[ki-1]][n]+delta[patients[ki-1]][n])
                     max_error = max(max_error, abs(r[k][n]-expected_r), abs(v[k][n]-expected_v))
             for n in stations:
+                expected_f = max(p["T_n"][n], s[patients[-1]][n]+delta[patients[-1]][n])
+                max_error = max(max_error, abs(f[n]-expected_f))
                 gi = sum(s[k][n]-v[k][n] for k in patients)
                 gr = sum(v[k][n]-s[patients[ki-1]][n]-delta[patients[ki-1]][n]
                          for ki,k in enumerate(patients) if ki)

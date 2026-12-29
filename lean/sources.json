@@ -1,7 +1,7 @@
 {
   "P0001": {
     "folder": "optimization_problem_sets/09_healthcare/Tandem-Clinic-Patient-Appointments_MSOM(UTD-24)_2024",
-    "model_sha256": "0d358b1e080cdd929d1087e5aaa4b4d6a6bf470e0a83b33ba3c683625ceb0fa1"
+    "model_sha256": "e7efaab912810102ce5dadf63b3a17844082157a21a7aff77ff68a4b7bb854e4"
   },
   "P0004": {
     "folder": "optimization_problem_sets/01a_freight_delivery/Crowdsourced-Last-Mile-Delivery_MSOM(UTD-24)_2022",
@@ -449,7 +449,7 @@
   },
   "P0210": {
     "folder": "optimization_problem_sets/07_energy_infrastructure/Power-Dispatch-With-Outage-Recourse_OR(UTD-24)_2023",
-    "model_sha256": "7677d9c9bfde87eb4a8ed3d41d3762f6b31f8200ea3f91fd2a0639a38e19d4db"
+    "model_sha256": "06c8740b0fa6c758b596783d95e895a182353144e6df0d8d890edd7d4fd4186f"
   },
   "P0213": {
     "folder": "optimization_problem_sets/07_energy_infrastructure/Gas-Network-Flow-Planning_IJOC(UTD-24)_2018",

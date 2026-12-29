@@ -4,58 +4,6 @@ The goal contains the actual submission and the pinned reference. Nothing
 here can certify a result without type checking both and replaying the proof.
 """
 
-_P0001 = (r"""
-open scoped BigOperators
-open WholeReference
-namespace Clinic
-private def peak {n : Nat} (f : Fin n → Nat) : Nat :=
-  Classical.epsilon (fun m : Nat => (∃ i, m = f i) ∧ ∀ i, f i ≤ m)
-theorem peakReal {n : Nat} (f : Fin n → Nat) (hn : 0 < n) :
-    sSup (Set.range (fun i => (f i : ℝ))) = (peak f : ℝ) := by
-  obtain ⟨i, _, hi⟩ := Finset.exists_max_image Finset.univ f ⟨⟨0,hn⟩, Finset.mem_univ _⟩
-  have h : (∃ j, peak f = f j) ∧ ∀ j, f j ≤ peak f := by
-    exact Classical.epsilon_spec (p := fun m : Nat => (∃ j, m = f j) ∧ ∀ j, f j ≤ m)
-        ⟨f i, ⟨i,rfl⟩, fun j => hi j (Finset.mem_univ j)⟩
-  have hmax : IsGreatest (Set.range (fun j => (f j : ℝ))) (↑(peak f)) := by
-    obtain ⟨j,hj⟩ := h.1
-    refine ⟨⟨j,by simp [hj]⟩, ?_⟩
-    rintro _ ⟨k,rfl⟩
-    exact Nat.cast_le.mpr (h.2 k)
-  exact hmax.csSup_eq
-
-theorem big {p : Parameter} (d : Input p) (hn : 0 < p.scenarios) :
-    max (1 : ℝ) (sSup (Set.range (fun i => (d.normal i : ℝ))) +
-      sSup (Set.range (fun s => ∑ k, ∑ n, (d.duration s k n : ℝ)))) =
-      ((max 1 (peak d.normal + peak (fun s => ∑ k, ∑ n, d.duration s k n)) : Nat) : ℝ) := by
-  rw [peakReal d.normal (Nat.succ_pos _)]
-  simp only [← Nat.cast_sum]
-  rw [peakReal (fun s => ∑ k, ∑ n, d.duration s k n) hn]
-  simp only [Nat.cast_max, Nat.cast_one, Nat.cast_add]
-
-theorem cast (b : Bool) :
-    ((↑(if b = true then 1 else 0 : ℕ)) : ℝ) = (if b then 1 else 0) := by
-  cases b <;> simp
-end Clinic
-""", r"""  | ortopia_try 2800000 =>
-    apply Pilot.Finding.equivalent
-    intro p
-    apply PlanGraph.equivalentOfTransfers
-    · rfl
-    · intro d hd x hx
-      refine ⟨x, ?_, rfl, ?_⟩
-      · simp only [submitted, ge_iff_le, Clinic.cast, Clinic.big d hd.1]
-        ortopia_from hx
-      · change _ * _ = _ / _
-        rw [one_div, mul_comm, div_eq_mul_inv]
-    · intro d hd x hx
-      refine ⟨x, ?_, rfl, ?_⟩
-      · simp only [submitted, ge_iff_le, Clinic.cast, Clinic.big d hd.1] at hx
-        ortopia_from hx
-      · symm
-        change _ * _ = _ / _
-        rw [one_div, mul_comm, div_eq_mul_inv]
-""")
-
 _P0009 = (r"""
 namespace RootCost
 open WholeReference
@@ -377,7 +325,6 @@ end DispatchCurve
 """)
 
 _PROOFS = {
-    "P0001": _P0001,
     "P0009": _P0009,
     "P0010": _P0010,
     "P0035": _P0035,
@@ -390,4 +337,3 @@ _PROOFS = {
 def alternatives(pid):
     helpers, tactic = _PROOFS.get(pid, ("", ""))
     return (), helpers, tactic
-

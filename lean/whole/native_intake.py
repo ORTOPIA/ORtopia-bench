@@ -70,10 +70,6 @@ def reference_sense(pid, folder):
 
 def lower(pid, original):
     schema = ROLES[pid]
-    if pid == "P0210":
-        from .native_dispatch import to_scalar
-
-        return to_scalar(original, schema)
     doc = deepcopy(original)
     axes = doc["axes"]
 

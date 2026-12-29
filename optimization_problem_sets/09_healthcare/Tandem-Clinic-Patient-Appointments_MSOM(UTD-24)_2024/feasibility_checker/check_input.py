@@ -365,6 +365,11 @@ def route_check(pid, route, tier, instance, solution, scratch, info, packet, arr
     if alignment and tier not in ("small", "medium") and (tier == "real" or route == "replay"):
         from field_alignment import AlignmentError
         raise AlignmentError("This route does not support named model variables.")
+    if isinstance(packet.get("decisions"), dict) and "appointments" in packet["decisions"] and not array_hash:
+        from clinic_replay import check_arrays
+        if "npz_base64" in packet or "decision_values" in packet:
+            return invalid("Supply one appointment representation")
+        return check_arrays(info, packet["decisions"])
     if tier == "real":
         try:
             import empirical
@@ -614,4 +619,3 @@ def main(root, pid, cases, registered, route):
     if args.inspect_input and result.get("category")=="input_checked":
         return 0
     return 2 if result["passed"] is None else int(not result["passed"])
-

@@ -201,19 +201,6 @@ PROFILES = {
         ),
         "后期某中心组取消吞吐限制时，原题允许安装或不安装，两个方案记录的剩余额度均为零。提交要求剩余额度等于额度减已安装数，在同一固定额度下最多只能保留其中一个方案。",
     ),
-    "P0001": (
-        "clinic",
-        "NativeClinic",
-        (
-            "wholeCertificate",
-            "exactMargin",
-            "neighborSum",
-            "padding",
-            "branches",
-            "ordered",
-        ),
-        "所有诊疗情景下，提交的时间界由最大班时和最长总服务时长唯一确定。已证明相邻与全体预约次序、两种分支和等待费用双向对应。",
-    ),
     "P0049": (
         "hardware",
         "NativeHardware",

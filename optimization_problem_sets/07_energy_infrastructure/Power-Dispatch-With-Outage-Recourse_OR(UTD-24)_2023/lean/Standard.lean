@@ -1,24 +1,17 @@
 import Contract
 
--- P0210
--- Source: L33
--- Scope: First contingency balance with failed generator one fixed at zero, remaining generation and nonnegative unmet demand measured in quarters of system demand. Residual generator capacity is 1/4.
-
 namespace Standard
-
+-- P0210, mathematical_model.tex L14-L22. All other units are unchanged.
 abbrev Input := Contract.Input
 
 def domain (x : Input) : Prop :=
-  x.secondQuarterUnits ≤ 4 ∧ x.thirdQuarterUnits ≤ 1
+  x.baseResponder ≤ x.capacity ∧ x.postResponder ≤ x.capacity
 
 def row (x : Input) : Prop :=
-  x.secondQuarterUnits + x.thirdQuarterUnits + x.shedQuarterUnits = 4
+  x.postResponder + x.shortage = x.baseResponder + x.failedOutput
 
-def pass : Input :=
-  { secondQuarterUnits := 2, thirdQuarterUnits := 1, shedQuarterUnits := 1 }
-
-def fail : Input :=
-  { secondQuarterUnits := 2, thirdQuarterUnits := 1, shedQuarterUnits := 0 }
+def pass : Input := ⟨4, 2, 5, 5, 1⟩
+def fail : Input := ⟨4, 2, 5, 5, 0⟩
 
 theorem accepts_example : domain pass ∧ row pass := by
   unfold domain row pass

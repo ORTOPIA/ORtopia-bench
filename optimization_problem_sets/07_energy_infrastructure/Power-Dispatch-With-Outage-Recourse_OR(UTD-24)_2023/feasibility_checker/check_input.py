@@ -366,38 +366,14 @@ def unpack(pid, packet, instance, solution, scratch, array_hash):
 
 def route_check(pid, route, tier, instance, solution, scratch, info, packet, array_hash, *, alignment=None):
     alignment = alignment or {}
-    if alignment and tier not in ("small", "medium") and (tier == "real" or route == "replay"):
-        from field_alignment import AlignmentError
-        raise AlignmentError("This route does not support named model variables.")
-    if tier == "real":
-        try:
-            import empirical
-        except ModuleNotFoundError as exc:
-            if exc.name != "empirical":
-                raise
-            return incomplete("This empirical model requires its own decision verifier. No verdict for this submission.")
-        return empirical.check(pid, instance, solution, scratch)
-    if pid >= "P0524":
-        native = (route == "native" or tier in ("small","medium") or
-                  info.get("model_id") == "Example-2-fixed-uniform" or
-                  ("dimension" in info and "modes" in info and pid == "P0542") or
-                  info.get("domain") == "continuous_rectangle")
-        if not tier and pid in ("P0527","P0532","P0542") and set(packet) in ({"decisions"},{"npz_base64"}):
-            native=False
-        if native:
-            import native_entry
-            return native_entry.check(pid, instance, solution, scratch)
-    if tier in ("small","medium") and (Path(__file__).with_name("classic.py")).exists():
+    from outage_grid import outage_check
+    if tier in ("small", "medium") and ("variables" in packet or "decision_values" in packet or "primal_values" in packet or alignment.get("name_map")):
         import classic
         return classic.check(pid, instance, solution, scratch, **alignment)
-    if route == "replay":
-        if tier in ("small","medium"):
-            return incomplete("Historical JSON model requires a native checker")
-        import replay
-        solution = unpack(pid, packet, instance, solution, scratch, array_hash)
-        return replay.check(pid, instance, solution, scratch)
-    import cli_entry
-    return cli_entry.check(pid, instance, solution, scratch, **alignment)
+    if alignment.get("name_map"):
+        from field_alignment import AlignmentError
+        raise AlignmentError("Named variables are supported only for legacy small/medium submissions.")
+    return outage_check(info, packet)
 
 
 def check(args, pid, cases, registered, route, instance, solution, scratch, state):
@@ -618,4 +594,3 @@ def main(root, pid, cases, registered, route):
     if args.inspect_input and result.get("category")=="input_checked":
         return 0
     return 2 if result["passed"] is None else int(not result["passed"])
-

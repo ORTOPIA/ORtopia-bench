@@ -15,8 +15,8 @@ abbrev K (p : Parameter) := Fin (p.followingPatients + 1)
 abbrev N (p : Parameter) := Fin (p.followingStations + 1)
 abbrev S (p : Parameter) := Fin p.scenarios
 structure Input (p : Parameter) where
-  duration : S p → K p → N p → Nat
-  normal : N p → Nat
+  duration : S p → K p → N p → ℝ
+  normal : N p → ℝ
   waitRate : K p → ℝ
   leisureRate : K p → ℝ
   idleRate : N p → ℝ
@@ -24,54 +24,56 @@ structure Input (p : Parameter) where
   overtimeRate : N p → ℝ
 structure Plan (p : Parameter) where
   appointment : K p → N p → ℝ
-  ready : S p → K p → N p → ℝ
-  available : S p → K p → N p → ℝ
-  start : S p → K p → N p → ℝ
-  finish : S p → N p → ℝ
-  patientBranch : S p → K p → Fin p.followingStations → Bool
-  doctorBranch : S p → Fin p.followingPatients → N p → Bool
-  wait : S p → K p → ℝ
-  leisure : S p → K p → ℝ
-  idle : S p → N p → ℝ
-  usable : S p → N p → ℝ
-  overtime : S p → N p → ℝ
 abbrev Value (_ : Parameter) := ℝ
-private def maxVal {n : Nat} (f : Fin n → Nat) : Nat :=
-  Classical.epsilon (fun m : Nat => (∃ i, m = f i) ∧ ∀ i, f i ≤ m)
-private def bigM {p : Parameter} (d : Input p) : ℝ :=
-  (max 1 (maxVal d.normal + maxVal (fun s => ∑ k, ∑ n, d.duration s k n)) : Nat)
-private def branch (u a b m : ℝ) (choice : Bool) : Prop :=
-  let z : ℝ := if choice then 1 else 0
-  a ≤ u ∧ b ≤ u ∧ u ≤ a + m*(1-z) ∧ u ≤ b + m*z
-private def completed {p : Parameter} (d : Input p) (x : Plan p) (s : S p) (k : K p) (n : N p) : ℝ :=
-  x.start s k n + d.duration s k n
+
+variable {p : Parameter}
+private def prev {n : Nat} (i : Fin (n + 1)) : Fin (n + 1) :=
+  ⟨i.val - 1, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩
+
+/-- Each step visits a predecessor with one smaller index sum. At the first
+patient and first station there is no predecessor. -/
+def startAt (d : Input p) (x : Plan p) (s : S p) (k : K p) (n : N p) : ℝ :=
+  let a := x.appointment k n
+  let r := if n.val = 0 then a else
+    max a (startAt d x s k (prev n) + d.duration s k (prev n))
+  let v := if k.val = 0 then a else
+    max a (startAt d x s (prev k) n + d.duration s (prev k) n)
+  max r v
+termination_by k.val + n.val
+decreasing_by
+  all_goals
+    simp_wf
+    simp [prev, Fin.lt_def]
+    omega
+
+def completed (d : Input p) (x : Plan p) (s : S p) (k : K p) (n : N p) :=
+  startAt d x s k n + d.duration s k n
+
+def scenarioCost (d : Input p) (x : Plan p) (s : S p) : ℝ :=
+  let c := completed d x s
+  let visits := ∑ k, ∑ n,
+    let a := x.appointment k n
+    let t := startAt d x s k n
+    let incoming := if n.val = 0 then a else c k (prev n)
+    let free := if k.val = 0 then a else c (prev k) n
+    let r := max a incoming
+    let v := max a free
+    (d.waitRate k * (t - r) + d.leisureRate k * (r - incoming) +
+      d.idleRate n * (t - v) + d.usableRate n * (v - free))
+  visits + ∑ n, d.overtimeRate n * (max (d.normal n) (c (Fin.last _) n) - d.normal n)
 
 def model (p : Parameter) : ModelJudge.Model (Input p) (Plan p) (Value p) where
   Raw := fun _ => Plan p
   accepts := fun d => 0 < p.scenarios ∧
+    (∀ s k n, 0 ≤ d.duration s k n) ∧ (∀ n, 0 ≤ d.normal n) ∧
     (∀ k, 0 ≤ d.leisureRate k ∧ d.leisureRate k ≤ d.waitRate k) ∧
     (∀ n, 0 ≤ d.usableRate n ∧ d.usableRate n ≤ d.idleRate n ∧ 0 ≤ d.overtimeRate n)
   feasible := fun d x =>
     x.appointment 0 0 = 0 ∧ (∀ k n, 0 ≤ x.appointment k n ∧ x.appointment k n ≤ d.normal n) ∧
     (∀ (i : Fin p.followingPatients) n, x.appointment i.castSucc n ≤ x.appointment i.succ n) ∧
-    (∀ k (j : Fin p.followingStations), x.appointment k j.castSucc ≤ x.appointment k j.succ) ∧
-    (∀ s k n, x.ready s k n ≤ x.start s k n ∧ x.available s k n ≤ x.start s k n ∧
-      0 ≤ x.start s k n ∧ 0 ≤ x.ready s k n ∧ 0 ≤ x.available s k n) ∧
-    (∀ s k, x.ready s k 0 = x.appointment k 0) ∧ (∀ s n, x.available s 0 n = x.appointment 0 n) ∧
-    (∀ s k (j : Fin p.followingStations), branch (x.ready s k j.succ) (x.appointment k j.succ)
-      (completed d x s k j.castSucc) (bigM d) (x.patientBranch s k j)) ∧
-    (∀ s (i : Fin p.followingPatients) n, branch (x.available s i.succ n) (x.appointment i.succ n)
-      (completed d x s i.castSucc n) (bigM d) (x.doctorBranch s i n)) ∧
-    (∀ s n, (d.normal n : ℝ) ≤ x.finish s n ∧ completed d x s (Fin.last _) n ≤ x.finish s n ∧ 0 ≤ x.finish s n) ∧
-    (∀ s k, x.wait s k = (∑ n, (x.start s k n - x.ready s k n)) ∧
-      x.leisure s k = (∑ j : Fin p.followingStations, (x.ready s k j.succ - completed d x s k j.castSucc)) ∧
-      0 ≤ x.wait s k ∧ 0 ≤ x.leisure s k) ∧
-    (∀ s n, x.idle s n = (∑ k, (x.start s k n - x.available s k n)) ∧
-      x.usable s n = (∑ i : Fin p.followingPatients, (x.available s i.succ n - completed d x s i.castSucc n)) ∧
-      x.overtime s n = x.finish s n - d.normal n ∧ 0 ≤ x.idle s n ∧ 0 ≤ x.usable s n ∧ 0 ≤ x.overtime s n)
+    (∀ k (j : Fin p.followingStations), x.appointment k j.castSucc ≤ x.appointment k j.succ)
   observe := fun _ x => x
-  value := fun d x => (∑ s, ((∑ k, (d.waitRate k*x.wait s k + d.leisureRate k*x.leisure s k)) +
-    ∑ n, (d.idleRate n*x.idle s n + d.usableRate n*x.usable s n + d.overtimeRate n*x.overtime s n))) / p.scenarios
+  value := fun d x => (∑ s, scenarioCost d x s) / p.scenarios
   sense := .min
 end
 end WholeReference

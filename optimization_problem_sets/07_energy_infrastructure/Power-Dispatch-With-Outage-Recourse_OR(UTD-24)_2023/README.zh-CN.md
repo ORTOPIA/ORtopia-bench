@@ -1,4 +1,4 @@
-# 统筹三台发电机的正常运行与一次故障响应
+# 单母线发电调度与单机故障响应
 
 [English](README.md) · **简体中文**
 
@@ -6,30 +6,45 @@
 
 **论文原名：** A Surrogate-Based Asynchronous Decomposition Technique for Realistic Security-Constrained Optimal Power Flow Problems
 
-<!-- scenario-figure:start -->
-## 场景图
+<!-- benchmark:scenario-summary:start -->
+调度员在一个时段内安排一组发电机的正常出力，并为给定清单中的每种单机停运分别制定响应方案。所有机组接入同一母线。每种故障只使清单中相应的一台机组停运。清单非空、无重复，各种故障等权。另有一台指定响应机组，不在停运清单内。
 
-![问题场景示意图](assets/scene_zh.png)
-<!-- scenario-figure:end -->
+给定非负需求和各机组的非负容量。所有工况下出力均为连续量，介于零和各自容量之间。正常运行时，总出力必须等于需求。故障时，停运机组出力归零，响应机组在正常出力基础上加一个可正可负的连续调整量，其余机组出力不变。每种故障下，总出力加上该工况非负的连续缺供量必须等于同一需求。调整量和缺供量没有独立的额外上限。
+
+各机组正常发电费用为该机组出力的平方乘二次系数，加出力乘线性系数。故障缺供费用以同样方式使用给定的公共缺供系数。二次系数均为正，线性系数均非负。按原系数直接计费。故障出力和调整量不另收费。请选择正常出力和各故障的调整量及缺供量，使正常发电总费用加上各故障缺供费用的算术平均值最低。
+<!-- benchmark:scenario-summary:end -->
+
+[题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [提交模板](solution_template.json) · [检查器](solver_code/check_feasibility.py)
+
+## 实例与提交
+
+| 档位 | 实例 | 机组数 | 故障数 | 需求 |
+|---|---|---:|---:|---:|
+| 小 | I001 | 3 | 1 | 2.1956 |
+| 中 | I001 | 10,000 | 2 | 207.39759254455566 |
+| 大 | H002 | 50,000 | 2,048 | 39,888.5625 |
+| 实证 | P0210-ERCO-20250617-PEAK | 1,865 | 526 | 75,920 MW |
+
+按机组顺序提交 `base`，按 `outages` 的输入顺序提交 `delta` 和 `shortage`。下标从零开始。
+
+实证档使用 [EIA-860M 机组清单](https://www.eia.gov/electricity/data/eia860m/archive/xls/june_generator2025.xlsx) 和 [EIA-930 逐小时负荷](https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jan_Jun.csv)。取 2025 年 6 月 ERCO 在运、夏季净容量为正的非电池机组，以及 6 月 17 日当日峰值负荷。以夏季净容量为出力上限，选最大天然气燃气轮机响应，其余容量不小于 100 MW 的机组逐台停运。费用曲线、可用容量假设、响应和故障清单是评测设定。
+
+[生成器](generator.py)默认大档种子为 189303402。实证档重建需要将上述工作簿和压缩为 gzip 的负荷 CSV 分别命名为 `eia-june-2025-generator-inventory.xlsx` 与 `eia930-2025h1.csv.gz`，通过 `--source` 指定目录。求解器依赖 NumPy 和 Gurobi。
+
+四档共用一个独立的求解脚本。也可将其作为 `tools/evaluate_solution.py --solver` 的参数使用。
+
+```bash
+python solver_code/solver.py --instance data_instances/large/H002/instance.json --output answer.json
+python solver_code/check_feasibility.py --scale large --strict --solution answer.json
+```
 
 <!-- benchmark:compiled-math:start -->
 ## 数学模型
 
-以下为中文 LaTeX 编译后的完整模型。点击页面可放大查看。
+[LaTeX](mathematical_model_CN.tex)
 
-[查看中文 LaTeX 源文件](mathematical_model_CN.tex)
-
-![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
-
-![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
-
+![P0210 数学模型](assets/mathematical_model_zh/page-01.svg)
 <!-- benchmark:compiled-math:end -->
-
-<!-- benchmark:scenario-summary:start -->
-## 场景概述
-
-电力调度人员为三台发电机统筹正常运行和一次指定故障下的出力。正常状态必须完整满足需求；故障发生后，第一台停机，第二台维持原出力，第三台可在容量范围内调整，仍不足的部分作为缺供。正常出力安排因而决定故障时能够获得多少供电支持。调度需要在正常发电费用与故障缺供代价之间权衡，兼顾平时的经济性和这次故障下的供电表现，使总费用最低。
-<!-- benchmark:scenario-summary:end -->
 
 <!-- benchmark:paper-citation:start -->
 ## 论文引用
@@ -54,24 +69,3 @@ Petra, Cosmin G.; Aravena, Ignacio. (2023). A Surrogate-Based Asynchronous Decom
 
 来源：[DOI / 出版页](https://doi.org/10.1287/opre.2022.0229) · [Crossref DOI 元数据](https://api.crossref.org/works/10.1287/opre.2022.0229)
 <!-- benchmark:paper-citation:end -->
-
-| 文件或目录 | 内容 |
-| --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
-| [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
-| [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
-| [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
-| [solver_code](solver_code) | 求解器及可行性检查 |
-
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
-
-
-<!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
-<!-- benchmark:standard-submission:end -->
-
-## 大实例的决策与验解
-
-全部机组在一条母线上共同满足同一负荷。大实例改变可调度机组数，并列出两台较大机组各自单独退出的事故。所有机组的正常出力具有双向调节余量，事故发生后指定备用机组可补足缺口。生成器用 Gurobi 求解完整二次模型。`outage_dispatch` 提交正常出力 `base`，以及按输入事故顺序给出的 `delta` 和 `shortage`。

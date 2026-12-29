@@ -309,8 +309,8 @@ class NativeASTTests(unittest.TestCase):
     def test_witness_budget_is_not_a_proof(self):
         doc = sample()
         objective = doc["formulas"][-1]
-        # All bank points have third-unit output zero; the departure from the
-        # source occurs only at an interior output. Passing the bank is insufficient.
+        # Every bank point has demand one. A different demand can still
+        # distinguish the objective, so passing the bank is insufficient.
         surcharge = ["ifProp",["eq",["at","c"],["rat",1,5]],1,0]
         objective["expr"] = ["add",objective["expr"],surcharge]
         result = submit.evaluate("P0210",encoded(doc),os.environ["LEAN_BIN"])

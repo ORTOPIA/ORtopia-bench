@@ -107,6 +107,9 @@ def collect(problem, tier, case, lang):
     if Path("problem.md") in data:
         raise ValueError(f"Instance already contains the reserved name problem.md: {source}")
 
+    if problem == "P0001" and tier == "medium" and case == "I001":
+        data[Path("clinic_inputs.py")] = folder / "solver_code/clinic_inputs.py"
+
     specific = [source / TEMPLATE, folder / "solutions" / tier / case / TEMPLATE]
     custom = next((p for p in specific if p.is_file()), None)
     if custom:

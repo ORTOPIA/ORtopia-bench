@@ -1,39 +1,32 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=1in]{geometry}
-\title{Three-Generator Single-Contingency Model}
-\author{}
-\date{}
+\usepackage[a4paper,margin=20mm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
 \begin{document}
-\maketitle
+\section*{P0210 Single-Bus Generation Dispatch with Individual Generator Outages}
+This generalizes the one-bus example in Petra and Aravena, Section 4.3, Table 1, to a variable fleet and outage list.
+\subsection*{Inputs and scope}
+Schedule the generators $G$ on one bus for one period. Demand is $D\ge0$ and capacities are $U_i\ge0$. Each case $k$ in the nonempty finite outage set $K$ takes one generator $f_k$ offline. These generators are distinct and exclude the designated responder $r$.
+\subsection*{Decisions and constraints}
+Choose continuous normal outputs $p_i$, signed continuous adjustments $\delta_k$ and nonnegative continuous shortages $\sigma_k$. Normal generation must meet demand. In case $k$, generator $f_k$ produces zero, the responder produces $p_r+\delta_k$ and all other outputs are unchanged. All outputs respect capacity in every case. Outage generation plus shortage meets the same demand.
 
-\section*{Notation and data}
-The generator set is $\mathcal G=\{1,2,3\}$. Case $0$ is the base case and case $1$ is the single contingency, in which generator $1$ is out of service. Demand is $1$ in both cases. The base-generation lower bounds are zero and the upper bounds are $(1,1,0.25)$. Generator $3$ also has contingency-output bounds $0$ and $0.25$. The base-generation quadratic cost coefficients are $(1,1,1)$, with an additional linear cost coefficient $2$ for generator $3$. The shortage quadratic and linear cost coefficients are $10$ and $3$, respectively.
+\[
+\begin{aligned}
+0\le p_i&\le U_i &&(i\in G),&
+\sum_{i\in G}p_i&=D,\\
+0\le p_r+\delta_k&\le U_r &&(k\in K),&
+\sigma_k&\ge0 \quad(k\in K),\\
+\delta_k+\sigma_k&=p_{f_k} &&(k\in K).
+\end{aligned}
+\]
 
-\section*{Decision variables}
-For $g\in\mathcal G$ and $k\in\{0,1\}$, $p_{g,k}$ denotes generator output. The variable $\sigma_1$ denotes contingency shortage, and $\delta_1$ denotes the response adjustment of generator $3$. All eight variables are continuous. The response adjustment satisfies $\delta_1\in\mathbb R$ and the contingency equations below.
-
-\section*{Exact extensive-form quadratic program}
-The selected formulation jointly minimizes over the base and contingency variables, with the minimizing recourse objective expanded exactly. The result is an extensive-form quadratic program.
-\begin{align}
-\min_{\substack{(p_{g,k})_{g\in\mathcal G,\,k\in\{0,1\}},\,\sigma_1,\,\delta_1}}
-\quad & p_{1,0}^{2}+p_{2,0}^{2}+p_{3,0}^{2}
-       +2p_{3,0}+10\sigma_1^{2}+3\sigma_1
-       \label{eq:objective}\\
-\text{subject to}\quad
-&0\le p_{1,0}\le 1,\\
-&0\le p_{2,0}\le 1,\\
-&0\le p_{3,0}\le 0.25,\\
-&p_{1,0}+p_{2,0}+p_{3,0}=1,\\
-&p_{1,1}=0,\\
-&p_{2,1}=p_{2,0},\\
-&p_{3,1}=p_{3,0}+\delta_1,\\
-&0\le p_{3,1}\le 0.25,\\
-&\sigma_1\ge 0,\\
-&p_{1,1}+p_{2,1}+p_{3,1}+\sigma_1=1,\\
-&p_{g,k}\in\mathbb R
-  \qquad(g\in\mathcal G,\ k\in\{0,1\}),\\
-&\sigma_1\in\mathbb R,\qquad \delta_1\in\mathbb R.
-\end{align}
-
+The final equality follows by subtracting the normal balance from each outage balance.
+\subsection*{Costs and objective}
+Normal cost coefficients are $q_i>0,c_i\ge0$. Common shortage coefficients are $Q>0,B\ge0$. Minimize the normal cost plus the arithmetic mean of outage penalties. Outage outputs and adjustments carry no separate cost.
+\[
+\min_{p,\delta,\sigma}
+\sum_{i\in G}(q_i p_i^2+c_i p_i)
++\frac{1}{|K|}\sum_{k\in K}(Q\sigma_k^2+B\sigma_k).
+\]
 \end{document}

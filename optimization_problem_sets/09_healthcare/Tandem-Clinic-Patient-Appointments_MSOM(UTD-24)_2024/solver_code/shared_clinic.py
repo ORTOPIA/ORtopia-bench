@@ -1,17 +1,10 @@
 """One tandem clinic, one shared appointment roster, exact original waiting/overtime costs."""
 def clinic_roster(data):
     import numpy as np
-    p=data["shared_clinic"];n=p["patients"];s=p["scenarios"]
-    if data["clinic_roster_layout"]!="tandem-appointments-f64-v1" or type(n) is not int or n<4 or s!=5:raise ValueError("Invalid clinic roster")
-    rng=np.random.Generator(np.random.PCG64(p["seed"]))
-    standard=rng.integers(8,29,n,dtype=np.int16).astype(float)*.25
-    cw=rng.integers(3,14,n,dtype=np.int16).astype(float)*.25
-    ci=rng.integers(3,9,2).astype(float)*.25;co=rng.integers(7,16,2).astype(float)*.25
-    last1=rng.permutation(np.array([2.,3.5,4.,6.25,7.5]));last2=rng.permutation(np.array([1.5,2.75,3.25,5.25,6.]))
+    from clinic_inputs import draw
+    n,s,standard,cw,ci,co,last1,last2,H=draw(data)
     base1=np.r_[0,np.cumsum(standard[:-1])]
     a2=base1+standard;a2[-1]=base1[-1]+last1.min()
-    end1=base1[-1]+last1;end2=end1+last2
-    H=np.array([end1.mean(),end2.mean()])
     return n,s,standard,cw,ci,co,last1,last2,base1,a2,H
 
 def clinic_data(n,seed):

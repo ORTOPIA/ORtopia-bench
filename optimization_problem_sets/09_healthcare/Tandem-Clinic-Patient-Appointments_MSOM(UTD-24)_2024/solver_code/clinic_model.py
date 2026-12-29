@@ -100,7 +100,12 @@ def check_clinic(data,candidate,tol=1e-5):
     maximum('finish',np.maximum(horizon,s[:,-1]+d[:,-1])-f)
     maximum('patient_order',a[:-1]-a[1:]);maximum('station_order',a[:,:-1]-a[:,1:])
     maximum('origin',abs(a[0,0]));maximum('scenario_cost',abs(clinic_cost(params,s,r,v,f)-q))
-    objective=float(q.mean());maximum('objective',abs(candidate.get('objective_value',candidate.get('objective',objective))-objective))
+    from clinic_replay import check_named
+    try:
+        objective = check_named(data, names, tol)
+    except ValueError as exc:
+        return dict(passed=False, reason=str(exc))
+    maximum('objective',abs(candidate.get('objective_value',candidate.get('objective',objective))-objective))
     o,k,j=d.shape
     rows=o*(2*k*j+k+4*k*(j-1)+j+4*(k-1)*j+2*j+1)+(k-1)*j+k*(j-1)+1
     return dict(passed=max(residuals.values())<=tol,variables=n,constraints=rows,objective_recomputed=objective,residuals=residuals,method='all_tandem_clinic_rows_11_to_26')

@@ -1,4 +1,4 @@
-# 多站点诊疗中的患者预约与服务时间安排
+# 多站点门诊预约安排
 
 [English](README.md) · **简体中文**
 
@@ -12,24 +12,33 @@
 ![问题场景示意图](assets/scene_zh.png)
 <!-- scenario-figure:end -->
 
+<!-- benchmark:scenario-summary:start -->
+医院在服务时长揭晓前，为每位患者在每个诊疗站点安排一次预约。所有患者均按时到诊，依照同一既定顺序经过全部站点。每站一名医护人员，一次只服务一人，服务开始后不中断。给定若干等权情景，每个情景列出每位患者在每站的非负服务时长。各情景共用一张预约表。
+
+以开诊日的起点为零，首位患者首站预约为零。预约可取连续时间，须在零与该站给定的正常下班时刻之间，含两端。同站后续患者的预约不得提前，同一患者后续站点的预约也不得提前。
+
+患者在首站于预约时刻就绪，在其余站点于预约时刻和前站完工时刻中较晚者就绪。每站医护人员为首位患者可接诊的时刻等于该患者在本站的预约时刻。对后续患者，医护可接诊时刻为本次预约和前一患者在本站完工时刻中较晚者。双方一旦均已就绪，立即开始服务。完工时刻等于开诊时刻加服务时长。每站的实际下班时刻为正常下班时刻与末位患者在本站完工时刻中较晚者。
+
+从患者就绪到开诊计普通等待，从前站完工到本站就绪计休闲等待。从医护可接诊到开诊计普通空闲，从本站上一位患者完工到可接诊下一位计可利用空闲。首站没有前站等待，首位患者之前不计可利用空闲。实际下班超过正常下班的时长计加班。
+
+两类等待按患者计价，两类空闲和加班按站点计价。给定的单位费用均非负，休闲等待单价不高于普通等待，可利用空闲单价不高于普通空闲。请选择预约表，使五项费用之和在给定情景中的算术平均值最低。
+<!-- benchmark:scenario-summary:end -->
+
+[题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [提交模板](solution_template.json) · [检查器](solver_code/check_feasibility.py)
+
+## 实例与提交
+
+四档均可提交 `decisions.appointments`，按患者、站点排列。小档 I001 有 6 人、2 站，中档 I001 有 250 人、2 站，大档 H001 有 84 人、4 站，实证档 P0001-RFID-three-station-consecutive-clinic-days 有 3 人、3 站。中档按 `shared_clinic` 的种子和[时长生成规则](solver_code/clinic_inputs.py)还原情景，时间可包含小数。
+
+[检查器](solver_code/clinic_replay.py)从预约表递推全部时刻。可选的 `starts` 和 `finish` 只作一致性核对。兼容原小档变量表、中档压缩预约表、大档三组数组或 NPZ 和实证档 `a`、`scenarios` 格式。辅助时刻若与递推值不符，提交会被拒绝。
+
 <!-- benchmark:compiled-math:start -->
 ## 数学模型
 
-以下为 LaTeX 编译后的完整数学模型，包含原稿中的符号说明、目标函数和约束。点击任意一页可放大查看。
+[LaTeX](mathematical_model.tex)
 
-[查看 LaTeX 原稿](mathematical_model.tex)
-
-![P0001 数学模型，第 1 页，共 2 页](assets/mathematical_model/page-01.svg)
-
-![P0001 数学模型，第 2 页，共 2 页](assets/mathematical_model/page-02.svg)
-
+![P0001 数学模型](assets/mathematical_model/page-01.svg)
 <!-- benchmark:compiled-math:end -->
-
-<!-- benchmark:scenario-summary:start -->
-## 场景概述
-
-医院要为依次经过多个诊疗站点的患者安排预约，各站只有一名医护人员，患者顺序事先固定。由于服务时长尚不确定，预约表需要在不同服务情景下都能衔接患者到达、前站结束和医护空闲时间。安排既考虑患者普通等待与可自由利用的间歇，也考虑医护空闲、可利用间歇和加班，希望降低这些时间成本在给定情景中的平均值。
-<!-- benchmark:scenario-summary:end -->
 
 <!-- benchmark:paper-citation:start -->
 ## 论文引用
@@ -54,24 +63,3 @@ Liu, Nan; Wan, Guohua; Wang, Shan. (2024). Design of Patient Visit Itineraries i
 
 来源：[DOI / 出版页](https://doi.org/10.1287/msom.2023.0134) · [Crossref DOI 元数据](https://api.crossref.org/works/10.1287/msom.2023.0134)
 <!-- benchmark:paper-citation:end -->
-
-| 文件或目录 | 内容 |
-| --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
-| [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
-| [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
-| [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
-| [solver_code](solver_code) | 求解器及可行性检查 |
-
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
-
-
-<!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
-<!-- benchmark:standard-submission:end -->
-
-## 大实例的决策与验解
-
-两处诊疗站共同服务一条患者队列。请为每位患者分别提交两站预约时间，第一位患者在第一站从零时刻开始。五种情景共用同一份预约表。大例的 `clinic_appointments` 按输入患者顺序存放两列小端 float64 时刻，再经 zlib 压缩和 Base64 编码，同时提交数值 `objective`。验解器为每种情景重建两站最早可行的服务开始时间，累加患者等待、人员空闲和加班。同步预约可以达到由总服务时长决定的加班下界。因此，求最优解时，超过该下界的所有正费率非负延误和加班均为零。其他可行预约也可提交，由相同的原始成本和约束评估。

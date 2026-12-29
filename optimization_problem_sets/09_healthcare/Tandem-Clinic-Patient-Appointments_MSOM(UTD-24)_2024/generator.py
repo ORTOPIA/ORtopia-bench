@@ -20,7 +20,7 @@ def _draw(rng, smoke, medium=False):
     horizon = np.ceil((base.sum(axis=0) + k) * rng.uniform(0.83, 1.04, n)).astype("i4")
     return dict(
         model_scope="原模型内变参",
-        paper_difference="多站点、固定就诊顺序和事前共同预约表沿用命题 2。普通与可利用空闲费用、普通与休闲等待费用分别抽取，诊疗工时保留日内相关性。",
+        paper_difference="多站点、固定就诊顺序和事前共同预约表沿用论文第 3 节的服务递推规则。普通与可利用空闲费用、普通与休闲等待费用分别抽取，诊疗工时保留日内相关性。",
     ), dict(
         duration=duration,
         wait=wait,

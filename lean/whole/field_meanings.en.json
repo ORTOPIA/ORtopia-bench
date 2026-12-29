@@ -6,22 +6,11 @@
     "WholeReference.Input.duration": "Patient service duration at each station",
     "WholeReference.Input.normal": "Regular working hours by station",
     "WholeReference.Input.waitRate": "Patient waiting cost rate",
-    "WholeReference.Input.leisureRate": "Patient usable idle time cost rate",
+    "WholeReference.Input.leisureRate": "Patient leisure waiting rate",
     "WholeReference.Input.idleRate": "Physician idle time cost rate",
     "WholeReference.Input.usableRate": "Physician usable idle time cost rate",
     "WholeReference.Input.overtimeRate": "Physician overtime cost rate",
-    "WholeReference.Plan.appointment": "Appointment time by station",
-    "WholeReference.Plan.ready": "Patient ready time",
-    "WholeReference.Plan.available": "Physician availability time",
-    "WholeReference.Plan.start": "Actual service start time",
-    "WholeReference.Plan.finish": "Last patient completion time by station",
-    "WholeReference.Plan.patientBranch": "Branch determining patient readiness",
-    "WholeReference.Plan.doctorBranch": "Branch determining physician availability",
-    "WholeReference.Plan.wait": "Patient waiting time",
-    "WholeReference.Plan.leisure": "Usable patient idle time",
-    "WholeReference.Plan.idle": "Physician idle time",
-    "WholeReference.Plan.usable": "Usable physician idle time",
-    "WholeReference.Plan.overtime": "Physician overtime"
+    "WholeReference.Plan.appointment": "Appointment time by station"
   },
   "P0004": {
     "WholeReference.Parameter.drivers": "Crowdsourced driver count",
@@ -3272,14 +3261,19 @@
     "WholeReference.Plan.reservePrice": "Reserve clearing price"
   },
   "P0210": {
-    "WholeReference.Dispatch.base₁": "Normal output of unit one",
-    "WholeReference.Dispatch.base₂": "Normal output of unit two",
-    "WholeReference.Dispatch.base₃": "Normal output of unit three",
-    "WholeReference.Dispatch.outage₁": "Contingency output of unit one",
-    "WholeReference.Dispatch.outage₂": "Contingency output of unit two",
-    "WholeReference.Dispatch.outage₃": "Contingency output of unit three",
-    "WholeReference.Dispatch.shortage": "Unserved demand during outage",
-    "WholeReference.Dispatch.adjustment": "Response adjustment"
+    "WholeReference.Parameter.generators": "Number of generators",
+    "WholeReference.Parameter.outages": "Number of single-generator outages",
+    "WholeReference.Input.demand": "Common demand",
+    "WholeReference.Input.upper": "Unit capacity",
+    "WholeReference.Input.quadratic": "Quadratic generation coefficient",
+    "WholeReference.Input.linear": "Linear generation coefficient",
+    "WholeReference.Input.responder": "Responding generator",
+    "WholeReference.Input.failed": "Failed generator by outage",
+    "WholeReference.Input.shortageQuadratic": "Quadratic shortage coefficient",
+    "WholeReference.Input.shortageLinear": "Linear shortage coefficient",
+    "WholeReference.Plan.base": "Normal generation",
+    "WholeReference.Plan.adjustment": "Signed change in responder output",
+    "WholeReference.Plan.shortage": "Shortage by outage"
   },
   "P0213": {
     "WholeReference.Parameter.nodes": "Gas network node count",

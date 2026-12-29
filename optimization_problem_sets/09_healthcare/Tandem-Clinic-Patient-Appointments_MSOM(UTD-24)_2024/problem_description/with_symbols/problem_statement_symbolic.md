@@ -1,11 +1,35 @@
-# Patient Appointment and Service Timing across Clinical Stations
+# Appointment Scheduling in a Tandem Clinic
 
-A hospital must set appointments for $K$ patients visiting $N$ clinical stations before service durations become known. Each station has one server, every patient attends and visits every station, and all stations follow the same fixed patient order. The hospital evaluates the schedule over the finite, equally weighted set of duration scenarios $\Omega$. In scenario $\omega$, patient $k$ spends $\delta_k^n(\omega)$ nonnegative integer time slots in service at station $n$; durations may be correlated across patients and stations. The station's regular working horizon $T^n$ is also a nonnegative integer, whereas the appointment time $a_k^n$ may be continuous and is shared across all scenarios.
+A hospital sets continuous appointments $a_k^n$ for $K$ patients visiting $N$ single-provider stations. All patients are punctual and visit every station in sequence. The patient order is fixed and identical at each station. Service is uninterrupted. The nonempty finite set $\Omega$ gives equally likely scenarios with service durations $d_{kn}^\omega\ge0$. One schedule applies to all scenarios. Station $n$ has regular closing time $T_n\ge0$.
 
-The first patient's appointment at the first station is at time zero. Each appointment lies between zero and the end of that station's regular working horizon. Appointments cannot move earlier along the patient order at a station or along the station order for a patient. Patient readiness, server availability, actual service start and end of work are recorded by the nonnegative continuous times $r_k^n(\omega)$, $v_k^n(\omega)$, $s_k^n(\omega)$ and $f^n(\omega)$. A patient's readiness at the first station equals the appointment there, and the server's availability for the first patient at each station equals that patient's appointment at that station.
+The first patient starts the schedule at time zero. Appointments are nondecreasing along both orders and cannot exceed regular closing. Service starts immediately when both patient and provider are ready. Each provider leaves once regular hours have ended and the last patient has finished. The following rules uniquely determine the times in each scenario.
 
-At every later station, a patient becomes ready at the later of the appointment and completion of service at the preceding station. When the binary record $z_k^n(\omega)$ is one, readiness equals the appointment and cannot exceed preceding completion plus $M$; when the record is zero, readiness equals preceding completion and cannot exceed the appointment plus $M$. From the second patient onward, server availability is the later of the current appointment and the preceding patient's completion at the same station. When the binary record $y_k^n(\omega)$ is one, availability equals the appointment and cannot exceed preceding completion plus $M$; when the record is zero, availability equals preceding completion and cannot exceed the appointment plus $M$. The common time allowance $M$ is the larger of one and the longest regular working horizon plus the largest, across scenarios, total service duration over all patients and stations. These binary records are unnecessary for first-station readiness and first-patient server availability.
+Rates are nonnegative. Regular and leisure waiting rates are patient-specific. Regular idle, recoverable idle and overtime rates are station-specific. Leisure waiting and recoverable idle time cost at most their regular counterparts. Choose the appointments to minimize the scenario average of the five costs.
 
-Actual service cannot start before either patient readiness or server availability, but a later start remains possible. A station cannot end work before its regular horizon or before its last patient's service is complete; its end of work need not equal the later of those times. For each patient, total ordinary waiting $\Gamma_{W,k}(\omega)$ adds service start minus readiness across stations, whereas total leisure waiting $\Gamma_{L,k}(\omega)$ adds readiness minus preceding-station completion from the second station onward. For each station, total ordinary idle time $\Gamma_I^n(\omega)$ adds service start minus server availability across patients; total usable idle time $\Gamma_R^n(\omega)$ adds server availability minus the preceding patient's completion from the second patient onward. Total overtime $\Gamma_O^n(\omega)$ is end of work minus the regular horizon. All five totals are nonnegative continuous amounts, and a total with no contributing patient or station terms is zero.
+$$
+\begin{gathered}
+a_1^1=0,\qquad 0\le a_k^n\le T_n,\qquad
+a_k^n\le a_{k+1}^n,\qquad a_k^n\le a_k^{n+1}.
+\end{gathered}
+$$
 
-The hospital seeks the lowest arithmetic mean of these five time costs across the finite scenarios. Ordinary and leisure waiting for a patient cost $C_{W,k}$ and $C_{L,k}$ per unit of time, respectively; both are nonnegative and leisure waiting is no more expensive than ordinary waiting. A station's ordinary idle time, usable idle time and overtime cost $C_I^n$, $C_R^n$ and $C_O^n$ per unit of time, respectively; all are nonnegative and usable idle time is no more expensive than ordinary idle time. Each scenario's bill includes both waiting costs for every patient and all three staff-time costs for every station before equal averaging across scenarios. The hospital chooses appointments and scenario timing arrangements meeting these requirements; this finite-scenario average does not establish the exact mean cost of the unknown population of service durations.
+Order constraints apply only where successors exist. Suppress scenario superscripts below. $R,A,S,C,F$ denote readiness, provider availability, service start, completion and actual closing.
+$$
+\begin{aligned}
+P_{kn}&=\begin{cases}a_k^n& n=1,\\ C_{k,n-1}& n>1,\end{cases}
+& V_{kn}&=\begin{cases}a_k^n& k=1,\\ C_{k-1,n}& k>1,\end{cases}\\
+R_{kn}&=\max(a_k^n,P_{kn}), & A_{kn}&=\max(a_k^n,V_{kn}),\\
+S_{kn}&=\max(R_{kn},A_{kn}), & C_{kn}&=S_{kn}+d_{kn}^\omega,\\
+F_n&=\max(T_n,C_{Kn}). &&
+\end{aligned}
+$$
+
+The five rates satisfy $0\le\ell_k\le w_k$, $0\le u_n\le i_n$ and $o_n\ge0$.
+$$
+\begin{aligned}
+J_\omega={}&\sum_{k,n}\big[w_k(S_{kn}-R_{kn})+\ell_k(R_{kn}-P_{kn})\big]\\
+&+\sum_{k,n}\big[i_n(S_{kn}-A_{kn})+u_n(A_{kn}-V_{kn})\big]\\
+&+\sum_n o_n(F_n-T_n),\\
+&\min_{a}\ \frac{1}{|\Omega|}\sum_{\omega\in\Omega}J_\omega .
+\end{aligned}
+$$

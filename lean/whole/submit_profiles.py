@@ -29,33 +29,44 @@ class Profile:
 
 
 def dispatch_profile():
-    parts = ("第一台机组", "第二台机组", "第三台机组")
-    symbols = {}
-    for group, stem, label in (("正常", "base", "正常"), ("故障", "outage", "故障")):
-        for n, subscript in enumerate("₁₂₃"):
-            key = stem + subscript
-            symbols[key] = ([parts[n] + label + "出力", label + "工况" + parts[n] + "发电出力"],
-                            [], "decision", "number", "x." + key)
-    symbols["shortage"] = (["故障缺供量", "故障工况的缺供量"], [], "decision", "number", "x.shortage")
-    symbols["adjustment"] = (["响应调整量", "第三台机组故障调整量"], [], "decision", "number", "x.adjustment")
-    rows = {}
-    for n, t in enumerate("₁₂₃"):
-        rows["base-" + str(n+1)] = ("constraint", [parts[n]+"正常出力上下限"],
-                                     f"0 ≤ x.base{t} ∧ x.base{t} ≤ " + ("1" if n<2 else "1 / 4"))
-    for key, text, term in [
-            ("base-balance", "正常工况供需平衡", "x.base₁ + x.base₂ + x.base₃ = 1"),
-            ("outage-one", "故障时第一台机组停机", "x.outage₁ = 0"),
-            ("outage-two", "第二台机组保持正常出力", "x.outage₂ = x.base₂"),
-            ("recourse", "第三台机组按调整量响应", "x.outage₃ = x.base₃ + x.adjustment"),
-            ("outage-three", "第三台机组故障出力上下限", "0 ≤ x.outage₃ ∧ x.outage₃ ≤ 1 / 4"),
-            ("shortage-domain", "缺供非负", "0 ≤ x.shortage"),
-            ("outage-balance", "故障工况供需平衡", "x.outage₁ + x.outage₂ + x.outage₃ + x.shortage = 1")]:
-        rows[key] = ("constraint", [text], term)
-    rows["objective"] = ("objective", ["发电及缺供总费用"], "WholeReference.cost x")
-    return Profile({}, symbols, rows, ("WholeReference.model", "WholeReference.cost", "WholeReference.feasible"),
-                   (("()", "()", "(⟨1, 0, 0, 0, 0, 0, 1, 0⟩ : WholeReference.Dispatch)"),
-                    ("()", "()", "(⟨0, 1, 0, 0, 1, 0, 0, 0⟩ : WholeReference.Dispatch)"),
-                    ("()", "()", "(⟨0, 0, 0, 0, 0, 0, 0, 0⟩ : WholeReference.Dispatch)")))
+    axes = {'G': (['发电机组'], 'p.generators'), 'K': (['单机停运情景'], 'p.outages')}
+    symbols = {
+        'c': (['共同需求'], [], 'input', 'number', 'd.demand'),
+        'upper': (['机组容量'], ['G'], 'input', 'number', 'd.upper'),
+        'q': (['发电二次系数'], ['G'], 'input', 'number', 'd.quadratic'),
+        'linear': (['发电线性系数'], ['G'], 'input', 'number', 'd.linear'),
+        'responder': (['响应机组'], [], 'input', 'index:G', 'd.responder'),
+        'failed': (['故障停运机组'], ['K'], 'input', 'index:G', 'd.failed'),
+        'Q': (['缺供二次系数'], [], 'input', 'number', 'd.shortageQuadratic'),
+        'B': (['缺供线性系数'], [], 'input', 'number', 'd.shortageLinear'),
+        'base': (['正常出力'], ['G'], 'decision', 'number', 'x.base'),
+        'delta': (['故障响应调整量'], ['K'], 'decision', 'number', 'x.adjustment'),
+        'shortage': (['故障缺供量'], ['K'], 'decision', 'number', 'x.shortage'),
+    }
+    rows = {
+        'cases': ('input', ['故障集合非空'], '0 < (p.outages : ℝ)'),
+        'domain': ('input', ['输入范围'], '0 ≤ d.demand ∧ '
+            '(∀ i, 0 ≤ d.upper i ∧ 0 < d.quadratic i ∧ 0 ≤ d.linear i) ∧ '
+            '0 < d.shortageQuadratic ∧ 0 ≤ d.shortageLinear ∧ '
+            '(∀ j, d.failed j ≠ d.responder) ∧ (∀ j k, d.failed j = d.failed k → j = k)'),
+        'capacity': ('constraint', ['正常出力上下限'],
+                     '(∀ i, 0 ≤ x.base i) ∧ (∀ i, x.base i ≤ d.upper i)'),
+        'balance': ('constraint', ['正常工况供需平衡'], '(∑ i, x.base i) = d.demand'),
+        'outage': ('constraint', ['响应容量与故障供需平衡'],
+                   '∀ j, 0 ≤ x.base d.responder + x.adjustment j ∧ '
+                   'x.base d.responder + x.adjustment j ≤ d.upper d.responder ∧ '
+                   '0 ≤ x.shortage j ∧ x.adjustment j + x.shortage j = x.base (d.failed j)'),
+        'objective': ('objective', ['正常费用加故障平均缺供费'], 'WholeReference.cost d x'),
+    }
+    p = '(⟨2,1⟩ : Parameter)'
+    data = '⟨1,fun _ => 1,fun _ => 1,fun _ => 0,1,fun _ => 0,10,3⟩'
+    points = tuple((p, data, plan) for plan in (
+        '⟨fun i => if i = 0 then 1 else 0,fun _ => 0,fun _ => 1⟩',
+        '⟨fun i => if i = 0 then 1 else 0,fun _ => 1,fun _ => 0⟩',
+        '⟨fun _ => 0,fun _ => 0,fun _ => 0⟩'))
+    return Profile(axes, symbols, rows, ('WholeReference.model', 'WholeReference.accepts',
+                   'WholeReference.feasible', 'WholeReference.cost', 'WholeReference.G',
+                   'WholeReference.K', 'forall_and'), points)
 
 
 PROFILES = {"P0210": dispatch_profile()}

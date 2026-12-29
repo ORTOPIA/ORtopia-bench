@@ -1,40 +1,32 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,UTF8]{ctexart}
 \usepackage{amsmath,amssymb}
-\usepackage[margin=1in]{geometry}
-\title{三生成器单一应急模型}
-\author{}
-\date{}
-\usepackage[UTF8]{ctex}
+\usepackage[a4paper,margin=20mm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
 \begin{document}
-\maketitle
+\section*{P0210 单母线发电调度与单机故障响应}
+将 Petra 和 Aravena 第 4.3 节表 1 的单母线算例推广到可变机组数和故障清单。
+\subsection*{输入与业务范围}
+调度员在一个时段内统筹同一母线上的机组集合 $G$。给定需求 $D\ge0$、各机组容量 $U_i\ge0$、非空有限故障集合 $K$ 和响应机组 $r$。每个故障 $k$ 对应唯一停运机组 $f_k$，各 $f_k$ 互异且均不同于 $r$。
+\subsection*{决策与约束}
+选择连续的正常出力 $p_i$、各故障下可正可负的响应调整量 $\delta_k$ 和非负缺供量 $\sigma_k$。正常出力必须满足需求。发生故障时，停运机组出力归零，响应机组出力变为 $p_r+\delta_k$，其余机组保持正常出力。每台机组在所有工况下均须遵守容量限制。故障后的发电与缺供之和等于同一需求。
 
-\section*{符号与数据}
-生成器集合为$\mathcal G=\{1,2,3\}$。情况$0$是基础情况，而情况$1$是单一突发事件，此时生成器$1$无法正常工作。在这两种情况下，需求均为$1$。基础生成的下限为零，上限为$(1,1,0.25)$。生成器$3$的突发事件输出上限分别为$0$和$0.25$。基础生成的二次成本系数为$(1,1,1)$，而生成器$3$的额外线性成本系数为$2$。短缺情况下的二次和线性成本系数分别为$10$和$3$。
+\[
+\begin{aligned}
+0\le p_i&\le U_i &&(i\in G),&
+\sum_{i\in G}p_i&=D,\\
+0\le p_r+\delta_k&\le U_r &&(k\in K),&
+\sigma_k&\ge0 \quad(k\in K),\\
+\delta_k+\sigma_k&=p_{f_k} &&(k\in K).
+\end{aligned}
+\]
 
-\section*{决策变量}
-对于$g\in\mathcal G$和$k\in\{0,1\}$，$p_{g,k}$表示发电机的输出。变量$\sigma_1$表示应急短缺情况，而$\delta_1$则表示发电机$3$的响应调整。这八个变量都是连续的。响应调整满足$\delta_1\in\mathbb R$以及下面的应急方程。
-
-\section*{精确的广义二次规划问题}
-所选的配方能够同时最小化基础变量和应急变量的值，其中，最小化目标被精确地扩展。最终结果是一个广义形式的二次规划问题。
-\begin{align}
-\min_{\substack{(p_{g,k})_{g\in\mathcal G,\,k\in\{0,1\}},\,\sigma_1,\,\delta_1}}
-\quad & p_{1,0}^{2}+p_{2,0}^{2}+p_{3,0}^{2}
-       +2p_{3,0}+10\sigma_1^{2}+3\sigma_1
-       \label{eq:objective}\\
-\text{subject to}\quad
-&0\le p_{1,0}\le 1,\\
-&0\le p_{2,0}\le 1,\\
-&0\le p_{3,0}\le 0.25,\\
-&p_{1,0}+p_{2,0}+p_{3,0}=1,\\
-&p_{1,1}=0,\\
-&p_{2,1}=p_{2,0},\\
-&p_{3,1}=p_{3,0}+\delta_1,\\
-&0\le p_{3,1}\le 0.25,\\
-&\sigma_1\ge 0,\\
-&p_{1,1}+p_{2,1}+p_{3,1}+\sigma_1=1,\\
-&p_{g,k}\in\mathbb R
-  \qquad(g\in\mathcal G,\ k\in\{0,1\}),\\
-&\sigma_1\in\mathbb R,\qquad \delta_1\in\mathbb R.
-\end{align}
-
+最后一个等式由故障供需平衡减去正常供需平衡得到。
+\subsection*{费用与目标}
+机组正常发电的二次和线性费用系数为 $q_i>0,c_i\ge0$，公共缺供系数为 $Q>0,B\ge0$。目标为最小化正常发电费用与等权故障缺供费用均值之和。故障出力和调整量不另收费。
+\[
+\min_{p,\delta,\sigma}
+\sum_{i\in G}(q_i p_i^2+c_i p_i)
++\frac{1}{|K|}\sum_{k\in K}(Q\sigma_k^2+B\sigma_k).
+\]
 \end{document}

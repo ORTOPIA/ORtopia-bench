@@ -1,183 +1,43 @@
 \documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,geometry}
-\geometry{margin=22mm}
-\emergencystretch=4em
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=20mm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
 \begin{document}
-\section*{P1: Sample-average mixed-binary linear model for tandem clinic appointments}
-\paragraph{Source and scope} Original paper, PDF pages 1, 6, 7, 8, 9, 10, 11, and 12, equations (4)--(9), Remark 1, and Proposition 2, equations (11)--(25).
-\subsection*{Sets, parameters, and scope}
-Each patient $k=1,\ldots,K$ visits every single-server station $n=1,\ldots,N$ in the same fixed order, and all patients attend. $\Omega$ is a given finite, equally weighted sample of service-duration scenarios. $\delta_k^n(\omega)\in\mathbb Z_+$ is the number of time slots, with service times allowed to be correlated across patients and stations. $T^n\in\mathbb Z_+$ is the regular working time at the station. The cost inequalities $0\leq C_{L,k}\leq C_{W,k}$, $0\leq C_R^n\leq C_I^n$, and $C_O^n\geq0$ correspond to leisure and regular waiting, usable and regular idle time, and overtime, respectively. A valid big-M value is
+\section*{P0001 Appointment Scheduling in a Tandem Clinic}
+Based on Liu, Wan and Wang, Section 3, equations (1) through (9), with a finite uniform sample.
+\subsection*{Inputs and scope}
+A hospital sets continuous appointments $a_k^n$ for $K$ patients visiting $N$ single-provider stations. All patients are punctual and visit every station in sequence. The patient order is fixed and identical at each station. Service is uninterrupted. The nonempty finite set $\Omega$ gives equally likely scenarios with service durations $d_{kn}^\omega\ge0$. One schedule applies to all scenarios. Station $n$ has regular closing time $T_n\ge0$.
+\subsection*{Decisions and constraints}
+The first patient starts the schedule at time zero. Appointments are nondecreasing along both orders and cannot exceed regular closing. Service starts immediately when both patient and provider are ready. Each provider leaves once regular hours have ended and the last patient has finished. The following rules uniquely determine the times in each scenario.
+
 \[
-M=\max\{1,\max_nT^n+\max_{\omega\in\Omega}\sum_{k=1}^K\sum_{n=1}^N\delta_k^n(\omega)\}.
+\begin{gathered}
+a_1^1=0,\qquad 0\le a_k^n\le T_n,\qquad
+a_k^n\le a_{k+1}^n,\qquad a_k^n\le a_k^{n+1}.
+\end{gathered}
 \]
-This file uses the sample-average mixed-binary linear formulation in Proposition 2. Appointment times $a_k^n$ are continuous. Remark 1 permits relaxing time-slot integrality, and Proposition 2 uses a continuous domain. The objective is average cost over the given sample of service durations.
-\subsection*{Variables and complete model}
-$a$ is the appointment schedule chosen in advance. In each scenario, $r$ is the patient-ready time, $v$ is the provider-ready time, $s$ is the actual service start time, and $f$ is the provider's finish time. The binary variables $y,z$ select the branches of the maximum relationships. $\Gamma_W,\Gamma_L,\Gamma_I,\Gamma_R,\Gamma_O$ are the total durations of regular waiting, leisure waiting, regular idle time, usable idle time, and overtime, respectively. Boundary variables $y,z$ that do not apply may be omitted.
-\begin{equation}
-\min
-\frac{1}{|\Omega|} \sum_{\omega \in \Omega}
-\Big[
-\sum_{k=1}^{K}
-\big(
-C_{W,k}\Gamma_{W,k}(\omega) + C_{L,k}\Gamma_{L,k}(\omega)
-\big)
-+ \sum_{n=1}^{N}
-\big(
-C_I^n\Gamma_I^n(\omega) + C_R^n\Gamma_R^n(\omega) + C_O^n\Gamma_O^n(\omega)
-\big)
-\Big]
-\tag{MILP}
-\end{equation}
 
-\begin{equation}
-\Gamma_{W,k}(\omega) =
-\sum_{n=1}^{N} \left( s_k^n(\omega) - r_k^n(\omega) \right),
-\qquad \forall k,\ \omega
-\tag{10a}
-\end{equation}
+Order applies when a successor exists. We omit scenario indices below. $R,A,S,C,F$ denote readiness, provider availability, service start, completion and actual closing.
+\[
+\begin{aligned}
+P_{kn}&=\begin{cases}a_k^n& n=1,\\ C_{k,n-1}& n>1,\end{cases}
+& V_{kn}&=\begin{cases}a_k^n& k=1,\\ C_{k-1,n}& k>1,\end{cases}\\
+R_{kn}&=\max(a_k^n,P_{kn}), & A_{kn}&=\max(a_k^n,V_{kn}),\\
+S_{kn}&=\max(R_{kn},A_{kn}), & C_{kn}&=S_{kn}+d_{kn}^\omega,\\
+F_n&=\max(T_n,C_{Kn}). &&
+\end{aligned}
+\]
 
-\begin{equation}
-\Gamma_{L,k}(\omega) =
-\sum_{n=2}^{N} \left( r_k^n(\omega) - s_k^{n-1}(\omega) - \delta_k^{n-1}(\omega) \right),
-\qquad \forall k,\ \omega
-\tag{10b}
-\end{equation}
-
-\begin{equation}
-\Gamma_I^n(\omega) =
-\sum_{k=1}^{K} \left( s_k^n(\omega) - v_k^n(\omega) \right),
-\qquad \forall n,\ \omega
-\tag{10c}
-\end{equation}
-
-\begin{equation}
-\Gamma_R^n(\omega) =
-\sum_{k=2}^{K} \left( v_k^n(\omega) - s_{k-1}^n(\omega) - \delta_{k-1}^n(\omega) \right),
-\qquad \forall n,\ \omega
-\tag{10d}
-\end{equation}
-
-\begin{equation}
-\Gamma_O^n(\omega) = f^n(\omega) - T^n,
-\qquad \forall n,\ \omega
-\tag{10e}
-\end{equation}
-
-\begin{equation}
-s_k^n(\omega) \ge r_k^n(\omega),
-\qquad \forall k,\ n,\ \omega
-\tag{11}
-\end{equation}
-
-\begin{equation}
-s_k^n(\omega) \ge v_k^n(\omega),
-\qquad \forall k,\ n,\ \omega
-\tag{12}
-\end{equation}
-
-\begin{equation}
-r_k^1(\omega) = a_k^1,
-\qquad \forall k,\ \omega
-\tag{13a}
-\end{equation}
-
-\begin{equation}
-r_k^n(\omega) \ge a_k^n,
-\qquad \forall k,\ n \ge 2,\ \omega
-\tag{13b}
-\end{equation}
-
-\begin{equation}
-r_k^n(\omega) \ge s_k^{n-1}(\omega) + \delta_k^{n-1}(\omega),
-\qquad \forall k,\ n \ge 2,\ \omega
-\tag{14}
-\end{equation}
-
-\begin{equation}
-r_k^n(\omega) \le a_k^n + M(1-z_k^n(\omega)),
-\qquad \forall k,\ n \ge 2,\ \omega
-\tag{15}
-\end{equation}
-
-\begin{equation}
-r_k^n(\omega) \le s_k^{n-1}(\omega) + \delta_k^{n-1}(\omega) + M z_k^n(\omega),
-\qquad \forall k,\ n \ge 2,\ \omega
-\tag{16}
-\end{equation}
-
-\begin{equation}
-v_1^n(\omega) = a_1^n,
-\qquad \forall n,\ \omega
-\tag{17}
-\end{equation}
-
-\begin{equation}
-v_k^n(\omega) \ge a_k^n,
-\qquad \forall k \ge 2,\ n,\ \omega
-\tag{18}
-\end{equation}
-
-\begin{equation}
-v_k^n(\omega) \ge s_{k-1}^n(\omega) + \delta_{k-1}^n(\omega),
-\qquad \forall k \ge 2,\ n,\ \omega
-\tag{19}
-\end{equation}
-
-\begin{equation}
-v_k^n(\omega) \le a_k^n + M(1-y_k^n(\omega)),
-\qquad \forall k \ge 2,\ n,\ \omega
-\tag{20}
-\end{equation}
-
-\begin{equation}
-v_k^n(\omega) \le s_{k-1}^n(\omega) + \delta_{k-1}^n(\omega) + M y_k^n(\omega),
-\qquad \forall k \ge 2,\ n,\ \omega
-\tag{21}
-\end{equation}
-
-\begin{equation}
-f^n(\omega) \ge T^n,
-\qquad \forall n,\ \omega
-\tag{22}
-\end{equation}
-
-\begin{equation}
-f^n(\omega) \ge s_K^n(\omega) + \delta_K^n(\omega),
-\qquad \forall n,\ \omega
-\tag{23}
-\end{equation}
-
-\begin{equation}
-a_k^n \ge a_{k-1}^n,
-\qquad \forall k \ge 2,\ n
-\tag{24}
-\end{equation}
-
-\begin{equation}
-a_k^n \ge a_k^{n-1},
-\qquad \forall k,\ n \ge 2
-\tag{25}
-\end{equation}
-
-\begin{equation}
-a_1^1 = 0,\quad
-0 \le a_k^n \le T^n,\quad
-s_k^n(\omega),\ r_k^n(\omega),\ v_k^n(\omega),\ f^n(\omega) \ge 0,
-\qquad \forall k,\ n,\ \omega
-\tag{26a}
-\end{equation}
-
-\begin{equation}
-\Gamma_{W,k}(\omega),\ \Gamma_{L,k}(\omega),\ \Gamma_I^n(\omega),\ \Gamma_R^n(\omega),\ \Gamma_O^n(\omega) \ge 0,
-\qquad \forall k,\ n,\ \omega
-\tag{26b}
-\end{equation}
-
-\begin{equation}
-z_k^n(\omega),\ y_k^n(\omega) \in \{0,1\},
-\qquad \forall k,\ n,\ \omega
-\tag{26c}
-\end{equation}
-
-
+The five rates satisfy $0\le\ell_k\le w_k$, $0\le u_n\le i_n$ and $o_n\ge0$.
+\subsection*{Costs and objective}
+Rates are nonnegative. Regular and leisure waiting rates are patient-specific. Regular idle, recoverable idle and overtime rates are station-specific. Leisure waiting and recoverable idle time cost at most their regular counterparts. Choose the appointments to minimize the scenario average of the five costs.
+\[
+\begin{aligned}
+J_\omega={}&\sum_{k,n}\big[w_k(S_{kn}-R_{kn})+\ell_k(R_{kn}-P_{kn})\big]\\
+&+\sum_{k,n}\big[i_n(S_{kn}-A_{kn})+u_n(A_{kn}-V_{kn})\big]\\
+&+\sum_n o_n(F_n-T_n),\\
+&\min_{a}\ \frac{1}{|\Omega|}\sum_{\omega\in\Omega}J_\omega .
+\end{aligned}
+\]
 \end{document}

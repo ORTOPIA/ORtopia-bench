@@ -188,7 +188,12 @@ def audit_capture(ctx, invoke, candidate, case_index=0):
             checked['isolated_binary_projection']=dict(count=len(projected),names=projected[:100],
                 all_original_rows_retained=True,values_assigned=False)
         if checked['passed']:
-            checked['objective_recomputed'] = objective_value(model, values)
+            from clinic_replay import check_named
+            named = values if isinstance(values, dict) else {v.VarName: float(values[v.index]) for v in model.getVars()}
+            try:
+                checked['objective_recomputed'] = check_named(ctx['data'], named)
+            except ValueError as exc:
+                checked.update(passed=False, reason=str(exc), physical_replay=False)
         if ctx.get('export_values'):
             if not checked['passed']:
                 raise ValueError('Cannot export an infeasible point')

@@ -3,7 +3,7 @@ import Contract
 namespace Standard
 
 -- Scope: Total waiting of one patient in one scenario across two stations, in nonnegative time slots. Releases precede the corresponding service starts.
--- Source: L32
+-- Source: L35-L41
 abbrev Input := Contract.Input
 
 def domain (v : Input) : Prop :=

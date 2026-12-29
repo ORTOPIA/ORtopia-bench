@@ -6,22 +6,11 @@
     "WholeReference.Input.duration": "各站患者服务时长",
     "WholeReference.Input.normal": "各站正常工时",
     "WholeReference.Input.waitRate": "患者单位等待成本",
-    "WholeReference.Input.leisureRate": "患者单位可用空闲时间成本",
+    "WholeReference.Input.leisureRate": "患者休闲等待单价",
     "WholeReference.Input.idleRate": "医生单位空闲成本",
     "WholeReference.Input.usableRate": "医生单位可用空闲时间成本",
     "WholeReference.Input.overtimeRate": "医生单位加班成本",
-    "WholeReference.Plan.appointment": "各站预约时刻",
-    "WholeReference.Plan.ready": "患者就绪时刻",
-    "WholeReference.Plan.available": "医生可接诊时刻",
-    "WholeReference.Plan.start": "实际开始服务时刻",
-    "WholeReference.Plan.finish": "各站末位患者服务结束时刻",
-    "WholeReference.Plan.patientBranch": "患者就绪时间分支选择",
-    "WholeReference.Plan.doctorBranch": "医生可用时间分支选择",
-    "WholeReference.Plan.wait": "患者等待时长",
-    "WholeReference.Plan.leisure": "患者可用空闲时长",
-    "WholeReference.Plan.idle": "医生空闲时长",
-    "WholeReference.Plan.usable": "医生可用空闲时长",
-    "WholeReference.Plan.overtime": "医生加班时长"
+    "WholeReference.Plan.appointment": "各站预约时刻"
   },
   "P0004": {
     "WholeReference.Parameter.drivers": "众包司机人数",
@@ -3272,14 +3261,19 @@
     "WholeReference.Plan.reservePrice": "备用出清价格"
   },
   "P0210": {
-    "WholeReference.Dispatch.base₁": "第一台机组正常出力",
-    "WholeReference.Dispatch.base₂": "第二台机组正常出力",
-    "WholeReference.Dispatch.base₃": "第三台机组正常出力",
-    "WholeReference.Dispatch.outage₁": "第一台机组故障出力",
-    "WholeReference.Dispatch.outage₂": "第二台机组故障出力",
-    "WholeReference.Dispatch.outage₃": "第三台机组故障出力",
-    "WholeReference.Dispatch.shortage": "故障缺供量",
-    "WholeReference.Dispatch.adjustment": "响应调整量"
+    "WholeReference.Parameter.generators": "机组数",
+    "WholeReference.Parameter.outages": "单机停运情景数",
+    "WholeReference.Input.demand": "共同需求",
+    "WholeReference.Input.upper": "机组容量",
+    "WholeReference.Input.quadratic": "发电二次系数",
+    "WholeReference.Input.linear": "发电线性系数",
+    "WholeReference.Input.responder": "响应机组",
+    "WholeReference.Input.failed": "故障停运机组",
+    "WholeReference.Input.shortageQuadratic": "缺供二次系数",
+    "WholeReference.Input.shortageLinear": "缺供线性系数",
+    "WholeReference.Plan.base": "正常出力",
+    "WholeReference.Plan.adjustment": "故障响应调整量",
+    "WholeReference.Plan.shortage": "故障缺供量"
   },
   "P0213": {
     "WholeReference.Parameter.nodes": "天然气网络节点数",

@@ -193,6 +193,8 @@ def read_candidate(path, pid=None):
         packet = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant)
         del raw
         require(type(packet) is dict, "Expected a submission object")
+        if "decision_contract" in packet:
+            require(type(packet.pop("decision_contract")) is str, "Expected template instructions")
         # Optional self-reported numbers are annotations only. They cannot
         # influence scoring or replace any required decision.
         for key in ("objective", "objective_value"):
@@ -275,9 +277,6 @@ def check(pid, instance: Path, solution: Path, scratch: Path):
         with np.load(arrays_path, allow_pickle=False) as arrays:
             try:
                 with np.errstate(over='raise', invalid='raise'):
-                    shape = arrays['duration'].shape
-                    require(sol['appointments'].shape == shape[1:] and sol['starts'].shape == shape and
-                            sol['finish'].shape == (shape[0], shape[2]), 'Expected the full appointment, start and finish arrays')
                     result = _replay(pid, module, special, d, arrays, sol)
             except Invalid:
                 raise

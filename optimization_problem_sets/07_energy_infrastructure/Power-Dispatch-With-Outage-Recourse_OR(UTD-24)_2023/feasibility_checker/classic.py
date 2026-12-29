@@ -153,8 +153,7 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     elif data.get('dispatch_formulation') == 'single_bus_sparse_outage_grid_v1' and ('outage_dispatch' in candidate or 'states' in candidate or 'variables' in candidate or ('decision_values' in candidate)) and (not ctx['name_map']):
         report = load_module(solver.with_name('outage_grid.py')).outage_check(data, candidate)
     elif 'outages' in data:
-        # The published outage examples use a different model from the fixed
-        # three-generator example. Rebuild that model without calling a solver.
+        # Expand legacy named submissions without optimizing.
         def contingency_model():
             outage = data['outages']
             responder = data['responder']

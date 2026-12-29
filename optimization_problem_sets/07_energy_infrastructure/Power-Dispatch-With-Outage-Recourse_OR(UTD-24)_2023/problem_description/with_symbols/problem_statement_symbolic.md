@@ -1,9 +1,24 @@
-# Scheduling Three Generators for Normal Operation and One Outage
+# Single-Bus Generation Dispatch with Individual Generator Outages
 
-A power dispatcher jointly plans normal operation and one specified outage for exactly three generators $\mathcal G$. Demand is one in each operating case. It chooses continuous real generator outputs $p_{g,k}$ for each generator in both cases. In normal operation, the first and second generators each produce between zero and one, and the third produces between zero and 0.25. Their normal outputs must total exactly one, with no normal-operation shortage.
+Schedule the generators $G$ on one bus for one period. Demand is $D\ge0$ and capacities are $U_i\ge0$. Each case $k$ in the nonempty finite outage set $K$ takes one generator $f_k$ offline. These generators are distinct and exclude the designated responder $r$.
 
-In the outage case, the first generator produces zero and the second keeps exactly its normal output. The third generator’s outage output equals its normal output plus a continuous signed response adjustment $\delta_1$, and its outage output must remain between zero and 0.25. The response adjustment may be positive or negative and has no separate finite bounds; its permitted magnitude follows from the two output levels.
+Choose continuous normal outputs $p_i$, signed continuous adjustments $\delta_k$ and nonnegative continuous shortages $\sigma_k$. Normal generation must meet demand. In case $k$, generator $f_k$ produces zero, the responder produces $p_r+\delta_k$ and all other outputs are unchanged. All outputs respect capacity in every case. Outage generation plus shortage meets the same demand.
 
-Choose a nonnegative continuous outage shortage $\sigma_1$. Total outage generation plus this shortage must equal demand of one. The shortage has no independent finite upper bound. Together, the six output quantities, shortage and response adjustment are eight continuous choices; none is required to be an integer.
+Normal cost coefficients are $q_i>0,c_i\ge0$. Common shortage coefficients are $Q>0,B\ge0$. Minimize the normal cost plus the arithmetic mean of outage penalties. Outage outputs and adjustments carry no separate cost.
 
-The dispatcher seeks the smallest combined generation and shortage expense. Square each of the three normal outputs and add them, then add twice the third generator’s normal output. Add ten times the square of outage shortage and three times the shortage. These are the direct charge coefficients, with no extra division by two. Outage output and response adjustment carry no separate direct charge. The supplied numerical values, generator count and identity of the failed generator are fixed; transmission-network decisions or additional outages are not part of this task.
+$$
+\begin{aligned}
+0\le p_i&\le U_i &&(i\in G),&
+\sum_{i\in G}p_i&=D,\\
+0\le p_r+\delta_k&\le U_r &&(k\in K),&
+\sigma_k&\ge0 \quad(k\in K),\\
+\delta_k+\sigma_k&=p_{f_k} &&(k\in K).
+\end{aligned}
+$$
+
+The final equality follows by subtracting the normal balance from each outage balance.
+$$
+\min_{p,\delta,\sigma}
+\sum_{i\in G}(q_i p_i^2+c_i p_i)
++\frac{1}{|K|}\sum_{k\in K}(Q\sigma_k^2+B\sigma_k).
+$$
