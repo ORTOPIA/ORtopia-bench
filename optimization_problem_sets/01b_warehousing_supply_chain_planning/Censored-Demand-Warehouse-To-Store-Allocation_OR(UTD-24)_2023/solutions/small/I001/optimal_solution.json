@@ -1,0 +1,14 @@
+{
+  "instance_sha256": "ea383f63542fda2ffaad678734ca84d9440fa87cf0f7793a5933d9a1db9b0f82",
+  "sense": "min",
+  "objective_scope": "finite_stockout_expected_cost",
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "scope": "finite_stockout_expected_cost",
+    "value": "3568557403550478742057684612884722854322806785436603312594206078990047131417484852274177594897/62500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "objective_tolerance_ulps": 1
+  },
+  "problem_id": "P0514",
+  "instance_id": "I001"
+}

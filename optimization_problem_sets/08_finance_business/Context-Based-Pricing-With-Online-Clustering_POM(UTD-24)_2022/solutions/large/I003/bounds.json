@@ -1,0 +1,16 @@
+{
+  "instance_sha256": "76aee8ef718a0640207657f67dd05b993580e8c2ebe09500fa1611ad9bafaede",
+  "sense": "max",
+  "objective_scope": "prior_weighted_expected_revenue",
+  "benchmark": {
+    "type": "bounds",
+    "sense": "max",
+    "scope": "prior_weighted_expected_revenue",
+    "lower_bound": 2.83856585144643,
+    "upper_bound": 2.840024527434
+  },
+  "problem_id": "P0518",
+  "instance_id": "I003",
+  "lower_bound": 2.83856585144643,
+  "upper_bound": 2.840024527434
+}

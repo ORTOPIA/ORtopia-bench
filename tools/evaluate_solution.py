@@ -166,12 +166,19 @@ def registered_score(instance, reference, report, recheck=None, *, loaded=None):
     # different quantities. Both expectations must be verified together.
     if (report.get("problem_id") == "P0458" and
             report.get("objective_scope") == "unconditional_online_policy"):
-        target = exact_scalar(report.get("reference_policy_exact"))
         if (report.get("policy_verified") is not True or report.get("passed") is not True
-                or report.get("nonanticipativity_passed") is not True or target is None
-                or direction != "max" or data.get("type") != "reference"):
+                or report.get("nonanticipativity_passed") is not True or direction != "max"):
             raise ValueError("unverified_policy_expectation")
-        return target, "reference", direction, report["objective_scope"]
+        if data.get("type") == "reference":
+            target = exact_scalar(report.get("reference_policy_exact"))
+            if target is None:
+                raise ValueError("unverified_policy_expectation")
+            return target, "reference", direction, report["objective_scope"]
+        if (data.get("type") != "optimal" or scope != report["objective_scope"]
+                or exact_scalar(data.get("value")) is None):
+            raise ValueError("unverified_policy_expectation")
+    elif (report.get("problem_id") == "P0458" and scope == "unconditional_online_policy"):
+        raise ValueError("objective_scope_mismatch")
     candidate_scope = report.get("objective_scope") or report.get("scope")
     if report.get("requires_explicit_objective_scope") is True and (not scope or not candidate_scope):
         raise ValueError("objective_scope_mismatch")

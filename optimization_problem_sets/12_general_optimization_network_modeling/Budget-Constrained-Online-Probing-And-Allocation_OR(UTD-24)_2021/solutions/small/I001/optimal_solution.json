@@ -1,0 +1,12 @@
+{
+  "instance_sha256": "9fd246d65900465f4199289b58218922b5716d8bd34d828feb6fd46b2a38e596",
+  "benchmark": {
+    "type": "optimal",
+    "sense": "max",
+    "scope": "unconditional_online_policy",
+    "value": "5654526353/536870912"
+  },
+  "problem_id": "P0458",
+  "instance_id": "I001",
+  "sense": "max"
+}

@@ -54,10 +54,14 @@ def policy(d):
         slopes = np.diff(cost[stores,first],axis=-1)
         ranked = slopes[stores,history].reshape(len(keep),-1)
         count = stock-sum(first)
+        if not emit:
+            if count > 0:
+                if count < ranked.shape[1]:
+                    ranked.partition(count-1,axis=1)
+                initial += np.minimum(ranked[:,:count],0).sum(axis=1)
+            return float(mass[keep] @ initial) + d["disposal"]*stock
         order = ranked.argsort(axis=1,kind="stable")[:,:count]
         savings = np.minimum(np.take_along_axis(ranked,order,axis=1),0)
-        if not emit:
-            return float(mass[keep] @ (initial+savings.sum(axis=1))) + d["disposal"]*stock
         recourse = np.zeros_like(flags)
         nonzero = savings < 0
         np.add.at(recourse, (np.broadcast_to(keep[:,None],order.shape)[nonzero],
@@ -79,4 +83,35 @@ def policy(d):
                         best, score = tuple(a),trial
         if best == old:
             break
+    # Move one unit between two stores. This can improve the first allocation
+    # even when changing either component alone makes total cost worse.
+    origin = best
+    for i in range(n):
+        if not origin[i]:
+            continue
+        for j in range(n):
+            if i == j or origin[j]+1 >= len(choices):
+                continue
+            a = list(origin)
+            a[i] -= 1
+            a[j] += 1
+            trial = plan(tuple(a))
+            if trial < score-1e-9:
+                best, score = tuple(a), trial
     return plan(best,True)
+
+
+if __name__ == "__main__":
+    import hashlib
+    import json
+    from pathlib import Path
+    import sys
+
+    source, target = map(Path, sys.argv[1:])
+    raw = source.read_bytes()
+    data = json.loads(raw)
+    if source.resolve() == target.resolve():
+        raise ValueError("Use a separate file for the solution")
+    result = {"instance_id": data["case"], "instance_sha256": hashlib.sha256(raw).hexdigest(),
+              "variables": policy(data)}
+    target.write_text(json.dumps(result, allow_nan=False), encoding="utf8")

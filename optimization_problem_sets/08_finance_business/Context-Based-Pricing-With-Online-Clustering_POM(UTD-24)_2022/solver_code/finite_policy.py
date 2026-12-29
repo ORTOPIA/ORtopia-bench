@@ -50,3 +50,19 @@ def policy(d):
             break
         first = update
     return {"first_prices":first.tolist(),"second_prices":prices.tolist()}
+
+
+if __name__ == "__main__":
+    import hashlib
+    import json
+    from pathlib import Path
+    import sys
+
+    source, target = map(Path, sys.argv[1:])
+    raw = source.read_bytes()
+    data = json.loads(raw)
+    if source.resolve() == target.resolve():
+        raise ValueError("Use a separate file for the solution")
+    result = {"instance_id": data["case"], "instance_sha256": hashlib.sha256(raw).hexdigest(),
+              "variables": policy(data)}
+    target.write_text(json.dumps(result, allow_nan=False), encoding="utf8")
