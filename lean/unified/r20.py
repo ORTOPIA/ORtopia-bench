@@ -77,10 +77,8 @@ def _contract(pid, modules):
         if prev and prev["type"] == field["type"] and prev["owner"] == field["owner"]:
             field["meaning"] = prev["meaning"]
             field["aliases"] = prev["aliases"]
-    # The JSON format requires Chinese labels. Give every new or ambiguous
-    # field its own qualified label. Labels assist selection only, and never
-    # introduce a mathematical assumption or an expression into the model.
-    words = json.loads((late._BASE / "r20_field_labels.json").read_bytes())
+    # Qualify new or ambiguous labels without introducing mathematical assumptions.
+    words = json.loads((late._BASE / "r20_field_labels.en.json").read_bytes())
     names = public["fields"]
     owners = {}
     for key, info in names.items():
@@ -90,14 +88,25 @@ def _contract(pid, modules):
         title = info.get("meaning", "")
         if title and owners.get(terms._normal(title)) == {key}:
             continue
-        label = title or words.get(info["name"], "字段")
-        full = f"{label}（{key}）"
+        label = title or words[info["name"]]
+        full = f"{label} ({key})"
         info["meaning"] = full
         info["aliases"] = [full, *info["aliases"]]
     public["reference_modules"] = {n: late._hash(raw) for n, raw in modules.items()}
     if pid == "P0462":
         public["allocation_rule"] = "divisible"
     return public
+
+
+def legacy_aliases(pid, fields, names):
+    """Old R20 submissions qualified labels for projections absent from the base schema."""
+    words = json.loads((late._BASE / "r20_field_labels.json").read_bytes())
+    original = terms.meanings.catalogue()[pid]
+    return {
+        key: [names[key]] if field["meaning"] == original.get(key)
+        else [f"{words[field['name']]}（{key}）"]
+        for key, field in fields.items()
+    }
 
 
 def schema(pid):

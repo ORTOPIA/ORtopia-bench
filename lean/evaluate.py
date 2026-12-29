@@ -196,7 +196,7 @@ def main():
         "--input", action="store_true", help="Export the plain statement without field hints"
     )
     mode.add_argument(
-        "--schema", action="store_true", help="Export types and Chinese field meanings for encoding"
+        "--schema", action="store_true", help="Export types and English field meanings for encoding"
     )
     mode.add_argument(
         "--export-schemas", type=Path, metavar="DIR", help="Export all encoding schemas separately"

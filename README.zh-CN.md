@@ -12,12 +12,12 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ### 1. 用 Lean 检查数学模型
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [评测入口](lean/evaluate.py)
+[英文字段表](lean/whole/field_meanings.en.json) · [旧版 Lean 评测包 v4.4](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [评测入口](lean/evaluate.py)
 
 250 道题采用同一评测流程，每份模型限时 1 小时。
 
 1. **独立建模**。只向模型提供无符号题面，由它定义决策变量、约束和目标函数。
-2. **转为 JSON**。建模完成后，按该题的字段表编码，保留原有数学含义。
+2. **转为 JSON**。建模完成后，在 `main` 分支的仓库根目录运行 `python lean/evaluate.py P0450 --schema`，将 `P0450` 换为实际题号。保持数学含义不变，将所用字段的英文 `meaning` 原样填入 `bindings`，并用英文说明变量、索引和公式。[查看提交示例](lean/whole/examples/P0450.json)。
 3. **Lean 核验**。检查器将提交与参考模型比较，尝试证明重构有效或构造反例。无法判定时单独标记。
 
 ### 2. 端到端求解实验

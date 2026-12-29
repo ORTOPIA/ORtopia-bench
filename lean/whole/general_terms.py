@@ -233,18 +233,22 @@ def _field_aliases(pid, fields):
 # Encoding conventions supplement existing field labels without changing their bindings.
 INPUT_CONVENTIONS = {
     "P0027": (
-        "hubAllowed 和 arcAllowed 分别标记允许开通的有向枢纽线路和存在的普通有向弧，均先起点后终点。"
-        "两表全真（含对角线）表示旧版完整网络。"
-        "fixed 只标记必开线路，pathHub 和 fixed 仅能引用允许开通的线路。"
-        "不存在的线路或弧对应的开通及使用标志均为假，费用不表示可用性。"
+        "hubAllowed marks directed hub links that may open. arcAllowed marks existing ordinary "
+        "directed arcs. Both tables index the origin first and the destination second. "
+        "All entries true, including the diagonal, denotes the original complete network. "
+        "fixed marks mandatory links only. Both pathHub and fixed must refer only to permitted "
+        "links. Opening and use flags must be false for absent links and arcs. Costs do not "
+        "determine availability."
     ),
     "P0518": (
-        "Hist 可取可见历史与本期独立私有随机数的乘积。"
-        "openingInfo 在挂牌前提供当期情境、过往反馈和该随机数，同一期所有商品共享一次抽取以允许联合随机报价。"
-        "menu 对每个扩展历史给出整份合法报价，确定性策略可以忽略随机数。"
-        "expect 按该菜单诱导的联合律对私有随机性和市场随机性一并积分。"
-        "相同可见历史的条件报价分布不得随真实环境变化。"
-        "独立性与可测性由共享概率模型约定。"
+        "Hist may pair the visible history with an independent private draw for the current "
+        "period. Before prices are posted, openingInfo supplies the current context, past "
+        "feedback and that draw. All products share one draw per period to allow jointly "
+        "randomized prices. menu returns a complete admissible price menu for each augmented "
+        "history. Deterministic policies may ignore the draw. expect integrates both private "
+        "and market randomness under the joint law induced by the menu. Given the same visible "
+        "history, the conditional distribution of prices must be the same across true environments. "
+        "The shared probability model specifies independence and measurability."
     ),
 }
 
@@ -526,6 +530,20 @@ def _normal(s):
     return "".join(ch for ch in unicodedata.normalize("NFKC", s).casefold() if ch.isalnum())
 
 
+def _legacy_aliases(public):
+    """Reconstruct old binding labels privately, without adding them to schema exports."""
+    pid = public["problem"]
+    names = meanings.legacy_catalogue()[pid]
+    fields = {key: dict(info, aliases=[]) for key, info in public["fields"].items()}
+    if public.get("interface") == "r20":
+        from unified import r20
+        return r20.legacy_aliases(pid, fields, names)
+    _field_aliases(pid, fields)
+    if basis.pilot.has_reference(pid):
+        observation._pilot_aliases(pid, {"fields": fields})
+    return {key: [names[key], *field["aliases"]] for key, field in fields.items()}
+
+
 class Compiler:
     def __init__(self, public, bindings, *, annotations=None):
         self.annotations = annotations
@@ -537,6 +555,7 @@ class Compiler:
         fields = public["fields"]
         if not isinstance(bindings, dict) or len(bindings) > 512:
             raise Invalid("bindings must be an object of local field names")
+        legacy = None
         for key, claim in bindings.items():
             _label(key)
             if isinstance(claim, str):
@@ -552,12 +571,20 @@ class Compiler:
             matches = []
             if "meaning" in claim:
                 wording = _normal(_label(claim["meaning"]))
-                matches = [
-                    name
-                    for name, field in fields.items()
-                    if (owner is None or owner == field["owner"])
-                    and wording in {_normal(word) for word in field["aliases"]}
-                ]
+                old_label = meanings.HAN.search(wording)
+                if old_label and legacy is None:
+                    legacy = _legacy_aliases(public)
+                for name, field in fields.items():
+                    if owner is not None and owner != field["owner"]:
+                        continue
+                    words = legacy[name] if old_label else field["aliases"]
+                    if any(wording == _normal(word) for word in words):
+                        matches.append(name)
+                # Public submissions bind by the field description. A raw identifier
+                # alone is sufficient only if it is also the published meaning.
+                if annotations is not None and not old_label and len(matches) == 1:
+                    if wording != _normal(fields[matches[0]]["meaning"]):
+                        raise Invalid(f"bindings.{key}.meaning must use the published English description.")
             if direct is not None:
                 _label(direct)
                 if direct not in fields:
@@ -676,7 +703,7 @@ class Compiler:
     def check_local(self, key):
         _label(key)
         if self.annotations is not None and key not in self.annotations["axes"]:
-            raise Invalid(f"axes.{key} 缺少该索引、集合或局部量的中文含义。")
+            raise Invalid(f"axes.{key} requires a description of this index, set or local quantity.")
 
     def bind(self, key, env):
         self.check_local(key)
@@ -686,7 +713,7 @@ class Compiler:
     def field(self, base, key):
         _label(key)
         if self.annotations is not None and key not in self.mapping:
-            raise Invalid(f"bindings.{key}.meaning 缺少该字段的中文含义。")
+            raise Invalid(f"bindings.{key}.meaning is required for this field.")
         name = self.mapping.get(key, key)
         if name not in self.public["fields"]:
             raise Unaligned("Unrecognised public field: " + key)
@@ -761,7 +788,7 @@ class Compiler:
             if isinstance(node, list) and len(node) == 1 and isinstance(node[0], str) and node[0] in ROOTS:
                 key = ".".join([node[0], *reversed(path)])
                 if key not in self.annotations["roots"]:
-                    raise Invalid(f"roots.{key} 缺少该量的中文含义。")
+                    raise Invalid(f"roots.{key} requires a description of this quantity.")
         if op in ROOTS and not args:
             if op not in roots:
                 raise Invalid("This expression cannot read " + op)

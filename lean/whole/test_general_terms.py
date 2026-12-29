@@ -42,6 +42,20 @@ class WholeModelTerms(unittest.TestCase):
             ast.contract("P0278", self.folders["P0278"])["constructors"],
         )
 
+    def test_english_examples_preserve_legacy_field_bindings(self):
+        for path in sorted((Path(__file__).parent / "examples").glob("*.json")):
+            with self.subTest(problem=path.stem):
+                example = json.loads(path.read_bytes())
+                self.assertNotRegex(json.dumps(example, ensure_ascii=False), r"[\u3400-\u9fff]")
+                schema = ast.contract(path.stem, self.folders[path.stem])
+                compiled = ast.compile_model(example, schema)
+                original = ast.meanings.legacy_catalogue()[path.stem]
+                keys = ast.Compiler(schema, example["bindings"]).mapping
+                for name, key in keys.items():
+                    self.assertEqual(example["bindings"][name]["meaning"], schema["fields"][key]["meaning"])
+                    example["bindings"][name]["meaning"] = original[key]
+                self.assertEqual(ast.compile_model(example, schema), compiled)
+
     def test_formula_sections_and_split_input_compile_identically(self):
         terms = ast.compile_model(self.example, self.public)
         renamed = self.formulas()

@@ -37,7 +37,7 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
     try:
         doc = judge.unpack(raw)
         if not isinstance(doc, dict):
-            return invalid("提交须为 JSON 对象。")
+            return invalid("The submission must be a JSON object.")
         form = doc.get("version")
         if form in ("formula-meaning-1", "structured-math-1"):
             try:
@@ -52,10 +52,10 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
                 stage="valid-syntax" if validate_only else "proof-unavailable",
                 whole="not-graded" if validate_only else "unknown",
                 format=form, formulas=len(doc["formulas"]), symbols=len(doc["symbols"]),
-                reason="该格式仅检查语法。整模证明请提交 whole-model-1。",
+                reason="This format supports syntax checks only. Use whole-model-1 for a full proof.",
             )
         if form not in status["accepted_input_formats"]:
-            return invalid("本题接受 " + "、".join(status["accepted_input_formats"]) + "。字段与类型见 contract_url。")
+            return invalid("Accepted formats include " + ", ".join(status["accepted_input_formats"]) + ". See contract_url for fields and types.")
         if pid == "P0468" and form == "queue-policy-1":
             from unified import queue40
             compiled = queue40.compile_policy(doc)
@@ -70,7 +70,7 @@ def _dispatch(pid, raw, lean=None, *, validate_only=False):
         issues = [{"local_id": error.local_key, "code": "unresolved-coordinate"}] if error.local_key else []
         return dict(receipt, stage="mapping-unresolved", reason=str(error),
                     submission_feedback={"action": "revise_mapping_text", "summary": str(error), "issues": issues,
-                                         "instruction": "请用本题字段表中唯一的中文含义填写 bindings 对应项的 meaning。"})
+                                         "instruction": "Use the unique English meaning from the field table for each entry in bindings."})
     except (ValueError, UnicodeError, RecursionError) as error:
         return invalid(str(error))
 

@@ -2,82 +2,82 @@
   "version": "whole-model-1",
   "sense": "min",
   "roots": {
-    "raw": "航段库存的分期价值函数参数"
+    "raw": "Period-specific value function parameters for leg inventories"
   },
   "axes": {
-    "menu": "待售产品集合",
-    "j": "产品索引",
-    "t": "当前时段",
-    "stock": "各航段剩余座位数",
-    "i": "航段索引",
-    "u": "估值时段"
+    "menu": "Product offer set",
+    "j": "Product index",
+    "t": "Current period",
+    "stock": "Remaining seats on each leg",
+    "i": "Leg index",
+    "u": "Valuation period"
   },
   "bindings": {
     "channels": {
-      "meaning": "航段数"
+      "meaning": "Flight leg count"
     },
     "items": {
-      "meaning": "产品数"
+      "meaning": "Product count"
     },
     "traffic": {
-      "meaning": "顾客到达概率"
+      "meaning": "Customer arrival probability"
     },
     "demand": {
-      "meaning": "产品选择概率"
+      "meaning": "Product choice probability"
     },
     "later": {
-      "meaning": "首期以外的时段数"
+      "meaning": "Periods excluding the first"
     },
     "limit": {
-      "meaning": "航段初始座位数"
+      "meaning": "Initial seats per flight leg"
     },
     "use": {
-      "meaning": "产品座位消耗量"
+      "meaning": "Seat consumption by product"
     },
     "constant": {
-      "meaning": "各期估值常数项"
+      "meaning": "Value function intercept by period"
     },
     "price": {
-      "meaning": "各期航段座位边际价值"
+      "meaning": "Marginal seat value by period and flight leg"
     },
     "reward": {
-      "meaning": "产品票价"
+      "meaning": "Product fare"
     }
   },
   "formulas": [
     {
       "kind": "input",
-      "meaning": "航段数量为正",
+      "meaning": "The number of legs is positive",
       "expr": ["lt", 0, ["field", ["parameter"], "channels"]]
     },
     {
       "kind": "input",
-      "meaning": "商品数量为正",
+      "meaning": "The number of products is positive",
       "expr": ["lt", 0, ["field", ["parameter"], "items"]]
     },
     {
       "kind": "input",
-      "meaning": "到达概率非负",
+      "meaning": "Arrival probabilities are nonnegative",
       "expr": ["le", 0, ["field", ["input"], "traffic"]]
     },
     {
       "kind": "input",
-      "meaning": "到达概率至多为一",
+      "meaning": "Arrival probabilities do not exceed one",
       "expr": ["le", ["field", ["input"], "traffic"], 1]
     },
     {
       "kind": "input",
-      "meaning": "各销售集合的选择概率非负且合计至多为一",
+      "meaning": "Choice probabilities in each offer set are nonnegative and sum to at most one",
       "expr": ["forall", "menu", ["Finset", ["Fin", ["field", ["parameter"], "items"]]], ["and", ["forall", "j", ["Fin", ["field", ["parameter"], "items"]], ["implies", ["mem", ["var", "j"], ["var", "menu"]], ["le", 0, ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]]]], ["le", ["sumIn", "j", ["Fin", ["field", ["parameter"], "items"]], ["var", "menu"], ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]], 1]]]
     },
     {
       "kind": "constraint",
-      "meaning": "各期的库存与销售集合满足贝尔曼上界",
+      "meaning": "Inventory and offer sets satisfy the Bellman upper bound in each period",
       "expr": ["forall", "t", ["Fin", ["add", ["field", ["parameter"], "later"], 1]], ["forall", "stock", ["arrow", ["Fin", ["field", ["parameter"], "channels"]], "Nat"], ["forall", "menu", ["Finset", ["Fin", ["field", ["parameter"], "items"]]], ["implies", ["forall", "i", ["Fin", ["field", ["parameter"], "channels"]], ["le", ["app", ["var", "stock"], ["var", "i"]], ["app", ["field", ["input"], "limit"], ["var", "i"]]]], ["implies", ["forall", "j", ["Fin", ["field", ["parameter"], "items"]], ["implies", ["mem", ["var", "j"], ["var", "menu"]], ["forall", "i", ["Fin", ["field", ["parameter"], "channels"]], ["le", ["app", ["field", ["input"], "use"], ["var", "i"], ["var", "j"]], ["app", ["var", "stock"], ["var", "i"]]]]]], ["ge", ["add", ["sub", ["app", ["field", ["raw"], "constant"], ["var", "t"]], ["finNextOr", ["field", ["raw"], "constant"], ["var", "t"], ["add", ["field", ["parameter"], "later"], 1], 0]], ["sum", "i", ["Fin", ["field", ["parameter"], "channels"]], ["sub", ["mul", ["app", ["field", ["raw"], "price"], ["var", "t"], ["var", "i"]], ["cast", "Real", ["app", ["var", "stock"], ["var", "i"]]]], ["mul", ["finNextOr", ["lambda", "u", ["Fin", ["add", ["field", ["parameter"], "later"], 1]], ["app", ["field", ["raw"], "price"], ["var", "u"], ["var", "i"]]], ["var", "t"], ["add", ["field", ["parameter"], "later"], 1], 0], ["sub", ["cast", "Real", ["app", ["var", "stock"], ["var", "i"]]], ["sumIn", "j", ["Fin", ["field", ["parameter"], "items"]], ["var", "menu"], ["mul", ["mul", ["field", ["input"], "traffic"], ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]], ["cast", "Real", ["app", ["field", ["input"], "use"], ["var", "i"], ["var", "j"]]]]]]]]]], ["sumIn", "j", ["Fin", ["field", ["parameter"], "items"]], ["var", "menu"], ["mul", ["mul", ["field", ["input"], "traffic"], ["app", ["field", ["input"], "demand"], ["var", "menu"], ["var", "j"]]], ["app", ["field", ["input"], "reward"], ["var", "j"]]]]]]]]]]
     },
     {
       "kind": "objective",
-      "meaning": "初始库存对应的价值上界",
+      "meaning": "Upper bound on the value of initial inventory",
       "expr": ["add", ["app", ["field", ["raw"], "constant"], 0], ["sum", "i", ["Fin", ["field", ["parameter"], "channels"]], ["mul", ["app", ["field", ["raw"], "price"], 0, ["var", "i"]], ["cast", "Real", ["app", ["field", ["input"], "limit"], ["var", "i"]]]]]]
     }
   ]

@@ -200,11 +200,12 @@ def describe(pid, public, folder):
         )
         if observed is None or len(types) != 2:
             raise ValueError(f"{pid}: review the updated public portfolio projection")
+        labels = {"a": "Portfolio allocation component", "b": "Selected return threshold"}
         for component, field in zip(layout["components"], observed.groups(), strict=True):
-            aliases, axes, _, _, accessor = PROFILES[pid].symbols[field]
+            _, axes, _, _, accessor = PROFILES[pid].symbols[field]
             if accessor != "x." + field:
                 raise ValueError(f"{pid}: unexpected portfolio observation accessor")
-            component.update(aliases=aliases, axis_roles=axes, decision_field=field)
+            component.update(aliases=[labels[field]], axis_roles=axes, decision_field=field)
         layout.update(
             source="lean/WholeReference.lean",
             source_sha256=basis.rows.source_digest(path.read_bytes()),

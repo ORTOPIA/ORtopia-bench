@@ -15,12 +15,12 @@ ORtopia-bench 还收录了两类传统数学规划求解器通常无法直接完
 
 ### 1. 用 Lean 检查数学模型
 
-[下载 Lean 评测包](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [评测入口](lean/evaluate.py)
+[英文字段表](lean/whole/field_meanings.en.json) · [旧版 Lean 评测包 v4.4](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [评测入口](lean/evaluate.py)
 
 250 道题采用同一评测流程，每份模型限时 1 小时。
 
 1. **独立建模**。只向模型提供无符号题面，由它定义决策变量、约束和目标函数。
-2. **转为 JSON**。建模完成后，按该题的字段表编码，保留原有数学含义。
+2. **转为 JSON**。建模完成后，在 `main` 分支的仓库根目录运行 `python lean/evaluate.py P0450 --schema`，将 `P0450` 换为实际题号。保持数学含义不变，将所用字段的英文 `meaning` 原样填入 `bindings`，并用英文说明变量、索引和公式。[查看提交示例](lean/whole/examples/P0450.json)。
 3. **Lean 核验**。检查器将提交与参考模型比较，尝试证明重构有效或构造反例。无法判定时单独标记。
 
 ### 2. 端到端求解实验
@@ -121,12 +121,12 @@ ORtopia-bench also includes two classes of problems that conventional mathematic
 
 ### 1. Check a mathematical model with Lean
 
-[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [Evaluation script](lean/evaluate.py)
+[English field definitions](lean/whole/field_meanings.en.json) · [Archived Lean evaluator v4.4](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [Evaluation script](lean/evaluate.py)
 
 All 250 problems follow the same process, with a one-hour limit per submission.
 
 1. **Formulate independently.** Give the model only the problem statement without mathematical notation. Let it define the decision variables, constraints and objective.
-2. **Encode in JSON.** Use the problem’s field definitions to encode the completed formulation, preserving its mathematical meaning.
+2. **Encode in JSON.** After modeling, run `python lean/evaluate.py P0450 --schema` from the repository root on `main`, substituting your problem ID. Preserve the formulation, copy the English `meaning` of each field you use into `bindings`, and describe variables, indices and formulas in English. [See an example submission](lean/whole/examples/P0450.json).
 3. **Verify with Lean.** The evaluator compares the submission with the reference model and searches for a proof of valid reformulation or a counterexample. Inconclusive results are reported separately.
 
 ### 2. End-to-end problem solving

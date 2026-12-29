@@ -86,6 +86,11 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(set(bundle), {"problem", "language", "statement", "version"})
         schemas = self.root / "schemas"
         self.assertEqual(self.cli("--export-schemas", str(schemas))["exported"], 250)
+        for path in schemas.glob("*.json"):
+            schema = json.loads(path.read_bytes())
+            self.assertNotRegex(json.dumps(schema, ensure_ascii=False), r"[\u3400-\u9fff]", path.stem)
+            for field in schema["fields"].values():
+                self.assertRegex(field["meaning"], "[A-Za-z]")
         self.assertEqual(json.loads((schemas / "P0543.json").read_bytes()), self.cli("P0543", "--schema"))
         self.cli("--export-all", str(target), code=2, error="new writable directory")
         self.cli("--batch", str(evaluate.HERE / "whole/examples"), "--require-all", "--validate-only",
@@ -125,7 +130,7 @@ class EvaluationTests(unittest.TestCase):
                 edit(doc)
                 check(doc, field)
         check(dict(version="whole-model-1", sense="max", accepts=["true"], feasible=["true"], value=0), "formulas")
-        check(dict(version="formula-meaning-1", sense="min", axes={"a": "items"}, symbols=[], formulas=[]), "axes.a")
+        check(dict(version="formula-meaning-1", sense="min", axes={"a": "  "}, symbols=[], formulas=[]), "axes.a")
 
     def test_missing_compiler_is_an_error(self):
         receipt = self.cli("P0450", str(self.example), "--lean", str(self.root / "absent"), code=2)

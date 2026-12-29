@@ -2,43 +2,43 @@
   "version": "whole-model-1",
   "sense": "min",
   "roots": {
-    "raw": "补贴价格产量"
+    "raw": "Subsidy, price and output"
   },
   "raw_type": "Plan",
   "bindings": {
     "netDomain": {
-      "meaning": "净值定义域（WholeReference.Input.netDomain）"
+      "meaning": "Domain of net value (WholeReference.Input.netDomain)"
     },
     "nominal": {
-      "meaning": "名义值（WholeReference.Input.nominal）"
+      "meaning": "Nominal value (WholeReference.Input.nominal)"
     },
     "noise": {
-      "meaning": "扰动（WholeReference.Input.noise）"
+      "meaning": "Disturbance (WholeReference.Input.noise)"
     },
     "cost": {
-      "meaning": "成本（WholeReference.Input.cost）"
+      "meaning": "Cost (WholeReference.Input.cost)"
     },
     "target": {
-      "meaning": "目标（WholeReference.Input.target）"
+      "meaning": "Target (WholeReference.Input.target)"
     },
     "subsidy": {
-      "meaning": "补贴（WholeReference.Plan.subsidy）"
+      "meaning": "Subsidy (WholeReference.Plan.subsidy)"
     },
     "price": {
-      "meaning": "价格（WholeReference.Plan.price）"
+      "meaning": "Price (WholeReference.Plan.price)"
     },
     "units": {
-      "meaning": "单元（WholeReference.Plan.units）"
+      "meaning": "Unit (WholeReference.Plan.units)"
     }
   },
   "axes": {
-    "u": "偏离价格",
-    "v": "偏离产量",
-    "z": "需求噪声"
+    "u": "Alternative price",
+    "v": "Alternative output",
+    "z": "Demand noise"
   },
   "formulas": [
     {
-      "meaning": "补贴非负",
+      "meaning": "Subsidy is nonnegative",
       "kind": "constraint",
       "expr": [
         "le",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "meaning": "允许的价格、产量和非负需求",
+      "meaning": "Admissible prices and output with nonnegative demand",
       "kind": "constraint",
       "expr": [
         "and",
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "meaning": "达到期望销量目标",
+      "meaning": "Expected sales meet the target",
       "kind": "constraint",
       "expr": [
         "le",
@@ -229,7 +229,7 @@
       ]
     },
     {
-      "meaning": "对全部合法偏离，生产商当前利润不低于偏离利润",
+      "meaning": "Current producer profit dominates profit from every admissible deviation",
       "kind": "constraint",
       "expr": [
         "forall",
@@ -500,7 +500,7 @@
     },
     {
       "kind": "objective",
-      "meaning": "单位补贴乘期望销量",
+      "meaning": "Unit subsidy times expected sales",
       "expr": [
         "mul",
         [

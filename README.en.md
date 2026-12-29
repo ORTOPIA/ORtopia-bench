@@ -12,12 +12,12 @@ ORtopia-bench also includes two classes of problems that conventional mathematic
 
 ### 1. Check a mathematical model with Lean
 
-[Download the Lean evaluator](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [Evaluation script](lean/evaluate.py)
+[English field definitions](lean/whole/field_meanings.en.json) · [Archived Lean evaluator v4.4](https://github.com/ORTOPIA/ORtopia-bench/releases/download/lean-250-v4.4/ORtopia-Lean.zip) · [Evaluation script](lean/evaluate.py)
 
 All 250 problems follow the same process, with a one-hour limit per submission.
 
 1. **Formulate independently.** Give the model only the problem statement without mathematical notation. Let it define the decision variables, constraints and objective.
-2. **Encode in JSON.** Use the problem’s field definitions to encode the completed formulation, preserving its mathematical meaning.
+2. **Encode in JSON.** After modeling, run `python lean/evaluate.py P0450 --schema` from the repository root on `main`, substituting your problem ID. Preserve the formulation, copy the English `meaning` of each field you use into `bindings`, and describe variables, indices and formulas in English. [See an example submission](lean/whole/examples/P0450.json).
 3. **Verify with Lean.** The evaluator compares the submission with the reference model and searches for a proof of valid reformulation or a counterexample. Inconclusive results are reported separately.
 
 ### 2. End-to-end problem solving

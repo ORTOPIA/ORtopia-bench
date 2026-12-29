@@ -107,7 +107,12 @@ class UnifiedChecks(unittest.TestCase):
             self.assertEqual(schema["interface"], "r20")
             self.assertIn("WholeReference.lean", schema["reference_modules"])
             self.assertNotIn("Submission.lean", schema["reference_modules"])
-            self.assertTrue(all(x["meaning"] for x in schema["fields"].values()))
+            self.assertNotRegex(json.dumps(schema, ensure_ascii=False), r"[\u3400-\u9fff]", pid)
+            bindings = {}
+            for name, entry in schema["fields"].items():
+                self.assertRegex(entry["meaning"], "[A-Za-z]")
+                bindings[name] = {"meaning": entry["meaning"]}
+            self.assertEqual(r20.terms.Compiler(schema, bindings).mapping, {k: k for k in bindings})
         raw = R20_EXAMPLE.read_bytes()
         self.assertEqual(r20.check("P0473", raw, None, True)["stage"], "valid-syntax")
         self.assertEqual(r20.check("P0473", raw, None)["stage"], "dependency-unavailable")

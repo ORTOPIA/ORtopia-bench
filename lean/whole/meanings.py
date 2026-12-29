@@ -1,4 +1,4 @@
-"""Chinese business annotations shared by the public CLI, HTTP and batch grader."""
+"""English business annotations shared by the public CLI, HTTP and batch grader."""
 
 from functools import lru_cache
 import json
@@ -10,6 +10,12 @@ HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0002a6df]")
 
 @lru_cache(maxsize=1)
 def catalogue():
+    return json.loads(Path(__file__).with_name("field_meanings.en.json").read_bytes())
+
+
+@lru_cache(maxsize=1)
+def legacy_catalogue():
+    """Read only when matching a submission made against an earlier schema."""
     return json.loads(Path(__file__).with_name("field_meanings.zh-CN.json").read_bytes())
 
 
@@ -17,33 +23,39 @@ def annotate(pid, fields):
     """Only add a label to its own declared projection, never by field order."""
     names = catalogue().get(pid, {})
     if names.keys() != fields.keys():
-        raise RuntimeError(f"{pid}: Chinese field catalogue does not match the public contract")
+        raise RuntimeError(f"{pid}: English field catalogue does not match the public contract")
     for key, entry in fields.items():
         entry["meaning"] = names[key]
-        entry["aliases"] = list(dict.fromkeys([names[key], *entry["aliases"]]))
+        # Pilot observation components share these lists with their projections.
+        aliases = entry["aliases"]
+        aliases[:] = list(dict.fromkeys([names[key], *(a for a in aliases if not HAN.search(a))]))
 
 
-def chinese(value, path):
-    if not isinstance(value, str) or not HAN.search(value):
-        raise ValueError(f"{path} 需要用中文说明业务含义。")
+def description(value, path):
+    # Older submissions can still be replayed with their original annotations.
+    if not isinstance(value, str) or not (re.search("[A-Za-z]", value) or HAN.search(value)):
+        raise ValueError(f"{path} requires a description in English.")
 
 
 def labels(items, path):
     if not isinstance(items, dict):
-        raise ValueError(f"{path} 需要用对象列出本地名称及其中文含义。")
+        raise ValueError(f"{path} must map local names to their meanings.")
     for key, value in items.items():
         if not key.strip() or len(key) > 256:
-            raise ValueError(f"{path} 中的名称不能为空或超过 256 个字符。")
-        chinese(value, f"{path}.{key}")
+            raise ValueError(f"Names in {path} must contain 1 to 256 characters.")
+        description(value, f"{path}.{key}")
 
 
 def descriptions(rows, section):
     if not isinstance(rows, list):
-        raise ValueError(f"{section} 需要用数组逐项填写中文含义。")
+        raise ValueError(f"{section} must be an array of entries with meanings.")
     for i, row in enumerate(rows):
         if not isinstance(row, dict):
-            raise ValueError(f"{section}[{i}] 应为对象。")
-        chinese(row.get("meaning"), f"{section}[{i}].meaning")
+            raise ValueError(f"{section}[{i}] must be an object.")
+        path = f"{section}[{i}].meaning"
+        description(row.get("meaning"), path)
+        if section == "formulas" and row["meaning"].strip().casefold() == row.get("kind"):
+            raise ValueError(f"{path} must describe the formula beyond its kind.")
 
 
 def check_legacy(doc):
@@ -55,18 +67,18 @@ def check_legacy(doc):
 
 def check_whole(doc):
     if "formulas" not in doc or doc.keys() & {"accepts", "feasible", "value"}:
-        raise ValueError("请用 formulas 逐条提交输入条件、约束和目标函数，每项包含 kind、meaning 和 expr。")
+        raise ValueError("List input conditions, constraints and the objective in formulas with kind, meaning and expr.")
     descriptions(doc["formulas"], "formulas")
     labels(doc.get("axes"), "axes")
     labels(doc.get("roots"), "roots")
     if "raw" not in doc["roots"]:
-        raise ValueError("roots.raw 需要说明决策变量的中文含义。")
+        raise ValueError("Describe the decision variables in roots.raw.")
     for key in doc["roots"]:
         if not re.fullmatch(r"(raw|parameter|input)(\.(fst|snd))*", key):
-            raise ValueError(f"roots 中没有这种路径：{key}")
+            raise ValueError(f"Unknown path in roots ({key}).")
     if not isinstance(doc.get("bindings"), dict):
-        raise ValueError("bindings 需要列出每个字段的本地名和中文 meaning。")
+        raise ValueError("Map each local field name in bindings to its English meaning.")
     for key, claim in doc["bindings"].items():
         if not isinstance(claim, dict) or set(claim) != {"meaning"}:
-            raise ValueError(f"bindings.{key} 请仅填写中文 meaning，由评测器匹配字段。")
-        chinese(claim["meaning"], f"bindings.{key}.meaning")
+            raise ValueError(f"bindings.{key} must contain only the meaning from the field table.")
+        description(claim["meaning"], f"bindings.{key}.meaning")
