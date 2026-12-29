@@ -1,0 +1,21 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0412",
+  "instance_sha256": "1be7f3538eb8ebb30a02181d246ddc937517a67fab86a61f6a87bd0878a10b96",
+  "template": true,
+  "decisions": {
+    "decision_values": {
+      "encoding": "scenario_train_boardings_v1",
+      "departure_indices": [
+        [],
+        []
+      ],
+      "boarding": []
+    },
+    "objective_value": null
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Give one list of integer departures per line. For every demand scenario, supply integer boarding counts indexed by line, station and departure in input order. Report the full waiting and service cost objective.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。为两条线路分别填写整数发车时段。上车人数为整数，维度依次是需求场景、线路、车站和班次，均按输入排序。填写包含等待和运营成本的总目标值。"
+  }
+}

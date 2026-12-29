@@ -1,19 +1,101 @@
-# Dynamic personalized pricing with privacy constraints
+# Dynamic personalized pricing with private demand information
 
-**Model.** Fix a horizon $T$, feature dimension $d$, and contexts $x_{1:T}$ chosen before pricing. The product is in unlimited supply. With $\mathcal F_0$ empty and $\mathcal F_t=((x_j,y_j,p_j))_{j=1}^t$, the retailer observes $x_t$, offers $p_t\in[0,1]$, then observes $y_t$. The optimizer uses $x_t$ and historical releaser outputs. Write $\phi_t=\phi(x_t,p_t)$. For a supported outcome $y$ and $z=\phi_t^\top\theta$, the likelihood is $q_\theta(y\mid\phi_t)=\exp\{\zeta[yz-m(z)]+h(y)\}$. The environment has fixed hidden parameter $\theta^*$ and conditional mean $f(\phi_t^\top\theta^*)$, where $f=m'$. The business objective is to maximize expected total revenue $\mathbb E[\sum_{t=1}^T p_ty_t]$.
+## Customers, prices and demand
 
-The model requires $|y_t|\le B_Y<\infty$ on every admissible record, $\sup_{x,p}\|\phi(x,p)\|_2\le1$, and $\|\theta^*\|_2\le1$. The function $f:\mathbb R\to[0,1]$ is continuously differentiable and strictly increasing. Finite $K,G\ge1$ satisfy $1/K\le f'(z)\le K$ on $|z|\le2$ and $1/G\le\zeta\le G$. For $H_t=(x_t,p_t,\mathcal F_{t-1})$ and $\xi_t=y_t-f(\phi_t^\top\theta^*)$, the assumptions are $\phi_t\perp\xi_t$, $\mathbb E[\xi_t\mid x_t,p_t]=\mathbb E[\xi_t\mid H_t]=0$, and $\mathbb E[e^{\lambda\xi_t}\mid H_t]\le e^{\lambda^2s^2/2}$ for every real $\lambda$ and some finite $s$.
+A retailer has unlimited stock of one product. Customer contexts $x_{1:T}$ are fixed in advance. At time $t$, the retailer observes $x_t$, quotes $p_t\in[0,1]$ and then observes a purchase $y_t\in\{0,1\}$. Let $\mathcal F_t$ be the history of completed transactions, $\phi_t=\phi(x_t,p_t)$ and $\|\phi(x,p)\|_2\le1$. The demand parameter $\|\theta^*\|_2\le1$ is unavailable to the pricing rule. The three instances use Bernoulli demand with a logistic mean.
 
-**Pricing rule to be evaluated.** Use integer $0\le T_0\le T$, positive integer call cap $D_\infty$, positive budgets $(\varepsilon_i,\delta_i)$ for $i=1,2$, $\rho\ge1$, and $\gamma>0$. Initialize $(\Lambda,\widehat\theta,c)=(\rho I_d,0,0)$. Set $\delta'_2=\delta_2/(2D_\infty)$ and $\varepsilon'_2=\varepsilon_2/[2\sqrt{2D_\infty\ln(1/\delta'_2)}]$. For $t\le T_0$, use independent ideal $U_t\sim\mathrm{Uniform}[0,1]$ as the offers.
+$$
+f(z)=\frac{1}{1+\exp(-z)},\qquad \Pr(y_t=1\mid x_t,p_t,\mathcal F_{t-1})=f(\phi_t^\top\theta^*).
+$$
 
-Maintain one horizon-$T$ tree for accumulating feature outer products with depth $k=\lceil\log_2T\rceil$, $\delta_c=\delta_1/(2k)$, $\varepsilon_c=\varepsilon_1/[2k\ln(1/\delta_c)]$, and $\sigma^2=2\ln(1.25/\delta_c)/\varepsilon_c^2$. Exact and noisy blocks $S_\ell,\widehat S_\ell$ start at zero for $0\le\ell<k$. After row $j$, for $1\le j<T$, let $u$ be the position of its lowest set bit. Form $S_u=\phi_j\phi_j^\top+\sum_{\ell<u}S_\ell$ using the old lower blocks, clear both arrays below $u$, and set $\widehat S_u=S_u+W^j$. Release $R_j=\sum_{\ell:\,\mathrm{bit}_\ell(j)=1}\widehat S_\ell$, whose underlying sum is $\sum_{t\le j}\phi_t\phi_t^\top$. Each perturbation $W^j$ is symmetric with Gaussian entries $W^j_{ab}=W^j_{ba}$ of law $N(0,\sigma^2)$, independent across unordered index pairs and periods. For $T_0=0$, the initial release $R_0$ needed for the first offer is unspecified.
+Demand minus its conditional mean has conditional expectation zero. Expected revenue is $V=\mathbb E[\sum_{t=1}^T p_ty_t]$. The small and medium tasks minimize expected regret under a prescribed pricing rule. The large task maximizes a guaranteed lower bound on the expected revenue of that rule.
 
-For every $n=T_0+1,\ldots,T$, read $R_{n-1}$ and form $A_n=R_{n-1}+\rho I_d$. Test $\det A_n>2\det\Lambda$ and $c<D_\infty$ against the pre-update states. If both hold, obtain a fit and assign $(\Lambda,\widehat\theta,c)\leftarrow(A_n,\widehat\theta_n,c+1)$. Otherwise retain all three. For the fit, let $e=\varepsilon'_2$, $a=\delta'_2$, $B_1=(B_Y+1)G$, $B_2=KG$, $r=\max(\rho,2B_2/e)$ and $\nu^2=B_1^2[8\ln(2/a)+4e]/e^2$. Draw $w\sim N(0,\nu^2 I_d)$ once and hold it fixed. The new estimate is
+## Information available for a quote
 
-$$\widehat\theta_n=\arg\min_{\|\theta\|_2\le2}\left\{\sum_{t=1}^{n-1}-\ln q_\theta(y_t\mid\phi_t)+\tfrac r2\|\theta\|_2^2+w^\top\theta\right\}.$$
+During periods $1,\ldots,T_0$, prices are independent uniform draws on $[0,1]$. Subsequent quotes use only current context and private summaries through $t-1$. One binary partition covers the horizon. Write $\mathcal B(j)$ for the aligned dyadic blocks partitioning $1,\ldots,j$ in decreasing powers of two from the binary expansion of $j$. A block reused in different prefixes carries the same noise. For $1\le j<T$, the release is
 
-Use the accepted states to maximize $S_n(p)=\min\{1,p f(\phi_n^\top\widehat\theta)+\gamma\sqrt{\phi_n^\top\Lambda^{-1}\phi_n}\}$ over $[0,1]$. Here $\phi_n=\phi(x_n,p_n)$, where $p_n$ is the current offer.
+$$
+R_j=\sum_{B\in\mathcal B(j)}\left(\sum_{s\in B}\phi_s\phi_s^\top+W_B\right).
+$$
 
-In the case $T_0\ge 2$, $d=1$, scalar $x$, $\phi(x,p)=(1+x)/2$, and $f(z)=1/(1+e^{-z})$, the retailer chooses the highest price among all tied maximizers.
+The $W_B$ are symmetric with independent centered Gaussian entries across blocks and upper-triangular positions. Write $m=\lceil\log_2 T\rceil$. The covariance and estimation budgets are $(\varepsilon_1,\delta_1)$ and $(\varepsilon_2,\delta_2)$, respectively. Let $D$ be the maximum number of estimates. The base standard deviation and per-fit parameters satisfy
 
-**Privacy.** Let $D\sim_tD'$ mean replacement of one $(x_t,y_t)$ row, with all other rows fixed. For every measurable $E\subseteq[0,1]^{T-t}$, anticipating privacy requires $\Pr_D(p_{>t}\in E)\le e^\varepsilon\Pr_{D'}(p_{>t}\in E)+\delta$. With total budgets $\varepsilon=\varepsilon_1+\varepsilon_2$ and $\delta=\delta_1+\delta_2$, determine the offers $p_1,\ldots,p_T$ under this rule and assess its expected total revenue and privacy guarantee for subsequent public offers.
+$$
+\begin{aligned}
+a_1&=\delta_1/(2m),& e_1&=\frac{\varepsilon_1}{2m\ln(1/a_1)},& \sigma&=\frac{\sqrt{2\ln(1.25/a_1)}}{e_1},\\
+a_2&=\delta_2/(2D),& e_2&=\frac{\varepsilon_2}{2\sqrt{2D\ln(1/a_2)}},& \nu^2&=\frac{4[8\ln(2/a_2)+4e_2]}{e_2^2}.
+\end{aligned}
+$$
+
+Initially $(\Lambda,\widehat\theta,c)=(\rho I_d,0,0)$, with $c$ the estimate count. At $t>T_0$, the proposed matrix is $A_t=\rho I_d+R_{t-1}$ in the small and medium instances, with noise standard deviation $\sigma$. The large instance uses $2\sigma$ and $A_t=\rho I_d+\Pi_+(R_{t-1})$, where $\Pi_+$ projects onto positive semidefinite matrices. A new state is required exactly when $c<D$ and $\det A_t>2\det\Lambda$. Otherwise all three quantities are unchanged.
+
+A new state has matrix $A_t$, count $c+1$ and the following estimate using all earlier transactions. For each fit the perturbation $w\sim N(0,\nu^2 I_d)$ is independent and fixed within that fit. The penalty is $r=\max\{\rho,2K/e_2\}$ for logistic derivative bound $K$ on $[-2,2]$.
+
+$$
+\widehat\theta=\underset{\|\theta\|_2\le2}{\arg\min}\left\{
+\sum_{s<t}\big[\ln(1+\exp(\phi_s^\top\theta))-y_s\phi_s^\top\theta\big]
++\frac r2\|\theta\|_2^2+w^\top\theta\right\}.
+$$
+
+The quote must be the largest price attaining the maximum capped score in the applicable state. The feature in the score is evaluated at the candidate price.
+
+$$
+\begin{aligned}
+S_t(p)&=\min\left\{1,\ p f\big(\phi(x_t,p)^\top\widehat\theta\big)
++\gamma\sqrt{\phi(x_t,p)^\top\Lambda^{-1}\phi(x_t,p)}\right\},\\
+p_t&=\max\left(\underset{p\in[0,1]}{\arg\max}\ S_t(p)\right).
+\end{aligned}
+$$
+
+For databases $D_1,D_2$ differing only in customer $t$'s record $(x_t,y_t)$, the privacy requirement concerns future public quotes. For every measurable set $E$ of future price sequences, with common exploration offers,
+
+$$
+\Pr_{D_1}(p_{>t}\in E)\le e^{\varepsilon_1+\varepsilon_2}\Pr_{D_2}(p_{>t}\in E)+\delta_1+\delta_2.
+$$
+
+## Small I003 and medium I004
+
+Small I003 has $d=1$, $T=24$, $T_0=4$, $\phi(x_t,p)=(1+x_t)/2$ and $K=2+\exp(2)+\exp(-2)$. Contexts and the true parameter for evaluating demand are given. The submitted offers cover all periods of the first replication, including its registered exploration draws.
+
+The input field `random_seed` determines four independent streams. For replication 1, the exploration stream key is the ASCII string `{random_seed}/explore/1`, with the decimal seed replacing the entire placeholder and no spaces or newline. Its SHA-256 digest, interpreted as an unsigned big-endian integer, is the integer seed for Python’s `random.Random` (MT19937). The first `T0` successive 53-bit uniform values from `random()` are the exploration prices in chronological order. The independent keys for purchases, covariance noise and fit noise replace `explore` with `purchase`, `cov` and `mle`, respectively. These use `random()` for purchase uniforms and `gauss` for centered Gaussian draws at the stated scales.
+
+Medium I004 has $d=10301$, $T=67108871$, $T_0=67108864$ and $K=10$. With zero-based unit vectors $e_j$ and $j=(t-1)\bmod d$, $\phi(x_t,p)=0.8e_j+0.6e_{(j+1)\bmod d}$. The true parameter is a normalized vector of independent standard normal draws from the instance's demand-parameter stream. Specify the exploration stream and each adaptive quote.
+
+The input seed is split into unsigned 32-bit words `lo` and `hi` in low-to-high order. For stream number `s`, the NumPy `SeedSequence` is `[lo, hi, s, 0, 0, 0, 0]`, with generator `PCG64DXSM`. Stream 1 supplies the first `T0` double-precision uniform draws from `Generator.random` in customer order. Stream 2 supplies independent purchase uniforms. The true parameter is the first `d` draws of `Generator.standard_normal` from stream 4, normalized to unit Euclidean length. The exploration stream may be identified by its original seed and length without listing all draws.
+
+Both tasks measure expected regret relative to a seller who knows demand and can choose any price in every period. The expectation covers all sources of randomness, including exploration. A single realized purchase history does not define the objective.
+
+$$
+\min\ \mathcal R=\sum_{t=1}^T\max_{p\in[0,1]}p f(\phi(x_t,p)^\top\theta^*)-V.
+$$
+
+## Large H001: expected revenue guarantee
+
+Here $T=1012041$, $T_0=4096$, $d=4$, $\rho=400$, $\gamma=1/2$ and $D=15$. A public row contains $(s,k,b,x,y,z,w)$ in order of shift, switch, bias, three attributes and sensitivity. Row notation below is local to one customer. The seven upper price ticks are $P=(88+s,130+s,160+s,185+s,212+s,235+s,256)$, with $P_{-1}=0$. In band $j=0,\ldots,6$, the upper price is $p_j=P_j/256$ and the feature is $v_j/64$. Each band includes its upper endpoint. The first includes zero. With clipping to $[-49,49]$, the numerators are
+
+$$
+\begin{aligned}
+v_{j1}&=\operatorname{clip}\big(38+b-3j-w\max(0,j-k+1),-49,49\big),\\
+v_{j2}&=x+2(j-3),\\
+v_{j3}&=y+((j^2+1)\bmod 7)-3,\\
+v_{j4}&=z+((2j+1)\bmod 5)-2.
+\end{aligned}
+$$
+
+Each adaptive period has a nonempty set $J_t$ of retained upper endpoints. Every possible highest-price maximizer must remain in this set. Write $R=\lfloor\sqrt{\rho}\rfloor$. The initial set consists of all seven indices except those $i$ for which some $j>i$ satisfies
+
+$$
+2R\cdot 64(P_j-P_i)>9(P_i R+256)\|v_j-v_i\|_2.
+$$
+
+For $i=0,\ldots,5$ and $t>T_0$, a decision $h_{it}=0$ makes no further exclusion. A positive $h_{it}$ must be odd and between 5 and 255. It requests exclusion of an initially eligible endpoint and specifies a maximum depth for a binary interval cover of the fitted index in $[-2,2]$. Each exclusion must be valid over the entire ball $\|\widehat\theta\|_2\le2$ and $\Lambda\succeq\rho I_d$, accounting for both the bonus and cap. In each covered region some rival endpoint must beat the excluded score, or tie at a higher price. No exclusion may remove the last eligible endpoint.
+
+For customer $t$ and band $j$, write $p_{tj}=P_{tj}/256$, $p_{t,-1}=0$ and $\mu_{tj}=f(v_{tj}^\top\theta^*/64)$. The simulator holds $\theta^*$ privately. The objective maximizes the following lower bound on expected revenue over all admissible exclusion decisions.
+
+$$
+\max_{h}\ L(h)=
+\sum_{t=1}^{T_0}\sum_{j=0}^{6}\frac{p_{tj}^2-p_{t,j-1}^2}{2}\,\mu_{tj}
++\sum_{t=T_0+1}^T\min_{j\in J_t(h)}p_{tj}\mu_{tj}.
+$$
+
+The first term integrates uniform exploration over each band. The second uses the lowest expected revenue among the retained endpoints for each adaptive customer. Public data support eligibility checks. Numerical revenue evaluation also requires the private demand parameter.

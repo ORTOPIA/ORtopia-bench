@@ -1,7 +1,7 @@
 \documentclass[UTF8]{ctexart}
 \usepackage{amsmath,amssymb}
 \begin{document}
-\section*{区域协同交通信号控制：完整当前问题定义}
+\section*{区域协同交通信号控制}
 本问题以实例给定的中观道路网络、车辆需求和信号相位为输入，优化区域协同交通信号控制策略。
 
 \subsection*{环境与状态}
@@ -33,39 +33,20 @@ $Q,M,O$分别为排队、在途和占用车辆数，$G,D,B$为累计产生、完
 \subsection*{策略与信号可行性}
 每隔$\delta$秒每个区域选动作$a_i\in\{0,1\}$。动作0按
 $\arg\max_{e\in\operatorname{in}(v)}O_e/(L_en_e)$选择预设绿灯相位，
-对应原文Algorithm 1的密度及预设相位选择；动作1按周期顺序轮转相位。
+动作1按周期顺序轮转相位。
 切换仅在当前绿灯达到最小时长后执行；达到最大绿灯时长必须换至其他相位。
 黄灯和全红持续输入给定秒数，期间不放行，结束后新绿灯计时从0开始。
 仿真终点截断的最后一段绿灯可短于最小时长，不能超过最大时长。
 
 智能体$i$的观测由总排队数三级分类（阈值5、10）、排队最大的两个路口编号、
 两路口分类和上一动作共6项组成；与按区域中心距离选定的邻居观测拼接。
-邻居平均动作$\bar a_i=|\mathcal N_i|^{-1}\sum_{j\in\mathcal N_i}a_j$用于策略；
-实现中用邻居动作之和作为等价的表索引，因每个区域邻居数固定。
-同一候选策略根据当前观测及以往动作选择信号控制。
+策略使用邻居平均动作$\bar a_i=|\mathcal N_i|^{-1}\sum_{j\in\mathcal N_i}a_j$。各条轨迹共用同一控制策略。各区域只能依据当前观测和过去的动作决策，不得使用未来需求。
 
-\subsection*{目标与求解算法}
-对实际评估的$E$条独立需求样本轨迹，目标为
+\subsection*{目标函数}
+在$E$条独立需求轨迹、$A$个区域和$T$个评估时刻上，最小化平均路内排队车辆数。
 \[
 \min_\pi J_E(\pi)=\frac1{EAT}\sum_{e=1}^E\sum_{t=1}^T
 \sum_{i=1}^A\sum_{v\in G_i}\sum_{l\in\operatorname{in}(v)}Q_l^{e,t}.
 \]
-这是已记录轨迹的实际平均路内排队数。起点未入网等待不在这个目标内，
-另行报告。
-求解采用表格Q学习作为寻找可行策略的启发式，奖励为
-\[
-f_i^t=\frac1{|G_i|}\sum_{v\in G_i}
-\frac{\sum_{l\in\operatorname{in}(v)}M_l^t v_l}{\sum_{l\in\operatorname{in}(v)}L_ln_l},
-\quad r_i^t=\operatorname{sgn}(f_i^t-f_i^{t-1})
-+\sum_{j\in\mathcal N_i}\frac{\operatorname{sgn}(f_j^t-f_j^{t-1})}{d_{ij}}.
-\]
-\[
-Q_i\leftarrow(1-\alpha)Q_i+\alpha
-\left[r_i+\gamma\max_{a'}Q_i(X',a',\bar a_i')\right],\qquad
-\pi_i(a)\propto\exp(+\beta Q_i(a)).
-\]
-终止步去掉未来项，正号对应奖励最大化方向。实现将二动作logit裁剪到$[-60,60]$
-以避免浮点溢出，实际概率按裁剪值定义。每个场景预算3600秒，按控制步检查时限。
-训练次数与评估次数是输入算法参数。
-输出为可行控制策略及其轨迹目标。
+起点未入网车辆不计入路内排队。另行统计终点时尚未完成的行程、剩余车辆与起点积压量。
 \end{document}

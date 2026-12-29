@@ -58,10 +58,7 @@ def _candidate(runtime, row, solution):
         "witness": data["witness"],
     }
     proof = data.get("proof", metadata.get("proof"))
-    if proof is None and row["tier"] == "large":
-        # The compact large certificate omits the paper's common proof text.
-        # The same text is already published with the small certificate.
-        proof = runtime.read(runtime.ROOT / "solutions/small/I001/proof.json")["proof"]
+    # The finite recursion checks the certificate directly, even in a single-tier download.
     candidate["proof"] = proof
     for key, expected in candidate.items():
         if key in data:
@@ -82,6 +79,9 @@ def _verify_claims(candidate):
     for key in ("value", "lower_bound", "upper_bound"):
         if key != "value" and candidate["claim"] == "feasible" and candidate.get(key) is None:
             candidate[key] = None
+            continue
+        if (key == "value" and candidate["claim"] == "feasible"
+                and isinstance(w.get("policy"), (dict, list)) and candidate.get(key) is None):
             continue
         num = candidate[key]
         if type(num) not in (int, float) or not math.isfinite(num):

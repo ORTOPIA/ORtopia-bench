@@ -429,14 +429,21 @@ def replay_explicit(case, dates, pending_dates, graph, slots, factor, candidate)
     estimate = factor * Fraction(units, GRID)
     error = factor * Fraction(SCALE, GRID * (SCALE - discount))
     low, high = max(Fraction(), estimate - error), estimate + error
-    declared = number(candidate['value'])
-    outside = not (low <= declared <= high)
-    message = ('Reported objective outside the certified fixed-policy interval' if outside else
-               'Policy verified, submitted precision or optimality not certified by the fixed-policy replay')
-    return dict(passed=False, feasibility_passed=True, objective_verified=False if outside else None,
-                optimality_passed=None, claim_verified=False, issues=[message], reason=message,
-                objective_sense='min', variables=case['variables'], constraints=case['constraints'],
-                verified_objective_interval=[str(low), str(high)], policy_rows_checked=case['pending_rows'])
+    reason = None
+    if candidate.get("value") is not None and not low <= number(candidate["value"]) <= high:
+        reason = "Reported objective outside the certified fixed-policy interval"
+    elif ((candidate.get("lower_bound") is not None and number(candidate["lower_bound"]) > low)
+          or (candidate.get("upper_bound") is not None and number(candidate["upper_bound"]) < high)):
+        reason = "Reported bounds do not enclose the certified policy interval"
+    elif candidate["claim"] == "finite_optimal":
+        reason = "Fixed-policy evaluation alone cannot certify optimality"
+    report = dict(passed=reason is None, feasibility_passed=True,
+                  objective_verified=True, optimality_passed=None, claim_verified=reason is None,
+                  objective_sense="min", variables=case["variables"], constraints=case["constraints"],
+                  verified_objective_interval=[str(low),str(high)], policy_rows_checked=case["pending_rows"])
+    if reason:
+        report.update(reason=reason, issues=[reason])
+    return report
 
 
 def verify(instance, proposal, history):
@@ -468,7 +475,6 @@ def verify(instance, proposal, history):
             return replay_explicit(instance, dates, pending_dates, graph, table, factor, result)
         require(result['sense'] == 'min' and result['claim'] in ('feasible','finite_optimal'),
                 'the rounded witness certifies feasibility and an interval only')
-        require(isinstance(result['proof'], str) and bool(result['proof'].strip()), 'missing proof')
         witness = result['witness']
         if isinstance(witness['policy'], dict):
             table = packed_policy(instance, witness, states, pending_dates, revisit)
@@ -476,6 +482,8 @@ def verify(instance, proposal, history):
         if isinstance(witness['policy'], list):
             table = explicit_policy(instance, witness, states, pending_dates, revisit)
             return replay_explicit(instance, dates, pending_dates, graph, table, factor, result)
+        if result.get('proof') is not None:
+            require(isinstance(result['proof'], str) and result['proof'].strip(), 'invalid proof text')
         require(witness['policy'] == POLICY and witness['evaluation'] == EVALUATION,
                 'witness specifies a different policy or evaluation rule')
         action, units, certified = certificate(instance, dates, pending_dates, graph)

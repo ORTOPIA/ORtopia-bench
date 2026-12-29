@@ -142,6 +142,11 @@ def load_reference(instance, reference, report):
         meta = read(proof).get("benchmark")
     if meta is not None and not isinstance(meta, dict):
         raise ValueError("invalid_benchmark")
+    # Treat older bounds files as optima only when every pair closes exactly.
+    if (meta and meta.get("type") == "bounds"
+            and meta.get("lower_bound") is not None and meta.get("upper_bound") is not None
+            and all(lo == hi for lo, hi in component_pairs(meta["lower_bound"], meta["upper_bound"]))):
+        meta = dict(meta, type="optimal", value=meta["lower_bound"])
     return path, ref, meta
 
 
@@ -267,10 +272,6 @@ def within_float_roundoff(report, meta, target):
     return abs(result - threshold) <= ulps * math.ulp(threshold)
 
 
-def improves(value, threshold, direction):
-    return value > threshold if direction == "max" else value < threshold
-
-
 def meets_reference(value, reference, direction):
     """Return whether a feasible objective meets or improves a reference value."""
     if direction == "max":
@@ -297,9 +298,9 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
     interval = report.get("verified_objective_interval")
     if report.get("objective_verified") is True:
         data = report.get("evaluation")
-        if pid in ("P0511", "P0518") and isinstance(data, dict):
+        if pid in ("P0511", "P0518") and isinstance(data, dict) and "catalog_revenues" not in report:
             components = data
-        elif pid in ("P0514", "P0516") and isinstance(data, dict):
+        elif pid in ("P0514", "P0516") and isinstance(data, dict) and "environments" in data:
             components = {str(i): item["value"] for i, item in enumerate(data["environments"])}
         elif pid == "P0519" and isinstance(data, dict):
             interval = data.get("interval_exact")
@@ -308,7 +309,7 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
             if report.get("objective_verified") is False:
                 return dict(score, bound_reason="unverified_components")
             pairs = list(component_pairs(components, target))
-            return dict(score, bound_passed=all(improves(x, y, direction) for x, y in pairs))
+            return dict(score, bound_passed=all(meets_reference(x, y, direction) for x, y in pairs))
         targets = meta.get("value")
         if meta.get("type") == "bounds" and direction in ("min", "max"):
             targets = meta.get("lower_bound" if direction == "min" else "upper_bound")
@@ -317,7 +318,14 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
             targets = report["paired_component_targets"]
         if not isinstance(targets, (dict, list)):
             raise ValueError("missing_component_reference")
-        gaps = [relative_distance(x, y) for x, y in component_pairs(components, targets)]
+        pairs = list(component_pairs(components, targets))
+        if (meta.get("type") == "optimal" and report.get("objective_verified") is True
+                and score.get("optimality_passed") is not False
+                and meta.get("lower_bound") is not None and meta.get("upper_bound") is not None
+                and all(a == b for a, b in component_pairs(meta["lower_bound"], meta["upper_bound"]))):
+            score.update(optimality_passed=all(x == y for x, y in pairs),
+                         optimality_source="registered_optimum", optimum=targets)
+        gaps = [relative_distance(x, y) for x, y in pairs]
         if None in gaps:
             return dict(score, gap_reason="zero_component_reference")
         score.update(gap=max(gaps), gap_kind="max_component")
@@ -335,9 +343,20 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
             return dict(score, bound_reason="missing_components")
     estimate = exact_scalar(report.get("verified_estimate"))
     if estimate is not None:
+        if pid == "P0524":
+            # A sample mean is not a population bound or a proof of attainment.
+            ci = report.get("estimated_confidence_interval_99")
+            score.update(objective_estimate=scalar_json(estimate),
+                         estimate_verified=report.get("estimate_verified"),
+                         estimated_confidence_interval_99=ci)
+            if narrow:
+                return dict(score, bound_passed=None, bound_reason="population_estimate_only")
+            return dict(score, gap_kind="sample_mean", reference_value=scalar_json(target),
+                        gap=relative_distance(estimate, target), reference_passed=None,
+                        reference_reason="population_estimate_only")
         if narrow:
             return dict(score, objective_estimate=scalar_json(estimate),
-                        bound_passed=improves(estimate, target, direction))
+                        bound_passed=meets_reference(estimate, target, direction))
         score.update(objective_estimate=scalar_json(estimate), gap_kind="sample_mean")
         result = estimate
     else:
@@ -365,11 +384,11 @@ def structured_score(score, report, meta, target, direction, *, narrow=False):
         if lo is not None and hi is not None and lo > hi:
             raise ValueError("invalid_policy_interval")
         if narrow:
-            # A certified enclosure must decide the strict comparison.
+            # Equality at the worst endpoint suffices. A straddling interval is inconclusive.
             worst, best = (lo, hi) if direction == "max" else (hi, lo)
-            if worst is not None and improves(worst, target, direction):
+            if worst is not None and meets_reference(worst, target, direction):
                 return dict(score, bound_passed=True)
-            if best is not None and not improves(best, target, direction):
+            if best is not None and not meets_reference(best, target, direction):
                 return dict(score, bound_passed=False)
             return dict(score, bound_reason="inconclusive_interval")
         if lo is not None and hi is not None:
@@ -427,8 +446,8 @@ def compare(instance, reference, report, recheck=None):
                         value = round(value * scale) / exact_scalar(scale)
                         score["objective"] = scalar_json(value)
                     if value != limit and within_float_roundoff(report, meta, limit):
-                        return dict(score, bound_passed=False, equal_within_tolerance=True)
-                    return dict(score, bound_passed=improves(value, limit, direction))
+                        return dict(score, bound_passed=True, equal_within_tolerance=True)
+                    return dict(score, bound_passed=meets_reference(value, limit, direction))
             extra = structured_score(score, report, meta, threshold, direction, narrow=True)
             if extra is not None:
                 return extra

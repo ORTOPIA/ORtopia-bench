@@ -4,10 +4,21 @@ import numpy as np
 
 def verify(d,archive,s):
     a=dict(archive) if hasattr(archive,'files') else archive
-    mode,p,q,one,freq,tick,stock,tr,zt=(s[k] for k in ('mode','p','q','single','freq','tick','stock','trucks','zone_trucks'))
     n,T=d['suppliers'],d['days'];h=T//2
-    if any(not np.isfinite(val).all() for val in s.values()):
+    # Check every coordinate before arithmetic to prevent NumPy broadcasting
+    # one supplier, day or tariff band into other decisions.
+    shapes = {'mode':(n,3),'p':(n,T,3),'q':(n,T,3),'single':(n,),
+              'freq':(n,len(a['frequency'])),'tick':(n,T),'stock':(n,T+1),
+              'trucks':(n,T,2),'zone_trucks':(T,d['zones'])}
+    for name in ('loaded','empty','ces'):
+        bands=len(a['ces_lo']) if name=='ces' else a['ltl_lo'].shape[1]
+        for suffix in ('_i','_w'):
+            shapes[name+suffix]=(n,T,bands)
+    if any(k not in s or s[k].shape!=shape or s[k].dtype.kind not in 'biuf'
+           or not np.isfinite(s[k]).all() for k,shape in shapes.items()):
         return dict(passed=False,objective=0.)
+    s={k:s[k].astype(float,copy=False) for k in shapes}
+    mode,p,q,one,freq,tick,stock,tr,zt=(s[k] for k in ('mode','p','q','single','freq','tick','stock','trucks','zone_trucks'))
     peak=0.
     def le(value):
         nonlocal peak

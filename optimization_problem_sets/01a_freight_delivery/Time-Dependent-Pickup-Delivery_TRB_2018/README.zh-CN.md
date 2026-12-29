@@ -29,7 +29,7 @@
 运输运营者面对具有取货点、送货点和服务时间窗的订单，决定接收哪些请求以及如何安排有限车队。接受的请求必须由同一辆车先取后送，全程载重保持在容量范围内。道路速度随时间变化，车辆跨越不同时段时需要连续累计行驶进度，服务和等待也占用运营时间。目标是使已服务订单收入扣除车辆使用费及完整行程时间费用后的净收益最高，允许放弃不合算或难以满足的请求。
 <!-- benchmark:scenario-summary:end -->
 
-大实例包含两批定时取货预约，共用五台车。每个请求的取、送位置、载重和收入由压缩表给出，距离为两位置之差的绝对值。生成器对所有可能的单请求和双请求路线计算分时速度下的最早返回时刻，再由 Gurobi 选择路线。检查器按原有七个速度时段逐段回放提交路线。大实例求解需要 NumPy 和 gurobipy。
+大实例包含两批定时取货预约，共用五台车。每个请求的取、送位置、载重和收入由压缩表给出，距离为两位置之差的绝对值。各条路线的行驶时间由出发时刻和途经时段的速度决定，全程按给定的七个速度时段计算。
 
 <!-- benchmark:paper-citation:start -->
 ## 论文引用
@@ -56,21 +56,20 @@ Sun, Peng; Veelenturf, Lucas P.; Hewitt, Mike; Van Woensel, Tom. (2018). The tim
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 小、中、大三档及实证数据，分别存放在 small、medium、large 和 real 目录 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在题目目录内运行 `python generator.py --help` 查看实例生成参数。求解程序位于 `solver_code/`，可行性检查入口是 [check_feasibility.py](solver_code/check_feasibility.py)。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+在仓库根目录用 [prepare.py](../../../prepare.py) 选择题号、规模和实例号。使用它输出的 `solution_template.json`。优先使用实例目录或 `solutions/<规模>/<实例号>/` 中的专用模板，其次使用[题目根模板](solution_template.json)。按模板填写决策，保留对应实例的哈希值。若模板带有 `template` 标记，请在提交前移除。
 <!-- benchmark:standard-submission:end -->
 
 ## 实测订单实例
 
-[美团午餐时段的五单取送计划](empirical_data/P0415_I011/README.md)使用实际下单、预计出餐、承诺送达和相对位置。七段有效速度来自 5,967 笔此前的独单波次。在给定车次与成本设定下，最优方案使用一辆车完成三单，规划净收益为 140.847164 个实验成本单位。
+[美团午餐时段的五单取送计划](empirical_data/P0415_I011/README.md)使用实际下单、预计出餐、承诺送达和相对位置。七段有效速度来自 5,967 笔此前的独单波次。

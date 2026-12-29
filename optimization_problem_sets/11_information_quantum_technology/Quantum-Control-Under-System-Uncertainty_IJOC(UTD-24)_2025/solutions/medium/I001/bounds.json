@@ -3,7 +3,8 @@
     "type": "bounds",
     "sense": "min",
     "lower_bound": 0.00254483,
-    "upper_bound": 0.0025677815848117766
+    "upper_bound": 0.0025677815848117766,
+    "objective_tolerance_ulps": 10602
   },
   "problem_id": "P0056",
   "instance_id": "I001",

@@ -1,0 +1,19 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0469",
+  "instance_sha256": "1068e9e135cace143ebadbaa9346939890703ed37163577d3be9ba8d5ebaad0c",
+  "template": true,
+  "instructions": {
+    "en": "Keep uses_public_fields unchanged. Replace null with one flat list of at most K distinct integer product IDs from 0 to N-1. The same assortment is offered throughout all T periods. Use [] for the empty assortment. Keep this instance's SHA-256. Remove template and instructions when submitting. Only the evaluator supplies the private utilities. For exact scoring set ORTOPIA_P0469_ORACLE_DIR to the private root containing medium/I004/design-oracle.npz, or pass that archive to the checker with --oracle-file. The solver uses public data only.",
+    "zh": "保留 uses_public_fields。将 null 替换为一维商品编号列表，其中最多有 K 个互不重复的整数，编号从 0 到 N-1。全部 T 期使用同一个组合。空组合填 []。保留该实例的 SHA-256。提交前删除 template 和 instructions。 求解时只使用公开数据。评测方将 ORTOPIA_P0469_ORACLE_DIR 指向含 medium/I004/design-oracle.npz 的私有根目录，或用 --oracle-file 指定该文件复算遗憾。"
+  },
+  "decisions": {
+    "policy": {
+      "uses_public_fields": [
+        "revenue_thousandths",
+        "K"
+      ],
+      "offers_all_periods_zero_based": null
+    }
+  }
+}

@@ -42,15 +42,8 @@ def verify(d, a, s, instance, scratch):
     require(set(s) == {"value","online_primal","online_dual"} and s["value"].shape == (dim,) and
             s["online_primal"].shape == (T,n,m) and s["online_dual"].shape == (T,2), "Invalid value or policy shape")
     val = s["value"].astype("f8")
-    require(val.min() >= -5e-5, "Negative Bellman certificate")
-    for t in range(1,T+1):
-        own,h,p,prev,q,r,Q = model.stage(d,a,levels,t)
-        for ix,reward,terms in model.alternatives(h,p,prev,q,r,Q):
-            left = np.asarray(val[own[ix]]-reward).copy()
-            for nxt,weight in terms:
-                use = nxt >= 0
-                left[use] -= val[nxt[use]]*weight
-            require(left.min() >= -5e-5, "Bellman bound violated")
+    checked = model.verify_bellman(d,a,levels,val)
+    require(checked["passed"],checked.get("reason","Bellman bound violated"))
     oracle = load_private(d,instance,scratch)
     if oracle is None:
         return dict(passed=None,objective=None,category="private_input_required",feasibility_passed=None,

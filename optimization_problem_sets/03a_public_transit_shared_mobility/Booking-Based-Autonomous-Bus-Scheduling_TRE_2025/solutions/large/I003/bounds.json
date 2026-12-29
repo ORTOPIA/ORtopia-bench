@@ -9,7 +9,7 @@
       "basis": "所选实例的目标区间，按上下界比较。"
     }
   },
-  "instance_sha256": "0b8ceea95b0a6790c0b9ecba5c9c4d318cf07b3f75a24e2c9506a6d779df175e",
+  "instance_sha256": "745e87d386f1b49fa587b29868bbbe27b344bf9039ebd57ef516f277464f639b",
   "objective_sense": "min",
   "lower_bound": "-1607779/105342120",
   "upper_bound": -0.015242459521415508

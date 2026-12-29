@@ -64,6 +64,17 @@ def _action_records(v, c, submitted, regret):
 
 
 def check(pid,instance,solution,scratch):
+    result = _check_policy(pid,instance,solution,scratch)
+    if result.get("passed") is True and "verified_objective_interval" in result:
+        lo,hi = map(Fraction,result["verified_objective_interval"])
+        # Compare at the precision used by the published scalar. Both endpoints
+        # must round to the same binary64 number. Retain the rigorous enclosure.
+        if lo <= hi and float(lo) == float(hi):
+            result.update(objective=float(lo), objective_verified=True)
+    return result
+
+
+def _check_policy(pid,instance,solution,scratch):
     if not __debug__:
         return dict(passed=None,category='check_error',reason='Verification requires Python assertions')
     raw=instance.read_bytes()

@@ -21,16 +21,14 @@ The complete model below is compiled from the original LaTeX source, including i
 
 [View LaTeX source](mathematical_model.tex)
 
-![P0363 mathematical model, page 1 of 2](assets/mathematical_model/page-01.svg)
-
-![P0363 mathematical model, page 2 of 2](assets/mathematical_model/page-02.svg)
+![P0363 mathematical model, page 1 of 1](assets/mathematical_model/page-01.svg)
 
 <!-- benchmark:compiled-math:end -->
 
 <!-- benchmark:scenario-summary:start -->
 ## Scenario overview
 
-A delivery operator combines electric-vehicle routing with daytime charging and discharging under time-varying purchase and sale prices. Vehicles leave fully charged and loaded, serve customers within time windows, and respect payload, battery, and travel-to-charging timing limits. Energy must be conserved along each route and remain within battery bounds throughout every charging period. The objective minimizes daytime electricity purchases less sales revenue, plus the overnight energy needed to restore full batteries after vehicles return and finish their daytime activities.
+A delivery operator combines electric-vehicle routing with daytime charging and discharging under time-varying purchase and sale prices. Vehicles leave fully charged and loaded, serve customers within time windows, and respect payload, battery, and travel-to-charging timing limits. Energy must be conserved along each route and remain within battery bounds throughout every charging period. The objective minimizes daytime electricity purchases less sales revenue, plus the cost of overnight charging to restore full batteries after vehicles return and finish their daytime activities.
 <!-- benchmark:scenario-summary:end -->
 
 <!-- benchmark:paper-citation:start -->
@@ -58,20 +56,19 @@ Sources: [DOI / publication](https://doi.org/10.1016/j.trc.2021.103285) · [Cros
 
 | File or directory | Contents |
 | --- | --- |
-| [paper.pdf](paper.pdf) | Source paper |
 | [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
-| [generator.py](generator.py) | Single-file instance generation, solving and feasibility validation |
-| [data_instances](data_instances/README.en.md) | Three small, four medium and three large instances with corresponding results |
+| [generator.py](generator.py) | Instance generation |
+| [data_instances](data_instances/) | Small, medium, large and empirical inputs in the small, medium, large and real directories |
 | [problem_description/with_symbols](problem_description/with_symbols) | Symbolic descriptions in Chinese and English |
 | [problem_description/without_symbols](problem_description/without_symbols) | Plain-language descriptions in Chinese and English |
 | [solver_code](solver_code) | Solvers and feasibility checking |
 
-`generator.py` contains the instance construction, solver and feasibility validation code together with the required base data, and runs as a standalone file. Run `python generator.py --help` for scale, seed and output options. Install the third-party libraries used by the problem and configure a license for models using Gurobi.
+Run `python generator.py --help` in the problem directory for generation options. Solver code is in `solver_code/`. Use [check_feasibility.py](solver_code/check_feasibility.py) for feasibility checks.
 
 
 <!-- benchmark:standard-submission:start -->
-Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
+Run [prepare.py](../../../prepare.py) from the repository root with the problem ID, tier and case ID. Use the returned `solution_template.json`. The script selects a template in the instance directory or `solutions/<tier>/<case>/` before using the [problem template](solution_template.json). Fill in your decisions, keep any instance hash matched to the selected file and remove the `template` flag if present.
 <!-- benchmark:standard-submission:end -->
 
 
-The large tier retains customer time windows, payload, vehicle charge and period-specific charging and discharging on one delivery corridor. The size option controls customer count, --periods sets energy-trading resolution, and --charging-stations sets the number of public chargers. Adjacent SOC recurrences implement the original prefix bounds. Every original decision, charging interval and selected travel arc is replayed independently. The default_zero_named_v1 decision map lists its nonzero original coordinates in nonzero_values.
+The large tier retains customer time windows, payload, vehicle charge and period-specific charging and discharging on one delivery corridor. The size option controls customer count, --periods sets energy-trading resolution, and --charging-stations sets the number of public chargers. Battery charge must stay within its bounds at the end of every period. The checker replays the decisions, charging intervals and selected travel arcs. The default_zero_named_v1 decision map lists its nonzero original coordinates in nonzero_values.

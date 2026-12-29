@@ -9,6 +9,9 @@ import json,math,time,sys
 import numpy as np
 from pathlib import Path
 from fractions import Fraction as F
+if __name__ == '__main__':
+    here = Path(__file__).resolve().parents[2]
+    sys.path[:0] = [str(here), str(here/'small_I001+medium_I001')]
 from traffic364 import store,exp_lower
 
 @lru_cache(None)

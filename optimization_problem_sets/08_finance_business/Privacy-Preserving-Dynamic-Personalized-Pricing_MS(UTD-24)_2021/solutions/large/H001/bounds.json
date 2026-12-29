@@ -1,0 +1,18 @@
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "max",
+    "lower_bound": 380025.10271190474,
+    "upper_bound": 382518.64289501,
+    "evidence": {
+      "method": "The feasible price-exclusion cover gives the revenue guarantee. Lattice witnesses for unavoidable prices give an upper bound for every permitted cover."
+    }
+  },
+  "problem_id": "P0498",
+  "instance_id": "H001",
+  "instance_sha256": "20c6cb2b290d2d724ab4944d1087fdde66f31be20175e87e62971ffc2336dad2",
+  "array_sha256": "bce86908a6d5660764d1dcd45f4e2ffd20a52c0a3459b3c022faf6aea13fa0bb",
+  "sense": "max",
+  "lower_bound": 380025.10271190474,
+  "upper_bound": 382518.64289501
+}

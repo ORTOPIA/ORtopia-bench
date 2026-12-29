@@ -1,0 +1,34 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0415",
+  "instance_sha256": "febaf429439862327080adb653153b38ec736156773144205df8f1164851e8b2",
+  "template": true,
+  "decisions": {
+    "cases": [
+      {
+        "case_id": "",
+        "routes": [
+          {
+            "sequence": [],
+            "events": [
+              {
+                "node": null,
+                "arrival": null,
+                "service_start": null,
+                "departure": null,
+                "load": null
+              }
+            ],
+            "profit": null,
+            "return_time": null
+          }
+        ],
+        "objective": null
+      }
+    ]
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Give each model_cases entry by case_id. Include every used route from node 0 through return depot 2n+1. Supply an event for each node after 0, including the return, with load after service. Profit sums request rewards, return_time is final departure. Report each case's net objective.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。每个 model_cases 条目按 case_id 填写。从节点 0 到返回站 2n+1 列出各条使用的路线。除起点外，含返回站在内每个节点都填写事件，载重取服务后数值。profit 为订单收益之和，return_time 为返回站离开时刻。填写各案例净目标值。"
+  }
+}

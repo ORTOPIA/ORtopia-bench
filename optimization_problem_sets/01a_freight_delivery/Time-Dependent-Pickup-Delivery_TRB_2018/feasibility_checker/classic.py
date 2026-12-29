@@ -111,11 +111,6 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     candidate, alignment = alignment_options(read_json(solution), name_map, strict_names)
     alignment['verify_fixed'] = verify_fixed
     data = read_json(instance)
-    # Historical encoding
-    if len(candidate.get("cases",[]))==1 and "objective_value" in candidate:
-        candidate["cases"][0].setdefault("objective",candidate["objective_value"])
-        if candidate["cases"][0]["objective"] != candidate["objective_value"]:
-            raise ProtocolError("Inconsistent objective")
     identity = dict(submission_format='legacy', identity_checked=False)
     if 'schema_version' in candidate:
         if candidate.get('schema_version') not in ('benchmark.template.v1', 'benchmark.solution.v1') or candidate.get('problem_id') != pid or candidate.get('instance_sha256') != sha(instance):
@@ -128,6 +123,11 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
             raise ProtocolError('Missing decisions')
         candidate = values if any((type(v) not in (float, int) for v in values.values())) else {'decision_values': values}
         identity = dict(submission_format=submitted_version, identity_checked=True)
+    # Derive optional totals after unpacking either supported encoding.
+    if len(candidate.get("cases",[]))==1 and "objective_value" in candidate:
+        candidate["cases"][0].setdefault("objective",candidate["objective_value"])
+        if candidate["cases"][0]["objective"] != candidate["objective_value"]:
+            raise ProtocolError("Inconsistent objective")
     if 'instance_sha256' in candidate:
         candidate = dict(candidate)
         candidate.pop('instance_sha256')

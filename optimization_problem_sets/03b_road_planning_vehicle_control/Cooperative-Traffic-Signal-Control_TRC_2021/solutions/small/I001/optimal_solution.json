@@ -1,0 +1,14 @@
+{
+  "benchmark": {
+    "type": "optimal",
+    "sense": "min",
+    "value": 11.78125,
+    "evidence": {
+      "source": "solver_code/small_I001+medium_I001/traffic364.py",
+      "basis": "两条需求轨迹各枚举 65536 种动作序列，独立最小排队量为 174 和 203。跨轨迹共用的观测及历史动作策略回放得到 (174+203)/32。"
+    }
+  },
+  "instance_sha256": "e3ebb15aef08cd8da05c3de14cfd1a797999f3f657e609584ae4bc9a61586015",
+  "sense": "min",
+  "objective_value": 11.78125
+}

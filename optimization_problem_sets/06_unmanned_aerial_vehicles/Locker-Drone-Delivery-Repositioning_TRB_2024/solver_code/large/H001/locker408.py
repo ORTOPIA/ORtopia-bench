@@ -1,8 +1,16 @@
-from frozen101 import *
-import locker_graph408 as M, gurobipy as gp
+"""Solve the locker balance problem with cut and column generation.
+
+Use integer metres for the primal and dual. Replay the resulting flights
+and compare the kilometre objective to the exact dual before exporting.
+"""
+from frozen101 import load, save
+import locker_graph408 as M
 from scipy import sparse
-import networkx as nx
-pid='P0408';d,a=load(pid);n=len(a['xy']);tasks=a['tasks'];K,lab=M.components(n,tasks);home=int(lab[0])
+from scipy.optimize import linprog
+from scipy.sparse.csgraph import maximum_flow, breadth_first_order
+import numpy as np
+
+d,a,output=load();n=len(a['xy']);tasks=a['tasks'];K,lab=M.components(n,tasks);home=int(lab[0])
 r=np.arange(n);C=M.distances(d,a,r[:,None],r[None,:])
 ds=np.sum((a['xy'][:,None,:]-a['xy'][None,:,:])**2,axis=2)
 assert ((C*n)**2>=ds).all() and (((C-1)*n)**2<ds+np.eye(n)*n*n*2).all()
@@ -18,47 +26,51 @@ def add(S):
  return False
 for l in range(K):
  if l!=home:add([l])
-def sep(i,j,x,mode):
- G=nx.DiGraph();G.add_nodes_from(range(K))
- for p,q,z in zip(lab[i],lab[j],x):
-  if p!=q and z>1e-7:
-   if G.has_edge(p,q):G[p][q]['capacity']+=z
-   else:G.add_edge(p,q,capacity=z)
- seen=nx.descendants(G,home)|{home}
- k=0
- if len(seen)<K:
-  for S in nx.weakly_connected_components(G.subgraph(set(G.nodes)-seen)):k+=add(S)
-  for S in nx.strongly_connected_components(G):
-   if home not in S and not any(q not in S for p in S for q in G.predecessors(p)):k+=add(S)
- if k or mode:return k
- for l in range(K):
-  if l!=home:
-   w,(_,T)=nx.minimum_cut(G,home,l)
-   if w<.999999:k+=add(T)
- return k
-env=gp.Env(empty=True);env.setParam('OutputFlag',0);env.start()
+def sep(i,j,x):
+ # Round flows down only to propose violated cuts. Test each proposed
+ # cut against the original LP vector before adding it.
+ if K==1:return 0
+ unit=1000000
+ values=np.floor(np.clip(x,0.,1.)*unit).astype(np.int64)
+ graph=sparse.csr_matrix((values,(lab[i],lab[j])),shape=(K,K))
+ graph.setdiag(0)
+ graph.eliminate_zeros()
+ count=0
+ for dest in range(K):
+  if dest==home:continue
+  flow=maximum_flow(graph,home,dest)
+  if flow.flow_value>=unit:continue
+  residual=graph-flow.flow
+  residual.eliminate_zeros()
+  reached=breadth_first_order(residual,home,return_predecessors=False)
+  inside=~np.isin(np.arange(K),reached)
+  if x[inside[lab[j]] & ~inside[lab[i]]].sum()<1-1e-7:
+   count+=add(np.flatnonzero(inside))
+ return count
+
 def run(mip):
  i,j=np.where(allowed);z=len(i);c=np.arange(z)
  cols=np.column_stack((i,j)).ravel()
  W=sparse.csr_matrix((np.tile([1.,-1.],z),(cols,np.repeat(c,2))),shape=(n,z))
- V=sparse.csr_matrix(np.array([np.isin(lab[j],S)&~np.isin(lab[i],S) for S in cuts],dtype='f8'))
- A=sparse.vstack((W,-W,V),format='csc')
+ V=sparse.csr_matrix(np.array([np.isin(lab[j],S)&~np.isin(lab[i],S) for S in cuts],dtype='f8').reshape(-1,z))
+ A=sparse.vstack((W,-W,-V),format='csc')
  rhs=np.r_[b,-b+a['capacity'],np.full(len(cuts),-1)]
- model=gp.Model(env=env);model.Params.Threads=1;model.Params.Method=1;model.Params.MIPGap=0;model.Params.TimeLimit=60
- X=model.addMVar(z,vtype='I'if mip else'C',obj=C[i,j])
- B=model.addMConstr(A,X,np.r_[np.full(n*2,'<'),np.full(len(cuts),'>')],np.r_[b,-b+a['capacity'],np.ones(len(cuts))])
- model.optimize()
- assert model.SolCount>0
- x=X.X;print('solver',mip,len(cuts),z,model.ObjVal,int((abs(x-x.round())>1e-7).sum()),flush=True)
+ result=linprog(C[i,j],A_ub=A,b_ub=rhs,method='highs',integrality=int(mip),
+                options={'mip_rel_gap':0.0})
+ if not result.success:
+  raise RuntimeError(result.message)
+ x=result.x
  if not mip:
-  y=B.Pi;pot=y[:n]-y[n:2*n];price=y[2*n:]
+  y=result.ineqlin.marginals.copy()
+  y[2*n:]*=-1
+  pot=y[:n]-y[n:2*n];price=y[2*n:]
   rc=C-pot[:,None]+pot[None,:]
   for s,t in zip(cuts,price):
    if t>0:
     mask=np.isin(lab,s);rc[np.ix_(~mask,mask)]-=t
   if (rc< -1e-7).any():
    allowed[rc< -1e-7]=True
-   model.dispose();return None,None
+   return None,None
   scale=10**9;yd=np.rint(y*scale).astype('i8')
   yd[:2*n]=np.minimum(yd[:2*n],0);yd[2*n:]=np.maximum(yd[2*n:],0)
   h=yd[:n]-yd[n:2*n]
@@ -71,8 +83,7 @@ def run(mip):
   obj=int(yd@np.r_[b,-b+a['capacity'],np.ones(len(cuts),dtype=int)])
   dual=(obj,scale,yd.tolist(),cuts.copy())
  else:dual=None
- more=sep(i,j,x,mip)
- model.dispose()
+ more=sep(i,j,x)
  if more:return None,None
  if np.max(abs(x-np.rint(x)))>1e-6:return dual,None
  nz=x>.5;legs=np.column_stack((i[nz],j[nz],np.rint(x[nz]).astype(int)))
@@ -88,6 +99,7 @@ if legs is None:
 assert legs is not None
 s=M.schedule(d,a,legs)
 report=M.verify(d,a,s);assert report['passed']
-ub=int(report['objective']);lb=-(-dual[0]//dual[1])
+ub=round(1000*report['objective']);lb=-(-dual[0]//dual[1])
 assert ub>=lb
-save(pid,d,a,s,dict(lower=lb,upper=ub,proved=lb==ub,dual=dual,empty=legs.tolist()))
+print("Certified bounds (km)",lb/1000,ub/1000)
+save(output,s,ub)

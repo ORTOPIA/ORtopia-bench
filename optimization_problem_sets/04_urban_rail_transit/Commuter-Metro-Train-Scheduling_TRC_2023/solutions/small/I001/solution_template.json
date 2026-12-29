@@ -1,0 +1,36 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0154",
+  "instance_sha256": "d96af28dc714a47e4c9346439d91141b872ef8e80edb64a0d107f36fbe32a815",
+  "decisions": {
+    "trains": [
+      {
+        "direction": null,
+        "id": null,
+        "type": null,
+        "times": [],
+        "speed_profiles": [
+          {
+            "section": null,
+            "duration": null,
+            "length": null,
+            "acceleration": null,
+            "deceleration": null,
+            "v_in": null,
+            "v_cru": null,
+            "v_out": null,
+            "t_bc": null,
+            "t_ec": null
+          }
+        ]
+      }
+    ],
+    "consecutive_order_links": [],
+    "objective": null
+  },
+  "instructions": {
+    "en": "Fill in decisions for this instance and remove the top-level template marker. Repeat the train record for every train in each zero-based direction. Use a unique id within the direction and type common or through. For J sections give J+1 times and J profiles with zero-based section IDs. Each link is [direction, preceding id, following id]. objective is the sum of final times.",
+    "zh": "根据本实例填写 decisions，提交前删除顶层 template 标记。按从 0 开始的方向编号逐车展开。车号在同方向内唯一，type 取 common 或 through。J 个区段对应 J+1 个时刻和 J 个速度记录，区段从 0 编号。接续记录为 [方向, 前车号, 后车号]。objective 取终点时刻之和。"
+  }
+}

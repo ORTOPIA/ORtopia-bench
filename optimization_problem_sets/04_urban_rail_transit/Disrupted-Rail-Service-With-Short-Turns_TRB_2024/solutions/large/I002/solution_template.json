@@ -1,0 +1,14 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0092",
+  "instance_sha256": "f1cad4d4c7f854142a6a4437c9de1101f89e753f47b53a9e4c736356e60b5ec6",
+  "decisions": {
+    "rail_primal": "",
+    "objective": null
+  },
+  "instructions": {
+    "en": "Fill in decisions for this instance and remove the top-level template marker. Write one row per service in a headerless little-endian int32 table. Columns are unique service ID, direction (0/1), phase (0 initial, 1 loop, 2 regular), trainset (0–46), control-node dispatch time in seconds. Encode row-major bytes with zlib then Base64. objective equals negative total cost.",
+    "zh": "根据本实例填写 decisions，提交前删除顶层 template 标记。每个班次一行，各列依次为唯一班次号、方向（0/1）、阶段（0 初始、1 短折返、2 正常）、车号（0–46）和控制站发车时刻（秒）。按行存为无表头的小端 int32 字节，先用 zlib 压缩再用 Base64 编码。objective 为总费用的相反数。"
+  }
+}

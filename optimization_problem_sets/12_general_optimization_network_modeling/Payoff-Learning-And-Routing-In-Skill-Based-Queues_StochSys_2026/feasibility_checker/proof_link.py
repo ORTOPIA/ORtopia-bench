@@ -10,7 +10,8 @@ def reconcile(pid, tier, fingerprint, packet, path):
     required = BINDINGS.get(tier)
     if required is None or fingerprint != required[0]:
         raise ValueError("No published certificate binding for this input")
-    encoded = json.dumps(packet, sort_keys=True, allow_nan=False, separators=(",",":")).encode()
+    payload = {key: value for key, value in packet.items() if key != "benchmark"}
+    encoded = json.dumps(payload, sort_keys=True, allow_nan=False, separators=(",",":")).encode()
     if hashlib.sha256(encoded).hexdigest() != required[1]:
         raise ValueError("This decision differs from the abbreviated certificate. Submit the complete new candidate instead.")
     if hashlib.sha256(path.read_bytes()).hexdigest() != required[2]:

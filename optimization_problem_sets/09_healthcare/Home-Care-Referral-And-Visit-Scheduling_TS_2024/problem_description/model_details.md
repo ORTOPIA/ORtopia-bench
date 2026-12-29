@@ -6,7 +6,7 @@ A home care provider manages one regular nurse who serves patients across geogra
 
 Decisions are made before each working day. The provider accepts or rejects new referrals, assigns accepted first visits to permissible days, chooses any visits to divert to an on-call nurse, and selects the regular nurse's daily routing and overtime quantities. Only new referrals may be rejected. Accepted patients remain under care until discharge. Diversion transfers one visit to an on-call nurse and does not discharge the patient. Referrals arriving during a day do not require service that day, and visits have no within-day appointment restrictions.
 
-The selected formulation consists of two sequential optimization problems: the full D-ALP, followed by a daily greedy optimization using its optimal dual prices. The D-ALP represents an affine approximation to the discounted infinite-horizon value function. It is not an exact dynamic-programming formulation. All scheduled-patient feature dimensions and the complete feasible action set are retained.
+The selected formulation consists of two sequential optimization problems: the full D-ALP, followed by a daily optimization using its optimal dual prices. The D-ALP represents an affine approximation to the discounted infinite-horizon value function. It is not an exact dynamic-programming formulation. All scheduled-patient feature dimensions and the complete feasible action set are retained.
 
 ## Sets and indices
 
@@ -52,17 +52,15 @@ Rejection cost represents expected lost service over the entire referral. Divers
 
 ### State-relevance coefficients
 
-The tuning parameter `\varepsilon` is fixed before solving the D-ALP. It is not a decision variable. Zero is explicitly permitted, while no universal value or complete admissible interval is specified.
+The relevance parameter `\varepsilon` is fixed before solving the D-ALP. It is not a decision variable. Zero is explicitly permitted, while no universal value or complete admissible interval is specified.
 
 For every valid scheduled-patient coordinate, `\mathbb E_\alpha[X_{tklj}]` takes the value `\varepsilon` outside `\Theta` and zero inside `\Theta`. For every service type and region, `\mathbb E_\alpha[Y_{kl}]` takes the value `\mathbb E[Y_{kl}]`. These are the operative relevance coefficients.
-
-The relevance notation also has a weighted-state interpretation: `\alpha(s)` weights each state in `S`; `\mathbb E_\alpha[X_{tklj}]` is the sum of the state coordinate `x_{tklj}` weighted by `\alpha(s)` over all states, and `\mathbb E_\alpha[Y_{kl}]` is defined analogously using `y_{kl}`. The accompanying exact-LP interpretation uses strictly positive `\alpha(s)`, but no normalization of these weights is specified. Strictly positive weights cannot give a zero moment to a coordinate that is positive in any state. Consequently, the allowed zero value of `\varepsilon` need not admit that interpretation. The operative coefficient recipe is retained without adding a normalization or requiring a strictly positive-weight representation.
 
 The arrival mean `\mathbb E[Y_{kl}]`, relevance coefficient `\mathbb E_\alpha[Y_{kl}]`, and conditional transition expectation `\mathbb E[X'_{tklj}(s,a)]` have distinct roles, even where numerical values coincide.
 
 ## States, decisions, and auxiliary quantities
 
-A state `s` consists of the scheduled-patient vector `\vec x` and referral vector `\vec y`. The coordinate `x_{tklj}` counts patients of service type `k` in region `l` who have completed `j` visits and have their next visit assigned to day `t`. Patients who have completed `J_k` visits have left the system. The coordinate `y_{kl}` counts new referrals awaiting an acceptance decision. State coordinates index the D-ALP and are fixed inputs to a daily greedy problem; they are not additional daily decision variables.
+A state `s` consists of the scheduled-patient vector `\vec x` and referral vector `\vec y`. The coordinate `x_{tklj}` counts patients of service type `k` in region `l` who have completed `j` visits and have their next visit assigned to day `t`. Patients who have completed `J_k` visits have left the system. The coordinate `y_{kl}` counts new referrals awaiting an acceptance decision. State coordinates index the D-ALP and are fixed inputs to a daily problem; they are not additional daily decision variables.
 
 The D-ALP decision vector `\vec\beta` contains one continuous variable `\beta(s,a)` for every complete feasible state-action realization. These variables are nonnegative weights, not ordinary probabilities with total mass one.
 
@@ -114,13 +112,11 @@ Minimize the total immediate cost weighted by `\beta(s,a)` over every state in `
 
 The optimal multipliers of normalization, scheduled-patient moments, and referral moments supply `\eta^*`, `\tau^*_{tklj}`, and `\rho^*_{kl}`, respectively. Together they form the policy parameter set `\pi^*`. The first multiplier is unrestricted in sign, while the latter two families are nonnegative. Arbitrary supplied coefficients do not acquire optimal-policy status merely by being used in a daily problem.
 
-### Greedy daily objective (22)
+### Daily objective (22)
 
 At a fixed observed state `s` in `S`, select an action and its associated auxiliaries from the complete `A_s`. Minimize immediate cost `c(s,a)` plus the discounted approximate expected next-state value. To construct that next-state value, start with `\eta`, add the expected next-state scheduled-patient coordinate `\mathbb E[X'_{tklj}(s,a)]` weighted by `\tau^*_{tklj}` over every valid feature index, and add each arrival mean `\mathbb E[Y_{kl}]` weighted by `\rho^*_{kl}` over every service type and region. Apply the discount factor `\gamma` to the entire next-state value.
 
-The intercept is deliberately written as unstarred `\eta`, matching the stated daily objective; it is constant with respect to the action. The arrival contribution is also action-independent. The transition expectations are evaluated by the complete five-case rule above. The D-ALP and greedy objectives are sequential, not combined into one simultaneous objective.
-
-The collected expansion (23) differs only by collecting action-independent terms into an unspecified constant. Its printed first-continuation coefficient `\tau^*_{tkl,1}` is outside the valid feature range when `J_k` is one. The operative daily objective is therefore (22) with the complete expectation evaluator; no out-of-range coefficient convention or extra visit-count restriction is introduced.
+The intercept and the arrival term are constant across actions. Use the conditional means above. A class requiring just one visit has no follow-up term.
 
 ### Parent ALP objective (18a)
 
@@ -214,7 +210,7 @@ For every region, the travel time `d_{0,l}` from the depot, the longest service 
 
 For every state in `S` and every complete feasible action realization in `A_s`, form an intercept contribution by multiplying `\eta` by the difference between one and `\gamma`. Add, over every scheduled-patient feature, its coefficient `\tau_{tklj}` multiplied by the current state count after subtracting its discounted expected next-state count. Also add, over every service type and region, `\rho_{kl}` multiplied by the current referral count after subtracting the discounted arrival mean. The complete result cannot exceed `c(s,a)` for that realization.
 
-These inequalities constrain the parent affine value approximation and establish its connection to the D-ALP multipliers. They are not appended as extra primal constraints to the D-ALP or as extra feasibility rows in the daily greedy problem.
+These inequalities constrain the parent affine value approximation and establish its connection to the D-ALP multipliers. They are not appended as extra primal constraints to the D-ALP or as extra feasibility rows in the daily problem.
 
 ### Parent ALP scheduled-patient coefficient domain (18c)
 

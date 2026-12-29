@@ -19,9 +19,7 @@
 
 [查看 LaTeX 原稿](mathematical_model.tex)
 
-![P0158 数学模型，第 1 页，共 2 页](assets/mathematical_model/page-01.svg)
-
-![P0158 数学模型，第 2 页，共 2 页](assets/mathematical_model/page-02.svg)
+![P0158 数学模型，第 1 页，共 1 页](assets/mathematical_model/page-01.svg)
 
 <!-- benchmark:compiled-math:end -->
 
@@ -32,7 +30,7 @@
 <!-- benchmark:scenario-summary:end -->
 
 
-80、81、82 种高峰客流情景共用一条 26 站线路、48 个服务班次及同一车队。在一个满足车底约束的全程运行图下，只统计同一班次和车站确有余量与另一目的地交换名额的登乘量，三个实例分别有 1,236,320、1,251,774 和 1,267,228 个可调 OD／乘客类别变量。求解器仍联动搜索共同发车时刻与大小交路、匹配车底、按情景分配车内名额。可以逐事件提交任意三类目的地分配，检查器重算需求、换乘、容量饱和与全程守恒。
+大档实例 I003 的 82 种客流情景共用时刻表和车队。将共同服务计划及分情景登乘分配编码为 `rail_boarding_plan`，检查器按情景概率复算期望费用。
 
 <!-- benchmark:paper-citation:start -->
 ## 论文引用
@@ -61,15 +59,15 @@ Wang, Fangsheng; Wang, Pengling; Zhu, Zixuan; Xu, Ruihua; Pan, Hanchuan; Bešino
 | --- | --- |
 | [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 按规模和实例号组织的输入数据 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在仓库内的本题目录运行 `python generator.py --help` 查看生成参数。已发布的输入按规模和实例号存放在 `data_instances/` 下。用 `solver_code/check_feasibility.py` 核验解。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+优先使用 `solutions/<tier>/<case>/` 下的实例专用模板，未提供时使用题目根目录的 [solution_template.json](solution_template.json)。按模板填写决策。若含 `instance_sha256`，请填写当前实例文件的 SHA-256。提交前删除顶层 `template` 标记。
 <!-- benchmark:standard-submission:end -->

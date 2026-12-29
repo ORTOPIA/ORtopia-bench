@@ -18,6 +18,7 @@ def check_solution(data,answer):
     keys=[(t['direction'],t['id']) for t in trains];ok('unique_train_ids',len(set(keys))==len(keys));bykey=dict(zip(keys,trains))
     bound=sum(d['durations'])+(expected+1)*d['hmax'];M=bound+sum(d['durations'])+d['hmax']+d['delta']+max(d['speed_limits'])/d['emergency_braking']+1
     links=[tuple(q) for q in answer['consecutive_order_links']];ok('binary_x_unique',len(set(links))==len(links));linkset=set(links)
+    ok('link_domain',all(len(link)==3 and link[0] in range(len(d['directions'])) for link in links))
     for t in trains:
         ts=t['times'];ps=t['speed_profiles'];ok('complete_time_profile',len(ts)==nsec+1 and len(ps)==nsec)
         if len(ts)!=nsec+1 or len(ps)!=nsec:continue

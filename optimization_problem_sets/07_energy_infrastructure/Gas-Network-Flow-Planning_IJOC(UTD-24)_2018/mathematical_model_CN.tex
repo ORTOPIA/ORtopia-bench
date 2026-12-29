@@ -27,7 +27,7 @@ B:=A_{\mathrm{pi}}\cup A_{\mathrm{rs\text{-}nl}}.
 \]
 
 
-这五个标量目标组成部分$f_1,\ldots,f_5$，都提供了与 Gurobi 兼容的有限维表达式。这些表达式的定义以及数值系数由实例提供。
+五个标量目标分量$f_1,\ldots,f_5$的表达式及数值系数均由实例给出。令
 \[
 z:=\bigl((p_u)_{u\in V},(q_u)_{u\in S},(q_a)_{a\in A}\bigr)
 \in\mathbb R^{|V|+|S|+|A|},
@@ -94,8 +94,5 @@ q_u,&u\in S,\\
 \label{eq:arcbounds}
 \end{align}
 所有变量的连续域如上所述；特别是，$r_a,d_a,h_a$在符号上不受限制。
-
-\paragraph{精确求解器表示与选择。}
-这是选定的液压核心，其组成部分仅包括目标设定、节点平衡、管道及非线性电阻器物理特性，以及压力和流量限制。方程~\eqref{eq:flowabs}和~\eqref{eq:pressureabs}是精确的绝对值通用约束条件。方程~\eqref{eq:flowproduct}、\eqref{eq:pipe}、\eqref{eq:pressureproduct}以及~\eqref{eq:resistor}则是非凸二次等式；因此，Gurobi必须被配置为能够接受非凸二次约束条件。 
 
 \end{document}

@@ -1,0 +1,12 @@
+{
+  "instance_sha256": "76aee8ef718a0640207657f67dd05b993580e8c2ebe09500fa1611ad9bafaede",
+  "benchmark": {
+    "type": "reference",
+    "sense": "max",
+    "value": 2.83856585144643,
+    "scope": "prior_weighted_expected_revenue"
+  },
+  "objective_value": 2.83856585144643,
+  "sense": "max",
+  "objective_scope": "prior_weighted_expected_revenue"
+}

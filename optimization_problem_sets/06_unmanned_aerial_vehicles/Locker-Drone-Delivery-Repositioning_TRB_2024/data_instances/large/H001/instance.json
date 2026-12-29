@@ -8,7 +8,7 @@
   "loading_seconds": 24,
   "speed_mps": 13,
   "distance_unit": "published route length in whole metres, rounded up from coordinates",
-  "objective_unit": "metres of empty flight",
+  "objective_unit": "kilometres of empty flight",
   "problem": "P0408",
   "case": "H001",
   "seed": 3725293617,

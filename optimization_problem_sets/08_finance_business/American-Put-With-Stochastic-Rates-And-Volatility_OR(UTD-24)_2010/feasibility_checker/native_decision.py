@@ -33,26 +33,35 @@ def evaluate(x, p):
         str(t) for t in range(1, T)
     }:
         raise ValueError("Invalid exercise flags or dates")
+    def decode(t, text):
+        count = (2*t+1)*9*k
+        if not isinstance(text, str) or len(text) != 2*((count+7)//8):
+            raise ValueError("Wrong exercise bit length")
+        bits = np.unpackbits(np.frombuffer(bytes.fromhex(text), dtype=np.uint8))
+        if len(bits) != (count+7)//8*8 or bits[count:].any():
+            raise ValueError("Invalid exercise bits or nonzero padding")
+        return bits[:count].reshape(2*t+1,9,k).astype(bool)
+
     rule = w.get("at_maturity", "exercise if stock <= strike")
-    if rule in ("exercise_if_in_the_money", "exercise_if_positive", "exercise if stock < strike"):
-        # For a put, strictly positive intrinsic value means stock < strike.
-        # A zero-payoff tie can change the actual exercise decision. Only
-        # accept this spelling if the actions agree at every terminal node.
-        if any(payoff == 0 for payoff in reward[T]):
-            raise ValueError("Strict exercise differs at maturity where stock equals strike")
-    elif rule != "exercise if stock <= strike":
+    if isinstance(rule, dict) and set(rule) == {"exercise_bits"}:
+        action = decode(T, rule["exercise_bits"])
+        terminal = np.where(action, reward[T][:,None,None], 0)
+        future = terminal.sum(axis=2)
+        good = bool(np.all(terminal == np.maximum(0, reward[T])[:,None,None]))
+    elif rule in ("exercise_if_in_the_money", "exercise_if_positive", "exercise if stock < strike",
+                  "exercise if stock <= strike"):
+        # Exercising or declining at zero intrinsic value gives the same payoff.
+        future = np.repeat(np.maximum(0, reward[T])[:,None], 9, axis=1)*k
+        good = True
+    elif rule in ("expire", "exercise"):
+        future = np.repeat(reward[T][:,None], 9, axis=1)*k if rule == "exercise" else np.zeros((2*T+1,9),dtype=object)
+        good = bool(np.all(future == np.maximum(0, reward[T])[:,None]*k))
+    else:
         raise ValueError("Unsupported exercise rule")
-    future = np.repeat(np.maximum(0, reward[T])[:, None], 9, axis=1) * k
     multiplier = 1
-    good = True
     for t in range(T - 1, 0, -1):
-        n = 2 * t + 1
-        raw = np.unpackbits(
-            np.frombuffer(bytes.fromhex(p["witness"]["exercise_bits_by_date"][str(t)]), dtype=np.uint8)
-        )
-        if len(raw) != (n * 9 * k + 7) // 8 * 8 or raw[n * 9 * k :].any():
-            return {"passed": False}
-        action = raw[: n * 9 * k].reshape(n, 9, k).astype(bool)
+        n = 2*t + 1
+        action = decode(t, w["exercise_bits_by_date"][str(t)])
         out = np.zeros((n, 9), dtype=object)
         multiplier *= C
         ex = reward[t] * multiplier
@@ -77,7 +86,7 @@ def evaluate(x, p):
         float(obj),
         True,
         True if good and actual == max(wait, take) else None,
-        F(p["witness"]["expected_exact"]) == obj,
+        w.get("expected_exact") is None or F(w["expected_exact"]) == obj,
         nv,
         nc,
         "Exercise policy invalid",

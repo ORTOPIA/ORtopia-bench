@@ -1,20 +1,10 @@
 {
-  "claim": null,
-  "lower_bound": null,
-  "proof": null,
-  "sense": null,
-  "upper_bound": null,
-  "value": null,
+  "claim": "feasible",
+  "sense": "min",
   "witness": {
-    "all_reachable_actions_certified": null,
-    "evaluation": null,
-    "exact_lower": null,
-    "exact_upper": null,
     "initial_base": null,
     "initial_pending_return_tick": null,
-    "policy": null,
-    "root_grid_units": null,
-    "value_abs_error": null,
-    "value_scale": null
+    "evaluation": "Fixed-policy discounted expectation under the registered transitions.",
+    "policy": []
   }
 }

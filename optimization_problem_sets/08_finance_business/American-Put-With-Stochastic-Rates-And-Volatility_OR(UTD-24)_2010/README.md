@@ -20,19 +20,13 @@ Source paper · *Information Relaxations and Duality in Stochastic Dynamic Progr
 An American put holder chooses whether to exercise or wait using observed prices, volatility and interest rates.
 <!-- scenario-figure:end -->
 
-## Instances and reference solutions
+## Decisions
 
-Backward induction produces an exercise policy for the finite price, volatility and rate states in each instance. A verifier compares exercise and continuation at each state.
+Choose when to exercise on the supplied date grid. Decisions on paths with identical observed histories must agree. Maximize expected discounted payoff.
 
-| Scale | Instances | Variables | Constraints |
-|---|---:|---:|---:|
-| Small | 3 | 89,992 | 88,201 |
-| Medium | 4 | 359,965 | 352,801 |
-| Large | 3 | 1,439,857 | 1,411,201 |
+[Instance index](data_instances) · [Generator](generator.py) · [Solver](solver_code/solver.py) · [Reference verifier](solver_code/check_feasibility.py) · [Solution template](solution_template.json)
 
-The table gives scalar counts in the published instance formulation before computational elimination. Algorithms may reconstruct decisions from a compressed representation.
-
-[Instance index](data_instances/instances_manifest.json) · [Generator](generator.py) · [Solver](solver_code/solver.py) · [Reference verifier](solver_code/check_feasibility.py)
+Run `python generator.py --case I001 --out regenerated` in this directory to reconstruct the released small instance. Use `I004` for medium and `I008` for large.
 
 [Associated empirical case and its evidence](../../../docs/real-data/iii-iv-2026-12-01/III-10/README.md)
 
@@ -45,5 +39,3 @@ The table gives scalar counts in the published instance formulation before compu
 ![Mathematical model, page 2](assets/mathematical_model/page-02.svg)
 
 ![Mathematical model, page 3](assets/mathematical_model/page-03.svg)
-
-![Mathematical model, page 4](assets/mathematical_model/page-04.svg)

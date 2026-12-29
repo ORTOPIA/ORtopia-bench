@@ -2,9 +2,6 @@
 \usepackage{amsmath,amssymb}
 \begin{document}
 \section*{Electric vehicle routes and time-dependent charge/discharge decisions}
-This current model preserves all original rows and objective, and explicitly
-repairs physical energy conservation. The old model and code are retained.
-Source: local paper, pp.\ 4--5, Table 2 and (1)--(20).
 Let $C,S$ be customer and charging-station nodes, $o=0,p$ the distinct
 departure/return depot copies, $V=C\cup S\cup\{o,p\}$,
 $I=C\cup S\cup\{o\}$, $J=C\cup S\cup\{p\}$, $H=S\cup\{o,p\}$.
@@ -15,7 +12,6 @@ capacity $B$ in equivalent charging minutes. Travel consumes $f_{ij}$
 charging minutes. If physical battery capacity is $C_b$ kWh, per-period
 buy/sell costs are $P_t^{re}=\delta C_bp_t^b/B$ and
 $P_t^{dis}=\delta C_bp_t^s/B$; $P_{night}=C_bp_{night}/B$.
-All time/energy coefficients in the current inputs use these units.
 
 Variables are binary route $x_{ijk}$, binary charging/discharging
 $r_{itk},d_{itk}$, arrival time $\tau_{ik}\ge0$, arrival energy
@@ -27,7 +23,7 @@ for customers.
 \sum_{k,i\in H,t}(r_{itk}P_t^{re}-d_{itk}P_t^{dis})
 +\sum_kP_{night}(B-b_{pk}-E_{pk}).
 \end{align*}
-\subsection*{All routing, temporal and original resource constraints}
+\subsection*{Routes, time windows and resource limits}
 \begin{align}
 \sum_{k,j\in J}x_{ijk}&=1 &&(i\in C),\\
 \sum_{i\in I}x_{ipk}&=1 &&(k),\\
@@ -44,10 +40,9 @@ r_{itk}+d_{itk}&\le1&&(i\in H,t,k),\\
 u_{jk}&\le u_{ik}-q_ix_{ijk}+Q(1-x_{ijk})&&(i\in I,j\in J,k),\\
 b_{jk}&\le B\sum_{i\in I}x_{ijk}&&(j\in S,k).
 \end{align}
-The original total-charge and total-discharge restrictions are retained
-even though they can be more restrictive than cumulative SOC bounds.
+The total charge and discharge limits apply jointly with the cumulative state-of-charge limits.
 
-\subsection*{Explicit physical completion}
+\subsection*{Visit constraints, energy and load conservation}
 \begin{align}
 \sum_{j\in J}x_{ojk}&=1,\qquad x_{iik}=0&&(i\in C\cup S,k),\\
 v_{ik}:=\sum_{j\in I\setminus\{i\}}x_{jik}&\le1&&(i\in S,k),\\
@@ -57,24 +52,5 @@ x_{ijk}=1&\Longrightarrow u_{jk}=u_{ik}-q_i&&(i\in I,j\in J,k),\\
 0\le b_{ik}+\delta\sum_{a=1}^{t}(r_{iak}-d_{iak})&\le B&&(i\in H,t,k),\\
 \tau_{ok}&=0&&(k).
 \end{align}
-The indicator equalities enforce the conditional state updates exactly. Every station visit is represented once per vehicle, consistent
-with one arrival-state variable per node/vehicle. Positive travel/service
-time removes disconnected cycles; the delivery instance has distinct
-non-depot coordinates and positive travel on each such edge. The depot
-copies may be connected directly for an unused vehicle.
-
-The source calls $b$ and $u$ remaining resources. Its one-sided energy
-rows can reduce $b$ without physical consumption, then allow charging
-above true capacity. A delivered old three-vehicle certificate demonstrated
-this error. The new equalities and per-period bounds explicitly remove it;
-this specifies the physical load-dependent energy consumption. Cargo
-equalities remove ambiguity in the reported remaining-load values.
-The full source objective and all original rows are still checked.
-Charging availability at each station is represented by its energy and timing conditions, with simultaneous charging allowed.
-
-The solver is Gurobi with a total per-input wall-clock budget of 3600
-seconds, including any initial feasible-start search. Initial routes are
-warm starts only. A time-limit
-incumbent is accepted only after original-row, added-row, and independent
-exact route/energy replay checks. The result records the incumbent status and the solver bound when available.
+Each vehicle visits each station at most once. On every used arc the arrival energy and cargo satisfy the displayed equalities. Travel times between distinct non-depot nodes are positive. Unused vehicles may travel directly between the two depot copies. Multiple vehicles may charge simultaneously at a station.
 \end{document}

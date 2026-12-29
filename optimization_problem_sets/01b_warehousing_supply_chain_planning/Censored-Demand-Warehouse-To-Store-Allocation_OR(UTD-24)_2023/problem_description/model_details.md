@@ -51,21 +51,12 @@ For every `i` in `[N]` and `t` in `[T]`, the next opening stock `I_{i,t+1}^{\pi}
 
 For every `i` in `[N]` and `t` in `[T]`, `y_{i,t}^{\pi}` must be at least `I_{i,t}^{\pi}`. Choosing the opening level sends zero units. Any higher level requires a delivery from the warehouse. Existing store stock therefore cannot be withdrawn for return to the warehouse or transfer to another store.
 
-## Regret benchmark and DBS parameter conditions
+## Decisions and evaluation by instance
 
-With public costs, opening stocks and bounds fixed, the store laws remain unknown to the learner. The same policy must choose the same shipments whenever past actions, stocks and censored sales agree. Compare its expected cost with the smallest cost attainable by knowing the demand laws before choosing a policy, under the same shipment timing and inventory restrictions. For the probe rule, count probe periods in which a store sells its entire target. Add one to this count and divide by the number of probe periods plus two. Multiply by the sum of that store’s shortage and holding costs, then subtract its holding and adjusted shipment costs. After probing, the prescribed number of highest-ranked stores receive high targets and the others receive low targets. Break ties by ascending store index. Regret under a given law is the expected policy cost less its full-information benchmark. A uniform regret bound must hold for all admissible laws under the same public parameters.
+The small, medium and large instances use a two-period design with public priors on independent store types. The stockout-based policy uses integer shipments. Choose the initial allocation before observing demand. The second allocation can depend on the joint stockout history. Each allocation must respect the remaining warehouse stock. Minimize expected total cost under the instance distribution.
 
-DBS uses censored sales in bisection searches for store inventory levels and the inventory shadow price. Orders stop once the warehouse is empty. The cost of remaining store inventory continues to accrue.
+The initial stock in each store is zero. Each store draws its type once, independently, with type-1 probability `prior_probability_type1`. Conditional on this type the two demands are independent. The first label in `demand_labels` has probability `low_mass_by_type`. Distribute the remaining mass among the subsequent labels according to the same type’s row of `high_weights`.
 
-The dual price is the nonnegative maximizer of the paper's relaxation with end-of-horizon sell-back. Write \(c_i'=c_i-w,\ a_i=b_i-c_i'\), and \(g_i=h_i+a_i\). Assumption 2 requires \(0\le\lambda^*\le\min_i a_i\). When all stores share the same \(a_i\), the source bound \(\lambda^*\le\max_i a_i\) certifies the requirement. Under Assumption 1, a positive demand density on the known support makes the preselected target's tie event have probability zero; the controller can count sales strictly below the target.
+Choose any nonnegative integer first shipment vector within the stock limit. The entries in `first_delivery_menu` are examples. For the next shipment give one row for every binary string in store order. A bit is 1 if sales equal the first shipment, including zero shipments. Keep unsold inventory. Each period charge shipping on new deliveries, holding on surplus and shortage on unmet demand. Add disposal on final warehouse stock. Average over both demands and the persistent types. The continuous profiles are auxiliary data. A fixed two-row schedule is evaluated by the same expectation.
 
-Let \(E=\lceil\log_2(T\overline D)\rceil\). For the distribution-uniform DBS guarantee in Theorem 1 (PDF p. 10), the common positive parameters must satisfy
-$$
-\begin{aligned}
-1<\beta&\le4, & C_0&\ge\max\{4/\beta^2,2E\},\\
-C_1&\ge\sqrt{3/2}\,g_i\sqrt{\log T} &&\text{for each store }i,\\
-C_2&\ge(\overline D+C_1/(h_i\underline f))\sqrt{2\log(NT)E} &&\text{for each store }i,\\
-C_3&\ge\max\left\{\sqrt{C_0}\min_i a_i,\;2C_2\big/\min_i\frac{h_i^2}{g_i^3\overline f}\right\}.
-\end{aligned}
-$$
-The earlier theorem-based DBS specification used \(\beta=4,\ C_0=2E\), subject to the inequalities above. The rate \(\widetilde O(N\sqrt T)\) is asymptotic.
+In the empirical instance choose the fraction of stock distributed equally to the four stores on day one and a positive integer weight for stores that sell out. Allocate the remaining stock on day two in proportion to these weights, using weight one for the other stores.

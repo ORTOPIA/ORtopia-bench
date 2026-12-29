@@ -1,4 +1,4 @@
-# Ambulance redeployment with six-basis approximate policy iteration
+# Ambulance redeployment after hospital handoff
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -20,19 +20,13 @@ Source paper · *Approximate Dynamic Programming for Ambulance Redeployment*. IN
 After a hospital handoff, the dispatcher selects a new ambulance base using fleet locations and call status.
 <!-- scenario-figure:end -->
 
-## Instances and reference solutions
+## Decisions
 
-The ten finite-state instances aggregate locations and service phases, retain one waiting request, and use a discrete clock. Backward induction and state-by-state action bounds certify optimal redeployment within that representation.
+At each redeployment event, choose a permitted base using the observed fleet and call state. The instance specifies the event probabilities and discount weights.
 
-| Scale | Instances | Variables | Constraints |
-|---|---:|---:|---:|
-| Small | 3 | 989,156 | 943,703 |
-| Medium | 4 | 16,491,693 | 14,894,875 |
-| Large | 3 | 271,144,635 | 227,753,304 |
+[Instance index](data_instances) · [Generator](generator.py) · [Solver](solver_code/solver.py) · [Reference verifier](solver_code/check_feasibility.py) · [Solution template](solution_template.json)
 
-The table gives scalar counts in the published instance formulation before computational elimination. Algorithms may reconstruct decisions from a compressed representation.
-
-[Instance index](data_instances/instances_manifest.json) · [Generator](generator.py) · [Solver](solver_code/solver.py) · [Reference verifier](solver_code/check_feasibility.py)
+Run `python generator.py --case I001 --out regenerated` in this directory to reconstruct the released small instance. Use `I004` for medium and `I008` for large.
 
 [Associated empirical case and its evidence](../../../docs/real-data/iii-iv-2026-12-01/III-02/README.md)
 
@@ -43,17 +37,3 @@ The table gives scalar counts in the published instance formulation before compu
 ![Mathematical model, page 1](assets/mathematical_model/page-01.svg)
 
 ![Mathematical model, page 2](assets/mathematical_model/page-02.svg)
-
-![Mathematical model, page 3](assets/mathematical_model/page-03.svg)
-
-![Mathematical model, page 4](assets/mathematical_model/page-04.svg)
-
-![Mathematical model, page 5](assets/mathematical_model/page-05.svg)
-
-![Mathematical model, page 6](assets/mathematical_model/page-06.svg)
-
-![Mathematical model, page 7](assets/mathematical_model/page-07.svg)
-
-![Mathematical model, page 8](assets/mathematical_model/page-08.svg)
-
-![Mathematical model, page 9](assets/mathematical_model/page-09.svg)

@@ -23,13 +23,9 @@
 
 [查看中文 LaTeX 源文件](mathematical_model_CN.tex)
 
-![数学模型，第 1 页，共 4 页](assets/mathematical_model_zh/page-01.svg)
+![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
 
-![数学模型，第 2 页，共 4 页](assets/mathematical_model_zh/page-02.svg)
-
-![数学模型，第 3 页，共 4 页](assets/mathematical_model_zh/page-03.svg)
-
-![数学模型，第 4 页，共 4 页](assets/mathematical_model_zh/page-04.svg)
+![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
 
 <!-- benchmark:compiled-math:end -->
 
@@ -65,26 +61,18 @@ Chen, Xi; Krishnamurthy, Akshay; Wang, Yining. (2024). Robust Dynamic Assortment
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
-| [mathematical_model.tex](mathematical_model.tex) | 完整所选模型及来源限制说明 |
+| [mathematical_model_CN.tex](mathematical_model_CN.tex) | 中文数学模型 |
 | [generator.py](generator.py) | 单文件实例构造、求解与校验 |
-| [data_instances/README.md](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [data_instances](data_instances) | 各档实例的输入文件 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 中英文有符号描述 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 中英文无符号描述 |
 | [solver_code](solver_code) | 求解器、数学检查器及来源清单 |
 
-## 所选模型与输入范围
+## 各档任务
 
-按 I001、I002、I003 的顺序，三个小实例的变量数 × 约束数分别为 27,568 × 1,723, 75,306 × 3,423, 178,727 × 6,163（包含每个可达销售历史的时序策略模型）。
+小中档在整个销售期使用一个固定商品组合。大档根据各商品的观测次数和置信参数，评价最坏情形累计遗憾的上界。
 
-三个大实例各有两种商品、一个陈列位和十次到达，价格和需求效用随实例变化。完整历史树均有 7,324,218 个变量、2,441,406 条流守恒约束；HiGHS 求解后，公开选品策略通过独立校验。
-
-
-三个小例均有三次顾客到达、两个陈列名额，分别提供五种、六种或七种商品，一次到达可以是异常顾客。所有可行的报价和购买历史共同组成一个序列形式模型。SciPy HiGHS 求解无污染、全支撑的 MNL 目标；效用区间证明验证同一公开策略在所有允许污染下均达到零遗憾。
-
-十个样例中，按公开收益取容量允许的前几种商品，在给定的全部普通顾客效用范围内均为最优。因此每轮展示这个固定组合即可达到零遗憾，隐藏效用仅供核验使用。
-
-[完整模型说明与符号](problem_description/model_details_CN.md) · [有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [无符号题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [十个分级实例与求解结果](data_instances/README.md#chinese)
+[带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [模型说明](problem_description/model_details_CN.md)
 
 ## 生成、求解与检查
 
@@ -94,26 +82,24 @@ Chen, Xi; Krishnamurthy, Akshay; Wang, Yining. (2024). Robust Dynamic Assortment
 python -m pip install numpy scipy
 ```
 
-生成器将分级实例写入新目录 `new_inputs`。求解和检查示例使用随附的小规模实例 I001。
+生成器将分级实例写入新目录 `new_inputs`。求解和检查示例使用随附的小规模实例 I003。
 
 ```shell
 python generator.py --out new_inputs
-python solver_code/solver.py --instance data_instances/small/I001/instance.json --output my_solution.json
-python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution my_solution.json
+python solver_code/solver.py --instance data_instances/small/I003/instance.json --output my_solution.json
+python solver_code/check_feasibility.py --instance-file data_instances/small/I003/instance.json --solution my_solution.json
 ```
 
-[求解器源码](solver_code/source/05_solver.py) · [实例生成器源码](solver_code/source/04_instance_generator.py) · [数学校验器](solver_code/source/publication_check.py) · [来源清单](solver_code/source_manifest.json)
+[大档策略](solver_code/large/H001/worker.py) · [求解器源码](solver_code/source/05_solver.py) · [实例生成器源码](generator.py) · [数学校验器](feasibility_checker/archive/publication_check.py)
+
+小中档的公开检查器核验固定组合。复算遗憾时，评测方只为检查器设置 `ORTOPIA_P0469_ORACLE_DIR`，指向包含 `small/I003/design-oracle.npz` 和 `medium/I004/design-oracle.npz` 的私有根目录。也可用 `--oracle-file` 单独指定对应文件。
+
+大档由评测方使用 `--official-dir` 指定登记实例和配套的私有数据文件，复算该策略的评分。
 
 <!-- benchmark:standard-submission:start -->
-## 标准提交
+## 提交格式
 
-本题的 10 个实例共用 [solution_template.json](solution_template.json)。复制模板，将所选实例文件原始字节的 SHA-256 填入 `instance_sha256`，在 `decisions` 中填写以下字段，删除顶层 `template` 标记，另存为 `my_solution.json`。
+选择与实例对应的格式模板。
 
-决策字段为 `offers_all_periods_zero_based`。
-
-在 `offers_all_periods_zero_based` 中列出各期共同提供的商品，编号从 0 开始。
-
-本题校验给定效用范围内的固定选品策略及其零遗憾证明。历史依赖型策略需要另行核验。
-
-可使用上方本题检查器，或从仓库根目录调用 `tools/check_added_problems.py`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+[小档 I003](solutions/small/I003/solution_template.json) · [中档 I004](solutions/medium/I004/solution_template.json) · [大档](solution_template.json)
 <!-- benchmark:standard-submission:end -->

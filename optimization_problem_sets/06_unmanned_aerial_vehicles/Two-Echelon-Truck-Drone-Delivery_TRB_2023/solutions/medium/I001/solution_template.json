@@ -1,0 +1,14 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0072",
+  "instance_sha256": "2c35f9686e3ef0e713014e5c2596757b6049617a74891702e9c3e305faa557de",
+  "decisions": {
+    "truck_drone_primal": "",
+    "objective": null
+  },
+  "instructions": {
+    "en": "Fill in decisions for this instance and remove the top-level template marker. Concatenate the blocks in row-major order, preserving the input order of each index set. Encode little-endian float64 bytes with zlib and then Base64. Blocks in order are x(K_v,A), y(K_v,K_d), h(K_v,Z), u(Z,Z_d), z(Z,Z_d), omega(K_v,Z), a(V), phi(Z).",
+    "zh": "根据本实例填写 decisions，提交前删除顶层 template 标记。按以下顺序拼接变量块。各块按行存放，索引顺序与输入一致。将小端 float64 字节先用 zlib 压缩，再用 Base64 编码。变量块依次为 x(K_v,A), y(K_v,K_d), h(K_v,Z), u(Z,Z_d), z(Z,Z_d), omega(K_v,Z), a(V), phi(Z)。"
+  }
+}

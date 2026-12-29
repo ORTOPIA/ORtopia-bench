@@ -25,3 +25,15 @@ The controller acts before observing the next event. The next state update occur
 The planning interval begins at time zero and ends at a finite nonnegative time, with both endpoints included. The response-time threshold is finite and uses the same time units as the clock. A transition incurs a cost of one exactly when it starts at or before the end of the planning interval, its successor event records an ambulance reaching the scene of an urgent call, and the time from that call's arrival to the ambulance reaching the scene strictly exceeds the threshold. Use the call's arrival time from its record before the record is removed. The cost is zero in all other cases, including when the response time equals the threshold. A transition starting exactly at the end of the interval follows the same rule. A transition that starts at or before the end can therefore incur a cost even if its successor event occurs after the interval ends.
 
 Given the state at the first event, choose a policy that minimizes the expected discounted total cost conditional on that state. On each trajectory, multiply each transition's cost by the fixed discount factor raised to the absolute clock time at the start of that transition. Add the weighted costs over the sequence of transitions from the first event onward and take the expectation conditional on the given state. The discount factor is at least zero and strictly less than one. The expected discounted count may be fractional.
+
+## Decisions and evaluation by instance
+
+The small, medium and large instances specify finite event histories and a discrete clock. A policy assigns a permissible base at each reachable redeployment decision using only the state available at that time. The objective uses the event probabilities and discount weights in the instance.
+
+For the empirical instance, specify the base for each entry in the policy table. In every complete block of eight consecutive entries, the middle choice of any three adjacent entries must match at least one of its neighbors. The score averages the costs over the prescribed scenarios.
+
+## Published instances
+
+The finite event model uses `queue_capacity` for waiting calls. It equals 1 in each of the three released instances. The values 4, 6 and 8 in `source_queue_capacity` describe the source configurations. The evaluated action table, transition probabilities and discounted cost refer to the published event process.
+
+Set the first base label and the input’s `initial_pending_return_tick` in `witness`. Cover every reachable pending decision once in `policy` with rows `[tick, hospital, remaining, base]`. Ticks start at `start_tick - 1`. Hospital and base indices start at zero. Sort the other vehicles’ phase codes in ascending order. The reachability table numbers bases, returns by hospital then base, scene and subsequent service states in order. Alternatively give objects with `hospital`, `remaining`, and `intervals` of the form `[first tick, last tick, base label]`, inclusive. The checker computes the fixed-policy discounted cost interval. A reported objective is optional.

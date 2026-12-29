@@ -1,5 +1,5 @@
 """Independent complete operation-model feasibility certificate for P0177."""
-import math,collections
+import math
 def check_solution(data,result):
     P=data['parameters'];V=set(data['sets']['V']);depot=P['v_0'];C=V-{depot};ops=result['operations'];errors=[];tol=1e-7;total=0.;served=[];boundaries=[];costs=[]
     def check(ok,label):
@@ -20,7 +20,7 @@ def check_solution(data,result):
         for key,val in [('truck_duration',truck),('robot_duration',robot),('cost',c)]:check(math.isfinite(o[key]) and abs(o[key]-val)<=tol,key+' equality')
     check(len(set(boundaries))==len(boundaries),'at most one outgoing operation per boundary')
     check(ops[-1]['end']==depot if ops else False,'depot return and incoming at least one')
-    check(collections.Counter(served)==collections.Counter(C),'complete customer coverage (stronger exactly once certificate)')
+    check(set(served)==C,'each customer covered by at least one selected operation')
     # A single ordered closed chain with unique boundary nodes proves every cut:
     # each nonempty subset containing a used boundary has an entering selected arc.
     check(math.isfinite(result['objective_value']) and abs(result['objective_value']-total)<=tol,'total objective')

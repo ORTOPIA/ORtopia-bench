@@ -169,6 +169,8 @@ def validate_submission(packet, cases, tier, info, state):
                    "feasible_not_proven_optimal", "feasible_heuristic", "time_limit_feasible",
                    "time_limit", "completed", "exact_optimal", "certified_global_interval",
                    "analytic_global_optimum_certified", "analytic_fixed_band_profit_global_optimum"}
+        if tier in ("small", "medium"):
+            allowed.add("optimal_long_run_rate")
         if not tier and state["problem_id"] == "P0491":
             allowed.add("conflicting_printed_no_sale_dynamics")
         if not tier and state["problem_id"] == "P0172":
@@ -265,7 +267,7 @@ def separate_verdict(report, packet, direction, pid):
     sub = report.get("details")
     if isinstance(sub, dict) and sub.get("optimality_checked") is True and type(sub.get("optimality_passed")) is bool:
         report.setdefault("optimality_passed", sub["optimality_passed"])
-    if str(packet.get("status", "")).lower() in ("optimal", "exact_optimal"):
+    if str(packet.get("status", "")).lower() in ("optimal", "exact_optimal", "optimal_long_run_rate"):
         report["optimality_claimed"] = True
         report["claim_verified"] = report.get("optimality_passed")
     score = measured_objective(report)
@@ -607,4 +609,3 @@ def main(root, pid, cases, registered, route):
     if args.inspect_input and result.get("category")=="input_checked":
         return 0
     return 2 if result["passed"] is None else int(not result["passed"])
-

@@ -58,20 +58,19 @@ Li, Shukai; Yuan, Yin; Chen, Zebin; Yang, Lixing; Yu, Chengpu. (2024). Real-time
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 小、中、大三档及实证数据，分别存放在 small、medium、large 和 real 目录 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在题目目录内运行 `python generator.py --help` 查看实例生成参数。求解程序位于 `solver_code/`，可行性检查入口是 [check_feasibility.py](solver_code/check_feasibility.py)。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+在仓库根目录用 [prepare.py](../../../prepare.py) 选择题号、规模和实例号。使用它输出的 `solution_template.json`。优先使用实例目录或 `solutions/<规模>/<实例号>/` 中的专用模板，其次使用[题目根模板](solution_template.json)。按模板填写决策，保留对应实例的哈希值。若模板带有 `template` 标记，请在提交前移除。
 <!-- benchmark:standard-submission:end -->
 
 
-大实例将同一条十站运营线路的在途列车扩展为输入指定的数量。相邻列车共享发车间隔、候车队列和站内储能；每一对制动与牵引列车均有再生电能传输量及实际时间重叠容量约束。求解仍采用有界坐标搜索，返回可行调度。
+大实例将同一条十站运营线路的在途列车扩展为输入指定的数量。相邻列车共享发车间隔、候车队列和站内储能；每一对制动与牵引列车均有再生电能传输量及实际时间重叠容量约束。

@@ -1,4 +1,4 @@
-# 按商品情境定价，在线学习各商品所属的需求簇
+# 需求簇未知时的线上零售定价
 
 [English](README.md) · **简体中文**
 
@@ -21,35 +21,31 @@
 
 [查看 LaTeX 源文件](mathematical_model.tex)
 
-![数学模型 1/4](assets/mathematical_model/page-01.svg)
+![数学模型 1/2](assets/mathematical_model/page-01.svg)
 
-![数学模型 2/4](assets/mathematical_model/page-02.svg)
-
-![数学模型 3/4](assets/mathematical_model/page-03.svg)
-
-![数学模型 4/4](assets/mathematical_model/page-04.svg)
+![数学模型 2/2](assets/mathematical_model/page-02.svg)
 
 <!-- benchmark:compiled-math:end -->
 
 ## 题面与参考解
 
+在两期实例中，第二期价格可以取决于第一期的商品浏览和购买结果。按先验概率对各商品目录下的两期总期望收入加权。
+
 [有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [完整场景说明](problem_description/model_details_CN.md)
 
-同一策略在三种环境的收入。
-
-[查看十个实例的规模、策略及评价依据](data_instances/README.md)
+[各档输入](data_instances) · [解的格式模板](solution_template.json)
 
 ## 复现与校验
 
 [实例生成器](generator.py) · [求解代码](solver_code/solver.py) · [校验代码](solver_code/check_feasibility.py) · [提交模板](solution_template.json)
 
-以下命令从本题目录运行。核验器重算登记策略及其评价。
+以下命令从本题目录运行。检查器按实例分布复算所提交策略的期望目标值。
 
 ```shell
 python -m pip install -r solver_code/requirements.txt
-python generator.py --case small_01 --output regenerated
-python solver_code/solver.py --instance-file data_instances/small/I001/instance.json --output reproduced/solution.json
-python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution reproduced/solution.json
+python generator.py --case small_03 --output regenerated
+python solver_code/solver.py --instance-file data_instances/small/I003/instance.json --output reproduced/solution.json
+python solver_code/check_feasibility.py --instance-file data_instances/small/I003/instance.json --case I003 --scale small --solution reproduced/solution.json
 ```
 
 ## Lean 数学验证
@@ -59,7 +55,7 @@ python solver_code/check_feasibility.py --instance-file data_instances/small/I00
 
 对同一历史标价表，消去被搜索商品的实际价格变量，或从表中按商品索引重建；两种写法保留全商品价格上下界和期望收入。
 
-情境内积、需求链接、搜索结果和策略诱导的期望作为公共输入。论文中的未知簇发现、CSMP 学习步骤及遗憾率未形式化。
+情境内积、需求链接、搜索结果和策略诱导的期望作为公共输入。
 
 [L9–20](mathematical_model.tex#L9-L20), [L27–45](mathematical_model.tex#L27-L45), [L47–61](mathematical_model.tex#L47-L61) · [重构及双向证明](lean/ReformulationCheck.lean) · [等价判据](lean/Judgement.lean)
 

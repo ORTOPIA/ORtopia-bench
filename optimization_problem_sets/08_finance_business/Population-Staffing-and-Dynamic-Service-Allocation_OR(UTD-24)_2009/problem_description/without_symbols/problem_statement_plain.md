@@ -1,5 +1,7 @@
 # Population staffing with optimal dynamic service allocation
 
+Choose staffing before arrivals are observed. During the shift, assign service using only the history observed so far. Minimize staffing cost plus expected abandonment cost under the arrival law of the selected instance.
+
 A call center uses one or more agent pools to serve one or more customer classes. Each class has its own waiting queue with unlimited capacity. The manager knows the joint probability law of the arrival intensities and the other operating parameters. Before observing demand for the operating segment, the manager chooses a deterministic, nonnegative real staffing level for each pool. These staffing levels remain fixed throughout the segment. Given those levels, the manager chooses a dynamic policy that allocates staffing as information becomes available during the segment.
 
 ## Operating data
@@ -31,3 +33,13 @@ Initially, all class populations, queue sizes, activity allocations, integrated 
 For each admissible staffing and policy pair, total cost is the whole-segment staffing charge plus the expected abandonment cost. The staffing charge sums each pool’s staffing level multiplied by its whole-segment cost per agent. The abandonment cost sums each class’s expected cumulative abandonment count at the end of the segment multiplied by its cost per abandonment. Expectations are taken under the population law of the segment as operated with the chosen policy.
 
 For each fixed staffing choice, its value is the infimum of total cost over the admissible policies for that staffing. The staffing problem then takes the infimum of these values over all nonnegative real staffing choices.
+
+## Submitting a staffing policy
+
+Set `case_id` to the input’s `id`. Choose a nonnegative real staffing level per pool before observing demand. Activities are numbered from 1 in input order. The template represents a rule for every possible current population vector. For each class, give strictly increasing integer thresholds starting at zero. Each threshold starts a cell ending just before the next threshold. The final cell is unbounded. For each combination of cells, list one nonnegative reservation per activity, in lexicographic order of the cell indices with the last class varying fastest. Check each class total against its cell minimum and each pool total against staffing. These constraints apply even to unvisited cells.
+
+At each event use the row for the current population. If `fill_residual` is true, assign remaining customers and staff in `priority` order, a permutation of the activity IDs. Otherwise allow idle capacity. A pure priority policy uses `rule` equal to `greedy_priority` with only `staffing` and `priority`. Neither representation can look ahead. These are supported submission formats for the continuous-time model.
+
+The checker draws a joint arrival-rate path with probability proportional to its weight, interpolates the rates linearly between knots and simulates arrivals, service and abandonment from the empty state. It independently evaluates the policy on 384 paths, reporting the mean staffing-plus-abandonment cost and a 99% confidence interval. The registered bounds concern the population expectation. A sample mean alone cannot establish a bound improvement or optimality.
+
+The earlier certificate format remains supported. In that format submit the generated solution containing `heldout` together with `policy.npz`, `policy_meta.json`, `dispatch_matrix.npz`, `audit.json` and `runtime.json`. For one JSON file place their Base64 contents under `attachments_base64` with those exact filenames as keys.

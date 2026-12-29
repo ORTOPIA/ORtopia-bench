@@ -1,0 +1,25 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0458",
+  "instance_sha256": "182d3060265f80bd8b081a620f41bf33af516a7b303af325ea10af43cace5a9c",
+  "template": true,
+  "instructions": {
+    "en": "List realized actions in execution order, starting with the last trajectory entry. First action a, r or p means accept, reject or probe. Second action is null except after p, when it is a or r. For each reachable state give one online_policy row [periods left, accepts left, probes left, type ID from 1, first action, responses]. Responses are null except after p, when they list a or r in subtype order. Include all reachable states under the law. Use the SHA-256 of the actual instance.json bytes. Remove template and instructions when submitting. The checker recomputes expected reward over the entire distribution. No scalar reward needs to be submitted.",
+    "zh": "按执行顺序填写轨迹上的行动，从轨迹末项开始。第一行动 a、r、p 分别为接受、拒绝、探测。仅探测后第二行动填 a 或 r，其余填 null。online_policy 每行依次为 [剩余期数, 剩余接受额度, 剩余探测额度, 从 1 开始的类型编号, 第一行动, 响应列表]。仅探测时按子类型顺序列出 a 或 r，其余填 null。覆盖分布下所有可达状态。 instance_sha256 填实际 instance.json 字节的 SHA-256。提交前删除 template 和 instructions。 检查器按完整分布复算策略期望收益。无需填写收益数值。"
+  },
+  "decisions": {
+    "variables": {
+      "algorithm2_periods": [
+        {
+          "first_action": null,
+          "second_action": null
+        },
+        {
+          "first_action": null,
+          "second_action": null
+        }
+      ],
+      "online_policy": []
+    }
+  }
+}

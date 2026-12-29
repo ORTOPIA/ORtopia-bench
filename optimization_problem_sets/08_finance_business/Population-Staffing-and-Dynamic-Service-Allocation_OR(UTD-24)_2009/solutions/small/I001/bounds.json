@@ -7,6 +7,12 @@
     "evidence": {
       "source": "lower_bound, upper_bound",
       "basis": "所选实例的目标区间，按上下界比较。"
-    }
+    },
+    "scope": "population_expected_cost"
   },
-  "instance_sha256":"345872959354f0251c412a1d10e6a86fb439b8e26ae93c6d33d688cbf7649d43","sense":"min","lower_bound":485.94226954793237,"upper_bound":486.2338361565427}
+  "instance_sha256": "345872959354f0251c412a1d10e6a86fb439b8e26ae93c6d33d688cbf7649d43",
+  "sense": "min",
+  "lower_bound": 485.94226954793237,
+  "upper_bound": 486.2338361565427,
+  "objective_scope": "population_expected_cost"
+}

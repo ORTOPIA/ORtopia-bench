@@ -82,6 +82,94 @@ def cost(b,V,r2,c,W,RW,AW,WW,kernel):
     return lo,upper,dict(feasible_policy_constant_shares=True,constant_share_ratio=str(rbar),positive_part_feedback_contraction=str(g),
          stationary_queue_center=str(bar),mean_square_workload_fluctuation_upper=str(res),universal_moment_lower=str(lo))
 
+def signed_policy_bound(folder, mu, ratios, weights, offset, cost_scale):
+    """An optional stronger upper bound for the same constant-share policy.
+
+    Write S = Y - W S^+ for total population, with W a weighted sum of
+    exponential convolutions H_i and Y the uncontrolled process.  For
+    p_i = weights_i / sum(weights), the coefficient of H_i is p_i(r_i-1).
+    If g is their absolute sum then ||W||_2 <= g.  Compare with L = Y-WL.
+    On every finite horizon ||S^+|| <= ||L|| + g/(1-g)||L^-|| in RMS.
+    The inverse linear filter has an absolutely integrable impulse tail
+    by the Neumann series, so initial transients vanish in the average.
+    L is asymptotically Gaussian. Bound its spectrum on the whole line.
+    """
+    from math import isqrt
+
+    if min(mu) < H or max(mu) >= 2 * H:
+        return None
+    bins = 512
+    step = H // bins
+    unit = 10**15
+    total = sum(weights)
+    items = [[0] * 5 for _ in range(bins)]
+    with ZipFile(folder / "data.npz") as archive:
+        mass = vector(archive, "traffic_mass", len(mu))
+        sign = vector(archive, "environment_sign", len(mu))
+    for speed, v, w, traffic, z in zip(mu, ratios, weights, mass, sign):
+        i = (speed - H) // step
+        row = items[i]
+        row[0] += traffic
+        row[1] += speed * traffic * z
+        row[2] += speed * traffic * (speed - H - i * step)
+        row[3 if v < R else 4] += abs(v - R) * w
+    negative = sum(row[3] for row in items)
+    positive = sum(row[4] for row in items)
+    g = F(positive + negative, R * total)
+    if g >= 1 or positive <= negative:
+        return None
+    mean = offset / (1 + F(positive - negative, R * total))
+
+    # For k=47/32 put x=omega^2/(k^2+omega^2).  The linear denominator
+    # is 1+(1-x)A - i sqrt(x(1-x))B.  For each service rate m and
+    # signed feedback weight w, A,B add w*(m^2,m*k)/(m^2(1-x)+k^2*x).
+    # Bound A,B from below, accounting for both signs, on each full
+    # x-interval.  All arithmetic before normalization uses Python ints.
+    pole = 47 * H // 32
+    norm = total * R * unit
+    slopes = []
+    for j in range(bins):
+        a = b = 0
+        for i, (_, _, _, neg, pos) in enumerate(items):
+            lo = H + i * step
+            hi = lo + step - 1
+            lower = lo*lo*(bins-j) + pole*pole*j + min(0, pole*pole-lo*lo)
+            upper = hi*hi*(bins-j) + pole*pole*j + max(0, pole*pole-hi*hi)
+            p, q = pos*bins*unit, -neg*bins*unit
+            a += (p*lo*lo)//upper + (q*hi*hi)//lower
+            b += (p*lo*pole)//upper + (q*hi*pole)//lower
+        if min(a, b) <= 0:
+            return None
+        # Squared modulus >= 1+(1-x)[2A+(1-x)A^2+xB^2].
+        slopes.append(2*a*norm*bins + (bins-j)*a*a + j*b*b + min(0, b*b-a*a))
+    slope = F(min(slopes), norm*norm*bins)
+
+    # With M=k*sqrt(1+slope), inverse squared gain is at most
+    # 1-slope/(1+slope) * M^2/(M^2+omega^2).  Each independent OU
+    # spectrum integrates the last factor to M/(M+service_rate).
+    # Use a lower bound on M and upper bounds on service rates.
+    rate = F(isqrt((1+slope).numerator*pole*pole*unit*unit //
+                    (1+slope).denominator), H*unit)
+    mass_total = sum(mass)
+    part = sum(row[0] * (rate.numerator*H*unit //
+                         (rate.numerator*H + rate.denominator*(H+(i+1)*step-1)))
+               for i, row in enumerate(items))
+    variance = 1 - slope / (1+slope) * F(part, mass_total*unit)
+
+    # Replace each shared OU kernel by the bin's leftmost exponential.
+    # The L2 norms of exp(-l*t) and t*exp(-l*t) are <=1 for l>=1.
+    # The inverse filter has gain <=1, including for shared shocks.
+    noise = F(sum(abs(row[1])*H + row[2] for row in items), 4*H*H*mass_total)
+    variance += environmental_covariance(folder) * noise**2
+    if variance > 1 or mean**2 < 36*variance:
+        return None
+    # At least six standard deviations from zero, E[(L^-)^2] is
+    # <= variance*exp(-18)/216 < 1e-10 by Gaussian tail integration.
+    second = mean**2 + variance
+    rms = F(isqrt(second.numerator*unit**2 // second.denominator) + 1, unit)
+    norm2 = F(sum(w*w for w in weights), total**2)
+    return cost_scale * norm2 * (rms + g / ((1-g) * 100000))**2
+
 def verify_policy(folder,d):
     n=d['classes'];b,V,mu,rad,r2,detail=primitives(folder,d)
     with ZipFile(folder/'solution.npz') as sol:w=vector(sol,'positive_share_weights',n)
@@ -90,4 +178,8 @@ def verify_policy(folder,d):
     for v,i in zip(rad,w):
         W+=i;RW+=v*i;AW+=abs(R-v)*i;WW+=i*i
     l,h,data=cost(b,V,r2,d['cost_scale'],W,RW,AW,WW,kernel_bound(mu,rad,w))
+    signed = signed_policy_bound(folder, mu, rad, w, b, d['cost_scale'])
+    if signed is not None:
+        h = min(h, signed)
+        data["signed_feedback_upper"] = str(signed)
     return l,h,dict(**detail,**data,all_adapted_controls_covered=True,original_strong_solution_initial_state='zero',long_run_expected_lim_sup=True)

@@ -60,17 +60,17 @@ Baller, Reinhard; Fontaine, Pirmin; Minner, Stefan; Lai, Zhen. (2022). Optimizin
 | --- | --- |
 | [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 按规模和实例号组织的输入数据 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在仓库内的本题目录运行 `python generator.py --help` 查看生成参数。已发布的输入按规模和实例号存放在 `data_instances/` 下。用 `solver_code/check_feasibility.py` 核验解。
 
-三个大实例分别让 333,334、333,335 和 333,336 家供应商在四天内向同一座汽车零部件仓库交货。供应商有各自的货重和整车运输报价，可以选择整车运输（FTL）、CES 运输服务或零担拼车（LTL）。全部供应商共享收货入口、CES 配额和零担车辆容量。四天使用同一份运输方式选择，仓储上限通过各供应商的安全库存标定。通过 `--mode-contracts --size` 指定独立运输合同及供应商数量。
+大档实例 H001 有 5,123 家供应商，计划期为 24 天，共用 42 个运输分区和 12 项仓储资源。每家供应商选择整车运输（FTL）、CES 或零担拼车（LTL），并记录交货、空箱返还、库存和运价档位。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+优先使用 `solutions/<tier>/<case>/` 下的实例专用模板，未提供时使用题目根目录的 [solution_template.json](solution_template.json)。按模板填写决策。若含 `instance_sha256`，请填写当前实例文件的 SHA-256。提交前删除顶层 `template` 标记。
 <!-- benchmark:standard-submission:end -->

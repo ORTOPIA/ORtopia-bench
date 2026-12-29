@@ -254,6 +254,12 @@ def _format(pid, report):
             output[k] = value
         elif isinstance(value, numbers.Real) and math.isfinite(float(value)):
             output[k] = float(value)
+    # The registered objective is this certificate endpoint. It does not
+    # certify global optimality or a realized payoff on any one trajectory.
+    if output.get("objective_kind") == "worst_regret_upper_bound":
+        output["certificate_kind"] = output["objective_kind"]
+        output["objective_kind"] = "certified_regret_upper_endpoint"
+        output["objective_verified"] = True
     return output
 
 

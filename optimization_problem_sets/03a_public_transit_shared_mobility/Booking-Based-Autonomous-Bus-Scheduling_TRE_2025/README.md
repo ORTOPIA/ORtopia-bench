@@ -26,7 +26,7 @@ The complete model below is compiled from the original LaTeX source, including i
 <!-- benchmark:scenario-summary:start -->
 ## Scenario overview
 
-The three large cases schedule 2,500, 2,501 and 2,502 consecutive trips on one route. A 16-vehicle fleet shares a depot where a vehicle can wait up to 72 hours before its next assignment. Every counted connection can appear in a complete feasible fleet schedule. The generator searches timetables and passenger assignments, then solves the vehicle matching for the attained timetable in Gurobi. Global timetable optimality remains open. Reproduce the first case with `python generator.py --level large --size 466 --trips 2500 --weekend-depot --seed 20261122 --time-limit 3600 --out generated/I001`.
+In large instance I003, 16 vehicles share one depot for 2,502 trips. The maximum layover is 72 hours. Minimize normalized weighted waiting time and headway deviation minus the normalized weighted count of selected vehicle connections.
 
 A reservation-based bus operator sets stop arrival and departure times for fixed round trips and links those trips into duties for a limited fleet. Boarding gives priority to reservations, then arrival order, while passengers remain queued if seats are unavailable. Actual boarding and alighting volumes determine dwell times. All passengers must complete their journeys within capacity, headway, operating-horizon, and layover requirements. The plan balances passenger waiting, regular departures, and useful connections between vehicle duties.
 <!-- benchmark:scenario-summary:end -->
@@ -58,15 +58,15 @@ Sources: [DOI / publication](https://doi.org/10.1016/j.tre.2025.104202) · [Cros
 | --- | --- |
 | [paper.pdf](paper.pdf) | Source paper |
 | [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
-| [generator.py](generator.py) | Single-file instance generation, solving and feasibility validation |
-| [data_instances](data_instances/README.en.md) | Three small, four medium and three large instances with corresponding results |
+| [generator.py](generator.py) | Instance generator |
+| [data_instances](data_instances/) | Input data by tier and case ID |
 | [problem_description/with_symbols](problem_description/with_symbols) | Symbolic descriptions in Chinese and English |
 | [problem_description/without_symbols](problem_description/without_symbols) | Plain-language descriptions in Chinese and English |
 | [solver_code](solver_code) | Solvers and feasibility checking |
 
-`generator.py` contains the instance construction, solver and feasibility validation code together with the required base data, and runs as a standalone file. Run `python generator.py --help` for scale, seed and output options. Install the third-party libraries used by the problem and configure a license for models using Gurobi.
+From this problem directory in the repository, run `python generator.py --help` to see the generation options. Published inputs are under `data_instances/` by tier and case ID. Use `solver_code/check_feasibility.py` to check a solution.
 
 
 <!-- benchmark:standard-submission:start -->
-Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
+Use the case-specific template under `solutions/<tier>/<case>/` when available. Otherwise, use [solution_template.json](solution_template.json) in the problem directory. Fill in the decisions. If the template includes `instance_sha256`, use the SHA-256 of the selected instance file. Remove the top-level `template` marker before submission.
 <!-- benchmark:standard-submission:end -->

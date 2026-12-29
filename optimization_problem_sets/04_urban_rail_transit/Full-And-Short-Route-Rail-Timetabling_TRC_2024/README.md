@@ -32,7 +32,7 @@ A rail operator schedules full-length and short-turn services in both directions
 <!-- benchmark:scenario-summary:end -->
 
 
-The 80, 81 and 82 peak-demand realizations share a 26-station corridor, 48 services and one fleet. On a feasible through-service timetable, 1,236,320, 1,251,774 and 1,267,228 OD/class boarding quantities have room to exchange passengers with another destination at the same service and stop. The solver searches common departures and short turns, matches rolling stock, and assigns onboard capacity under each realization. Submitted allocations can override all three destination-class vectors at any event. Replay checks demand, transfers, compulsory boarding at available capacity and corridor-wide conservation.
+In large instance I003, 82 demand scenarios share the timetable and rolling stock. Encode the common service plan and scenario-specific boarding allocations in `rail_boarding_plan`. The checker recomputes the expected cost using scenario probabilities.
 
 <!-- benchmark:paper-citation:start -->
 ## Paper reference
@@ -61,15 +61,15 @@ Sources: [DOI / publication](https://doi.org/10.1016/j.trc.2024.104855) · [Cros
 | --- | --- |
 | [paper.pdf](paper.pdf) | Source paper |
 | [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
-| [generator.py](generator.py) | Single-file instance generation, solving and feasibility validation |
-| [data_instances](data_instances/README.en.md) | Three small, four medium and three large instances with corresponding results |
+| [generator.py](generator.py) | Instance generator |
+| [data_instances](data_instances/) | Input data by tier and case ID |
 | [problem_description/with_symbols](problem_description/with_symbols) | Symbolic descriptions in Chinese and English |
 | [problem_description/without_symbols](problem_description/without_symbols) | Plain-language descriptions in Chinese and English |
 | [solver_code](solver_code) | Solvers and feasibility checking |
 
-`generator.py` contains the instance construction, solver and feasibility validation code together with the required base data, and runs as a standalone file. Run `python generator.py --help` for scale, seed and output options. Install the third-party libraries used by the problem and configure a license for models using Gurobi.
+From this problem directory in the repository, run `python generator.py --help` to see the generation options. Published inputs are under `data_instances/` by tier and case ID. Use `solver_code/check_feasibility.py` to check a solution.
 
 
 <!-- benchmark:standard-submission:start -->
-Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
+Use the case-specific template under `solutions/<tier>/<case>/` when available. Otherwise, use [solution_template.json](solution_template.json) in the problem directory. Fill in the decisions. If the template includes `instance_sha256`, use the SHA-256 of the selected instance file. Remove the top-level `template` marker before submission.
 <!-- benchmark:standard-submission:end -->

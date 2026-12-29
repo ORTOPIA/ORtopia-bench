@@ -280,6 +280,18 @@ def separate_verdict(report, packet, direction, pid):
         report.setdefault("objective_verified", None)
     # Distinguish a conflicting optional score from the feasibility of the actual decision.
     if report["passed"] is True:
+        # Full online policies report expectations. A legacy path-only claim
+        # is checked against the sample in classic.py before any extraction.
+        body = packet.get("decisions", packet)
+        full_rule = isinstance(body, dict) and isinstance(body.get("variables"), dict) and "online_policy" in body["variables"]
+        if full_rule and report.get("policy_verified") and score is not None:
+            for source in (packet, body) if body is not packet else (packet,):
+                for key in ("objective", "objective_value", "value"):
+                    if key in source:
+                        val = _number(source[key])
+                        if val is None or not _consistent(val, score):
+                            report.update(passed=False, objective_verified=False,
+                                          reason="Reported objective differs from expected policy reward")
         for key in ("sense", "objective_sense", "direction"):
             if key in packet and report.get("objective_sense") and packet[key] != report["objective_sense"]:
                 report.update(passed=False, format_passed=False, reason="Objective direction differs")
@@ -488,6 +500,11 @@ def check(args, pid, cases, registered, route, instance, solution, scratch, stat
     result = route_check(pid,route,tier,instance,solution,scratch,info,packet,array_hash)
     if not isinstance(result,dict) or "passed" not in result or type(result["passed"]) not in (bool,type(None)):
         return incomplete("No mathematical verdict returned", "check_error")
+    # A historical certificate may prove the realized path and LP calls.
+    # A path alone does not determine the expected value on unvisited states.
+    if tier in ("small","medium") and result.get("passed") is True and "policy_reward" in result:
+        result.update(passed=None, path_only=True, feasibility_passed=True,
+                      objective_verified=False, realized_reward=result.pop("policy_reward"))
     if isinstance(result,dict) and tier in ("small","medium") and result.pop("path_only",False):
         import online_policy
         import subprocess

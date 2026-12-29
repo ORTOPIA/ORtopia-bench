@@ -19,16 +19,14 @@
 
 [查看中文 LaTeX 源文件](mathematical_model_CN.tex)
 
-![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
-
-![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
+![数学模型，第 1 页，共 1 页](assets/mathematical_model_zh/page-01.svg)
 
 <!-- benchmark:compiled-math:end -->
 
 <!-- benchmark:scenario-summary:start -->
 ## 场景概述
 
-三个大实例在同一条线路连续安排 2,500、2,501、2,502 个班次，16 辆车共用同一车场。两次运营任务之间最多可以在车场停留 72 小时。每条纳入计数的接续都能出现在满足车队数量限制的完整排班中。生成器沿用客流与时刻表搜索，然后由 Gurobi 求解该时刻表下的车辆接续匹配。全局时刻表最优性尚未证明。可用 `python generator.py --level large --size 466 --trips 2500 --weekend-depot --seed 20261122 --time-limit 3600 --out generated/I001` 重新生成第一个大实例。
+大档实例 I003 安排 2,502 个班次，16 辆车共用同一车场，最长停留时间为 72 小时。目标是最小化等待时间和发车间隔偏差归一化后的加权和，再减去归一化后的加权车辆接续数。
 
 预约公交运营者需要为既定往返班次安排各站到发时刻，并将班次衔接成有限车辆能够执行的任务链。乘客按预约优先、到达先后排队，容量不足时留到后续班次；实际上下客人数又会影响停站时间。方案必须同时满足车辆容量、班次间隔、运营结束时间和接续停场要求，确保所有乘客完成出行，并兼顾候车时间、班距稳定和有效车辆接续。
 <!-- benchmark:scenario-summary:end -->
@@ -60,15 +58,15 @@ Cao, Zhichao; (Avi) Ceder, Avishai; Zhang, Silin. (2025). Real-time scheduling o
 | --- | --- |
 | [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 按规模和实例号组织的输入数据 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在仓库内的本题目录运行 `python generator.py --help` 查看生成参数。已发布的输入按规模和实例号存放在 `data_instances/` 下。用 `solver_code/check_feasibility.py` 核验解。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+优先使用 `solutions/<tier>/<case>/` 下的实例专用模板，未提供时使用题目根目录的 [solution_template.json](solution_template.json)。按模板填写决策。若含 `instance_sha256`，请填写当前实例文件的 SHA-256。提交前删除顶层 `template` 标记。
 <!-- benchmark:standard-submission:end -->

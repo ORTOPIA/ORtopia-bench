@@ -12,7 +12,12 @@ def voyage(a):
 def verify(d,a,sol):
     n,H,B,Q=[d[z] for z in ("ships","hours","berths","cranes")]
     keys=("cranes","berth","start","end","voyage_hours","multiplier","shore_hours")
-    cr,b,s,end,tau,lam,power=(np.asarray(sol[z]) for z in keys)
+    # Binary shore use can be submitted as bool. Normalise numeric types
+    # before signed arithmetic so that bool negation and integer wraparound
+    # cannot change the feasibility test.
+    if any(z not in sol or np.asarray(sol[z]).dtype.kind not in 'biuf' for z in keys):
+        return dict(passed=False,objective=0.)
+    cr,b,s,end,tau,lam,power=(np.asarray(sol[z],dtype=np.float64) for z in keys)
     if any(v.shape!=sh or not np.isfinite(v).all() for v,sh in zip((cr,b,s,end,tau,lam,power),((n,H),(n,),(n,),(n,),(n,2),(n,),(n,H)))):
         return dict(passed=False,objective=0.)
     if np.any(b<0) or np.any(b>=B) or np.any(b!=np.rint(b)) or np.any(cr!=np.rint(cr)):

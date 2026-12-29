@@ -140,7 +140,13 @@ def _validate_native(schema, value, path='decisions', _enum_cache=None):
             unknown = set(value) - set(props)
             if unknown and extra is False:
                 _fail('Unknown decision fields.', path=path, unknown=sorted(unknown))
+            # Match a scenario by its ID before scanning the whole passenger
+            # and inventory payload. JSON object field order is immaterial.
+            if 'scenario' in props and 'scenario' in value:
+                _validate_native(props['scenario'], value['scenario'], path + '/scenario', _enum_cache)
             for key, item in value.items():
+                if key == 'scenario' and key in props:
+                    continue
                 child = props.get(key, extra)
                 if child is True:
                     _json_value(item, path + '/' + key)

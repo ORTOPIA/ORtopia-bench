@@ -2,17 +2,15 @@
   "benchmark": {
     "type": "bounds",
     "sense": "max",
-    "lower_bound": 1015497.1686933688,
-    "upper_bound": 1019693.3379669037,
-    "display": "[1015497.1686933688, 1019693.3379669037]",
+    "lower_bound": 965285.5319576254,
+    "upper_bound": 1011280.268089912,
     "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
+      "method": "Pair within each arrival-rate group. The upper bound first assigns the top half by true payoff difference, then bounds the unavoidable confidence penalty and pilot loss for every admissible observation count."
     }
   },
   "instance_sha256": "43100f3f3059d4ed5993cc1f7defb480d048fa907389852fb6c6dee502e7b320",
   "array_sha256": "f990a5cdd3586b3f22a772ec4a9a4b2781273425983af3ed1eb499d34117ed5a",
   "objective_sense": "max",
-  "lower_bound": 1015497.1686933688,
-  "upper_bound": 1019693.3379669037
+  "lower_bound": 965285.5319576254,
+  "upper_bound": 1011280.268089912
 }

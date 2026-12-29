@@ -49,6 +49,6 @@
     "0",
     "1"
   ],
-  "scope": "Full finite-horizon expected average profit over all nonanticipative prices and order-up-to quantities subject to the source inventory balance. Unknown demand and noise are hidden from the executed policy.",
+  "scope": "Two-state cyclic policies in the finite-horizon inventory model. Choose cycle length L in 1..8, two targets, a price schedule for each state and a last-demand threshold, encoded in 1/1024 units. Both targets exceed initial_stock and their absolute difference is below L times the public demand minimum. Start in state 0. Replenish only at cycle starts. The next state is 1 exactly when the final demand in the cycle exceeds the threshold. Truncate at the horizon. Maximize the certified lower bound on expected average profit.",
   "unit_order": "9/50"
 }

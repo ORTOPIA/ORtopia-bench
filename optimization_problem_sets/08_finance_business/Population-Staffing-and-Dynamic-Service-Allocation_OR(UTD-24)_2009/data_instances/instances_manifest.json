@@ -1,5 +1,5 @@
 {
-  "model_sha256": "eabdcd92c69561a5d8bb418ab42814737581791875b48e049252f46889177b72",
+  "model_sha256": "edf8982f427130c76eb37ebcda0b9c1aae92804ad4b28863b3ea298259cc5860",
   "cases": [
     {
       "id": "I001",
@@ -101,5 +101,6 @@
       "variables": 1228800,
       "constraints": 1310720
     }
-  ]
+  ],
+  "source_model_sha256": "eabdcd92c69561a5d8bb418ab42814737581791875b48e049252f46889177b72"
 }

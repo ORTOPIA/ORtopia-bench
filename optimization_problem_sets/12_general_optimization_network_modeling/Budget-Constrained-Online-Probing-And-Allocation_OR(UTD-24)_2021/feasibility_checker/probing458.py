@@ -25,19 +25,22 @@ def stage(d,a,levels,t):
     q=a['sub'][j].astype('int64');r=a['rewards'][j];Q=d['subtype_denominator']
     return own,h,p,prev,q,r,Q
 
-def alternatives(h,p,prev,q,r,Q):
-    # Optional probing followed by optimal conditional acceptance is always a
-    # threshold in reward. Every interior threshold is a distinct feasible
-    # contingent action. The extreme thresholds are dominated by rejecting or
-    # accepting directly, since a probe cannot increase either budget.
-    N=len(h);all_=np.arange(N,dtype='int32');ix=np.flatnonzero(p>0)
-    yield all_,0,[(index(prev,h,p),1.)]
-    yield all_,float(q@r)/Q,[(index(prev,h-1,p),1.)]
-    if ix.size:
-        e=index(prev,h[ix]-1,p[ix]-1);s=index(prev,h[ix],p[ix]-1)
-        for k in range(1,len(q)):
-            prob=int(q[k:].sum())/Q
-            yield ix,int(q[k:]@r[k:])/Q,[(e,prob),(s,1-prob)]
+def bellman_rhs(h,p,prev,q,r,Q,values):
+    # The last entry is the terminal value, addressed by index -1.
+    reject=values[index(prev,h,p)]
+    accept=values[index(prev,h-1,p)]+float(q@r)/Q
+    rhs=np.maximum(reject,accept)
+    use=p>0
+    if np.any(use):
+        keep=values[index(prev,h[use],p[use]-1)]
+        hire=values[index(prev,h[use]-1,p[use]-1)]
+        # The decision after probing may depend on the subtype. Even accepting
+        # all or none must be checked for a nonmonotone submitted value table.
+        probe=np.zeros_like(keep)
+        for mass,reward in zip(q,r):
+            probe+=(int(mass)/Q)*np.maximum(keep,hire+float(reward))
+        rhs[use]=np.maximum(rhs[use],probe)
+    return rhs
 
 def reduced_actions(d,a):
     n,k=d['types'],d['subtypes'];Q=d['subtype_denominator'];m=k+1
@@ -86,20 +89,34 @@ def choose(d,a,i,point):
     else:hire=int(action==2)
     return probed,hire,int(a['rewards'][j,k])*hire,action
 
+def verify_bellman(d,a,levels,val):
+    T=d['horizon']
+    if not np.isfinite(val).all():return dict(passed=False,reason='Nonfinite Bellman value')
+    if np.any(val<0):return dict(passed=False,reason='Negative Bellman value')
+    # Allow accumulated binary64 rounding over the horizon and subtype sum.
+    # This tolerance is local to feasibility. The final objective is compared
+    # separately against the integer-recursion certificate.
+    rel_tol=(T+2*d['subtypes']+4)*np.finfo(float).eps
+    padded=np.append(val,0.)
+    worst=0.
+    for t in range(1,T+1):
+        own,h,p,prev,q,r,Q=stage(d,a,levels,t)
+        rhs=bellman_rhs(h,p,prev,q,r,Q,padded)
+        violation=rhs-val[own]
+        worst=max(worst,float(violation.max()))
+        if np.any(violation>rel_tol*np.maximum(1.,rhs)):
+            return dict(passed=False,bellman_violation=worst,reason='Bellman inequality failed')
+    return dict(passed=True,bellman_violation=worst)
+
 def verify(d,a,s):
     levels,dim=layers(d);T=d['horizon'];n=d['types'];m=d['subtypes']+1
     if (any(k not in s for k in ('value','online_primal','online_dual')) or s['value'].shape!=(dim,)
         or s['online_primal'].shape!=(T,n,m) or s['online_dual'].shape!=(T,2)
         or not all(np.isfinite(s[k]).all() for k in ('value','online_primal','online_dual'))):return dict(passed=False)
-    val=s['value'];worst=max(0,-float(val.min()))
-    for t in range(1,T+1):
-        own,h,p,prev,q,r,Q=stage(d,a,levels,t)
-        for ix,reward,terms in alternatives(h,p,prev,q,r,Q):
-            left=np.asarray(val[own[ix]]-reward).copy()
-            for nxt,weight in terms:
-                use=nxt>=0;left[use]-=val[nxt[use]]*weight
-            worst=max(worst,-float(left.min()))
-    if worst>5e-5:return dict(passed=False,bellman_violation=worst)
+    val=np.asarray(s['value'],dtype=np.float64)
+    result=verify_bellman(d,a,levels,val)
+    if not result['passed']:return result
+    worst=result['bellman_violation']
     h=d['hires'];p=d['probes'];earned=0;acts=[];markets=[]
     for i in range(T):
         row=s['online_primal'][i]

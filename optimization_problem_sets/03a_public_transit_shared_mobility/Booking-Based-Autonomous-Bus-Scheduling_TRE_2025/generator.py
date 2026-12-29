@@ -172,6 +172,9 @@ def _define_generator():
     def build(base,n,r,trips=None):
         d=_template_json(_template_files('instances/I001')[0])
         d["case_study"]={"description":"Synthetic riders on the reference bus corridor"}
+        objectives = d["optimization_model_parameters"]
+        objectives["objectives"] = ["fobj1: Minimize total passenger waiting time (min)", "fobj2: Minimize total absolute deviation from the nominal headway (min)", "fobj3: Number of selected vehicle connections (maximize)"]
+        objectives["combined_objective_formula"] = "minimize w1*fobj1/N1 + w2*fobj2/N2 - w3*fobj3/N3, where [N1, N2, N3] = completed_operating_data.objective_normalization"
         a=d["completed_operating_data"]
         if trips is not None:
             if trips<2:raise ValueError('At least two trips are required')

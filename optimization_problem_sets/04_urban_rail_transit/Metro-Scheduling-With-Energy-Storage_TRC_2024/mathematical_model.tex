@@ -3,16 +3,15 @@
 \geometry{margin=22mm}
 \begin{document}
 
-\section*{P360: complete nonlinear metro regulation repair}
+\section*{Metro regulation with passenger flows and regenerative braking}
 Stations $s=0,\ldots,9$ enumerate the ten directional service locations
-of five physical stations. Trains $j=0,\ldots,J-1$ share the same operating line. The original timetable uses $J=6$ and the large tier extends the timetable to the input train count.
+of five physical stations. Trains $j=0,\ldots,J-1$ share one line, with $J$ given by the timetable.
 Each directional service location has the finite storage state used below.
 All time is seconds, mass tonnes, energy kWh and auxiliary power kW.
 Input contains full arrays $r^{pla},l^{pla},d^{pla},w^{run},w^{dwe},
 \lambda,\beta$, first arrivals $a_{0j}$ and preceding departures $d_{s,-1}$.
 Capacity is $C=1200$, storage capacity $E^{max}=500$ and initial energy
-$E^0=250$ at each modeled service location; these are explicit completed
-scenario values supplied by the instance.
+$E^0=250$ at each service location.
 
 Choose controls $x_{sj}\in[-30,30]$ for $s<9$ and
 $g_{sj}\in[-15,15]$. Define
@@ -26,8 +25,7 @@ h_{sj}&=d_{sj}-d_{s,j-1}.&&
 Require $h_{sj}\ge270$ for $j>0$, $h_{s0}\ge0$, $l_{sj}\ge20$,
 $300\le r_{4j}\le600$, and the passenger dwell condition below.
 The turnaround interval is the zero-distance transition between the two
-directional service sequences. Controls may be negative, correcting the
-original extracted blanket nonnegative domain.
+directional service sequences. Controls may be positive, zero or negative.
 
 \paragraph{Complete passenger dynamics.}
 Put $n_{-1,j}=0$ and $m_{s,-1}=0$. Then
@@ -77,10 +75,7 @@ Nonnegative delivered flow $z_{sjk}$ satisfies
  V_{tk}:=\sum_{j}z_{\sigma(t),j,k}\le E^{tra}_{tk}.
 \]
 Input values are $\rho_1=0.7$ and $\rho_2=500/3600$ kWh/s.
-Immediate-flow imports equal exports. The code chooses one feasible allocation
-in lexicographic $(s,j,k)$ order, each time taking the minimum residual
-braking supply, overlap bound and traction demand. This deterministic choice
-is an energy-allocation heuristic.
+Total energy received by traction equals total immediate braking energy delivered. The allocation $z_{sjk}$ may be any nonnegative allocation satisfying the energy and overlap constraints.
 
 \paragraph{Storage and auxiliary energy.}
 Let $\eta_c=\eta_d=0.9$.
@@ -112,15 +107,4 @@ F_3&=\xi_5\sum_{sj}(E^{tra}_{sj}+E^{aux}_{sj}-V_{sj}-E^{tak}_{sj}),\\
 F_4&=\xi_6\{\sum_{s<9,j}x_{sj}^2+\sum_{sj}g_{sj}^2\},\qquad
 F=F_1+F_2+F_3+F_4.
 \end{align}
-Source pp.6--11,18 supplies train/passenger/energy/control structure.
-The original02 omitted the four objectives and level/overlap definitions,
-misstated boarding capacity and omitted storage initialization/discharge loss.
-The above is the explicit separate completed physical interpretation,
-using the completed passenger-flow definitions above.
-
-The unchanged solver uses bounded coordinate search and the feasible
-immediate-flow allocation described above. All ten service locations,
-six trains and finite capacities are retained; the output is a feasible MINLP solution. Independent complete replay of the saved output verifies all
-listed equations/domains and the four objective components.
-
 \end{document}

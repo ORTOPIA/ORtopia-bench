@@ -57,17 +57,16 @@ Sources: [DOI / publication](https://doi.org/10.1287/ijoc.2017.0780) · [Crossre
 
 | File or directory | Contents |
 | --- | --- |
-| [paper.pdf](paper.pdf) | Source paper |
 | [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
-| [generator.py](generator.py) | Single-file instance generation, solving and feasibility validation |
-| [data_instances](data_instances/README.en.md) | Three small, four medium and three large instances with corresponding results |
+| [generator.py](generator.py) | Instance generation |
+| [data_instances](data_instances/) | Small, medium, large and empirical inputs in the small, medium, large and real directories |
 | [problem_description/with_symbols](problem_description/with_symbols) | Symbolic descriptions in Chinese and English |
 | [problem_description/without_symbols](problem_description/without_symbols) | Plain-language descriptions in Chinese and English |
 | [solver_code](solver_code) | Solvers and feasibility checking |
 
-`generator.py` contains the instance construction, solver and feasibility validation code together with the required base data, and runs as a standalone file. Run `python generator.py --help` for scale, seed and output options. Install the third-party libraries used by the problem and configure a license for models using Gurobi.
+Run `python generator.py --help` in the problem directory for generation options. Solver code is in `solver_code/`. Use [check_feasibility.py](solver_code/check_feasibility.py) for feasibility checks.
 
 
 <!-- benchmark:standard-submission:start -->
-Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
+Run [prepare.py](../../../prepare.py) from the repository root with the problem ID, tier and case ID. Use the returned `solution_template.json`. The script selects a template in the instance directory or `solutions/<tier>/<case>/` before using the [problem template](solution_template.json). Fill in your decisions, keep any instance hash matched to the selected file and remove the `template` flag if present.
 <!-- benchmark:standard-submission:end -->

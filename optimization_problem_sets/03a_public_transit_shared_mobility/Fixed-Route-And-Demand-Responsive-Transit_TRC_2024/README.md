@@ -19,18 +19,16 @@ The complete model is compiled below from the English LaTeX source. Select a pag
 
 [English LaTeX source](mathematical_model_EN.tex)
 
-![P0123 mathematical model, page 1 of 3](assets/mathematical_model_en/page-01.svg)
+![P0123 mathematical model, page 1 of 2](assets/mathematical_model_en/page-01.svg)
 
-![P0123 mathematical model, page 2 of 3](assets/mathematical_model_en/page-02.svg)
-
-![P0123 mathematical model, page 3 of 3](assets/mathematical_model_en/page-03.svg)
+![P0123 mathematical model, page 2 of 2](assets/mathematical_model_en/page-02.svg)
 
 <!-- benchmark:compiled-math:end -->
 
 <!-- benchmark:scenario-summary:start -->
 ## Scenario overview
 
-One two-day all-stop timetable and eight feeder origins serve 52, 53 or 54 distinct positive-probability passenger demand scenarios. Each records actual group sizes and passenger arrivals. Alternative dispatch minutes on the same feeder route can serve groups that would otherwise board the next scheduled train. The generator evaluates the original chronological insertion choices and checks formations, passenger service, vehicle inventories and expected cost.
+In large instance I003, the demand scenarios share a timetable for 120 scheduled trips on a 22-station line. Intermediate stops can be skipped. Operating cost per travel minute equals 0.55 plus 0.35 per module, for both scheduled segments and direct trips.
 
 A transit operator coordinates scheduled corridor services with point-to-point demand-responsive trips. A common timetable and stopping plan are set before demand is known, while vehicle-module formations and direct trips can adapt to each scenario. Passenger groups travel together on the earliest available service. Vehicle capacity, intermediate-station module inventories, and minimum departure intervals must be respected. The operator seeks to balance expected passenger waiting and riding time against the operating costs of the selected service formations.
 <!-- benchmark:scenario-summary:end -->
@@ -62,15 +60,15 @@ Sources: [DOI / publication](https://doi.org/10.1016/j.trc.2024.104610) · [Cros
 | --- | --- |
 | [paper.pdf](paper.pdf) | Source paper |
 | [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
-| [generator.py](generator.py) | Single-file instance generation, solving and feasibility validation |
-| [data_instances](data_instances/README.en.md) | Three small, four medium and three large instances with corresponding results |
+| [generator.py](generator.py) | Instance generator |
+| [data_instances](data_instances/) | Input data by tier and case ID |
 | [problem_description/with_symbols](problem_description/with_symbols) | Symbolic descriptions in Chinese and English |
 | [problem_description/without_symbols](problem_description/without_symbols) | Plain-language descriptions in Chinese and English |
 | [solver_code](solver_code) | Solvers and feasibility checking |
 
-`generator.py` contains the instance construction, solver and feasibility validation code together with the required base data, and runs as a standalone file. Run `python generator.py --help` for scale, seed and output options. Install the third-party libraries used by the problem and configure a license for models using Gurobi.
+From this problem directory in the repository, run `python generator.py --help` to see the generation options. Published inputs are under `data_instances/` by tier and case ID. Use `solver_code/check_feasibility.py` to check a solution.
 
 
 <!-- benchmark:standard-submission:start -->
-Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
+Use the case-specific template under `solutions/<tier>/<case>/` when available. Otherwise, use [solution_template.json](solution_template.json) in the problem directory. Fill in the decisions. If the template includes `instance_sha256`, use the SHA-256 of the selected instance file. Remove the top-level `template` marker before submission.
 <!-- benchmark:standard-submission:end -->

@@ -31,8 +31,16 @@ def _support(c,s,v):
         x=s.read_tensor(state['x'],c,'x');y=s.read_matrix(state['y'],c.K,1,'y')
         discrete,continuous=read_action(atom['action']);key=(x,y,*discrete)
         mass=number(atom['weight'])
-        need(mass>0 and key not in support,'Nonpositive or duplicate beta support block')
-        support[key]=(mass,*(mass*q for q in continuous))
+        need(mass>0,'Nonpositive beta support weight')
+        # Two atoms may share the same discrete state and action while
+        # differing in their continuous times. Check each before aggregation
+        # so that an infeasible time cannot be hidden by a feasible average.
+        u,q,g,f=continuous
+        residual,_=s.realization_check(c,key,u,[f],q,g)
+        need(residual <= 1e-6,'Infeasible positive-mass action')
+        weighted=(mass,*(mass*value for value in continuous))
+        old=support.get(key,(0.,)*5)
+        support[key]=tuple(math.fsum(pair) for pair in zip(old,weighted))
     action,cont=read_action({k:v[k] for k in fields})
     return support,action,cont
 

@@ -19,9 +19,7 @@
 
 [查看 LaTeX 原稿](mathematical_model.tex)
 
-![P0092 数学模型，第 1 页，共 2 页](assets/mathematical_model/page-01.svg)
-
-![P0092 数学模型，第 2 页，共 2 页](assets/mathematical_model/page-02.svg)
+![P0092 数学模型，第 1 页，共 1 页](assets/mathematical_model/page-01.svg)
 
 <!-- benchmark:compiled-math:end -->
 
@@ -58,19 +56,19 @@ Ying, Chengshuo; Chow, Andy H.F.; Yan, Yimo; Kuo, Yong-Hong; Wang, Shouyang. (20
 | --- | --- |
 | [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 按规模和实例号组织的输入数据 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在仓库内的本题目录运行 `python generator.py --help` 查看生成参数。已发布的输入按规模和实例号存放在 `data_instances/` 下。用 `solver_code/check_feasibility.py` 核验解。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+优先使用 `solutions/<tier>/<case>/` 下的实例专用模板，未提供时使用题目根目录的 [solution_template.json](solution_template.json)。按模板填写决策。若含 `instance_sha256`，请填写当前实例文件的 SHA-256。提交前删除顶层 `template` 标记。
 <!-- benchmark:standard-submission:end -->
 
 ## 大实例的决策与验解
 
-大实例是单线路长期封锁的耦合扩展。线路仍有 16 站和 47 组车，每天继续使用前一日的车底和旅客队列，直至双向恢复原参照班表。四组客流中有两组经过封锁区段。用 `--scale large --size 4 --outage-days 2200` 重现第一例的尺寸。提交 `rail_primal` 中每班的实际发车时刻、车号和阶段，验解器按原式重算客流、成本与恢复条件。直接决策只计在两个可行班表间实际不同的逐班发车间隔。
+大档实例 I002 覆盖 2,201 天，线路有 16 站和 47 组车。两方向参照班次数分别为 1,267,917 和 1,267,920。用 `rail_primal` 提交各班次的编号、方向、阶段、车号和发车时刻，检查器由此还原间隔、客流、成本和恢复条件。

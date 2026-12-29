@@ -4,7 +4,7 @@
 \allowdisplaybreaks
 \begin{document}
 
-\section*{Full D-ALP and its single-nurse greedy policy}
+\section*{Long-run cost calibration and daily single-nurse scheduling}
 \begin{equation}
 \mathbf{D\text{-}ALP}:\quad
 \min_{\vec\beta}\sum_{s\in S,\,a\in A_s}\beta(s,a)c(s,a).
@@ -25,10 +25,9 @@ Here
 \[
 \vec\beta=\{\beta(s,a);\ \forall s\in S,\ \forall a\in A_s\},
 \]
-and $\beta(s,a)$ is the dual variable for a state--action pair. The state--action pairs index the full model, not a restricted column set. The parameters used by the policy are the optimal dual prices of (20b), (20c), and (20d), respectively $\eta^*$, $\tau^*_{tklj}$, and $\rho^*_{kl}$. No two-index or one-dimensional heuristic reduction is imposed.
+Each $\beta(s,a)$ corresponds to one state and feasible action. The optimal dual prices of (20b), (20c) and (20d) are $\eta^*$, $\tau^*_{tklj}$ and $\rho^*_{kl}$ respectively.
 
 \section*{Fixed problem data and index scope}
-The source is Khorasanian, Patrick, and Saur\'e, \emph{Dynamic Home Care Routing and Scheduling with Uncertain Number of Visits per Referral}, preprint dated March 12, 2024, Sections 2--4 and Electronic Companion EC.1. Equation numbers below are the source numbers.
 
 There are $K$ service types and $L$ regions. Regions are equal-sized squares, with their centers used as patient locations. Location $0$ is the depot. The described area is a circular grid with Manhattan distances; the authors also allow asymmetric areas. Each day's route starts and ends at the depot. Known travel times are $d_{ll'}$, for $l,l'\in\{1,\ldots,L\}\cup\{0\}$. For service type $k$, $h_k$ is the constant number of days between consecutive visits, $T_k$ is the maximum wait for an accepted referral's first visit, $e_k$ is the deterministic service time per visit, and $\hat J_k$ is the random required number of visits, at most $J_k$. The distribution of $\hat J_k$ is input data. The service time includes a small fixed allowance for travel between actual patient locations and the region-center approximation.
 
@@ -47,7 +46,7 @@ l=1,\ldots,L,\qquad j=0,\ldots,J_k-1.
 \]
 Unqualified sums and quantifiers over these indices have these ranges; in particular the range of $j$ depends on $k$. In the routing constraints, $l,l'$ denote regions; depot travel is written explicitly using index $0$.
 
-New referrals have known, steady-state daily distributions for each service type and region. $Y_{kl}$ denotes the corresponding referral count, and $\mathbb E[Y_{kl}]$ its expected value. These distributions remain abstract in the general model. The Poisson arrivals, numerical discount factor, service-type ranges, and cost-weight values of Section 7 are experimental settings, not additional restrictions of this full general formulation. The symbol $\gamma$ is the daily discount factor of the discounted infinite-horizon model; Sections 2--4 do not print a numerical interval for it.
+New daily referrals $Y_{kl}$ follow the stationary distributions supplied for each service type and region. Their means are $\mathbb E[Y_{kl}]$. The daily discount factor is $\gamma$.
 
 Only new referrals can be rejected. Once accepted, a patient must be served until discharge. Visits have no within-day appointment-time restriction. Only the immediate next visit is scheduled: whether another visit is needed becomes known at the preceding visit. A diverted visit is served by an on-call nurse, assumed available near every location; diversion does not discharge the patient.
 
@@ -105,13 +104,11 @@ g&=q+\sum_k\left(\sum_{lj}x_{1,klj}+\sum_ln_{1,kl}-\sum_lz_{kl}\right)e_k,\tag{1
 g&\leq\chi+u,\tag{11}\\
 u&\leq\chi'.\tag{12}
 \end{align}
-The source defines $A_s$ as the set of all feasible actions for state $s$ satisfying (1)--(12), with the state and action meanings just stated. At the action-generation stage $s$ is fixed; the action and auxiliary routing quantities are selected.
-
-\paragraph{Printed-scope note.}
-The action prose identifies referral and visit quantities as counts and the time quantities by their physical roles. Unlike the state domains in (1) and the binary domains (5), (8), the printed action block does not separately list integer/nonnegative domain rows for $r,n,z$ or nonnegative time-domain rows. No extra domain rows or big-$M$ bound are supplied here. Also, (7)--(8) print no relation linking $o_{ll'}$ to $o_{l'l}$: the stated precedence interpretation is not enforced by an additional ordering equation in that block. The printed routing rows are retained without repair.
+Define $A_s$ as the set of all feasible actions for state $s$ satisfying (1)--(12), with the state and action meanings just stated. At the action-generation stage $s$ is fixed; the action and auxiliary routing quantities are selected.
+The quantities $r,n,z$ count referrals or visits and are nonnegative integers. Time quantities are nonnegative. Routing decisions obey (1)--(12).
 
 \section*{Stochastic transitions and their expectations}
-After $j$ completed visits, the probability that a type-$k$ patient needs at least one more visit is $p_{k,j+1}$. Its printed definition is
+After $j$ completed visits, the probability that a type-$k$ patient needs at least one more visit is $p_{k,j+1}$. The conditional probabilities satisfy
 \[
 p_{kj}=\mathbb P(\hat J_k\geq j\mid\hat J_k\geq j-1),\qquad\forall j\geq1.
 \]
@@ -140,7 +137,7 @@ Let $\vec\xi=\{\xi_{klj};\forall klj\}$ denote the numbers of patients visited o
 =\mathbb P(\vec\xi)\mathbb P(\vec y')
 =\prod_{klj}\mathbb P(\xi_{klj})\times\prod_{kl}\mathbb P(y'_{kl}).
 \]
-The next day's referral distribution is the fixed daily referral distribution. The expected transition used in (20c) and the greedy objective is
+The next day's referral distribution is the fixed daily referral distribution. The expected transition used in (20c) and the daily objective is
 \begin{equation}
 \mathbb E[X'_{tklj}(s,a)]=
 \begin{cases}
@@ -186,9 +183,9 @@ The parameter domains and vectors are
 \vec\tau=\{\tau_{tklj};\forall tklj\},\qquad
 \vec\rho=\{\rho_{kl};\forall kl\}.
 \]
-The coefficients $\tau_{tklj}$ and $\rho_{kl}$ represent marginal expected infinite-horizon discounted costs of an additional scheduled visit and an additional referral, respectively. They are optimization parameters when solving the ALP and fixed coefficients when taking a daily greedy action.
+The coefficients $\tau_{tklj}$ and $\rho_{kl}$ represent marginal expected infinite-horizon discounted costs of an additional scheduled visit and an additional referral, respectively. They are optimization parameters when solving the ALP and fixed coefficients when taking a daily action.
 
-For completeness of the dual-price linkage, the parent ALP whose dual is (20) is printed as follows; it is not an additional action-feasibility restriction:
+The following affine model is dual to (20).
 \begin{equation}
 \mathbf{ALP}:\quad
 \max_{\eta,\vec\tau,\vec\rho}
@@ -214,18 +211,7 @@ Subject to
 \end{equation}
 
 \subsection*{State-relevance coefficients}
-The source introduces strictly positive state-relevance weights for its exact-LP argument:
-\[
-\alpha(s)>0,\qquad\forall s\in S.
-\]
-The retained coefficient definitions on page 14 are
-\[
-\mathbb E_\alpha[X_{tklj}]=\sum_{s\in S}\alpha(s)x_{tklj},\qquad
-\mathbb E_\alpha[Y_{kl}]=\sum_{s\in S}\alpha(s)y_{kl}.
-\]
-These are distinct from the arrival expectation $\mathbb E[Y_{kl}]$ and the conditional transition expectation $\mathbb E[X'_{tklj}(s,a)]$.
-
-The coefficient choice specified on page 16 and repeated in EC.1 is retained:
+The state relevance coefficients in (18) and (20) are fixed by the input.
 \[
 \mathbb E_\alpha[X_{tklj}]=
 \begin{cases}
@@ -236,40 +222,22 @@ The coefficient choice specified on page 16 and repeated in EC.1 is retained:
 \qquad
 \mathbb E_\alpha[Y_{kl}]=\mathbb E[Y_{kl}],\quad\forall kl.
 \]
-Here $\varepsilon$ is an unknown constant to be tuned, not a D-ALP decision variable. EC.1 tunes it through simulation-based policy comparisons and explicitly includes $\varepsilon=0$. It does not replace the full D-ALP rows or prescribe a universal numerical value for $\varepsilon$; its example value is not imposed here.
+The selected instance fixes $\varepsilon$ before optimization. It may be zero. Use the moments above as given, including structural zeros.
 
-\paragraph{Printed relevance-weight qualifications.}
-The source prints coefficient one on $\eta$ in (18a), and hence right-hand side one in (20b), but does not explicitly print a normalization of $\alpha$ in the defining passage. Those coefficients are retained without adding such a normalization. Strict positivity of $\alpha$ in the exact-LP discussion cannot produce $\mathbb E_\alpha[X_{tklj}]=0$ for a coordinate positive in any state. Thus the explicitly allowed tuning endpoint $\varepsilon=0$ need not have the strictly positive-weight interpretation of that preceding discussion. The printed moment coefficients, including that endpoint, are retained rather than repaired by a new restriction on $\varepsilon$.
-
-\section*{Greedy daily action selection}
+\section*{Daily action under the calibrated continuation value}
 For a given observed state $s\in S$ and the parameter set
 \[
 \pi^*=(\eta^*,\tau^*_{tklj},\rho^*_{kl}),
 \]
-the source's ALP policy obtains its action by solving
+choose an action that minimizes the following cost.
 \begin{equation}
 \min_{a\in A_s}
 \left\{c(s,a)+\gamma\left(
-\eta+\sum_{tklj}\tau^*_{tklj}\mathbb E[X'_{tklj}]
+\eta^*+\sum_{tklj}\tau^*_{tklj}\mathbb E[X'_{tklj}]
 +\sum_{kl}\rho^*_{kl}\mathbb E[Y_{kl}]
 \right)\right\}.
 \tag{22}
 \end{equation}
-The expectation of $X'_{tklj}$ in this expression is (19) for the current state and candidate action. The inherited set $A_s$ is the complete set defined above, not a reduced scheduling or routing subproblem. Equation (22) prints an unstarred $\eta$ despite the preceding definition of $\pi^*$; that notation is preserved. This term is constant with respect to the selected action.
-
-The authors' expansion, after collecting action-independent terms, is
-\begin{equation}
-\begin{split}
-\min_{a\in A_s}\Biggl\{
-\sum_{kl}R_kr_{kl}+\sum_{kl}Z_kz_{kl}+Uu+Qq
-+\gamma\Biggl(
-\sum_{tkl;\,t=h_k}\tau^*_{tkl,1}p_{k,2}n_{1,kl}
-+\sum_{tkl;\,t\leq T_k-1}\tau^*_{tkl,0}n_{t+1,kl}
-\Biggr)\Biggr\}
-+\text{constant}.
-\end{split}
-\tag{23}
-\end{equation}
-The source leaves the collected constant abstract. Equation (23) is an expansion of (22), not a second optimization imposed alongside it. Its first sum prints a $j=1$ coefficient without an explicit exception for $J_k=1$, although the stated coefficient index range is $j=0,\ldots,J_k-1$. No out-of-range coefficient convention or added lower bound on $J_k$ is introduced here.
+The conditional means in (22) follow (19) for the current state and action. A class with $J_k=1$ has no follow-up visit. All scheduling and routing decisions remain in $A_s$.
 
 \end{document}

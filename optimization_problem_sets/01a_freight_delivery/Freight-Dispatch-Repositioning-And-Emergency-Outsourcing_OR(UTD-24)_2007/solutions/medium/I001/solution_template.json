@@ -1,0 +1,18 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0449",
+  "instance_sha256": "fc9d3eaa281063451f386bca73754dfc107255c9408195c0aa7eff05096b0bd9",
+  "template": true,
+  "instructions": {
+    "en": "Use dense integer arrays. x[T,n,n,2] gives empty and loaded movements by period, origin and destination. r[T+1,n] starts with initial_state. z[T,n,R] uses a prefix of ones of length equal to the next stock at that destination and zeros elsewhere. n counts locations and R is fleet_size. objective_value sums realized dispatch costs only. Use the SHA-256 of the actual instance.json bytes. Remove template and instructions when submitting.",
+    "zh": "使用整数数组。x[T,n,n,2] 依次按时段、起点、终点、空车或载货排列。r[T+1,n] 首行为 initial_state。z[T,n,R] 对每期每个终点将前若干段置 1，个数为下期到达库存，其余置 0。n 是地点数，R 是 fleet_size。objective_value 只累计实际调度成本。 instance_sha256 填实际 instance.json 字节的 SHA-256。提交前删除 template 和 instructions。"
+  },
+  "decisions": {
+    "objective_value": null,
+    "variables": {
+      "x": [],
+      "r": [],
+      "z": []
+    }
+  }
+}

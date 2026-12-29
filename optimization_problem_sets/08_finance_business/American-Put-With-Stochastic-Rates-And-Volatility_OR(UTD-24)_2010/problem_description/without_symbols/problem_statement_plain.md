@@ -1,5 +1,7 @@
 # Nonanticipative American put with observed variance and stochastic rates
 
+Use the exercise dates, strike and market law specified by the selected instance. Paths with identical observed histories must give the same exercise decision at that date.
+
 The holder of an American put can sell a stock at a fixed strike price. The strike is a finite real amount expressed in the same units as the stock price. The holder chooses when, if ever, to exercise to maximize the expected reward discounted to the initial date.
 
 ## Market data and observations
@@ -33,3 +35,9 @@ At each dividend payment, the stock price jumps to the actual price immediately 
 For a general joint dividend-event input, supply the payment times, actual prepayment prices, and realized amounts jointly with the exercise-date paths, either directly or through an exact construction. Every payment time in this input must lie between time zero and expiration, inclusive. Payments at either endpoint and payments between exercise dates within this interval are admissible. The marginal law of the exercise-date paths must match the supplied discrete law, and the payment times must match any supplied common calendar. The exercise policy continues to use the exercise-date market history through the current date.
 
 For any two times in the same interval between dividend payments, with the first time at or before the second, discount the stock price at the second time back to the first. The discount factor is the natural exponential of the negative of the integral of the short rate from the first time to the second. Under the risk-neutral law, the conditional expectation of this discounted price given the continuous observed history through the first time equals the stock price at that first time. The discrete exercise reward uses the exercise-date discount factor defined above.
+
+## Reconstructing the published lattice
+
+Take k = `subdivisions` squared. At date t, net moves run from −t to t in steps of one. The stock at net move h is `spot` times `up` raised to h, times (1 − `dividend`) once for each dividend date up to and including t. Exercise pays the signed strike minus this price. On continuation, choose the next regime using the current row of `regime_products` divided by 10,000, and the next subcell uniformly among k. Use `root_regime` and `root_weights` at date zero. Later use `step_weights[regime][subcell]`. The three entries correspond to moves −1, 0, +1. Divide each by W to obtain discounted transition weights. Their sum is the one-step discount factor. Do not discount again.
+
+Supply a Boolean root action. For dates 1 through T−1 use decimal date keys and hexadecimal bit strings. In increasing order of net move, regime (0–8), then subcell (0 to k−1), encode 1 for exercise and 0 for continuation. Pack most significant bit first, with zero padding on the right of the final byte. At T choose `expire`, `exercise`, `exercise if stock <= strike`, or an object with `exercise_bits` in the same format. An exercise ends the path. Set `value` to the expected discounted payoff of the submitted policy. The lattice evaluation certifies only this finite instance.

@@ -1,4 +1,4 @@
-# 基于六个基函数的救护车重新部署近似策略迭代
+# 救护车完成医院交接后的动态重新部署
 
 [English](README.md) · **简体中文**
 
@@ -20,19 +20,13 @@
 救护车完成医院交接后，调度员根据车队位置和呼叫状态选择驻点。
 <!-- scenario-figure:end -->
 
-## 实例与参考解
+## 决策要求
 
-十个实例将位置和服务阶段聚合，最多保留一条等待呼叫，并对时间离散化。向后递推与逐状态行动界证明了该有限模型中的驻点策略最优。
+每次发生重新部署事件时，根据已观察到的车队和呼叫状态选择允许停靠的基地。事件概率和折扣权重由所选实例给定。
 
-| 规模 | 实例数 | 变量数 | 约束数 |
-|---|---:|---:|---:|
-| 小型 | 3 | 989,156 | 943,703 |
-| 中型 | 4 | 16,491,693 | 14,894,875 |
-| 大型 | 3 | 271,144,635 | 227,753,304 |
+[实例索引](data_instances) · [生成器](generator.py) · [求解器](solver_code/solver.py) · [参考解核验](solver_code/check_feasibility.py) · [解的格式模板](solution_template.json)
 
-表中统计每个实例的标量模型规模，计数取自计算消元前的数学表述。求解程序可以由压缩表示还原决策。
-
-[实例索引](data_instances/instances_manifest.json) · [生成器](generator.py) · [求解器](solver_code/solver.py) · [参考解核验](solver_code/check_feasibility.py)
+可在本题目录运行 `python generator.py --case I001 --out regenerated` 重建已发布的小档实例。中档和大档分别使用 `I004` 和 `I008`。
 
 [相关实测数据案例与核验记录](../../../docs/real-data/iii-iv-2026-12-01/III-02/README.md)
 
@@ -43,17 +37,3 @@
 ![数学模型第 1 页](assets/mathematical_model/page-01.svg)
 
 ![数学模型第 2 页](assets/mathematical_model/page-02.svg)
-
-![数学模型第 3 页](assets/mathematical_model/page-03.svg)
-
-![数学模型第 4 页](assets/mathematical_model/page-04.svg)
-
-![数学模型第 5 页](assets/mathematical_model/page-05.svg)
-
-![数学模型第 6 页](assets/mathematical_model/page-06.svg)
-
-![数学模型第 7 页](assets/mathematical_model/page-07.svg)
-
-![数学模型第 8 页](assets/mathematical_model/page-08.svg)
-
-![数学模型第 9 页](assets/mathematical_model/page-09.svg)

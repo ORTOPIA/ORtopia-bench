@@ -1,36 +1,29 @@
-# Ambulance redeployment with six-basis approximate policy iteration
+# Ambulance redeployment after hospital handoff
 
 ## Scenario and decision maker
 
-An emergency medical service operates a fleet that responds to calls, provides treatment at the scene and transports patients to hospital when applicable. Immediately after an ambulance finishes at a hospital, the redeployment controller chooses a permissible base for that ambulance. The controller observes the state just after the current event and knows the applicable arrival and activity laws. The next event and future calls have yet to be realized. Dispatch to calls follows a fixed rule. The selected model pairs the original online stochastic policy objective with six-basis approximate policy iteration.
+Choose a base for an ambulance immediately after its hospital handoff. Only the current post-event state and the laws of future events are available.
 
 ## Sets and indices
 
 - `\mathscr B` is the finite set of permissible bases, including any other approved parking and rest locations. `b` identifies a base. `i` indexes the fleet from one through `N`, and `j` indexes the call slots from one through `M`.
-- `R` is the measurable planar arrival region. Its partition consists of `L` mutually disjoint measurable subregions `R_l` whose union is `R`. `l` indexes them from one through `L`. In the effective Erlang rate, the inner index `k` also ranges over these subregions.
-- `\mathscr R(s)` is the set of redeployment-eligible ambulances at state `s`. `\mathscr X(s)` is the set of feasible indexed action families. `\mathscr A(s)` is the set of dispatch-available ambulances. `\mathscr N_l(s)` is the set of available ambulances that meet the travel-time coverage test for subregion `l`.
-- In the trajectory, `k` indexes successive post-event states starting at one. `n` indexes policy iterations starting at one. In the Erlang loss function, `n` instead counts servers, and `k` indexes terms from zero through that server count.
-- `p` indexes the `P` bases and coefficients from one through six. `h` indexes the `H` one-event replications per candidate action. `q` indexes the `Q` whole-horizon replications per iteration. Within replication `q`, the recorded states are indexed by `k` from one through `K(q)`.
+- The call region is $R$. Event index $k$ starts at one.
 
 ## Parameters and input data
 
-- `N` and `M` are finite nonnegative integers. `N` is the fleet size. `M` is both the waiting-queue capacity and the number of indexed call slots. The number of subregions `L` is a positive finite integer. Each subregion `R_l` has a representative location `\rho_l`, which may be its center of mass.
+- $N$ is the fleet size and $M$ is the waiting capacity.
 - `T` is the finite nonnegative end of the planning interval, which starts at zero. The initial post-event state `s` is given. `\alpha` is a fixed discount factor from zero inclusive to one exclusive. If `\alpha` and the applicable time exponent are both zero, the discount evaluation requires a convention left unspecified. `\Delta` is a fixed finite response-time threshold in the common time units.
-- `\Lambda(t,x,y)` is the known nonnegative, locally integrable intensity density of the space-time Poisson call process for nonnegative times `t` and locations in `R`. Here `x` and `y` are spatial coordinates. The resulting `\Lambda_l(t)` are finite where evaluated. The call-mark law supplies the applicable conditional priority probabilities, the urgency classification and the priority order used in dispatch.
-- `d(\ell_1,\ell_2)` gives the finite, nonnegative deterministic travel time for each ordered location pair queried by the features. State locations, base locations and representatives use a common spatial reference. The known stochastic activity-duration laws cover applicable travel, scene service and hospital transfer, including turnout where modeled. They supply the conditional information needed for residual durations and the relevant dynamics supply positions in transit.
+- The space-time Poisson call intensity is $\Lambda(t,x,y)$. Call marks specify priority and urgency.
+- Travel, scene service and hospital transfer times follow the specified conditional laws.
 - If transport to hospital is possible, provide the applicable hospital-selection law. Provide the hospital locations used by that law or by hospital-related states. When the instance allows a no-transport outcome, supply its transport law and the applicable natural state update. The specification leaves the detailed update after a no-transport scene completion open. Conditional outcome probabilities are nonnegative and sum to one in each applicable case. Zero-probability outcomes are permitted. The laws retain any specified dependence, including dependence on call time or location.
-- `\mu_l(t)` is the finite, strictly positive per-server service rate for the Erlang feature at each evaluated time. It can reflect scene and hospital service plus a travel-time allowance. `\kappa` is the finite, fixed multiplier used in the effective Erlang arrival rate. It may be below or above one and must yield nonnegative effective rates. Whenever an unscaled effective rate is positive, the multiplier must be nonnegative. Rate functions and travel-time inputs must support all applicable current and projected evaluations, including queries after `T`.
-- `P` is fixed at six. `r^1` is the given initial vector of six real coefficients. `H` and `Q` are positive integer replication counts. `f` is the state transfer function and `\omega(s,x)` is its conditional random next-event input. The transition rule below defines their role and leaves the detailed operator symbolic.
 
 ## Decision variables
 
 The state-feedback policy `\mu` chooses the action family `x(s)` at each admissible event state `s`. Its binary components `x_{ib}(s)` indicate whether eligible ambulance `i` is sent to base `b`. In a local comparison, `x` denotes one candidate action family. In a trajectory, `x_k` denotes the action at event `k`. These are representations of the same decisions. The policy is defined over an event-state domain with continuous quantities such as time.
 
-In each policy-evaluation fit, `r` is the vector of six unrestricted real coefficients, with one `r_p` per basis `\phi_p(s)`. `r^n` induces the current approximate policy `\mu^n`. `r^{n+1}` is selected from the minimizers of the current fit.
-
 ## Objective
 
-Choose `\mu` to minimize `J^\mu(s)`, the expected discounted count of late urgent calls conditional on the first state `s_1^\mu` being the given `s`. On each trajectory under `\mu`, consider every transition indexed by `k` from one onward, from `s_k^\mu` to `s_{k+1}^\mu` under the action selected at `s_k^\mu`. Weight its binary cost `c` by `\alpha` raised to the absolute clock time `\tau(s_k^\mu)` of the starting state. Add the weighted costs and then take the expectation over the stochastic trajectory. The expected count can be noninteger. The horizon cutoff governs which transitions can contribute. The sampled action and regression objectives below implement the selected approximation to this online policy problem.
+Minimize $J^\mu(s)$, the expected sum of late urgent call indicators conditional on the initial state $s$. Each transition has weight $\alpha^{\tau(s_k^\mu)}$ at its starting time.
 
 ## Feasibility, dynamics and cost
 
@@ -78,102 +71,14 @@ For each transition at index `k`, subject to the horizon cutoff, `c` takes value
 
 For every transition starting at `s`, `c` is zero whenever `\tau(s)` is strictly later than `T`. A transition starting at `T` is subject to the usual cost rule. A transition starting at or before `T` may incur the cost even when its successor occurs after `T`.
 
-## Optimality and approximate policy iteration
+## Decisions and evaluation by instance
 
-### Published Bellman equation
+The small, medium and large instances specify finite event histories and a discrete clock. A policy assigns a permissible base at each reachable redeployment decision using only the state available at that time. The objective uses the event probabilities and discount weights in the instance.
 
-At every admissible `s`, `J(s)` is the minimum over `x` in `\mathscr X(s)` of the expected one-transition cost plus discounted continuation value. For a given `x`, `f` and `\omega(s,x)` supply the successor. Include the immediate `c` at full weight and weight `J` at that successor by `\alpha` raised to the elapsed time from `\tau(s)` to the successor clock. Take the expectation of this combined quantity for each candidate before minimizing. At a redeployment event, `\mu^*(s)` is a minimizing action.
+For the empirical instance, specify the base for each entry in the policy table. In every complete block of eight consecutive entries, the middle choice of any three adjacent entries must match at least one of its neighbors. The score averages the costs over the prescribed scenarios.
 
-### Absolute-to-relative discount identity
+## Published instances
 
-For each admissible `s`, when `\alpha` is strictly between zero and one, conditioning on `s_1^\mu` being `s` makes the discount to the absolute start time `\tau(s)` a common positive factor for every cost and every policy. Dividing `J^\mu(s)` by that factor gives the relative-time value of the policy. Its first cost has unit weight, and the continuation is discounted by the elapsed time to the next state. Dividing the minimum of `J^\mu(s)` over policies by the same factor gives `J(s)`. The normalization is restricted to strictly positive discounts.
+The finite event model uses `queue_capacity` for waiting calls. It equals 1 in each of the three released instances. The values 4, 6 and 8 in `source_queue_capacity` describe the source configurations. The evaluated action table, transition probabilities and discounted cost refer to the published event process.
 
-### Greedy action set with given continuation value
-
-For each evaluated state `s` and each `x` in `\mathscr X(s)`, take the expectation of the immediate `c` plus `\widehat J` at the successor from `f` and `\omega(s,x)`, with only the continuation weighted by `\alpha` raised to the elapsed time to that successor. All actions attaining the smallest expected value belong to the greedy action set. At iteration `n`, use `J` with the coefficients `r^n` as the continuation function `\widehat J`. The sampled comparison below estimates this expectation separately for each action.
-
-### Six-basis value approximation and coefficient domain
-
-At each evaluated state `s`, form `J(s,r)` by multiplying every `\phi_p(s)` by its coefficient `r_p` and adding the products for `p` from one through `P`. `P` is six. Each coefficient can take any real value. All six bases enter the approximation.
-
-### One-event successor samples
-
-At each sampled action comparison, for every `x` in `\mathscr X(s)` and every `h` from one through `H`, apply `f` to `s`, `x` and `\omega_h(s,x)` to generate `s'_h(x)`. Use common random numbers across the candidate actions at a given `h`, while preserving each action's conditional successor law. Each replication samples the residual interarrival time and up to `N` residual travel times and `N` residual service times. It ends at the first next event, including when that event gives no redeployment choice.
-
-### Sampled greedy action selection
-
-At each iteration `n` and each state `s` where the rule is evaluated, compute a score for every `x` in `\mathscr X(s)`. For each `h`, add the transition cost `c` from `s` to `s'_h(x)` under `x` to the continuation value `J` at `s'_h(x)` with `r^n`. Multiply only the continuation by `\alpha` raised to the elapsed time between those states. Average the results over all `H` samples. `\mu^n(s)` selects any action attaining the smallest sample mean. The fourth and sixth bases use the Erlang approximation. The fifth and sixth bases project from the sampled successor. The sample mean is subject to sampling error even with fixed coefficients.
-
-### Coefficient regression
-
-Start at iteration one with `r^1`. Simulate `\mu^n` over the planning horizon in `Q` whole-horizon replications. In each `q` from one through `Q`, retain the states `s_k^n(q)` in event order, with `k` ranging from one through that replication's recorded count `K(q)`. The target `C_k^n(q)` is the sampled discounted cost of starting at that state and continuing under the same policy along the same replication. The target and its feature row are fixed for the fit. The target definition leaves the discount origin and the last included sample unspecified. For strictly positive `\alpha`, absolute-time and elapsed-time totals for the same transitions are related by dividing the absolute-time total by the discount factor raised to the starting state's clock. The cost cutoff still allows a charged horizon-crossing transition.
-
-For each recorded `q` and `k`, take the difference between `C_k^n(q)` and the prediction `J` at `s_k^n(q)` with candidate coefficients `r`, and square it. Add these squared differences over all recorded observations. Select `r^{n+1}` from the minimizers over the six unrestricted real coefficients. Any minimizer suffices if the fit is rank deficient. Increase `n` by one and repeat from policy improvement. This procedure uses a fitted continuation value and a sampled action comparison.
-
-## Feature definitions
-
-### Constant basis
-
-For every evaluated state `s`, `\phi_1(s)` has value one. It supplies the intercept.
-
-### Unreachable-call indicator count by slot
-
-For each slot `j` from one through `M`, `G_j(s)` counts ambulances among the `N` fleet records whose `\sigma_i` indicates they are travelling to that slot's call scene and whose estimated response time is at least `\Delta`. Estimate the response time by adding the deterministic travel time `d` from `\ell_i` to `d_i` to the movement start `t_i`, then subtracting the call arrival time `\zeta_j`. The indicator `1(\cdot)` contributes one when its test holds and zero otherwise. Equality at the threshold qualifies, and all priorities are included. An unused slot has no matching ambulance and contributes zero without evaluating a missing arrival time.
-
-### Unreachable-call basis
-
-For every evaluated state `s`, `\phi_2(s)` adds `G_j(s)` over all slots `j` from one through `M`. It aggregates the count of en-route assignments that meet the feature's delay test.
-
-### Subregional rate construction
-
-For each `l` from one through `L` and each nonnegative `t`, obtain `\Lambda_l(t)` by integrating `\Lambda(t,x,y)` over the spatial subregion `R_l` at that time. These unscaled rates govern the underlying arrival process and supply the feature weights and the projected clock.
-
-### Dispatch availability and current location
-
-At each evaluated `s`, test `\sigma_i` for each `i` from one through `N`. Include `i` in `\mathscr A(s)` exactly when the ambulance is idle at base or returning to base. `\widehat\ell_i(s)` is its actual location at `\tau(s)`, with in-transit positions supplied by the applicable dynamics. This set serves dispatch and coverage evaluation. Redeployment eligibility follows the hospital-completion event rule.
-
-### Coverage count
-
-For each `l` from one through `L`, `N_l(s)` counts members `i` of `\mathscr A(s)` for which the deterministic travel time `d` from `\widehat\ell_i(s)` to `\rho_l` is at most `\Delta`. Equality qualifies.
-
-### Coverage server set
-
-For each `l` from one through `L`, `\mathscr N_l(s)` contains precisely the ambulances `i` in `\mathscr A(s)` whose deterministic travel time from `\widehat\ell_i(s)` to `\rho_l` is at most `\Delta`. Its cardinality is `N_l(s)` and ranges from zero through `N`.
-
-### Current uncovered-rate basis
-
-For every evaluated `s`, `\phi_3(s)` adds the unscaled rates `\Lambda_l(t)` at `\tau(s)` over the subregions `l` whose `N_l(s)` is zero. Covered subregions contribute zero.
-
-### Scaled effective Erlang arrival rate
-
-For each `l` from one through `L`, construct `\lambda_l(s)` by considering each `i` in `\mathscr N_l(s)` and, for that ambulance, each subregion `k` from one through `L`. If deterministic travel from `\widehat\ell_i(s)` to `\rho_k` takes at most `\Delta`, add that subregion's rate `\Lambda_k(t)` at `\tau(s)` multiplied by `\kappa`. Otherwise the pair contributes zero. A subregion's rate contributes once for each qualifying ambulance. An empty server set gives a zero effective rate. The total must be finite and nonnegative. This scaled construction is the operative version of the effective arrival-rate rule. `\kappa` acts only on these terms. The underlying arrival process, the external feature weights and the projected clock use the unscaled rates.
-
-### Erlang loss function
-
-For each evaluation of `\mathscr L(\lambda,\mu,n)`, `\lambda` is a nonnegative arrival rate, `\mu` is a strictly positive per-server service rate and `n` is a nonnegative integer server count. Form the offered load by dividing `\lambda` by `\mu`. The numerator is the offered load raised to the server count, divided by the factorial of that count. The denominator adds the corresponding terms for every integer `k` from zero through `n`, using `k` as both the power and the factorial index. The term of degree zero is the constant one. Divide the numerator by the denominator. With zero servers the result is one, including at zero arrival rate. With a positive server count and zero arrival rate the result is zero.
-
-### Author approximation to busy-coverage probability
-
-For each `l` from one through `L`, `P_l(s)` represents the probability that all ambulances able to reach a call in the subregion on time are busy. For feature evaluation, use the value of `\mathscr L` with arrival rate `\lambda_l(s)`, service rate `\mu_l(t)` at `\tau(s)` and server count given by the cardinality of `\mathscr N_l(s)`. The result is a probability between zero and one inclusive. The loss model approximates this probability inside the features. The service rate `\mu_l(t)` is distinct from the policy `\mu`, and the EMS transition retains its queue and fixed dispatch rules.
-
-### Current missed-rate basis
-
-For every evaluated `s`, `\phi_4(s)` adds the contributions of all subregions `l` from one through `L`. Each contribution is the unscaled arrival rate `\Lambda_l(t)` at `\tau(s)` multiplied by the Erlang approximation used for `P_l(s)`.
-
-### Projected snapshot
-
-For every argument `s` of the fifth or sixth basis, construct `\vec s(s)` as follows. Add the unscaled rates of all `L` subregions at `\tau(s)`. The projection is defined when this total is positive. Advance the clock by the reciprocal of that total. At a zero total there is no specified projected clock. Apply this domain condition wherever the features are evaluated, including sampled successors and regression states. The clock advance is a heuristic lookahead.
-
-Keep `e` and `C` unchanged. Form `\vec A` from the projected records `\vec a_i` for all `i` from one through `N`. Move each moving ambulance to its destination `d_i` and give it the status `\vec\sigma_i` it has upon reaching that destination. Keep stationary ambulances in place with their existing status. Set both location entries of each `\vec a_i` to `d_i` and its time entry to the projected clock. The projected snapshot is used within the features. The next-event dynamics continue to use `f`.
-
-### Future uncovered-rate basis
-
-For every evaluated `s`, `\phi_5(s)` applies the coverage count `N_l` at `\vec s(s)` for every `l` from one through `L`. Reevaluate availability and travel-time coverage in that snapshot. Add the unscaled arrival rates at the projected clock only for subregions with a projected coverage count of zero.
-
-### Future missed-rate basis
-
-For every evaluated `s`, `\phi_6(s)` uses `\vec s(s)` to recompute the server sets, scaled effective arrival rates and Erlang probabilities for every `l` from one through `L`. Use the service rates at the projected clock. Multiply each resulting `P_l` by the matching unscaled arrival rate at that clock and add the products.
-
-## Experimental reference inputs
-
-The city experiments used a 14-day `T`, a discount factor `\alpha` of 0.8, all-zero `r^1`, `Q` of 30 and `H` from 10 to 25. The preliminary search for `\kappa` covered zero through three, with reported values of 0.1 for Edmonton and 1.6 for the second city. Edmonton used an eight-minute `\Delta`. These values apply to the experiments. The reported undiscounted missed-call percentage is a performance statistic.
+Set the first base label and the input’s `initial_pending_return_tick` in `witness`. Cover every reachable pending decision once in `policy` with rows `[tick, hospital, remaining, base]`. Ticks start at `start_tick - 1`. Hospital and base indices start at zero. Sort the other vehicles’ phase codes in ascending order. The reachability table numbers bases, returns by hospital then base, scene and subsequent service states in order. Alternatively give objects with `hospital`, `remaining`, and `intervals` of the form `[first tick, last tick, base label]`, inclusive. The checker computes the fixed-policy discounted cost interval. A reported objective is optional.

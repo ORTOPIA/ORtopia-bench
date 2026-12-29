@@ -1,19 +1,101 @@
-# 具有隐私约束的动态个性化定价
+# 保护顾客隐私的动态个性化定价
 
-**模型。** 设期限为 $T$，特征维数为 $d$，个人信息序列 $x_{1:T}$ 在定价前选定。单品库存充足。初始历史 $\mathcal F_0$ 为空，$\mathcal F_t=((x_j,y_j,p_j))_{j=1}^t$。第 $t$ 期先观察 $x_t$，再报出 $p_t\in[0,1]$，随后才观察 $y_t$。定价器使用当前个人信息和历史发布量。记 $\phi_t=\phi(x_t,p_t)$。对于支持集内的需求值 $y$，令 $z=\phi_t^\top\theta$，似然为 $q_\theta(y\mid\phi_t)=\exp\{\zeta[yz-m(z)]+h(y)\}$。环境采用固定且对策略隐藏的 $\theta^*$，条件需求均值为 $f(\phi_t^\top\theta^*)$，其中 $f=m'$。经营目标是最大化期望总收入 $\mathbb E[\sum_{t=1}^T p_ty_t]$。
+## 顾客、价格与需求
 
-每条允许记录均须满足 $|y_t|\le B_Y<\infty$，并要求 $\sup_{x,p}\|\phi(x,p)\|_2\le1$、$\|\theta^*\|_2\le1$。函数 $f:\mathbb R\to[0,1]$ 连续可微且严格递增。有限常数 $K,G\ge1$ 满足 $1/K\le f'(z)\le K$（$|z|\le2$）及 $1/G\le\zeta\le G$。记 $H_t=(x_t,p_t,\mathcal F_{t-1})$、$\xi_t=y_t-f(\phi_t^\top\theta^*)$。需求过程满足同期独立性 $\phi_t\perp\xi_t$、条件中心化 $\mathbb E[\xi_t\mid x_t,p_t]=\mathbb E[\xi_t\mid H_t]=0$，以及对每个实数 $\lambda$ 成立的条件次高斯界 $\mathbb E[e^{\lambda\xi_t}\mid H_t]\le e^{\lambda^2s^2/2}$，其中 $s$ 有限。
+零售商出售一种库存充足的商品。顾客信息序列 $x_{1:T}$ 在定价前确定。第 $t$ 期先观察 $x_t$，再报出价格 $p_t\in[0,1]$，随后观察顾客是否购买 $y_t\in\{0,1\}$。记 $\mathcal F_t$ 为截至该期的交易历史，$\phi_t=\phi(x_t,p_t)$，且 $\|\phi(x,p)\|_2\le1$。定价时不可使用真实需求参数 $\theta^*$，其范数满足 $\|\theta^*\|_2\le1$。三档均采用逻辑斯蒂均值的伯努利需求。
 
-**待评估的定价规则。** 探索期数为整数 $0\le T_0\le T$，估计次数上限 $D_\infty$ 为正整数，两对预算 $(\varepsilon_i,\delta_i)$ 均为正，$\rho\ge1$、$\gamma>0$。初始化 $(\Lambda,\widehat\theta,c)=(\rho I_d,0,0)$。令 $\delta'_2=\delta_2/(2D_\infty)$、$\varepsilon'_2=\varepsilon_2/[2\sqrt{2D_\infty\ln(1/\delta'_2)}]$。在 $t\le T_0$ 时，理想机制独立抽取 $U_t\sim\mathrm{Uniform}[0,1]$ 作为报价。
+$$
+f(z)=\frac{1}{1+\exp(-z)},\qquad \Pr(y_t=1\mid x_t,p_t,\mathcal F_{t-1})=f(\phi_t^\top\theta^*).
+$$
 
-整个期限共用一棵用于累计特征外积的树。令 $k=\lceil\log_2T\rceil$、$\delta_c=\delta_1/(2k)$、$\varepsilon_c=\varepsilon_1/[2k\ln(1/\delta_c)]$、$\sigma^2=2\ln(1.25/\delta_c)/\varepsilon_c^2$。各层 $0\le\ell<k$ 的精确分块 $S_\ell$ 与含噪分块 $\widehat S_\ell$ 均初始化为零。对 $1\le j<T$，在第 $j$ 期交易结束后，取 $j$ 的最低非零二进制位的位置 $u$。先用低层原值计算 $S_u=\phi_j\phi_j^\top+\sum_{\ell<u}S_\ell$，清零低于 $u$ 的两组分块，再令 $\widehat S_u=S_u+W^j$。发布 $R_j=\sum_{\ell:\,\mathrm{bit}_\ell(j)=1}\widehat S_\ell$，对应的未扰动总量为 $\sum_{t\le j}\phi_t\phi_t^\top$。各次扰动 $W^j$ 为对称高斯矩阵，对应的对称元素相等，不同的无序指标对和时期的扰动独立，边缘分布为 $N(0,\sigma^2)$。若 $T_0=0$，首期报价所需的 $R_0$ 未指定。
+需求减去上述条件均值后的残差在给定当前顾客、报价及历史时均值为零。期望收入为 $V=\mathbb E[\sum_{t=1}^T p_ty_t]$。小档与中档以规定定价规则的期望遗憾为最小化指标，大档以该规则的期望收入保证下界为最大化指标。
 
-对每个 $n=T_0+1,\ldots,T$，读取 $R_{n-1}$，令 $A_n=R_{n-1}+\rho I_d$。用更新前的状态一次检查 $\det A_n>2\det\Lambda$ 和 $c<D_\infty$。两项均成立时执行拟合，并置 $(\Lambda,\widehat\theta,c)\leftarrow(A_n,\widehat\theta_n,c+1)$。否则沿用三个原值。拟合时令 $e=\varepsilon'_2$、$a=\delta'_2$、$B_1=(B_Y+1)G$、$B_2=KG$、$r=\max(\rho,2B_2/e)$、$\nu^2=B_1^2[8\ln(2/a)+4e]/e^2$。每次调用抽取一个 $w\sim N(0,\nu^2 I_d)$ 并在拟合期间固定。新估计为
+## 报价可用的信息
 
-$$\widehat\theta_n=\arg\min_{\|\theta\|_2\le2}\left\{\sum_{t=1}^{n-1}-\ln q_\theta(y_t\mid\phi_t)+\tfrac r2\|\theta\|_2^2+w^\top\theta\right\}.$$
+前 $T_0$ 期报价独立服从 $[0,1]$ 上的均匀分布。后续报价只使用当前顾客信息与前一期结束时已有的隐私汇总量。整个时域共用一棵二叉树。按 $j$ 的二进制展开，将前 $j$ 期从左至右划分为长度递减的二次幂对齐区块，记为 $\mathcal B(j)$。不同前缀共用的区块使用同一份扰动。对 $1\le j<T$，发布量为
 
-使用已接受的状态，在 $[0,1]$ 上最大化 $S_n(p)=\min\{1,p f(\phi_n^\top\widehat\theta)+\gamma\sqrt{\phi_n^\top\Lambda^{-1}\phi_n}\}$。此处 $\phi_n=\phi(x_n,p_n)$，其中 $p_n$ 为当期报价。
+$$
+R_j=\sum_{B\in\mathcal B(j)}\left(\sum_{s\in B}\phi_s\phi_s^\top+W_B\right).
+$$
 
-在 $T_0\ge 2$、$d=1$、个人信息为标量、$\phi(x,p)=(1+x)/2$ 且 $f(z)=1/(1+e^{-z})$ 的情形下，若有多个报价达到最高得分，取其中最高的报价。
+各 $W_B$ 为对称矩阵，不同区块及不同上三角位置的元素为相互独立的零均值高斯变量。设 $m=\lceil\log_2 T\rceil$。协方差和参数估计的预算分别为 $(\varepsilon_1,\delta_1)$、$(\varepsilon_2,\delta_2)$，估计次数上限为 $D$。基础噪声标准差及单次估计参数满足
 
-**隐私。** 记 $D\sim_tD'$ 表示仅替换第 $t$ 条 $(x_t,y_t)$ 记录，其余记录相同。对每个可测集 $E\subseteq[0,1]^{T-t}$，预期差分隐私要求 $\Pr_D(p_{>t}\in E)\le e^\varepsilon\Pr_{D'}(p_{>t}\in E)+\delta$。以 $\varepsilon=\varepsilon_1+\varepsilon_2$、$\delta=\delta_1+\delta_2$ 为总预算，按给定规则逐期确定报价 $p_1,\ldots,p_T$，考察期望总收入及后续公开报价的隐私保证。
+$$
+\begin{aligned}
+a_1&=\delta_1/(2m),& e_1&=\frac{\varepsilon_1}{2m\ln(1/a_1)},& \sigma&=\frac{\sqrt{2\ln(1.25/a_1)}}{e_1},\\
+a_2&=\delta_2/(2D),& e_2&=\frac{\varepsilon_2}{2\sqrt{2D\ln(1/a_2)}},& \nu^2&=\frac{4[8\ln(2/a_2)+4e_2]}{e_2^2}.
+\end{aligned}
+$$
+
+初始状态为 $(\Lambda,\widehat\theta,c)=(\rho I_d,0,0)$，其中 $c$ 为已估计次数。对 $t>T_0$，小档和中档的噪声标准差为 $\sigma$，候选矩阵为 $A_t=\rho I_d+R_{t-1}$。大档噪声标准差为 $2\sigma$，候选矩阵为 $A_t=\rho I_d+\Pi_+(R_{t-1})$，其中 $\Pi_+$ 为半正定锥投影。当且仅当 $c<D$ 且 $\det A_t>2\det\Lambda$ 时，必须采用新状态，否则三项均保持不变。
+
+新状态的矩阵为 $A_t$，次数为 $c+1$，参数估计由全部历史交易确定。每次估计的扰动 $w\sim N(0,\nu^2 I_d)$ 独立抽取，在该次估计内固定。记 $K$ 为逻辑斯蒂函数在 $[-2,2]$ 上满足 $1/K\le f'(z)\le K$ 的界参数，惩罚系数为 $r=\max\{\rho,2K/e_2\}$。
+
+$$
+\widehat\theta=\underset{\|\theta\|_2\le2}{\arg\min}\left\{
+\sum_{s<t}\big[\ln(1+\exp(\phi_s^\top\theta))-y_s\phi_s^\top\theta\big]
++\frac r2\|\theta\|_2^2+w^\top\theta\right\}.
+$$
+
+报价必须为当前状态下使截顶得分最大的价格。若有并列，取其中最高价。得分使用候选报价对应的特征。
+
+$$
+\begin{aligned}
+S_t(p)&=\min\left\{1,\ p f\big(\phi(x_t,p)^\top\widehat\theta\big)
++\gamma\sqrt{\phi(x_t,p)^\top\Lambda^{-1}\phi(x_t,p)}\right\},\\
+p_t&=\max\left(\underset{p\in[0,1]}{\arg\max}\ S_t(p)\right).
+\end{aligned}
+$$
+
+数据库 $D_1,D_2$ 仅在第 $t$ 条记录 $(x_t,y_t)$ 上不同时，隐私要求针对此后的公开报价。给定相同的探索报价，对后续价格序列的任意可测集合 $E$，要求
+
+$$
+\Pr_{D_1}(p_{>t}\in E)\le e^{\varepsilon_1+\varepsilon_2}\Pr_{D_2}(p_{>t}\in E)+\delta_1+\delta_2.
+$$
+
+## 小档 I003 与中档 I004
+
+小档 I003 为标量需求，$d=1$、$T=24$、$T_0=4$，$\phi(x_t,p)=(1+x_t)/2$，$K=2+\exp(2)+\exp(-2)$。实例给出顾客信息和用于评价需求的真实参数。报价序列覆盖第一次重复样本的全部时期，包含由实例随机种子确定的探索报价。
+
+输入字段 `random_seed` 对应四条独立随机流。第一次重复样本的探索流键是 ASCII 字符串 `{random_seed}/explore/1`，其中带大括号的占位符整体替换为输入种子的十进制数字，前后无空格或换行。其 SHA-256 摘要按大端无符号整数解释，即为 Python `random.Random`（MT19937）的整数种子。该流的 `random()` 按顺序给出的前 `T0` 个 53 位均匀随机数就是各探索期报价。购买、协方差扰动和估计扰动的独立随机流键分别将 `explore` 替换为 `purchase`、`cov` 和 `mle`。购买事件使用 `random()` 的均匀随机数，后两者使用 `gauss` 按给定标准差抽取零均值正态变量。
+
+中档 I004 的 $d=10301$、$T=67108871$、$T_0=67108864$、$K=10$。单位向量 $e_j$ 从零编号，$j=(t-1)\bmod d$，$\phi(x_t,p)=0.8e_j+0.6e_{(j+1)\bmod d}$。真实参数为实例需求参数随机流中的独立标准正态向量经单位范数归一化后的结果。需要明确探索随机流及每期自适应报价。
+
+输入种子按从低到高的顺序拆成两个 32 位无符号整数 `lo`、`hi`。编号为 `s` 的随机流使用 NumPy 的 `SeedSequence` 序列 `[lo, hi, s, 0, 0, 0, 0]` 与 `PCG64DXSM` 生成器。编号 1 的 `Generator.random` 依次产生的前 `T0` 个双精度均匀随机数为各顾客的探索报价。编号 2 提供购买事件的独立均匀随机数。真实参数由编号 4 的 `Generator.standard_normal` 的前 `d` 项归一化至欧氏范数为一后得到。探索报价可由原始种子和流长度标识，无须逐项列出。
+
+两档均以知晓需求且每期可自由定价的卖家为比较基准，最小化规定策略的期望遗憾。期望覆盖探索、购买和隐私扰动等全部随机性，单条购买记录的实际收入不能代替该期望。
+
+$$
+\min\ \mathcal R=\sum_{t=1}^T\max_{p\in[0,1]}p f(\phi(x_t,p)^\top\theta^*)-V.
+$$
+
+## 大档 H001 的期望收入保证
+
+本档 $T=1012041$、$T_0=4096$、$d=4$、$\rho=400$、$\gamma=1/2$、$D=15$。每行公开数据按偏移、切换位置、偏置、三个属性及敏感度依次记为 $(s,k,b,x,y,z,w)$。以下符号仅用于该顾客。七个价格区间的上端刻度为 $P=(88+s,130+s,160+s,185+s,212+s,235+s,256)$，$P_{-1}=0$。第 $j=0,\ldots,6$ 档上端价格为 $p_j=P_j/256$，特征为 $v_j/64$。每个区间含上端点，首区间还包括零。下式的截断范围为 $[-49,49]$。
+
+$$
+\begin{aligned}
+v_{j1}&=\operatorname{clip}\big(38+b-3j-w\max(0,j-k+1),-49,49\big),\\
+v_{j2}&=x+2(j-3),\\
+v_{j3}&=y+((j^2+1)\bmod 7)-3,\\
+v_{j4}&=z+((2j+1)\bmod 5)-2.
+\end{aligned}
+$$
+
+每个自适应期的保留价格端点集合 $J_t$ 必须非空，并覆盖所有可能按最高价优先规则入选的端点。记 $R=\lfloor\sqrt{\rho}\rfloor$。初始集合由七个编号中不满足下述排除条件的编号组成。若存在 $j>i$ 使下式成立，则初始集合排除 $i$。
+
+$$
+2R\cdot 64(P_j-P_i)>9(P_i R+256)\|v_j-v_i\|_2.
+$$
+
+对 $i=0,\ldots,5$ 和 $t>T_0$，决策 $h_{it}=0$ 表示不追加排除。正值须为 5 至 255 的奇数，表示申请排除初始集合中该端点，并给出拟合内积区间 $[-2,2]$ 的二分覆盖最大深度。排除条件须覆盖整个参数球 $\|\widehat\theta\|_2\le2$ 及 $\Lambda\succeq\rho I_d$，计入置信奖励和得分截顶。每个覆盖区域均须存在另一端点得分更高，或得分相等但价格更高。不能排除最后一个可用端点。
+
+记顾客 $t$ 第 $j$ 档的价格上端点为 $p_{tj}=P_{tj}/256$，$p_{t,-1}=0$，购买概率为 $\mu_{tj}=f(v_{tj}^\top\theta^*/64)$。真实需求参数 $\theta^*$ 由评价环境私有保存。目标是在所有满足上述条件的排除决策中，最大化覆盖全部历史的期望收入下界。
+
+$$
+\max_{h}\ L(h)=
+\sum_{t=1}^{T_0}\sum_{j=0}^{6}\frac{p_{tj}^2-p_{t,j-1}^2}{2}\,\mu_{tj}
++\sum_{t=T_0+1}^T\min_{j\in J_t(h)}p_{tj}\mu_{tj}.
+$$
+
+第一项为均匀探索报价在各价格区间的期望收入，第二项取每位自适应期顾客保留端点中的最低期望收入。公开数据可核对端点排除的有效性，计算具体收入还需要私有需求参数。

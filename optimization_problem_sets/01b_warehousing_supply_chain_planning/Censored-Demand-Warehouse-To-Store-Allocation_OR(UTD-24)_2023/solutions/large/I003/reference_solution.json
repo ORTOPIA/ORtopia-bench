@@ -1,0 +1,12 @@
+{
+  "instance_sha256": "f438bce1431e04434f4de5d85da88e2c2b5ccc9af25fb717429b2826fbcf2342",
+  "benchmark": {
+    "type": "reference",
+    "sense": "min",
+    "value": 240.59543066813643,
+    "scope": "finite_stockout_expected_cost"
+  },
+  "objective_value": 240.59543066813643,
+  "sense": "min",
+  "objective_scope": "finite_stockout_expected_cost"
+}

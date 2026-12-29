@@ -1,0 +1,18 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0179",
+  "instance_sha256": "f65192af5703290ad2f29e33de634b9c6f96fb1b330d33b8777a2ce2c299cae5",
+  "decisions": {
+    "decision_values": {
+      "encoding": "annual_flight_controls_v1",
+      "cruise_speed": [],
+      "departure_hold": []
+    },
+    "objective_value": null
+  },
+  "instructions": {
+    "en": "Fill in decisions for this instance and remove the top-level template marker. For each of cruise_speed and departure_hold, use a flat array in profiles order, stage first then tail. A single number for departure_hold applies to every flight. The full-load capacity and type constraints determine assignments in this instance.",
+    "zh": "根据本实例填写 decisions，提交前删除顶层 template 标记。cruise_speed 和 departure_hold 按 profiles 顺序展开成一维数组，先按阶段再按飞机编号排序。统一的 departure_hold 也可填写为一个数值。本实例的满载容量和机型约束决定机型分配。"
+  }
+}

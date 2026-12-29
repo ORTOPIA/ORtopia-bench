@@ -1,6 +1,7 @@
 """Prepare the symbolic statement, instance files and solution template for an LLM."""
 import argparse
 import filecmp
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -119,6 +120,14 @@ def collect(problem, tier, case, lang):
         statement = statement.rstrip() + b"\n\n" + notes
     else:
         template = (folder / TEMPLATE).read_bytes()
+        # A shared schema can contain the digest of a different example case.
+        # Bind only the exported copy to the exact input bytes being staged.
+        schema = json.loads(template)
+        if isinstance(schema, dict) and "instance_sha256" in schema:
+            digest = hashlib.sha256((source / "instance.json").read_bytes()).hexdigest()
+            if schema["instance_sha256"] != digest:
+                schema["instance_sha256"] = digest
+                template = (json.dumps(schema, ensure_ascii=False, indent=2) + "\n").encode()
     if not isinstance(json.loads(template), dict):
         raise ValueError(f"Expected a JSON object in {TEMPLATE}")
     return {Path("problem.md"): statement, **data, Path(TEMPLATE): template}

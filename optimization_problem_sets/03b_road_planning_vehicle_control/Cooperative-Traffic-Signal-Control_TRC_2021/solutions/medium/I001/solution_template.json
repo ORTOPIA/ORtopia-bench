@@ -1,0 +1,24 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0364",
+  "instance_sha256": "c325c86c6b9e10441c015606031efee9357409d6796ac96fb65f5ec370dc090f",
+  "template": true,
+  "decisions": {
+    "policy_format": "observation_table_v1",
+    "scenarios": [
+      {
+        "name": "",
+        "agents": [
+          {
+            "default": null,
+            "rows": []
+          }
+        ]
+      }
+    ]
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. For each scenario use its name and one agent per input region. default is the probability of action 1. Each row is [past_actions or null, observation, probability_one]. Use the ordering defined in the statement. Use 0 or 1 for deterministic actions. A rule is shared by all evaluation paths. The legacy Q-table replay format is also accepted.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。场景名称与输入一致，每个区域填写一个智能体。default 为采用动作 1 的概率。每行填 [历史动作或 null, 当前观测, 动作 1 的概率]，顺序见题面。确定性动作填 0 或 1。同一策略用于所有评估轨迹。仍接受原有动作值表回放格式。"
+  }
+}

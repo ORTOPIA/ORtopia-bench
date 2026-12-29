@@ -23,13 +23,11 @@ Warehouse-to-store inventory allocation and learning from censored sales
 
 [LaTeX source](mathematical_model.tex)
 
-The inventory-probing experiments, DBS tuning and theorem checks in the model appendix apply to earlier cases. The ten published cases evaluate equal shipments over two periods and report exact expected costs in two continuous-demand environments.
+In the two-period instances, second-period shipments may depend on the first-period stockout observations. Minimize expected total cost subject to the warehouse stock limit.
 
-![Mathematical model 1/3](assets/mathematical_model/page-01.svg)
+![Mathematical model 1/2](assets/mathematical_model/page-01.svg)
 
-![Mathematical model 2/3](assets/mathematical_model/page-02.svg)
-
-![Mathematical model 3/3](assets/mathematical_model/page-03.svg)
+![Mathematical model 2/2](assets/mathematical_model/page-02.svg)
 
 <!-- benchmark:compiled-math:end -->
 
@@ -37,21 +35,19 @@ The inventory-probing experiments, DBS tuning and theorem checks in the model ap
 
 [Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Full model description](problem_description/model_details.md)
 
-Costs of one allocation policy in two demand environments.
-
-[Browse the ten inputs, policies and evaluations](data_instances/README.en.md)
+[Inputs by tier](data_instances) · [Solution template](solution_template.json)
 
 ## Reproduction and checking
 
 [Instance generator](generator.py) · [Solver](solver_code/solver.py) · [Checker](solver_code/check_feasibility.py) · [Submission template](solution_template.json)
 
-Run from this problem directory. The checker recomputes the registered policy and its evaluation.
+Run from this problem directory. The checker evaluates the submitted policy under the instance distribution.
 
 ```shell
 python -m pip install -r solver_code/requirements.txt
 python generator.py --case small_01 --output regenerated
 python solver_code/solver.py --instance-file data_instances/small/I001/instance.json --output reproduced/solution.json
-python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution reproduced/solution.json
+python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --case I001 --scale small --solution reproduced/solution.json
 ```
 
 ## Lean verification
@@ -61,7 +57,7 @@ At one store and period, order-up-to stock covers opening inventory exactly when
 
 For the same history-dependent shipment rule and cost, convert order-up-to levels to shipments and back while preserving store transitions, the warehouse-wide limit, disposal charge and expected policy cost.
 
-The observation tree, demand, expectation and almost-sure operators are inputs. Scalar cancellation and order translation are required. Demand density assumptions, DBS and its regret bounds are outside the proof.
+The observation tree, demand, expectation and almost-sure operators are inputs.
 
 [L7–31](mathematical_model.tex#L7-L31), [L47–61](mathematical_model.tex#L47-L61) · [Reformulation](lean/ReformulationCheck.lean) · [Equivalence judgement](lean/Judgement.lean)
 

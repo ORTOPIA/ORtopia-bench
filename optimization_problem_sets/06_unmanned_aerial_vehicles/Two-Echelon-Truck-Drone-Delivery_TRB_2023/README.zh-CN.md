@@ -60,23 +60,19 @@ Zhou, Hang; Qin, Hu; Cheng, Chun; Rousseau, Louis-Martin. (2023). An exact algor
 | --- | --- |
 | [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 按规模和实例号组织的输入数据 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在仓库内的本题目录运行 `python generator.py --help` 查看生成参数。已发布的输入按规模和实例号存放在 `data_instances/` 下。用 `solver_code/check_feasibility.py` 核验解。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+优先使用 `solutions/<tier>/<case>/` 下的实例专用模板，未提供时使用题目根目录的 [solution_template.json](solution_template.json)。按模板填写决策。若含 `instance_sha256`，请填写当前实例文件的 SHA-256。提交前删除顶层 `template` 标记。
 <!-- benchmark:standard-submission:end -->
 
-## 百万变量大实例
+## 大档实例 H001
 
-道路客户分布在双向环路上，均可从同一仓库到达。每辆实体卡车都可连续服务相邻的两个客户，另有两架无人机在同一车队内分配。首例数学模型有 3,016,093 个变量、3,037,381 条约束。提交支持紧凑向量和以原变量名为键的完整字典。 三个大实例分别有至少 1,002,528, 1,005,362, 1,008,200 个直接决策变量。
-
-```bash
-python generator.py --scale large --truck-network --truck-ring --size 708 --seed 20260721 --time-limit 3600 --out generated/I001
-```
+车场服务 201 位客户，其中 110 位可由无人机配送。车队有 26 辆卡车和 25 架无人机，每辆卡车最多携带两架无人机，每架无人机最多归属一辆卡车。行程时间和航程限制取自 `data.npz`。

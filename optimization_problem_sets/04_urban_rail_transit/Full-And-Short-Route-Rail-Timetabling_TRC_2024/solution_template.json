@@ -8,12 +8,17 @@
     "services": [],
     "short_patterns": []
   },
-  "instance_sha256": "24207467f4bd8c18d9e58c035afdee4aa6ea2fc566564b4db324f37e64db9369",
+  "instance_sha256": "46a10bf5601c9f6e0f3b7f58904088dcd1a6a1f31053e24d93bbada9b495fd93",
   "instructions": {
     "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
     "native_decisions": {
-      "en": "Fill the native fields for the complete solution. Empty arrays or objects denote structures sized from the selected input.",
-      "zh": "填写本题的完整决策。数组或对象的长度、实体编号等取自当前实例。"
+      "connection_fields": "from, to, turn_time",
+      "direction_fields": "external_arrivals, delivered, final_queues, remaining_onboard, transfers, max_load, Z1, Z2, events",
+      "en": "Group departures and short_patterns by direction. List all services in direction then train order. Connection endpoints index that list from zero. Supply the events in both directions of each scenario. For peak_day_boarding_layout use the case template.",
+      "event_fields": "direction, train, station, departure, new_arrivals, destination_alighting, transfer_alighting, load_before, xi, next_full, eligible_waiting, boarded, load_after, stranded_eligible, queue_after, boarded_by_class",
+      "scenario_fields": "name, probability, objective_value, components, directions",
+      "service_fields": "direction, train, short, passenger_start, passenger_end, physical_start, physical_end, arrival_start, departure_end",
+      "zh": "按方向填写 departures 和 short_patterns。services 先按方向再按车次排列，接续端点从 0 起索引该列表。逐情景给出两方向各站的事件。含 peak_day_boarding_layout 时使用实例专用模板。"
     },
     "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
   },

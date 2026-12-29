@@ -1,0 +1,19 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0468",
+  "instance_sha256": "30f41282e39fad4c25de693c1f05dc121d4e5bc145b7d96b3fa097b754417613",
+  "template": true,
+  "instructions": {
+    "en": "Keep the policy label. Supply one flat list of 4 nonnegative limiting flow rates, ordered by customer type and then server. Use integers or exact rational strings \"a/b\". For each type the rates must sum to its arrival rate. Each server's total must respect its capacity after slack. Keep this instance's SHA-256. Remove template and instructions when submitting. Alternatively replace limiting_route_flows with constraint_7_limit_by_type containing two class queue limits that uniquely determine rational flows.",
+    "zh": "保留策略名称。在 limiting_route_flows 中填写含 4 个非负长期流量的一维列表，先按顾客类型排序，同一类型内按服务器顺序排列。使用整数或精确分数字符串 \"a/b\"。每种顾客的流量之和应等于其到达率，各服务器接收的总流量不得超过扣除松弛量后的容量。保留该实例的 SHA-256。提交前删除 template 和 instructions。 也可将 limiting_route_flows 替换成 constraint_7_limit_by_type，填写两个能够唯一还原有理数流量的顾客类型队列极限。"
+  },
+  "decisions": {
+    "policy": "adaptive_fcfs_vanishing_exploration",
+    "limiting_route_flows": [
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

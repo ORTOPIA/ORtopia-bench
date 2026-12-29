@@ -116,7 +116,8 @@ def public_check(instance, solution, row, scratch):
         value={str(i):x for i,x in enumerate(value)}
     return dict(passed=True, feasible=True, state="verified", check_completed=True,
                 verification_scope=scope, objective_verified=value is not None,
-                objective_value=objective, evaluation=value)
+                objective_value=objective, catalog_revenues=value,
+                objective_scope="prior_weighted_expected_revenue")
 
 
 def price_sequence(v, n, extra=()):
@@ -145,7 +146,7 @@ def policy_arrays(v, instance, solution):
     with np.load(path, allow_pickle=False) as z:
         return {key: z[key] for key in z.files}
 
-def feedback_prices(v, solution, n, prices):
+def feedback_prices(v, solution, n, interval):
     """Prices indexed by first viewed product, purchase bit, and next product."""
     import numpy as np
     if "policy_file" in v:
@@ -174,15 +175,15 @@ def feedback_prices(v, solution, n, prices):
     if "axes" in v:
         need(v["axes"] == {fields[0]:["product"],fields[1]:["first_product","purchase_bit","product"]},
              "Unexpected feedback axes")
-    def indices(key, shape):
+    def quotes(key, shape):
         a = np.asarray(v[key],dtype=object)
         need(a.shape == shape and all(type(x) in (int,float) for x in a.flat),
              f"Invalid price array or dimensions for {key}")
         a = a.astype(float)
-        support(np.all(np.isin(a,prices)), "Feedback prices outside the registered catalog")
-        return np.searchsorted(prices,a)
-    support(np.all(np.diff(prices)>0), "Ordered catalog prices required")
-    return indices(fields[0],(n,)), indices(fields[1],(n,2,n))
+        if not np.all(np.isfinite(a) & (a >= interval[0]) & (a <= interval[1])):
+            raise Infeasible("Feedback price outside the permitted interval")
+        return a
+    return quotes(fields[0],(n,)), quotes(fields[1],(n,2,n))
 
 
 def evaluate(d, v, instance, solution, scratch):
@@ -201,7 +202,7 @@ def evaluate(d, v, instance, solution, scratch):
     elif v.keys() & {"first_period_prices","first_prices"} or str(v.get("policy_file","")).endswith(".json"):
         support("latent_prior" in d and t==2, "Two-period design required for feedback prices")
         prices = np.asarray(d["prices"])
-        first, terminal = feedback_prices(v, solution, n, prices)
+        first, terminal = feedback_prices(v, solution, n, d["price_interval"])
         feedback = True
     else:
         check_fields(v, {"policy_file","policy_sha256"})
@@ -234,17 +235,15 @@ def evaluate(d, v, instance, solution, scratch):
                 coef[:,0] + coef[:,1]*context[j] + coef[:,2]*price)))
                 for j, price in enumerate(schedule))
             continue
-        def likelihood(j,action):
-            return expit(coef[:,0]+coef[:,1]*context[j]+coef[:,2]*prices[action])
-        initial = likelihood(0,first)
-        revenue = float(q @ (initial*prices[first]))
+        def likelihood(j,quote):
+            return expit(coef[:,0]+coef[:,1]*context[j]+coef[:,2]*quote)
+        initial_quotes = first if feedback else prices[first]
+        initial = likelihood(0, initial_quotes)
+        revenue = float(q @ (initial*initial_quotes))
         for i,a in enumerate(first):
             for y,prob in enumerate((1-initial[i],initial[i])):
-                # The deterministic first quote is already known at the
-                # second decision, so no off-policy first-price axis is needed.
-                action = terminal[i,y] if feedback else terminal[i,a,y]
-                revenue += q[i]*prob*(q @ (prices[action]*likelihood(1,action)))
+                quotes = terminal[i,y] if feedback else prices[terminal[i,a,y]]
+                revenue += q[i]*prob*(q @ (quotes*likelihood(1,quotes)))
         values[str(world)] = float(revenue)
-    if feedback:
-        return "Product and purchase-bit feedback, revenue by registered catalog", list(values.values()), None
-    return "Observable pricing decisions and conditional revenue in every catalog", values, None
+    total = math.fsum(p*r for p,r in zip(d["latent_prior"], values.values(), strict=True))
+    return "Two-period expected revenue under the catalog prior", list(values.values()), total

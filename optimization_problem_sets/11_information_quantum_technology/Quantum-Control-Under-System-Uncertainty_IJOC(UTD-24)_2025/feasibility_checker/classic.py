@@ -110,7 +110,7 @@ def check(pid, instance, solution, scratch):
     candidate = read_json(solution)
     data = read_json(instance)
     # Extra archive
-    if 'decisions' in candidate and 'control' in candidate['decisions']:
+    if 'schema_version' not in candidate and 'decisions' in candidate and 'control' in candidate['decisions']:
         clean=dict(candidate["decisions"])
         if "objective_value" in candidate and not math.isclose(candidate["objective_value"],clean.get("objective_value",candidate["objective_value"]),rel_tol=1e-12,abs_tol=1e-12):
             raise ProtocolError("Inconsistent objective")

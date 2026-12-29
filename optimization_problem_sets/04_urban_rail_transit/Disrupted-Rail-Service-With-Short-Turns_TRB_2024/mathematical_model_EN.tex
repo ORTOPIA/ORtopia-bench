@@ -4,32 +4,32 @@
 \usepackage{geometry}
 \geometry{paperwidth=235mm,paperheight=297mm,hmargin=18mm,vmargin=19mm}
 \begin{document}
-\section*{Resuming scheduling for rail transit services after interruptions, including short detours.}
-The current finite-event model completes the recovery-ending conditions and cost terms in equations (16)--(22) of the original paper. It retains the timetable, passenger flows, headways and vehicle availability constraints from the earlier model in file 02. All 16 stations, 15 line sections, and 47 physical trains in the original Figure 9 are retained. The missed demand and initial states are taken from the existing completed data. The current code uses policy search to produce a feasible schedule.
+\section*{Rail service recovery with short turns during a disruption}
+Schedule short turns during the disruption and restore normal service on a line with 16 stations, 15 sections and 47 physical trains.
 
 \subsection*{Input and Decision-making}
-Two directions $r\in\{0,1\}$, interruption $[T_0,T_0+\widetilde T)$. Control nodes are located on both sides of the blocked section. $\eta_{rk}$ is the departure time of the service control node for item $k$, $h_{rk}$ is the interval, and $H=\{100,150,\ldots,500\}$ seconds; Normal schedule times are 171 and 180 trains respectively. Recovery reference times are defined instead of mandatory rearrangement of 351 trains. Inter-station operation time $v$, station stops $\omega=25$ seconds, return trips $\Delta=180$ seconds, and garage preparation and capacity $D$ are all given as inputs. Vehicles have unique identifiers, current locations, and earliest available times. The decision is a finite service sequence, with each $h_{rk}$, valid routes, and actual vehicle allocation.
+For each direction $r\in\{0,1\}$, a control node lies on its side of the blocked section. The disruption lasts from $T_0$ to $T_0+\widetilde T$, excluding the endpoint. Service $k$ departs its control node at $\eta_{rk}$ with headway $h_{rk}$ drawn from $H=\{100,150,\ldots,500\}$ seconds. For direction $r$, the instance specifies the number $N_r^{\mathrm{ref}}$ of services on the normal timetable. This timetable defines the recovery reference without requiring every reference service to be rescheduled. The inputs include interstation travel times $v$, dwell time $\omega=25$ seconds, turnaround time $\Delta=180$ seconds, depot preparation time and train capacity $D$. Each train has an identifier, an initial location and an earliest availability time. Choose a finite service sequence, headways, routes and physical train assignments.
 \[
 \eta_{rk}=\eta_{r,k-1}+h_{rk},\qquad h_{rk}\in H.
 \]
-The first column, $K'_r$, indicates the areas where services are temporarily suspended. Subsequently, at $\eta_{rk}-\Delta-\omega<T_0+\widetilde T$, a short detour route will be selected on the same side; otherwise, the route will remain normal. Adjacent stations along the route are identified by $\tau_{n',k}=\tau_{n,k}+v_{nn'}+\omega$. Stations that are part of the detour points are marked with $\Delta+\omega$. No one is allowed to enter the blocked areas until the congestion is resolved.
+The first $K'_r$ services are returns of initially blocked trains. A subsequent service follows a short-turn loop on its side if $\eta_{rk}-\Delta-\omega<T_0+\widetilde T$ and the normal line otherwise. Departures at successive distinct stations satisfy $\tau_{n',k}=\tau_{n,k}+v_{nn'}+\omega$. Repeated stops at a turnaround add $\Delta+\omega$. No train may enter the blocked section before it reopens.
 
-\subsection*{Vehicle and backtracking resources}
-Let the input initial earliest return moment be $\bar\tau_{rk}$. The initial return service is satisfied.
+\subsection*{Train and turnaround resources}
+Let $\bar\tau_{rk}$ be the earliest initial turnaround time. Initial return services satisfy
 \begin{align*}
 \eta_{rk}&\ge\bar\tau_{rk}+\Delta+\omega,\\
 \eta_{rk}&\ge\bar\tau_{r,k-1}+2\Delta+\omega &&k>1,\\
 \eta_{rk}&\le\bar\tau_{r,K'_r}+H^{max}+\Delta+\omega
  -(K'_r-k+1)H^{min}.
 \end{align*}
-The return interval is set to $[\eta-\omega-\Delta,\eta-\omega]$. No overlap is allowed between services on the same side. The subsequent loops must meet the requirements of $h\ge\Delta$, and the actual departure time must not be earlier than the available time for vehicles. Normal service restoration also ensures that vehicles are available and can handle traffic congestion issues. The end point of the first vehicle’s service must coincide with the starting point of the second vehicle’s service. Additionally, the total travel time from the first vehicle’s arrival to its departure must not exceed the departure time of the second vehicle. Initial inventory is managed according to the recorded data, while available vehicles are used in a first-come, first-served manner. This explicit vehicle sequence replaces the old 02-style service numbering system (30/(32)), which could potentially result in negative indices. The sequence is also verified against the physical vehicle inventory. Services at the same station and in the same direction must be spaced at least 100 seconds apart.
+Turnaround intervals $[\eta-\omega-\Delta,\eta-\omega]$ on the same side cannot overlap. Subsequent loops require $h\ge\Delta$. All services respect train availability and blockage restrictions. Consecutive services of the same train must meet at the same station, with enough time for preparation between arrival and departure. Use the initial fleet inventory and allocate available trains in FIFO order. Departures in the same direction at the same station must be at least 100 seconds apart.
 
 \subsection*{Complete OD queue and train capacity}
-The state includes the continuous queues for each direction, starting and ending points, the number of ODs on vehicles, vehicle positions/available times, completed events, and normal references. The initial platform queues are derived from the complete normal schedule until $T_0$; the initially blocked vehicles return with empty vehicles after boundary evacuation, which is a clear completion of the initial state. The arrival rate $\widetilde O_{r,o,d}(t)$ is given as a constant per minute; during interruption periods, additional cross-road blockages require alternative transportation from the source text S1, while previous backlogs remain intact. Each platform service event $t$, with the previous service at the same station and in the same direction being $t^-$:
+The state tracks persistent origin--destination (OD) queues, onboard passengers by destination, train positions and availability, completed events and the normal reference. Platform queues at $T_0$ follow the normal timetable up to that time. Initially blocked trains evacuate passengers at the boundary and return empty. Arrival rates $\widetilde O_{r,o,d}(t)$ are piecewise constant by minute. During the disruption, new demand for unreachable destinations across the blockage diverts to other modes. Existing queues persist. Let $t^-$ be the preceding service time at the same platform in the same direction before event $t$.
 \[
 q_{rod}(t)=l_{rod}(t^-)+\int_{t^-}^{t}\widetilde O_{rod}(u)\,du .
 \]
-Passengers who arrive at the destination marked as $o$ on the shuttle can get off now. Next, we will define the set of destinations that can be reached along this route: $E$. There are still $D-B$ seats available. Seats will be allocated proportionally to the original distribution:
+Passengers bound for $o$ alight first. Let $E$ contain the destinations reachable on the remaining route. Allocate the residual capacity $D-B$ in proportion to the queues for those destinations.
 \[
 \gamma=\begin{cases}
 \min\{1,(D-B)/\sum_{d\in E}q_{rod}\},&\sum_{d\in E}q_{rod}>0,\\
@@ -38,20 +38,17 @@ Passengers who arrive at the destination marked as $o$ on the shuttle can get of
 \widehat q_{rod}=\mathbf1_{\{d\in E\}}\gamma q_{rod},\quad
 l_{rod}=q_{rod}-\widehat q_{rod}.
 \]
-The number of passengers in the vehicle remains constant depending on the destination, always staying within the range of $[0,D]$. The queue at the platform is non-negative. Short detours can only transport ODs that are on the same side and can be reached from the current direction of travel.
+Conserve onboard passenger counts by destination, with total load in $[0,D]$ and nonnegative platform queues. Short-turn services may carry passengers only to reachable destinations on the same side in the current direction.
 
-\subsection*{Limited termination and targets}
-Every direction ends with a service that has the same complete trajectory as the normal reference. After each station, the remaining passengers in the queue should not exceed the corresponding number for the normal reference. The recovery conditions are identical to those in the original text (16). When the service concludes, all passengers on the vehicle must have arrived; any passengers who did not board the vehicle should continue to be tracked and reported. The goal is to minimize the total negative cost of the limited recovery sequence.
+\subsection*{Recovery and objective}
+In each direction the final service must match the full trajectory of a normal service and leave no larger queue after each departure than the corresponding normal reference. All onboard passengers must have alighted by the end of service. Retain any unserved platform queues. Maximize the negative total cost of the recovery sequence.
 \[
 \max C=-\left[
 \frac{c_W}{3600}\sum_{\text{Platform events }e}\int_{t_e^-}^{t_e}
 \sum_d Q_{r_e,o_e,d}(u)\,du
-+\sum_{\text{Sweep radius }e}c_E\epsilon_e(m_T+m_PB_e)
-+\sum_{\text{Sweep radius }e}(c_D L_e+c_T(\tau'_e-\tau_e))
++\sum_{\text{Travel arcs }e}c_E\epsilon_e(m_T+m_PB_e)
++\sum_{\text{Travel arcs }e}(c_D L_e+c_T(\tau'_e-\tau_e))
 +c_S K_{\rm short}\right].
 \]
-The waiting time is calculated based on the total points available to cover the queue length at each station, from the initial state/last event to this current event. The cumulative costs for each direction are calculated up to the moment when service restoration is confirmed. The operating energy consumption is calculated based on the passenger weight carried per arc. For repeated stops at intermediate stations, the driving distance is not considered; each initial return/short stop is counted as one short stop cost.
-
-\subsection*{Algorithms and delivery of evidence}
-The code searches for 12 sets of preference intervals, adjusts them based on availability within the $H$ range, and integrates normal trajectories during the recovery phase. The search method uses 12 sets of preferences to generate candidate strategies. All events, OD queues, vehicle chains, cost details, and recovery certificates are output. Capacity, ongoing queues, vehicle uniqueness, blockages, rejections, and recovery conditions are calculated for each item. The current entry performs a 3600-second budget check at the function/loop boundaries, including cases where no viable candidates have been found. The results record the target values of the generated viable strategies.
+Waiting cost integrates platform queues between consecutive events, starting at the initial state. Costs accrue until recovery in each direction. Energy cost depends on the train and passenger mass on each arc. Repeated turnaround stops add no travel distance. Each initial return or short turn incurs one short-turn charge.
 \end{document}

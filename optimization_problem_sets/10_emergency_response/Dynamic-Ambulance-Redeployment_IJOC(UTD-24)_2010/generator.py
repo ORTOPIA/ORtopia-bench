@@ -208,6 +208,12 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
 
+    if "--case" in sys.argv or "--all" in sys.argv:
+        # Published finite cases use their registered construction and seed inputs.
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "solver_code"))
+        import runtime
+        runtime.main("generate")
+        raise SystemExit(0)
     path = Path(__file__).resolve().parents[3] / "tools" / "generators" / "structured.py"
     spec = importlib.util.spec_from_file_location("ortopia_structured", path)
     shared = importlib.util.module_from_spec(spec)

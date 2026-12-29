@@ -1,0 +1,16 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0449",
+  "instance_sha256": "6be47ec1dc8798420933e6270598cbf71164874afd0a3b8bd2580bca4035c008",
+  "template": true,
+  "instructions": {
+    "en": "Use string period keys starting at 1. state maps periods 1 through T+1 to stock vectors in location order. dispatch maps each period through T to origin, destination and mode keys, including zero flows. Use the input location names and string mode IDs 0 through L. continuation_segment_usage maps each period and destination to the list of occupied unit indices starting at 1. objective_value sums realized dispatch costs only. Use the SHA-256 of the actual instance.json bytes. Remove template and instructions when submitting.",
+    "zh": "时段键为从 1 开始的字符串。state 按地点顺序给出第 1 至 T+1 期的库存向量。dispatch 按时段、起点名、终点名、方式编号逐层列出全部流量，含零流量。地点名沿用输入，方式键为从 0 至 L 的字符串。continuation_segment_usage 按时段和终点名列出已占用的单位段编号列表，编号从 1 开始。objective_value 只累计实际调度成本。 instance_sha256 填实际 instance.json 字节的 SHA-256。提交前删除 template 和 instructions。"
+  },
+  "decisions": {
+    "objective_value": null,
+    "state": {},
+    "dispatch": {},
+    "continuation_segment_usage": {}
+  }
+}

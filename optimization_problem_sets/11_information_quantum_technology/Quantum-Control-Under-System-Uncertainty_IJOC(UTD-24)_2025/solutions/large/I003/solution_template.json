@@ -1,0 +1,23 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0056",
+  "instance_sha256": "3a1caccb92ddcd1a5ff1b8b3eab656e491ededb5bfd93821e618297b6165d295",
+  "decisions": {
+    "control": [
+      [],
+      []
+    ],
+    "risk_threshold": null,
+    "risk_excess": [
+      null,
+      null,
+      null
+    ],
+    "objective_value": null
+  },
+  "instructions": {
+    "en": "Fill in decisions for this instance and remove the top-level template marker. Each control row has T entries in chronological order, first channel 1 then channel 2. Use the probability order for risk_excess. Include the threshold and the full objective. States and scenario losses are reconstructed from the controls.",
+    "zh": "根据本实例填写 decisions，提交前删除顶层 template 标记。control 两行依次为控制通道 1 和 2，每行含 T 个按时间排列的数值。risk_excess 与情景概率顺序一致。填写风险阈值和完整目标值，状态及情景损失由控制量复算。"
+  }
+}

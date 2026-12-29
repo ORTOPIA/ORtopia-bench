@@ -336,6 +336,37 @@ def ring_check(data,result):
     return {'objective':total,'stages':checked,'one_stage_original_variables':2*n*n+n+n*R,'one_stage_original_constraints':n*n+3*n}
 
 
+def verify_stage_minimum(dims, t, x, z):
+    """Integral convex-cost flow is optimal iff the residual graph has no negative cycle."""
+    _, n, L, R, _, _, costs, loads, slopes = dims
+    sink = 2*n
+    arcs = []
+    def add(u, v, flow, capacity, unit_cost):
+        price = Fraction(str(unit_cost))
+        if flow < capacity:
+            arcs.append((u, v, price))
+        if flow > 0:
+            arcs.append((v, u, -price))
+    for i in range(n):
+        for j in range(n):
+            for mode in range(L+1):
+                cap = loads[t][i][j][mode] if mode else R
+                add(i, n+j, x[i][j][mode], cap, costs[t][i][j][mode])
+        for q in range(R):
+            add(n+i, sink, z[i][q], 1, slopes[t][i][q])
+    # Zero-cost super-source to all nodes, including disconnected components.
+    dist = [Fraction(0)]*(sink+1)
+    for _ in range(sink+1):
+        changed = False
+        for u,v,c in arcs:
+            if dist[v] > dist[u]+c:
+                dist[v] = dist[u]+c
+                changed = True
+        if not changed:
+            return
+    raise _StageImprovement({"period":t+1, "reason":"negative residual cycle"})
+
+
 def _check(data,result):
     if isinstance(data.get('dispatch_costs'),dict):return ring_check(data,result)
     dims=validate(data);T,n,L,R,loc,state,costs,loads,slopes=dims
@@ -350,6 +381,8 @@ def _check(data,result):
         tensor(stage['z'],[n,R],'stage.z',finite)
         _number(stage['stage_objective'])
         next_state,xi,zi,record=verify_solution(dims,t,current,stage,True)
+        verify_stage_minimum(dims, t, xi, zi)
+        record["stage_minimum_verified"] = True
         dispatch=sum((Fraction(str(costs[t][i][j][l]))*xi[i][j][l]
                       for i in range(n) for j in range(n) for l in range(L+1)),Fraction(0))
         continuation=sum((Fraction(str(slopes[t][j][q]))*zi[j][q]
@@ -362,5 +395,5 @@ def _check(data,result):
                          'continuation_exact':str(continuation),'constraints':record})
     _equal(result['objective_value'],float(total),'actual total dispatch cost',atol=1e-7)
     return {'objective':float(total),'exact_total_dispatch_cost':str(total),
-            'scope':'complete sequential primal feasibility and actual-cost aggregation; no optimality claim',
+            'scope':'sequential stage minima and realized dispatch costs',
             'periods':evidence,'used_reference_solution':False,'used_result_pass_flags':False}

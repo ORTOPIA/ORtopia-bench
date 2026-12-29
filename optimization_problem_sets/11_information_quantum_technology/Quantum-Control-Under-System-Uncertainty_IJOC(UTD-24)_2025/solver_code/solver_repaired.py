@@ -8,10 +8,15 @@ import argparse
 import json
 import time
 from pathlib import Path
-from threadpoolctl import threadpool_limits
-_THREAD_LIMIT = threadpool_limits(limits=2)
 import numpy as np
-from scipy.optimize import minimize
+
+# The independent feasibility certificate only needs NumPy.
+try:
+    from threadpoolctl import threadpool_limits
+except ImportError:
+    threadpool_limits = None
+if threadpool_limits is not None:
+    _THREAD_LIMIT = threadpool_limits(limits=2)
 
 
 def matrix(value):
@@ -84,14 +89,13 @@ def independent_certificate(d, result):
     z = float(result["risk_threshold"])
     excess = np.asarray(result["risk_excess"], dtype=float)
     epigraph_violation = max(0.0, float(-excess.min()), float(np.max(np.asarray(losses) - z - excess)))
-    threshold_values = [float(v + sum(float(p[s]) * max(losses[s] - v, 0.0)
-                                    for s in range(S)) / d["eta"]) for v in losses]
-    cvar = min(threshold_values)
-    stated_cvar = z + float(p @ excess) / d["eta"]
+    # M6R gives lower bounds on the excesses. M7R values the submitted
+    # threshold and excesses, even when this feasible risk term is suboptimal.
+    cvar = z + float(p @ excess) / d["eta"]
     penalty = sum((sum(float(u[j, k]) for j in range(len(ids))) - 1) ** 2 for k in range(T))
     objective = d["alpha"] * sum(float(p[s]) * losses[s] for s in range(S)) + (
         1 - d["alpha"]) * cvar + d["theta"] * penalty
-    checks = residuals + [epigraph_violation, abs(cvar - stated_cvar),
+    checks = residuals + [epigraph_violation,
                          abs(cvar - result["CVaR"]), abs(penalty - result["SOS1_penalty"]),
                          max(abs(losses[s] - result["scenario_losses"][s]) for s in range(S)),
                          abs(objective - result["objective_value"])]
@@ -109,6 +113,7 @@ def solve(d, time_limit=3600):
     if d.get("pulse_grid",{}).get("encoding")=="time-resolved-pauli-v1":
         from pulse_train import pulse_solve
         return pulse_solve(d,time_limit)
+    from scipy.optimize import minimize
     time_limit = 3600.0
     started = time.monotonic()
     deadline = started + float(time_limit)

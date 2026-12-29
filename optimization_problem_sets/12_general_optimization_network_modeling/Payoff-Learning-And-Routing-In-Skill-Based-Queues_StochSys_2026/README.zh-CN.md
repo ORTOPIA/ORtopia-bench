@@ -23,19 +23,9 @@
 
 [查看中文 LaTeX 源文件](mathematical_model_CN.tex)
 
-![数学模型，第 1 页，共 7 页](assets/mathematical_model_zh/page-01.svg)
+![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
 
-![数学模型，第 2 页，共 7 页](assets/mathematical_model_zh/page-02.svg)
-
-![数学模型，第 3 页，共 7 页](assets/mathematical_model_zh/page-03.svg)
-
-![数学模型，第 4 页，共 7 页](assets/mathematical_model_zh/page-04.svg)
-
-![数学模型，第 5 页，共 7 页](assets/mathematical_model_zh/page-05.svg)
-
-![数学模型，第 6 页，共 7 页](assets/mathematical_model_zh/page-06.svg)
-
-![数学模型，第 7 页，共 7 页](assets/mathematical_model_zh/page-07.svg)
+![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
 
 <!-- benchmark:compiled-math:end -->
 
@@ -71,19 +61,18 @@ van Kempen, Sanne; Sanders, Jaron; Sloothaak, Fiona; Wolf, Maarten G. (2026). Le
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
-| [mathematical_model.tex](mathematical_model.tex) | 完整所选模型及来源限制说明 |
+| [mathematical_model_CN.tex](mathematical_model_CN.tex) | 中文数学模型 |
 | [generator.py](generator.py) | 单文件实例构造、求解与校验 |
-| [data_instances/README.md](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [data_instances](data_instances) | 各档实例的输入文件 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 中英文有符号描述 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 中英文无符号描述 |
 | [solver_code](solver_code) | 求解器、数学检查器及来源清单 |
 
-## 所选模型与输入范围
+## 各档任务
 
-十个样例采用规模为 2 至 4 的完全兼容、非退化网络。流量线性规划给出收益率上界，核验结合各条服务路径的极限流量，确认探索概率逐渐趋零的自适应先到先服务策略达到该上界。
+小中档按长期流量评价收益率。大档按有限观测期内单位时间期望完工收益的下界评价。
 
-[完整模型说明与符号](problem_description/model_details_CN.md) · [有符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [无符号题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [十个分级实例与求解结果](data_instances/README.md#chinese)
+[带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [模型说明](problem_description/model_details_CN.md)
 
 ## 生成、求解与检查
 
@@ -101,18 +90,16 @@ python solver_code/solver.py --instance data_instances/small/I001/instance.json 
 python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution my_solution.json
 ```
 
-[求解器源码](solver_code/source/05_solver.py) · [实例生成器源码](solver_code/source/04_instance_generator.py) · [数学校验器](solver_code/source/publication_check.py) · [来源清单](solver_code/source_manifest.json)
+[大档策略](solver_code/large/H002/solve.py) · [求解器源码](solver_code/source/05_solver.py) · [实例生成器源码](generator.py) · [数学校验器](feasibility_checker/archive/publication_check.py)
+
+中档的容量和收益还原规则见[模型说明](problem_description/model_details_CN.md)。检查器核验长期流量，真实收益均值仅供评测。
+
+大档由评测方使用 `--official-dir` 指定登记实例和配套的私有数据文件，复算该策略的评分。
 
 <!-- benchmark:standard-submission:start -->
-## 标准提交
+## 提交格式
 
-本题的 10 个实例共用 [solution_template.json](solution_template.json)。复制模板，将所选实例文件原始字节的 SHA-256 填入 `instance_sha256`，在 `decisions` 中填写以下字段，删除顶层 `template` 标记，另存为 `my_solution.json`。
+选择与实例对应的格式模板。
 
-决策字段为 `policy`、`limiting_route_flows`。
-
-将 `policy` 设为 `adaptive_fcfs_vanishing_exploration`。在 `limiting_route_flows` 中按行顺序填写每个相容客户类别与服务台组合的极限流量。
-
-本题核验长期期望收益率、实现该收益率的自适应先到先服务策略及其极限流量。有限期运行轨迹单独记录。
-
-可使用上方本题检查器，或从仓库根目录调用 `tools/check_added_problems.py`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+[小档 I001](solutions/small/I001/solution_template.json) · [中档 I001](solutions/medium/I001/solution_template.json) · [大档](solution_template.json)
 <!-- benchmark:standard-submission:end -->

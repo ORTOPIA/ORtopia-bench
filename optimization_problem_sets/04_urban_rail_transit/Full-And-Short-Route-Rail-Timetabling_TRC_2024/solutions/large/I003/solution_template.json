@@ -1,0 +1,18 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0158",
+  "instance_sha256": "24207467f4bd8c18d9e58c035afdee4aa6ea2fc566564b4db324f37e64db9369",
+  "decisions": {
+    "rail_boarding_plan": "",
+    "objective": null
+  },
+  "instructions": {
+    "en": "Fill in decisions for this instance and remove the top-level template marker. Encode the seven plan fields as UTF-8 JSON, then zlib and Base64. Group departures and short_patterns by direction. List services by direction then train. Use proportional or nearer_destination_first as the base boarding_rule. Override any boarding events by scenario, direction, station and train (zero-based), with a 3 by n by_class matrix for each. Submit the expected cost.",
+    "zh": "根据本实例填写 decisions，提交前删除顶层 template 标记。将以下七个计划字段写成 UTF-8 JSON，先用 zlib 压缩，再用 Base64 编码。发车时刻及短交路标记按方向分组，服务先按方向再按车次排列。基础登乘规则为 proportional 或 nearer_destination_first。可逐事件覆盖分配，情景、方向、车站、车次从 0 起编号，by_class 为 3 行 n 列矩阵。objective 取期望费用。",
+    "plan_fields": "departures, short_patterns, services, connections, fleet_used, boarding_rule, boarding_overrides",
+    "service_fields": "direction, train, short, passenger_start, passenger_end, physical_start, physical_end, arrival_start, departure_end",
+    "connection_fields": "from, to, turn_time",
+    "override_fields": "scenario, direction, station, train, by_class"
+  }
+}

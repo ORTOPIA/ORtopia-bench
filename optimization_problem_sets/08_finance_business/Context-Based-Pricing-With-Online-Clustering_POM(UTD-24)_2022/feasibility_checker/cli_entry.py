@@ -145,7 +145,9 @@ def check(pid, instance, solution, scratch):
     import os
     if pid != PROBLEM_ID:
         raise ValueError("Wrong problem")
-    if os.getenv("ORTOPIA_STRICT") == "1" or os.getenv("ORTOPIA_OFFICIAL_DIR"):
+    data = _read(instance)
+    finite = data.get("periods") == 2 and "latent_prior" in data
+    if not finite and (os.getenv("ORTOPIA_STRICT") == "1" or os.getenv("ORTOPIA_OFFICIAL_DIR")):
         result = _registered(pid, instance, solution, scratch)
         if result.get("state") == "unsupported_policy":
             return {**result, "passed": None, "reason": "Official evaluator does not cover this policy"}

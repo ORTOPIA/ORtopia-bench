@@ -1,0 +1,13 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0213",
+  "instance_sha256": "ebdc6762cf15f901b4e639abedc15daaf2a88bbf1eb74a291fbc69418e2c64de",
+  "template": true,
+  "decisions": {
+    "variables": {}
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Fill all named variables, including zeros. Give p[i] for V, q_node[i] for V_plus and V_minus, q_arc[a] for arcs, t[a] and r[a] for pipes and resistors, d[a], w[a] and h[a] for resistors. Use actual node and arc IDs.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。使用实例中的节点和弧编号，所有变量都要填写，包括零值。V 填 p[i]，V_plus 和 V_minus 填 q_node[i]，每条弧填 q_arc[a]，管道和阻力件填 t[a]、r[a]，阻力件另填 d[a]、w[a]、h[a]。"
+  }
+}

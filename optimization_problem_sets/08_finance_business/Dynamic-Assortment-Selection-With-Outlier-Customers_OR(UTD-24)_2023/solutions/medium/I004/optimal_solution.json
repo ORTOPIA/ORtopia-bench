@@ -4,9 +4,21 @@
     "sense": "min",
     "value": 0,
     "evidence": {
-      "source": "certificates.medium/P0469",
-      "basis": "登记解析界或松弛界与可行目标一致（0.0）",
-      "method": "TOTE regret is nonnegative for every policy; the registered policy has exact zero regret."
+      "method": "Exact enumeration of all 9 feasible assortments at the registered private utilities. The fixed offer attains the maximum typical revenue, so cumulative TOTE regret equals its nonnegative lower bound.",
+      "scope": "registered_private_environment",
+      "oracle_sha256": "f9bafe321326513a34b9c25d0fcd35f46433a6399edb6b85e53a093db21b170b",
+      "archive_sha256": "1b68d0fc0feb87cc8da9865d35c607d4f18463bc2b4ef2fb9b12707b9013c388"
     }
   },
-  "instance_sha256":"4b4ddc46b526e5e6a907c89a118e97c513fa1c9b741b9d4e5ba74c2397732358","policy":{"uses_public_fields":["revenue_thousandths","K"],"offers_all_periods_zero_based":[0]},"objective_value":0}
+  "instance_sha256": "1068e9e135cace143ebadbaa9346939890703ed37163577d3be9ba8d5ebaad0c",
+  "policy": {
+    "uses_public_fields": [
+      "revenue_thousandths",
+      "K"
+    ],
+    "offers_all_periods_zero_based": [
+      0
+    ]
+  },
+  "objective_value": 0
+}

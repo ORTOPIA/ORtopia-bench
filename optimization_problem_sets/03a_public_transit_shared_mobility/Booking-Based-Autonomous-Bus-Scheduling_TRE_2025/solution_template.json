@@ -1,14 +1,18 @@
 {
   "decisions": {
     "objective_value": null,
-    "solution": {}
+    "solution": {
+      "trips": []
+    }
   },
-  "instance_sha256": "0b8ceea95b0a6790c0b9ecba5c9c4d318cf07b3f75a24e2c9506a6d779df175e",
+  "instance_sha256": "745e87d386f1b49fa587b29868bbbe27b344bf9039ebd57ef516f277464f639b",
   "instructions": {
     "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
     "native_decisions": {
-      "en": "Fill the native fields for the complete solution. Empty arrays or objects denote structures sized from the selected input.",
-      "zh": "填写本题的完整决策。数组或对象的长度、实体编号等取自当前实例。"
+      "en": "Provide one row per trip, numbered from 1. Use null predecessor for the start of a vehicle chain. Each trip visits both directions in order. The objective uses positive normalized waiting and absolute headway deviation terms and a negative normalized connection term.",
+      "stop_fields": "visit, physical_stop, arrival, departure, dwell, boarded, alighted, load",
+      "trip_fields": "trip, vehicle, departure, predecessor, stops",
+      "zh": "按从 1 开始的班次编号逐班填写。车辆链首班的 predecessor 为 null。各班次按往返顺序填写停站记录。目标中的等待、绝对发车间隔偏差项取正，车辆接续数项取负，各项均按数据中的常数归一化。"
     },
     "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
   },

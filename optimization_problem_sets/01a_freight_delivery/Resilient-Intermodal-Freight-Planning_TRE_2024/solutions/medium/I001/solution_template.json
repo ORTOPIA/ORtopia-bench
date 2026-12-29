@@ -1,0 +1,34 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0199",
+  "instance_sha256": "97f5e77ada04e03b12fbb295ab2aa6d17cddd7a584ab27fbc9a880763cc8cde9",
+  "template": true,
+  "decisions": {
+    "freight_plan": {
+      "fleet": [],
+      "preparedness": {},
+      "first_stage_cost": null,
+      "scenarios": [
+        {
+          "scenario": null,
+          "probability": null,
+          "objective_recourse": null,
+          "budget_used": null,
+          "recovery": {},
+          "flows": [],
+          "transfers": [],
+          "vehicles": [],
+          "consolidation": [],
+          "lost": [],
+          "arrival_times": [],
+          "delays": []
+        }
+      ]
+    },
+    "objective": null
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Repeat the scenario record for every input scenario, numbered from 0. Fleet, vehicles and consolidation follow arc order. Each preparedness or recovery map assigns option 0 to selected zero-based arc IDs. Flows are order by arc and transfers are order by node. Lost quantities, arrival times and delays follow order IDs. Include the first-stage, recourse and total costs.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。每个场景一条记录，编号从 0 开始。车队、使用车辆数及合并量按弧排序。预防和恢复措施只填选中的弧编号（从 0 开始），取值为选项 0。流量和转运量依次为订单×弧和订单×节点矩阵，缺货量、到达时刻和延误按订单排序。填写一阶段成本、各场景追索成本及总目标值。"
+  }
+}

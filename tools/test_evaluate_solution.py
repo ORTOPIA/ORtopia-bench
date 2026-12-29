@@ -138,7 +138,7 @@ class EvaluationTests(unittest.TestCase):
                 ("max", 100, 100.5, 100, 100.1, 99),
                 ("min", -100, -99.5, -99.5, -99.6, -99)]:
             self.benchmark("bounds.json", dict(type="bounds", sense=sense, lower_bound=lo, upper_bound=hi))
-            for value, expected in [(better, True), (target, False), (worse, False)]:
+            for value, expected in [(better, True), (target, True), (worse, False)]:
                 with self.subTest(sense=sense, value=value):
                     score = self.score(value)
                     self.assertIs(score["bound_passed"], expected)
@@ -155,12 +155,42 @@ class EvaluationTests(unittest.TestCase):
         self.assertAlmostEqual(self.score(100)["gap"], 1 / 99)
         self.benchmark("bounds.json", dict(type="bounds", sense="max", lower_bound="1/3",
                                            upper_bound="1001/3000"))
-        self.assertFalse(self.score("1/3")["bound_passed"])
+        self.assertTrue(self.score("1/3")["bound_passed"])
+        self.assertFalse(self.score("0.33333333333333333333")["bound_passed"])
         self.assertTrue(self.score(0, objective_exact="0.33333333333333333334")["bound_passed"])
         self.benchmark("bounds.json", dict(type="optimal", sense="max", lower_bound=100, upper_bound=100.5))
         self.assertAlmostEqual(self.score(100)["gap"], .5 / 100.5)
-        self.benchmark("bounds.json", dict(type="bounds", sense="min", lower_bound=0, upper_bound=0))
-        self.assertFalse(self.score(0)["bound_passed"])
+
+    def test_closed_bounds_are_optima(self):
+        for sense, lo, hi, target, worse in [("min", 0, 0, 0, 1), ("max", "3/2", "1.5", 1.5, 1)]:
+            with self.subTest(sense=sense):
+                self.benchmark("bounds.json", dict(type="bounds", sense=sense, lower_bound=lo, upper_bound=hi))
+                score = self.score(target)
+                self.assertNotIn("bound_passed", score)
+                self.assertEqual((score["optimum"], score["gap"]), (target, 0))
+                self.assertTrue(score["optimality_passed"])
+                self.assertFalse(self.score(worse)["optimality_passed"])
+                self.assertIsNone(self.score(target, feasibility_passed=False)["optimality_passed"])
+
+    def test_closed_component_optimum(self):
+        self.benchmark("bounds.json", dict(type="bounds", sense="max",
+                                           lower_bound={"a": "3/2", "b": 5},
+                                           upper_bound={"a": 1.5, "b": 5}))
+        tie = self.score(None, verified_components={"a": 1.5, "b": 5})
+        self.assertTrue(tie["optimality_passed"])
+        self.assertEqual(tie["gap"], 0)
+        self.assertNotIn("bound_passed", tie)
+        self.assertFalse(self.score(None, verified_components={"a": 1, "b": 5})["optimality_passed"])
+        self.assertIsNone(self.score(None, verified_components={"a": 1.5})["optimality_passed"])
+
+    def test_bound_ties_for_estimates_and_roundoff(self):
+        self.benchmark("bounds.json", dict(type="bounds", sense="max", lower_bound=100,
+                                           upper_bound=100.5, objective_tolerance_ulps=1))
+        self.assertTrue(self.score(None, verified_estimate=100)["bound_passed"])
+        tie = self.score(99.99999999999999)
+        self.assertTrue(tie["equal_within_tolerance"])
+        self.assertTrue(tie["bound_passed"])
+        self.assertFalse(self.score(99.99999999999999, objective_exact="99.99999999999999")["bound_passed"])
 
     def test_narrow_components_and_intervals(self):
         self.benchmark("bounds.json", dict(type="bounds", sense="max",
@@ -168,11 +198,13 @@ class EvaluationTests(unittest.TestCase):
         def result(values):
             return self.score(None, verified_components=values)
         self.assertTrue(result({"a": 100.1, "b": 201})["bound_passed"])
-        self.assertFalse(result({"a": 100, "b": 201})["bound_passed"])
+        self.assertTrue(result({"a": 100, "b": 201})["bound_passed"])
+        self.assertFalse(result({"a": 99, "b": 201})["bound_passed"])
         self.assertIsNone(result({"a": 101})["bound_passed"])
         self.assertIsNone(result({"a": 100, "b": 201})["gap"])
         self.benchmark("bounds.json", dict(type="bounds", sense="min", lower_bound=100, upper_bound=100.5))
-        for limits, expected in [([100.1, 100.4], True), ([100.4, 100.6], None), ([100.5, None], False)]:
+        for limits, expected in [([100.1, 100.4], True), ([100.4, 100.6], None),
+                                 ([None, 100.5], True), ([100.5, None], None), ([100.6, None], False)]:
             score = self.score(None, verified_objective_interval=limits)
             self.assertIs(score["bound_passed"], expected)
             self.assertIsNone(score["gap"])
@@ -180,7 +212,8 @@ class EvaluationTests(unittest.TestCase):
     def test_timetable_rounding(self):
         self.benchmark("bounds.json", dict(type="bounds", sense="min", objective_scale=14364000,
                                            lower_bound=0.5501730019493168, upper_bound="225791/410400"))
-        self.assertFalse(self.score(0.5501730019493168)["bound_passed"])
+        self.assertTrue(self.score(0.5501730019493168)["bound_passed"])
+        self.assertFalse(self.score(0.5501730019493168 + 1 / 14364000)["bound_passed"])
         self.assertTrue(self.score(0.5501730019493168 - 1 / 14364000)["bound_passed"])
         self.assertTrue(self.score(0.5501730019493168, objective_exact="0.5501730019493168")["bound_passed"])
 

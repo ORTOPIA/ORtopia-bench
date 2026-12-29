@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PID = 'P0469'
 CASES = {
-    'small': ('I003', 'data_instances/small/I003/instance.json', '0990695c061dbdb65ea6cb9f52446328c3f67fa6bc9bbcd8b00c55f5d3e40e49', None),
-    'medium': ('I004', 'data_instances/medium/I004/instance.json', '4b4ddc46b526e5e6a907c89a118e97c513fa1c9b741b9d4e5ba74c2397732358', None),
+    'small': ('I003', 'data_instances/small/I003/instance.json', '2c1f589dd1635896775cc6085d6a3ff63d063f066d4129a62c7c0cafc4d0f571', None),
+    'medium': ('I004', 'data_instances/medium/I004/instance.json', '1068e9e135cace143ebadbaa9346939890703ed37163577d3be9ba8d5ebaad0c', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '8ae868a4eb61a29570dc8207406df4b88647c3eccef2d8014d079095a4b70067', '102d595b9e5d777a927b237912127e6e480fad0f5eefc22ba75f23f8ecda6b87'),
     'real': ('field_case_20261207', 'data_instances/real/field_case_20261207/instance.json', 'b08dcdd69b06e2274ec4634b1e89c7e6dab3f7883dc1827f6569830893de6c19', None),
 }

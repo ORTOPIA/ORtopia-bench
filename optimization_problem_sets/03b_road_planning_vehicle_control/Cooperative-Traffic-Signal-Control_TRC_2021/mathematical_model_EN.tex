@@ -2,8 +2,8 @@
 \usepackage{amsmath,amssymb}
 \emergencystretch=4em
 \begin{document}
-\section*{Regional coordinated traffic signal control: A complete definition of the current problem.}
-This problem involves optimizing regional coordinated traffic signal control strategies, using the given intermediate road network, vehicle demands, and signal phases as input parameters.
+\section*{Coordinated regional traffic signal control}
+Choose a traffic signal control policy for the given mesoscopic road network, vehicle demand and signal phases.
 
 \subsection*{Environment and status}
 The directed road network and agent regions are provided as input. The road segment $e$ has a maximum storage capacity of $C_e$, number of lanes $n_e$, length $L_e$, free driving time $\tau_e$, and green light phase number. The phases are predefined as four mutually exclusive directions. The complete environmental state $X_t$ includes information such as the FIFO queues of vehicles at each road segment, vehicles in motion, remaining driving time, the vehicle’s shortest possible path, path location, queues at starting points outside the network, current phase, start time of the green light, countdown timer for yellow/red lights, and the clock. This complete state includes Markov transition probabilities. The following observations represent a compressed representation of the complete state.
@@ -22,27 +22,15 @@ G(t)=D(t)+\sum_eO_e(t)+B(t).
 $Q,M,O$ represent the number of vehicles in queue, in transit, and occupied, while $G,D,B$ represents the cumulative number of trips generated, completed, and backlog at the starting point. All unfinished trips and backlog at the starting point should be reported.
 
 \subsection*{Strategies and feasibility of signals}
-Every $\delta$ seconds, select action $a_i\in\{0,1\}$ for each area. Action 0 operates according to $\arg\max_{e\in\operatorname{in}(v)}O_e/(L_en_e)$, selecting the preset green light phase. This corresponds to the density and preset phase options defined in Algorithm 1. Action 1 rotates through the phases sequentially over time. The switch only occurs when the current green light duration reaches its minimum value; when the maximum green light duration is reached, it must be switched to another phase. Yellow lights and full red lights remain activated for a specified number of seconds, during which no vehicles are allowed to pass. After this period, the new green light starts counting from zero again. The last segment of the green light at the end of the simulation can be shorter than the minimum duration, but must not exceed the maximum duration.
+Every $\delta$ seconds, select action $a_i\in\{0,1\}$ for each area. Action 0 operates according to $\arg\max_{e\in\operatorname{in}(v)}O_e/(L_en_e)$, selecting the preset green light phase. Action 1 rotates through the phases sequentially over time. The switch only occurs when the current green light duration reaches its minimum value; when the maximum green light duration is reached, it must be switched to another phase. Yellow lights and full red lights remain activated for a specified number of seconds, during which no vehicles are allowed to pass. After this period, the new green light starts counting from zero again. The last segment of the green light at the end of the simulation can be shorter than the minimum duration, but must not exceed the maximum duration.
 
-The observations of the agent $i$ consist of six items: the total number of queues, categorized by level 3 thresholds (5, 10), the IDs of the two most congested intersections, information about the classification of the two intersections, and the result of the previous action taken. These observations are combined with those of neighboring agents, based on their distance from the region’s center. The average action of neighboring agents $\bar a_i=|\mathcal N_i|^{-1}\sum_{j\in\mathcal N_i}a_j$ is used in the implementation; the sum of actions from neighboring agents serves as an equivalent index, since the number of neighbors per region is fixed. The selection of candidate strategies is based on the current observations and historical action signals.
+Agent $i$ observes six items: the total queue category determined by thresholds 5 and 10, the IDs and queue categories of the two intersections with the largest queues, and its previous action. Append the observations of neighbors selected by distances between region centers. The policy uses the mean neighbor action $\bar a_i=|\mathcal N_i|^{-1}\sum_{j\in\mathcal N_i}a_j$. Use one policy across all trajectories. Decisions may depend only on current observations and past actions, without knowledge of future demand.
 
-\subsection*{Objectives and solving algorithms}
-For the actually evaluated $E$ independent demand sample trajectories, the goal is to…
+\subsection*{Objective}
+Minimize the average on-road queue over $E$ independent demand trajectories, $A$ regions and $T$ evaluation times.
 \[
 \min_\pi J_E(\pi)=\frac1{EAT}\sum_{e=1}^E\sum_{t=1}^T
 \sum_{i=1}^A\sum_{v\in G_i}\sum_{l\in\operatorname{in}(v)}Q_l^{e,t}.
 \]
-This represents the actual average number of waiting passengers along the route, based on recorded data. Waiting time at the starting point, which is not part of this metric, will be reported separately. The solution employs Q-learning as a heuristic method to find feasible strategies. The reward mechanism is as follows:
-\[
-f_i^t=\frac1{|G_i|}\sum_{v\in G_i}
-\frac{\sum_{l\in\operatorname{in}(v)}M_l^t v_l}{\sum_{l\in\operatorname{in}(v)}L_ln_l},
-\quad r_i^t=\operatorname{sgn}(f_i^t-f_i^{t-1})
-+\sum_{j\in\mathcal N_i}\frac{\operatorname{sgn}(f_j^t-f_j^{t-1})}{d_{ij}}.
-\]
-\[
-Q_i\leftarrow(1-\alpha)Q_i+\alpha
-\left[r_i+\gamma\max_{a'}Q_i(X',a',\bar a_i')\right],\qquad
-\pi_i(a)\propto\exp(+\beta Q_i(a)).
-\]
-The “termination step” removes any future-related items; the positive sign corresponds to the direction that maximizes rewards. This approach ensures that the logit values for two actions are limited to $[-60,60]$ to avoid floating-point overflow issues. Actual probabilities are determined based on these limited values. Each scenario has a budget of 3600 seconds, and time limits are checked according to the control steps. The number of training iterations and evaluation sessions are determined by the parameters set for the algorithm. The output includes feasible control strategies and their corresponding trajectory objectives.
+Vehicles awaiting admission at their origins are excluded from the objective. Account separately for unfinished trips, remaining vehicles and origin backlogs at the end of the horizon.
 \end{document}

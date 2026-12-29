@@ -1,11 +1,10 @@
 \documentclass[UTF8]{ctexart}
 \usepackage{amsmath,amssymb}
+\usepackage[paperwidth=245mm,paperheight=297mm,hmargin=18mm,vmargin=19mm]{geometry}
+\allowdisplaybreaks[3]
 \begin{document}
 \section*{带无人机的两级车辆路径模型}
-本文件是当前问题集的完整模型。保留原选定模型的目标与24组约束，
-新增每架实体无人机只能分配一辆卡车的约束，修正重复使用同一无人机编号的问题。
-该约束保证每架实体无人机的资源唯一性。
-原模型与历史结果保留在上级目录；当前代码为本目录的05\_solver.py。
+每架实体无人机至多归属于一辆卡车。
 
 \subsection*{集合、参数及边界约定}
 $V=\{0\}\cup Z$，0为唯一场站，$Z^d\subseteq Z$为无人机可服务客户；
@@ -40,8 +39,7 @@ $\omega_i^k$是容量核算的非负载荷上界，约束要求它至少覆盖�
 +\sum_{i\in Z}\varphi_i
 \]
 \subsection*{完整约束}
-\[
-\begin{aligned}
+\begin{align*}
 &\sum_{i \in V} \sum_{k \in K^v} x^k_{ij} + \sum_{i \in Z} u_{ij} = 1 && \forall j \in Z, \\
 &\sum_{j \in Z} x^k_{0j} \le 1 && \forall k \in K^v, \\
 &\sum_{i \in V} x^k_{ij} = \sum_{i \in V} x^k_{ji} && \forall j \in V, k \in K^v, \\
@@ -67,13 +65,5 @@ $\omega_i^k$是容量核算的非负载荷上界，约束要求它至少覆盖�
 &a_j + s^d_j + t^d_{ji} - a_i - \varphi_i \le M''_{ij}(1 - u_{ij}) && \forall i \in Z, j \in Z^d, \\
 &a_i \le l_i && \forall i \in V, \\
 &\sum_{k\in K^v}y_d^k\le 1 && \forall d\in K^d.
-\end{aligned}
-\]
-\subsection*{本次修正的含义}
-约束$\sum_k y_d^k\le1$禁止同一实体无人机同时归属不同卡车。
-原24组约束只通过每车无人机数量$\sum_d y_d^k$使用$y$，
-若$|K^d|\ge |K^v|\Gamma$，每个原可行解均可在不改变每车数量、
-其他变量和目标值的情况下重新编号，满足新增约束。
-本批10个实例满足这个充分条件；仍使用当前代码逐个重新求解和校验。
-该等价性适用于满足上述库存条件的实例。
+\end{align*}
 \end{document}

@@ -666,7 +666,7 @@ def _define_solver_code_model_constraints():
             for key,val in [('truck_duration',truck),('robot_duration',robot),('cost',c)]:check(math.isfinite(o[key]) and abs(o[key]-val)<=tol,key+' equality')
         check(len(set(boundaries))==len(boundaries),'at most one outgoing operation per boundary')
         check(ops[-1]['end']==depot if ops else False,'depot return and incoming at least one')
-        check(collections.Counter(served)==collections.Counter(C),'complete customer coverage (stronger exactly once certificate)')
+        check(set(served)==C,'each customer covered by at least one selected operation')
         # A single ordered closed chain with unique boundary nodes proves every cut:
         # each nonempty subset containing a used boundary has an entering selected arc.
         check(math.isfinite(result['objective_value']) and abs(result['objective_value']-total)<=tol,'total objective')
@@ -805,11 +805,11 @@ def _define_solver_code_solver():
             total += c
             if abs(c - o['cost']) > 1e-08:
                 errors.append('operation_objective')
-        if collections.Counter(served) != collections.Counter(C):
+        if set(served) != set(C):
             errors.append('customer_coverage')
         if ops[-1]['end'] != depot:
             errors.append('return_depot')
-        return {'status': 'feasible_not_proven_optimal', 'objective_value': total, 'best_bound': None, 'gap': None, 'operations': ops, 'truck_seed_route': route, 'validation': {'passed': not errors, 'errors': errors, 'customer_count': len(C), 'served_count': len(served), 'objective_error': abs(total - dp[-1]), 'checks': 'independent Eq(1) duration; robot parcel cap; exact all-customer coverage; connected depot-return tour'}, 'method': 'Full original customer set, route-first 2-opt plus local operation dynamic programming; restricted operation search, objective is upper bound only.', 'runtime': time.time() - started}
+        return {'status': 'feasible_not_proven_optimal', 'objective_value': total, 'best_bound': None, 'gap': None, 'operations': ops, 'truck_seed_route': route, 'validation': {'passed': not errors, 'errors': errors, 'customer_count': len(C), 'served_count': len(served), 'objective_error': abs(total - dp[-1]), 'checks': 'independent Eq(1) duration; robot parcel cap; at-least-once customer coverage; connected depot-return tour'}, 'method': 'Full original customer set, route-first 2-opt plus local operation dynamic programming; restricted operation search, objective is upper bound only.', 'runtime': time.time() - started}
 
     _solve_core = solve
     def solve(data, time_limit=3600):

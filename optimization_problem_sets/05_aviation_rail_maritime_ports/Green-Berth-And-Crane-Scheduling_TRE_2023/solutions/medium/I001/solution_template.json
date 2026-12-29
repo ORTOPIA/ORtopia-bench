@@ -1,0 +1,75 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0204",
+  "instance_sha256": "1a21e5e3a641525843f49822a7049907b108d022ddb7b9d4c5b43372a3595cf7",
+  "template": true,
+  "decisions": {
+    "vessel_responses": [
+      {
+        "ship": null,
+        "berth": null,
+        "start": null,
+        "departure": null,
+        "arrival": null,
+        "x_itq": [
+          {
+            "t": null,
+            "q": null,
+            "value": 1
+          }
+        ],
+        "y_itb": [
+          {
+            "t": null,
+            "b": null,
+            "value": 1
+          }
+        ],
+        "gamma_it": [],
+        "SSE_hours": null,
+        "SSE_periods": [],
+        "speed": null,
+        "lower_certificate": {
+          "fuel": {
+            "arrival": null,
+            "raw_total_time_bounds": [
+              null,
+              null
+            ],
+            "multiplier": null,
+            "segments": [
+              {
+                "distance": null,
+                "price": null,
+                "main": null,
+                "aux": null,
+                "design": null,
+                "v0": null,
+                "vmin": null,
+                "vmax": null,
+                "speed": null,
+                "time": null
+              }
+            ]
+          }
+        },
+        "sailing_cost": null,
+        "anchoring_cost": null,
+        "berthing_fuel_cost": null,
+        "SSE_cost": null,
+        "port_fee": null,
+        "total_cost": null
+      }
+    ],
+    "upper_objective_vector": {
+      "SSE_priority_delay": null,
+      "scrubber_priority_delay": null,
+      "all_delay": null
+    },
+    "objective_value": null
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Repeat the vessel record for every ship. Use zero-based indices, active crane and berth records, H binary shore-power indicators and the corresponding selected periods. Give a fuel certificate for each positive-distance segment and report all cost components. The upper objective is twice the SSE priority delay plus the scrubber priority delay and all delay.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。每船一条记录，编号从 0 开始。填写有效的岸桥与泊位记录、H 个岸电指示变量及所选时段。为所有正距离航段提供燃油最优性证书，列出各项费用。上层目标为两倍岸电优先延误加脱硫优先延误和全部延误。"
+  }
+}

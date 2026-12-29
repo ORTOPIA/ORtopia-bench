@@ -2,15 +2,15 @@
   "benchmark": {
     "type": "bounds",
     "sense": "min",
-    "lower_bound": 20.0625,
-    "upper_bound": 20.25,
+    "lower_bound": 18.671875,
+    "upper_bound": 20.234375,
     "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
+      "source": "solver_code/medium/I001/medium364.py",
+      "basis": "按轨迹放松跨轨迹策略的一致性，队列量下界为 599 与 596。共用观测及历史动作策略回放的合计队列量为 1295，两端均除以 64。"
     }
   },
   "instance_sha256": "c325c86c6b9e10441c015606031efee9357409d6796ac96fb65f5ec370dc090f",
   "sense": "min",
-  "lower_bound": 20.0625,
-  "upper_bound": 20.25
+  "lower_bound": 18.671875,
+  "upper_bound": 20.234375
 }

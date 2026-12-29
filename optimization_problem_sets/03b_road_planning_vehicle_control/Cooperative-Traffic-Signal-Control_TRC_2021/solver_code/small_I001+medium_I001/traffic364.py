@@ -57,7 +57,7 @@ def exp_lower(N,events):
  return loss
 class Compact:
  # Independent unit-lane, two-second transit simulator for short horizons.
- # The optimized Q table is checked via full public simulator replay as well.
+ # Recheck the final history policy by replay in the full public simulator.
  def __init__(self,N,events,seed,intern):
   self.N=N;self.events=events;self.intern=intern
   assert max(N.travel)==min(N.travel)==2 and N.duration==80 and N.interval==10
@@ -124,8 +124,15 @@ class Compact:
        occ[rt[1]]+=1;later.append(rt[1:])
       q[e].popleft();occ[e]-=1
   return (tuple(map(tuple,q)),tuple(map(tuple,back)),tuple(map(tuple,pending)),tuple(phase),tuple(started),tuple(until),tuple(nxt),a)
+ def decision_keys(self,st,trace):
+  # A policy may distinguish equal observations after different action
+  # histories. Each path may therefore take any actions. Pairing below
+  # enforces one rule whenever both observation and history coincide.
+  return [(ix,tuple(row[j] for row in trace for j in [i]+self.N.neighbors[i]))
+          for i,ix in enumerate(self.keys(st))]
  def branches(self,st,k,intervals,score,trace):
-  keys=self.keys(st);uni=self.uniform[k]
+  keys=self.decision_keys(st,trace)
+  uni=self.uniform[k]
   for a in self.admissible:
    updated=intervals.copy()
    for idx,u,action in zip(keys,uni,a):
@@ -182,6 +189,25 @@ def pair(lists,deadline):
    if all(k not in B or max(l,B[k][0])<min(h,B[k][1])for k,(l,h)in A.items()):
     best=x+y;winner=(x+y,(tx,ty),A,B);break
  return winner,True
+def save_policy(m,d,N,case,intern,choice,denom,checkdir):
+ cost,traces,X,Y=choice
+ inverse={v:key for key,v in intern.items()}
+ agents=[dict(default=0,rows=[]) for i in range(N.A)]
+ for ix in X.keys() | Y.keys():
+  idx,history=ix
+  i,obs=inverse[idx]
+  l=max(X.get(ix,(0,1))[0],Y.get(ix,(0,1))[0])
+  h=min(X.get(ix,(0,1))[1],Y.get(ix,(0,1))[1])
+  assert l<h
+  agents[i]['rows'].append([list(history),list(obs[:-1]),(l+h)/2])
+ witness=dict(policy_format='observation_table_v1',
+               scenarios=[dict(name=case['name'],agents=agents)])
+ sys.path.insert(0,str(checkdir))
+ import observation_policy
+ check=observation_policy.check(m,d,witness)
+ assert check['passed'] and check['objective_recomputed']==cost/denom
+ store('candidate.json',witness);store('validation.json',check)
+
 def run(job,src,deadline):
  import solver as m
  d=json.loads(Path(src).read_bytes());config=d['completed_learning'];assert len(d['experimental_scenarios'])==1
@@ -207,31 +233,27 @@ def run(job,src,deadline):
  method='Fixed-seed queue conservation with finite link-storage and phase clearance at all observations'
  output={}
  if tiny and len(rows)==2:
-  method+='; enumerate jointly consistent Boltzmann action thresholds through '+('all 8 observations' if exact else '4 observations followed by a candidate beam')
+  method+='; enumerate jointly consistent observation and past-action thresholds through '+('all 8 observations' if exact else '4 observations followed by a candidate beam')
   chosen,complete=pair(rows,deadline-35)
   if chosen:
    cost,traces,X,Y=chosen
-   tables=[{}for i in range(N.A)]
-   for (i,key),ix in intern.items():
-    if ix in X or ix in Y:
-     l=max(X.get(ix,(0,1))[0],Y.get(ix,(0,1))[0]);h=min(X.get(ix,(0,1))[1],Y.get(ix,(0,1))[1])
-     u=(l+h)*.5;assert 0<u<1 and l<u<h
-     tables[i][key]=[0.,math.log(u/(1-u))/config['beta']]
-   episodes=[m.episode(N,tables,s,s+700000,1,False,config)for s in seeds]
-   assert all(ep['validation']['passed'] for ep in episodes)
-   assert all(tuple(map(tuple,e['action_trace']))==trace for e,trace in zip(episodes,traces))
-   assert sum(e['sampled_queue_sum']for e in episodes)==cost>=lb
-   policy=dict(policy=[dict(agent=i,values=[dict(state_and_neighbor_action_count=list(k),q=v)for k,v in sorted(tab.items())])for i,tab in enumerate(tables)],policy_sign=1,beta=config['beta'],alpha=config['alpha'],gamma=config['gamma'])
-   summary=m.summarize(episodes)
-   summary.update(policy=policy,policy_sha256=m.canonical_hash(policy),name=case['name'],primary_sign=1,evaluation_complete=True)
-   witness=dict(status='completed',scenarios=[summary])
-   sys.path.insert(0,job['checkdir']);import classic
-   check=classic._traffic_policy(m,d,witness)
-   assert check['passed']
-   store('candidate.json',witness);store('validation.json',check)
+   save_policy(m,d,N,case,intern,chosen,denom,job['checkdir'])
+   assert cost>=lb
    output.update(upper_bound=str(Fraction(cost,denom)))
    if exact and complete:
     lb=cost;output.update(optimality_scope='registered finite evaluation seeds',full_search=True)
  store('proof.json',dict(details=detail,denominator=denom,lower_numerator=lb,method=method))
  return dict(lower_bound=str(Fraction(lb,denom)),method=method,**output)
 
+
+
+if __name__ == '__main__':
+ import argparse
+ import sys
+ p=argparse.ArgumentParser()
+ p.add_argument('--instance',required=True)
+ p.add_argument('--seconds',type=float,default=3600)
+ args=p.parse_args()
+ problem=Path(__file__).resolve().parents[2]
+ sys.path.insert(0,str(problem/'solver_code'))
+ print(json.dumps(run({'checkdir':problem/'feasibility_checker'},args.instance,time.monotonic()+args.seconds)))

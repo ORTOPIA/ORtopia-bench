@@ -69,11 +69,9 @@ A_t,& a_i=\text{do not exercise}\text{ for all }i=0,\ldots,t-1,\\
 \{\text{do not exercise}\},& a_i=\mathrm{exercise}\text{ for some }i=0,\ldots,t-1.
 \end{cases}
 \]
-The paper prints the conditional-set notation $A_t(a_0,\ldots,a_{t-1})$ throughout (2), including $t=0$, while its definition of the conditional sets is stated for $t>0$.
+At the initial date the action history is empty, so $A_0()=A_0$.
 
-\paragraph{Source-derived identity} At $t=0$ the empty-prefix feasible set is $A_0()=A_0$. This follows from the definition of $A_t(a_0,\ldots,a_{t-1})$ as the actions feasible after the stated prefix and from the put's at-most-once rule. A feasible first action belongs to $A_0$, and each action in $A_0$ extends to an element of $A$ by choosing do not exercise at all later dates.
-
-With the outcome argument suppressed as in \S2.1, the terminal and recursive rows are
+The terminal condition and recursion are
 \[
 V_{T+1}(a_0,\ldots,a_T)=0,\qquad (a_0,\ldots,a_T)\in A,
 \]
@@ -116,28 +114,5 @@ The parameters of (19) incorporate any required risk premiums. Between dividends
 \mathbb E\!\left[\exp\!\left(-\int_{\tau_1}^{\tau_2}\gamma_u\,du\right)s_{\tau_2}\,\middle|\,\mathcal H_{\tau_1}\right]=s_{\tau_1},
 \]
 where $\tau_1\le\tau_2$ are in the same interval between dividends and $\mathcal H_{\tau_1}$ denotes the observed process history through $\tau_1$ in continuous time. The discrete exercise objective uses the discount factor $\phi_t$ above.
-
-\section*{Reported numerical specification and scope}
-The numerical cases in \S4.5 use
-\[
-\begin{gathered}
-\tau_T=1\ \text{year},\qquad T=100,\qquad s_0=100,\\
-\kappa_v=1.58,\qquad \sigma_v=20\%,\qquad v_0=\bar v=0.04,\\
-\kappa_\gamma=.26,\qquad \sigma_\gamma=8\%,\qquad \bar\gamma=\gamma_0=4\%,\\
-K\in\{90,100,110\},\qquad \rho_{sv}\in\{-0.25,0,0.25\}.
-\end{gathered}
-\]
-Dividends are stated as $1\%$ of the stock price at $\tau=0.25,0.50,0.75,1.00$. The numerical paragraph leaves the side of the jump used as the percentage base implicit.
-
-The experiment uses a common 101-stage trinomial stock lattice for the heuristic policy valuation and both information relaxations, with exercise available at every stage for the put. Stock nodes are fixed, and transition probabilities are chosen to match the conditional stock-price mean and variance each period given the volatility and interest-rate information. In notation for this moment-matching description, let $x_j$ be the fixed successor stock prices at a node, $p_j$ their probabilities, and $m$ and $q$ the target conditional mean and variance of the next stock price at that node, given the supplied rate and volatility paths in that trial. The stated matching conditions are
-\[
- p_j\ge0\quad(j=1,2,3),\qquad
- \sum_{j=1}^3p_j=1,\qquad
- \sum_{j=1}^3p_jx_j=m,\qquad
- \sum_{j=1}^3p_j(x_j-m)^2=q.
-\]
-These quantities describe the approximation used in the experiment. In the primal exercise problem, the future rate and variance path is unavailable to the policy. The supplied numerical description leaves the stock-node layout and the full joint discrete transition law unspecified. The electronic companion, including Appendix A.8 cited for a conditional mean in the relaxed calculation, and the cited Medvedev--Scaillet working paper were unavailable and remain unverified here.
-
-The reported bounds use $5{,}000$ simulation trials. For $K=110$ and $\rho_{sv}=-0.25$, Table~2 reports $13.417$ for the heuristic-policy lower-bound estimate and $13.520$ for the penalized imperfect-information upper-bound estimate, rounded in \S4.6 to $13.42$ and $13.52$. They are point estimates for the computational approximation and by themselves give no guaranteed enclosure of the true option value. In the separate inventory example, the finite Markov DP with observed demand distributions and zero penalty is solved directly for a lower bound on expected inventory cost (\S3.5).
 
 \end{document}

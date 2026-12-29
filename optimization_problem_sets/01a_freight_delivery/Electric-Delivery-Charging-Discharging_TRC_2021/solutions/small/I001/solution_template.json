@@ -1,0 +1,13 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0363",
+  "instance_sha256": "34ddae27176e66007cf9334ae6706830f4cd18f4481c072931a18033b9f84b8d",
+  "template": true,
+  "decisions": {
+    "variables": {}
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Include all variables, including zeros. Use x[i,j,k] on every possible arc, r[i,t,k] and d[i,t,k] at stations and depots, and tau[i,k], b[i,k], u[i,k] at all nodes. Use the IDs and time periods in model_data and number vehicles from 1. Respect all node windows, including unused nodes.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。填写所有变量，包括零值。所有合法弧填 x[i,j,k]，充电站和两端车场填 r[i,t,k]、d[i,t,k]，所有节点填 tau[i,k]、b[i,k]、u[i,k]。使用 model_data 给出的编号和时段，车辆编号从 1 开始。未访问节点也受时间窗约束。"
+  }
+}

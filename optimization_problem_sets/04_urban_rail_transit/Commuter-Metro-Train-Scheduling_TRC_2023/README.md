@@ -19,20 +19,18 @@ The complete model is compiled below from the English LaTeX source. Select a pag
 
 [English LaTeX source](mathematical_model_EN.tex)
 
-![P0154 mathematical model, page 1 of 4](assets/mathematical_model_en/page-01.svg)
+![P0154 mathematical model, page 1 of 3](assets/mathematical_model_en/page-01.svg)
 
-![P0154 mathematical model, page 2 of 4](assets/mathematical_model_en/page-02.svg)
+![P0154 mathematical model, page 2 of 3](assets/mathematical_model_en/page-02.svg)
 
-![P0154 mathematical model, page 3 of 4](assets/mathematical_model_en/page-03.svg)
-
-![P0154 mathematical model, page 4 of 4](assets/mathematical_model_en/page-04.svg)
+![P0154 mathematical model, page 3 of 3](assets/mathematical_model_en/page-03.svg)
 
 <!-- benchmark:compiled-math:end -->
 
 <!-- benchmark:scenario-summary:start -->
 ## Scenario overview
 
-The original bidirectional ten-station corridor runs 27,800, 27,802 or 27,804 successive services per direction. Each actual train can change both its acceleration and braking switch times on each section. The original constructive method selects safe headways and three-phase speed trajectories. Integer phase times, motion and distance equations, ordering and fixed/moving block safety are checked. Common section running times allow an exact search for the most restrictive overlapping train for each follower. Submissions accept ordinary numeric arrays and shape-tagged compressed little-endian float64 arrays.
+Large instance H001 has 315 train runs and 17 sections. Use the running times for each train and section in `runtime`. Choose the acceleration and braking transitions in integer seconds and enforce speed continuity, headways and both fixed- and moving-block safety rules.
 
 A rail operator coordinates ordinary and through trains on commuter-rail and metro services that share parts of their infrastructure. It chooses departure sequencing, timing, and speed profiles while respecting prescribed section running times, speed limits, and acceleration and braking capabilities. Shared sections require safe separation, with additional braking-based checks where operations overlap under the relevant signaling conditions. The objective is to minimize the sum of the times at which all trains reach their destinations.
 <!-- benchmark:scenario-summary:end -->
@@ -64,15 +62,15 @@ Sources: [DOI / publication](https://doi.org/10.1016/j.trc.2023.104278) · [Cros
 | --- | --- |
 | [paper.pdf](paper.pdf) | Source paper |
 | [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
-| [generator.py](generator.py) | Single-file instance generation, solving and feasibility validation |
-| [data_instances](data_instances/README.en.md) | Three small, four medium and three large instances with corresponding results |
+| [generator.py](generator.py) | Instance generator |
+| [data_instances](data_instances/) | Input data by tier and case ID |
 | [problem_description/with_symbols](problem_description/with_symbols) | Symbolic descriptions in Chinese and English |
 | [problem_description/without_symbols](problem_description/without_symbols) | Plain-language descriptions in Chinese and English |
 | [solver_code](solver_code) | Solvers and feasibility checking |
 
-`generator.py` contains the instance construction, solver and feasibility validation code together with the required base data, and runs as a standalone file. Run `python generator.py --help` for scale, seed and output options. Install the third-party libraries used by the problem and configure a license for models using Gurobi.
+From this problem directory in the repository, run `python generator.py --help` to see the generation options. Published inputs are under `data_instances/` by tier and case ID. Use `solver_code/check_feasibility.py` to check a solution.
 
 
 <!-- benchmark:standard-submission:start -->
-Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
+Use the case-specific template under `solutions/<tier>/<case>/` when available. Otherwise, use [solution_template.json](solution_template.json) in the problem directory. Fill in the decisions. If the template includes `instance_sha256`, use the SHA-256 of the selected instance file. Remove the top-level `template` marker before submission.
 <!-- benchmark:standard-submission:end -->

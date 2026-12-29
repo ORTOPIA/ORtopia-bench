@@ -7,8 +7,14 @@
   "instructions": {
     "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
     "native_decisions": {
-      "en": "Fill the native fields for the complete solution. Empty arrays or objects denote structures sized from the selected input.",
-      "zh": "填写本题的完整决策。数组或对象的长度、实体编号等取自当前实例。"
+      "charge_fields": "trip, node, energy_before, energy_after",
+      "en": "Key plans by every vehicle ID. Order trips and events chronologically. Number trips from 0 for each vehicle and use the same numbers in the events. Keep full objective precision. Each event uses [start,end) periods. With charging_grid_encoding, include charging_period_bits per trip by packing the path-node by period binary matrix along periods, least-significant bit first, then Base64.",
+      "event_fields": "kind, start, end",
+      "plan_fields": "vehicle, unused, trips, events",
+      "travel_fields": "trip, from, to, loaded, energy_before, energy_after",
+      "trip_fields": "trip, job, path, departure_period, arrival_period",
+      "wait_fields": "node",
+      "zh": "plans 以全部车辆编号为键。按时间顺序列明行程和事件。每辆车的行程从 0 编号，事件使用相同的行程编号。目标值保留完整精度。事件采用左闭右开时段。存在 charging_grid_encoding 时，逐行程将路径节点与时段的充电矩阵沿时段按低位优先打包，再做 Base64 编码，填入 charging_period_bits。"
     },
     "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
   },

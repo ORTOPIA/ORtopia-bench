@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import base64
 import sys, os, json, math, time
 
 SCHEMA_VERSION = "benchmark.template.v1"
@@ -676,7 +677,7 @@ def build_output(I, sol, obj):
         chg_by_leg = {c["after_leg"]: c for c in sr["det_chg"]}
         for i, L in enumerate(lg):
             dl = sr["det_legs"][i]
-            k = i + 1
+            k = i
             trips.append(dict(trip=k, path=list(dl["path"]), job=L, departure_period=dl["dep"],
                               arrival_period=dl["arr"], loaded=bool(L is not None),
                               energy_departure=dl["E_dep"], energy_arrival=dl["E_arr"]))
@@ -706,9 +707,25 @@ def build_output(I, sol, obj):
                     cur = c["f"]
                 if nxt > cur:
                     events.append(dict(kind="wait", start=cur, end=nxt, node=node))
+        if I.raw.get("charging_grid_encoding"):
+            width = (I.Hg + 7) // 8
+            grids = [bytearray(len(trip["path"]) * width) for trip in trips]
+            for event in events:
+                if event["kind"] != "charge":
+                    continue
+                j = event["trip"]
+                # A charging block after this leg is located at its last node.
+                path = trips[j]["path"]
+                if path[-1] != event["node"] or not 0 <= event["start"] < event["end"] <= I.Hg:
+                    raise ValueError("Charging interval is outside the trip or horizon")
+                offset = (len(path) - 1) * width
+                for period in range(event["start"], event["end"]):
+                    grids[j][offset + period // 8] |= 1 << (period % 8)
+            for trip, grid in zip(trips, grids):
+                trip["charging_period_bits"] = base64.b64encode(grid).decode("ascii")
         plans[v["id"]] = dict(vehicle=v["id"], unused=False, trips=trips, events=events)
     return dict(schema_version=SCHEMA_VERSION, problem_id=PROBLEM_ID, instance_sha256=INSTANCE_SHA,
-                decisions=dict(plans=plans, objective=round(obj, 6)))
+                decisions=dict(plans=plans, objective=obj))
 
 
 # ----------------------------------------------------------------------------- main

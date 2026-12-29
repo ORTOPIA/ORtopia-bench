@@ -103,7 +103,9 @@ def _traffic_policy(module, data, candidate):
     scenarios = candidate['scenarios']
     if len(scenarios) != len(data['experimental_scenarios']):
         raise CandidateMismatch('P0364 requires every input scenario')
+    from fractions import Fraction
     total_episodes = 0
+    total_queue = Fraction(0)
     comparisons = ['objective_average_queue_per_agent', 'sampled_queue_sum', 'objective_denominator', 'generated_vehicles', 'completed_vehicles', 'remaining_on_network', 'remaining_at_origins', 'maximum_external_queue', 'spillback_attempts', 'network_wait_vehicle_seconds', 'external_wait_vehicle_seconds', 'all_demand_accumulated_wait_seconds_per_generated_vehicle', 'mean_wait_completed_vehicles_seconds', 'mean_travel_completed_vehicles_seconds', 'demand_sha256', 'control_steps', 'queue_trace_by_agent', 'action_trace']
     for index, (case, saved) in enumerate(zip(data['experimental_scenarios'], scenarios)):
         if saved['name'] != case['name']:
@@ -151,11 +153,18 @@ def _traffic_policy(module, data, candidate):
             for key in comparisons:
                 _equal(ep[key], actual[key], 'episode/' + key, mismatch=CandidateMismatch)
             reproduced.append(actual)
+            # Sum physical queue counts before rounding the average.
+            total_queue += Fraction(int(actual['sampled_queue_sum']), int(actual['objective_denominator']))
             total_episodes += 1
         summary = module.summarize(reproduced)
         for key in ('objective', 'episode_objectives', 'sample_standard_deviation'):
             _equal(saved[key], summary[key], 'scenario/' + key, mismatch=CandidateMismatch)
-    return {'passed': True, 'objective_recomputed': summary['objective'] if len(scenarios) == 1 else None,
+    objective = float(total_queue / total_episodes)
+    for field in ('objective', 'objective_value'):
+        if field in candidate and (type(candidate[field]) not in (float, int)
+                or not math.isclose(candidate[field], objective, rel_tol=1e-12, abs_tol=1e-8)):
+            raise CandidateMismatch('Declared objective differs from policy replay')
+    return {'passed': True, 'objective_recomputed': objective,
             'scenarios_checked': len(scenarios), 'evaluation_episodes_checked': total_episodes, 'scope': 'Supplied policy, every recorded evaluation action, simulated state and flow domains, and empirical objective.'}
 
 def check_special(context):
@@ -214,7 +223,13 @@ def check(pid, instance, solution, scratch):
     except ImportError:
         gp = None
     flow_report = None
-    if all((v.get('policy_layout', {}).get('encoding') == 'reachable_region_actions_v1' for v in data['experimental_scenarios'])):
+    if 'policy_format' in candidate:
+        import observation_policy
+        try:
+            flow_report = observation_policy.check(load_module(solver), data, candidate)
+        except (KeyError, TypeError, ValueError, ArithmeticError, IndexError) as exc:
+            flow_report = dict(passed=False, violation=str(exc))
+    elif all((v.get('policy_layout', {}).get('encoding') == 'reachable_region_actions_v1' for v in data['experimental_scenarios'])):
         signals = load_module(solver.with_name('signal_policy_grid.py'), 'signal_policy_grid')
         flow_report = signals.check_submission(load_module(solver), sys.modules[__name__], data, candidate)
     timetable = candidate.get('decisions', candidate)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0408",
+  "instance_sha256": "34f1d5a47ffefbe60af934724da593df3af009c987bee029c023532e7f5f7ace",
+  "template": true,
+  "decisions": {
+    "decision_values": {},
+    "schedule": [
+      {
+        "drone": null,
+        "origin": null,
+        "destination": null,
+        "task_id": null,
+        "start_loading": null
+      }
+    ]
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Give every empty[i,j] count for i != j and a flight schedule. Drone IDs start at 0. Use each labelled task ID once and null for empty flights. Times are seconds. Optional departure, arrival, service_end and distance_km are checked. You may omit decision_values if the schedule is complete. With counts alone the checker attempts a reconstruction and may return undetermined.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。填写每个 i 不等于 j 的 empty[i,j] 次数及飞行计划。无人机编号从 0 开始，每个任务编号用一次，空飞写 null。时间以秒计，可附 departure、arrival、service_end 和 distance_km 供核验。计划完整时可省略 decision_values。只提交次数时检查器会尝试还原计划，无法还原则未判定。"
+  }
+}

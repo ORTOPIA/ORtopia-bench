@@ -1,4 +1,8 @@
-# Single-vehicle-type ADP fleet-management policy
+# Fleet dispatch and repositioning
+
+The small and medium instances use the multi-period model below. The large instance uses the single-period model in the last section.
+
+## Small and medium instances with one vehicle type
 
 ## Scenario and model scope
 
@@ -40,7 +44,7 @@ The selected model is the complete sequence of supplied-policy stage problems (1
 
 Empty repositioning has unlimited load availability: `D_{ij0t}` and its observed counterpart `d_{ij0t}` are positive infinity for every origin, destination, and period. This does not create unlimited vehicles; vehicle balances still restrict dispatches.
 
-An incompatible loaded mode is represented by positive-infinity `c_{ijlt}` coefficients for that entire mode across all origins, destinations, and periods. Empty-mode costs remain finite. This convention is not permission to invent lane-specific incompatibility restrictions, substitute large finite penalties, remove variables, or add zero-dispatch constraints. Infinite objective coefficients require an explicitly justified extended-cost interpretation; evaluation of zero dispatch against an infinite coefficient is not otherwise specified. Gurobi cannot directly accept these infinite objective coefficients. Instances with all dispatch costs finite avoid this unresolved arithmetic issue while retaining every model constraint.
+An incompatible loaded mode is represented by positive-infinity `c_{ijlt}` coefficients for that entire mode across all origins, destinations, and periods. Empty-mode costs remain finite. This convention is not permission to invent lane-specific incompatibility restrictions, substitute large finite penalties, remove variables, or add zero-dispatch constraints. Infinite objective coefficients require an explicitly justified extended-cost interpretation; evaluation of zero dispatch against an infinite coefficient is not otherwise specified. Instances with all dispatch costs finite avoid this unresolved arithmetic issue while retaining every model constraint.
 
 The stochastic assumption is that, conditional on `r_t`, the current random load vector `D_t` is independent of past load vectors. Neither within-period independence nor a particular probability distribution is imposed. A realized trajectory alone does not specify a probability law.
 
@@ -55,7 +59,7 @@ The stochastic assumption is that, conditional on `r_t`, the current random load
 
 A complete horizon instance must supply continuation coefficients for every stage, including the final stage. No terminal numerical values or terminal construction law are prescribed. Missing terminal coefficients make the instance incomplete; they must not be replaced with zero by default. When `R` is zero, all slope vectors are empty and each component has only the zero-count argument, with value zero.
 
-Dispatch costs are assumed to have already received the small random perturbations used to obtain unique physical decisions. No perturbation magnitude or distribution is prescribed. The stage solver must not modify supplied costs or introduce a secondary objective. A deterministic policy-map claim requires a unique optimal dispatch and next-state pair. Ties only among segment variables with equal slopes do not invalidate that physical uniqueness; unresolved ties among physical decisions must be reported.
+Use the supplied dispatch costs, including any existing perturbations. Compare decisions only on the specified objective. Equal slopes can yield several segment assignments for the same dispatch. If distinct physical dispatches tie, the trajectory depends on the chosen minimum-cost action.
 
 ## Decision variables
 
@@ -136,3 +140,24 @@ Expansion (6) therefore adds actual dispatch costs over every period along the r
 Expected total cost is the conditional expectation of `F_1^\pi` over random load trajectories given `r_1`. Numerical evaluation requires a separately specified load law. Actual cumulative cost need not be separable, and the supplied `\tilde V^\pi_t` is not required to equal expected actual cumulative cost. The zero boundary for `F_{T+1}^\pi` imposes no zero boundary on `\tilde V^\pi_{T+1}`.
 
 With finite dispatch costs and complete finite continuation data, every stage is an integer linear min-cost-flow formulation directly representable by linear constraints and an integer linear objective. This representability does not resolve the incompatible-mode infinite-cost convention or supply missing terminal data.
+
+In the medium instance, the two local loaded destinations are the previous and next location on the ring, in that order. Other loaded arcs use the remote limit. A stationary empty vehicle incurs the idle cost. Other empty arcs and remote loaded arcs use the remote cost rule, with zero-based origin, destination and period indices. The two modes are numbered zero for empty and one for loaded. The first marginal cost is the intercept, and each successive unit adds the increment.
+
+## Large instance with two vehicle types
+
+The large instance covers one dispatch period. Each vehicle type has its own initial supply at each origin. Assign each vehicle once to an empty move or a loaded move. The two types share the available load on each origin, destination and cargo class. A loaded movement consumes one unit of that load. Empty movements have no load limit.
+
+Let $v$ index the vehicle type, $i,j$ the origin and destination, $\ell=0$ an empty move, $\ell>0$ a cargo class and $q$ a cost segment. Write $S$ for supply, $D$ for loads, $c$ for movement costs, $w$ for widths and $a$ for marginal costs. The variables $x,r,z$ denote dispatch, stock and segment flow.
+
+$$
+\begin{aligned}
+\min\quad &\sum_{v,i,j,\ell}c_{vij\ell}x_{vij\ell}
+             +\sum_{v,j,q}a_{vjq}z_{vjq}\\
+&\sum_{j,\ell}x_{vij\ell}=S_{vi},\quad
+  \sum_v x_{vij\ell}\le D_{ij\ell}\quad(\ell>0),\\
+&r_{vj}=\sum_{i,\ell}x_{vij\ell}=\sum_q z_{vjq},\quad
+ 0\le z_{vjq}\le w_{vq},\quad x_{vij\ell}\in\mathbb Z_{\ge 0}.
+\end{aligned}
+$$
+
+Minimize dispatch cost plus the continuation cost of the resulting vehicle stocks. For each vehicle type and destination, the arriving stock equals the total flow on its cost segments. Fill segments in order of increasing marginal cost up to their widths. Report dispatch by type, stocks and segment flows.

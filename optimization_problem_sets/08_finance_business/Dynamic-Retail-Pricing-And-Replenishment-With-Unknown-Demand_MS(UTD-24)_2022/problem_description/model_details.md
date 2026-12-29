@@ -1,15 +1,23 @@
-# Pricing and replenishment through the last selling period
+# Joint pricing and replenishment
 
-A retailer starts with an observed inventory balance, which may include backorders. Its objective is to maximize expected profit averaged across the given number of selling periods. The finite optimum in each environment is an offline benchmark; the retailer learning an unknown environment need not know the constants that achieve it.
+## Decisions and inventory
 
-**Decision timing** allows the posted price variable and replenishment target to depend on observed opening stock and previous prices, targets and demands. Each decision precedes the new demand shock. **Price interval** allows every price from zero through one. **Order feasibility** permits the retailer to raise inventory by an immediate delivery or leave it unchanged. It cannot discard stock. **Realized demand** starts from mean demand at price one, increases by the demand slope for each unit of price reduction, and adds an independent uniform shock centered on zero. Each environment supplies the mean, slope and noise half-width for evaluating profits. The retailer observes demand after the order arrives.
+Given initial net inventory $x_1$, choose $p_t\in[0,1]$ and $y_t\ge x_t$ from past prices, targets and realized demands. The order $y_t-x_t$ arrives before demand $d_t=D_0(p_t)+\beta_t$. Carry forward $x_{t+1}=y_t-d_t$, including negative balances.
 
-**Inventory balance** carries stock after delivery less all realized demand into the next period. A negative balance carries customer backorders. **Period profit** credits the posted price on all realized demand. The retailer pays a fixed charge for every positive replenishment and a unit purchase cost on the amount received. Closing cost includes a base charge plus a constant rate on the absolute closing balance. This payment applies in the last period as well. There is no separate terminal salvage payment. **Pre-demand offset** measures the amount by which the selected target exceeds current mean demand, before the new demand is seen.
+## Profit
 
-Every input parameter is exact. Each input gives the horizon, the observed starting balance, the demand at the highest price, its slope, the noise half-width and the four cost amounts. Mean demand is strictly decreasing and realized demand stays positive. The noise has a bounded probability density, and the closing cost is convex with a bounded slope. For the paper’s regression condition, the two observed price features are one and the difference between one and price. A radius-eight coefficient bound, regularity constant four and identity-regularized regression satisfy the confidence requirement. The prior threshold interval extends from one third to one half of highest-price mean demand; the target interval runs from seven eighths to nine eighths of that demand. The input supplies initial inventory. The original learning procedure leaves its initial empirical distribution unresolved.
+Maximize the finite-horizon average
 
-Averaging profit over the given horizon retains the initial inventory and final purchase adjustments.
+$$
+\frac{1}{T}\sum_{t=1}^T\mathbb E\left[p_td_t-c(y_t-x_t)-k\mathbf1\{y_t>x_t\}-h(x_{t+1})\right].
+$$
 
-For comparison, a fixed policy uses only the current stock and earlier observed demand. It posts price one. Its first target is one unit. Each later target is the previous period’s realized demand, and it buys only the amount by which the target exceeds current stock. The retailer can implement the rule without access to the demand curve or noise width.
+There is no salvage value. In the small and medium instances the evaluation environment uses $D_0(p)=u+b(1-p)$, $\beta_t\sim U[-w,w]$ and $h(x)=h_0+\ell|x|$. In the large instance the mean is $a-bp-ep^2$. Its cycle length $L$ and the two targets $z_0,z_1$ must satisfy $\min(z_0,z_1)>x_1$ and $|z_0-z_1|<L\underline d$, where $\underline d$ is the public lower demand bound. Targets, prices and the threshold are given in units of $1/1024$.
 
-The published Algorithm 1 uses retained past demands to form a probability distribution of residuals at the start of an epoch. Its first epoch has zero observations to normalize. The source also requests a pricing equality below the reorder threshold where its continuation recursion vanishes; that equality can fail. The first action and regret of the printed learning procedure remain undefined.
+## Decisions and evaluation by instance
+
+The small and medium instances use linear mean demand, independent uniform shocks and a closing cost equal to a base fee plus a charge on absolute net inventory. The policy specifies a single price, a regular inventory target and a final-period target. Use the regular target until the last period, then use the final target. Each target must cover every possible opening inventory. An order of zero incurs no fixed fee. The evaluator averages expected profits over the entire horizon, integrating over the uniform shocks. At price $p$, mean demand is $m=u+b(1-p)$, shocks are uniform on $[-w,w]$ and closing cost is $h_0+\ell |x_{t+1}|$. The regular target $s$ and the final target $z$ must satisfy $s\ge x_1$ and $z\ge s-m+w$.
+
+The large instance uses a quadratic demand curve and mixture noise. Choose a cycle length of one to eight periods, two inventory targets, a price schedule for each state and a demand threshold. Start in state zero and replenish only at cycle starts. The last demand in each cycle determines the next state, which is one exactly when demand exceeds the threshold. The final cycle ends at the horizon. The score is the certified lower bound on expected average profit.
+
+For the empirical instance, specify prices and targets by period. After the first period, actions may also depend on which interval contains the previous demand. A demand at a cutoff belongs to the interval on its right.

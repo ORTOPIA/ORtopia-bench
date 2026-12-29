@@ -39,8 +39,10 @@ def check_release():
     delivery = read(EVIDENCE / "explicit_delivery.json")
     manifest = read(DATA / "instances_manifest.json")
     official = read(EVIDENCE / "instances_manifest.json")
-    check(sha(ROOT / "mathematical_model.tex") == delivery["source_model_sha256"] ==
-          manifest["model_sha256"] == official["source_model_sha256"], "Model fingerprint differs")
+    check(sha(ROOT / "mathematical_model.tex") == manifest["model_sha256"],
+          "Public model fingerprint differs")
+    check(delivery["source_model_sha256"] == manifest["source_model_sha256"] ==
+          official["source_model_sha256"], "Source model fingerprint differs")
     for filename, expected in delivery["files"].items():
         if filename.endswith(".py"):
             path = ENGINE / filename

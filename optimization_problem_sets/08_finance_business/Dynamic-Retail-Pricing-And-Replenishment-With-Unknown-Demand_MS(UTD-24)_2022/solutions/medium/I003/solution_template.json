@@ -1,0 +1,17 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0465",
+  "instance_sha256": "d140fd4806b935e48585309b6e483263f340ee08bfda5fbdc8b00519bf56bd4f",
+  "template": true,
+  "instructions": {
+    "en": "Fill in the common price, the replenishment target for periods 1 through T-1 and the target for period T. Use integers or exact rational strings such as \"a/b\" with integer numerator and positive denominator. Use the instance units. Keep this instance's SHA-256. Remove template and instructions when submitting. Price must lie in [0,1]. Require ordinary_target >= x1 and terminal_target >= ordinary_target - (u + b*(1-price)) + w. Any feasible triple is evaluated.",
+    "zh": "依次填写各期统一售价、第 1 至 T-1 期的补货目标和第 T 期的补货目标。采用实例原始单位。可填整数或精确分数字符串 \"a/b\"，其中分子为整数，分母为正整数。保留该实例的 SHA-256。提交前删除 template 和 instructions。 售价须在 [0,1] 内，常规目标不低于 x1，末期目标不低于常规目标减去 u + b*(1-price) 再加 w。可提交任一可行参数组合。"
+  },
+  "decisions": {
+    "policy": {
+      "price": null,
+      "ordinary_target": null,
+      "terminal_target": null
+    }
+  }
+}

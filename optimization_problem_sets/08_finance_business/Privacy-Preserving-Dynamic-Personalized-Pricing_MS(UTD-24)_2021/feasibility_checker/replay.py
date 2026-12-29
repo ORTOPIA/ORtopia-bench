@@ -257,6 +257,15 @@ def _format(pid, report):
     for key in ('verified_objective_interval',):
         if key in report:
             output[key] = report[key]
+    # The registered objective is this certificate endpoint. It does not
+    # certify global optimality or a realized payoff on any one trajectory.
+    if output.get("objective_kind") == "lower_bound":
+        output["certificate_kind"] = output["objective_kind"]
+        output["objective_kind"] = "certified_revenue_lower_endpoint"
+        output["objective_verified"] = True
+        # This interval encloses the revenue of the pricing rule, whereas
+        # the submitted decision is scored by the guaranteed lower endpoint.
+        output["policy_revenue_interval"] = output.pop("verified_objective_interval")
     return output
 
 

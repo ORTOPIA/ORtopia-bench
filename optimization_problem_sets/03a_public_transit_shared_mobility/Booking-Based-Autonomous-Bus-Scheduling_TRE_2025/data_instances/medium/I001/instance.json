@@ -96,10 +96,10 @@
   "optimization_model_parameters": {
     "objectives": [
       "fobj1: Minimize total passenger waiting time (min)",
-      "fobj2: Minimize schedule deviation (headway deviation) (min)",
-      "fobj3: Minimize fleet size (number of vehicles)"
+      "fobj2: Minimize total absolute deviation from the nominal headway (min)",
+      "fobj3: Number of selected vehicle connections (maximize)"
     ],
-    "combined_objective_formula": "fobj = w1*fobj1 + w2*fobj2 + w3*fobj3",
+    "combined_objective_formula": "minimize w1*fobj1/N1 + w2*fobj2/N2 - w3*fobj3/N3, where [N1, N2, N3] = completed_operating_data.objective_normalization",
     "objective_weights": {
       "w1": 0.5,
       "w2": 0.3,

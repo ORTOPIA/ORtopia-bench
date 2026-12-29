@@ -1,0 +1,21 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "template": true,
+  "problem_id": "P0154",
+  "instance_sha256": "0c0b40f97fbea29f5818c4c84edec8e9af3d23a4bf6392af5c50cd96a88cc6c0",
+  "decisions": {
+    "decision_values": {
+      "encoding": "three_phase_train_calendar_v1",
+      "origin_departure": [],
+      "through": [],
+      "acceleration_seconds": [],
+      "braking_seconds": [],
+      "station_speed": []
+    },
+    "objective_value": null
+  },
+  "instructions": {
+    "en": "Fill in decisions for this instance and remove the top-level template marker. Group N trains by direction in input order. With J sections, supply N departure times and through flags (1 through, 0 common), N by J acceleration and braking durations, and N by J+1 station speeds. The checker derives cruise speeds, accelerations and decelerations unless supplied as cruise_speed, acceleration and deceleration arrays of shape [N,J].",
+    "zh": "根据本实例填写 decisions，提交前删除顶层 template 标记。按输入中的方向顺序分组填写 N 列车。若有 J 个区段，则始发时刻与贯通标记各填 N 项（贯通为 1，普通为 0），加速和制动时长均填 N 行 J 列，到站速度填 N 行 J+1 列。可选的 cruise_speed、acceleration 和 deceleration 各填 N 行 J 列，省略时由检查器根据运动等式还原。"
+  }
+}

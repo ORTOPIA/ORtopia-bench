@@ -19,9 +19,7 @@
 
 [查看中文 LaTeX 源文件](mathematical_model_CN.tex)
 
-![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
-
-![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
+![数学模型，第 1 页，共 1 页](assets/mathematical_model_zh/page-01.svg)
 
 <!-- benchmark:compiled-math:end -->
 
@@ -56,23 +54,20 @@ Hasani Goodarzi, Asefeh; Jabbarzadeh, Armin; Fahimnia, Behnam; Paquet, Marc. (20
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 小、中、大三档及实证数据，分别存放在 small、medium、large 和 real 目录 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在题目目录内运行 `python generator.py --help` 查看实例生成参数。求解程序位于 `solver_code/`，可行性检查入口是 [check_feasibility.py](solver_code/check_feasibility.py)。
 
 
 ### 大实例的联运走廊
 
 三个大实例分别有 709、710 和 711 个货运站。每个中间站发出一张运往终点站的订单。公路与铁路在相邻站之间交替，另有可跨过一站的公路。事故发生前确定的弧上车队供正常和中断两种情景共用。两种情景合计有 1,002,528、1,005,362 和 1,008,200 个可以实际改变的订单运输量，计数只包括该订单可达的下游弧。
 
-求解器保留逐单残余运力最短路，并比较在同一车队上保留或放弃已找到路线的费用。返回的目标是可行上界。每单位货物的最低沿线运输费与缺货费给出独立下界。
-
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+在仓库根目录用 [prepare.py](../../../prepare.py) 选择题号、规模和实例号。使用它输出的 `solution_template.json`。优先使用实例目录或 `solutions/<规模>/<实例号>/` 中的专用模板，其次使用[题目根模板](solution_template.json)。按模板填写决策，保留对应实例的哈希值。若模板带有 `template` 标记，请在提交前移除。
 <!-- benchmark:standard-submission:end -->

@@ -1,0 +1,40 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0498",
+  "instance_sha256": "c4b49f1a825b50bd8269e6ecd017d430bc5552c4498a5ebd4920437b3d88787e",
+  "template": true,
+  "instructions": {
+    "en": "Fill actions with the T prices of the first replication in time order. Include the T0 seeded exploration offers and the subsequent adaptive offers. Use the SHA-256 of the actual instance.json bytes. Remove template and instructions when submitting.",
+    "zh": "按时间顺序在 actions 中填写第一条重复样本的 T 个报价，包含种子决定的前 T0 个探索报价以及后续自适应报价。 instance_sha256 填实际 instance.json 字节的 SHA-256。提交前删除 template 和 instructions。"
+  },
+  "decisions": {
+    "actions_replication_id": 1,
+    "price_selection": "largest element of the computed capped-score argmax",
+    "actions": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

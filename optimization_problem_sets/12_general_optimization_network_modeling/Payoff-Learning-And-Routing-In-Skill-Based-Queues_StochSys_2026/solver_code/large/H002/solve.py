@@ -1,13 +1,14 @@
-"""Independent original-objective refinements. Never derive a bound from a simulation mean."""
-import sys, os, math, time, json, hashlib, importlib
+"""Emit the public paired-routing policy for P0468 H002."""
+import argparse
+import json
 from pathlib import Path
-from fractions import Fraction as F
+from branch468 import paired_policy
 
-def endpoints(x):
-    if isinstance(x,F):
-        return math.nextafter(float(x),-math.inf), math.nextafter(float(x), math.inf)
-    raise TypeError
 
-def store(name,ref):
-    Path(name).write_text(json.dumps(ref,sort_keys=True,separators=(',',':')))
-
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--instance", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    policy = paired_policy(json.loads(args.instance.read_bytes()))
+    args.output.write_text(json.dumps({"decisions": policy}) + "\n", encoding="utf8")

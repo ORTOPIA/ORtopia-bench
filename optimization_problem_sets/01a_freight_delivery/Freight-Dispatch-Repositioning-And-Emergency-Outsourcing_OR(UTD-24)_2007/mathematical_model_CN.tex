@@ -5,7 +5,8 @@
 \usepackage[UTF8]{ctex}
 \begin{document}
 
-\section*{单车辆类型的ADP车队管理政策}
+\section*{小档和中档的单车型调度}
+小档和中档采用下述多期模型。大档采用末节的单期模型。
 
 对于每一个时间段$t\in\mathcal T$，在当前的状态$r_t$、观测到的负载情况$d_t$，以及提供的策略$\pi$下，求解相应的问题。
 \begin{equation}
@@ -51,24 +52,24 @@ d&=\{d_{ijlt}:i,j\in\mathcal I,\ l\in\mathcal L,\ t\in\mathcal T\}
   =\{d_t:t\in\mathcal T\}.
 \end{aligned}
 \]
-空置的重新定位动作在负载可用性的方面是没有限制的：
+空车调拨不受货量限制。
 \[
 D_{ij0t}=\infty
 \qquad\text{for all }i,j\in\mathcal I,\ t\in\mathcal T.
 \]
-如果仅使用该车辆类型来运输负载类型$l$，则无法实现该运输任务。因此，本文通过以下方式对此进行了处理：
+若车型与货类 $l$ 不兼容，该货类在所有线路和时段均采用下列成本。
 \[
 c_{ijlt}=\infty
 \qquad\text{for all }i,j\in\mathcal I,\ t\in\mathcal T
 \quad\text{for that load type }l.
 \]
-论文中提到，通常情况下，$c_{ijlt}<0$代表$l\in\mathcal L\setminus\{0\}$；但这并不是一种普遍适用的输入限制。
+载货成本 $c_{ijlt}$ 可以为负，具体取值以输入为准。
 
-在任何两个地点之间旅行都需要一个时间周期。关于未来负载的信息是未知的。在当前周期中未涵盖的负载将由紧急分包商来处理，然后立即离开系统。该模型采用成本最小化方法来实现预期利润的最大化，这一方法适用于有限的时间范围。第1节中提出的随机假设是：给定$r_t$，$D_t$与$\{D_{t'}:t'=1,\ldots,t-1\}$是独立的。论文还假设$c_t$会受到微小的随机扰动，从而得到一个最优解，并且决策和转换函数被正确定义；不过，论文并未具体说明扰动的大小或分布情况。
+每次移动耗时一期。当前决策不能使用未来实际货量。当期未承运的货物交由应急分包商处理，下一期不再计入。给定 $r_t$ 时，$D_t$ 与之前各期的货量条件独立。调度成本取输入值，包括其中已有的扰动。
 
-\section*{请提供后续的函数及其嵌入方式。}
+\section*{延续价值与分段表示}
 
-政策$\pi$是固定不变的，并未在(11)中经过优化处理。其后续近似解是可以分离的。对于单一车辆类型而言，第7页中所述的(9)的特化情况，是可以实现的。
+式 (11) 使用给定的延续价值。对单车型车队，延续价值可按地点分解。
 \begin{equation}
 \tilde V^\pi_t(r_t)=\sum_{i\in\mathcal I}\tilde V^\pi_{it}(r_{it}).
 \tag{9, single type}
@@ -77,7 +78,7 @@ c_{ijlt}=\infty
 \[
 \{0,1,\ldots,R\}.
 \]
-所选的表示方式采用了纸张的标准化处理和坡度差异处理：
+各地点在零库存时的延续价值为零，相邻整数点的函数值之差给出单位段斜率。
 \[
 \tilde V^\pi_{it}(0)=0,\qquad
 \tilde v^\pi_{it}(q)=\tilde V^\pi_{it}(q)-\tilde V^\pi_{it}(q-1),
@@ -89,22 +90,11 @@ c_{ijlt}=\infty
 \leq\cdots\leq\tilde v^\pi_{j,t+1}(R),
 \qquad j\in\mathcal I.
 \]
-如第8页所述，在(11)--(17)的最优解中，
-\[
-\sum_{q=1}^{R}\tilde v^\pi_{j,t+1}(q)z_{j,t+1}(q)
-=\sum_{q=1}^{r_{j,t+1}}\tilde v^\pi_{j,t+1}(q)
-=\tilde V^\pi_{j,t+1}(r_{j,t+1}),
-\qquad j\in\mathcal I.
-\]
-因此，(11)中的第二项的计算结果为：
-\[
-\sum_{j\in\mathcal I}\tilde V^\pi_{j,t+1}(r_{j,t+1}).
-\]
-这些就是来源中的最优解恒等式，它们解释了嵌入过程。对于$z$来说，并没有额外的排序约束。约束条件（13）和（14）则分别保留下来，就像在选定的打印版本中那样。
+各期均使用实例给定的延续斜率，包括最后一个调度期。实际累计费用只计调度成本。
 
-\section*{继承的可行集合与策略定义}
+\section*{可行集与决策规则}
 
-用于定义策略的可行集合，包括调度决策以及它们所产生的下一期状态。将定义行（1）至（4）替换为$|\mathcal K|=1$，并去掉类型上标后，即可得到完整的结果。
+当期调度量和下一期库存共同构成以下可行集。
 \begin{equation}
 \mathcal Y(r_t,d_t)=
 \left\{(x_t,r_{t+1}):
@@ -121,7 +111,7 @@ c_{ijlt}=\infty
 \right\}.
 \tag{1--4, single type}
 \end{equation}
-这些就是那些已经体现在(12)、(13)、(15)和(17)中的物理约束条件，而不是需要额外解决的新的公式。
+以上条件对应式 (12)、(13)、(15) 和 (17) 的车辆平衡、货量和取值范围约束。
 
 马尔可夫确定性策略的决策函数为$X_t^\pi(\cdot,\cdot)$，它将$(r_t,d_t)$映射到$x_t$；而转移函数则为$R_{t+1}^\pi(\cdot,\cdot)$，它将$(r_t,d_t)$映射到$r_{t+1}$，对于$t\in\mathcal T$则如此。对于所提供的近似值，其定义方程为：
 \begin{equation}
@@ -130,11 +120,10 @@ c_{ijlt}=\infty
 \left\{c_t\cdot x_t+\tilde V^\pi_{t+1}(r_{t+1})\right\}.
 \tag{10}
 \end{equation}
-方程(11)以及(12)--(17)都是该论文中明确表述的相同政策定义。精确的最优值函数方程(7)--(8)被(10)中的近似值所替代；这些近似值并不适用于$\pi$。
 
-\section*{在视野范围内进行的操作，以及累积成本}
+\section*{多期状态转移与累计成本}
 
-给定初始状态$r_1$和加载轨迹$d$，该策略生成的状态和决策轨迹满足以下条件：
+给定初始状态 $r_1$ 和货量轨迹 $d$，调度量和车辆状态满足下列关系。
 \begin{equation}
 x_t^{\pi d}=X_t^\pi(r_t^{\pi d},d_t),\qquad
 r_{t+1}^{\pi d}=R_{t+1}^\pi(r_t^{\pi d},d_t),\qquad
@@ -142,7 +131,7 @@ r_1^{\pi d}=r_1,
 \quad t\in\mathcal T.
 \tag{18}
 \end{equation}
-该政策下的实际累计成本是通过递归方式定义的。
+沿实际轨迹累计调度成本。
 \begin{equation}
 \begin{aligned}
 F_t^\pi(r_t,d_t,d_{t+1},\ldots,d_T)
@@ -152,32 +141,26 @@ F_t^\pi(r_t,d_t,d_{t+1},\ldots,d_T)
 \qquad t\in\mathcal T,
 \tag{5}
 \end{equation}
-带有打印出的边界条件的
+终止条件为
 \[
 F_{T+1}^\pi(\cdot)=0.
 \]
-重复应用后，会得到打印出的地平线扩展效果。
-\begin{equation}
+
+中档的两列本地载货数据依次对应环上前一个和后一个地点，其他载货线路适用远程货量上限。空车原地停留按闲置费用计费。其余空车线路和远程载货线路按输入中的远程费用公式计费，起点、终点、时段均从零编号，空车方式编号为零，载货方式编号为一。首个单位的边际成本等于截距，随后每个单位增加给定增量。
+
+\section*{大档的双车型调度}
+大档只有一个调度期。每种车型在各起点有独立的初始供给。每辆车必须且只能执行一次空车或载货移动。两种车型共享每条起讫线路上各货类的可用货量，每次载货移动占用一个单位，空车移动不受货量限制。
+
+令 $v$ 表示车型，$i,j$ 表示起点和终点，$\ell=0$ 表示空车，$\ell>0$ 表示货类，$q$ 表示成本段。$S,D,c,w,a$ 依次表示供给、货量、移动成本、段宽和边际成本。决策量 $x,r,z$ 依次表示调度量、到达库存和分段流量。
+\[
 \begin{aligned}
-F_1^\pi(r_1,d_1,\ldots,d_T)
-={}&c_1\cdot X_1^\pi(r_1,d_1)
-+c_2\cdot X_2^\pi\bigl(R_2^\pi(r_1,d_1),d_2\bigr)+\cdots\\
-&+c_T\cdot X_T^\pi\bigl(R_T^\pi(R_{T-1}^\pi(\ldots,d_{T-2}),d_{T-1}),d_T\bigr).
+\min\quad &\sum_{v,i,j,\ell}c_{vij\ell}x_{vij\ell}
+             +\sum_{v,j,q}a_{vjq}z_{vjq}\\
+&\sum_{j,\ell}x_{vij\ell}=S_{vi},\quad
+  \sum_v x_{vij\ell}\le D_{ij\ell}\quad(\ell>0),\\
+&r_{vj}=\sum_{i,\ell}x_{vij\ell}=\sum_q z_{vjq},\quad
+ 0\le z_{vjq}\le w_{vq},\quad x_{vij\ell}\in\mathbb Z_{\ge 0}.
 \end{aligned}
-\tag{6}
-\end{equation}
-相应的预期总成本为
-\[
-\mathbb E\bigl\{F_1^\pi(r_1,D_1,\ldots,D_T)\mid r_1\bigr\}.
 \]
-累积成本$F_t^\pi(\cdot,d_t,\ldots,d_T)$并不具有可分离性。特别是，该论文并未提出这种身份关系。
-\[
-\tilde V_t^\pi(r_t)
-=\mathbb E\bigl\{F_t^\pi(r_t,D_t,\ldots,D_T)\mid r_t\bigr\}
-\]
-对于这种近似策略而言，所显示的等式并不构成操作上的约束条件。
-
-\paragraph{源范围与终端遗漏。}
-上述表述采用了所提供的原始论文，即第4页至第8页的内容，其中包括第6页的文字以及第5页、第7页和第8页的图片。该论文将近似函数描述为$\{\tilde V_t^\pi(\cdot):t\in\mathcal T\}$，但(10)--(11)部分则使用了$t+1$的后续内容，而$T+1$则包含在$t=T$中。所提供的论文并未给出$\tilde V_{T+1}^\pi$或其斜率的终止值。对于$F_{T+1}^\pi$的打印边界条件，仅保留了$F^\pi$的情况；没有添加任何零终止近似或其他修正措施。所引用的基于抽样的构建方法来自Godfrey和Powell (2002a)，但并未提供相关文献，因此此处不予验证；该方法并非所选固定策略表述的一部分。
-
+最小化调度成本与到达库存的延续成本之和。对每种车型和每个终点，到达库存等于其各段流量之和。按边际成本从低到高依次使用各段，每段流量不超过该段宽度。给出分车型的调度量、到达库存和分段流量。
 \end{document}

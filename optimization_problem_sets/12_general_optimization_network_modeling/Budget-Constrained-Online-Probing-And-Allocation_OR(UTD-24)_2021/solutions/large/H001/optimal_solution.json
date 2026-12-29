@@ -3,6 +3,8 @@
     "payload": "npz_base64",
     "benchmark": {
       "type": "optimal",
+      "value": 3847.578143488603,
+      "objective_tolerance_ulps": 2,
       "sense": "min",
       "lower_bound": 3847.5781434886026,
       "upper_bound": 3847.578143488603,

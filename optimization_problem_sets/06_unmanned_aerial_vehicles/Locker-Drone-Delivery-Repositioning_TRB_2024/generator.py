@@ -50,7 +50,7 @@ def _draw(rng, smoke, medium=False):
         loading_seconds=24,
         speed_mps=13,
         distance_unit="published route length in whole metres, rounded up from coordinates",
-        objective_unit="metres of empty flight",
+        objective_unit="kilometres of empty flight",
     ), dict(xy=xy, area=area, tasks=tasks, release=rng.integers(0, 3600, size=len(tasks)), capacity=cap)
 
 

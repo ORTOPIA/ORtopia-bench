@@ -5,12 +5,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PID = 'P0110'
 CASES = {
-    'small': ('I001', 'data_instances/small/I001/instance.json', 'b2357b82a461d3ea5bc986cc18e60f4a5ecd73f238a9547c38622bec4360de83', None),
-    'medium': ('I001', 'data_instances/medium/I001/instance.json', '13d612be6f880836f777333cb25711ffb7f66f46e2a4f632c2ea2d4defd37d4d', None),
-    'large': ('I003', 'data_instances/large/I003/instance.json', '0b8ceea95b0a6790c0b9ecba5c9c4d318cf07b3f75a24e2c9506a6d779df175e', None),
+    'small': ('I001', 'data_instances/small/I001/instance.json', 'f0648057cd7d301ce2b08100cdfbbbe04bceba982309eeec222c9974f7baf625', None),
+    'medium': ('I001', 'data_instances/medium/I001/instance.json', '3a19ea168ce504034197455d8f21c4b9d047696b359a9be33721a4d471536ff2', None),
+    'large': ('I003', 'data_instances/large/I003/instance.json', '745e87d386f1b49fa587b29868bbbe27b344bf9039ebd57ef516f277464f639b', None),
     'real': ('P0110-REAL45-R3', 'data_instances/real/P0110-REAL45-R3/instance.json', '0fa9c4613f6da42ef0e4a298ff27d9331b974fea50abc8173436c26492e74631', None),
 }
-REGISTERED = ('0b8ceea95b0a6790c0b9ecba5c9c4d318cf07b3f75a24e2c9506a6d779df175e', None)
+REGISTERED = ('745e87d386f1b49fa587b29868bbbe27b344bf9039ebd57ef516f277464f639b', None)
 ROUTE = 'cli'
 
 if __name__ == "__main__":

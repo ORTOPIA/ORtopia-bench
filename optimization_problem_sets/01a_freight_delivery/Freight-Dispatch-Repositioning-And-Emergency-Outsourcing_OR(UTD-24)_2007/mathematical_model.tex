@@ -4,7 +4,8 @@
 \allowdisplaybreaks
 \begin{document}
 
-\section*{Single-vehicle-type ADP fleet-management policy}
+\section*{Small and medium instances with one vehicle type}
+The small and medium instances use the multi-period model below. The large instance uses the single-period model in the last section.
 
 For each time period $t\in\mathcal T$, given the current state $r_t$, the observed load realization $d_t$, and the supplied policy $\pi$, solve
 \begin{equation}
@@ -88,18 +89,7 @@ Here $\tilde v^\pi_{it}(q)$ is the slope over the open interval $(q-1,q)$. These
 \leq\cdots\leq\tilde v^\pi_{j,t+1}(R),
 \qquad j\in\mathcal I.
 \]
-As stated on page 8, in an optimal solution of (11)--(17),
-\[
-\sum_{q=1}^{R}\tilde v^\pi_{j,t+1}(q)z_{j,t+1}(q)
-=\sum_{q=1}^{r_{j,t+1}}\tilde v^\pi_{j,t+1}(q)
-=\tilde V^\pi_{j,t+1}(r_{j,t+1}),
-\qquad j\in\mathcal I.
-\]
-Consequently the second term of (11) computes
-\[
-\sum_{j\in\mathcal I}\tilde V^\pi_{j,t+1}(r_{j,t+1}).
-\]
-These are the source's optimal-solution identities explaining the embedding, not additional ordering constraints on $z$. Constraints (13) and (14) are retained separately, as in the selected printed formulation.
+Use the supplied continuation slopes through the final period. Only movement costs enter the realized total.
 
 \section*{Inherited feasible set and policy definition}
 
@@ -129,7 +119,6 @@ A Markovian deterministic policy has decision functions $X_t^\pi(\cdot,\cdot)$ m
 \left\{c_t\cdot x_t+\tilde V^\pi_{t+1}(r_{t+1})\right\}.
 \tag{10}
 \end{equation}
-Equation (11) with (12)--(17) is the paper's explicit embedding of this same policy definition. The exact optimal-value-function equations (7)--(8) are replaced by the supplied approximation in (10); they are not imposed on $\pi$.
 
 \section*{Operation over the horizon and cumulative cost}
 
@@ -151,32 +140,26 @@ F_t^\pi(r_t,d_t,d_{t+1},\ldots,d_T)
 \qquad t\in\mathcal T,
 \tag{5}
 \end{equation}
-with the printed boundary condition
+with terminal condition
 \[
 F_{T+1}^\pi(\cdot)=0.
 \]
-Repeated application gives the printed horizon expansion
-\begin{equation}
+
+In the medium instance, the two local loaded destinations are the previous and next location on the ring, in that order. Other loaded arcs use the remote limit. A stationary empty vehicle incurs the idle cost. Other empty arcs and remote loaded arcs use the remote cost rule, with zero-based origin, destination and period indices. The two modes are numbered zero for empty and one for loaded. The first marginal cost is the intercept, and each successive unit adds the increment.
+
+\section*{Large instance with two vehicle types}
+The large instance covers one dispatch period. Each vehicle type has its own initial supply at each origin. Assign each vehicle once to an empty move or a loaded move. The two types share the available load on each origin, destination and cargo class. A loaded movement consumes one unit of that load. Empty movements have no load limit.
+
+Let $v$ index the vehicle type, $i,j$ the origin and destination, $\ell=0$ an empty move, $\ell>0$ a cargo class and $q$ a cost segment. Write $S$ for supply, $D$ for loads, $c$ for movement costs, $w$ for widths and $a$ for marginal costs. The variables $x,r,z$ denote dispatch, stock and segment flow.
+\[
 \begin{aligned}
-F_1^\pi(r_1,d_1,\ldots,d_T)
-={}&c_1\cdot X_1^\pi(r_1,d_1)
-+c_2\cdot X_2^\pi\bigl(R_2^\pi(r_1,d_1),d_2\bigr)+\cdots\\
-&+c_T\cdot X_T^\pi\bigl(R_T^\pi(R_{T-1}^\pi(\ldots,d_{T-2}),d_{T-1}),d_T\bigr).
+\min\quad &\sum_{v,i,j,\ell}c_{vij\ell}x_{vij\ell}
+             +\sum_{v,j,q}a_{vjq}z_{vjq}\\
+&\sum_{j,\ell}x_{vij\ell}=S_{vi},\quad
+  \sum_v x_{vij\ell}\le D_{ij\ell}\quad(\ell>0),\\
+&r_{vj}=\sum_{i,\ell}x_{vij\ell}=\sum_q z_{vjq},\quad
+ 0\le z_{vjq}\le w_{vq},\quad x_{vij\ell}\in\mathbb Z_{\ge 0}.
 \end{aligned}
-\tag{6}
-\end{equation}
-The corresponding expected total cost is
-\[
-\mathbb E\bigl\{F_1^\pi(r_1,D_1,\ldots,D_T)\mid r_1\bigr\}.
 \]
-The cumulative cost $F_t^\pi(\cdot,d_t,\ldots,d_T)$ need not be separable. In particular, the paper does not assert the identity
-\[
-\tilde V_t^\pi(r_t)
-=\mathbb E\bigl\{F_t^\pi(r_t,D_t,\ldots,D_T)\mid r_t\bigr\}
-\]
-for this approximate policy; the displayed equality is not an operative constraint.
-
-\paragraph{Source scope and terminal omission.}
-The formulation above uses the supplied original paper, physical pages 4--8, including the supplied page-6 text and the page images for pages 5, 7, and 8. The paper describes the approximation family as $\{\tilde V_t^\pi(\cdot):t\in\mathcal T\}$, but (10)--(11) use the continuation at $t+1$, including $T+1$ when $t=T$. The supplied paper does not state a terminal value for $\tilde V_{T+1}^\pi$ or its slopes. The printed boundary condition for $F_{T+1}^\pi$ is retained only for $F^\pi$; no zero terminal approximation or other repair is added. The sampling-based construction cited to Godfrey and Powell (2002a) is not supplied and is unverified here; it is not part of the selected fixed-policy formulation.
-
+Minimize dispatch cost plus the continuation cost of the resulting vehicle stocks. For each vehicle type and destination, the arriving stock equals the total flow on its cost segments. Fill segments in order of increasing marginal cost up to their widths. Report dispatch by type, stocks and segment flows.
 \end{document}

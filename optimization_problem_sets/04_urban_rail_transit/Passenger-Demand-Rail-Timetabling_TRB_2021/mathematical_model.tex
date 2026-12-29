@@ -2,10 +2,7 @@
 \usepackage{amsmath,amssymb}
 \begin{document}
 \section*{Common train timetable with scenario-dependent integer passenger flows}
-The original extraction is retained separately. This complete event-indexed
-form specifies its timetable, transfer and passenger constraints and both
-objective terms. Source text on printed page 73 explicitly rounds alighting
-up and transfers down; the old extraction omitted that convention.
+All scenarios share one timetable. Alighting counts are rounded up and transfer counts are rounded down.
 
 Lines are $l\in L$, directional station visits $i=1,\ldots,I_l$ and demand
 scenarios $s\in S$, of probability $\pi_s$ with $\sum_s\pi_s=1$.
@@ -32,8 +29,7 @@ h_l^{\min}\le t_{lk}-t_{l,k-1}&\le h_l^{\max}\quad(k>1),\\
 \sum_kx_{lkt}\le1,\quad \sum_tx_{lkt}\le1,\quad
 \sum_tx_{lkt}&\le\sum_tx_{l,k-1,t}\quad(k>1).
 \end{align}
-The first-time convention is $T_0=1$, so the source first-time bounds
-$T_0+h-1$ become $h$. Boarding at visit $i$ occurs at absolute time
+The first time index is $T_0=1$. Boarding at visit $i$ occurs at absolute time
 $t_{lk}+e_{li}$; alighting occurs at $t_{lk}+e_{li}-d_{li}$.
 For every permitted transfer pair $(li,l'j)$, its event for train $k$ is
 at absolute time $t_{lk}+e_{li}-d_{li}+f_{li,l'j}$, or receiving-station
@@ -77,7 +73,7 @@ loads zero.
 
 \subsection*{Objective and unequal normalized horizons}
 Let $w_{slit}$ be the queue sampled after service at absolute time
-$t+e_{li}$. The original objective counts external arrivals with a
+$t+e_{li}$. The objective counts external arrivals with a
 half-step waiting approximation and waiting queues at normalized samples.
 Some transfer events can fall beyond the receiving visit's last sample.
 Define $W_s^{\rm end}=\sum_{li}w_{sliT}$ and
@@ -93,17 +89,5 @@ PWT_s&=\frac{\tau}{2}\sum_{li,t}p_{slit}
 +\epsilon(W_s^{\rm end}+W_s^{\rm late}),\\
 \min Z&=Z_{\rm TSC}+\mu\sum_s\pi_sPWT_s .
 \end{align}
-The late-transfer term is an explicit boundary completion of the
-extracted model, using the explicit transfer and terminal-state definitions above.
-
-\subsection*{Algorithm and input scope}
-The code searches service counts and departure-time neighborhoods, and
-constructs feasible passenger flows by boarding as many as available
-capacity allows. Greedy boarding and the search neighborhoods are algorithm
-choices for candidate construction. The full supplied
-scenario set is evaluated for every candidate. This is a verified feasible
-heuristic with full scenario evaluation. The two delivered
-instances retain respectively one line/five demand scenarios and two
-lines/one scenario with 44 physical stations in total. Their time horizons
-are the supplied input horizons, specified separately for each instance.
+The same terminal waiting penalty applies to queues at the last sample and to later transfer arrivals.
 \end{document}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0498",
+  "instance_sha256": "b0bff8da4a37e1f88e516ad492d0cc646a4d04d063f1f526f11f486f071ac18e",
+  "template": true,
+  "instructions": {
+    "en": "Describe the exploration stream with its input seed and length. Fill the adaptive price, the lower and upper endpoints of the maximizing interval, and all adaptive offers in time order. Use the SHA-256 of the actual instance.json bytes. Remove template and instructions when submitting.",
+    "zh": "用输入的种子和长度表示探索报价流。填写自适应报价、达到最高得分的价格区间左右端点，以及按时间顺序排列的所有自适应报价。 instance_sha256 填实际 instance.json 字节的 SHA-256。提交前删除 template 和 instructions。"
+  },
+  "decisions": {
+    "exploratory_offers": {
+      "stream": "independent_uniform_01",
+      "length": 67108864,
+      "seed": 6375620372842266
+    },
+    "actions": {
+      "adaptive_price": null,
+      "adaptive_customers": 7,
+      "maximizing_interval": [
+        null,
+        null
+      ]
+    },
+    "adaptive_offers": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

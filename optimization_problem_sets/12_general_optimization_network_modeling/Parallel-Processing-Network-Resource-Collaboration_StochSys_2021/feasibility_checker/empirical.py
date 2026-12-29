@@ -43,10 +43,20 @@ def check(pid, instance, solution, scratch):
         return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
     model = json.loads(instance.read_bytes())
     try:
+        if decisions.get("kind") == "marked_fifo":
+            if set(packet) - {"decisions", "instance_id", "instance_sha256", "problem_id", "schema_version"}:
+                raise ValueError("Submit the policy only, without a claimed objective")
+            from empirical_marked import policy_upper
+            upper = policy_upper(instance, decisions)
+            return {"passed": True, "category": "verified", "feasibility_passed": True,
+                    "optimality_checked": False, "objective_kind": "policy_cost_upper_bound",
+                    "verified_objective_interval": [None, upper]}
         value = evaluate(model, decisions)
         score = float(value)
         if not math.isfinite(score):
             raise ValueError("Nonfinite objective")
+    except ImportError as exc:
+        return {"passed": None, "category": "check_error", "reason": str(exc)[:300]}
     except (NotImplementedError) as exc:
         return {"passed": None, "category": "unsupported_policy", "reason": str(exc)[:300]}
     except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError, RecursionError) as exc:

@@ -21,11 +21,9 @@
 
 [查看中文 LaTeX 源文件](mathematical_model_CN.tex)
 
-![数学模型，第 1 页，共 3 页](assets/mathematical_model_zh/page-01.svg)
+![数学模型，第 1 页，共 2 页](assets/mathematical_model_zh/page-01.svg)
 
-![数学模型，第 2 页，共 3 页](assets/mathematical_model_zh/page-02.svg)
-
-![数学模型，第 3 页，共 3 页](assets/mathematical_model_zh/page-03.svg)
+![数学模型，第 2 页，共 2 页](assets/mathematical_model_zh/page-02.svg)
 
 <!-- benchmark:compiled-math:end -->
 
@@ -60,20 +58,19 @@ Lin, Bo; Ghaddar, Bissan; Nathwani, Jatin. (2021). Electric vehicle routing with
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 小、中、大三档及实证数据，分别存放在 small、medium、large 和 real 目录 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在题目目录内运行 `python generator.py --help` 查看实例生成参数。求解程序位于 `solver_code/`，可行性检查入口是 [check_feasibility.py](solver_code/check_feasibility.py)。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+在仓库根目录用 [prepare.py](../../../prepare.py) 选择题号、规模和实例号。使用它输出的 `solution_template.json`。优先使用实例目录或 `solutions/<规模>/<实例号>/` 中的专用模板，其次使用[题目根模板](solution_template.json)。按模板填写决策，保留对应实例的哈希值。若模板带有 `template` 标记，请在提交前移除。
 <!-- benchmark:standard-submission:end -->
 
 
-大实例为同一条电动配送线路保留客户时间窗、车辆载荷、电量和逐时充放电决策。--size 指定客户数，--periods 指定交易时段数，--charging-stations 指定公共充电点数。每一时段的电量用等价的相邻状态递推构造，原始坐标、逐时能量及所有选中行驶弧均接受独立回放。default_zero_named_v1 的 nonzero_values 列出非零原变量，其余注册坐标取零。
+大实例为同一条电动配送线路保留客户时间窗、车辆载荷、电量和逐时充放电决策。--size 指定客户数，--periods 指定交易时段数，--charging-stations 指定公共充电点数。每个时段结束时的电量均须满足电池容量上下限。检查器逐项回放车辆决策、充放电时段与选中的行驶弧。default_zero_named_v1 的 nonzero_values 列出非零原变量，其余注册坐标取零。

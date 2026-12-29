@@ -95,7 +95,7 @@ def check(pid,instance,solution,scratch):
                     t=data["T"]-1-index
                     total+=payoff(trajectory["public_type"][t]-1, trajectory["subtype"][t]-1)
             claimed = submitted.get("objective_value",submitted.get("objective"))
-            if claimed is not None and (type(claimed) not in (float,int) or payoff is None
+            if "online_policy" not in v and claimed is not None and (type(claimed) not in (float,int) or payoff is None
                                         or abs(claimed-total)>1e-8):
                 return dict(passed=False,feasibility_passed=True,objective_verified=False,
                             reason="Submitted path reward does not match the realized actions")

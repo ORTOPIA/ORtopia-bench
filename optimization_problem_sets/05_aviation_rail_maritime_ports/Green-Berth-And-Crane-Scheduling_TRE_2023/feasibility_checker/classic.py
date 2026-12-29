@@ -101,15 +101,6 @@ def check(pid, instance, solution, scratch):
     result_path = solution
     candidate = read_json(solution)
     data = read_json(instance)
-    # Historical encoding
-    if "vessel_responses" in candidate:
-        totals={}
-        ships=data["model_data"]["ships"]
-        for v in candidate["vessel_responses"]:
-            co=str(ships[v["ship"]]["company"])
-            totals[co]=totals.get(co,0.)+v["total_cost"]
-        candidate.setdefault("conditional_lower_company_costs", totals)
-        candidate.setdefault("conditional_lower_total",sum(totals.values()))
     identity = dict(submission_format='legacy', identity_checked=False)
     if 'schema_version' in candidate:
         if candidate.get('schema_version') != 'benchmark.template.v1' or candidate.get('problem_id') != pid or candidate.get('instance_sha256') != sha(instance):
@@ -121,6 +112,15 @@ def check(pid, instance, solution, scratch):
             raise ProtocolError('Missing decisions')
         candidate = values if any((type(v) not in (float, int) for v in values.values())) else {'decision_values': values}
         identity = dict(submission_format='benchmark.template.v1', identity_checked=True)
+    # Derive optional totals after unpacking either supported encoding.
+    if "vessel_responses" in candidate:
+        totals={}
+        ships=data["model_data"]["ships"]
+        for v in candidate["vessel_responses"]:
+            co=str(ships[v["ship"]]["company"])
+            totals[co]=totals.get(co,0.)+v["total_cost"]
+        candidate.setdefault("conditional_lower_company_costs", totals)
+        candidate.setdefault("conditional_lower_total",sum(totals.values()))
     if 'instance_sha256' in candidate:
         candidate = dict(candidate)
         candidate.pop('instance_sha256')

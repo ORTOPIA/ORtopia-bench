@@ -2,8 +2,7 @@
 \usepackage{amsmath,amssymb}
 \begin{document}
 \section*{Two-stage intermodal network design with disruption scenarios}
-This is the complete selected model for the supplied instances. The original
-root-level extraction and the source paper are preserved. Arc notation
+An arc
 $e=(i,j,m)\in E$ combines node pair and mode; $N,K,S$ denote nodes, orders and
 scenarios, with probabilities $\pi_s$. Order $k$ has origin $o_k$, destination
 $d_k$, quantity $r_k$ and due time $T_k$. All times use the input's common time
@@ -26,8 +25,7 @@ $\beta_e\in\{0,1\}$ are common to every scenario.
 Recourse variables are $X_{kes},U_{ks},A_{ks},DL_{ks}\ge0$,
 $Z_{kes},\gamma_{es}\in\{0,1\}$, and
 $Y'_{es},Y^k_{es},n_{kjs},\operatorname{con}_{es}\in\mathbb Z_{\ge0}$.
-$A_{ks}$ is the arrival-time upper certificate at $d_k$. $n$ is transferred quantity,
-measured in transferred units.
+$A_{ks}$ bounds arrival time at $d_k$ from above. The integer $n_{kjs}$ is the quantity transferred at node $j$.
 \begin{align*}
 \min\quad&
 \sum_e(f_e+c^r_eD_e)Y_e+\sum_eh_e\beta_e\\
@@ -61,23 +59,5 @@ DL_{ks}&\ge A_{ks}-T_k,\qquad DL_{ks}\ge0,\\
 +\sum_e(\tilde a_e-a_e)\beta_e\gamma_{es}&\le A,\\
 \gamma_{e0}&=0.
 \end{align}
-Binary products can be represented by their standard exact binary
-linearization. One action of each type is available per arc; hence its
-binary domain implements the corresponding mutual-exclusion constraint.
-
-\subsection*{Explicit corrections and algorithm boundary}
-The source paper's domain (18) makes $Y$ a nonnegative integer; the old
-extracted binary domain was wrong. The source and extraction both print
-$A-T_kDL\le DL$ although the text defines $DL$ as delay time. That product
-is represented here by the time-consistent delay bound $DL\ge A-T_k$ above.
-The delay definition uses consistent time units. The code and all rerun objectives use this
-corrected late-time definition. The source's unusual global recovery
-implementation-time sum is retained literally.
-
-The solver constructs an integer-flow feasible candidate on the complete
-network. Integer flows, at most two preparations and at most four recoveries,
-shortest-path choices, minimal vehicle counts and minimal modal transfer
-quantities are search choices only. They guide candidate construction.
-Every original node, arc, order and scenario remains in the certificate.
-The returned objective is a feasible upper bound.
+Each arc has one preparation option and one recovery option. The total implementation time of all selected recovery actions enters the arrival-time bound for every order in the scenario.
 \end{document}

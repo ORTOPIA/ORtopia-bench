@@ -1,0 +1,18 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0360",
+  "instance_sha256": "cce76d827b5d2e446fd149f4d228563e5043fa421dd0f3cbd4b86935ef8bf59d",
+  "template": true,
+  "decisions": {
+    "decision_values": {
+      "encoding": "continuous_metro_controls_v1",
+      "run_adjustment": [],
+      "dwell_adjustment": [],
+      "immediate_transfers": []
+    }
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Run and dwell adjustments in seconds have the shapes of run_plan and dwell_plan. Each nonzero transfer is [braking location s, braking train j, traction train k at the opposite location, kWh]. Indices start at 0. Omitted transfers are zero.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。运行和停站调整量以秒计，维度分别与 run_plan、dwell_plan 相同。非零即时供电每行填 [制动位置 s, 制动列车 j, 对向位置的牵引列车 k, 电量 kWh]，索引从 0 开始，省略的供电量为 0。"
+  }
+}

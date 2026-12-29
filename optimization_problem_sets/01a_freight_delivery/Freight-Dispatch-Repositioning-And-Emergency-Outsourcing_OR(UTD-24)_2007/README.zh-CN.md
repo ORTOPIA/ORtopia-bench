@@ -19,24 +19,20 @@
 
 [查看中文 LaTeX 源文件](mathematical_model_CN.tex)
 
-![数学模型，第 1 页，共 4 页](assets/mathematical_model_zh/page-01.svg)
+![数学模型，第 1 页，共 3 页](assets/mathematical_model_zh/page-01.svg)
 
-![数学模型，第 2 页，共 4 页](assets/mathematical_model_zh/page-02.svg)
+![数学模型，第 2 页，共 3 页](assets/mathematical_model_zh/page-02.svg)
 
-![数学模型，第 3 页，共 4 页](assets/mathematical_model_zh/page-03.svg)
-
-![数学模型，第 4 页，共 4 页](assets/mathematical_model_zh/page-04.svg)
+![数学模型，第 3 页，共 3 页](assets/mathematical_model_zh/page-03.svg)
 
 <!-- benchmark:compiled-math:end -->
 
 <!-- benchmark:scenario-summary:start -->
 ## 场景概述
 
-运输运营商管理单一车型的固定车队，每期观察各地车辆和当期货量后，决定载货运输、空车调拨或留在原地的数量。载货不能超过已知货量，未承运货物立即交给应急分包商，车辆在下一期抵达并形成新的分布。所有可用车辆都须得到安排，不能提前使用未来货量信息。运营商依据预先给定的未来车辆配置成本估计，逐期选择使即时调度成本与估计后续成本之和最低的安排，并记录实际发生的运输成本。
+根据各起点的可用车辆和线路货量安排载货运输与空车调拨。
+
 <!-- benchmark:scenario-summary:end -->
-
-
-三个大实例分别使用 1,000、1,001 和 1,002 个货运站，初始每站一辆车，连续调配 4、5 和 6 期。任意起终点均可空驶或承运，各站根据到车数计入后续价值。单期原模型分别有 3,001,000、3,007,004 和 3,013,014 个变量，以及 1,003,000、1,005,004 和 1,007,010 条约束。Gurobi 在移除可严格证明成本过高的远程调配和未使用的后续价值分段后依次求解。独立检查器遍历全网各线路，比较可行解与完整模型的整数对偶下界，并复算累计调配成本。
 
 <!-- benchmark:paper-citation:start -->
 ## 论文引用
@@ -65,45 +61,34 @@ Topaloglu, Huseyin; Powell, Warren B. (2007). Sensitivity Analysis of a Dynamic 
 
 | 文件或目录 | 内容 |
 | --- | --- |
-| [paper.pdf](paper.pdf) | 来源论文 |
-| [mathematical_model.tex](mathematical_model.tex) | 完整所选模型及来源限制说明 |
-| [generator.py](generator.py) | 单文件实例构造、求解与校验 |
-| [data_instances/README.md](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [mathematical_model_CN.tex](mathematical_model_CN.tex) | 中文数学模型 |
+| [generator.py](generator.py) | 配合仓库工具生成实例 |
+| [data_instances](data_instances) | 各档实例的输入文件 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 中英文有符号描述 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 中英文无符号描述 |
 | [solver_code](solver_code) | 求解器、数学检查器及来源清单 |
 
-## 所选模型与输入范围
+## 各档任务
 
-按 I001、I002、I003 的顺序，三个小实例的变量数 × 约束数分别为 148 × 108, 148 × 108, 148 × 108（每个原调度阶段）。
+小中档逐期调度单一车型。每期最小化当期调度成本与给定延续价值之和，轨迹总成本只累计实际调度成本。大档为两种车型共享货量上限的单期调度，目标同时计入调度成本与延续成本。
 
-采用给定策略下（11）—（17）的逐期问题与轨迹递推（18），不训练新策略，也不进行全时域先知优化。各期原生目标包含续期价值，而报告的轨迹总成本只累计实际调度成本；终期近似值需由输入明确给出，不能把原文缺失默认补为零。
-
-上方完整模型保留来源限制说明。公开输入将数学数据与构造见证、生成过程审核元数据分离；参考结果保留实际求解状态与目标值。检查器重新计算模型约束和所提交的目标值，允许提交其他可行解，不凭状态标签判定全局最优性。
+[带符号题面](problem_description/with_symbols/problem_statement_symbolic_CN.md) · [纯文字题面](problem_description/without_symbols/problem_statement_plain_CN.md) · [模型说明](problem_description/model_details_CN.md)
 
 **来源版本说明：** 所附 PDF 为作者稿，记载 2006 年 2 月接收；本页引用为 2007 年正式发表信息。
 
 ## 生成、求解与检查
 
-以下命令在本题目录运行。默认生成不调用优化器，只有显式指定 `--solve` 才求解。请安装随包源代码所需的依赖；使用 Gurobi 求解须安装 `gurobipy` 并配置有效许可证。
-
-独立质量检查明确拒绝时，生成器会整批更换种子，最多尝试 8 次；清单记录 `requested_seed`、`effective_seed` 和拒绝原因，设置 `--max-generation-attempts 1` 可严格只用给定种子。全部选中实例通过验证后才写入公开输入。
-
-可用以下命令统一安装本批运行依赖；使用 Gurobi 优化还需配置有效许可证。
+在本题目录运行以下命令，按小档已发布实例逐期求解。每期同时考虑调度成本和延续成本。检查器验证该期无改进环，再累计实际调度成本。
 
 ```shell
-python -m pip install gurobipy numpy mpmath
-```
-
-```shell
-python generator.py --output-dir generated --scale all --seed 20261117
-python generator.py --output-dir generated_solved --scale small --seed 20261117 --solve
-python generator.py --check --instance data_instances/small/I001/instance.json --solution data_instances/small/I001/solution.json --output check_report.json
-python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution data_instances/small/I001/solution.json --output check_report.json
+python solver_code/small/I001/solve.py data_instances/small/I001/instance.json dispatch.json
+python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --scale small --case I001 --solution dispatch.json
 ```
 
 <!-- benchmark:standard-submission:start -->
-## 标准提交
+## 提交格式
 
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。测评端可使用本题检查器或 `tools/check_added_problems.py`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+选择与实例对应的格式模板。
+
+[小档 I001](solutions/small/I001/solution_template.json) · [中档 I001](solutions/medium/I001/solution_template.json) · [大档](solution_template.json)
 <!-- benchmark:standard-submission:end -->

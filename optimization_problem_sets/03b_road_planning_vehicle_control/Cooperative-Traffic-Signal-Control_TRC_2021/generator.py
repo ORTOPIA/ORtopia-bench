@@ -5,7 +5,9 @@ import random
 def _sample(seed,scale):
     rng=random.Random(seed)
     size=dict(small=3,medium=6,large=64)[scale]
-    cols=dict(small=2,medium=3,large=8)[scale]
+    # Use full two-row regions. An incomplete last row can leave a corner
+    # with only one incoming phase, preventing a mandatory phase change.
+    cols=dict(small=3,medium=3,large=8)[scale]
     coords=[[i%cols*22.,(2*(i//cols)+j)*22.] for i in range(size) for j in range(2)]
     edges=[]
     for i,(x,y) in enumerate(coords):
@@ -31,7 +33,13 @@ def generate(seed, scale="large"):
     for attempt in range(64):
         draw = seed if not attempt else f"{seed}:road:{attempt}"
         d, arrays = _sample(draw, scale)
-        edges = d["experimental_scenarios"][0]["completed_network"]["edges"]
+        network = d["experimental_scenarios"][0]["completed_network"]
+        edges = network["edges"]
+        phases = [set() for _ in network["coordinates"]]
+        for edge in edges:
+            phases[edge["to"]].add(edge["phase_at_destination"])
+        if any(len(options) < 2 for options in phases):
+            continue
         if (len({e["length_m"] for e in edges}) > 1
                 and len({e["storage_vehicles"] for e in edges}) > 1):
             return d, arrays

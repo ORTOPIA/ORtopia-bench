@@ -8,9 +8,9 @@ from pathlib import Path
 from fractions import Fraction
 import heapq,itertools,time,json,sys,math
 import numpy as np
+sys.path[:0]=[str(Path(__file__).resolve().parents[2]),str(Path(__file__).resolve().parents[2]/'small_I001+medium_I001')]
+from traffic364 import Compact,pair,store,save_policy
 from phase364 import automaton,grid
-from traffic364 import Compact,pair,store
-from beam364 import save
 
 class Projection:
     def __init__(self,N,ev,deadline):
@@ -81,6 +81,17 @@ class Projection:
             score+=val[pos]
         return score
 
+class IndependentPath(Compact):
+    """Relax the common policy only for the lower bound, preserving all queue transitions."""
+    def decision_keys(self, state, trace):
+        return ()
+
+    def branches(self, state, k, limits, score, trace):
+        for action in self.admissible:
+            child = self.transition(state, k, action)
+            yield child, {}, score + sum(map(len, child[0])), trace + (action,)
+
+
 def enhance(sim,proj,bestfront,end,capacity=0):
     # Monotone integer buckets. Store just the action digits for deep
     # prefixes (eight bytes each), plus checkpoints at three decisions.
@@ -98,7 +109,7 @@ def enhance(sim,proj,bestfront,end,capacity=0):
         if code in cache:return cache[code]
         st,iv,score,path=retrieve(code>>4)
         a=actions[code&15];k=len(path);new=iv.copy()
-        for ix,r,b in zip(sim.keys(st),sim.uniform[k],a):
+        for ix,r,b in zip(sim.decision_keys(st,path),sim.uniform[k],a):
             v,w=new.get(ix,(0,1))
             new[ix]=(max(v,r),w)if b else(v,min(w,r))
             assert new[ix][0]<new[ix][1]
@@ -127,7 +138,7 @@ def enhance(sim,proj,bestfront,end,capacity=0):
         if ids>=nextlog:
             print('frontier',open_count,'bounds',bound,discarded,'nodes',expanded,flush=True)
             nextlog+=1<<19
-        if open_count>65000000:break
+        if open_count>65000000 or capacity and sum(expanded)>=capacity:break
     if open_count:
         while not pool[bound]:bound+=1
         lower=min(discarded,bound)
@@ -137,27 +148,89 @@ def enhance(sim,proj,bestfront,end,capacity=0):
     rows=bestfront+leaves;rows.sort(key=lambda r:r[0])
     return lower,rows,dict(root_lower=lo,lower=lower,expanded=expanded,leaves=len(leaves),open_prefixes=open_count)
 
+def projected_candidates(sim, proj, deadline, width=550):
+    """Find feasible path candidates. Pruning here affects only the upper bound."""
+    pool=[(sim.start(),0,())]
+    for k in range(8):
+        by_state={}
+        for state,cost,trace in pool:
+            if time.monotonic() >= deadline:
+                raise TimeoutError('Traffic candidate search budget expired')
+            for action in sim.admissible:
+                child=sim.transition(state,k,action)
+                score=cost+sum(map(len,child[0]))
+                key=child[:-1]
+                if key in by_state and by_state[key][0]<=score:
+                    continue
+                by_state[key]=(score,child,trace+(action,))
+        def merit(item):
+            score,state,_=item
+            return score+.35*proj.bound(k+1,state)
+        pool=[(state,score,trace) for score,state,trace
+              in heapq.nsmallest(width,by_state.values(),key=merit)]
+    candidates=[]
+    for _,score,trace in pool:
+        limits={}
+        state=sim.start()
+        for k,action in enumerate(trace):
+            keys=sim.decision_keys(state,trace[:k])
+            for key,u,b in zip(keys,sim.uniform[k],action):
+                limits[key]=(u,1.) if b else (0.,u)
+            state=sim.transition(state,k,action)
+        candidates.append((score,limits,trace))
+    candidates.sort(key=lambda row:row[0])
+    return candidates
+
+
+def single_path(data,seed,until,nodes=65000):
+    import solver
+    net = solver.Network(data['experimental_scenarios'][0])
+    intern = {}
+    events = net.demand(seed)
+    sim = Compact(net, events, seed, intern)
+    proj = Projection(net,events,until)
+    rows = projected_candidates(sim,proj,until)
+    # The common observation policy may incur a larger total than the
+    # two independent minima. Never combine independently chosen trajectories
+    # without reimposing the shared decision rule and replaying it.
+    relaxed = IndependentPath(net,events,seed,{})
+    lo,_,summary = enhance(relaxed,proj,rows,until,capacity=nodes)
+    inverse = {v:k for k,v in intern.items()}
+    keyed = [(score,{(inverse[key],h):p for (key,h),p in limits.items()},trace)
+             for score,limits,trace in rows]
+    return lo,keyed,summary
+
+
 def solve(data,deadline):
     import solver
-    params=data['completed_learning'];seeds=[params['seed']+50000+j for j in range(params['evaluation_episodes'])]
+    from concurrent.futures import ProcessPoolExecutor
+    params = data['completed_learning']
+    seeds = [params['seed']+50000+j for j in range(params['evaluation_episodes'])]
     assert len(seeds)==2
-    N=solver.Network(data['experimental_scenarios'][0]);intern={};trials=[];bound=0;stats=[]
-    sims=[Compact(N,N.demand(seed),seed,intern)for seed in seeds]
-    for i,sim in enumerate(sims):
-        until=time.monotonic()+(deadline-time.monotonic()-20)/(2-i)
-        proj=Projection(N,sim.events,until)
-        init,rows,counts=sim.collect(2,512,until-5,np.zeros(8,dtype=int))
-        lo,r,summary=enhance(sim,proj,rows,until)
-        bound+=lo;stats.append(summary);trials.append(r)
-    winner,ok=pair(trials,deadline-6)
-    out=dict(lower_bound=str(Fraction(bound,64)),method='Exact policy-prefix best-bound tree search with a temporal junction DP; cumulative flow and storage bounds also retained for every pruned subtree.')
+    net = solver.Network(data['experimental_scenarios'][0])
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        jobs = [pool.submit(single_path,data,seed,deadline-10) for seed in seeds]
+        results = [job.result() for job in jobs]
+    bound = sum(row[0] for row in results)
+    intern = {}
+    trials = []
+    for _,rows,_ in results:
+        trials.append([(score,{(intern.setdefault(key,len(intern)),h):p
+                               for (key,h),p in limits.items()},trace)
+                       for score,limits,trace in rows])
+    winner,_ = pair(trials,deadline-3)
+    out = dict(lower_bound=str(Fraction(bound,64)),
+               method='Independent action-prefix bounds with temporal junction dynamic programming')
     if winner:
-        cost,traces,a,b=winner
-        iv={k:(max(a.get(k,(0,1))[0],b.get(k,(0,1))[0]),min(a.get(k,(0,1))[1],b.get(k,(0,1))[1]))for k in a.keys()|b.keys()}
+        cost=winner[0]
         assert cost>=bound
-        out.update(upper_bound=save(data,N,seeds,intern,iv,traces[0]+traces[1],cost))
-    store('projection.json',stats)
+        checkdir=Path(solver.__file__).resolve().parents[1]/'feasibility_checker'
+        save_policy(solver,data,net,net.case,intern,winner,64,checkdir)
+        out.update(upper_bound=str(Fraction(cost,64)))
+    store('projection.json',[r[2] for r in results])
     return out
+
+
 if __name__=='__main__':
     name,src,dest,budget=sys.argv[1:]
     assert name=='P0364-medium'

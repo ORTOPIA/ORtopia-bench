@@ -25,3 +25,15 @@ The random input $\omega(s,x)$ describes the first event among new call arrivals
 The planning interval is $[0,T]$ with finite $T\ge 0$. Fix a finite response-time threshold $\Delta$ in the common time units. The binary transition cost $c(s_k,x_k,s_{k+1})$ is one precisely when $\tau(s_k)\le T$, the successor event records ambulance $i$ arriving at the scene of an urgent call $j$, and $\tau(s_{k+1})-\zeta_j>\Delta$. Use the reached call's arrival time before removing its record. The cost is zero otherwise, including a response exactly at $\Delta$. A transition starting at $T$ is subject to the usual cost rule. A transition starting at or before $T$ may incur a cost even if its successor occurs after $T$.
 
 Given $s_1^\mu=s$, choose $\mu$ to minimize $J^\mu(s)$. On each trajectory under $\mu$, weight each transition cost $c(s_k^\mu,\mu(s_k^\mu),s_{k+1}^\mu)$ by $\alpha^{\tau(s_k^\mu)}$ and add the weighted costs over $k=1,2,\ldots$. Then take the expectation conditional on the given starting state. The fixed discount factor is $\alpha\in[0,1)$, and the exponent in this objective is the absolute clock time of the starting state of the transition. The expected count can be noninteger.
+
+## Decisions and evaluation by instance
+
+The small, medium and large instances specify finite event histories and a discrete clock. A policy assigns a permissible base at each reachable redeployment decision using only the state available at that time. The objective uses the event probabilities and discount weights in the instance.
+
+For the empirical instance, specify the base for each entry in the policy table. In every complete block of eight consecutive entries, the middle choice of any three adjacent entries must match at least one of its neighbors. The score averages the costs over the prescribed scenarios.
+
+## Published instances
+
+The finite event model uses `queue_capacity` for waiting calls. It equals 1 in each of the three released instances. The values 4, 6 and 8 in `source_queue_capacity` describe the source configurations. The evaluated action table, transition probabilities and discounted cost refer to the published event process.
+
+Set the first base label and the input’s `initial_pending_return_tick` in `witness`. Cover every reachable pending decision once in `policy` with rows `[tick, hospital, remaining, base]`. Ticks start at `start_tick - 1`. Hospital and base indices start at zero. Sort the other vehicles’ phase codes in ascending order. The reachability table numbers bases, returns by hospital then base, scene and subsequent service states in order. Alternatively give objects with `hospital`, `remaining`, and `intervals` of the form `[first tick, last tick, base label]`, inclusive. The checker computes the fixed-policy discounted cost interval. A reported objective is optional.

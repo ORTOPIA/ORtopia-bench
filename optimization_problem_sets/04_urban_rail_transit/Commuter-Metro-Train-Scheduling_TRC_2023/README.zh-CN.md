@@ -19,16 +19,18 @@
 
 [查看 LaTeX 原稿](mathematical_model.tex)
 
-![P0154 数学模型，第 1 页，共 2 页](assets/mathematical_model/page-01.svg)
+![P0154 数学模型，第 1 页，共 3 页](assets/mathematical_model/page-01.svg)
 
-![P0154 数学模型，第 2 页，共 2 页](assets/mathematical_model/page-02.svg)
+![P0154 数学模型，第 2 页，共 3 页](assets/mathematical_model/page-02.svg)
+
+![P0154 数学模型，第 3 页，共 3 页](assets/mathematical_model/page-03.svg)
 
 <!-- benchmark:compiled-math:end -->
 
 <!-- benchmark:scenario-summary:start -->
 ## 场景概述
 
-三个大实例在原有双向十站通勤线上连续安排每方向 27,800、27,802、27,804 个班次。每个列车运行区间都可以单独改变牵引和制动切换时刻。原构造算法给出安全发车间隔和三段速度曲线。检查器验证整数切换时刻、速度与距离等式、列车先后和固定或移动闭塞；固定区间运行时间使每个跟随列车只需检查对其最严格的重叠列车。提交可使用普通数组或带形状的小端 float64 压缩数组。
+大档实例 H001 包含 315 个列车班次和 17 个运行区段。各班次在各区段的规定运行时间取自 `runtime`。牵引和制动切换时刻以整数秒计，须满足速度连续性、发车间隔以及固定闭塞和移动闭塞的安全条件。
 
 铁路运营方需要在部分共线的市郊铁路与地铁网络中，协调普通车和直通车的发车顺序、运行时刻与速度变化。列车要满足给定区段运行时间、速度和加减速能力，并在共享资源上保持安全间隔。不同闭塞条件下还要考虑制动能力和运行重叠时的安全要求。运营方希望在这些条件下，让所有列车到达各自终点的时间总和尽可能小。
 <!-- benchmark:scenario-summary:end -->
@@ -60,15 +62,15 @@ Chai, Simin; Yin, Jiateng; D’Ariano, Andrea; Samà, Marcella; Tang, Tao. (2023
 | --- | --- |
 | [paper.pdf](paper.pdf) | 来源论文 |
 | [mathematical_model.tex](mathematical_model.tex) | 数学模型 |
-| [generator.py](generator.py) | 单文件实例构造、求解与可行性校验 |
-| [data_instances](data_instances/README.md#chinese) | 小规模 3 例、中规模 4 例、大规模 3 例及对应结果 |
+| [generator.py](generator.py) | 实例生成入口 |
+| [data_instances](data_instances/) | 按规模和实例号组织的输入数据 |
 | [problem_description/with_symbols](problem_description/with_symbols) | 有符号问题描述，中英文 |
 | [problem_description/without_symbols](problem_description/without_symbols) | 无符号问题描述，中英文 |
 | [solver_code](solver_code) | 求解器及可行性检查 |
 
-`generator.py` 包含实例构造、求解、可行性校验代码及所需基础数据，可单独运行。运行 `python generator.py --help` 查看规模、随机种子及输出参数。请安装该题使用的第三方库，使用 Gurobi 的题目需配置许可证。
+在仓库内的本题目录运行 `python generator.py --help` 查看生成参数。已发布的输入按规模和实例号存放在 `data_instances/` 下。用 `solver_code/check_feasibility.py` 核验解。
 
 
 <!-- benchmark:standard-submission:start -->
-标准解提交：本题的 10 个实例共用题目根目录的 [solution_template.json](solution_template.json)。在模板副本中填写当前实例文件的 SHA-256 和自己求出的决策，删除顶层 `template` 标记，另存为 `my_solution.json`。详见[模板填写与可行性检查](../../../docs/SUBMISSIONS.md)。
+优先使用 `solutions/<tier>/<case>/` 下的实例专用模板，未提供时使用题目根目录的 [solution_template.json](solution_template.json)。按模板填写决策。若含 `instance_sha256`，请填写当前实例文件的 SHA-256。提交前删除顶层 `template` 标记。
 <!-- benchmark:standard-submission:end -->

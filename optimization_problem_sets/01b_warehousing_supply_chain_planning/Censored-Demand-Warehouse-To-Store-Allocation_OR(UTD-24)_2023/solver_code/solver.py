@@ -20,6 +20,10 @@ def solve(instance, output):
     raw = instance.read_bytes()
     data = json.loads(raw)
     case = data.get("id", data.get("case"))
+    if data.get("periods") == 2 and "prior_probability_type1" in data:
+        from finite_policy import policy
+        return {"instance_id":case, "variables":policy(data),
+                "instance_sha256":hashlib.sha256(raw).hexdigest()}
     from registered_cases import CASES as registry
     if case not in registry or hashlib.sha256(raw).hexdigest() != registry[case]["input_sha256"]:
         raise ValueError("Input does not match its registered benchmark case.")
@@ -32,6 +36,8 @@ def solve(instance, output):
 
 
 def main():
+    if len(sys.argv) == 3 and not sys.argv[1].startswith("-"):
+        sys.argv[1:] = ["--instance", sys.argv[1], "--output", sys.argv[2]]
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--instance-file","--instance",dest="instance",required=True,type=Path)
     cli.add_argument("--output",required=True,type=Path,help="JSON output; any computed policy assets are written beside it.")

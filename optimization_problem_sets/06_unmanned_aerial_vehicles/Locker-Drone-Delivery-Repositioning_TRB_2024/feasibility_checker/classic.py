@@ -132,34 +132,18 @@ def check(pid, instance, solution, scratch, *, name_map=None, strict_names=False
     ctx = dict(problem_id=pid, instance_id=iid, problem_root=pr, solver_path=solver, instance_path=instance, result_path=result_path, data=data, candidate=candidate, pair_spec={'adapter': {'kind': 'import_function', 'function': 'solve', 'kwargs': {'limit': 3600}}}, scratch=scratch, load_module=load_module, read_json=read_json, require_hash=require_hash, arbitrary_instance=True, export_values=False, name_map={}, **alignment)
     _patch_ordered_vector_alignment()
     from field_alignment import alignment_report
-    import generic_checks as generic
-    ctx['candidate'] = candidate
-    os.chdir(scratch)
-    os.environ.pop('REPAIR_MIPSTART_PATH', None)
+    from field_alignment import AlignmentError
+    from locker_graph408 import check_primal
     try:
-        import gurobipy as gp
-
-        def forbidden(*a, **kw):
-            raise RuntimeError('Optimization is disabled in the feasibility checker')
-        gp.Model.optimize = forbidden
-        from constraint_validation import audit_gurobi_model
-        ctx['audit_model'] = audit_gurobi_model
-    except ImportError:
-        gp = None
-    flow_report = None
-    if data.get('distance_encoding') == 'euclidean_locker_coordinates':
-        flow_report = load_module(solver.with_name('locker_connectivity.py'), 'locker_connectivity').check_submission(data, candidate, ctx)
-        if 'error' in flow_report:
-            flow_report['violation'] = flow_report.pop('error')
-    timetable = candidate.get('decisions', candidate)
-    if flow_report is not None:
-        report = flow_report
-    else:
-        ctx['candidate'] = candidate
-        if gp is None:
-            raise ImportError('gurobipy required to inspect the original model')
-        report = generic.check_generic(ctx)
-    if not isinstance(report, dict) or type(report.get('passed')) is not bool:
-        raise ValueError('The checker must return a boolean feasibility decision')
-    complete = not incomplete_report(report)
-    return dict(problem_id=pid, instance_id=iid, passed=report['passed'], state=('feasible' if report['passed'] else 'rejected') if complete else 'check_error', check_completed=complete, optimization_executed=False, field_alignment=alignment_report(ctx), submission_identity=identity, elapsed_seconds=time.monotonic() - start, details=report)
+        report = check_primal(data, candidate, ctx)
+    except AlignmentError:
+        raise
+    except (ValueError, TypeError, IndexError, KeyError, ArithmeticError) as exc:
+        report = dict(passed=False, violation=str(exc))
+    if report['passed'] is None:
+        return report
+    return dict(problem_id=pid, instance_id=iid, passed=report['passed'],
+                state='feasible' if report['passed'] else 'rejected', check_completed=True,
+                feasibility_passed=report['passed'], optimization_executed=False,
+                field_alignment=alignment_report(ctx), submission_identity=identity,
+                elapsed_seconds=time.monotonic() - start, details=report)

@@ -69,10 +69,28 @@ def sample(root, name, limit):
 def evaluate(T, S, root):
     getcontext().prec = 75
     assert type(S) is dict
-    assert set(S) <= {'base_angles_1e8_rad', 'pre_and_post_active_generation_MW', 'post_angle_delta_shards', 'rows_per_shard', 'scalar_format', 'reference_index', 'frequency_drop_hz', 'controller_deviations', 'bus_voltage_pu', 'voltage_magnitudes', 'shunts', 'reactive_policy', 'derived', 'post_adjustments', 'post_adjustments_units'}
-    assert all((type(i) is int and -2 ** 31 <= i < 2 ** 31 for i in S['base_angles_1e8_rad']))
-    assert all((type(i) in (int, Dec) for key in ('bus_voltage_pu', 'pre_and_post_active_generation_MW') for i in S[key]))
-    assert all((type(S[k]) in (int, Dec) for k in ('controller_deviations', 'frequency_drop_hz')))
+    # The legacy representation is unmodified. A new, explicit policy derives
+    # every post-outage active power from a single frequency decrease per event.
+    controlled = S.get('controller_deviations') == 'saturated_droop_v1'
+    if controlled:
+        required = {'controller_deviations', 'frequency_drop_hz', 'base_active_generation_MW',
+                    'bus_voltage_pu', 'base_angles_1e8_rad', 'post_angle_delta_shards',
+                    'post_adjustments', 'post_common_voltage_offsets_1e8_pu'}
+        if set(S) != required:
+            raise ValueError('Provide only the required saturated_droop_v1 fields')
+        def finite(x):
+            return type(x) is int or (type(x) is Dec and x.is_finite())
+        for key in ('bus_voltage_pu', 'base_active_generation_MW'):
+            if type(S[key]) is not list or not all(map(finite, S[key])):
+                raise ValueError('Expected a finite numerical vector for ' + key)
+        angles = S['base_angles_1e8_rad']
+        if type(angles) is not list or not all(type(i) is int and -2**31 <= i < 2**31 for i in angles):
+            raise ValueError('Expected signed integer angles')
+    else:
+        assert set(S) <= {'base_angles_1e8_rad', 'pre_and_post_active_generation_MW', 'post_angle_delta_shards', 'rows_per_shard', 'scalar_format', 'reference_index', 'frequency_drop_hz', 'controller_deviations', 'bus_voltage_pu', 'voltage_magnitudes', 'shunts', 'reactive_policy', 'derived', 'post_adjustments', 'post_adjustments_units'}
+        assert all((type(i) is int and -2 ** 31 <= i < 2 ** 31 for i in S['base_angles_1e8_rad']))
+        assert all((type(i) in (int, Dec) for key in ('bus_voltage_pu', 'pre_and_post_active_generation_MW') for i in S[key]))
+        assert all((type(S[k]) in (int, Dec) for k in ('controller_deviations', 'frequency_drop_hz')))
     assert S.get('reference_index', 0) == 0 and S.get('rows_per_shard', 128) == 128
 
     def d(x):
@@ -88,8 +106,19 @@ def evaluate(T, S, root):
     a = np.array([z[1] for z in lines])
     b = np.array([z[2] for z in lines])
     vol = list(map(d, S['bus_voltage_pu']))
-    active = list(map(d, S['pre_and_post_active_generation_MW']))
-    assert S['frequency_drop_hz'] == S['controller_deviations'] == 0 and T['reference_bus_index'] == 0
+    active = list(map(d, S['base_active_generation_MW' if controlled else 'pre_and_post_active_generation_MW']))
+    if controlled:
+        frequency = S['frequency_drop_hz']
+        if finite(frequency):
+            frequency = [frequency] * e
+        if type(frequency) is not list or len(frequency) != e or not all(map(finite, frequency)):
+            raise ValueError('Use one frequency decrease or a vector with one entry per outage')
+        signed_offsets = S['post_common_voltage_offsets_1e8_pu']
+        if type(signed_offsets) is not list or len(signed_offsets) != n or not all(type(i) is int for i in signed_offsets):
+            raise ValueError('Use one signed common voltage offset per bus')
+    else:
+        assert S['frequency_drop_hz'] == S['controller_deviations'] == 0
+    assert T['reference_bus_index'] == 0
     assert all((d(z[9]) <= v <= d(z[10]) for v, z in zip(vol, nodes, strict=True)))
     assert all((d(z[4]) <= p <= d(z[5]) and d(z[10]) >= 0 for p, z in zip(active, gens, strict=True)))
     base = np.array(S['base_angles_1e8_rad'], dtype=np.int64)
@@ -162,6 +191,25 @@ def evaluate(T, S, root):
     assert len(adjustments) == e
     fixed_v = np.array(vol, float)
     gv = set(loc)
+    if controlled:
+        # The common offset is a compression basis, not an extra operating point.
+        # Bounds and controller signs refer to the final voltage after both offsets.
+        common = np.asarray([float(d(v) / 10**8) for v in signed_offsets])
+        bad_common = {i for i, v in enumerate(signed_offsets)
+                      if not d(nodes[i][9]) <= vol[i] + d(v) / 10**8 <= d(nodes[i][10])}
+        if not np.all(np.isfinite(common)):
+            raise ValueError('Nonfinite voltage offsets')
+        common_v = np.array([float(x + d(v) / 10**8) for x, v in zip(vol, signed_offsets)])
+        sign_v = np.sign(common).astype(np.int8)
+        last_delta = None
+        def response(delta):
+            # Equations (10)-(12) give exactly the saturated affine response.
+            answer = []
+            for p, z in zip(active, gens):
+                lo_p, hi_p, slope = map(d, (z[4], z[5], z[10]))
+                target = p + slope * d(delta) if slope else p
+                answer.append(min(hi_p, max(lo_p, target)))
+            return add(loc, np.array(answer, float))
     changed_v = 0
     changed_scenarios = 0
     for part, name in enumerate(S['post_angle_delta_shards']):
@@ -171,12 +219,25 @@ def evaluate(T, S, root):
         delta = np.frombuffer(sample(root, name, length * n * 4), dtype='<i4').reshape(length, n).cumsum(axis=1, dtype=np.int64)
         assert np.all(delta[:, 0] == 0)
         for k, shift in ([(None, np.zeros(n, dtype=np.int64))] if part == 0 else []) + list(zip(range(start, start + length), delta)):
-            case_vol = fixed_v.copy()
+            if controlled and k is not None:
+                case_vol = common_v.copy()
+                signs = sign_v.copy()
+                if frequency[k] != last_delta:
+                    case_pg = response(frequency[k])
+                    last_delta = frequency[k]
+            else:
+                case_vol = fixed_v.copy()
+                case_pg = pg
             total_shift = shift.copy()
             changes = adjustments[k] if k is not None else []
             assert len({i for i, _, _ in changes}) == len(changes)
+            if controlled and k is not None and not bad_common.issubset({i for i, _, _ in changes}):
+                raise ValueError('An unchanged bus voltage is outside its interval')
             for i, da, dv in changes:
-                assert all((type(t) is int for t in (i, da, dv))) and abs(da) < 2 ** 44 and (0 <= i < n) and (i not in gv or dv == 0)
+                assert all((type(t) is int for t in (i, da, dv))) and abs(da) < 2 ** 44 and (0 <= i < n) and (controlled or i not in gv or dv == 0)
+                if controlled:
+                    dv += signed_offsets[i]
+                    signs[i] = (dv > 0) - (dv < 0)
                 exact_v = vol[i] + d(dv) / 10 ** 8
                 assert d(nodes[i][9]) <= exact_v <= d(nodes[i][10])
                 case_vol[i] = float(exact_v)
@@ -194,21 +255,36 @@ def evaluate(T, S, root):
             if k is not None:
                 dx[k] = 0
             max_excursion = max(max_excursion, int(max(abs(dx))))
-            assert max(abs(dx)) <= 100000000 and theta[0] == 0
+            assert theta[0] == 0
+            if not controlled:
+                assert max(abs(dx)) <= 100000000
             x = dx / 100000000.0
             xx = x * x
             sn = x * horner(sin_poly, xx)
             cs = horner(cos_poly, xx)
+            if controlled:
+                # Outside the certified polynomial domain use the original AC functions.
+                wide = np.abs(dx) > 100000000
+                if np.any(wide):
+                    sn[wide] = np.sin(x[wide])
+                    cs[wide] = np.cos(x[wide])
             fp, fq, tp, tq = (local[:, :, 0] + local[:, :, 1] * cs[:, None] + local[:, :, 2] * sn[:, None]).T
             lim = (limits[:, :2] if k is None else limits[:, 2:]) * np.column_stack((ratio[a], ratio[b]))
             if k is not None:
                 changed += np.count_nonzero(total_shift)
                 fp[k] = fq[k] = tp[k] = tq[k] = 0
-            sp = pg - pd - nd(fp, tp)
+            sp = case_pg - pd - nd(fp, tp)
             requested = qd - shv * ratio * ratio + nd(fq, tq)
             target = np.clip(requested, lo, hi)
+            if controlled and k is not None:
+                # A rise forces all colocated generators to their lower reactive
+                # bounds, a fall to their upper bounds, by (7)-(9).
+                target = np.where(signs > 0, lo, np.where(signs < 0, hi, target))
             qg = low + np.clip((target - lo)[loc] - prior, 0, high - low)
             assert np.all(qg >= low - 1e-10) and np.all(qg <= high + 1e-10)
+            if controlled and k is not None:
+                assert np.all(np.abs(qg[signs[loc] > 0] - low[signs[loc] > 0]) < 1e-7)
+                assert np.all(np.abs(qg[signs[loc] < 0] - high[signs[loc] < 0]) < 1e-7)
             sq = add(loc, qg) - requested
             assert max(abs(add(loc, qg) - target)) < 1e-07
             sl1 = np.maximum(0, np.sqrt(fp * fp + fq * fq) - lim[:, 0])

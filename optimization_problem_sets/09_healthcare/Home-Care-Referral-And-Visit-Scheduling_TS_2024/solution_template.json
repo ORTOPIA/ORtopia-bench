@@ -2,14 +2,56 @@
   "decisions": {
     "instance_id": null,
     "objective_value": null,
-    "variables": null
+    "variables": {
+      "beta": [
+        {
+          "weight": null,
+          "state": {
+            "x": [],
+            "y": []
+          },
+          "action": {
+            "r": [],
+            "n": [],
+            "z": [],
+            "w": [],
+            "o": [],
+            "u": null,
+            "f": [],
+            "q": null,
+            "g": null
+          }
+        }
+      ],
+      "eta": null,
+      "tau": [],
+      "rho": [],
+      "r": [],
+      "n": [],
+      "z": [],
+      "w": [],
+      "o": [],
+      "u": null,
+      "f": [],
+      "q": null,
+      "g": null
+    }
   },
   "instance_sha256": "250750e4061d9bcb246c474950b697530bca8ff9deb54d44ffeebfc8319a7461",
   "instructions": {
     "en": "Fill decisions using the selected input. Set instance_sha256 to SHA-256 of the input file bytes and remove template before submission.",
     "native_decisions": {
-      "en": "Fill the native fields for the complete solution. Empty arrays or objects denote structures sized from the selected input.",
-      "zh": "填写本题的完整决策。数组或对象的长度、实体编号等取自当前实例。"
+      "en": "Copy metadata.instance_id into instance_id. List every positive beta weight with its state and full feasible action, leaving only zero weights implicit. Supply the optimal dual prices eta, tau, rho from the first stage. The action fields outside beta are for observed_state. Set objective_value to the second-stage cost, immediate cost plus the discounted expected next-state value at those prices. The full d_alp, policy, greedy representation is also accepted.",
+      "zh": "instance_id 取自 metadata.instance_id。逐项填写所有正权重、对应状态及完整可行动作，未列出的权重视为零。eta、tau、rho 是第一阶段最优对偶价格。beta 外的动作字段对应 observed_state。objective_value 填第二阶段费用，即即时成本加上按上述价格计算的折扣期望延续成本。也可提交包含 d_alp、policy、greedy 的完整表示。",
+      "array_axes": {
+        "x, tau": "[T][K][L][max_visits[k]]",
+        "y, r, z, rho": "[K][L]",
+        "n": "[T][K][L]",
+        "w, f": "[L]",
+        "o": "[L][L]",
+        "eta, u, q, g, weight": "scalar",
+        "T": "derived.T"
+      }
     },
     "zh": "根据本次实例填写 decisions，将实例文件原始字节的 SHA-256 填入 instance_sha256，并在提交时删除 template 标记。"
   },

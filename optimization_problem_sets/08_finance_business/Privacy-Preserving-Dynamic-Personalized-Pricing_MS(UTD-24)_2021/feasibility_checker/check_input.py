@@ -102,7 +102,7 @@ def arrays(instance, scratch, expected):
 
 # Only use senses documented for this particular tier. A paper may use
 # opposite directions on the empirical and synthetic data.
-PUBLISHED_SENSES = {'large': 'max', 'real': 'max'}
+PUBLISHED_SENSES = {'small': 'min', 'medium': 'min', 'large': 'max', 'real': 'max'}
 
 
 def _number(x):
@@ -169,6 +169,8 @@ def validate_submission(packet, cases, tier, info, state):
                    "feasible_not_proven_optimal", "feasible_heuristic", "time_limit_feasible",
                    "time_limit", "completed", "exact_optimal", "certified_global_interval",
                    "analytic_global_optimum_certified", "analytic_fixed_band_profit_global_optimum"}
+        if tier in ("small","medium") and state["problem_id"] == "P0498":
+            allowed.add("policy_evaluated")
         if not tier and state["problem_id"] == "P0491":
             allowed.add("conflicting_printed_no_sale_dynamics")
         if not tier and state["problem_id"] == "P0172":

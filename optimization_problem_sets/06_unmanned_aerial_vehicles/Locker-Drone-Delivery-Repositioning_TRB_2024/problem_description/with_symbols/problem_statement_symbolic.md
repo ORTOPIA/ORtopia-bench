@@ -11,3 +11,7 @@ A complete operational plan must execute every labelled loaded task exactly once
 For each flight $h$, loading starts at $a_h$ no earlier than release and availability of the assigned drone. Departure, arrival and completion times are $D_h=a_h+\ell_h$, $A_h=D_h+1000\lambda_{i_hj_h}/v_{\rm fly}$ and $C_h=A_h+\ell_h$. Speed $v_{\rm fly}>0$ is in metres per second. For loaded flights, loading and unloading each take $\ell_h=\ell$ seconds. Empty flights have zero release time and $\ell_h=0$. The drone becomes available for its next flight upon completion of unloading.
 
 Total distance $z_{\rm total}$ equals the empty-flight distance plus the sum of the distances of all loaded tasks.
+
+**Instance encoding and schedule.** Small instances supply `distance_km`. In the medium tier use Euclidean distances between `locker_coordinates` in kilometres. In the large tier compute each route length in metres as `ceil(norm(xy[i]-xy[j])/coordinate_divisor)` and divide by 1,000 to obtain kilometres. Only empty flights contribute to the objective.
+
+The drone may wait before loading. Different drones may fly at the same time. At each site apply all arrivals and departures at the same instant together. Small and medium schedules use the supplied task IDs, or `null` for an empty flight. In the large tier, each row of `legs` contains the zero-based drone, origin, destination and zero-based task row (−1 for empty). The matching `times` row gives loading start and completion after unloading in seconds.

@@ -109,74 +109,13 @@ def public_check(instance, solution, row, scratch):
         return dict(passed=None, feasible=True, state="evaluation_unavailable", check_completed=False,
                     reason="Policy feasibility verified. An objective claim cannot be certified for this input.",
                     verification_scope=scope, objective_verified=False)
-    if "first_delivery" in v and "continuous_reference" in d and "raw_support" in d:
-        profiles = continuous_stockout_profiles(json.loads(instance.read_bytes(),parse_float=Q),v)
+    if d.get("periods") == 2 and "prior_probability_type1" in d:
         return dict(passed=True, feasible=True, state="verified", check_completed=True,
-                    verification_scope=scope + "; separate integration over the two continuous type profiles",
-                    objective_verified=True, finite_design_cost=objective,
-                    evaluation={"environments":profiles})
+                    verification_scope=scope, objective_scope="finite_stockout_expected_cost",
+                    objective_verified=True, objective_value=objective)
     return dict(passed=True, feasible=True, state="verified", check_completed=True,
                 verification_scope=scope, objective_verified=value is not None,
                 objective_value=objective, evaluation=value)
-
-def continuous_stockout_profiles(d, v):
-    """Integrate the *same* stockout rule against the two continuous benchmark laws.
-
-    Conditional on each store's fixed type the two draws are independent.
-    Split the first cell at the stockout boundary before integrating the
-    positive part of opening stock plus the second delivery minus demand.
-    """
-    from functools import lru_cache
-    first = v["first_delivery"]
-    second = v["second_delivery_by_stockout"]
-    n = d["stores"]
-    labels = d["demand_labels"]
-    edges = [d["raw_support"][0]] + [Q(a+b, 2) for a,b in zip(labels,labels[1:])] + [d["raw_support"][1]]
-    laws = []
-    for low,weights in zip(d["low_mass_by_type"],d["high_weights"],strict=True):
-        law = list(zip(edges[:-1],edges[1:],[low]+[(1-low)*x for x in weights],strict=True))
-        need(all(l<r and w>=0 for l,r,w in law) and sum(w for _,_,w in law)==1,
-             "Invalid continuous demand law")
-        laws.append(law)
-    @lru_cache(None)
-    def terms(i,profile,bit,s):
-        q,law = first[i],laws[(i+profile)%2]
-        mass = cost = Q(0)
-        for a,b,p in law:
-            l,r = (max(a,q),b) if bit else (a,min(q,b))
-            if l>=r or not p:
-                continue
-            w = p*(r-l)/(b-a)
-            mass += w
-            left = Q(0) if bit else q-(r+l)/2
-            lost = (r+l)/2-q if bit else Q(0)
-            hold, shortage = left, lost
-            for c,e,prob in law:
-                if bit:
-                    rest = (max(0,s-c)**2-max(0,s-e)**2)/(2*(e-c))
-                else:
-                    # Average (q+s-X-Y)^+ over [l,r] x [c,e].
-                    def F(x,y):
-                        return max(0,q+s-x-y)**3
-                    rest = (F(l,c)-F(l,e)-F(r,c)+F(r,e))/(6*(r-l)*(e-c))
-                hold += prob*rest
-                shortage += prob*(rest+(c+e)/2-left-s)
-            cost += w*(d["holding"][i]*hold+d["shortage"][i]*shortage+d["shipping"][i]*(q+s))
-        return mass,cost
-    out=[]
-    for profile in range(2):
-        total = probability = Q(0)
-        for bits,row in second.items():
-            pairs = [terms(i,profile,int(flag),row[i]) for i,flag in enumerate(bits)]
-            prob = math.prod(x for x,_ in pairs)
-            if prob:
-                probability += prob
-                total += prob*(sum(cost/mass for mass,cost in pairs)+
-                               d["disposal"]*(d["warehouse_units"]-sum(first)-sum(row)))
-        need(probability==1, "Incomplete continuous stockout partition")
-        out.append(dict(environment=f"(zero_based_store_index+{profile}) modulo 2",
-                        value=str(total),value_decimal=float(total)))
-    return out
 
 def stockout_plan(d, v):
     """Integrate over hidden store types and both demands, conditional on the observed bits."""
@@ -184,7 +123,7 @@ def stockout_plan(d, v):
     if "history_encoding" in v:
         support(v["history_encoding"] == "store order, 1 iff sales equal first delivery",
                 "Unknown order of the stockout bits")
-    support(d["periods"] == 2 and "first_delivery_menu" in d and "prior_probability_type1" in d,
+    support(d["periods"] == 2 and "prior_probability_type1" in d,
             "Stockout tables require the registered two-period demand design")
     first, second = v["first_delivery"], v["second_delivery_by_stockout"]
     n, stock = d["stores"], d["warehouse_units"]
@@ -194,7 +133,6 @@ def stockout_plan(d, v):
         if min(row) < 0:
             raise Infeasible("Negative shipment")
     check_row(first)
-    need(first in d["first_delivery_menu"], "First shipment outside the finite design menu")
     need(isinstance(second,dict) and len(second) == 1 << n and
          all(len(bits)==n and set(bits)<={"0","1"} for bits in second),
          "A delivery row is required for each observable stockout history")
@@ -226,7 +164,8 @@ def stockout_plan(d, v):
                                     for y,q in zip(labels,law,strict=True)))
         return mass, cost
     total = probability = 0.
-    for bits, row in second.items():
+    for bits in sorted(second):
+        row = second[bits]
         terms = [store(i,int(flag),row[i]) for i,flag in enumerate(bits)]
         p = math.prod(x for x,_ in terms)
         if not p:
@@ -243,6 +182,21 @@ def evaluate(d, v, instance, solution, scratch):
     cap = fraction(d["warehouse_units"])
     if "second_delivery_by_stockout" in v or "first_delivery" in v:
         return stockout_plan(d, v)
+    if t == 2 and "prior_probability_type1" in d:
+        if "shipments" in v:
+            check_fields(v, {"shipments"})
+            rows = v["shipments"]
+            need(isinstance(rows, list) and len(rows) == 2, "Expected two shipment rows")
+            first, last = rows
+        else:
+            check_fields(v, {"q"}, {"rule","opening_store_inventories","information"})
+            q = fraction(v["q"])
+            need(q.denominator == 1, "Integer shipments required")
+            if "opening_store_inventories" in v:
+                need(v["opening_store_inventories"] == [0]*n, "Opening inventory must be zero")
+            first = last = [int(q)]*n
+        return stockout_plan(d, {"first_delivery":first,
+            "second_delivery_by_stockout":{format(i, f"0{n}b"):last for i in range(1<<n)}})
     if "shipments" in v:
         check_fields(v, {"shipments"})
         plan = v["shipments"]

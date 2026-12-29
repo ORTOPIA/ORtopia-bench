@@ -2,11 +2,15 @@
   "benchmark": {
     "type": "bounds",
     "sense": "max",
-    "lower_bound": "12772931590973/225008325000000",
-    "upper_bound": "51164689986859/900033300000000",
+    "lower_bound": 0.04729384344607529,
+    "upper_bound": 0.047294699203158,
     "evidence": {
-      "source": "lower_bound, upper_bound",
-      "basis": "所选实例的目标区间，按上下界比较。"
+      "method": "Feasible two-state period-three cycle. Exact convolution and supporting hyperplanes in mean-demand space bound all cycle lengths 1 to 8, including terminal corrections."
     }
   },
-  "instance_sha256":"909d25b13e6ccc4240ed343c107b8d5bddc29a87f7cf336b03c913b8ef136d67","array_sha256":"5bdf889628b86abcac17d651f4a9a8273af54f93c191db74d45e03d177316c5d","objective_sense":"max","lower_bound":"12772931590973/225008325000000","upper_bound":"51164689986859/900033300000000"}
+  "instance_sha256": "63b680398068887b7437b96989d36ff537e5675e38cb40e8a982cef40e7a91d8",
+  "array_sha256": "5bdf889628b86abcac17d651f4a9a8273af54f93c191db74d45e03d177316c5d",
+  "objective_sense": "max",
+  "lower_bound": 0.04729384344607529,
+  "upper_bound": 0.047294699203158
+}

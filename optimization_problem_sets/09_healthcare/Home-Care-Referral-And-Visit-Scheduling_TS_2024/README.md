@@ -17,7 +17,7 @@ Cross-domain research: Warehousing, Logistics and Supply Chains.
 <!-- benchmark:compiled-math:start -->
 ## Mathematical model
 
-The complete selected LaTeX model is compiled below, preserving its original language, notation, objective, constraints and source qualifications. The vector pages can be enlarged. [LaTeX source](mathematical_model.tex).
+[LaTeX source](mathematical_model.tex).
 
 ![Mathematical model, page 1 of 5 pages](assets/mathematical_model/page-01.svg)
 
@@ -36,11 +36,6 @@ The complete selected LaTeX model is compiled below, preserving its original lan
 
 A home-care provider decides which new referrals to accept, schedules first visits, and plans a single regular nurse's daily visits, diversions to on-call nurses, and overtime. Referrals and total visit requirements are uncertain; the need for another visit becomes known during the current visit. Accepted patients remain in care until discharge, with prescribed follow-up intervals. The provider first calibrates approximate long-term costs, then selects daily arrangements under first-visit deadlines and specified travel and working-time requirements, balancing rejection, diversion, travel, and overtime costs against estimated future care obligations.
 <!-- benchmark:scenario-summary:end -->
-
-
-The large cases use a state capacity parameter of 7. The complete D-ALP has 2,052,000 variables and 2,052,006 constraints. The solver first solves this LP, then computes the greedy daily decision. The published objective is from that second step.
-
-`python generator.py --scale large --output-dir generated --seed 20260727`
 
 <!-- benchmark:paper-citation:start -->
 ## Paper reference
@@ -69,43 +64,35 @@ Sources: [DOI / publication](https://doi.org/10.1287/trsc.2023.0120) · [Crossre
 
 | File or directory | Contents |
 | --- | --- |
-| [paper.pdf](paper.pdf) | Source paper |
-| [mathematical_model.tex](mathematical_model.tex) | Complete selected model and source qualifications |
-| [generator.py](generator.py) | Standalone instance construction, solving and checking |
-| [data_instances/README.en.md](data_instances/README.en.md) | Three small, four medium and three large instances, with results |
+| [mathematical_model.tex](mathematical_model.tex) | Mathematical model |
+| [generator.py](generator.py) | Instance generator |
+| [data_instances](data_instances) | Input files by tier |
 | [problem_description/with_symbols](problem_description/with_symbols) | Chinese and English symbolic descriptions |
 | [problem_description/without_symbols](problem_description/without_symbols) | Chinese and English plain-language descriptions |
-| [solver_code](solver_code) | Solver, mathematical checker and source manifest |
+| [solver_code](solver_code) | Solver and mathematical checker |
 
-## Selected model and input scope
+## Decisions by tier
 
-The full D-ALP is followed by daily greedy optimization using its optimal dual prices. This is an affine approximation to discounted infinite-horizon value, not an exact dynamic program. All scheduled-patient features and action constraints remain, with source qualifications on state weights, tuning endpoints and boundary indices disclosed.
+Calibrate the continuation value using the instance relevance coefficients. In the given state, minimize immediate cost plus discounted expected continuation cost over referral acceptance, visit schedules, diversions and routes.
 
-The complete model above retains the source qualifications. Public inputs separate mathematical data from construction witnesses and generation-audit metadata. Reference results keep their actual solver status and objective. The checker recomputes model constraints and the submitted objective; it accepts other feasible solutions and does not certify global optimality from a status label.
+[Symbolic statement](problem_description/with_symbols/problem_statement_symbolic.md) · [Plain-language statement](problem_description/without_symbols/problem_statement_plain.md) · [Model details](problem_description/model_details.md)
 
 **Source version:** The attached PDF is the March 12, 2024 preprint (arXiv:2403.11410v1, submitted March 18). The reference on this page identifies the corresponding published article.
 
 ## Generate, solve and check
 
-Run these commands from this problem directory. Generation does not run an optimizer unless `--solve` is specified. Install the dependencies used by the bundled source; optimization with Gurobi requires `gurobipy` and a valid license.
-
-If independent quality checks explicitly reject a batch, the generator changes the seed for the whole batch, with at most 8 attempts. The manifest records `requested_seed`, `effective_seed` and rejection reasons; use `--max-generation-attempts 1` to use only the supplied seed. Public inputs are written only after all selected instances pass validation.
-
-Install the runtime dependencies for this batch with the following command. Gurobi optimization also requires a valid license.
+Run these commands from the problem directory. The example solves small I001 and checks its decisions. Solving requires a valid Gurobi license.
 
 ```shell
 python -m pip install gurobipy numpy mpmath
+python solver_code/solver.py --instance data_instances/small/I001/instance.json --time-limit 3600 --output my_solution.json
+python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution my_solution.json
 ```
 
-```shell
-python generator.py --output-dir generated --scale all --seed 20261117
-python generator.py --output-dir generated_solved --scale small --seed 20261117 --solve
-python generator.py --check --instance data_instances/small/I001/instance.json --solution data_instances/small/I001/solution.json --output check_report.json
-python solver_code/check_feasibility.py --instance-file data_instances/small/I001/instance.json --solution data_instances/small/I001/solution.json --output check_report.json
-```
+To generate a separate input, keep the repository’s `tools/generators/` directory and run `python generator.py --scale small --seed 42 --out new_inputs`.
 
 <!-- benchmark:standard-submission:start -->
-## Standard submissions
+## Submission format
 
-Standard submission: all ten instances of this problem share [solution_template.json](solution_template.json) in the problem directory. In a copy, enter the SHA-256 of the selected instance file and your own decisions. Remove the top-level `template` marker and save as `my_solution.json`. The evaluator can use the local checker or `tools/check_added_problems.py`. See [filling the template and checking feasibility](../../../docs/SUBMISSIONS.en.md).
+Use the [solution template](solution_template.json) with the identifiers and dimensions of the selected instance.
 <!-- benchmark:standard-submission:end -->

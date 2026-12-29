@@ -1,0 +1,18 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0213",
+  "instance_sha256": "4ebe9fa94704f8ab8a31244251bfbb8e6f83da9b1366edbd5e7643b3ebda9140",
+  "template": true,
+  "decisions": {
+    "variables": {
+      "network_dispatch": "district-meter-f64-v1",
+      "inlet_pressure": null,
+      "source_injection": null,
+      "meter_withdrawals": []
+    }
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Enter inlet pressure, total injection and one positive withdrawal for each meter in input order. The list may also be encoded as Base64 of zlib-compressed little-endian float64 bytes.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。填写入口压力、总注入量和按编号排列的各表计正取气量。也可将取气量按小端 float64 字节序列用 zlib 压缩后转为 Base64。"
+  }
+}

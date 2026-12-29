@@ -1,0 +1,17 @@
+{
+  "schema_version": "benchmark.template.v1",
+  "problem_id": "P0363",
+  "instance_sha256": "00250082365e499c4a1da61171a34ada3ce5dbabd616484a514923dfa08ed9ab",
+  "template": true,
+  "decisions": {
+    "decision_values": {
+      "encoding": "default_zero_named_v1",
+      "zero_default": 0,
+      "nonzero_values": {}
+    }
+  },
+  "instructions": {
+    "en": "Fill decisions for this instance. Remove template and instructions before submission. Only omitted coordinates are zero. Use x[i,j,k] on every possible arc, r[i,t,k] and d[i,t,k] at stations and depots, and tau[i,k], b[i,k], u[i,k] at all nodes. Use the IDs and time periods in model_data and number vehicles from 1. Respect all node windows, including unused nodes.",
+    "zh": "按本实例填写 decisions，提交时删除 template 和 instructions。省略的变量取零。所有合法弧填 x[i,j,k]，充电站和两端车场填 r[i,t,k]、d[i,t,k]，所有节点填 tau[i,k]、b[i,k]、u[i,k]。使用 model_data 给出的编号和时段，车辆编号从 1 开始。未访问节点也受时间窗约束。"
+  }
+}

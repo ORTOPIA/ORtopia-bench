@@ -97,11 +97,12 @@ def check(pid, instance: Path, solution: Path, scratch: Path, *, registered_poli
         policy = candidate["policy"]
         if candidate.get("case_id", model["id"]) != model["id"]:
             return dict(passed=False, feasibility_passed=None, reason="Wrong policy case")
-        if not isinstance(policy, dict) or set(policy) != {"priority", "staffing", "rule"}:
+        if (not isinstance(policy, dict) or not {"priority","staffing","rule"} <= set(policy) or
+                (policy.get("rule") != "occupancy_table" and set(policy) != {"priority", "staffing", "rule"})):
             return dict(passed=None, feasibility_passed=None, reason="Expected staffing, priority and rule")
         rule = policy["rule"]
-        if not isinstance(rule, str) or rule.strip().lower() not in {
-            "greedy activity priority", "greedy_priority",
+        if not isinstance(rule, str) or rule not in {
+            "occupancy_table", "greedy activity priority", "greedy_priority",
             "greedy priority: allocate min(remaining class, remaining pool) in listed order",
             "at time zero and after each event, greedily assign min(remaining population, remaining pool capacity) in listed one-based activity order, allowing preemption.",
         }:
@@ -117,10 +118,22 @@ def check(pid, instance: Path, solution: Path, scratch: Path, *, registered_poli
             return dict(passed=False, feasibility_passed=None, reason="Priority must permute all activity IDs")
         if any(key in candidate for key in ("decisions","policy_file","control","dispatch_matrix","actions")):
             return dict(passed=None, feasibility_passed=None, reason="Conflicting policies")
-        return dict(passed=None, feasibility_passed=True, optimality_passed=None,
-                    objective_verified=False, category="policy_only",
-                    verification_scope="Fixed staffing and greedy activity priority for all queue states",
-                    reason="Policy feasible. The submitted estimate lacks a verified held-out certificate.")
+        if set(candidate) - {"policy", "case_id", "instance_sha256", "problem_id"}:
+            return dict(passed=False, reason="Submit the policy without unverified claims")
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solver_code"))
+        import package_io as package
+        package.environment()
+        _, official, _ = package.check_release()
+        if not any(e["id"]==model["id"] and e["sha256"]==package.sha(instance)
+                   for e in official["instances"]):
+            return dict(passed=False, reason="Input differs from the registered population law")
+        import feedback
+        try:
+            return feedback.evaluate(model,policy)
+        except feedback.Infeasible as exc:
+            return dict(passed=False, feasibility_passed=False, reason=str(exc))
+        except (ValueError, TypeError, OverflowError) as exc:
+            return dict(passed=False, format_passed=False, reason=str(exc))
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solver_code"))
     import package_io as package
 
@@ -187,6 +200,9 @@ def check(pid, instance: Path, solution: Path, scratch: Path, *, registered_poli
         "passed": True,
         "verification": result,
         "verified_estimate": result["policy_cost"],
+        "estimate_verified": True,
+        "objective_scope": "population_expected_cost",
+        "objective_sense": "min",
         "estimated_confidence_interval_99": result["policy_cost_99pct_ci"],
         "feasibility_passed": True,
         "optimality_passed": None,
