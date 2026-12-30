@@ -1,0 +1,20 @@
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": {
+      "individual": "46331217/250",
+      "shared": "46581921/250",
+      "unmasked_individual": "46331217/250"
+    },
+    "upper_bound": {
+      "individual": "46331217/250",
+      "shared": "46581921/250",
+      "unmasked_individual": "46331217/250"
+    }
+  },
+  "problem_id": "P0481",
+  "instance_id": "I004",
+  "instance_sha256": "35f2ca03205c53402cf3e6666cd5a0d3ccfa42bbc8dc7ca221992ca9e5faa988",
+  "sense": "min"
+}

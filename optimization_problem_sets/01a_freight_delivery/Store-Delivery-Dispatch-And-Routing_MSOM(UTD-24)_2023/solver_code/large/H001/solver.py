@@ -1,492 +1,96 @@
-import os
-import time
-import sys
-import json
-import random
-import itertools
-from functools import lru_cache
+"""P0067 large H001. Reoptimize a pool of unordered customer sets.
+Uses Python 3.10+, NumPy, SciPy with milp (HiGHS).
+The sets constrain the search only. No visit order, dispatch vector,
+assignment of groups to vehicles or solution objective is read from a file.
+"""
 from pathlib import Path
-
-started = time.monotonic()
-budget = int(os.environ['ORTOPIA_SECONDS_LEFT'])
-deadline = started + max(1, budget - min(75, max(3, budget // 12)))
-for key in ['OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS']:
-    os.environ[key] = '1'
+import zlib,base64,json,sys,hashlib,bisect,warnings
 import numpy as np
-import gurobipy as gp
+from scipy.optimize import milp,LinearConstraint,Bounds
+from scipy.sparse import csc_matrix
 
-source, output = map(Path, sys.argv[1:])
-config = json.loads(source.read_text())
-with np.load(source.parent / config['data_file'], allow_pickle=False) as data:
-    travel, demand, clock, occupied, minimum, costs, retention = (
-        data[key].astype(np.int32) for key in
-        ['travel', 'demand', 'clock', 'occupied', 'minimum', 'costs', 'retention'])
-depot = config['customers']
-fleet = config['fleet']
-capacity = config['capacity']
-latest = config['latest_delivery']
-service = config['service']
-available = fleet - occupied
-waves = range(len(clock))
-dist = travel.tolist()
-loads = demand.tolist()
-random.seed(config['seed'])
-rng = np.random.default_rng(config['seed'])
-environment = gp.Env(empty=True)
-environment.setParam('OutputFlag', 0)
-environment.setParam('Threads', 2)
-environment.start()
-
-
-def left():
-    return deadline - time.monotonic()
-
-
-@lru_cache(maxsize=180000)
-def evaluate(route):
-    elapsed = -service
-    last = depot
-    total = 0
-    for customer in route:
-        elapsed += service + dist[last][customer]
-        total += elapsed
-        last = customer
-    duration = elapsed + service + dist[last][depot]
-    return total, int(clock.searchsorted(duration)), elapsed, duration
-
-
-def initial():
-    pending = set(range(depot))
-    routes = []
-    radial = (travel[depot] + travel[:, depot]).tolist()
-    while pending:
-        first = max(pending, key=radial.__getitem__)
-        pending.remove(first)
-        route = (first,)
-        room = capacity - loads[first]
-        while room:
-            next_stop = min((node for node in pending if loads[node] <= room),
-                            key=lambda node: dist[route[-1]][node] + 0.35 * dist[first][node]
-                            - 0.12 * radial[node] - 2 * (loads[node] == room), default=None)
-            if next_stop is None:
-                break
-            candidate = route + (next_stop,)
-            if evaluate(candidate)[2] > latest:
-                break
-            pending.remove(next_stop)
-            route = candidate
-            room -= loads[next_stop]
-        routes.append(route)
-    return routes
-
-
-def occupation(routes):
-    if not routes:
-        return np.zeros(len(clock), dtype=int)
-    return np.sum([clock < evaluate(route)[3] for route in routes], axis=0, dtype=int)
-
-
-best = float('inf')
-
-
-def export(routes, counts):
-    global best
-    assert sorted(itertools.chain.from_iterable(routes)) == list(range(depot))
-    assert len(routes) <= available[0]
-    for route in routes:
-        assert route and sum(loads[node] for node in route) <= capacity
-        assert evaluate(route)[2] <= latest
-    assert np.all(counts >= minimum) and np.all(counts <= fleet)
-    used = retention[waves, :, counts].sum(axis=0) + occupation(routes)
-    assert np.all(used <= available[1:])
-    current = sum(evaluate(route)[0] for route in routes)
-    future = int(costs[waves, counts].sum())
-    objective = current + future
-    if objective < best:
-        best = objective
-        arcs = [(tail, head) for route in routes for tail, head in zip(route, route[1:])]
-        decisions = dict(starts=[route[0] for route in routes], ends=[route[-1] for route in routes],
-                         arcs=np.array(arcs).T.tolist(), dispatch=counts.tolist(), integer_error=[0.0])
-        temp = output.with_suffix('.saving')
-        temp.write_text(json.dumps(dict(decisions=decisions, objective=objective)))
-        temp.replace(output)
-        print(round(time.monotonic()-started, 2), objective, current, future, len(routes),
-              occupation(routes).tolist(), counts.tolist(), flush=True)
-    return objective
-
-
-@lru_cache(None)
-def subset_structure(size):
-    masks = np.arange(1 << size, dtype=np.int32)
-    bits = 1 << np.arange(size, dtype=np.int32)
-    included = (masks[:, None] & bits) != 0
-    layers = []
-    for count in range(2, size+1):
-        rows = masks[np.bitwise_count(masks) == count]
-        indices = np.nonzero(included[rows])[1].reshape(-1, count).astype(np.int32)
-        previous = rows[:, None] ^ bits[indices]
-        layers.append((rows, indices, previous))
-    return included.astype(np.int32), layers
-
-
-def partitions(blocks, weight, price, split, top):
-    size = len(blocks)
-    included, layers = subset_structure(size)
-    load = included @ np.array([sum(loads[node] for node in block) for block in blocks], np.int32)
-    full = len(load)-1
-    valid = (load <= capacity) & (load >= load[-1]-capacity)
-    choices = np.flatnonzero(valid[:len(load)//2])
-    choices = choices[choices > 0]
-    if not choices.size:
-        return []
-    heads = [block[0] for block in blocks]
-    tails = [block[-1] for block in blocks]
-    lengths = np.array(list(map(len, blocks)), np.int32)
-    counts = included @ lengths
-    internal = np.zeros(size, np.int32)
-    offset = np.zeros(size, np.int32)
-    for index, block in enumerate(blocks):
-        for tail, head in zip(block, block[1:]):
-            internal[index] += service + dist[tail][head]
-            offset[index] += internal[index]
-    jump = travel[np.ix_(tails, heads)] + service + internal[:, None]
-    base = travel[depot, heads]
-    infinity = 10000000
-    value = np.full((len(load), size), infinity, np.int32)
-    duration = np.zeros_like(value)
-    path = np.zeros_like(value, dtype=np.int8)
-    positions = np.arange(size)
-    single = 1 << positions
-    duration[single, positions] = travel[tails, depot] + service + internal
-    value[single, positions] = weight * duration[single, positions] + offset
-    for rows, indices, previous in layers:
-        keep = load[rows] <= capacity
-        if not np.any(keep):
-            break
-        rows = rows[keep, None]
-        indices = indices[keep]
-        previous = previous[keep]
-        factor = counts[previous]
-        alternatives = value[previous] + jump[indices] * (factor + weight)[:, :, None]
-        tail = alternatives.argmin(axis=2)
-        value[rows, indices] = alternatives.min(axis=2) + offset[indices]
-        duration[rows, indices] = duration[previous, tail] + jump[indices, tail]
-        path[rows, indices] = tail
-    masks = np.r_[choices, full ^ choices]
-    returns = duration[masks] + base
-    periods = np.searchsorted(clock, returns)
-    latency = value[masks] + base * (counts[masks,None] + weight) - weight * returns
-    scores = latency + price[periods]
-    start = scores.argmin(axis=1)
-    score = scores[np.arange(len(masks)), start]
-    pairs = score[:len(choices)] + score[len(choices):]
-    selected = np.argsort(pairs)[:top].tolist()
-    original = (1 << split) - 1
-    original = min(original, full ^ original)
-    if original in choices:
-        selected.append(int(choices.searchsorted(original)))
-    def restore(index):
-        mask = int(masks[index])
-        node = int(start[index])
-        route = ()
-        while mask:
-            route += blocks[node]
-            successor = int(path[mask, node])
-            mask ^= 1 << node
-            node = successor
-        return route
-    result = []
-    for index in selected:
-        pair = restore(index), restore(index+len(choices))
-        if all(evaluate(route)[2] <= latest for route in pair):
-            result.append(pair)
-    return result
-
-
-def combine(first, second, weight, price, limit, top):
-    blocks = [(node,) for node in first + second]
-    split = len(first)
-    while len(blocks) > limit:
-        cut = min((index for index in range(1, len(blocks)) if index != split),
-                  key=lambda index: dist[blocks[index-1][-1]][blocks[index][0]] + random.random()*6)
-        blocks[cut-1:cut+1] = [blocks[cut-1]+blocks[cut]]
-        split -= cut < split
-    return partitions(blocks, weight, price, split, top)
-
-
-def master(routes, counts, changes, radius, seconds, continuous=False):
-    with gp.Model(env=environment) as model:
-        model.Params.TimeLimit = max(0.05, min(seconds, left()))
-        model.Params.MIPGap = 0
-        kind = gp.GRB.CONTINUOUS if continuous else gp.GRB.BINARY
-        by_route = [[] for route in routes]
-        moves = []
-        balance = [gp.LinExpr() for wave in waves]
-        conservation = {}
-        fleet_change = gp.LinExpr()
-        for removed, added, *transfer in changes:
-            old = [routes[index] for index in removed]
-            delta = sum(evaluate(route)[0] for route in added)-sum(evaluate(route)[0] for route in old)
-            var = model.addVar(obj=delta, vtype=kind)
-            var.Start = 0
-            moves.append((var, removed, added))
-            fleet_change.addTerms(float(len(added)-len(removed)), var)
-            if transfer and transfer[0] is None:
-                for sign, group in ((1,old),(-1,added)):
-                    for node in itertools.chain.from_iterable(group):
-                        conservation.setdefault(node, gp.LinExpr()).addTerms(float(sign), var)
-            elif transfer:
-                outgoing, incoming = transfer
-                conservation.setdefault(outgoing, gp.LinExpr()).addTerms(1., var)
-                conservation.setdefault(incoming, gp.LinExpr()).addTerms(-1., var)
-            for index in removed:
-                by_route[index].append(var)
-            diff = occupation(added)-occupation(old)
-            for wave in np.flatnonzero(diff):
-                balance[wave].addTerms(float(diff[wave]), var)
-        model.addConstr(fleet_change <= int(available[0])-len(routes))
-        for balance_row in conservation.values():
-            model.addConstr(balance_row == 0)
-        for group in by_route:
-            if group:
-                model.addConstr(gp.quicksum(group) <= 1)
-        options = []
-        for wave in waves:
-            low = max(int(minimum[wave]), int(counts[wave])-radius)
-            high = min(fleet, int(counts[wave])+radius)
-            choices = range(low, high+1)
-            variables = [model.addVar(obj=int(costs[wave, num]), vtype=kind) for num in choices]
-            for num, var in zip(choices, variables):
-                var.Start = int(num == counts[wave])
-            model.addConstr(gp.quicksum(variables) == 1)
-            options.append((choices, variables))
-            for later in range(wave, len(clock)):
-                coeff = retention[wave, later, low:high+1]
-                if coeff.any():
-                    balance[later].addTerms(coeff.tolist(), variables)
-        rhs = available[1:] - occupation(routes)
-        bounds = [model.addConstr(balance[wave] <= int(rhs[wave])) for wave in waves]
-        model.optimize()
-        if not model.SolCount:
-            return routes, counts, None
-        if continuous:
-            center = [sum(num*var.X for num,var in zip(*option)) for option in options]
-            return routes, np.rint(center).astype(int), np.array([-bound.Pi for bound in bounds])
-        new_counts = np.array([next(num for num,var in zip(*option) if var.X > .5) for option in options])
-        result = routes.copy()
-        for var, removed, added in moves:
-            if var.X > .5:
-                for index in removed:
-                    result[index] = None
-                result.extend(added)
-        return [route for route in result if route], new_counts, None
-
-
-def neighbors(routes):
-    members = np.array(list(itertools.chain.from_iterable(routes)))
-    offsets = np.cumsum([0]+list(map(len, routes[:-1])))
-    between = travel[np.ix_(members,members)]
-    closest = np.minimum.reduceat(np.minimum.reduceat(between, offsets), offsets, axis=1)
-    sizes = np.array(list(map(len, routes)))
-    mean = np.add.reduceat(np.add.reduceat(between, offsets), offsets, axis=1)/np.outer(sizes,sizes)
-    metric = closest + mean*.6 + rng.exponential(4, mean.shape)
-    np.fill_diagonal(metric, np.inf)
-    return np.argsort(metric, axis=1)
-
-
-def cycle_moves(routes, order, price):
-    target = random.choice([1, 2, 2, 3, 3, 4, 4, 5, 6])
-    groups = []
-    for route in routes:
-        parts = [part for length in range(1, 4) for part in itertools.combinations(route, length)
-                 if sum(loads[node] for node in part) == target]
-        random.shuffle(parts)
-        groups.append(parts[:3])
-    proposals = []
-    for index, route in enumerate(routes):
-        for outgoing in groups[index]:
-            kept = tuple(node for node in route if node not in outgoing)
-            if not kept:
-                continue
-            base_cost, base_period, _, _ = evaluate(route)
-            nearby = []
-            for other in order[index, :12]:
-                for incoming in groups[other]:
-                    distance = sum(min(dist[node][member] for member in kept) for node in incoming)
-                    nearby.append((distance+random.random()*8, incoming))
-            for _, incoming in sorted(nearby)[:10]:
-                best_score = float('inf')
-                replacement = None
-                for sequence in (incoming,) if len(incoming)==1 else (incoming, incoming[::-1]):
-                    for cut in range(len(kept)+1):
-                        candidate = kept[:cut]+sequence+kept[cut:]
-                        cost, period, last, duration = evaluate(candidate)
-                        score = cost + price[period]
-                        if last <= latest and score < best_score:
-                            best_score = score
-                            replacement = candidate
-                if replacement is not None:
-                    delta = best_score-base_cost-price[base_period]
-                    proposals.append((delta+random.random()*30, ((index,), (replacement,), outgoing, incoming)))
-    return [move for score, move in sorted(proposals)[:1450]]
-
-
-def split_moves(routes, price):
-    moves = []
-    for index, route in enumerate(routes):
-        options = {}
-        for cut in range(1, len(route)):
-            for start in range(len(route)-cut+1):
-                first = route[start:start+cut]
-                second = route[:start]+route[start+cut:]
-                for part in ((first,second),(first[::-1],second),(first,second[::-1])):
-                    data = [evaluate(piece) for piece in part]
-                    if max(row[2] for row in data) > latest:
-                        continue
-                    signature = tuple(sorted(row[1] for row in data))
-                    score = sum(row[0]+price[row[1]] for row in data)
-                    if signature not in options or score < options[signature][0]:
-                        options[signature] = score, part
-        moves.extend(((index,), part) for score,part in sorted(options.values())[:5])
-    return moves
-
-
-def rebuild(routes, order, price):
-    seed = random.randrange(len(routes))
-    indices = [seed] + list(map(int,order[seed,:random.randint(3,7)]))
-    customers = tuple(node for index in indices for node in routes[index])
-    columns = {}
-    required = set()
-    def offer(route, force=False):
-        if not route or sum(loads[node] for node in route)>capacity:
-            return
-        cost, period, last, duration = evaluate(route)
-        if last > latest:
-            return
-        signature = frozenset(route), period
-        if signature not in columns or cost < columns[signature][0]:
-            columns[signature] = cost, route
-        if force:
-            required.add(signature)
-    for index in indices:
-        route = routes[index]
-        outsiders = [node for node in customers if node not in route]
-        for start in range(len(route)):
-            for end in range(start+1,len(route)+1):
-                kept = route[:start]+route[end:]
-                offer(route[start:end], True)
-                offer(kept, True)
-                if not kept or end-start>3:
+universe='c-obkS(+oO4um(956r__`aApI#*IH9Z9G(U--qh9k&*<VAr$z}pKzr%uUh9dOaAZr6R$YuHA23|OxGOwnzMPlrGB**^p}unO!9EWQLo(RRige{zG^8~>*MM})0AShSkuxg{i^!E7yY$*jntN0V}4%Cs3kt1Pg+(Vzw2lXA37TQo6bWX+nY|llD3`nJtyraq^oKD9h0PZjZtKh@}k#beAVgc(33r`sJCUksl;@Z5j@IRYVAtBUnPyJjs7y8TRg_K>ZVDr*!4v1dUv==XqMc=GS@B2VZMl-!}}@CuSI6RrKWK8Jg?r1hQ>AOSQ^h2Yk&QkiIr%zMMvJRuC0%u&4n;L9<~3Z6_;2vr<U8$A9}m=WtzsuwSb{_Yt~TxwaN#xX3UWx8E-BveQtWHchsWRuEoj*RpVW{Lx(f{V##8k7F3;N)9YGoD18wk2#2urXd!|&ho_#=Laj&VuWd{Pg?3h@mAk&O<s6nuYDK4njij5=utC^^E$6K^IerhC+ySBSs9;L6c-7}7Yc*NAX(cn|tsvJdygLwSF>65f<-Byrc}7j8l~kQq_d?`0y~>rCig$TXX0Mo@6)N)TxT<`iYL<q_kMvYJ6`I0>jc%pKW?9Xp&C5!7L+7yc_-I2zlC1e|ttdz0C_3l#MWk6|XZ`sI<y6|A;wH&{<cSsM+K&DwU(6O?^nTD`u}{T&vQtS(=}l2?d}a-lQQ8^dQ2cFu&Q<M;;_vVNX)AlWb2~fnb<TITkL8U!Knhtaw{<RIosE?0Qj*z8I3J3U0}M+i>ZEe6R_JvJpEKN2&L1g0aB7f**wnbc$eUD4dL~|-@RdzeI|vaa%OvM6l~AEDXxE&`aN&^aO)ZsGhhv}ySuy!>#f7F%k(kglGG<kY>Y8${+C$(dx74^4RNK1#AAw~PYDux7@Fr!P^^JlRoCTy16>e$b7%~SQ97uKcTP3-u3|PBd$8|DUq%5eH7Uir;hQ-V}v`V_9(#T$p+FN<ne^>q|MbCIBwV18g70pt*6O>YQ(g|e6d?w%MsVYm%RhFN^TR@%LLK!^g^`TBzP0gymMpbcQR~~I-b$KqOUP~X9Hz(G(Y7cd%%CJo*{H#0piB6q&<AchI4^QJbmzSY5UcETw)8)}A7Z2N)G6v!3w7tO&NYh29EDJ>;pv(ydqLppxbvETgNeUH=qxIAmCB4$KX_wl(f}>IHwC_OiR$^&nWF`3-w_1Ex%OhH?%9c_^Z7^FFg2-~NET=8bn4|-jV0}YcI1}Ehqi&N-{M3+B%aQvadKFaD-eZ6v9l}AlrpQ87`|CcFLe5eRk&jfFw@IlrQepfQ?m;3~`2ZAHB%|2LQ&jZo)V3Stqb@xcP$n5b4EcggI|Cl1q?fdZ!V?6T{B1@*rKvPKJCTJ_r+DKhTXw$I{{H>djXHoOWwR;=?b`oP0vVBofN9E78)YTqf6#Mk|DrcZ7Qs1gDgH9q|D%}FQjBuvyR=X!C=zH5*=H4tr{+`3#o`A|yn;i~$xd>%%sA^RHA0|s`Nemo8p5fxfsXdFfsTBRaCes7DYj}=O+hh0It_b*{S<Wz`zep+vhm*`*n`S&_#9rT1sOvrMnDnk0b)#x(?o?tkUqv{BfC^`xI)+Er(#_qO#X*w8^bF_*7#kx1&3G0@#dKuFS7oPy-2=b#+hvQ@}YDpOqu>x()KZdq*?AzGBvbr0Yx(>N52M%d<4U#w<wo4AF|^}qvr_IyKPY2Bswa&T^6nwMD=eZ9zvPDWe#2@2kLi_ZFFU9hYB$#?1@SjviML_de-Yl^Zb}j$EO%AvTx}$i~w2fywo>^Ed-7p3Yy(;I5-@#5_$=JwHz44E!<y}x=ZyprKbYn@~VWw>Yp|k`}Vr?RX-?^%ko3f3iZa0htiit6TUQBI3#dgzBS1cIBLXYI=!|$BT-Fs<OQ2|npDl>@ae^8nyF+0FO8a`v96e!6$D|ppO)sWRRcZJwDzreYv~!SSB{hdMG34&s-cF*7df&T@>8BHryWy~rcoFq8UsCg9iUYM9DzT;3R;8SJp%5P##8Gz4Y{Y*o#t5SMQ`Z&P4F>T-ES+XlUA7;jgE{glg@w>wk6DZYu6h)31xy!SU4#m5QSO}!~i%GOzVR{s2pkGcvI-^l$BwqhQv31rp49#GQP+3W)^%G4l?m)DLNFk&@S|<P~9Czy#c`GW_WPOVF^<OZOZu+e|t~{7eddyF1LuBs7zt1V+$E{u3rL0FGk~dsoTm&aX=zy)nHO7P8MYUJd})kwo;W7w=kEo6)7%t6**H%i%!~<(-u0ueiV|J5JCVw$fzxRd+Kho=IZxTr`k2AutsH~Wud0|6almv>|jy^K6@3;NPjkfOfnl~Y;cAXB%@5K(2Bq@x{x(Z^+181OZ}kYfO7l1Zh$-<J+_25r}W^DYTq0ZSpeEdZc!T)0$Gl#2GeIUW_5RFq?Fc;yLS(`yF8O7)MlDnMU}fP4l&*m+Py$it%6p%N8<-Zq>C|Q@&edQn*0tmZsc-PO$kUnPrB)pFse{_lN|axqecZq&*o;>GDq4?#L(#_8cQtznkE2HX;i4#f*zV}ZYF7I{!L2;1}b&9B@!zANxmg@J|wiTqbzenKapRlPg;Gc%Xh5>1@lb{X_eO20091r);#BWf7_wCwU{Th@G@70EbKm`xY*=8?bEQz9;Kd{9DsX*7S>T$LqeC8cM){mi>TTE?V$90IHr5P^-cwV5^9!16<N0hx)^BQpQMtIe=G$ot23p|U0en+M#@d3pR!2Oiieaft&|ncov25nuIJ>$%8(fd9)RC{k1_(F{T$sR8|KDDnt?P10W7`ml%ae2O&jXG@>)~(X_DsaA!$IxW0Yb?{CoaPv6Zi5u|@c0k{0JrB&F4$G7DK7QpWfWt*pNSUpj_?LZ!=F!B68&1Zh3YaXvq6`85Z0G!!qWN!s-Bb*(|sf``@cWD^%7Tvn?7eyM=e-s${ck2G_p^ifZ7yG8Ar_!MzTaEh6j;P^hd+u5I<23Ba{>H>;frbddc@^p5H(hnyPCi#~K<rW5zx8!|PnVzSsU9yaoROBE^EHd%DvoI(ll>5_42UK@Ba34%_$=b~a6hSgg&{y{Xm$8-)ZV!+hVA8l+OIWc*_`OS)<nDH(f(Hy#8Vwcfg${bAEnzLLt4M*0hm@)mOw*JMtpXlVn68?ECBdpl==N&2#x3oJ=H21F6WxgW>S9$Bu15gn&@ftYmAINK^p0D2=i?jopso9fOlws3XiLKlu<1C{Sq8E4=c)zP2q;g^NMk}$E@B;rfV~IILi*6ymd!_jBorsv<^y~*XkM6Np!Iq$eoiN*XVb!F9Y>+rcmIt>&cQs{<D#Rs`=W!(Ca>8f(cD8t(-k1XIc!&wF`;Zs*I?8KWpfe~^ew-T6sSd76YiJ-g_9Z&g8(Fpi~R^Nc1wF{`lj)V_Ngfo;YV^_)4eb$bdbx`AU7?$ktlQ!)9l>~1O|}|Xy~!;yP}RG^<>Yguzv%<NCV>@HykQYar{(K5roN5(i=L)*}-!<LK6{jn8^2O>g6eMqFhG+puGsCnUnyK-SBD=9QWvy?xd%Z7tAe*?#zqR6tp-%E4f35zn-f?yYk9YXzVhy&Evl9lrReXTIk?AlLvEQsl2?c8QM#d1UZlm?<`19rmuBUPE92T(x#jfnBh$@(&$_EH%^BF2<J@6l^NUzS<;`9dlY^|^XYIpH)R9%IGFvemg7@ADMuZ=MIq3+GNr@ignWY#VDhI~+Dee5bc~)O&4*(|obyJ+a9F;UCE!}y#U20T&f>nW7+TaQzO&Hr*%o+-3h5k6zbvLn=FW|)lIFX{Y7WiPE%99+()vyMF0mC7m>nh{yUUxzojVgGnQqbPr+cIr)+AWzv92{6nYGZx)~!LB^o6IKA0BX}%#@meV5wt&D{`^o+_EO$-F6i=YpuEKR=2IAut9QpzP5)&G_Kd)BqJ%Xxc)87*txNOL@^1=)&3)CCEv}*1yNW#q&Ih!?M2GcC;*4#H3-J2M<66uc?u}qD{#mWzV4hL{+n}kgE<@dk*|ld^3sBC;=-4X1$^smtcKj5qOS)EIUQ04G-dA1rDC0_&v{wg1tvU;49&(}Xm*hq1o?Wp4QDHE7Cy6;p)GfAFp=1$;J?22w!1>4fcv4LBAMR{;F{ykMxfN4k<Pm|;)h6t4>Q@4_UMCYF`qpi60e4<IbbCy<~C=2UeUd-<fcFG`wz@lU6OfAxXoyd;u_d|*TI2t0SJH1CE%08&XH6({fXNK7)!wS8X3O)9KMi0ZRVEp)oxVi8|%^!xkC5)CNT;=BntXA*8Sa$z(+Buw-9*F{D{R1&2&C^4BZTdqEbPwS`Q;|2}j7RE4^JP3FK$7%pg2|=-|FOZ<NER5fS)@YV<m~anh<S?<SyYJk0=M4cjQ&cN%zZIkA*mD<B#_K6yg4aQ^@$x9Xp(wD|b;Jd92MW2-{nqvIdlgd^_f&NNfx`Tau&=dD|`W&#GMyz>%2?pZmh;6i2HsrftoQH>w-78CS&qr~DgHC?_s%uC}p5uSx?w<@`BaeO_5LkAL?cEF`W@a41NJ0*{6zhjm=`frM7Q#(7O7wB1#lKHqh|JL;r53gW0bNQ<yyb<e7zJXl19(f|yN+|j&neySnZGN<wEnVaI82oAQT|oA~^}K~&rO#!r@goi;+&TSi|I6{4YhIM4d(+`&Y0{wv6Uk5LGu!5o7Ox`3|NaLkcp$+'
+def schedule(visits,T,n,clocks,limit):
+    # Pareto labeling. For a fixed visited set and last vertex a label
+    # with both a later arrival and larger sum of arrivals may be dropped.
+    m=len(visits)
+    end=(1<<m)-1
+    dp=[{} for i in range(1<<m)]
+    dp[0][n]=[(0,0,())]
+    choices={}
+    for mask in range(1<<m):
+        remaining=[(visits[j],mask|(1<<j)) for j in range(m) if not (mask>>j)&1]
+        for i,labels in dp[mask].items():
+            incumbent=float('inf')
+            for time,value,path in sorted(labels):
+                if value>=incumbent:
                     continue
-                for node in outsiders:
-                    if sum(loads[item] for item in kept)+loads[node] > capacity:
-                        continue
-                    for cut in range(len(kept)+1):
-                        offer(kept[:cut]+(node,)+kept[cut:])
-        for node in outsiders:
-            for cut in range(len(route)+1):
-                offer(route[:cut]+(node,)+route[cut:], True)
-    for repeat in range(300):
-        route = (random.choice(customers),)
-        room = capacity-loads[route[0]]
-        while room:
-            choices = [node for node in customers if node not in route and loads[node]<=room]
-            if not choices:
-                break
-            node = min(choices,key=lambda node:dist[route[-1]][node]+random.random()*9)
-            route += (node,)
-            room -= loads[node]
-            offer(route)
-            offer(route[::-1])
-    def priority(key):
-        members, period = key
-        cost, route = columns[key]
-        return (key not in required, (cost+price[period])/(sum(loads[node] for node in route)+1)*random.uniform(.75,1.25))
-    changes = [((index,), (), None) for index in indices]
-    changes.extend(((),(columns[key][1],),None) for key in sorted(columns,key=priority)[:1580])
-    return changes
+                incumbent=value
+                if mask==end:
+                    h=bisect.bisect_left(clocks,time+T[i][n])
+                    if h not in choices or (value,path)<choices[h]:
+                        choices[h]=(value,path)
+                for j,next_mask in remaining:
+                    arrival=time+T[i][j]
+                    if arrival<=limit:
+                        dp[next_mask].setdefault(j,[]).append((arrival,value+arrival,path+(j,)))
+        dp[mask].clear()
+    incumbent=float('inf')
+    for h,(value,path) in sorted(choices.items()):
+        if value<incumbent:
+            yield value,h,path
+            incumbent=value
 
-
-def search():
-    routes = initial()
-    counts = minimum.copy()
-    export(routes, counts)
-    _, center, prices = master(routes, np.full(len(clock), 70), [], 69, 2, True)
-    routes, counts, _ = master(routes, center, [], 22, 2)
-    export(routes, counts)
-    seen = set()
-    iteration = 0
-    stalled = 0
-    while left() > 1:
-        iteration += 1
-        _, center, dual = master(routes, counts, [], 40, 1, True)
-        if dual is not None:
-            prices = .65*prices+.35*dual
-        price = np.r_[0, np.cumsum(prices*rng.uniform(.8, 1.2, len(clock)))]
-        order = neighbors(routes)
-        if iteration == 1 or iteration % 7 == 0:
-            changes = split_moves(routes, price)
-            routes, counts, _ = master(routes, counts, changes[:1450], 15, 1.6)
-            export(routes, counts)
-            order = neighbors(routes)
-        if iteration > 3 and iteration % 3 == 0:
-            before = best
-            for repeat in range(3):
-                if left() < 2:
-                    break
-                order = neighbors(routes)
-                if repeat == 0:
-                    changes = cycle_moves(routes, order, price)
-                else:
-                    changes = rebuild(routes, order, price)
-                routes, counts, _ = master(routes, counts, changes, 10, 1.2)
-                if export(routes, counts) < before:
-                    stalled = 0
-            continue
-        moves = {}
-        visits = 0
-        for rank in range(18):
-            for first in random.sample(range(len(routes)), len(routes)):
-                second = int(order[first, rank])
-                lower, upper = sorted((first, second))
-                pair = routes[lower], routes[upper]
-                weight = random.choice([0, 2, 5, 15, 100]) if iteration > 2 else 50
-                limit = 11 if iteration < 4 else random.choice([11, 12, 13, 14])
-                key = (pair, weight, min(limit,sum(map(len,pair))))
-                if key in seen:
-                    continue
-                seen.add(key)
-                visits += 1
-                for candidate in combine(*pair, weight, price, limit, 8):
-                    for index, route in zip((lower, upper), pair):
-                        for replacement in candidate:
-                            if set(replacement) == set(route) and replacement != route:
-                                signature = (index,), (evaluate(replacement)[1],)
-                                if signature not in moves or evaluate(replacement)[0] < moves[signature][0]:
-                                    moves[signature] = evaluate(replacement)[0], (replacement,)
-                    signature = (lower,upper), tuple(sorted(evaluate(route)[1] for route in candidate))
-                    cost = sum(evaluate(route)[0] for route in candidate)
-                    if signature not in moves or cost < moves[signature][0]:
-                        moves[signature] = cost, candidate
-                if visits >= 180 or left() < 2:
-                    break
-            if visits >= 180 or left() < 2:
-                break
-        changes = [(indices, added) for (indices, signature), (_, added) in moves.items()]
-        if len(changes) > 1500:
-            random.shuffle(changes)
-            changes = changes[:1500]
-        before = best
-        routes, counts, _ = master(routes, counts, changes, 12, 1.5)
-        export(routes, counts)
-        stalled = stalled + 1 if best == before else 0
-        if stalled >= 35:
-            seen.clear()
-            stalled = 0
-    if left() > .25:
-        routes, counts, _ = master(routes, counts, [], 55, 10)
-        export(routes, counts)
-
-
-if __name__ == '__main__':
-    search()
+def solve(f):
+    x=json.loads(f.read_bytes())
+    a=f.with_name(x['data_file'])
+    assert hashlib.sha256(a.read_bytes()).hexdigest()==x['array_sha256']
+    data=dict(np.load(a))
+    n=x['customers']; K=x['fleet']; H=x['periods']
+    T=data['travel'].astype(int)
+    T[:n]+=x['service']
+    T=T.tolist()
+    group_list=json.loads(zlib.decompress(base64.b85decode(universe)))
+    clocks=data['clock'].tolist()
+    routes=[]
+    for subset in group_list:
+        if sum(data['demand'][subset])<=x['capacity']:
+            routes.extend(schedule(subset,T,n,clocks,x['latest_delivery']))
+    # Exactly one cover of every customer, one count per future wave.
+    # Every full fleet constraint includes all current nonreturned trucks.
+    size=n+H
+    row=[];col=[];val=[];objective=[];options=[]
+    def coef(i,a=1):
+        row.append(i);col.append(len(objective));val.append(a)
+    for value,h,path in routes:
+        for i in path:
+            coef(i)
+        for j in range(h+1):
+            coef(size+j)
+        objective.append(value)
+    for p in range(H):
+        for k in range(int(data['minimum'][p]),K+1):
+            coef(n+p)
+            for j,r in enumerate(data['retention'][p,:,k]):
+                if r:coef(size+1+j,int(r))
+            options.append((p,k))
+            objective.append(int(data['costs'][p,k]))
+    rhs=np.r_[np.ones(size),K-data['occupied'].astype(int)]
+    lhs=np.r_[np.ones(size),np.zeros(H+1)]
+    A=csc_matrix((val,(row,col)),shape=(len(rhs),len(objective)))
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore",message="Unrecognized options detected")
+        result=milp(np.asarray(objective,dtype=float),constraints=LinearConstraint(A,lhs,rhs),
+                    integrality=1,bounds=Bounds(0,1),options={'threads':1,'mip_rel_gap':0})
+    assert result.success
+    y=np.rint(result.x).astype(int)
+    assert np.all(A@y>=lhs) and np.all(A@y<=rhs)
+    seq=[list(path) for (_,_,path),take in zip(routes,y) if take]
+    pc=[k for (p,k),take in zip(options,y[len(routes):]) if take]
+    arcs=[[p[i+q] for p in seq for i in range(len(p)-1)]for q in (0,1)]
+    z=dict(starts=[p[0] for p in seq],ends=[p[-1] for p in seq],
+           arcs=arcs,dispatch=pc,integer_error=[0.0])
+    return dict(decisions=z,objective=int(y@objective))
+if __name__=='__main__':
+    out=solve(Path(sys.argv[1]))
+    Path(sys.argv[2]).write_text(json.dumps(out,separators=(',',':')),'utf8')

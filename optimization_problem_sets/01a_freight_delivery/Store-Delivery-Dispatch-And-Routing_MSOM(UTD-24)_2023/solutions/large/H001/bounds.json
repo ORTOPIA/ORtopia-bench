@@ -1,8 +1,9 @@
 {
   "benchmark": {
-    "type": "reference",
+    "type": "bounds",
     "sense": "min",
-    "value": 466645
+    "lower_bound": 458436,
+    "upper_bound": 463045
   },
   "problem_id": "P0067",
   "instance_id": "H001",

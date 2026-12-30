@@ -1,0 +1,38 @@
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": {
+      "sign1_w0": [
+        "0"
+      ],
+      "sign1_w1": [
+        "35/2"
+      ],
+      "sign-1_w0": [
+        "0"
+      ],
+      "sign-1_w1": [
+        "35/2"
+      ]
+    },
+    "upper_bound": {
+      "sign1_w0": [
+        "0"
+      ],
+      "sign1_w1": [
+        "35/2"
+      ],
+      "sign-1_w0": [
+        "0"
+      ],
+      "sign-1_w1": [
+        "35/2"
+      ]
+    }
+  },
+  "problem_id": "P0495",
+  "instance_id": "I004",
+  "instance_sha256": "2873416dc3affdc07fa2deef9004ccf02257f77a15bdeda8429d54a3d5a4ea75",
+  "sense": "min"
+}

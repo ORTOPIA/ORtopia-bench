@@ -1,0 +1,54 @@
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": {
+      "sign1_w0": [
+        "0",
+        "0",
+        "0"
+      ],
+      "sign1_w1": [
+        "42",
+        "42",
+        "42"
+      ],
+      "sign-1_w0": [
+        "0",
+        "0",
+        "0"
+      ],
+      "sign-1_w1": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    "upper_bound": {
+      "sign1_w0": [
+        "0",
+        "0",
+        "0"
+      ],
+      "sign1_w1": [
+        "42",
+        "42",
+        "42"
+      ],
+      "sign-1_w0": [
+        "0",
+        "0",
+        "0"
+      ],
+      "sign-1_w1": [
+        "42",
+        "42",
+        "42"
+      ]
+    }
+  },
+  "problem_id": "P0495",
+  "instance_id": "I003",
+  "instance_sha256": "db65ff397a71c199c706aa1cb50e724fd5602275e74dfcd8069fbea249d96bc8",
+  "sense": "min"
+}

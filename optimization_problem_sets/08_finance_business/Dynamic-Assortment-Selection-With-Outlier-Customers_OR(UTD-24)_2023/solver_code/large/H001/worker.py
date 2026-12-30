@@ -1,5 +1,6 @@
 """Public fixed pilot for H001. The evaluator alone observes the private environments."""
 import argparse
+import sys
 from fractions import Fraction as F
 from itertools import combinations
 import json
@@ -36,6 +37,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--instance", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
+    argv = sys.argv[1:]
+    if len(argv) == 2 and all(not arg.startswith("-") for arg in argv):
+        argv = ["--instance", argv[0], "--output", argv[1]]
+    args = parser.parse_args(argv)
     policy = public_policy(json.loads(args.instance.read_bytes()))
     args.output.write_text(json.dumps({"decisions": policy}) + "\n", encoding="utf8")

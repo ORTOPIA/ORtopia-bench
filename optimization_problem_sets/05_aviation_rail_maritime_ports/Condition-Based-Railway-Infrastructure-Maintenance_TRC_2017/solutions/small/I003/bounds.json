@@ -1,0 +1,18 @@
+{
+  "benchmark": {
+    "type": "bounds",
+    "sense": "min",
+    "lower_bound": [
+      "1749/2",
+      "1863/2"
+    ],
+    "upper_bound": [
+      "1749/2",
+      "1863/2"
+    ]
+  },
+  "problem_id": "P0478",
+  "instance_id": "I003",
+  "instance_sha256": "660681b33a3a0e556faa1e8ff519b0083b9c65cd93c47f685ac92c0403be7a56",
+  "sense": "min"
+}

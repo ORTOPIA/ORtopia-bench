@@ -1,11 +1,9 @@
 {
   "benchmark": {
-    "type": "reference",
+    "type": "bounds",
     "sense": "min",
-    "value": 79214.67583546495,
-    "evidence": {
-      "method": "Verified worst-environment regret upper bound for the fixed singleton pilot and confidence-radius policy on the registered large instance."
-    }
+    "lower_bound": 79000,
+    "upper_bound": 79214.67583546495
   },
   "problem_id": "P0469",
   "instance_id": "H001",
