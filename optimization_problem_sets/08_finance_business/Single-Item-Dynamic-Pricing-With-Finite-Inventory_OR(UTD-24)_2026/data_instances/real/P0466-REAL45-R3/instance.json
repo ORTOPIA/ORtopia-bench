@@ -1,11 +1,19 @@
 {
- "entry_sessions": 865,
- "exposure_days": 135,
- "first_day": "2008-04-01",
- "horizon_days": 135,
- "initial_units": 433,
- "last_day": "2008-08-13",
- "median_display_USD": 52,
- "product": "B4",
- "uniform_value_upper_USD": 104
+ "rate": "1682/21",
+ "capacity": 457,
+ "days": 135,
+ "inverse_demand": "U*b*(1-q)/(b+q)",
+ "b": "93/2500",
+ "maximum_value": "28717636/1248525",
+ "null_price": "28717636/1248525",
+ "cohort": "2a51ee73b62be7cda9162dbfc4255d0bbb4448cf0aabc8c89ba845b87e5ef337",
+ "pool": "9e31c9636daa1eec5bf2628aca4f7534d0f89a714c6b4559966cdaf9061bc099",
+ "slope_anchor": 0.17569446101047168,
+ "logit_slope_at_quote": -0.17575580268999233,
+ "calibration_units": "USD and days",
+ "empirical_price": "258/25",
+ "buyer_fraction": "71/1682",
+ "source_sha256": "c6b2c2871f8b800157e173cfeedd146483305c7d8a4e6d3395fb88aeff767d16",
+ "previous_sha256": "3e8ce7a82ff151436323ceeca231fd16562dd9cb54b164602c91aa49d70d698c",
+ "model": "bddd0122f39b47426715912f33abf07917c30d036302f6825948a42780454f17"
 }

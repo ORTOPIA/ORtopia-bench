@@ -1,28 +1,23 @@
 # P0507　多类队列在多服务器重负荷条件下的调度
 
-实例 `empirical_01`　|　上下界
+实例 `empirical_01`　|　参考解
 
 ## 求解方法
 
-扩大整数状态计算区间，稀疏线性策略迭代求带界候选。以精确有理数计算所有动作的生成元残差，对截断区外使用解析界。
-
-1. 记 α 为每分钟折现率，c_i=h_i+γ_i p_i，λ_i 为到达率。任一合法分配的总死亡率由各类服务和放弃分别相加。在总人数 60 或以下枚举全部非空转整数分配，构造准确折现生成元。计算区外仍允许所有状态，并未截断原链。
-2. 区外下界为 0，上界为 U(q)=Σ_i c_i(q_i+λ_i/α)/(α+min(μ_i,γ_i))+10⁻¹²。对全部动作 (α−L)U≥即时成本。由人口由初值加外来泊松过程支配、无爆炸且上界线性，折现余项在无穷期趋零。区外下界的生成元不大于零，区外上界的邻接内区值不超过 U，故两侧不等式跨边界同样成立。
-3. 内区分别以 0 和 U 作边界，通过稀疏策略迭代确定动作。对每项数值作有理量化，按所有动作的下界正残差最大值和指定动作的上界负残差最大值除以 α 并向外取整，作统一平移。再对每个状态动作精确复核 (α−L)Lb≤成本、指定策略 (α−L)Ub≥成本。积分折现生成元不等式后，得到 Lb≤最优成本≤该策略成本≤Ub。原核验器逐状态重验，返回 Ub。
-4. 对另一独立扩散目标，令所有正等待量归至类别 i，即 u=x−e_i(Σx)⁺，逐状态满足 (17)。其余类别是线性 OU 过程，类别 i 为基准 OU 加反馈卷积。基准正部期望不超过 √z_j+max(0,−θ)，闭合等待量上界产生 1/min(1,γ_i/μ_i) 因子。两种指定策略上界分别复核，仅是扩散问题的可行上界，不把整数队列值当作扩散求解。
-
-策略评估值和全局目标的保证区间分开解释。
+按有限系统的事件时钟核验策略，另在扩散近似下比较等待份额的两个端点。两种计算分列，基准采用有限系统结果。
 
 ## 结果
 
-下界约为 37.100248849778，上界约为 37.10024885009，相对界宽为 8.4096471e-10%。端点以结果文件中的原始数值为准。
+目标值为 37.10024885009。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0507 real "empirical_01" --strict --solution "optimization_problem_sets/12_general_optimization_network_modeling/Multiclass-Halfin-Whitt-Queue-Scheduling_OR(UTD-24)_2004/solutions/real/empirical_01/bounds.json"
+python tools/evaluate_solution.py P0507 real "empirical_01" --strict --solution "optimization_problem_sets/12_general_optimization_network_modeling/Multiclass-Halfin-Whitt-Queue-Scheduling_OR(UTD-24)_2004/solutions/real/empirical_01/reference_solution.json"
 ```
 
 输入文件 SHA-256 为 `7bc832d96ca5a1cd638329b3d50a5f9344540d1a2fddf20760a46ff1eeb4665e`。

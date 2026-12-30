@@ -1,1 +1,0 @@
-{"problem_id":"P0004","instance_id":"P0004-LaDe-Shanghai-peak-robust","instance_sha256":"85f76ea2f67bcfa9c43cc232b7f3aa764f7f718d18b0a88bb75535541c3a7c95","decisions":{"P":0.7202079352801612,"busy_fen_hour":2751.065416855236},"benchmark":{"type":"optimal","sense":"min","value":666.0339468686241}}

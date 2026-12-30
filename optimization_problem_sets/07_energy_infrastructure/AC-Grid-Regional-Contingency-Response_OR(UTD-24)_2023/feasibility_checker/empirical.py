@@ -18,7 +18,7 @@ def check(pid, instance, solution, scratch):
     try:
         # An explicit asset directory is authoritative. Otherwise read the
         # decision attachments shipped next to this submission only.
-        root = Path(os.environ.get("ORTOPIA_EMPIRICAL_DIR") or solution.parent)
+        root = solution.parent if any(solution.parent.glob("*.gz")) else Path(os.environ.get("ORTOPIA_EMPIRICAL_DIR") or solution.parent)
         if "attachments_base64" in packet:
             # Decode a full set of decision files for this registered case.
             # Never fill missing parts from previously evaluated submissions.

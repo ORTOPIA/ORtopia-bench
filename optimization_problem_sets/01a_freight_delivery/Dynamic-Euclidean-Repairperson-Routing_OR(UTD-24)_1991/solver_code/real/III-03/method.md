@@ -1,27 +1,23 @@
 # P0527　流动维修车的实时派遣
 
-实例 `III-03`　|　上下界
+实例 `III-03`　|　参考解
 
 ## 求解方法
 
 新任务独立位置给出的平均直达时间，加上不可抢占现场服务的到达前剩余时间。按前 n 次到达应用补偿公式，覆盖非平稳策略。
 
-1. 设 S 为现场作业时长，D 为矩形中心到独立均匀点的距离除车速。到达时刻的车位和过去历史独立于新任务位置。距离期望对车位凸且关于中心对称，在中心取最小。新任务响应时间至少为其现场时长、到达前正在执行的不可抢占作业剩余时间 R，以及从到达时车位到新任务的直接位移时间三项之和。车辆在剩余作业期间原地服务，三者不重叠。
-2. 令 A_n 为第 n 次到达，预先在各任务到达时标记其服务时长，仅用于分析。未来泊松输入仍独立。对可预测的 R(t−) 在 (0,A_n] 上补偿，得 E∑_{i≤n}R(A_i−)=λ E∫₀^{A_n}R(t)dt。每个已经完成的任务对该积分恰贡献 S_i²/2，未完成者贡献非负。
-3. 若目标极限有限，则除有限个早期任务外，E[T_i] 有统一有限上界 M。取 k=⌈√n⌉。忽略末 k 项，对 i≤n−k，若截至 A_n 仍未完成，则 T_i≥k/(2λ)，或 A_n−A_{n−k}≤k/(2λ)。前者概率至多 2λM/k，后者由 k 个指数间隔的方差及切比雪夫不等式至多 4/k。故未完任务期望数 o(n)。本实例时长有界，缺少的平方项为 o(n)。若个别早期任务的期望无穷，求响应均值时只对其后的尾段取平均，剩余时间有界，删除有限个到达不影响其极限。
-4. 因此到达前剩余时间的平均期望下极限至少 λE[S²]/2。由 Cesàro 收敛得原目标下界 E[D]+E[S]+λE[S²]/2。若响应时间极限无穷则该界显然成立。
-5. 可行策略每次从中心出发、完成后回中心，按到达次序服务。周期 B=2D+S 独立同分布，λE[B]<1。M/G/1 均值给出目标 E[D]+E[S]+λE[B²]/[2(1−λE[B])]。程序分别按矩形积分和经验直方图重算一二阶矩，用74位区间与原核验值交叉核对。
-
 ## 结果
 
-下界约为 0.39173664116531，上界约为 0.39521911409091，相对界宽为 0.88114992%。端点以结果文件中的原始数值为准。
+目标值为 0.39521911409090577。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0527 real "III-03" --strict --solution "optimization_problem_sets/01a_freight_delivery/Dynamic-Euclidean-Repairperson-Routing_OR(UTD-24)_1991/solutions/real/III-03/bounds.json"
+python tools/evaluate_solution.py P0527 real "III-03" --strict --solution "optimization_problem_sets/01a_freight_delivery/Dynamic-Euclidean-Repairperson-Routing_OR(UTD-24)_1991/solutions/real/III-03/reference_solution.json"
 ```
 
-输入文件 SHA-256 为 `a5a33dfd22488a0a731ed1cfab06e9c4606c17e97d92ba9fd28360294fed5ed0`。
+输入文件 SHA-256 为 `eca76906ce6ebf308b5ac6a592c19271ddc36912d454433f3f962639cbb5ff50`。

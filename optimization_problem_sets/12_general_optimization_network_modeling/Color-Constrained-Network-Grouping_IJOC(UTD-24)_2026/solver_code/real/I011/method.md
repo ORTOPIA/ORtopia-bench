@@ -1,23 +1,23 @@
 # P0435　选择颜色不重复的连通群组及其边界
 
-实例 `I011`　|　参考解
+实例 `I011`　|　最优解
 
 ## 求解方法
 
-从稀疏图中重建选定的顶点和连接关系。在各连通分量中检验颜色唯一性与连通性，按选定顶点及原题权重计算目标。仅报告该可行构造。
+由 BTS 2023 至 2024 年航班记录构图。求解器恢复全部顶点、连接与分块，在分块内搜索可行划分并用必要条件剪枝。模型脚本核对完整生成树，upperair.py 用核验生成的 receipt.json 复算上界。节点与决策数组采用无损压缩。
 
 ## 结果
 
-参考值为 1.0。该结果未作全局最优性声明。
+目标值为 48。
+
+答案文件为 `optimal_solution.json`。
 
 ## 核验
 
-核验器逐段恢复森林和成员关系数组，校验原始系数的 SHA-256。
-
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0435 real "I011" --strict --solution "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026/solutions/real/I011/reference_solution.json"
+python tools/evaluate_solution.py P0435 real "I011" --strict --solution "optimization_problem_sets/12_general_optimization_network_modeling/Color-Constrained-Network-Grouping_IJOC(UTD-24)_2026/solutions/real/I011/optimal_solution.json"
 ```
 
-输入文件 SHA-256 为 `efa06b8b809e746fb25b4f0a275c6b43deb93d97d5940d6b1558a7ff91e3dc22`。
+输入文件 SHA-256 为 `cadb60ab605a40f695f237e64edfdb340c506142522eabf5ce5f1fbd727c2a9a`。

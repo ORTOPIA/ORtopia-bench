@@ -1,23 +1,23 @@
 # P0215　多期矿山计划选择与港口矿石配送
 
-实例 `P0215-REAL45-R3`　|　最优解
+实例 `P0215-REAL45-R3`　|　上下界
 
 ## 求解方法
 
-按期选择矿山计划，连接矿石产出、库存及至港口的配送量。逐期核对矿山和港口的流量平衡与运力，计算完整计划目标。
-
-本条复用输入完全一致的存档求解证据。当前检查重算已给方案的可行性和可核验的目标部分。
+枚举矿山计划组合，在各组合内求解生产、库存、质量偏差和到港运输的线性规划。用对偶价格构造下界，按已核定的运输量计算上界。
 
 ## 结果
 
-目标值为 -57547017.256844416。
+下界约为 -599786847.3528，上界约为 -599786847.3328。相对界宽约为 3.34917e-09%。完整精度见答案文件。
+
+答案文件为 `bounds.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0215 real "P0215-REAL45-R3" --strict --solution "optimization_problem_sets/02_industrial_production_scheduling/Multi-Period-Mine-Port-Planning_MS(UTD-24)_2016/solutions/real/P0215-REAL45-R3/optimal_solution.json"
+python tools/evaluate_solution.py P0215 real "P0215-REAL45-R3" --strict --solution "optimization_problem_sets/02_industrial_production_scheduling/Multi-Period-Mine-Port-Planning_MS(UTD-24)_2016/solutions/real/P0215-REAL45-R3/bounds.json"
 ```
 
-输入文件 SHA-256 为 `e197e5ab0af1ed8013044c513fa7399fe3cbcb037ea0d37f6828c5f37291e034`。
+输入文件 SHA-256 为 `a9109215a37d790b16a22f613c057806522ee3468a0cd1fdf19407b322ccbfdd`。

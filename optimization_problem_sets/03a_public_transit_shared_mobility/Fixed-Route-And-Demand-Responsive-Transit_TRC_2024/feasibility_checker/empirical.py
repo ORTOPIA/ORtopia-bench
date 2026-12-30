@@ -76,12 +76,18 @@ def verify(r, s):
                     if yy[u] and yy[v]:
                         alternatives.append((u, v, dd[u], aa[v] - dd[u], ('F', i)))
         assert len(set((tuple(x) for x in plan['dispatches']))) == len(plan['dispatches'])
-        for u, v, t in plan['dispatches']:
-            dt = sum(r['travel'][u:v])
+        amounts={}
+        for row in plan['dispatches']:
+            assert len(row) in (3,4) and all(type(n)==int for n in row)
+            u,v,t=row[:3]
+            m=row[3] if len(row)==4 else 1
+            assert 1<=m<=r['max_modules'] and ('D',u,v,t) not in amounts
+            amounts['D',u,v,t]=m
+            dt = (v-u)*r['drt_minutes_per_segment']
             assert 0 <= u < v < 4 and 1 <= t <= r['T'] - dt
-            delta[v, t + dt] += 1
-            delta[u, t] -= 1
-            op += 18 * dt
+            delta[v, t + dt] += m
+            delta[u, t] -= m
+            op += (11+7*m)*dt
             alternatives.append((u, v, t, dt, ('D', u, v, t)))
         for u in (1, 2):
             count = r['stock0'][u - 1]
@@ -104,7 +110,7 @@ def verify(r, s):
             wait += 10 * (t - rd)
             ridecost += 5 * d
         for k, n in load.items():
-            assert n <= 406 * (forms[k[1]][k[2]] if k[0] == 'F' else 1)
+            assert n <= 406 * (forms[k[1]][k[2]] if k[0] == 'F' else amounts[k])
         assert len(plan['assignment']) == len(check) and check == {v[0]: v[1:] for v in plan['assignment']}
         assert op + wait + ridecost == plan['cost_units']
         totals[day] = op + wait + ridecost

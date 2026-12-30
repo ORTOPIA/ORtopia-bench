@@ -4,15 +4,17 @@
 
 ## 求解方法
 
-按车辆解码选中的有向弧，沿路线更新取送时间、载荷与电量。将充电区间与分时价格逐段相交计算费用，再核查所有客户与车队约束。
+由车辆路径恢复到达时间、载荷与电量，再按时段交集和夜间补电价格计费。search363.py 用 OR-Tools 改善路线。若产生 best.txt，可将其交给 raw363.py 还原并复核方案。
 
 ## 结果
 
-参考值为 121.93702993106061。该结果未作全局最优性声明。
+目标值为 118.05896660108225。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0363 real "P0363-ORTEC-GROCERY-V2G-689" --strict --solution "optimization_problem_sets/01a_freight_delivery/Electric-Delivery-Charging-Discharging_TRC_2021/solutions/real/P0363-ORTEC-GROCERY-V2G-689/reference_solution.json"

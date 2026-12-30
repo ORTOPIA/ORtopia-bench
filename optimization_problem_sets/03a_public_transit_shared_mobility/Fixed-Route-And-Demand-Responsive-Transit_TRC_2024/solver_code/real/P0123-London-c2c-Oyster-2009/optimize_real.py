@@ -1,3 +1,20 @@
+from pathlib import Path as P
+import json,hashlib,os,sys,math,copy
+from fractions import Fraction as F
+if not __debug__:
+    raise RuntimeError('Run without -O')
+HERE=P(__file__).resolve().parent
+PROJECT=HERE.parents[2]
+DATA=PROJECT/'data_instances'/'real'/'P0123-London-c2c-Oyster-2009'
+ANSWER=PROJECT/'solutions'/'real'/'P0123-London-c2c-Oyster-2009'
+INPUT=DATA/'instance.json'
+RESULT=ANSWER/'optimal_solution.json'
+PID='P0123'
+def rd(p):return json.loads(P(p).read_bytes())
+def sha(p):return hashlib.sha256(P(p).read_bytes()).hexdigest()
+def need(t,reason):
+ if not t:raise ValueError(reason)
+
 """P0123 empirical optimization driver. Run without Python optimization flags."""
 from fractions import Fraction as F
 
@@ -66,12 +83,16 @@ def p0123(r, c):
                             dep = f['departure'][u]
                             choices[u, v].append((dep, f['arrival'][v] - dep, ('F', i), 1))
             for u, v in combinations(range(4), 2):
-                dt = sum(r['travel'][u:v])
+                dt = (v-u)*r['drt_minutes_per_segment']
                 for t in range(1, 61 - dt):
-                    b = dvar[u, v, t] = m.addVar(vtype='B')
-                    delta[v, t + dt] += b
-                    delta[u, t] -= b
-                    op += 18 * dt * b
+                    pi = m.addVars([1,2,3], vtype='B')
+                    b = pi.sum()
+                    m.addConstr(b <= 1)
+                    modules = sm(count*pi[count] for count in (1,2,3))
+                    dvar[u, v, t] = modules
+                    delta[v, t + dt] += modules
+                    delta[u, t] -= modules
+                    op += (11*b + 7*modules)*dt
                     choices[u, v].append((t, dt, ('D', u, v, t), b))
             for u in (1, 2):
                 cnt = r['stock0'][u - 1]
@@ -80,6 +101,7 @@ def p0123(r, c):
                     m.addConstr(cnt >= 0)
                     m.addConstr(cnt <= r['stockcap'][u - 1])
             assign = []
+            loads = defaultdict(list)
             for z in PPL:
                 A = [s for s in choices[z['o'], z['v']] if s[0] >= z['ready']]
                 vs = m.addVars(len(A), vtype='B')
@@ -88,12 +110,24 @@ def p0123(r, c):
                     m.addConstr(vs[j] <= run)
                     m.addConstr(sm((vs[b] for b, w in enumerate(A) if w[0] >= t and b != j)) <= 1 - run)
                     op += vs[j] * (10 * (t - z['ready']) + 5 * dt)
+                    u,v = z['o'],z['v']
+                    if tag[0]=='F':
+                        for arc in range(u,v):loads[('F',tag[1],arc)].append(vs[j])
+                    else:loads[tag].append(vs[j])
                 assign.append((z, A, vs))
+            for tag,part in loads.items():
+                units=h[tag[1],tag[2]] if tag[0]=='F' else dvar[tag[1:]]
+                m.addConstr(sm(part)<=r['capacity']*units)
             obj += op
             plans[day] = (h, dvar, assign, op)
         m.setObjective(obj)
         m.optimize()
+        audit.append(dict(timetable=tt,status=m.Status,vars=m.NumVars,rows=m.NumConstrs,solutions=m.SolCount,incumbent=m.ObjVal if m.SolCount else None,bound=m.ObjBound if m.Status==2 else None))
+        print(len(audit),m.Status,audit[-1]['incumbent'],audit[-1]['bound'],flush=True)
         if m.Status == 3:
+            env=m._own
+            m.dispose()
+            env.dispose()
             vals.append(None)
             continue
         assert m.Status == 2
@@ -106,34 +140,15 @@ def p0123(r, c):
                 for z, A, vs in assign:
                     t, dt, tag, _ = next((u for i, u in enumerate(A) if vs[i].X > 0.5))
                     sub.append([z['id'], list(tag), t - z['ready'], dt])
-                sol['scenarios'][day] = dict(assignment=sub, dispatches=[k for k, b in ds.items() if b.X > 0.5], formations=[[round(h[i, j].X) for j in range(3)] for i in range(2)], cost_units=round(op.getValue()))
+                sol['scenarios'][day] = dict(assignment=sub, dispatches=[[*k,round(b.getValue())] for k, b in ds.items() if b.getValue()>0.5], formations=[[round(h[i, j].X) for j in range(3)] for i in range(2)], cost_units=round(op.getValue()))
+        env=m._own
+        m.dispose()
+        env.dispose()
     return (sol, dict(bound=str(F(round(best), 100)), method='穷尽共享的停站和偏移组合。各组合保留五天的全部调度、模块转移、最早唯一可乘班次和运营费用，需求上限小于单模块容量，枚举比较所有最优值。', scope='伦敦四站全场景固定与按需列车', timetables=len(times)))
 
-def main():
-    import argparse, json, hashlib
-    from pathlib import Path
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('instance', type=Path)
-    parser.add_argument('output', type=Path)
-    parser.add_argument('--start', type=Path, help='Initial decisions for this instance')
-    args = parser.parse_args()
-    raw = args.instance.read_bytes()
-    digest = hashlib.sha256(raw).hexdigest()
-    if digest != '5995183f24d244437f21974cfcc57892a882d7e7ec251dcdb96a41ee4c9cc8b2':
-        raise ValueError('This driver is specialized to the published empirical case')
-    if args.output.exists():
-        raise FileExistsError(args.output)
-    start = args.start or Path(__file__).resolve().parents[3] / 'solutions/real/P0123-London-c2c-Oyster-2009/optimal_solution.json'
-    seed = json.loads(start.read_bytes())
-    if seed['instance_sha256'] != digest:
-        raise ValueError('Incompatible starting solution')
-    decision, details = p0123(json.loads(raw), seed['decisions'])
-    result = dict(problem_id='P0123', instance_id='P0123-London-c2c-Oyster-2009', instance_sha256=digest, decisions=decision)
-    payload = json.dumps(result, ensure_ascii=False, allow_nan=False, default=str)
-    with args.output.open('x', encoding='utf-8') as out:
-        out.write(payload + '\n')
-    print(details)
 
-
-if __name__ == '__main__':
-    main()
+audit=[]
+if __name__=='__main__':
+ sol,meta=p0123(rd(INPUT),None)
+ assert len(audit)==35 and all(r['status'] in (2,3)for r in audit)
+ print(json.dumps(dict(decisions=sol,proof=meta),default=str))

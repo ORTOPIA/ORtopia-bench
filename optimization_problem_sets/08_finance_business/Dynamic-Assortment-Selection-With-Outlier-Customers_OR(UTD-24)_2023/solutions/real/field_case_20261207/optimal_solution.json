@@ -1,1 +1,1 @@
-{"decisions":{"fixed_offer":"CH"},"instance_id":"field_case_20261207","problem_id":"P0469","instance_sha256":"2c0042379ad4125c28a97a3571cd78b29bf4b10ee4aac3497b15847791707ff4","benchmark":{"type":"optimal","sense":"min","value":0.0}}
+{"problem_id":"P0469","instance_id":"field_case_20261207","instance_sha256":"175ade8b0ea8a4f0fafdb3921b56d6e2c54d515d84c60280cf994b1abaefb4fb","decisions":{"fixed_offer":"FritoLay"},"benchmark":{"sense":"min","type":"optimal","value":0,"scope":"Fixed brand terms"}}

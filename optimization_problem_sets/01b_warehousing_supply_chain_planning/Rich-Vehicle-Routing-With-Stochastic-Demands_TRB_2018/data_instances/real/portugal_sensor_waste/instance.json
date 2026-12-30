@@ -1,1 +1,142 @@
-{"problem": "P0497", "cohort": "cohort.json", "road_tables": "roads.json.gz", "shift_local": "2023-09-04 08:00 to 12:30", "periods": [0], "depot_and_disposal_lat_lon": [39.31963, -8.92405], "truck_count": 2, "capacity_loose_l": 20000, "shift_seconds": 16200, "bin_service_seconds": 129, "unload_seconds": 1032, "disposal_occurrences_per_truck": 22, "visit_patterns": [[], [0]], "regular_level_fraction": [1], "fixed_eur": "0.642058081", "per_km_eur": "0.126375634", "per_hour_eur": "2.239737493", "overflow_eur": "0.080257260", "emergency_eur": "3.775078077", "psi": "0.735840893", "forecast": "independent draws from each bin-specific nonnegative uncensored daily increment histogram", "terminal_regular_visits": false}
+{
+ "problem": "P0497",
+ "cohort": "cohort.json",
+ "road_tables": "roads.json.gz",
+ "shift_local": "2023-09-04 08:00 to 12:30",
+ "periods": [
+  0
+ ],
+ "depot_and_disposal_lat_lon": [
+  39.31963,
+  -8.92405
+ ],
+ "truck_count": 2,
+ "capacity_loose_l": 20000,
+ "shift_seconds": 16200,
+ "bin_service_seconds": 129,
+ "unload_seconds": 1032,
+ "disposal_occurrences_per_truck": 22,
+ "visit_patterns": [
+  [],
+  [
+   0
+  ]
+ ],
+ "regular_level_fraction": [
+  1
+ ],
+ "fixed_eur": "0.642058081",
+ "per_km_eur": "0.126375634",
+ "per_hour_eur": "2.239737493",
+ "overflow_eur": "0.080257260",
+ "emergency_eur": "3.775078077",
+ "psi": "0.735840893",
+ "forecast": "independent draws from each bin-specific nonnegative uncensored daily increment histogram",
+ "source": {
+  "original_pdf": {
+   "local_pdf": "A Unified Framework for Rich Routing Problems with Stochastic Demands.pdf",
+   "sha256": "61eda306126a9e959f22dbc88ae4abeb4b50cb82307f42fc9bddac43b5998672",
+   "pages": {
+    "7": "T ends at u, T+ extends through u+1.",
+    "14": "Equation (15) includes terminal stock-out probability. The authors identify the stock-out probability as a consequence of decisions within the horizon. Their sentence does not specify the terminal regular visit indicator.",
+    "16": "The visit pattern selects regular visits within the horizon.",
+    "17": "The load-continuity description concerns successive periods.",
+    "18": "WCIRP ending-depot load is zero. No terminal regular collection schedule is supplied."
+   }
+  },
+  "registered_folder": "portugal_sensor_waste",
+  "verified_files": {
+   "cohort.json": "08d1ad6f144b41da62a918b6d3ddc213b6f97135ca54bc9f45a84c0e65b8cb3a",
+   "roads.json.gz": "0c6d985cdfbc65f96cdd8a7dbdb32b9e31262b177c2921c2086499d929961248",
+   "source.zip": "842d7a3eb8d4480141325bdfc078b7169736c865b6fe21c3e15a3eccd653226d",
+   "per_bin.json": "fa0651b96d3366d7ef88a75d5ee042ffa1c8f3eae08f5b76715162ccd6eb617a",
+   "summary.json": "85124fdba5ea468dfbc149c8683781239c28c07fba0936eaa1da25443a46e404",
+   "check_feasibility.py": "05d270487cc3cfb8b47bfbac7f8e96551d3028b70e48cc9938b5c9400b92c727"
+  },
+  "terminal_evidence": "check_feasibility.py",
+  "lines": "91, 214-216 and 481-498. Archived implementation specifies acceptance after the last arrival, zero next load and no regular visit after the horizon. Not a statement that the source paper fixes boundary variables."
+ },
+ "depot_extension": {
+  "period0_origins": [
+   "A"
+  ],
+  "period0_ends": [
+   "B"
+  ],
+  "period1_origins": [
+   "A",
+   "B"
+  ],
+  "period1_ends": [
+   "C"
+  ],
+  "same_physical_depot": [
+   39.31963,
+   -8.92405
+  ],
+  "meaning": "A,B,C are time-indexed copies of one physical vehicle depot. Trucks arriving at B start from B. Parked trucks use A at the identical coordinates. The exterior calendar never changes. A returning truck without next-day work takes the zero-distance B-C connector; a parked truck without work has no arc.",
+  "delivery_at_depot": 0
+ },
+ "fixed_exterior": {
+  "history": {
+   "target": "2023-09-05",
+   "cutoff": "2023-09-04T08:00:00",
+   "chosen": "2023-05-23",
+   "lookback": 52,
+   "shift": [
+    "08:00:00",
+    "12:30:00"
+   ],
+   "observed_days": 49,
+   "active_days": 3,
+   "raw_archive": "source.zip",
+   "sha256": "842d7a3eb8d4480141325bdfc078b7169736c865b6fe21c3e15a3eccd653226d",
+   "rule": "Use the latest of the previous 52 Tuesdays with a raw pickup in the same 183-bin cohort and clock band. This defines a conditional active-shift planning scenario. Replay all other system-observed Tuesdays separately, including quiet shifts. Skip dates with no system-wide feed. No probability inferred.",
+   "proxy": "Historical pickup dates do not identify regular versus emergency pickups or planned rosters. The whole observed shift is reused as a precommitted regular calendar proxy. Times determine the order, while the planned clocks use unchanged travel, service and unloading data."
+  },
+  "history_day": "2023-05-23",
+  "observation": {
+   "system_count": 56,
+   "cohort_count": 45,
+   "events": [
+    [
+     "2023-05-23T10:36:51.819000",
+     10154
+    ]
+   ]
+  },
+  "plan": [
+   {
+    "truck": 0,
+    "trips": [
+     [
+      10154
+     ]
+    ],
+    "full_bin_departure_loads_l": [
+     2500
+    ],
+    "service_start_and_load_ds": [
+     [
+      10154,
+      7788,
+      2500
+     ],
+     [
+      "disposal_1",
+      16899,
+      0
+     ]
+    ],
+    "return_ds": 27219
+   },
+   {
+    "truck": 1,
+    "trips": [],
+    "full_bin_departure_loads_l": [],
+    "service_start_and_load_ds": [],
+    "return_ds": 0
+   }
+  ]
+ }
+}

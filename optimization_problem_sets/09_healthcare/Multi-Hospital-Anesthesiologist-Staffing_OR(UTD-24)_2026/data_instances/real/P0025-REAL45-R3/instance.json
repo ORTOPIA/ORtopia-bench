@@ -1,14 +1,125 @@
 {
- "case_id": "P0025-UPMC-11-GROUP-DAY",
- "period": "representative prospective operating day calibrated to the published UPMC network averages",
- "observed_columns": [
-  "site",
-  "mean rooms x100",
-  "mean physicians x100",
-  "mean workload hours x100",
-  "mean idle hours x100",
-  "mean overtime hours x100"
+ "budget": [
+  3923,
+  800
  ],
+ "case_id": "P0025-UPMC-11-GROUP-DAY",
+ "center": [
+  7,
+  1,
+  1,
+  4,
+  5,
+  9,
+  9,
+  9,
+  26,
+  11,
+  6
+ ],
+ "costs": {
+  "called": 500,
+  "idle": 250,
+  "overtime": 375,
+  "unused": 300
+ },
+ "credential_source": {
+  "active_site_degrees": [
+   16,
+   3,
+   9,
+   16,
+   9,
+   19,
+   28,
+   18,
+   76,
+   45,
+   7
+  ],
+  "available_histogram": [
+   22,
+   42,
+   21,
+   8,
+   4,
+   3,
+   1
+  ],
+  "links": 246,
+  "status": "Published Table 3 degree upper limits respected without replacement. Table 2 used only in relative shares. Its absolute incidence total differs from Table 3. No individualized credential claim.",
+  "table2": [
+   22,
+   4,
+   12,
+   22,
+   13,
+   26,
+   39,
+   25,
+   106,
+   63,
+   9
+  ],
+  "table3": [
+   169,
+   65,
+   22,
+   8,
+   4,
+   3,
+   1
+  ],
+  "totals": [
+   341,
+   442
+  ]
+ },
+ "delta": [
+  1,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1
+ ],
+ "home_slots": [
+  8,
+  1,
+  2,
+  4,
+  5,
+  11,
+  10,
+  10,
+  30,
+  13,
+  7
+ ],
+ "hour_unit": "0.01 hour",
+ "local_revision": {
+  "purpose": "Modal degree histogram conditional on 101 available and 246 site permissions without replacement. Same home plus identical eligibility implies rotation priority in anonymous index order. Full staffing calibration intentionally differs from an average day.",
+  "version": "round8-credential-mode"
+ },
+ "lower_at_center": [
+  5070,
+  446,
+  691,
+  3082,
+  3183,
+  5423,
+  6279,
+  6456,
+  17707,
+  8792,
+  4448
+ ],
+ "money_unit": "USD",
  "observed": [
   [
    "Altoona",
@@ -99,104 +210,28 @@
    133
   ]
  ],
- "staff_range_observed": [
-  74,
-  101
+ "observed_columns": [
+  "site",
+  "mean rooms x100",
+  "mean physicians x100",
+  "mean workload hours x100",
+  "mean idle hours x100",
+  "mean overtime hours x100"
  ],
- "staff_slots": 88,
- "home_slots": [
-  7,
-  1,
-  1,
-  4,
-  5,
-  9,
-  9,
-  9,
-  26,
-  11,
-  6
- ],
- "center": [
-  7,
-  1,
-  1,
-  4,
-  5,
-  9,
-  9,
-  9,
-  26,
-  11,
-  6
- ],
- "delta": [
-  1,
-  0,
-  0,
-  1,
-  1,
-  1,
-  1,
-  1,
-  2,
-  1,
-  1
- ],
- "budget": [
-  3923,
-  800
- ],
- "hour_unit": "0.01 hour",
- "shift": 800,
- "costs": {
-  "called": 500,
-  "unused": 300,
-  "overtime": 375,
-  "idle": 250
- },
- "money_unit": "USD",
- "rule": "Scenario of high cross-site flexibility. Equal home and eligibility form a round-robin cohort. First rotation starts with smallest anonymous id. The supplied dispatch additionally checks the regular credential set at call time.",
- "lower_at_center": [
-  5070,
-  446,
-  691,
-  3082,
-  3183,
-  5423,
-  6279,
-  6456,
-  17707,
-  8792,
-  4448
- ],
- "upper_at_center": [
-  5551,
-  697,
-  945,
-  3400,
-  3612,
-  6260,
-  6886,
-  7058,
-  18907,
-  9527,
-  4928
- ],
- "slope": 800,
  "people": [
   {
+   "available": true,
+   "home": 0,
    "id": 0,
-   "home": 0,
    "regular_sites": [
     0,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 0,
    "id": 1,
-   "home": 0,
    "regular_sites": [
     0,
     2,
@@ -204,372 +239,346 @@
     6,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 0,
    "id": 2,
-   "home": 0,
    "regular_sites": [
     0,
     2,
-    3,
     4,
-    8,
-    9
-   ],
-   "available": true
+    8
+   ]
   },
   {
+   "available": true,
+   "home": 0,
    "id": 3,
-   "home": 0,
    "regular_sites": [
     0,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 0,
    "id": 4,
-   "home": 0,
    "regular_sites": [
     0,
     5,
     6,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 0,
    "id": 5,
-   "home": 0,
    "regular_sites": [
     0,
     6,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 0,
    "id": 6,
-   "home": 0,
    "regular_sites": [
     0,
     2,
     4,
-    7,
-    8,
-    9
-   ],
-   "available": true
+    8
+   ]
   },
   {
-   "id": 7,
+   "available": true,
    "home": 1,
+   "id": 7,
    "regular_sites": [
     1,
-    5,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 8,
+   "available": true,
    "home": 2,
+   "id": 8,
    "regular_sites": [
-    0,
     2,
     3,
-    6,
     7,
-    8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 3,
    "id": 9,
-   "home": 3,
    "regular_sites": [
-    2,
     3,
-    7,
-    8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 3,
    "id": 10,
-   "home": 3,
    "regular_sites": [
     3,
-    7,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 3,
    "id": 11,
-   "home": 3,
    "regular_sites": [
     3,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 3,
    "id": 12,
-   "home": 3,
    "regular_sites": [
     3,
-    6,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 4,
    "id": 13,
-   "home": 4,
    "regular_sites": [
     4,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 4,
    "id": 14,
-   "home": 4,
    "regular_sites": [
     4,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 4,
    "id": 15,
-   "home": 4,
    "regular_sites": [
     4,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 4,
    "id": 16,
-   "home": 4,
    "regular_sites": [
     0,
     4,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 4,
    "id": 17,
-   "home": 4,
    "regular_sites": [
     4,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 5,
    "id": 18,
-   "home": 5,
    "regular_sites": [
-    2,
-    3,
     5,
     6,
-    8,
-    9,
-    10
-   ],
-   "available": true
+    9
+   ]
   },
   {
+   "available": true,
+   "home": 5,
    "id": 19,
-   "home": 5,
    "regular_sites": [
     5
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 5,
    "id": 20,
-   "home": 5,
    "regular_sites": [
     5,
     6,
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 21,
+   "available": true,
    "home": 5,
+   "id": 21,
    "regular_sites": [
     5,
     6,
     7,
-    8,
-    9
-   ],
-   "available": true
+    8
+   ]
   },
   {
-   "id": 22,
+   "available": true,
    "home": 5,
+   "id": 22,
    "regular_sites": [
-    0,
     3,
     5,
     6,
-    8,
-    9
-   ],
-   "available": true
+    8
+   ]
   },
   {
-   "id": 23,
+   "available": true,
    "home": 5,
+   "id": 23,
    "regular_sites": [
     0,
     5,
-    8,
     9
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 24,
+   "available": true,
    "home": 5,
+   "id": 24,
    "regular_sites": [
     5,
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 25,
+   "available": true,
    "home": 5,
+   "id": 25,
    "regular_sites": [
     5
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 26,
+   "available": true,
    "home": 5,
+   "id": 26,
    "regular_sites": [
     0,
-    1,
     5,
-    6,
-    8,
     9
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 27,
+   "available": true,
    "home": 6,
+   "id": 27,
    "regular_sites": [
     1,
-    3,
     5,
     6,
     7,
-    8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 6,
    "id": 28,
-   "home": 6,
    "regular_sites": [
     6,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 6,
    "id": 29,
-   "home": 6,
    "regular_sites": [
     6
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 6,
    "id": 30,
-   "home": 6,
-   "regular_sites": [
-    6
-   ],
-   "available": true
-  },
-  {
-   "id": 31,
-   "home": 6,
    "regular_sites": [
     6,
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 32,
+   "available": true,
    "home": 6,
+   "id": 31,
+   "regular_sites": [
+    6,
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 6,
+   "id": 32,
    "regular_sites": [
     6,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 6,
    "id": 33,
-   "home": 6,
    "regular_sites": [
-    6
-   ],
-   "available": true
+    6,
+    8
+   ]
   },
   {
-   "id": 34,
+   "available": true,
    "home": 6,
+   "id": 34,
    "regular_sites": [
     0,
     2,
-    6,
-    8,
-    9
-   ],
-   "available": true
+    6
+   ]
   },
   {
-   "id": 35,
+   "available": true,
    "home": 6,
+   "id": 35,
    "regular_sites": [
     6
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 36,
+   "available": true,
    "home": 7,
+   "id": 36,
    "regular_sites": [
     0,
     3,
@@ -578,12 +587,12 @@
     7,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 37,
+   "available": true,
    "home": 7,
+   "id": 37,
    "regular_sites": [
     2,
     3,
@@ -591,147 +600,145 @@
     7,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 7,
    "id": 38,
-   "home": 7,
    "regular_sites": [
     3,
-    5,
-    6,
     7,
-    8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 7,
    "id": 39,
-   "home": 7,
    "regular_sites": [
     3,
     5,
-    6,
     7,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 40,
+   "available": true,
    "home": 7,
+   "id": 40,
    "regular_sites": [
     7,
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 41,
+   "available": true,
    "home": 7,
+   "id": 41,
    "regular_sites": [
     3,
     7,
-    8,
-    9
-   ],
-   "available": true
+    8
+   ]
   },
   {
-   "id": 42,
+   "available": true,
    "home": 7,
+   "id": 42,
    "regular_sites": [
     7
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 7,
    "id": 43,
-   "home": 7,
    "regular_sites": [
     0,
     3,
     7,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 7,
    "id": 44,
-   "home": 7,
    "regular_sites": [
     7,
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 45,
+   "available": true,
    "home": 8,
+   "id": 45,
    "regular_sites": [
     3,
     5,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 46,
-   "home": 8,
    "regular_sites": [
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 47,
-   "home": 8,
    "regular_sites": [
+    0,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 48,
-   "home": 8,
    "regular_sites": [
+    3,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 49,
-   "home": 8,
    "regular_sites": [
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 50,
+   "available": true,
    "home": 8,
+   "id": 50,
    "regular_sites": [
     5,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 51,
-   "home": 8,
    "regular_sites": [
+    6,
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 52,
+   "available": true,
    "home": 8,
+   "id": 52,
    "regular_sites": [
     0,
     5,
@@ -739,319 +746,446 @@
     7,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 53,
-   "home": 8,
    "regular_sites": [
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 54,
-   "home": 8,
    "regular_sites": [
+    1,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 55,
-   "home": 8,
    "regular_sites": [
-    8
-   ],
-   "available": true
+    8,
+    9
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 56,
-   "home": 8,
    "regular_sites": [
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 57,
-   "home": 8,
    "regular_sites": [
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 58,
-   "home": 8,
    "regular_sites": [
-    8
-   ],
-   "available": true
+    8,
+    9
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 59,
-   "home": 8,
    "regular_sites": [
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 60,
+   "available": true,
    "home": 8,
+   "id": 60,
    "regular_sites": [
     6,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 61,
-   "home": 8,
    "regular_sites": [
     6,
     8
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
    "id": 62,
-   "home": 8,
-   "regular_sites": [
-    8
-   ],
-   "available": true
-  },
-  {
-   "id": 63,
-   "home": 8,
-   "regular_sites": [
-    8
-   ],
-   "available": true
-  },
-  {
-   "id": 64,
-   "home": 8,
-   "regular_sites": [
-    8
-   ],
-   "available": true
-  },
-  {
-   "id": 65,
-   "home": 8,
-   "regular_sites": [
-    6,
-    8
-   ],
-   "available": true
-  },
-  {
-   "id": 66,
-   "home": 8,
-   "regular_sites": [
-    8
-   ],
-   "available": true
-  },
-  {
-   "id": 67,
-   "home": 8,
-   "regular_sites": [
-    8
-   ],
-   "available": true
-  },
-  {
-   "id": 68,
-   "home": 8,
-   "regular_sites": [
-    8
-   ],
-   "available": true
-  },
-  {
-   "id": 69,
-   "home": 8,
    "regular_sites": [
     7,
     8
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 70,
+   "available": true,
    "home": 8,
+   "id": 63,
+   "regular_sites": [
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 64,
    "regular_sites": [
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 8,
+   "id": 65,
+   "regular_sites": [
+    6,
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 66,
+   "regular_sites": [
+    8,
+    9
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 67,
+   "regular_sites": [
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 68,
+   "regular_sites": [
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 69,
+   "regular_sites": [
+    7,
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 70,
+   "regular_sites": [
+    8,
+    9
+   ]
+  },
+  {
+   "available": true,
+   "home": 9,
    "id": 71,
-   "home": 9,
    "regular_sites": [
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 72,
-   "home": 9,
    "regular_sites": [
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 73,
+   "available": true,
    "home": 9,
+   "id": 73,
    "regular_sites": [
     2,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 74,
-   "home": 9,
    "regular_sites": [
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 75,
-   "home": 9,
    "regular_sites": [
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 76,
-   "home": 9,
    "regular_sites": [
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 77,
+   "available": true,
    "home": 9,
+   "id": 77,
    "regular_sites": [
     6,
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 78,
-   "home": 9,
    "regular_sites": [
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 79,
-   "home": 9,
    "regular_sites": [
     8,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 80,
-   "home": 9,
    "regular_sites": [
+    7,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 9,
    "id": 81,
-   "home": 9,
    "regular_sites": [
+    3,
     9
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 10,
    "id": 82,
-   "home": 10,
    "regular_sites": [
     8,
     10
-   ],
-   "available": true
+   ]
   },
   {
+   "available": true,
+   "home": 10,
    "id": 83,
-   "home": 10,
    "regular_sites": [
     10
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 84,
+   "available": true,
    "home": 10,
+   "id": 84,
    "regular_sites": [
     8,
     10
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 85,
+   "available": true,
    "home": 10,
+   "id": 85,
    "regular_sites": [
     10
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 86,
+   "available": true,
    "home": 10,
+   "id": 86,
    "regular_sites": [
     5,
-    6,
     8,
     9,
     10
-   ],
-   "available": true
+   ]
   },
   {
-   "id": 87,
+   "available": true,
    "home": 10,
+   "id": 87,
    "regular_sites": [
     7,
     8,
     9,
     10
-   ],
-   "available": true
+   ]
+  },
+  {
+   "available": true,
+   "home": 0,
+   "id": 88,
+   "regular_sites": [
+    0
+   ]
+  },
+  {
+   "available": true,
+   "home": 2,
+   "id": 89,
+   "regular_sites": [
+    2
+   ]
+  },
+  {
+   "available": true,
+   "home": 5,
+   "id": 90,
+   "regular_sites": [
+    5,
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 5,
+   "id": 91,
+   "regular_sites": [
+    5
+   ]
+  },
+  {
+   "available": true,
+   "home": 6,
+   "id": 92,
+   "regular_sites": [
+    3,
+    6
+   ]
+  },
+  {
+   "available": true,
+   "home": 7,
+   "id": 93,
+   "regular_sites": [
+    7
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 94,
+   "regular_sites": [
+    6,
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 95,
+   "regular_sites": [
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 96,
+   "regular_sites": [
+    6,
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 8,
+   "id": 97,
+   "regular_sites": [
+    6,
+    8
+   ]
+  },
+  {
+   "available": true,
+   "home": 9,
+   "id": 98,
+   "regular_sites": [
+    6,
+    9
+   ]
+  },
+  {
+   "available": true,
+   "home": 9,
+   "id": 99,
+   "regular_sites": [
+    2,
+    9
+   ]
+  },
+  {
+   "available": true,
+   "home": 10,
+   "id": 100,
+   "regular_sites": [
+    8,
+    10
+   ]
   }
  ],
+ "period": "High-availability stress day. Observed upper shift count 101, no reduction of the 246 eligibility links. Forecast and 6245 support vectors unchanged.",
  "priority_pairs": [
   [
    0,
    3
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   10,
+   12
   ],
   [
    13,
@@ -1082,15 +1216,31 @@
    25
   ],
   [
+   19,
+   91
+  ],
+  [
+   23,
+   26
+  ],
+  [
+   24,
+   90
+  ],
+  [
+   25,
+   91
+  ],
+  [
+   28,
+   30
+  ],
+  [
    28,
    31
   ],
   [
-   29,
-   30
-  ],
-  [
-   29,
+   28,
    33
   ],
   [
@@ -1099,31 +1249,23 @@
   ],
   [
    30,
-   33
+   31
   ],
   [
    30,
-   35
+   33
   ],
   [
-   33,
-   35
-  ],
-  [
-   38,
-   39
+   31,
+   33
   ],
   [
    40,
    44
   ],
   [
-   46,
-   47
-  ],
-  [
-   46,
-   48
+   42,
+   93
   ],
   [
    46,
@@ -1131,19 +1273,7 @@
   ],
   [
    46,
-   51
-  ],
-  [
-   46,
    53
-  ],
-  [
-   46,
-   54
-  ],
-  [
-   46,
-   55
   ],
   [
    46,
@@ -1155,27 +1285,11 @@
   ],
   [
    46,
-   58
-  ],
-  [
-   46,
    59
   ],
   [
    46,
-   62
-  ],
-  [
-   46,
    63
-  ],
-  [
-   46,
-   64
-  ],
-  [
-   46,
-   66
   ],
   [
    46,
@@ -1186,132 +1300,8 @@
    68
   ],
   [
-   47,
-   48
-  ],
-  [
-   47,
-   49
-  ],
-  [
-   47,
-   51
-  ],
-  [
-   47,
-   53
-  ],
-  [
-   47,
-   54
-  ],
-  [
-   47,
-   55
-  ],
-  [
-   47,
-   56
-  ],
-  [
-   47,
-   57
-  ],
-  [
-   47,
-   58
-  ],
-  [
-   47,
-   59
-  ],
-  [
-   47,
-   62
-  ],
-  [
-   47,
-   63
-  ],
-  [
-   47,
-   64
-  ],
-  [
-   47,
-   66
-  ],
-  [
-   47,
-   67
-  ],
-  [
-   47,
-   68
-  ],
-  [
-   48,
-   49
-  ],
-  [
-   48,
-   51
-  ],
-  [
-   48,
-   53
-  ],
-  [
-   48,
-   54
-  ],
-  [
-   48,
-   55
-  ],
-  [
-   48,
-   56
-  ],
-  [
-   48,
-   57
-  ],
-  [
-   48,
-   58
-  ],
-  [
-   48,
-   59
-  ],
-  [
-   48,
-   62
-  ],
-  [
-   48,
-   63
-  ],
-  [
-   48,
-   64
-  ],
-  [
-   48,
-   66
-  ],
-  [
-   48,
-   67
-  ],
-  [
-   48,
-   68
-  ],
-  [
-   49,
-   51
+   46,
+   95
   ],
   [
    49,
@@ -1319,14 +1309,6 @@
   ],
   [
    49,
-   54
-  ],
-  [
-   49,
-   55
-  ],
-  [
-   49,
    56
   ],
   [
@@ -1335,27 +1317,11 @@
   ],
   [
    49,
-   58
-  ],
-  [
-   49,
    59
   ],
   [
    49,
-   62
-  ],
-  [
-   49,
    63
-  ],
-  [
-   49,
-   64
-  ],
-  [
-   49,
-   66
   ],
   [
    49,
@@ -1366,64 +1332,28 @@
    68
   ],
   [
-   51,
-   53
+   49,
+   95
   ],
   [
    51,
-   54
+   61
   ],
   [
    51,
-   55
+   65
   ],
   [
    51,
-   56
+   94
   ],
   [
    51,
-   57
+   96
   ],
   [
    51,
-   58
-  ],
-  [
-   51,
-   59
-  ],
-  [
-   51,
-   62
-  ],
-  [
-   51,
-   63
-  ],
-  [
-   51,
-   64
-  ],
-  [
-   51,
-   66
-  ],
-  [
-   51,
-   67
-  ],
-  [
-   51,
-   68
-  ],
-  [
-   53,
-   54
-  ],
-  [
-   53,
-   55
+   97
   ],
   [
    53,
@@ -1435,27 +1365,11 @@
   ],
   [
    53,
-   58
-  ],
-  [
-   53,
    59
   ],
   [
    53,
-   62
-  ],
-  [
-   53,
    63
-  ],
-  [
-   53,
-   64
-  ],
-  [
-   53,
-   66
   ],
   [
    53,
@@ -1466,72 +1380,12 @@
    68
   ],
   [
-   54,
-   55
-  ],
-  [
-   54,
-   56
-  ],
-  [
-   54,
-   57
-  ],
-  [
-   54,
-   58
-  ],
-  [
-   54,
-   59
-  ],
-  [
-   54,
-   62
-  ],
-  [
-   54,
-   63
-  ],
-  [
-   54,
-   64
-  ],
-  [
-   54,
-   66
-  ],
-  [
-   54,
-   67
-  ],
-  [
-   54,
-   68
-  ],
-  [
-   55,
-   56
-  ],
-  [
-   55,
-   57
+   53,
+   95
   ],
   [
    55,
    58
-  ],
-  [
-   55,
-   59
-  ],
-  [
-   55,
-   62
-  ],
-  [
-   55,
-   63
   ],
   [
    55,
@@ -1543,11 +1397,7 @@
   ],
   [
    55,
-   67
-  ],
-  [
-   55,
-   68
+   70
   ],
   [
    56,
@@ -1555,27 +1405,11 @@
   ],
   [
    56,
-   58
-  ],
-  [
-   56,
    59
   ],
   [
    56,
-   62
-  ],
-  [
-   56,
    63
-  ],
-  [
-   56,
-   64
-  ],
-  [
-   56,
-   66
   ],
   [
    56,
@@ -1586,8 +1420,8 @@
    68
   ],
   [
-   57,
-   58
+   56,
+   95
   ],
   [
    57,
@@ -1595,19 +1429,7 @@
   ],
   [
    57,
-   62
-  ],
-  [
-   57,
    63
-  ],
-  [
-   57,
-   64
-  ],
-  [
-   57,
-   66
   ],
   [
    57,
@@ -1618,16 +1440,8 @@
    68
   ],
   [
-   58,
-   59
-  ],
-  [
-   58,
-   62
-  ],
-  [
-   58,
-   63
+   57,
+   95
   ],
   [
    58,
@@ -1639,15 +1453,7 @@
   ],
   [
    58,
-   67
-  ],
-  [
-   58,
-   68
-  ],
-  [
-   59,
-   62
+   70
   ],
   [
    59,
@@ -1655,51 +1461,35 @@
   ],
   [
    59,
-   64
-  ],
-  [
-   59,
-   66
-  ],
-  [
-   59,
    67
   ],
   [
    59,
    68
+  ],
+  [
+   59,
+   95
   ],
   [
    61,
    65
   ],
   [
-   62,
-   63
+   61,
+   94
+  ],
+  [
+   61,
+   96
+  ],
+  [
+   61,
+   97
   ],
   [
    62,
-   64
-  ],
-  [
-   62,
-   66
-  ],
-  [
-   62,
-   67
-  ],
-  [
-   62,
-   68
-  ],
-  [
-   63,
-   64
-  ],
-  [
-   63,
-   66
+   69
   ],
   [
    63,
@@ -1710,28 +1500,44 @@
    68
   ],
   [
+   63,
+   95
+  ],
+  [
    64,
    66
   ],
   [
    64,
-   67
+   70
   ],
   [
-   64,
-   68
+   65,
+   94
+  ],
+  [
+   65,
+   96
+  ],
+  [
+   65,
+   97
   ],
   [
    66,
-   67
-  ],
-  [
-   66,
-   68
+   70
   ],
   [
    67,
    68
+  ],
+  [
+   67,
+   95
+  ],
+  [
+   68,
+   95
   ],
   [
    71,
@@ -1794,69 +1600,64 @@
    79
   ],
   [
-   78,
-   80
-  ],
-  [
-   78,
-   81
-  ],
-  [
-   80,
-   81
-  ],
-  [
    82,
    84
   ],
   [
+   82,
+   100
+  ],
+  [
    83,
    85
+  ],
+  [
+   84,
+   100
+  ],
+  [
+   94,
+   96
+  ],
+  [
+   94,
+   97
+  ],
+  [
+   96,
+   97
   ]
  ],
- "local_revision": {
-  "version": "empirical102",
-  "purpose": "UPMC marginal calibration under fixed stress density; high-flexibility scenario only."
- },
- "credential_source": {
-  "table2": [
-   22,
-   4,
-   12,
-   22,
-   13,
-   26,
-   39,
-   25,
-   106,
-   63,
-   9
-  ],
-  "table3": [
-   169,
-   65,
-   22,
-   8,
-   4,
-   3,
-   1
-  ],
-  "totals": [
-   341,
-   442
-  ],
-  "status": "Scenario margins calibrated separately. Observed clinician-level histories and actual roster start unknown.",
-  "links": 246
- },
+ "rule": "Scenario of high cross-site flexibility. Equal home and eligibility form a round-robin cohort. First rotation starts with smallest anonymous id. The supplied dispatch additionally checks the regular credential set at call time.",
+ "shift": 800,
+ "slope": 800,
  "staff_basis": {
+  "cost_source": "UPMC department judgment for called, unused and idle; published allowance rule for overtime. Anonymous on-duty slots only, ties in the absence of individual priority data.",
+  "net_hours": 7.6257097433568015,
   "observed_totals": [
    205.88,
    88.06,
    655.0,
    39.23,
    22.71
-  ],
-  "net_hours": 7.6257097433568015,
-  "cost_source": "UPMC department judgment for called, unused and idle; published allowance rule for overtime. Anonymous on-duty slots only, ties in the absence of individual priority data."
- }
+  ]
+ },
+ "staff_range_observed": [
+  74,
+  101
+ ],
+ "staff_slots": 101,
+ "upper_at_center": [
+  5551,
+  697,
+  945,
+  3400,
+  3612,
+  6260,
+  6886,
+  7058,
+  18907,
+  9527,
+  4928
+ ]
 }

@@ -1,15 +1,145 @@
 {
- "topic": "P0004",
- "day": "09-08",
- "region": "45",
- "orders": 735,
+ "J": [
+  [
+   0,
+   18,
+   44,
+   46,
+   73,
+   75,
+   94
+  ],
+  [
+   6,
+   27,
+   42,
+   45,
+   70,
+   89,
+   92
+  ],
+  [
+   8,
+   23,
+   30,
+   58,
+   61,
+   88,
+   95
+  ],
+  [
+   5,
+   15,
+   31,
+   53,
+   63,
+   86,
+   90
+  ],
+  [
+   3,
+   26,
+   34,
+   47,
+   71,
+   79,
+   102
+  ],
+  [
+   2,
+   28,
+   37,
+   56,
+   64,
+   76,
+   93
+  ],
+  [
+   9,
+   22,
+   32,
+   52,
+   69,
+   78,
+   97
+  ],
+  [
+   13,
+   20,
+   39,
+   59,
+   60,
+   77,
+   96
+  ],
+  [
+   10,
+   19,
+   41,
+   48,
+   62,
+   84,
+   98
+  ],
+  [
+   1,
+   17,
+   43,
+   49,
+   67,
+   80,
+   99
+  ],
+  [
+   11,
+   29,
+   33,
+   54,
+   68,
+   81,
+   91
+  ],
+  [
+   7,
+   21,
+   38,
+   50,
+   66,
+   82,
+   103
+  ],
+  [
+   4,
+   16,
+   35,
+   51,
+   72,
+   83,
+   101
+  ],
+  [
+   12,
+   24,
+   36,
+   55,
+   65,
+   87,
+   100
+  ],
+  [
+   14,
+   25,
+   40,
+   57,
+   74,
+   85,
+   104
+  ]
+ ],
  "N": 15,
- "q": 7,
- "m": 105,
- "tau": 7,
  "arrival": {
   "0": [
-   104,
+   105,
    180,
    10800
   ],
@@ -44,28 +174,80 @@
    4208400
   ]
  },
- "service": {
-  "14": [
-   337,
-   169440,
-   93448800
+ "beta_m": 1171,
+ "calibration": {
+  "above_floor": 781,
+  "city_revenue_100m_CNY": 2089.4,
+  "clock_anchor": "Set the planning clock at the first accepted order. Include this zero origin gap once and all 734 measured successive intervals. Pool by the recorded index classes, which each have size 105. All model means remain strictly positive. The anchor is a clock convention, not one more historical observation.",
+  "closed_median": 3311.7990697491086,
+  "cutoff_m": 14.080000000000002,
+  "driver_days": 1344,
+  "dwell": 600.0,
+  "fitted_span": "32520",
+  "intervals": 734,
+  "local_parcels_100m": 7,
+  "local_share": "2%",
+  "opening_seconds": 9180,
+  "ordered_bundle_median": 3,
+  "part_time_hourly_reference": 24,
+  "peak_hour_method": "peak 60-minute drop count midrank interpolation over the reported rider range at observed driver-day count, floor applied",
+  "rider_pay_range_fen": [
+   2000,
+   3000
   ],
-  "1": [
-   1088,
-   563700,
-   322880400
-  ],
-  "pool": [
-   1441,
-   742320,
-   422006400
-  ],
-  "9": [
-   2,
-   1080,
-   648000
-  ]
+  "route_count": 3580,
+  "scope": "Historical same-site intervals incl. ties. 95th percentile stress parameters; one observed driver equivalent reserved.",
+  "source": "da875abddbb01ac324106b9b9ce33181e5e8530e77359a12ee68567fd1cc3bbf",
+  "speed_pairs": 13018,
+  "training": "dates before 09-08",
+  "training_orders": 29869
  },
+ "day": "09-08",
+ "epsilon": [
+  1,
+  15
+ ],
+ "gamma_a": [
+  2480,
+  10000
+ ],
+ "gamma_k": [
+  16325,
+  10000
+ ],
+ "gamma_s": [
+  19595,
+  10000
+ ],
+ "local_revision": {
+  "purpose": "保留原 735 单与全部服务类别。使用历史配送员高峰完单量中秩映射调查工资范围，以 20 个等频分位点恢复完整的机会成本分布。服务类别 9 样本较少，单独报告其统计量。",
+  "source_instance": "b68dce19b0557832d9cae3027e610db9a0dd77bc5c3abf49079f9ae187771ada",
+  "version": "v6"
+ },
+ "m": 105,
+ "opportunity_fen_hour": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2524,
+  2524,
+  2524,
+  2524,
+  2524,
+  2731,
+  2731,
+  2731,
+  2731,
+  2898,
+  2898,
+  2980
+ ],
+ "orders": 735,
  "position": [
   [
    0,
@@ -3008,144 +3190,31 @@
    "14"
   ]
  ],
- "J": [
-  [
-   0,
-   18,
-   44,
-   46,
-   73,
-   75,
-   94
+ "q": 7,
+ "region": "45",
+ "service": {
+  "1": [
+   1088,
+   563700,
+   322880400
   ],
-  [
-   6,
-   27,
-   42,
-   45,
-   70,
-   89,
-   92
+  "14": [
+   337,
+   169440,
+   93448800
   ],
-  [
-   8,
-   23,
-   30,
-   58,
-   61,
-   88,
-   95
-  ],
-  [
-   5,
-   15,
-   31,
-   53,
-   63,
-   86,
-   90
-  ],
-  [
-   3,
-   26,
-   34,
-   47,
-   71,
-   79,
-   102
-  ],
-  [
+  "9": [
    2,
-   28,
-   37,
-   56,
-   64,
-   76,
-   93
+   1080,
+   648000
   ],
-  [
-   9,
-   22,
-   32,
-   52,
-   69,
-   78,
-   97
-  ],
-  [
-   13,
-   20,
-   39,
-   59,
-   60,
-   77,
-   96
-  ],
-  [
-   10,
-   19,
-   41,
-   48,
-   62,
-   84,
-   98
-  ],
-  [
-   1,
-   17,
-   43,
-   49,
-   67,
-   80,
-   99
-  ],
-  [
-   11,
-   29,
-   33,
-   54,
-   68,
-   81,
-   91
-  ],
-  [
-   7,
-   21,
-   38,
-   50,
-   66,
-   82,
-   103
-  ],
-  [
-   4,
-   16,
-   35,
-   51,
-   72,
-   83,
-   101
-  ],
-  [
-   12,
-   24,
-   36,
-   55,
-   65,
-   87,
-   100
-  ],
-  [
-   14,
-   25,
-   40,
-   57,
-   74,
-   85,
-   104
+  "pool": [
+   1441,
+   742320,
+   422006400
   ]
- ],
- "beta_m": 1171,
+ },
+ "sigma_fen_hour": 195,
  "speed_mps": [
   2,
   2,
@@ -3254,75 +3323,7 @@
   1
  ],
  "target_seconds": 39455,
- "epsilon": [
-  1,
-  15
- ],
+ "tau": 7,
  "third_party_fen": 597,
- "gamma_a": [
-  2480,
-  10000
- ],
- "gamma_s": [
-  19595,
-  10000
- ],
- "gamma_k": [
-  16325,
-  10000
- ],
- "opportunity_fen_hour": [
-  2400,
-  2400,
-  2400,
-  2400,
-  2400,
-  2400,
-  2400,
-  2400,
-  2524,
-  2524,
-  2524,
-  2524,
-  2524,
-  2731,
-  2731,
-  2731,
-  2731,
-  2898,
-  2898,
-  2980
- ],
- "sigma_fen_hour": 195,
- "calibration": {
-  "training": "dates before 09-08",
-  "cutoff_m": 14.080000000000002,
-  "opening_seconds": 9180,
-  "intervals": 734,
-  "scope": "Historical same-site intervals incl. ties. 95th percentile stress parameters; one observed driver equivalent reserved.",
-  "fitted_span": "845565/26",
-  "city_revenue_100m_CNY": 2089.4,
-  "local_share": "2%",
-  "local_parcels_100m": 7,
-  "part_time_hourly_reference": 24,
-  "training_orders": 29869,
-  "ordered_bundle_median": 3,
-  "route_count": 3580,
-  "closed_median": 3311.7990697491086,
-  "speed_pairs": 13018,
-  "dwell": 600.0,
-  "driver_days": 1344,
-  "peak_hour_method": "peak 60-minute drop count midrank interpolation over the reported rider range at observed driver-day count, floor applied",
-  "rider_pay_range_fen": [
-   2000,
-   3000
-  ],
-  "above_floor": 781,
-  "source": "da875abddbb01ac324106b9b9ce33181e5e8530e77359a12ee68567fd1cc3bbf"
- },
- "local_revision": {
-  "version": "v6",
-  "source_instance": "b68dce19b0557832d9cae3027e610db9a0dd77bc5c3abf49079f9ae187771ada",
-  "purpose": "保留原 735 单与全部服务类别。使用历史配送员高峰完单量中秩映射调查工资范围，以 20 个等频分位点恢复完整的机会成本分布。服务类别 9 样本较少，单独报告其统计量。"
- }
+ "topic": "P0004"
 }

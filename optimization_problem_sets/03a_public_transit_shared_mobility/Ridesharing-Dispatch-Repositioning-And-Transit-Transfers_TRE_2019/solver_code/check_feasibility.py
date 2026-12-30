@@ -8,7 +8,7 @@ CASES = {
     'small': ('I003', 'data_instances/small/I003/instance.json', 'db65ff397a71c199c706aa1cb50e724fd5602275e74dfcd8069fbea249d96bc8', None),
     'medium': ('I004', 'data_instances/medium/I004/instance.json', '2873416dc3affdc07fa2deef9004ccf02257f77a15bdeda8429d54a3d5a4ea75', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', 'f010d6fb610e237beb0b940417a8657b641753d57a67444dbb34459bba22ee17', '40861157656e59b0dfed9f8dacfa6c67936532c2310aa040fe35b5f26cdb90c0'),
-    'real': ('rideaustin_capmetro_20160813_evening_dispatch', 'data_instances/real/rideaustin_capmetro_20160813_evening_dispatch/instance.json', 'b68c56754c6f8789756b641176d39e73070ac6becc6d899a4d4a7389330149a0', None),
+    'real': ('rideaustin_capmetro_20160813_evening_dispatch', 'data_instances/real/rideaustin_capmetro_20160813_evening_dispatch/instance.json', '7b392ef0d5a7b11d089d37bb9160b33969eedbcaf6cbac3362f941e05875e4d5', None),
 }
 REGISTERED = ('f010d6fb610e237beb0b940417a8657b641753d57a67444dbb34459bba22ee17', '40861157656e59b0dfed9f8dacfa6c67936532c2310aa040fe35b5f26cdb90c0')
 ROUTE = 'replay'

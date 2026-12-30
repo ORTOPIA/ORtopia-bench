@@ -112,7 +112,7 @@ def main():
         raise ValueError('This driver is specialized to the published empirical case')
     if args.output.exists():
         raise FileExistsError(args.output)
-    start = args.start or Path(__file__).resolve().parents[3] / 'solutions/real/P0030-Iowa-Production-Dispatch/optimal_solution.json'
+    start = args.start or Path(__file__).resolve().parents[3] / 'solutions/real/P0030-Iowa-Production-Dispatch/reference_solution.json'
     seed = json.loads(start.read_bytes())
     if seed['instance_sha256'] != digest:
         raise ValueError('Incompatible starting solution')

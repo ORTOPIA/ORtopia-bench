@@ -1,21 +1,23 @@
 # P0004　众包末端配送的订单分配与忙时工资安排
 
-实例 `P0004-LaDe-Shanghai-peak-robust`　|　最优解
+实例 `P0004-LaDe-Shanghai-peak-robust`　|　上下界
 
 ## 求解方法
 
-全部时限形如 A/P+B≤α，逐条求交并加负荷上界。最小工资使 P×工资×R=3600K，代入后第三方成本随 P 递减，取可行右端点。
+逐批将时限写成 A/P+B≤α，与负荷上限求交。用最低收益约束确定忙时工资，分别用必要条件和可行的接单率、工资组合给出下界及上界。
 
 ## 结果
 
-目标值为 666.0339468686241。
+下界约为 666.0302729611，上界约为 666.0302729611。相对界宽约为 3.04797e-19%。完整精度见答案文件。
+
+答案文件为 `bounds.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0004 real "P0004-LaDe-Shanghai-peak-robust" --strict --solution "optimization_problem_sets/01a_freight_delivery/Crowdsourced-Last-Mile-Delivery_MSOM(UTD-24)_2022/solutions/real/P0004-LaDe-Shanghai-peak-robust/optimal_solution.json"
+python tools/evaluate_solution.py P0004 real "P0004-LaDe-Shanghai-peak-robust" --strict --solution "optimization_problem_sets/01a_freight_delivery/Crowdsourced-Last-Mile-Delivery_MSOM(UTD-24)_2022/solutions/real/P0004-LaDe-Shanghai-peak-robust/bounds.json"
 ```
 
-输入文件 SHA-256 为 `85f76ea2f67bcfa9c43cc232b7f3aa764f7f718d18b0a88bb75535541c3a7c95`。
+输入文件 SHA-256 为 `a3327739ebdbe47eaf733d1bab9d36efae132e7e81244cba0fffc60299d7e67b`。

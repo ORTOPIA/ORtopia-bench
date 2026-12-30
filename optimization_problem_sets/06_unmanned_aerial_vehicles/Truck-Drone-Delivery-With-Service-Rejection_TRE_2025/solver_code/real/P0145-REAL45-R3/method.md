@@ -4,15 +4,17 @@
 
 ## 求解方法
 
-完整卡车顺序、飞行中途停靠数、配送方式及拒单集联合邻域搜索。各订单分别取最低可能进站成本、最低双段飞行成本与拒单损失中的小者作为保守下界。
+联合变动卡车访问顺序与无人机起降组合，以退火搜索改善方案。逐段核验载荷、飞行、等待和拒单费用。 在独立的输出目录运行 refine_real.py，以已发布的方案为起点继续搜索。可用 SEARCH_SEED 指定随机种子。
 
 ## 结果
 
-参考值为 3140768.0。该结果未作全局最优性声明。
+目标值为 3132843.0。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0145 real "P0145-REAL45-R3" --strict --solution "optimization_problem_sets/06_unmanned_aerial_vehicles/Truck-Drone-Delivery-With-Service-Rejection_TRE_2025/solutions/real/P0145-REAL45-R3/reference_solution.json"

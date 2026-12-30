@@ -6,15 +6,15 @@
 
 写出各类型的平稳流量平衡，将到达、匹配和耐心耗尽三种流量分开。以流量上界限制长期收益，核对给定策略的匹配率达到该界。
 
-本条复用输入完全一致的存档求解证据。当前检查重算已给方案的可行性和可核验的目标部分。
-
 ## 结果
 
 目标值为 6.613136498001107。
 
+答案文件为 `optimal_solution.json`。
+
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0059 real "P0059-STOCKPORT-CHESTERGATE-20" --strict --solution "optimization_problem_sets/12_general_optimization_network_modeling/Stochastic-Matching-With-Impatient-Participants_OR(UTD-24)_2022/solutions/real/P0059-STOCKPORT-CHESTERGATE-20/optimal_solution.json"

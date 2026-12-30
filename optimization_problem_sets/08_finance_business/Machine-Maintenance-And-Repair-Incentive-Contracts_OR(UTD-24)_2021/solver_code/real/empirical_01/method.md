@@ -1,26 +1,23 @@
 # P0511　设备运行与故障状态下的维护和维修激励合同
 
-实例 `empirical_01`　|　上下界
+实例 `empirical_01`　|　参考解
 
 ## 求解方法
 
-激励相容与折现次鞅损失界
-
-1. 以 Sᵢ 表示永不终止、扣除努力成本的全努力总福利，Vᵢ 是式(4)退出价值。分别解两状态线性方程，Δᵢ=Sᵢ−Vᵢ>0。按式(3)和承诺效用，委托人利润等于 Sᵤ−W₀−E[exp(−rτ)Δ_{θτ}]。初始一次性额外付款只会降低利润。
-2. 对任意活动状态 i 和承诺 W≥0，取 Fᵢ(W)=Aᵢexp(−vW)−B。Aᵢ≤Δᵢ，B≥0，所以停止时 F 不超过相应损失。支付使 W 下降，对 F 的贡献非负。按 PK 考虑状态跳变前的期望效用增量 J，以凸性对随机退出取条件 Jensen，折现生成元除去支付项后至少为 rB+Aᵢexp(−vW)[λᵢ((Aⱼ/Aᵢ)exp(−vJ)−1+vJ)−r(1+vW)]。
-3. 原式(7)要求正常态 J≤−βᵤ、故障态 J≥β_d。已核对相应指数比在边界分别大于1与小于1，括号内凸函数在各自边界最小。记此最小值乘 λᵢ/r 为 mᵢ。因 max_{x≥0} exp(−x)(1+x−mᵢ)=exp(−mᵢ)，取 B≥max Aᵢexp(−mᵢ)，整个折现生成元非负。F 在所有非负 W 上有界，局部化后取极限，折现终止损失至少 Fᵤ(W₀)。于是利润至多 Sᵤ−(1+log(vAᵤ))/v+B，已对全部 W₀ 放宽求最小。
-4. 可行合同沿用修复储备消耗至零退出、两方向等额效用跳变和 rW 支付。按输入十进制精确计算两个激励阈值，给共同跳变增加 10⁻¹⁰ 的正余量，避免浮点等号误差。对既定合同族用边际利润为零选择初始储备，按原双状态退出折现方程求利润并由核验器复核。原核验器还用平均故障与修复时长的浮点倒数，区间证书按实例明确列出的强度计算。
+激励相容与折现次鞅损失界。
 
 ## 结果
 
-下界约为 107034.54751088，上界约为 107366.20315857，相对界宽为 0.3098585%。端点以结果文件中的原始数值为准。
+目标值为 107034.5475108793。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0511 real "empirical_01" --strict --solution "optimization_problem_sets/08_finance_business/Machine-Maintenance-And-Repair-Incentive-Contracts_OR(UTD-24)_2021/solutions/real/empirical_01/bounds.json"
+python tools/evaluate_solution.py P0511 real "empirical_01" --strict --solution "optimization_problem_sets/08_finance_business/Machine-Maintenance-And-Repair-Incentive-Contracts_OR(UTD-24)_2021/solutions/real/empirical_01/reference_solution.json"
 ```
 
 输入文件 SHA-256 为 `47eda296c46eec0ca632758f997958aa78f357a08d7f5bc92eb5b5e20f8b3d53`。

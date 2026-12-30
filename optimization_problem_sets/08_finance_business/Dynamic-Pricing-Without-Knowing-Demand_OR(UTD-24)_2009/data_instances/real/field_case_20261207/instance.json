@@ -15,5 +15,24 @@
   91,
   399
  ],
- "weeks": 305
+ "weeks": 305,
+ "lower_slope": "7/452",
+ "upper_slope": "7/113",
+ "minimum_peak": "25032/113",
+ "p_infty": "infinity",
+ "shutoff_limit": "lim_{p -> infinity} p*lambda(p)=0",
+ "empirical_calibration": {
+  "mean_weekly_sales_at_reference": "336/113",
+  "reference_price_cents": 166,
+  "slope_anchor": "7/226",
+  "units": "sales/week/cent for slopes, cents/week for revenue floor",
+  "formula": "g=mean/(2*(hi-lo)), Klo=g/2, Khi=2g, m=lo*mean/2. Conditional empirical class from registered checker. No equality at reference price.",
+  "exposure": "Store 2 weekly quantities at 166 cents. The sample is observational. This range is a model of uncertainty, not an observed elasticity or a statistical confidence band.",
+  "stock_note": "The legacy calendar covers 4 units only. No use of that calendar, its horizon discretization or its bounds. Five units maintained.",
+  "source_code": "empirical.py",
+  "source_sha256": "d9508d6df5cebd5de89699debf63c795c256c93a98fbb80e5bac11236d4010eb",
+  "source_recovery_sha256": "6f06ab303cf8d1f6a2064df89fe35b89c61de5ff56861b22465f5170b30a93c7",
+  "parent_sha256": "3c5b245544b45f8ef5a08d6af31ff43061bacd75d9e291acb793f71addc672d9",
+  "model_sha256": "c2919f90d499a43c429a38325aa192ccabbcb825c39bcec02d295cd0c1cb5f68"
+ }
 }

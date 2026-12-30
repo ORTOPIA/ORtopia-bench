@@ -1,96 +1,127 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
-import math
-
-
-def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}
-    if packet.get("instance_id", 'P0104-RTE6515-UC6063') != 'P0104-RTE6515-UC6063':
-        return {"passed": False, "category": "input_mismatch", "reason": "Wrong empirical instance"}
-    decisions = packet.get("decisions")
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {"passed": False, "category": "format_error", "reason": "Supply a nonempty decisions object or list"}
-    if not __debug__:
-        return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
-    model = json.loads(instance.read_bytes())
+"""Original-domain verifier. This file is self-contained for the registered instance."""
+from pathlib import Path
+import json,math,hashlib
+from decimal import Decimal
+from fractions import Fraction as F
+def require(c, reason):
+    if not c:raise ValueError(reason)
+def real(v):
+    require(type(v) in (int,float,Decimal,str,F),'expected a finite decimal or rational')
+    return F(str(v))
+def binary(v):
+    require(type(v) is int and v in (0,1),'binary domain')
+    return v
+def check(pid,instance,solution,scratch):
+    if not __debug__:return {'passed':None,'category':'check_error','reason':'Python assertions disabled'}
     try:
-        value = evaluate(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError("Nonfinite objective")
-    except (FileNotFoundError) as exc:
-        return {"passed": None, "category": "missing_artifact", "reason": str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
-    return {"passed": True, "category": "verified", "scope": "AC primal constraints, active projection and reactive disjunction in all states",
-            "optimality_checked": False, "value": score}
-
+        instance=Path(instance);solution=Path(solution)
+        require(pid=='P0104','wrong model')
+        data=instance.read_bytes()
+        require(hashlib.sha256(data).hexdigest()=='52e4ea5de6bf8201a218f8974748da0e1920621356d1899b9df5568f3dac9714','registered instance digest')
+        obj=json.loads(data,parse_float=Decimal)
+        pkt=json.loads(solution.read_bytes(),parse_float=Decimal)
+        require(pkt.get('problem_id',pid)==pid and pkt.get('instance_id','P0104-RTE6515-UC6063')=='P0104-RTE6515-UC6063','instance binding')
+        if 'instance_sha256' in pkt:require(pkt['instance_sha256']=='52e4ea5de6bf8201a218f8974748da0e1920621356d1899b9df5568f3dac9714','wrong candidate input')
+        value,detail=evaluate(obj,pkt['decisions'],instance.parent,solution.parent)
+        cost=float(value)
+        require(math.isfinite(cost),'objective not finite')
+        return dict(passed=True,category='verified',value=cost,score_text=str(value),details=detail,optimality_checked=False)
+    except FileNotFoundError as e:return dict(passed=None,category='missing_artifact',reason=str(e)[:240])
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError,OverflowError,StopIteration) as e:
+        return dict(passed=False,category='invalid_candidate',reason=str(e)[:300] or 'constraint violation')
 
 import numpy as np
-def evaluate(d,z):
-    if z.get("encoding")=="network_response_v1":return _network104(d,z)
-    b=d["buses"];g=d['units'];e=d['branches'];N=len(b);G=len(g);E=len(e);K=len(d['outages']);S=K+1
-    field=lambda data,n:np.array([t[n] for t in data])
-    def sh(*args):return np.maximum.reduce(args)
-    bus=field(g,'bus');o=field(e,'i');j=field(e,'j');r=field(e,'r');x=field(e,'x');charge=field(e,'bc')/2;tr=field(e,'trans');tau=field(e,'tap');phi=field(e,'phase')
-    gg=r/(r*r+x*x);bb=-x/(r*r+x*x);vp=np.array(z['volt']);base_a=np.array(z['angle']);pg=np.array(z['pg0']);qg=np.array(z['qg0'])
-    pl=field(b,'p');ql=field(b,'q');lo=field(g,'qmin');hi=field(g,'qmax');p_lo=field(g,'pmin');p_hi=field(g,'pmax');alpha=field(g,'alpha')
-    group={k:np.flatnonzero(bus==k) for k in set(bus)}
-    sum_at=lambda ind,values:np.bincount(ind,weights=values,minlength=N)
-    qlo=sum_at(bus,lo);qhi=sum_at(bus,hi);static_p=sum_at(bus,pg)-pl;static_q=sum_at(bus,qg)-ql
-    assert np.all(np.isfinite(vp)) and all(np.all(np.isfinite(v)) for v in [base_a,pg,qg,alpha]);assert np.all(vp>=field(b,'vmin')-1e-10) and np.all(vp<=field(b,'vmax')+1e-10) and abs(base_a[d['ref']])<=1e-12
-    assert np.all(pg>=p_lo-1e-9) and np.all(pg<=p_hi+1e-9) and np.all(qg>=lo-1e-9) and np.all(qg<=hi+1e-9)
-    assert abs(alpha.sum()-1)<1e-12 and np.max(abs(pg-np.clip(pg+alpha*d['delta_MW'],p_lo,p_hi)))<1e-9
-    assert len(set(d['outages']))==K and len(z['post_angle_end_offsets'])==K
-    mx={'independent_flow_mw_mvar':0.,'quadratic_MVA2':0.,'bus_balance_MW_Mvar':0.,'q_allocation_Mvar':0.}
-    A=vp[o];B=vp[j];vprod=A*B/tau;av=A**2/tau**2;bv=B**2;no=np.where(tr,1,A);nd=np.where(tr,1,B)
-    yy=1/(r+1j*x);tap=tau*np.exp(1j*phi);Yoo=(yy+1j*charge)/tau**2;Yod=-yy/np.conjugate(tap);Ydo=-yy/tap;Ydd=yy+1j*charge
-    total=0.;num_br=0;sumsl=0.;posq=0;max_frac=0.
-    for k in range(S):
-       ang=base_a.copy();f=None
-       if k:
-           f=d['outages'][k-1];u,w=z['post_angle_end_offsets'][k-1];ang[o[f]]+=u;ang[j[f]]+=w
-       assert np.max(np.abs(ang))<=math.pi+1e-10 and abs(ang[d['ref']])<1e-12
-       dv=ang[o]-ang[j]-phi;c=np.cos(dv);si=np.sin(dv)
-       po=100*(gg*av-vprod*(gg*c+bb*si));pd=100*(gg*bv-vprod*(gg*c-bb*si))
-       qo=100*(-(bb+charge)*av+vprod*(bb*c-gg*si));qd=100*(-(bb+charge)*bv+vprod*(bb*c+gg*si))
-       phasor=vp*np.exp(1j*ang);aa=100*phasor[o]*np.conjugate(Yoo*phasor[o]+Yod*phasor[j]);ab=100*phasor[j]*np.conjugate(Ydo*phasor[o]+Ydd*phasor[j])
-       mx['independent_flow_mw_mvar']=max(mx['independent_flow_mw_mvar'],*(np.max(np.abs(h)) for h in [aa.real-po,aa.imag-qo,ab.real-pd,ab.imag-qd]))
-       if k:po[f]=qo[f]=pd[f]=qd[f]=0.
-       active=E-int(k>0);num_br+=active
-       eqp=static_p-sum_at(o,po)-sum_at(j,pd);need=ql+sum_at(o,qo)+sum_at(j,qd)
-       # The merit-order saturation can be vectorized independently using the cumulative capacity BEFORE each generator at its source bus.
-       if k==0:
-           b4=np.zeros(G)
-           for ids in group.values():b4[ids]=np.r_[0,np.cumsum(hi[ids]-lo[ids])[:-1]]
-       qk=qg if not k else lo+np.clip(need[bus]-qlo[bus]-b4,0,hi-lo)
-       eqq=sum_at(bus,qk)-need
-       if k:
-           assert np.all(qk>=lo-1e-8) and np.all(qk<=hi+1e-8)
-           err=np.maximum(qlo-need,0)+np.maximum(need-qhi,0)
-           mx['q_allocation_Mvar']=max(mx['q_allocation_Mvar'],np.max(np.abs(np.abs(eqq)-err)))
-           # Each in-service machine chooses the FREE branch: equal magnitudes and Q in range satisfy all nine Big-M rows of (2.1o).
-       pm=np.maximum(-eqp,0);pp=np.maximum(eqp,0);qm=np.maximum(-eqq,0);qp=np.maximum(eqq,0)
-       mx['bus_balance_MW_Mvar']=max(mx['bus_balance_MW_Mvar'],np.max(np.abs(eqp-pp+pm)),np.max(np.abs(eqq-qp+qm)))
-       rates=field(e,'emergency' if k else 'normal') if k<=1 else rates
-       srad=np.maximum(0,np.maximum(np.hypot(po,qo)-rates*no,np.hypot(pd,qd)-rates*nd))
-       if k:srad[f]=0
-       mx['quadratic_MVA2']=max(mx['quadratic_MVA2'],np.max(po**2+qo**2-(rates*no+srad)**2),np.max(pd**2+qd**2-(rates*nd+srad)**2))
-       slack=sum((np.sum(v) for v in (srad,pm,pp,qm,qp)))
-       if k:sumsl+=slack
-       else:base_sl=slack
-    assert mx['independent_flow_mw_mvar']<5e-6 and mx['quadratic_MVA2']<1e-5 and mx['bus_balance_MW_Mvar']<1e-7 and mx['q_allocation_Mvar']<5e-6
-    obj=float(field(g,'cost')@pg+sum(u['intercept'] for u in g)+d['penalty_per_MW_Mvar_or_MVA']*(base_sl+sumsl/K))
-    return obj
-
-import math
-import numpy as np
+def scalar(v):
+    require(type(v)in (int,Decimal,F,str,float),'number required')
+    f=float(real(v));require(math.isfinite(f),'finite real required')
+    return f
+def vector(x,n):
+    require(type(x)is list and len(x)==n,'dense vector length')
+    return np.asarray([scalar(v) for v in x])
+def patch(base,changes):
+    if changes is None:return base
+    if type(changes)is list:return vector(changes,len(base))
+    require(isinstance(changes,dict),'dense or sparse vector')
+    y=base.copy()
+    for k,v in changes.items():
+        i=int(k)
+        require(str(i)==k and 0<=i<len(y),'coordinate')
+        y[i]=scalar(v)
+    return y
+def evaluate(x,d,images,folder):
+    if d.get('encoding')=='network_response_v1':
+        require(set(d)<={'encoding','angle','volt','pg0','qg0','actions','operations_report'},'ambiguous encoding')
+        a,b=json.loads(json.dumps([x,d],default=float))
+        return _network104(a,b),dict(encoding='legacy compact',states=1+len(x['outages']))
+    require(d.get('encoding')=='states_v2' and set(d)<={'encoding','angle','volt','pg0','qg0','post','base_extra'},'expected independent states_v2')
+    E=x['branches'];B=x['buses'];G=x['units'];n=len(B);m=len(E);p=len(G);K=x['outages'];ref=x['ref']
+    require(len(d['post'])==len(K) and len(set(K))==len(K),'all contingencies in source order')
+    fields=lambda t,k:np.array([row[k] for row in t],dtype=float)
+    at=lambda t,k:np.array([row[k] for row in t],dtype=int)
+    o=at(E,'i');j=at(E,'j');bus=at(G,'bus')
+    sums=lambda ix,v:np.bincount(ix,weights=v,minlength=n)
+    A=vector(d['angle'],n);V=vector(d['volt'],n);P=vector(d['pg0'],p);Q=vector(d['qg0'],p)
+    lo,hi,lq,hq,alpha,cost=[fields(G,k) for k in ('pmin','pmax','qmin','qmax','alpha','cost')]
+    minv,maxv,pl,ql=[fields(B,k)for k in ('vmin','vmax','p','q')]
+    t,ph,r,xl,bc,reg,emg=[fields(E,k)for k in ('tap','phase','r','x','bc','normal','emergency')]
+    line=~at(E,'trans').astype(bool)
+    require(np.all((P>=lo-1e-9)&(P<=hi+1e-9)&(Q>=lq-1e-9)&(Q<=hq+1e-9)),'base generator limits')
+    require(np.all((t[ line ]==1)&(ph[line]==0)),'ordinary line parameters')
+    # Per unit network coefficients, powers in MW and Mvar.
+    y=x['baseMVA']/(r+1j*xl);bch=0.5j*x['baseMVA']*bc;tap=t*np.exp(1j*ph)
+    Yoo=(y+bch)/t**2;Yod=-y/np.conj(tap);Ydo=-y/tap;Ydd=y+bch
+    gen=float(cost@P+fields(G,'intercept').sum())
+    zero=np.zeros(n);flowzero=np.zeros(m)
+    costs=[];err=0.;high_count=0;low_count=0;vchanged=0;achanged=0
+    for h,f in enumerate([-1]+K):
+        if not h:
+            a=A;v=V;pg=P;q=Q;extra=d.get('base_extra',{})
+        else:
+            row=d['post'][h-1]
+            require(type(row)is dict and set(row)<={'angle','volt','qg','delta','extra','outage'},'unknown contingency data')
+            require(row.get('outage',f)==f,'outage identity or order')
+            a=patch(A,row.get('angle'));v=patch(V,row.get('volt'))
+            delta=scalar(row['delta']);extra=row.get('extra',{})
+            pg=np.clip(P+alpha*delta,lo,hi)
+            diff=v[bus]-V[bus]
+            # 2.1o: at equal voltage any bounded q is allowed. A change
+            # forces exactly one saturated value for every affected unit.
+            up=diff<0;down=diff>0
+            default=np.where(up,hq,np.where(down,lq,Q))
+            q=patch(default,row.get('qg'))
+            require(np.all((q>=lq-1e-9)&(q<=hq+1e-9)) and np.all(q[up]==hq[up]) and np.all(q[down]==lq[down]),'reactive voltage disjunction')
+            high_count+=int(up.sum());low_count+=int(down.sum())
+            vchanged+=int(np.count_nonzero(v!=V));achanged+=int(np.count_nonzero(a!=A))
+        require(a[ref]==0 and np.all((v>=minv-1e-10)&(v<=maxv+1e-10)),'angle reference or voltage limit')
+        require(type(extra)is dict and set(extra)<={'P','Q','S'},'unknown slack')
+        # yi*conj(Ii) at each end agrees with the polar form of (2.1c-f).
+        phasor=v*np.exp(1j*a)
+        so=phasor[o]*np.conj(Yoo*phasor[o]+Yod*phasor[j])
+        sd=phasor[j]*np.conj(Ydo*phasor[o]+Ydd*phasor[j])
+        u=v[o]/t;w=v[j];z=u*w*np.exp(1j*(a[o]-a[j]-ph))
+        dif=max(float(np.max(abs(so-(u*u*np.conj(y+bch)-z*np.conj(y))))),float(np.max(abs(sd-(w*w*np.conj(y+bch)-np.conj(z*y))))))
+        require(math.isfinite(dif) and dif<5e-6,'cross-check AC equations')
+        err=max(err,dif)
+        if h:so[f]=sd[f]=0
+        rp=sums(bus,pg)-pl-sums(o,so.real)-sums(j,sd.real)
+        rq=sums(bus,q)-ql-sums(o,so.imag)-sums(j,sd.imag)
+        # All feasible nonnegative decompositions of u are
+        # sigma_plus=u_+ + e and sigma_minus=u_- + e, e>=0.
+        ep=patch(zero,extra.get('P'));eq=patch(zero,extra.get('Q'));es=patch(flowzero,extra.get('S'))
+        require(min(ep.min(),eq.min(),es.min())>=0 and (not h or es[f]==0),'slack domain or outaged branch')
+        rate=emg if h else reg
+        L=rate*np.where(line,v[o],1);R=rate*np.where(line,v[j],1)
+        rad=np.maximum(0,np.maximum(abs(so)-L,abs(sd)-R))+es
+        require(np.all(abs(so)<=L+rad+1e-8) and np.all(abs(sd)<=R+rad+1e-8),'shared thermal slack')
+        penalty=(abs(rp).sum()+abs(rq).sum()+2*(ep.sum()+eq.sum())+rad.sum())
+        require(np.isfinite(penalty),'finite network penalty')
+        costs.append(float(penalty))
+    obj=gen+float(x['penalty_per_MW_Mvar_or_MVA'])*(costs[0]+math.fsum(costs[1:])/len(K))
+    return obj,dict(encoding='states_v2',states=1+len(K),buses=n,generators=p,branches=m,outage_node_states=n*len(K),active_branch_states=m+(m-1)*len(K),max_AC_error=err,upper_Q=high_count,lower_Q=low_count,changed_angles=achanged,changed_voltages=vchanged)
 def _network104(data,z,build=False,strict=False):
     """Compact candidate decoder for (2.1). The differential is ONLY an
     encoding of a family of offsets. Every score uses exact nonlinear AC flows.
-    The original explicit endpoint-pair decoder remains available."""
+    This is retained only to read historical compressed packets."""
     import scipy.sparse as sp
     from scipy.sparse.linalg import splu
     fields=lambda rows,name:np.array([r[name]for r in rows])

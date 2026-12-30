@@ -1,1 +1,156 @@
-{"dimension": 2, "du_metres": 363.72998291201907, "horizon_minutes": 240, "instance_id": "NYC-HVFHV-20200401-AM", "model_sha256": "4b3b1d8c787a126b0d50b0235911b886f1c302e91bd013b65001abb0aa924855", "norm": 2, "problem_id": "P0500", "rate_estimation_window_minutes": 60, "tu_minutes": 1, "zones": [{"area_m2": 10883687.816152092, "id": 76, "initial_demand": 39, "initial_supply": 39, "name": "East New York", "observed_trip_count": 39, "volume": 82.26552464336558}, {"area_m2": 7624514.210969909, "id": 39, "initial_demand": 22, "initial_supply": 22, "name": "Canarsie", "observed_trip_count": 22, "volume": 57.63071050102885}, {"area_m2": 4795547.309954742, "id": 61, "initial_demand": 16, "initial_supply": 16, "name": "Crown Heights North", "observed_trip_count": 16, "volume": 36.24765999076451}, {"area_m2": 5017250.520391315, "id": 26, "initial_demand": 13, "initial_supply": 13, "name": "Borough Park", "observed_trip_count": 13, "volume": 37.92342754582209}, {"area_m2": 4410795.485029272, "id": 55, "initial_demand": 12, "initial_supply": 12, "name": "Coney Island", "observed_trip_count": 12, "volume": 33.339471951043926}, {"area_m2": 6235578.695124988, "id": 14, "initial_demand": 10, "initial_supply": 10, "name": "Bay Ridge", "observed_trip_count": 10, "volume": 47.1322920571247}], "rate_profiles": [{"local_hour": 9, "duration": 60, "demand": [41, 20, 23, 18, 9, 14], "supply": [41, 20, 23, 18, 9, 14]}, {"local_hour": 10, "duration": 60, "demand": [32, 26, 13, 16, 5, 11], "supply": [32, 26, 13, 16, 5, 11]}, {"local_hour": 11, "duration": 60, "demand": [42, 17, 17, 26, 2, 7], "supply": [42, 17, 17, 26, 2, 7]}, {"local_hour": 12, "duration": 60, "demand": [47, 16, 9, 20, 4, 3], "supply": [47, 16, 9, 20, 4, 3]}], "rate_definition": "Counts per 60 min in zone-list order. Divide by 60 V_z. 08:00 batch initializes the pools. Each following local hour uses its own trip cohort as a common estimate of the two independent local turnover intensities. No pairing of individual events."}
+{
+ "dimension": 2,
+ "du_metres": 363.72998291201907,
+ "horizon_minutes": 240,
+ "instance_id": "NYC-HVFHV-20200401-EXTERNAL-RELIEF",
+ "lineage": {
+  "flow_ledger_sha256": "6ea2745a6ae6d3f9cc2b77d71ffe80867e0aa38be724d2c8b75f79a24c204eda",
+  "model": "4b3b1d8c787a126b0d50b0235911b886f1c302e91bd013b65001abb0aa924855",
+  "previous": "e7136a7d8bbd9e977e7c5127602add48801830dac8503ab39793966e1b2bb5e7",
+  "source": "ea07f2cbf075c4638e01af24808f9c30a9f53a956e16eebbe5519d08f28fc1e6"
+ },
+ "model_sha256": "4b3b1d8c787a126b0d50b0235911b886f1c302e91bd013b65001abb0aa924855",
+ "norm": 2,
+ "problem_id": "P0500",
+ "rate_definition": "Historical launch batch at 08:00, four subsequent hourly rates. Local requests by request time, incoming external vehicle slots by dropoff time, only for an operator and dispatch base serving intra-zone requests in that zone in the historical panel. Twenty-four hourly zone entries on each side. Independent Poisson inputs in the scenario. Every eligible dropoff offers one new service slot. No claim about actual idle vehicles.",
+ "rate_estimation_window_minutes": 60,
+ "rate_profiles": [
+  {
+   "demand": [
+    41,
+    20,
+    23,
+    18,
+    9,
+    14
+   ],
+   "duration": 60,
+   "local_hour": 9,
+   "supply": [
+    76,
+    53,
+    91,
+    35,
+    11,
+    20
+   ]
+  },
+  {
+   "demand": [
+    32,
+    26,
+    13,
+    16,
+    5,
+    11
+   ],
+   "duration": 60,
+   "local_hour": 10,
+   "supply": [
+    52,
+    40,
+    90,
+    32,
+    6,
+    13
+   ]
+  },
+  {
+   "demand": [
+    42,
+    17,
+    17,
+    26,
+    2,
+    7
+   ],
+   "duration": 60,
+   "local_hour": 11,
+   "supply": [
+    50,
+    46,
+    91,
+    36,
+    8,
+    13
+   ]
+  },
+  {
+   "demand": [
+    47,
+    16,
+    9,
+    20,
+    4,
+    3
+   ],
+   "duration": 60,
+   "local_hour": 12,
+   "supply": [
+    63,
+    34,
+    81,
+    40,
+    14,
+    15
+   ]
+  }
+ ],
+ "tu_minutes": 1,
+ "zones": [
+  {
+   "area_m2": 10883687.816152092,
+   "id": 76,
+   "initial_demand": 39,
+   "initial_supply": 82,
+   "name": "East New York",
+   "observed_trip_count": 39,
+   "volume": 82.26552464336558
+  },
+  {
+   "area_m2": 7624514.210969909,
+   "id": 39,
+   "initial_demand": 22,
+   "initial_supply": 39,
+   "name": "Canarsie",
+   "observed_trip_count": 22,
+   "volume": 57.63071050102885
+  },
+  {
+   "area_m2": 4795547.309954742,
+   "id": 61,
+   "initial_demand": 16,
+   "initial_supply": 102,
+   "name": "Crown Heights North",
+   "observed_trip_count": 16,
+   "volume": 36.24765999076451
+  },
+  {
+   "area_m2": 5017250.520391315,
+   "id": 26,
+   "initial_demand": 13,
+   "initial_supply": 47,
+   "name": "Borough Park",
+   "observed_trip_count": 13,
+   "volume": 37.92342754582209
+  },
+  {
+   "area_m2": 4410795.485029272,
+   "id": 55,
+   "initial_demand": 12,
+   "initial_supply": 21,
+   "name": "Coney Island",
+   "observed_trip_count": 12,
+   "volume": 33.339471951043926
+  },
+  {
+   "area_m2": 6235578.695124988,
+   "id": 14,
+   "initial_demand": 10,
+   "initial_supply": 12,
+   "name": "Bay Ridge",
+   "observed_trip_count": 10,
+   "volume": 47.1322920571247
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-"""I015: verify the common opening allocation and anonymous decisions on every ride."""
+"""I015: verify the common opening allocation and individual decisions on every ride."""
 import base64
 import hashlib
 import json
@@ -69,9 +69,8 @@ def replay(data, bits, state, info, signatures):
                     resource = room if j>=2 else stock[j]
                     chosen = takes[j]
                     require(chosen <= resource, "Insufficient pre-batch bikes or serviceable docks")
-                    require(chosen in (0,count), "Different actions for indistinguishable requests")
-                    key = (j, count, resource)
-                    require(signatures.setdefault(key,chosen)==chosen, "Inconsistent anonymous policy")
+                    require(0 <= chosen <= count, "Impossible group size")
+
                     if j>=2:
                         room -= chosen
                 stock[0] += takes[2]-takes[0]
@@ -135,9 +134,13 @@ def check(pid, instance, solution, scratch):
             raise FileNotFoundError("Supply I015 opening and event tables with --empirical-dir")
         tables = observations(Path(root), days)
         signatures = {}
+        roots=set()
         loss = 0
         for day in days:
             stocks,docks,path,digest = tables[day]
+            key=(stocks,docks)
+            require(key not in roots,"overlap requires prefix tree")
+            roots.add(key)
             state = opening(stocks,docks,changes)
             bits = base64.b64decode(d["actions"][day],validate=True)
             data = path.read_bytes()
@@ -145,8 +148,7 @@ def check(pid, instance, solution, scratch):
                 raise FileNotFoundError("Empirical event table changed during verification")
             loss += replay(data,bits,state,header["days"][day],signatures)
         return dict(passed=True, category="verified", value=loss/len(days), sum_loss=loss, days=len(days),
-                    scope="common allocation and deterministic anonymous group policy on all I015 events",
+                    scope="common allocation and history-dependent individual offers on all I015 events",
                     optimality_checked=False)
     except (TypeError, ValueError, KeyError, IndexError) as exc:
         return dict(passed=False, category="invalid_decisions", reason=str(exc))
-

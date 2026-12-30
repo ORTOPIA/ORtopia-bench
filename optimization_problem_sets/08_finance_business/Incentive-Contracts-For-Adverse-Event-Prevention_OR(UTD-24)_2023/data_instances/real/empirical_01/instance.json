@@ -1,1 +1,31 @@
-{"C": "413/30", "R_agent": "29794/125", "R_principal": "40119/500", "W_max": "9534080/533", "agents": ["0d33a55da925bbf1ff02af5f6059fc7f", "527801b552d0077ffd170872eb49683b", "579891617139df7d8671d373f0669622", "669ae81880e08f269a64487cfb287169", "768de2a4fc06aacecb9a586ccc30746a"], "b": "4182451/112500000", "category": "livros_interesse_geral", "commission_fraction": "1/5", "customer_market": "sao paulo, SP", "eligible_orders": 6, "freight_centavos": 8260, "lambda_effort": "18/625", "lambda_shirk": "252/3125", "market_month": "2017-11", "n": 5, "price_centavos": 31859, "problem": "P0508", "rho": "533/120000", "scenario": "One monthly book market. Same-category delay-resampling exposure with financing-only freight deferral. Not observed hidden effort or a payment contract."}
+{
+ "C": "413/30",
+ "R_agent": "29794/125",
+ "R_principal": "40119/500",
+ "W_max": "9534080/533",
+ "agents": [
+  "0d33a55da925bbf1ff02af5f6059fc7f",
+  "527801b552d0077ffd170872eb49683b",
+  "579891617139df7d8671d373f0669622",
+  "669ae81880e08f269a64487cfb287169",
+  "768de2a4fc06aacecb9a586ccc30746a"
+ ],
+ "b": "85959525431/3110400000000",
+ "category": "livros_interesse_geral",
+ "commission_fraction": "1/5",
+ "customer_market": "sao paulo, SP",
+ "eligible_orders": 6,
+ "freight_centavos": 8260,
+ "lambda_effort": "4/185",
+ "lambda_shirk": "81/1295",
+ "lineage": {
+  "panel": "50e1ac304a2eaeb1546ae3bb075482d821a662374a686afc5f2cfe1976b929d3",
+  "source": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784"
+ },
+ "market_month": "2017-11",
+ "n": 5,
+ "price_centavos": 31859,
+ "problem": "P0508",
+ "rho": "533/120000",
+ "scenario": "Conditionally eligible handling deadlines. Compliance baseline uses customer late-delivery frequency among orders transferred on time. Counterfactual adds an independent draw from positive seller-to-carrier deadline overruns, measured to the exact second, to the compliant service history. The private financing benefit covers only the documented freight portion. No seller intent is inferred."
+}

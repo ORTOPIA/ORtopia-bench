@@ -1,120 +1,79 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
-import math
-
-def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'iowa_spirits_competition') != 'iowa_spirits_competition':
-        return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
-    decisions = packet.get('decisions')
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {'passed': False, 'category': 'format_error', 'reason': 'Supply a nonempty decisions object or list'}
-    if not __debug__:
-        return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
-    model = json.loads(instance.read_bytes())
-    try:
-        import hashlib
-        raw = instance.with_name('retailers.json').read_bytes()
-        if hashlib.sha256(raw).hexdigest() != '0a15922590942421d16a038d7251b724' + '87e7035e6ff1c88d02615c109f420287':
-            return {'passed': None, 'reason': 'Unrecognized registered retailer data'}
-        model['_shops'] = json.loads(raw)
-        holdings = {}
-        value = verify(model, decisions, holdings)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError('Nonfinite objective')
-    except NotImplementedError as exc:
-        return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'retailer complementarity and manufacturer best responses, with aggregate profit in USD', 'optimality_checked': False, 'aggregate_profit_usd': score, 'verified_components': holdings}
-from collections import Counter
-from fractions import Fraction as R
-
-def verify(i, d, components=None):
-    shops = i['_shops']
-    s = d['products']
-    eta = R(i['eta'])
-    share = R(i['county_competition_share'])
-    shock = list(map(R, i['shock']))
-    weights = list(map(R, i['shock_probabilities']))
-    assert sum(weights) == 1 and min(shock) > 0 and (min(weights) > 0) and (sum((a * b for a, b in zip(shock, weights))) == 1)
-    variance = sum((b * (a - 1) ** 2 for a, b in zip(shock, weights)))
-    assert 0 < eta < 1 and R(i['risk_aversion']) > 0 and ((1 - eta) ** 2 == R(i['risk_aversion']) ** 2 * variance) and (0 < share < 1)
-    M = len(i['manufacturers'])
-    N = len(shops)
-    P = len(i['product_order'])
-    assert len({r[0] for r in shops}) == N and set(s) == set(i['product_order'])
-    cert = {}
-    holdings = {v: 0 for v in i['manufacturers']}
-    nonzero = 0
-    supplier_active = 0
-    deviations = 0
-    for column, k in enumerate(i['product_order'], 2):
-        point = s[k]
-        v = R(point['price_cents'])
-        c = {h: r[k] for h, r in i['supplier_cost_cents'].items()}
-        Y = {h: R(z) for h, z in point['manufacturer_bottles'].items()}
-        assert set(c) == set(Y) and min(Y.values()) >= 0
-        supply = sum(Y.values())
-        assert supply == R(point['total_bottles'])
-        supplier_active += sum((y > 0 for y in Y.values()))
-        base = Counter()
-        purchases = Counter()
-        bx = {g: r[k] for g, r in i['county_reference_cents'].items()}
-        if 'reference_convention' in i:
-            assert i['reference_convention']=='unadjusted_consumer_price_index'
-            # Risk adjustment enters q=v/eta-a. Thus pre-risk inverse demand
-            # uses a=2*reference and market thresholds are 2*eta*reference.
-            bx={g:eta*value for g,value in bx.items()}
-        multiplier = {g: R(z) for g, z in point['county_order_multiplier'].items()}
-        assert set(bx) == set(multiplier)
-        for row in shops:
-            g = row[1]
-            observed = row[column]
-            assert observed > 0
-            base[g] += observed
-            purchases[g] += observed * multiplier[g]
-        assert sum(purchases.values()) == supply
-        for row in shops:
-            g = row[1]
-            q = row[column]
-            x = q * multiplier[g]
-            d = (1 - share) * bx[g] / (eta * q)
-            spill = share * bx[g] / (eta * base[g])
-            intercept = 2 * bx[g] / eta
-            residual = v / eta - intercept + d * x + spill * purchases[g]
-            assert d > 0 and spill > 0 and (x >= 0) and (residual >= 0) and (x * residual == 0)
-            nonzero += int(x > 0)
-        cuts = sorted({2 * z for z in bx.values()}, reverse=True)
-
-        def demand(price):
-            return sum((base[g] * max(0, 2 - R(price, bx[g])) for g in bx))
-        breaks = [demand(z) for z in cuts]
-        assert breaks[0] == 0 and breaks == sorted(breaks)
-        best = {h: R(0) for h in Y}
-        for j, high in enumerate(cuts):
-            active = [g for g in bx if 2 * bx[g] >= high]
-            intercept = 2 * sum((base[g] for g in active))
-            K = sum((R(base[g], bx[g]) for g in active))
-            for h, y0 in Y.items():
-                rivals = supply - y0
-                assert rivals > 0
-                lo = max(R(0), breaks[j] - rivals)
-                hi = breaks[j + 1] - rivals if j + 1 < len(cuts) else None
-                if hi is not None and hi < lo:
-                    continue
-                y = max(lo, (intercept - rivals - c[h] * K) / 2)
-                if hi is not None:
-                    y = min(y, hi)
-                profit = y * ((intercept - rivals - y) / K - c[h])
-                best[h] = max(best[h], profit)
-                deviations += 1
-        for h, y in Y.items():
-            assert best[h] == (v - c[h]) * y, (k, h, float(best[h] - (v - c[h]) * y))
-            holdings[h] += best[h]
-    if components is not None:
-        components.update({firm: str(profit) for firm, profit in holdings.items()})
-    return sum(holdings.values()) / 100
+"""Independent exact quantity-segment deviation verifier for P0475's peer calibration."""
+from pathlib import Path
+from fractions import Fraction as F
+from collections import defaultdict
+import json,hashlib,sys
+def get(f):return json.loads(Path(f).read_bytes())
+def digest(f):return hashlib.sha256(Path(f).read_bytes()).hexdigest()
+def verify(i,packet,shops):
+ assert i['competition_convention']=='own_reference_plus_peer'
+ assert i['reference_convention']=='unadjusted_consumer_price_index'
+ assert packet['instance_id']=='iowa_spirits_competition' and packet['problem_id']=='P0475'
+ s=packet['decisions']['products']
+ assert len(shops)==len({r[0] for r in shops})==1365 and len(i['manufacturers'])==4
+ assert set(s)==set(i['product_order']) and len(s)==4
+ w=list(map(F,i['shock_probabilities']));e=list(map(F,i['shock']))
+ assert len(e)==len(w)==2 and sum(w)==sum(r*p for r,p in zip(w,e))==1 and min(e)>0 and min(w)>0
+ gamma=F(i['risk_aversion']);eta=F(i['eta']);beta=F(i['county_competition_share'])
+ assert gamma>0 and 0<eta<1 and 0<beta<1 and (1-eta)**2==gamma**2*sum(r*(p-1)**2 for r,p in zip(w,e))
+ blocks=checks=0;profits={h:F(0) for h in i['manufacturers']}
+ for col,k in enumerate(i['product_order'],2):
+  t=s[k];v=F(t['price_cents']);Z={h:F(z)for h,z in t['manufacturer_bottles'].items()}
+  assert set(Z)==set(profits) and min(Z.values())>=0
+  S=sum(Z.values());assert S==F(t['total_bottles']) and min(S-y for y in Z.values())>0
+  groups=defaultdict(list)
+  for row in shops:
+   q=row[col];assert q>0
+   groups[row[1]].append(q)
+  assert set(groups)==set(i['county_reference_cents']) and len(groups)==99
+  levels=defaultdict(F)
+  for g,vol in groups.items():
+   r=i['county_reference_cents'][g][k];Q=sum(vol)
+   assert r>0
+   # Solve D_j u_j + rank1 sum u_l = 1. D_j = 1/q_j - beta/Q.
+   b=beta/Q
+   inv=[1/(F(1,q)-b) for q in vol];assert min(inv)>0
+   U=sum(inv)/(1+b*sum(inv))
+   coeff=[a*(1-b*U)for a in inv]
+   assert min(coeff)>0 and sum(coeff)==U
+   for u,q in zip(coeff,vol):
+    assert u/q+b*(U-u)==1
+    checks+=1
+   levels[eta*r]+=U
+  # Integrate clearing by quantity segments, in contrast to the producer's price-space enumeration.
+  cuts=sorted(levels,reverse=True)
+  A=B=F(0);prior_break=F(0);best={h:F(0)for h in profits};clears=0
+  costs={h:i['supplier_cost_cents'][h][k] for h in profits}
+  for j,r in enumerate(cuts):
+   A+=2*levels[r];B+=levels[r]/r
+   assert A-B*2*r==prior_break
+   next_break=A-2*B*cuts[j+1] if j+1<len(cuts) else None
+   if v<=2*r and (next_break is None or v>2*cuts[j+1]):
+    assert A-B*v==S;clears+=1
+   for h,y in Z.items():
+    rivals=S-y
+    if next_break is not None and next_break<rivals:continue
+    lo=max(F(0),prior_break-rivals)
+    opt=max(lo,(A-rivals-B*costs[h])/2)
+    if next_break is not None:opt=min(opt,next_break-rivals)
+    val=opt*((A-rivals-opt)/B-costs[h])
+    best[h]=max(best[h],val);blocks+=1
+   prior_break=next_break
+  assert clears==1
+  for h,y in Z.items():
+   assert (v-costs[h])*y==best[h]
+   profits[h]+=best[h]/100
+ assert checks==5460
+ return dict(passed=True,retailer_complementarities=checks,quantity_segments=blocks,manufacturer_product_responses=16,positive_deviation_max=0,firm_USD={h:float(v) for h,v in profits.items()},scalar_optimum=None)
+def check(pid,instance,solution,scratch):
+ if not __debug__:return dict(passed=None,reason='run without -O')
+ oldlimit=sys.get_int_max_str_digits()
+ try:
+  sys.set_int_max_str_digits(200000)
+  packet=get(solution);r=Path(instance).with_name('retailers.json')
+  assert pid=='P0475' and packet['instance_sha256']==digest(instance) and packet['retailer_sha256']==digest(r)
+  assert digest(r)=='0a15922590942421d16a038d7251b72487e7035e6ff1c88d02615c109f420287'
+  return verify(get(instance),packet,get(r))
+ except (AssertionError,KeyError,TypeError,ValueError,ArithmeticError,IndexError) as e:
+  return dict(passed=False,reason=type(e).__name__)
+ finally:sys.set_int_max_str_digits(oldlimit)

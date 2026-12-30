@@ -8,14 +8,16 @@
 
 ## 结果
 
-各分量保存在结果文件的 benchmark.value 中。
+共 10125 项，每项的结果顺序与实例输入一致。
+
+答案文件为 `optimal_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0441 real "P0441-real-contract-network-v2" --strict --solution "optimization_problem_sets/08_finance_business/Purchase-Subsidies-And-Retail-Pricing_POM(UTD-24)_2017/solutions/real/P0441-real-contract-network-v2/optimal_solution.json"
 ```
 
-输入文件 SHA-256 为 `9fcbac4008d60f4e56f4ef21f006263512a3ce53c561d7f43d183f7426c1972f`。
+输入文件 SHA-256 为 `69c029ac7203ea1c4c0dd3cb230d9db2223c2375e1f2b3e32ce3aa313cbe5815`。

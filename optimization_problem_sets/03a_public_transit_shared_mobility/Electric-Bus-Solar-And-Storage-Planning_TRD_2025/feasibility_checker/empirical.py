@@ -1,94 +1,137 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
-import math
-
-
-def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}
-    if packet.get("instance_id", 'I011') != 'I011':
-        return {"passed": False, "category": "input_mismatch", "reason": "Wrong empirical instance"}
-    decisions = packet.get("decisions")
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {"passed": False, "category": "format_error", "reason": "Supply a nonempty decisions object or list"}
-    if not __debug__:
-        return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
-    model = json.loads(instance.read_bytes())
-    try:
-        value = evaluate(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError("Nonfinite objective")
-    except (FileNotFoundError) as exc:
-        return {"passed": None, "category": "missing_artifact", "reason": str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
-    return {"passed": True, "category": "verified", "scope": "empirical decision constraints",
-            "optimality_checked": False, "value": score}
-
-
+"""P0173 I011. Independent checker for the original heterogeneous charger formulation.
+This port reads a count per site and type and assigns each depot event to an installed
+charger. Charging and trip choices are shared by all scenarios. Uses exact arithmetic.
+"""
 from fractions import Fraction as Q
-def evaluate(c,s):
-    assert len(s["charger_count"])==len(s["PV_BES_kW_kWh"])==len(s["scenario_energy_W"])==len(c["leaves"])
-    assert all(len(scenarios)==len(c["scenario_dates"]) for scenarios in s["scenario_energy_W"])
-    assert all(s["routes"])
-    t=c['trips'];n=len(t);H=c['H'];B=len(c['leaves']);K=len(c['charger_profile_kW']);W=len(c['scenario_dates']);assert H==1440 and B==3 and W==3
-    lo,hi=c['lower_bus_Wh'],c['upper_bus_Wh'];tw=c['road_minutes'];dw=c['road_Wh']
-    A={(i,j):t[j]['b']-t[i]['e']-tw[t[i]['dest']][t[j]['origin']] for i in range(n) for j in range(n)
-       if i!=j and t[i]['e']+tw[t[i]['dest']][t[j]['origin']]<=t[j]['b']}
-    Amins=sum(A.values());depot_minutes=sum(max(0,H-r['e']-tw[r['dest']][0]) for r in t)
-    counts=s['charger_count'];power=s['charger_kW'];pidx=c['charger_profile_kW'].index(power)
-    assert all(type(q)==int and 0<=q<=n and q*power<=c['site_charger_cap_kW'] for q in counts)
-    occup=[[0]*H for _ in range(B)];demand=[[0]*H for _ in range(B)]
-    seen=[];start_energy=end_energy=inter=0
-    for path in s['routes']:
-        for j,r in enumerate(path):
-            i=r['trip'];seen.append(i);trip=t[i];qi=r['q_Wh'];assert lo<=qi<=hi
-            e=dw[0][trip['origin']]
-            if j==0:assert qi<=hi-e-trip['energy_Wh'];start_energy+=e
-            events=r['minute_Wh'];assert all(type(m)==int and type(q)==int and q>0 for m,q in events)
-            assert len(events)==len({m for m,_ in events})
-            tot=sum(q for _,q in events)
-            if j<len(path)-1:
-                k=path[j+1]['trip'];nxt=t[k];b=trip['dest'];assert (i,k) in A and qi+tot<=hi
-                dead=dw[b][nxt['origin']];inter+=dead
-                assert path[j+1]['q_Wh']<=qi+tot-dead-nxt['energy_Wh'];first=trip['e']+tw[b][nxt['origin']];last=nxt['b']
+from pathlib import Path as P
+import json,sys,hashlib,copy
+IN='5f2327b2a72f5023dca8737cc294ca4e5765ad029ea25a0eb58c090c82ac3688'
+MODEL='cc0127f04456ee94a7e5439f34bbf832fdfddfd0dc67784b60baca825eaf518b'
+def rd(p):return json.loads(P(p).read_bytes())
+def sha(p):return hashlib.sha256(P(p).read_bytes()).hexdigest()
+def dump(p,o):P(p).write_text(json.dumps(o,ensure_ascii=False,indent=1,default=str)+'\n')
+def validate(c,d):
+    n=len(c['trips']);H=c['H'];K=c['charger_profile_kW']
+    assert n==73 and H==1440 and len(c['leaves'])==len(c['scenario_dates'])==3
+    S=range(3)
+    assert c['scenario_probability']=='1/3' and len(K)==6
+    nt=d['charger_counts_by_type']
+    assert len(nt)==3 and all(len(row)==len(K) and all(0<=z<=n and type(z)==int for z in row) and sum(row)<=n for row in nt)
+    cap=[sum(a*b for a,b in zip(row,K))for row in nt]
+    assert max(cap)<=c['site_charger_cap_kW']
+    costs=Q(c['PVF'])*(c['bus_EUR']*len(d['routes'])+sum(sum(a*b for a,b in zip(row,c['charger_cost_EUR'])) for row in nt))
+    power=[[0]*H for _ in S];occ=[[0]*H for _ in S];depot=[[] for _ in range(H)]
+    seen=[]; A=c['trips']; road=c['road_Wh']; travel=c['road_minutes']
+    floor=c['lower_bus_Wh'];top=c['upper_bus_Wh']
+    kwh=0;dead=0;idle_soc=0;chains=0;events=0
+    for route in d['routes']:
+        assert len(route)>0
+        prev=0;available=top
+        for j,r in enumerate(route):
+            idx=r['trip'];seen.append(idx);t=A[idx]
+            assert type(idx)==int and 0<=idx<n
+            src=t['origin'];dest=t['dest'];travel_energy=road[prev][src]
+            dead+=travel_energy
+            post=Q(r['q_Wh'])
+            assert floor<=post<=available-travel_energy-t['energy_Wh']
+            idle_soc+=available-travel_energy-t['energy_Wh']-post
+            end=(j+1==len(route))
+            site=0 if end else dest
+            if end:
+                q=Q(r['q_d_Wh'])
+                assert floor<=q<=post-road[dest][0]
+                dead+=road[dest][0]
+                idle_soc+=post-road[dest][0]-q
+                begin=t['e']+travel[dest][0];finish=H
             else:
-                b=0;de=dw[trip['dest']][b];end_energy+=de;assert lo<=r['q_d_Wh']<=qi-de and r['q_d_Wh']+tot>=hi
-                first=trip['e']+tw[trip['dest']][0];last=H
-            for m,q in events:
-                assert first<=m<last and 60*q<=min(power*1000,c['bus_charge_W'])
-                occup[b][m]+=1;demand[b][m]+=q*60
+                q=post
+                nxt=A[route[j+1]['trip']]
+                begin=t['e']+travel[dest][nxt['origin']];finish=nxt['b']
+                assert begin<=finish
+                chains+=1
+            occupied=set()
+            for m,wh in r['minute_Wh']:
+                assert type(m)==int and begin<=m<finish and m not in occupied
+                assert type(wh)==int and 0<60*wh<=c['bus_charge_W']
+                occupied.add(m);events+=1
+                q+=wh;kwh+=wh;occ[site][m]+=1;power[site][m]+=60*wh
+                if end:depot[m].append(60*wh)
+            if end:assert q>=top
+            else:assert q<=top
+            prev=dest;available=q
     assert sorted(seen)==list(range(n))
-    for b in range(B):assert max(occup[b])<=counts[b] and max(demand[b])<=counts[b]*power*1000
-    assert all(Q(x)>=0 for x in c['tariff_microEUR_kWh'])
-    asset=Q(len(s['routes'])*c['bus_EUR']+sum(counts)*c['charger_cost_EUR'][pidx])*Q(c['PVF'])
-    nochargercost=asset;raw_grid=0;raw_nores=0;volts=[];report=[];kappa=Q(c['storage_efficiency'])
-    for b,(pv,bat) in enumerate(s['PV_BES_kW_kWh']):
-        assert 0<=pv<=c['cap_PV_kW'] and 0<=bat<=c['cap_BES_kWh'];leaf=c['leaves'][b];rr=Q(leaf['r_ohm']);xx=Q(leaf['x_ohm']);base=Q(leaf['base_kV'])
-        asset+=Q(pv*c['solar_EUR_kWp']+bat*c['storage_EUR_kWh'])*Q(c['PVF'])
-        for w in range(W):
-            e=Q(500*bat);rows=s['scenario_energy_W'][b][w];by={r[0]:r[1:] for r in rows};assert len(by)==len(rows) and all(0<=k<H for k in by)
-            charge_out=charge_in=direct=0;volt_min=Q(2);volt_max=Q(0);pmax=0
+    assert chains==n-len(d['routes'])
+    assert kwh>=sum(t['energy_Wh']for t in A)+dead
+    for b in S:
+        assert max(occ[b])<=sum(nt[b])
+        assert max(power[b])<=1000*cap[b]
+    plugs=sorted([1000*p for p,count in zip(K,nt[0])for _ in range(count)],reverse=True)
+    for row in depot:assert all(a<=b for a,b in zip(sorted(row,reverse=True),plugs))
+    eta=Q(c['storage_efficiency']); vmax=1000*c['grid_cap_kW']; raw=0
+    assert len(d['scenario_energy_W'])==len(d['PV_BES_kW_kWh'])==3
+    assert set(d['implicit'])=={'site_activation','PV_BES_activation','reactive_compensation','storage_mode','charger_assignment'}
+    assert d['implicit']==implicit
+    report=[];req=[];profile_limits=[]
+    for b in S:
+        leaf=c['leaves'][b]
+        resistance=Q(leaf['r_ohm']);reactance=Q(leaf['x_ohm']);den=1000000*Q(leaf['base_kV'])**2
+        assert resistance>0 and reactance>0 and 0<=c['QC_limit_kvar']
+        pv,bat=map(Q,d['PV_BES_kW_kWh'][b])
+        assert 0<=pv<=c['cap_PV_kW'] and 0<=bat<=c['cap_BES_kWh']
+        costs+=Q(c['PVF'])*(pv*c['solar_EUR_kWp']+bat*c['storage_EUR_kWh'])
+        assert len(d['scenario_energy_W'][b])==3
+        minpv=minbat=Q(0);robust=vmax
+        for w in S:
+            series=d['scenario_energy_W'][b][w]
+            rows={z[0]:z[1:] for z in series}
+            assert len(rows)==len(series) and all(type(m)==int and 0<=m<H for m in rows)
+            vlow=Q(2);vhigh=Q(0);e=Q(0);grid=0;over=0
             for m in range(H):
-                p,charge,discharge,g=by.get(m,(0,0,0,0));assert min(p,charge,discharge,g)>=0 and all(type(u)==int for u in [p,charge,discharge,g])
-                rho=Q(c['solar_J_cm2_tenths'][w][m//10],600)*Q(c['PV_performance_ratio']);gen=p+charge
-                assert gen<=1000*pv*rho and p+discharge+g>=demand[b][m] and g<=1000*c['grid_cap_kW']
+                p,charge,discharge,g=rows.get(m,(0,0,0,0))
+                assert all(type(i)==int and i>=0 for i in (p,charge,discharge,g))
                 assert charge*discharge==0 and max(charge,discharge)<=500*bat
-                e+=kappa*Q(charge,60)-Q(discharge,60)/kappa;assert 100*bat<=e<=900*bat
-                L=leaf['base_load_W'][m//15];f=-L+p+discharge-demand[b][m];gvar=-Q(33,100)*L
-                assert abs(f)<=1000*c['grid_cap_kW'] and abs(gvar)<=1000*c['grid_cap_kW']
-                baseline_flow=-L-demand[b][m]
-                baseline_voltage=1+(rr*baseline_flow+xx*gvar)/(10**6*base**2)
-                assert demand[b][m]<=1000*c['grid_cap_kW'] and abs(baseline_flow)<=1000*c['grid_cap_kW'] and Q(9,10)<=baseline_voltage<=Q(105,100)
-                # Endpoint code uses kW flow. Here flows are W, so the denominator is 10^6*kV^2.
-                volt=1+(rr*f+xx*gvar)/(10**6*base**2);assert Q(9,10)<=volt<=Q(105,100)
-                volt_min=min(volt_min,volt);volt_max=max(volt_max,volt);pmax=max(pmax,g)
-                raw_grid+=c['tariff_microEUR_kWh'][m//60]*g;raw_nores+=c['tariff_microEUR_kWh'][m//60]*demand[b][m]
-                charge_in+=charge;charge_out+=discharge;direct+=p
-            assert e>=500*bat
-            report.append(dict(leaf=b,scenario=w,PV_direct_kWh=str(Q(direct,60000)),BES_charge_kWh=str(Q(charge_in,60000)),BES_discharge_kWh=str(Q(charge_out,60000)),end_BES_Wh=str(e),min_voltage=str(volt_min),max_grid_kW=str(Q(pmax,1000))))
-            volts.append(volt_min)
-    grid=Q(raw_grid,180000000000);v=asset+grid;nores=nochargercost+Q(raw_nores,180000000000)
-    return v
+                rho=Q(c['solar_J_cm2_tenths'][w][m//10],600)*Q(c['PV_performance_ratio'])
+                assert p+charge<=1000*pv*rho
+                if rho:minpv=max(minpv,(p+charge)/(1000*rho))
+                load=power[b][m]
+                assert p+g+discharge>=load and g<=vmax
+                over+=p+g+discharge-load
+                e+=Q(charge,60)*eta-Q(discharge,60)/eta
+                assert -400*bat<=e<=400*bat
+                minbat=max(minbat,Q(max(charge,discharge),500),abs(e)/400)
+                L=leaf['base_load_W'][m//15]
+                flow=p+discharge-load;active=flow-L;reactive=-Q(33,100)*L
+                voltage=1+(resistance*active+reactance*reactive)/den
+                assert abs(active)<=vmax and abs(reactive)<=vmax and Q(9,10)<=voltage<=Q(105,100)
+                vlow=min(vlow,voltage);vhigh=max(vhigh,voltage)
+                # Maximal constant upper envelope for arbitrary nonnegative base-load profiles.
+                assert abs(flow)<=vmax and 1+resistance*flow/den<=Q(105,100)
+                robust=min(robust,vmax+flow,(den/10+resistance*flow)/(resistance+reactance*Q(33,100)))
+                raw+=g*c['tariff_microEUR_kWh'][m//60];grid+=g
+            assert e>=0
+            report.append(dict(site=b,weather=w,grid_kWh=grid/60000,surplus_kWh=over/60000,terminal_margin_Wh=float(e),voltage_range=[float(vlow),float(vhigh)]))
+        assert robust>=max(leaf['base_load_W'])
+        req.append([minpv,minbat])
+        profile_limits.append(dict(registered_peak_W=max(leaf['base_load_W']),valid_for_all_loads_from_zero_to_W=int(robust)))
+    return costs+Q(raw,180000000000),dict(bus_count=len(d['routes']),services=n,connections=chains,scenarios=3,energy_rows=9*H,charger_events=events,site_power_kW=cap,actual_peak_W=[max(r)for r in power],charge_Wh=kwh,deadhead_Wh=dead,trip_Wh=sum(r['energy_Wh']for r in A),discarded_Wh=str(idle_soc),minimum_pv_battery=req,capital=costs,energy=Q(raw,180000000000),profiles=report,robust_peak=profile_limits)
+implicit=dict(site_activation='1 for positive plug count',PV_BES_activation='1 for installed assets',reactive_compensation='all zero',storage_mode='charge if and only if positive charging power',charger_assignment='depot loads descending to descending ratings; terminal power pooled')
+def convert(x,packet):
+    d=copy.deepcopy(packet['decisions'])
+    pw=d.pop('charger_kW_by_site') if 'charger_kW_by_site' in d else [d.pop('charger_kW')]*3
+    nums=d.pop('charger_count')
+    assert len(pw)==len(nums)==3 and all(j in x['charger_profile_kW']for j in pw)
+    d['charger_counts_by_type']=[[n*(u==j)for j in x['charger_profile_kW']]for u,n in zip(pw,nums)]
+    d['implicit']=implicit
+    return d
+def check(pid,instance,solution,scratch=None):
+    if not __debug__:raise RuntimeError('assertions required')
+    try:
+        assert pid=='P0173' and sha(instance)==IN
+        s=rd(solution)
+        assert s['instance_sha256']==IN and s['instance_id']=='I011' and s['problem_id']==pid
+        c=rd(instance)
+        d=s['decisions']
+        v,_=validate(c,d if 'charger_counts_by_type' in d else convert(c,s))
+        return dict(passed=True,exact=str(v),value=float(v),optimality_checked=False)
+    except (ValueError,ArithmeticError,AssertionError,TypeError,KeyError,IndexError) as ex:
+        return dict(passed=False,error=str(ex) or 'primal check failed')

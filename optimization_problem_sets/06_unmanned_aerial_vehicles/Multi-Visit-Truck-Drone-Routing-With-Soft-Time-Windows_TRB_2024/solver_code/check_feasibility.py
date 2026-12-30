@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '9a84dcefa59994c0c7d4974e4f039b144ff26c9a32f2278710a979060fb4f58d', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '6efe804c7386a12573a19e2e279e13ba006c95d7e18458d8aec2d19258b43297', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', 'b0d335c487559cdd1658215bd009828d9fed0ca8c64e3d9248994e149f98f355', 'ec2f954fddf35c745d9cb564ba83471f53d9116864b8e4f35075a035cc862b1b'),
-    'real': ('P0470-SP-Clock-Optimal', 'data_instances/real/P0470-SP-Clock-Optimal/instance.json', 'a5447b5ca38aaedf2d5f12459b1156a6bf1e3df32304b6b5ba99a82359075565', None),
+    'real': ('P0470-SP-Clock-Optimal', 'data_instances/real/P0470-SP-Clock-Optimal/instance.json', 'ca891bb78fbc272c94129f83aaa99979cb89c7be510cfca084027a352580d797', None),
 }
 REGISTERED = ('b0d335c487559cdd1658215bd009828d9fed0ca8c64e3d9248994e149f98f355', 'ec2f954fddf35c745d9cb564ba83471f53d9116864b8e4f35075a035cc862b1b')
 ROUTE = 'replay'

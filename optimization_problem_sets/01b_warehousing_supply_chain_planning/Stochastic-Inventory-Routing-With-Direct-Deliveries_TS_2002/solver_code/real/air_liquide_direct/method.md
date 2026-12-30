@@ -1,27 +1,23 @@
 # P0492　客户库存补货与直接配送行程规划问题
 
-实例 `air_liquide_direct`　|　上下界
+实例 `air_liquide_direct`　|　参考解
 
 ## 求解方法
 
-个体折现方程整数残差、全库存状态一致行动误差和初态穷举
-
-1. 按登记的4096个日索引重放仿真，逐状态核对出访和到达计数。每个客户访问先验按平均消耗量与单趟可服务量的比值归一化，初始权为1。原式所选降维更新等于 (访问计数+先验)/(到达计数+1)。按35个日需求精确构造个体转移，需求超过库存的全部质量进入零库存。
-2. 车队只有一辆且最短路线超过单日可用时间的一半，每个客户可用趟数只有0与1，式(5)的整数背包允许至多一个客户获得一趟。个体状态下枚举不发运及所有可行整公斤数量，通过滑动最大值逐库存处理。个体持有费按原文第6.1节的交货前库存，系统收益按式(3)的交货后库存计算。
-3. 读入提交的二进制价值数组，按精确二进制比值向下转为10⁻²⁰的整数单位。混合期望与折现均做整数除法，每次至多损失一单位，个体 Bellman 残差不超过 (实测整数残差+2)/10²⁰。压缩系数为 α，除以 1−α 后再加原数组舍入误差 10⁻²⁰，得到该客户所有状态的统一价值误差 εᵢ。
-4. 对任一完整库存状态和任一可行行动，最大化、联合转移期望和非参数背包组合的总目标误差至多 E=α∑εᵢ。最大近似目标选择的行动损失不超过2E。各项收益均非正，单期持有和缺货费至少为 min(h,p) 乘总需求，因此所有状态的目标绝对值至少为其期望。此下界对初始状态以外的全部状态也成立。
-5. 初态另对闲置和每个客户的全部正整数发运量逐项精算。保留同一天的55维联合需求和背包的逐日最优后续选择。最优与次优间隔严格超过2E，故已交行动对原式(6)初态真正最优。
+使用库存价值表，在给定初始库存下比较首个服务客户和供货量。报告一步前瞻下的参考得分。
 
 ## 结果
 
-下界约为 -408481.1819764，上界约为 -408481.18197606，相对界宽为 8.3369974e-11%。端点以结果文件中的原始数值为准。
+目标值为 -408481.1819762262。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0492 real "air_liquide_direct" --strict --solution "optimization_problem_sets/01b_warehousing_supply_chain_planning/Stochastic-Inventory-Routing-With-Direct-Deliveries_TS_2002/solutions/real/air_liquide_direct/bounds.json"
+python tools/evaluate_solution.py P0492 real "air_liquide_direct" --strict --solution "optimization_problem_sets/01b_warehousing_supply_chain_planning/Stochastic-Inventory-Routing-With-Direct-Deliveries_TS_2002/solutions/real/air_liquide_direct/reference_solution.json"
 ```
 
 输入文件 SHA-256 为 `61e5d9d097b4e6d527cf161939d946692a160ffa4d4583878d4a66070064a77d`。

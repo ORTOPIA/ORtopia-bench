@@ -1,21 +1,23 @@
 # P0450　航空公司座位估值与订票收益估计问题
 
-实例 `bts_alaska_banks_20261208`　|　上下界
+实例 `bts_alaska_banks_20261208`　|　参考解
 
 ## 求解方法
 
-在每期按相同概率独立纳入产品。按原固定请求权重计算各产品的期望消耗。令每期座位状态的均值为初始容量扣除累计消耗，配额保证每个分量至少为 1。对相邻整数状态混合，从而可选择所有相应菜单。按此分布加总原 D1 行，各期常数及座位系数逐期抵消，给出最小化问题全域下界。原仿射可行参数给上界。
+按固定请求权重计算每期的产品选择和成交收益。逐期恢复剩余资源并核对所给策略的期望收益。
 
 ## 结果
 
-下界约为 923859381.50803，上界约为 924022915.52225，相对界宽为 0.017698047%。端点以结果文件中的原始数值为准。
+目标值为 924022915.5222473。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0450 real "bts_alaska_banks_20261208" --strict --solution "optimization_problem_sets/05_aviation_rail_maritime_ports/Choice-Aware-Airline-Network-Revenue-Management_TS_2009/solutions/real/bts_alaska_banks_20261208/bounds.json"
+python tools/evaluate_solution.py P0450 real "bts_alaska_banks_20261208" --strict --solution "optimization_problem_sets/05_aviation_rail_maritime_ports/Choice-Aware-Airline-Network-Revenue-Management_TS_2009/solutions/real/bts_alaska_banks_20261208/reference_solution.json"
 ```
 
 输入文件 SHA-256 为 `61f70010fc70ca9add299c301718b54c5fcfa49157f702fca9f42a1b6b2edc30`。

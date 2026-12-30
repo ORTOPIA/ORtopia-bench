@@ -1,1 +1,75 @@
-{"A": 0.3, "B": 1.9, "Delta": 142, "E": 51.330763356879075, "L": 14559.457718545182, "M": 1, "N": 2, "c_M": 0.017542501694034023, "decision_thresholds_seconds": [0.0, 84.5, 169.0, 193.0, 338.0, null], "derived": {"O_eq": 13.23974165177958, "S": 7279.728859272591, "V": 37.91525447537808, "f": 0.010389539930555556, "schedule": {"increment": 37.91525447537808, "initial": [7279.728859272591, 0.0]}}, "epochs": 121, "initial_state": {"O": [13.23974165177958, 13.23974165177958], "epsilon": [731.764411374797, 0.0], "tau_R": [0.0], "y_R": [0.0]}, "instance_id": "MBTA-1-20220110", "lambda": 1.889559724277263e-05, "model_sha256": "a7a85fe39f0a30a7ae8fd4bf9a983f09d1c1e59ec24d34359adf8e61ad8556ff", "mu": 0.05333333333333334, "observations": {"bus_timepoint_observations": 1153, "complete_terminal_pairs": 123, "direction_route_metres": [7160.8675913707175, 7398.590127174463], "direction_shape_ids": ["010108", "010109"], "fast_p10_actual_run_seconds": 1418.2, "geometry_vertices": [186, 189], "median_abs_headway_error_seconds": 169.0, "median_abs_schedule_error_seconds": 193.0, "median_planned_run_seconds": 1920.0, "mit_actual_headway_median_seconds": 533.0, "mit_bunched_under_half_schedule": 15, "mit_headway_pairs": 121, "mit_planned_headway_median_seconds": 480.0, "run_time_error_std_seconds": 251.7147012333736}, "problem_id": "P0502", "sigma": 68.87663825125408, "simulator_sha256": "87c9db766f4af9d1df4c1147490088249adcbac4883badba13ade05f396d1808", "step_seconds": 10, "steps": 17182, "cost_basis": "USD per 10 s, allocated non-driver marginal energy plus maintenance for the substitute, local TNC time-price comparator for passenger time.", "horizon_basis": "Continuous repeated-operation exposure. One decision interval per usable MIT headway observation. Not a single operating day.", "reachability_all_locations": true}
+{
+ "A": 0.3,
+ "B": 1.9,
+ "Delta": 142,
+ "E": 51.330763356879075,
+ "L": 14559.457718545182,
+ "M": 1,
+ "N": 2,
+ "c_M": 0.017542501694034023,
+ "cost_basis": "USD per 10 s, allocated non-driver marginal energy plus maintenance for the substitute, local TNC time-price comparator for passenger time.",
+ "derived": {
+  "O_eq": 13.23974165177958,
+  "S": 7279.728859272591,
+  "V": 37.91525447537808,
+  "f": 0.010389539930555556,
+  "schedule": {
+   "increment": 37.91525447537808,
+   "initial": [
+    7279.728859272591,
+    0.0
+   ]
+  }
+ },
+ "disturbances": "iid Gaussian over all buses and unit times",
+ "initial_state": {
+  "O": [
+   13.23974165177958,
+   13.23974165177958
+  ],
+  "epsilon": [
+   731.764411374797,
+   0.0
+  ],
+  "tau_R": [
+   0.0
+  ],
+  "y_R": [
+   0.0
+  ]
+ },
+ "instance_id": "MBTA-1-20220110",
+ "lambda": 1.889559724277263e-05,
+ "model_sha256": "a7a85fe39f0a30a7ae8fd4bf9a983f09d1c1e59ec24d34359adf8e61ad8556ff",
+ "mu": 0.05333333333333334,
+ "objective_horizon": "infinite, no discount, Eq20",
+ "observations": {
+  "bus_timepoint_observations": 1153,
+  "complete_terminal_pairs": 123,
+  "direction_route_metres": [
+   7160.8675913707175,
+   7398.590127174463
+  ],
+  "direction_shape_ids": [
+   "010108",
+   "010109"
+  ],
+  "fast_p10_actual_run_seconds": 1418.2,
+  "geometry_vertices": [
+   186,
+   189
+  ],
+  "median_abs_headway_error_seconds": 169.0,
+  "median_abs_schedule_error_seconds": 193.0,
+  "median_planned_run_seconds": 1920.0,
+  "mit_actual_headway_median_seconds": 533.0,
+  "mit_bunched_under_half_schedule": 15,
+  "mit_headway_pairs": 121,
+  "mit_planned_headway_median_seconds": 480.0,
+  "run_time_error_std_seconds": 251.7147012333736
+ },
+ "problem_id": "P0502",
+ "reachability_all_locations": true,
+ "sigma": 68.87663825125408,
+ "step_seconds": 10
+}

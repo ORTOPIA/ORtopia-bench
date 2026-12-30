@@ -4,17 +4,17 @@
 
 ## 求解方法
 
-第一时段两独立子系统以泊松均匀化向下取整计算收益和期末联合分布。第二时段与最小成功率的单队列按总库存耦合，司机离开按序号耦合。每次匹配的第一类条件比例不低于记录值。以指数衰减的有理上下界和向后修正的对偶价格对任意非预见性策略定界。原256条仿真均值只作可行性核验。
-
-参考量为 256 条路径上的样本均值。
+从各类乘客和司机的独立事件时钟重放供需过程。每次只使用截至当前的可见历史生成推荐，并分别核算各条样本路径。
 
 ## 结果
 
-参考值为 12812367.63671875。该结果未作全局最优性声明。
+各项结果保存在答案文件的 benchmark.value 字段。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0019 real "P0019-REAL45-R3" --strict --solution "optimization_problem_sets/03a_public_transit_shared_mobility/Real-Time-Ride-Sharing-Matching_StochSys_2020/solutions/real/P0019-REAL45-R3/reference_solution.json"

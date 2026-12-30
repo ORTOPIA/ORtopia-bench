@@ -1,259 +1,121 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
-import math
-
-def check(pid, instance, solution, scratch):
-    packet = json.loads(solution.read_bytes())
-    import hashlib
-    if not isinstance(packet,dict) or packet.get('problem_id')!=pid or packet.get('instance_sha256')!=hashlib.sha256(instance.read_bytes()).hexdigest() or packet.get('instance_id')!='P0011-SP-cargo-cycle-single-plug' or packet.get('template'):
-        return dict(passed=False,category='input_mismatch',reason='Use the local input, id and SHA256')
-
-    if not isinstance(packet, dict):
-        return {'passed': False, 'category': 'format_error', 'reason': 'Expected a JSON object'}
-    if packet.get('instance_id', 'P0011-SP-cargo-cycle-single-plug') != 'P0011-SP-cargo-cycle-single-plug':
-        return {'passed': False, 'category': 'input_mismatch', 'reason': 'Wrong empirical instance'}
-    decisions = packet.get('decisions')
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {'passed': False, 'category': 'format_error', 'reason': 'Supply a nonempty decisions object or list'}
-    if not __debug__:
-        return {'passed': None, 'category': 'check_error', 'reason': 'Run Python without -O'}
-    model = json.loads(instance.read_bytes())
-    try:
-        value = grade11(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError('Nonfinite objective')
-    except NotImplementedError as exc:
-        return {'passed': None, 'category': 'unsupported_policy', 'reason': str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {'passed': False, 'category': 'invalid_candidate', 'reason': str(exc)[:300] or 'A mathematical constraint failed'}
-    return {'passed': True, 'category': 'verified', 'scope': 'empirical primal constraints', 'optimality_checked': False, 'value': score}
-import itertools
+"""Original-domain verifier. This file is self-contained for the registered instance."""
+from pathlib import Path
+import json,math,hashlib
+from decimal import Decimal
 from fractions import Fraction as F
-from collections import Counter, defaultdict
+def require(c, reason):
+    if not c:raise ValueError(reason)
+def real(v):
+    require(type(v) in (int,float,Decimal,str,F),'expected a finite decimal or rational')
+    return F(str(v))
+def binary(v):
+    require(type(v) is int and v in (0,1),'binary domain')
+    return v
+def check(pid,instance,solution,scratch):
+    if not __debug__:return {'passed':None,'category':'check_error','reason':'Python assertions disabled'}
+    try:
+        instance=Path(instance);solution=Path(solution)
+        require(pid=='P0011','wrong model')
+        data=instance.read_bytes()
+        require(hashlib.sha256(data).hexdigest()=='f47d7eeeba7e9708f4805389a71c389572dea24793a10230a94e9b39740191d8','registered instance digest')
+        obj=json.loads(data,parse_float=Decimal)
+        pkt=json.loads(solution.read_bytes(),parse_float=Decimal)
+        require(pkt.get('problem_id',pid)==pid and pkt.get('instance_id','P0011-SP-cargo-cycle-single-plug')=='P0011-SP-cargo-cycle-single-plug','instance binding')
+        if 'instance_sha256' in pkt:require(pkt['instance_sha256']=='f47d7eeeba7e9708f4805389a71c389572dea24793a10230a94e9b39740191d8','wrong candidate input')
+        value,detail=evaluate(obj,pkt['decisions'],instance.parent,solution.parent)
+        cost=float(value)
+        require(math.isfinite(cost),'objective not finite')
+        return dict(passed=True,category='verified',value=cost,score_text=str(value),details=detail,optimality_checked=False)
+    except FileNotFoundError as e:return dict(passed=None,category='missing_artifact',reason=str(e)[:240])
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError,OverflowError,StopIteration) as e:
+        return dict(passed=False,category='invalid_candidate',reason=str(e)[:300] or 'constraint violation')
+
 from itertools import product
-
-def num(x):
-    if type(x) not in (int, float, str, F):
-        raise ValueError('not a number')
-    a = float(F(x)) if isinstance(x, str) else float(x)
-    if not math.isfinite(a):
-        raise ValueError('not finite')
-    return a
-
-def eq(x, y, tol=1e-06):
-    return abs(num(x) - num(y)) <= tol + 1e-10 * abs(num(y))
-
-def by(a, *ks):
-    for k in ks:
-        if k in a:
-            return a[k]
-    raise KeyError(ks)
-
-def _replay_math1(x, z):
-    from collections import defaultdict, Counter
-
-    class Lin(dict):
-
-        def __mul__(s, k):
-            return Lin({a: v * k for a, v in s.items()})
-        __rmul__ = __mul__
-
-        def __add__(s, x):
-            r = Lin(s)
-            for k, v in (x if isinstance(x, Lin) else {None: x}).items():
-                r[k] = r.get(k, 0) + v
-            return r
-        __radd__ = __add__
-
-        def __neg__(s):
-            return s * -1
-
-        def __sub__(s, x):
-            return s + -x
-
-        def __rsub__(s, x):
-            return -s + x
-
-    def matrix():
-        val = defaultdict(int)
-        ub = {}
-        rows = []
-        fixed = set()
-        counts = Counter()
-
-        def reg(name, indices, limit=1):
-            t = defaultdict(Lin)
-            for k in indices:
-                tag = (name, k)
-                t[k] = Lin({tag: 1})
-                ub[tag] = limit
-            return t
-
-        def row(group, l, r, eq=False):
-            d = Lin() + l - r
-            rhs = -d.pop(None, 0)
-            d = {k: v for k, v in d.items() if v}
-            a = sum((val[k] * v for k, v in d.items()))
-            assert a == rhs if eq else a <= rhs, (group, d, a, rhs)
-            counts[group] += 1
-            rows.append((d, rhs, eq))
-
-        def summary():
-            assert all((k in ub and isinstance(v, int) and (0 <= v <= ub[k]) for k, v in val.items()))
-            assert not any((val[k] for k in fixed))
-            keep = set()
-            active = set()
-            for d, r, eq in rows:
-                t = sorted(((k, v) for k, v in d.items() if k not in fixed))
-                if not t:
-                    continue
-                if not eq and sum((max(v, 0) * ub[k] for k, v in t)) <= r:
-                    continue
-                div = math.gcd(r, *(v for k, v in t))
-                if eq and t[0][1] < 0:
-                    div = -div
-                active.update((k for k, v in t))
-                keep.add((tuple(((k, v // div) for k, v in t)), r // div, eq))
-            return dict(native_variables=len(ub), families=dict(Counter((k for k, i in ub))), linear_rows=len(rows), by_group=counts, fixed_to_zero=len(fixed), reduced_variables=len(ub) - len(fixed), reduced_rows=len(keep), variables_in_reduced_rows=len(active), native_assignment=[[k, i, v] for (k, i), v in val.items() if v])
-        return (val, reg, row, fixed, summary)
-    n = 9
-    K = range(2)
-    P = range(1, 10)
-    O = list(range(1, 19))
-    F = [20, 21]
-    A = O + F
-    I = [0] + A
-    J = A + [19]
-    N = range(22)
-    product = itertools.product
-    B = x['battery']
-    C = x['load_limit']
-    M = x['M']
-    D = x['distance']
-    q = [0] + x['grams'] + [-i for i in x['grams']] + [0] * 3
-
-    def ix(j):
-        return min(j, 20)
-
-    def r(i, j):
-        return D[ix(i)][ix(j)]
-    val, reg, row, fixed, summary = matrix()
-    X = reg('x', product(I, J))
-    W = reg('w', product(N, N))
-    Z = reg('z', product(N, K))
-    Y = reg('y', N, B)
-    U = reg('u', N, 10 ** 15)
-    T = reg('arr', N, 10 ** 15)
-    G = reg('begin', N, 10 ** 15)
-    assert x['vehicles'] == x['sessions'] == 2 and x['speed'] == 5 and (x['charge_rate'] == '200/27')
-    assert x['lambda_distance'] == 1 and x['lambda_wait'] == x['speed']
-    srv = x['service'] + [0]
-    latest = x['latest'] + [x['latest'][-1]]
-    val['y', 0] = B
-    total = cnt = 0
-    used = []
-    charges = []
-    for k, ls in enumerate(z['paths']):
-        val['z', (0, k)] = val['z', (19, k)] = 1
-        i = dur = load = 0
-        y = B
-        trace = []
-        for j in [*ls, 19]:
-            if j == 20:
-                j = 20 + cnt
-                cnt += 1
-            assert j in J and i != j
-            val['x', (i, j)] = 1
-            dist = r(i, j)
-            total += dist
-            dur += 200 * dist
-            y -= dist
-            assert y >= 0
-            trace.append([ix(j), dur, B - y, dur + (135 * (B - y) if j in F else 1000 * srv[j])])
-            if j == 19:
-                assert load == 0
-                val['arr', 19] = val['begin', 19] = max(dur, val['arr', 19])
-                break
-            used.append(j)
-            val['z', (j, k)] = 1
-            val['u', j] = load
-            val['y', j] = y
-            val['arr', j] = val['begin', j] = dur
-            load += q[j]
-            if j in F:
-                charges.append([dur, dur + 135 * (B - y)])
-                dur += 135 * (B - y)
-                y = B
-            else:
-                dur += 1000 * srv[j]
-            i = j
-    assert sorted(used) == sorted(A)
-    for i, j in product(N, N):
-        val['w', (i, j)] = int((val['arr', i], i) < (val['arr', j], j))
-
-    def visit(i):
-        return sum((X[i, j] for j in J))
-
-    def enters(i):
-        return sum((X[j, i] for j in I))
-    for i in O:
-        row(2, visit(i), 1, True)
-        row(3, enters(i), 1, True)
-    for i in F:
-        row(4, visit(i), 1)
-        row(5, enters(i), visit(i), True)
-    for i, j in product(I, J):
-        row(6, U[i] + q[i] - C * (1 - X[i, j]), U[j])
-        row(10, 2 * X[i, j], sum((Z[i, k] + Z[j, k] for k in K)))
-        if i in [0] + O:
-            row(14, Y[j], Y[i] - r(i, j) + M * (1 - X[i, j]))
-        if i in [0] + F:
-            row(15, Y[j], B - r(i, j) + M * (1 - X[i, j]))
-        v = G[i] + (135 * (B - Y[i]) if i in F else 1000 * srv[i]) + 200 * r(i, j)
-        row(22 if i in F else 20, v, T[j] + 1000 * M * (1 - X[i, j]))
-        if j in A:
-            row(23 if i in F else 21, T[j], v + 1000 * M * (1 - X[i, j]))
+def decode(x,d):
+    # Optional legacy shorthand. Native coordinates use the original seconds,
+    # metres and grams, and the full arbitrary binary arcs/owners/orders.
+    if 'vehicles' not in d and 'paths' not in d:return d
+    require(set(d)<={'vehicles','wait'} or set(d)<={'paths','wait'},'ambiguous encoding')
+    vs=d.get('vehicles',d.get('paths'));wait=list(map(real,d.get('wait',[0]*22)))
+    require(len(wait)==22 and len(vs)<=2 and wait[0]==wait[19]==0,'vehicle or waiting index')
+    arr=[0]*22;beg=arr.copy();B=x['battery'];y=[B]*22;u=[0]*22
+    y[19]=0
+    owners=[[1,1] if i in (0,19) else [0,0] for i in range(22)]
+    q=[0]+x['grams']+[-v for v in x['grams']]+[0,0,0]
+    arcs=[];used=set();pads=[]
+    for k,v in enumerate(vs):
+        require(set(v)=={'path'},'use native encoding for explicit service times')
+        path=v['path']
+        require(len(path)>=2 and path[0]==0 and path[-1]==19,'depot endpoints')
+        i=0
+        for pos,j in enumerate(path[1:]):
+            require(type(j)is int and ((j in range(1,19) or j in (20,21)) if pos<len(path)-2 else j==19),'node or endpoint')
+            if j in (20,21):
+                require(len(pads)<2,'session count')
+                if j in pads:j=41-j
+                pads.append(j)
+            arcs.append([i,j]);r=x['distance'][min(i,20)][min(j,20)]
+            dur=real(x['service'][i]) if i<20 else (B-y[i])/real(x['charge_rate'])
+            eta=beg[i]+dur+F(r,x['speed'])
+            if j==19:
+                arr[j]=beg[j]=max(arr[j],eta)
+                continue
+            require(j not in used,'duplicate visit');used.add(j)
+            owners[j][k]=1;arr[j]=eta;beg[j]=eta+wait[j]
+            y[j]=(B if i>=20 else y[i])-r;u[j]=u[i]+q[i]
+            i=j
+    require(all(wait[i]==0 for i in set(range(22))-used),'wait at unused slot')
+    w=[[int((arr[i],beg[i],i)<(arr[j],beg[j],j)) for j in range(22)] for i in range(22)]
+    return dict(x=arcs,w=w,z=owners,y=y,u=u,tau=arr,start=beg)
+def evaluate(x,d,images,folder):
+    d=decode(x,d)
+    require(set(d)=={'x','w','z','y','u','tau','start'},'incomplete native variables')
+    B=x['battery'];C=x['load_limit'];M=x['M'];D=x['distance']
+    O=set(range(1,19));P=set(range(1,10));S={20,21};A=O|S;I={0}|A;J={19}|A;N=range(22);K=range(2)
+    q=[0]+x['grams']+[-v for v in x['grams']]+[0,0,0]
+    srv=x['service']+[0];latest=x['latest']+[x['latest'][-1]]
+    require(x['vehicles']==x['sessions']==2 and len(O)==2*len(x['grams']),'instance dimensions')
+    arcs=set()
+    for i,j in d['x']:
+        require(type(i)is int and type(j)is int and i in I and j in J and i!=j and (i,j) not in arcs,'binary arcs and no loops')
+        arcs.add((i,j))
+    y,u,T,G=([real(v) for v in d[k]] for k in ('y','u','tau','start'))
+    require(all(len(t)==22 and min(t)>=0 for t in (y,u,T,G)),'(29) nonnegativity and length')
+    W,Z=d['w'],d['z']
+    for t,w in ((W,22),(Z,2)):
+        require(len(t)==22 and all(len(row)==w for row in t),'binary matrix dimensions')
+        for row in t:
+            for v in row:binary(v)
+    dur=[(B-y[i])/real(x['charge_rate']) if i in S else srv[i] for i in N]
     for i in A:
-        row(7, U[i], C)
-        row(12, sum((Z[i, k] for k in K)), 1)
-        row(18, T[i], G[i])
-        row('owner', sum((Z[i, k] for k in K)), visit(i), True)
-        row('no_loop', X[i, i], 0, True)
-        fixed.add(('x', (i, i)))
+        out=sum((i,j) in arcs for j in J);enter=sum((j,i) in arcs for j in I)
+        require(out==enter and out<=1 and (i in S or out==1),'(2)-(5) degree')
+        require(u[i]<=C and sum(Z[i])==out,'(7),(12),owner')
+        require(T[i]<=G[i],'(18) service before arrival')
     for i in N:
-        row(16, Y[i], B)
-        row(19, 0, G[i])
-        row(19, G[i], 1000 * latest[i])
-        fixed.add(('w', (i, i)))
+        require(y[i]<=B and G[i]<=latest[i],'(16),(19) energy or time window')
+    for i in P:require(G[i]+srv[i]<=T[i+9] and Z[i]==Z[i+9],'(13),(17) same vehicle pickup precedence')
     for k in K:
-        for i in O:
-            row(8, Z[i, k], Z[0, k])
-        for i, j in product(A, A):
-            if i != j:
-                row(9, Z[i, k] + Z[j, k], 3 - X[0, i] - X[0, j])
-            row(11, Z[i, k] + X[i, j] - 1, Z[j, k])
-        for i in P:
-            row(13, Z[i, k], Z[i + n, k], True)
-    for i in P:
-        row(17, G[i] + 1000 * srv[i], T[i + n])
-        fixed.update([('x', (i + n, i)), ('x', (0, i + n)), ('x', (i, 19))])
-    for i, j in product(N, N):
-        row(24, T[j] - T[i], 1000 * M * W[i, j])
-        if i == j:
-            continue
-        row(25, W[i, j] + W[j, i], 1, True)
-        if i in O and j in O and (x['site_ids'][i] == x['site_ids'][j]):
-            row(26, 1000 * M * (W[i, j] - 1), G[j] - G[i] - 1000 * srv[i])
-        if i in F and j in F:
-            row(27, 1000 * M * (W[i, j] - 1), G[j] - G[i] - (135 * (B - Y[i])))
-    obj = sum((r(i, j) * val['x', (i, j)] for i, j in product(I, J)))
-    assert obj == total and sum((val['begin', i] - val['arr', i] for i in A)) == 0
-    return locals()
-
-def grade11(x, d):
-    paths = [k['path'] for k in by(d, 'paths', 'vehicles')]
-    assert all((r[0] == 0 and r[-1] == 19 for r in paths)) and len(paths) == 2
-    z = {'paths': [[20 if i == 21 else i for i in r[1:-1]] for r in paths]}
-    ns = _replay_math1(x=x, z=z)
-    return ns['total']
+        for i in O:require(Z[i][k]<=Z[0][k],'(8) owner')
+        for i,j in product(A,A):
+            if i!=j:require(Z[i][k]+Z[j][k]<=3-int((0,i)in arcs)-int((0,j)in arcs),'(9) departures')
+            require(Z[i][k]+int((i,j)in arcs)-1<=Z[j][k],'(11) owner continuity')
+    same={tuple(sorted((i,j))) for group in x['same_site_groups'] for i in group for j in group if i!=j}
+    for i,j in product(N,N):
+        require(T[j]-T[i]<=M*W[i][j],'(24) FIFO order')
+        if i==j:continue
+        require(W[i][j]+W[j][i]==1,'(25) tie or arrival order')
+        if tuple(sorted((i,j))) in same or (i in S and j in S):
+            require(M*(W[i][j]-1)<=G[j]-G[i]-dur[i],'(26),(27) station conflict')
+    total=0
+    for i,j in product(I,J):
+        v=int((i,j) in arcs);r=D[min(i,20)][min(j,20)]
+        total+=v*r
+        require(u[i]+q[i]-C*(1-v)<=u[j],'(6) capacity propagation')
+        require(2*v<=sum(Z[i])+sum(Z[j]),'(10) owner')
+        if i in O or i==0:require(y[j]<=y[i]-r+M*(1-v),'(14) energy')
+        if i in S or i==0:require(y[j]<=B-r+M*(1-v),'(15) full charge')
+        eta=G[i]+dur[i]+F(r,x['speed'])
+        require(eta<=T[j]+M*(1-v) and (j==19 or T[j]<=eta+M*(1-v)),'(20)-(23) travel timing')
+    wait=sum(G[i]-T[i] for i in A)
+    return real(x['lambda_distance'])*total+real(x['lambda_wait'])*wait,dict(distance=total,wait_seconds=str(wait),charge_visits=sum(sum(Z[k]) for k in S),arcs=len(arcs))

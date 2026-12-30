@@ -1,140 +1,100 @@
-"""Exact, implicit assignment certificates for the registered I012 SOCP."""
-import gzip
-import hashlib
-import json
-import math
-import os
+"""Registered I012, full SOCP recourse via a bijective nonnegative-slack codec."""
 from pathlib import Path
-from fractions import Fraction as Q
-
-HEADER_SHA = 'd0a447bc28f704f57fb3d2a08bab102e679959991932a1a23411e3b2eb44d082'
-
-
+from fractions import Fraction as F
+from decimal import Decimal,localcontext
+import hashlib,json,math,os,gzip
+import numpy as np
+HEADER='d0a447bc28f704f57fb3d2a08bab102e679959991932a1a23411e3b2eb44d082'
+def require(c,msg):
+ if not c:raise ValueError(msg)
 def rational(x):
-    if type(x) not in (int, str) or len(str(x)) > 180:
-        raise ValueError("Expected a bounded integer or a rational string")
-    if isinstance(x, str) and any(c not in "-0123456789/" for c in x):
-        raise ValueError("Use p/q for nonintegral quantities")
-    return Q(x)
-
-
-def verify(header, packet):
-    if packet.get("instance_id", "I012") != "I012":
-        raise ValueError("Wrong empirical case")
-    d = packet["decisions"]
-    if type(d) != dict or set(d) != {"alpha", "beta", "lambda1", "lambda2", "w", "theta", "z"}:
-        raise ValueError("Incomplete or ambiguous implicit assignment")
-    if type(d["alpha"]) != list or len(d["alpha"]) != 2 or d["z"] != "row_equality":
-        raise ValueError("Use two weights and z defined by the registered equality")
-    a, b = map(rational, d["alpha"])
-    beta, lam, mu, w = (rational(d[x]) for x in ("beta", "lambda1", "lambda2", "w"))
-    p = header["parameters"]
-    eps, eta, rho = (Q(p[x]) for x in ("epsilon", "eta", "rho"))
-    if min(a,b,lam,w,1-w) < 0 or a+b != 1 or a*a+b*b > (1-w)*eps*lam:
-        raise ValueError("Simplex, scalar domain or first cone violated")
-    if w == 0:
-        return dict(passed=None, category="unsupported_input", reason="The zero-w face requires the individual observations")
-    # z_i = base_i + eps*theta_i, base_i = c + eps*lam*distance_i^2.
-    # For w>0 cone 2 is equivalent to w*z_i >= (y_i'alpha-beta-eta/2)^2.
-    # The solution names the actual functions theta_i, z_i; no samples are fitted.
-    c = eps*mu + eta**2/4 + eta*beta
-    details = {}
-    if d["theta"] == "soc_hinge":
-        # theta_i := max(0, ((y_i'alpha-beta-eta/2)^2/w-base_i)/eps).
-        # This proves the local domains and cone for all possible finite samples.
-        mode = "implicit SOC hinge"
-    else:
-        theta = rational(d["theta"])
-        if theta < 0:
-            raise ValueError("Negative uniform theta")
-        # The registered rational returns have signed int64 numerators and positive
-        # integer denominators. Convex averaging therefore gives |y'alpha| <= 2**63.
-        if header["sample_encoding"] != "<20q raw little-endian signed64;160bytes per row":
-            raise ValueError("Unexpected observation schema")
-        if (2**63 + abs(beta+eta/2))**2 > w*(c+eps*theta):
-            return dict(passed=None, category="unsupported_input",
-                        reason="Uniform certificate inconclusive without individual observations")
-        mode = "uniform rational bound"
-        details["objective_exact"] = str(rho*lam+eps*mu+theta)
-    return dict(passed=True, category="verified", scope="I012 exact algebraic feasibility, "+mode,
-                sample_count=header["sample_count"], individual_rows_read=False,
-                optimality_checked=False, objective_checked=bool(details), **details)
-
-
-def hinge_objective(header, decisions, directory):
-    """Stream the registered <20q rows. Use only the submitted portfolio parameters."""
-    from concurrent.futures import ThreadPoolExecutor
-    import numpy as np
-
-    directory = Path(directory)
-    if (directory / "native").is_dir():
-        directory = directory / "native"
-    scale = np.longdouble(header["feature_transform"]["common_denominator"])
-    weights = np.array(header["feature_transform"]["integer_multipliers"], dtype=np.longdouble)
-    query = np.array(header["query"]["x0_coordinate_numerators"], dtype=np.longdouble)
-    if (header["feature_transform"]["raw_columns"] != list(range(8, 14))
-            or header["query"]["x0_common_denominator"] != scale):
-        raise ValueError("Unexpected query encoding")
-
-    def number(x):
-        r = Q(x)
-        return np.longdouble(str(r.numerator)) / np.longdouble(str(r.denominator))
-
-    eps, eta, rho = (number(header["parameters"][k]) for k in ("epsilon", "eta", "rho"))
-    a, b = map(number, decisions["alpha"])
-    beta, lam, mu, w = (number(decisions[k]) for k in ("beta", "lambda1", "lambda2", "w"))
-    constant = eps * mu + eta**2 / 4 + eta * beta
-
-    def block(chunk):
-        item = chunk["samples"]
-        path = item["path"]
-        if path != f"samples_{chunk['chunk']:06d}.bin.gz":
-            raise ValueError("Unexpected sample path")
-        payload = (directory / path).read_bytes()
-        if hashlib.sha256(payload).hexdigest() != item["sha256"]:
-            raise ValueError("The sample archive does not match this case")
-        rows = np.frombuffer(gzip.decompress(payload), dtype="<i8").reshape(chunk["rows"], 20)
-        distance = np.zeros(len(rows), dtype=np.longdouble)
-        for j in range(6):
-            distance += ((rows[:, 8+j] * weights[j] - query[j]) / scale) ** 2
-        y = a * rows[:, 16] / rows[:, 17] + b * rows[:, 18] / rows[:, 19]
-        excess = ((y - beta - eta/2)**2 / w - constant) / eps - lam * distance
-        return np.maximum(excess, 0).sum(dtype=np.longdouble)
-
-    if sum(c["rows"] for c in header["chunks"]) != header["sample_count"]:
-        raise ValueError("Unexpected number of samples")
-    with ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 1)) as pool:
-        total = sum(pool.map(block, header["chunks"]), np.longdouble(0))
-    objective = float(rho * lam + eps * mu + total / header["sample_count"])
-    if not math.isfinite(objective):
-        raise ArithmeticError("Nonfinite portfolio cost")
-    return objective
-
-
-def check(pid, instance, solution, scratch):
-    header = json.loads(instance.read_bytes())
-    try:
-        packet = json.loads(solution.read_bytes())
-        report = verify(header, packet)
-    except (KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError) as exc:
-        return dict(passed=False,category="format_error",reason=str(exc))
-
-    if report.get("passed") is not True:
-        return report
-    if report["objective_checked"]:
-        report.update(verified_objective=report["objective_exact"], objective_verified=True)
-        return report
-    directory = os.environ.get("ORTOPIA_EMPIRICAL_DIR")
-    if not directory:
-        report["scoring_requires_private_input"] = True
-        return report
-    # Only the registered header can select the sample shards to read.
-    if hashlib.sha256(instance.read_bytes()).hexdigest() != HEADER_SHA:
-        return dict(passed=None, category="input_mismatch", reason="Expected registered I012")
-    try:
-        value = hinge_objective(header, packet["decisions"], directory)
-    except (ValueError, OSError, ArithmeticError, ImportError, EOFError) as exc:
-        return dict(passed=None, category="check_error", reason=str(exc)[:240])
-    report.update(verified_objective=value, objective_verified=True, objective_checked=True,
-                  individual_rows_read=True)
-    return report
+ require(type(x)in (str,int,Decimal,F),'finite decimal/rational')
+ return F(x)
+def sha(x):return hashlib.sha256(x).hexdigest()
+def data_dirs(ip):
+ env=os.environ.get('ORTOPIA_EMPIRICAL_DIR')
+ roots=([Path(env)] if env else [])+[Path(ip).parent,Path(__file__).resolve().parent]
+ return [p for r in roots for p in (r,r/'native',r/'supplement') if p.is_dir()]
+def rows(ch,dirs):
+ a=ch['samples'];name=a['path']
+ require(name=='samples_%06d.bin.gz'%ch['chunk'],'registered sample path')
+ for root in dirs:
+  f=root/(name[:-2]+'zst')
+  if f.is_file():
+   import zstandard
+   raw=zstandard.ZstdDecompressor().decompress(f.read_bytes(),max_output_size=a['uncompressed_bytes'])
+   break
+  f=root/name
+  if f.is_file():
+   payload=f.read_bytes()
+   if sha(payload)!=a['sha256']:raise FileNotFoundError('unrecognized gzip '+name)
+   raw=gzip.decompress(payload);break
+ else:raise FileNotFoundError('missing registered sample '+name)
+ if len(raw)!=a['uncompressed_bytes'] or sha(raw)!=a['uncompressed_sha256']:raise FileNotFoundError('uncompressed sample mismatch '+name)
+ return np.frombuffer(raw,dtype='<i8').reshape(ch['rows'],20)
+def parse(d,N):
+ require(set(d)=={'alpha','beta','lambda1','lambda2','w','theta','z'},'full decision set required')
+ require(d['z']=='row_equality','z is determined by its row equality')
+ a,b=map(rational,d['alpha'])
+ beta,l,mu,w=[rational(d[k]) for k in ('beta','lambda1','lambda2','w')]
+ require(min(a,b,l,w,1-w)>=0 and a+b==1 and 2*(a*a+b*b)<=(1-w)*l,'simplex, sign or first cone')
+ t=d['theta'];extra=F(0)
+ if t!='soc_hinge':
+  require(type(t)is dict and set(t)<={'base','plus','all_plus'} and t.get('base')=='soc_hinge','use theta = soc_hinge + arbitrary nonnegative per-row excesses')
+  base=rational(t.get('all_plus',0))
+  require(base>=0,'negative uniform surplus')
+  seen=set();extra=N*base
+  for index,value in t.get('plus',[]):
+   require(type(index)is int and 0<=index<N and index not in seen,'duplicate or invalid sample index')
+   seen.add(index);v=rational(value);require(base+v>=0,'row theta below cone/domain minimum')
+   extra+=v
+ return (a,b,beta,l,mu,w),extra
+def dec(x):
+ with localcontext() as ctx:
+  ctx.prec=65
+  return Decimal(x.numerator)/Decimal(x.denominator)
+def as_ld(x):return np.longdouble(str(dec(x)))
+def reject_zero(first):
+ # A zero-w assignment would make y_i'alpha constant for every i.
+ # Find two independent observed differences, forcing alpha=0.
+ def val(row):return F(int(row[16]),int(row[17])),F(int(row[18]),int(row[19]))
+ u,v=val(first[0]);base=None
+ for row in first[1:]:
+  p,q=val(row);p-=u;q-=v
+  if not (p or q):continue
+  if base is None:base=p,q
+  elif base[0]*q!=base[1]*p:raise ValueError('zero-w implies zero portfolio by two independent observed return differences')
+ raise FileNotFoundError('zero-w rank witness not found')
+def score(h,files,scalars,excess):
+ a,b,beta,l,mu,w=scalars;N=h['sample_count'];rho=F(h['parameters']['rho'])
+ if not w:reject_zero(rows(h['chunks'][0],files))
+ # The expression names exact rational row variables. Floating point is
+ # used only to report a score. The published point also has a separate
+ # integer enclosure from bound.cpp and certify.py.
+ ft=h['feature_transform'];q=h['query'];scale=np.longdouble(ft['common_denominator'])
+ require(int(scale)==q['x0_common_denominator'] and h['parameters']['epsilon']=='1/2' and h['parameters']['eta']=='1','header schema')
+ aa,bb,shift,lam,c,ww=[as_ld(v)for v in (a,b,beta+F(1,2),l,mu/2+F(1,4)+beta,w)]
+ totals=[];count=0
+ for ch in h['chunks']:
+  r=rows(ch,files)
+  require(ch['start_index']==count and int(r[0,0])==ch['first_ETH_trade_ID'] and int(r[-1,0])==ch['last_ETH_trade_ID'],'training order')
+  count+=len(r);z=np.zeros(len(r),dtype=np.longdouble)
+  for idx,m,x0 in zip(ft['raw_columns'],ft['integer_multipliers'],q['x0_coordinate_numerators']):
+   z+=((np.longdouble(m)*r[:,idx].astype(np.longdouble)-np.longdouble(x0))/scale)**2
+  y=aa*r[:,16].astype(np.longdouble)/r[:,17]+bb*r[:,18].astype(np.longdouble)/r[:,19]
+  v=2*((y-shift)**2/ww-c)-lam*z
+  totals.append(np.maximum(0,v).sum(dtype=np.longdouble))
+ require(count==N,'sample count')
+ return float(np.sum(totals,dtype=np.longdouble)/N+as_ld(rho*l+mu/2+excess/N))
+def check(pid,instance,solution,scratch):
+ try:
+  ip=Path(instance);s=Path(solution);hdr=ip.read_bytes()
+  require(sha(hdr)==HEADER and pid=='P0074','wrong instance')
+  h=json.loads(hdr);pkt=json.loads(s.read_bytes(),parse_float=Decimal)
+  require(pkt.get('instance_sha256',HEADER)==HEADER and pkt.get('problem_id',pid)==pid and pkt.get('instance_id','I012')=='I012','packet binding')
+  ss,e=parse(pkt['decisions'],h['sample_count'])
+  value=score(h,data_dirs(ip),ss,e)
+  if not math.isfinite(value):raise ArithmeticError('non-finite report, use higher precision')
+  return dict(passed=True,category='verified',value=value,verified_objective=value,objective_verified=True,individual_rows_read=True,registered_rows=h['sample_count'],samples_authenticated=len(h['chunks']),excess_sum=str(e),optimality_checked=False)
+ except (FileNotFoundError,OSError,ImportError,ArithmeticError) as e:return dict(passed=None,category='incomplete',reason=str(e)[:280])
+ except (ValueError,TypeError,KeyError,IndexError,AttributeError) as e:return dict(passed=False,category='invalid_candidate',reason=str(e)[:280])

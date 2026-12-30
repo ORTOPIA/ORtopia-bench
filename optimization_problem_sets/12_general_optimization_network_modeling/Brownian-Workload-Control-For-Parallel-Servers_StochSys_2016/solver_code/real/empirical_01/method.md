@@ -8,11 +8,13 @@
 
 ## 结果
 
-参考值为 5.358587678718452。该结果未作全局最优性声明。
+目标值为 5.358587678718452。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0506 real "empirical_01" --strict --solution "optimization_problem_sets/12_general_optimization_network_modeling/Brownian-Workload-Control-For-Parallel-Servers_StochSys_2016/solutions/real/empirical_01/reference_solution.json"

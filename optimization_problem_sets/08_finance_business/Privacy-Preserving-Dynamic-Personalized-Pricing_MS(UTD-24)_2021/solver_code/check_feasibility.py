@@ -8,7 +8,7 @@ CASES = {
     'small': ('I003', 'data_instances/small/I003/instance.json', 'c4b49f1a825b50bd8269e6ecd017d430bc5552c4498a5ebd4920437b3d88787e', None),
     'medium': ('I004', 'data_instances/medium/I004/instance.json', 'b0bff8da4a37e1f88e516ad492d0cc646a4d04d063f1f526f11f486f071ac18e', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '20c6cb2b290d2d724ab4944d1087fdde66f31be20175e87e62971ffc2336dad2', 'bce86908a6d5660764d1dcd45f4e2ffd20a52c0a3459b3c022faf6aea13fa0bb'),
-    'real': ('P0498-FOOD23-PRIVATE-MLE-PRICING-v2', 'data_instances/real/P0498-FOOD23-PRIVATE-MLE-PRICING-v2/instance.json', '6d2a9c41b35bfa9dd13f8bf19a3b367c0ab17fbe90fd5175425516f4fc3d0330', None),
+    'real': ('P0498-FOOD23-PRIVATE-MLE-PRICING-v2', 'data_instances/real/P0498-FOOD23-PRIVATE-MLE-PRICING-v2/instance.json', '0e05391badf8239578141995469e8fee1b6c36feb29e4a15114f0ceb2ba484cc', None),
 }
 REGISTERED = ('076fb74eff821b42af1440907f63e881d6059ec4ca75a6841ca703b9d8ab1c8a', 'bce86908a6d5660764d1dcd45f4e2ffd20a52c0a3459b3c022faf6aea13fa0bb')
 ROUTE = 'replay'

@@ -1,28 +1,23 @@
 # P0512　含暂停、重启和转换成本的动态合同
 
-实例 `empirical_01`　|　上下界
+实例 `empirical_01`　|　参考解
 
 ## 求解方法
 
 同折现下的总福利上包络，指数鞅给出已登记连续积分合同的可行收益下包络。
 
-1. 设 μ 为全力到达率，n 为低到达率，b 为努力成本，R 为单次收入，r 为共同折现率。工作总成本 c 包括努力报销，K 为每次开工成本。令 S=(μR−c)/r，v=nR/r，β=b/(μ−n)。
-2. 生产者加代理人效用时，内部转账抵消。任意合同在首次开工时刻 T 之前的福利流为 nR，此后福利流不超过 μR−c，且至少支付一次折现开工费。总福利≤v+E[e^(−rT)](S−K−v)≤S−K，包含永不开工的 T=∞。代理人参与效用非负，故这是所有合同的生产者上界。
-3. 现有连续合同立即开工，q=0，不触发随机切换，D=μβ。工作时支付流 b+rW，承诺上限 T₀=D/r 低于原 W_cap，低端停工后永久暂停。承诺 W 从 y 出发，内区间以速率 D 下降，到达时加 β，超出 T₀ 的部分立即支付。达到 T₀ 后保持该承诺，支付每次到达 β及报销流 b。
-4. 任何努力下，当期净支付流加 W 的条件期望漂移（含所有跳的支付与增量）均为 rW，因为 (μ−n)β=b。上下吸收区也满足此式。W 有界，折现尾项消失，任意偏离的效用都等于当前承诺，故满足 IC 和参与。支付非负且只依赖可观察的历史。
-5. 在首次触及 0 或越过 T₀ 前，未裁剪分数为 y−Dt+βN(t)。κ 为 Dκ+μ(exp(−βκ)−1)−r=0 的唯一正根（凸函数自负值上穿）。折现 exp(−κW) 的停止过程为有界鞅，终止上越取裁剪前分数。所以折现下触概率介于 exp(−κy)−exp(−κT₀) 与 exp(−κy) 之间。上越继续全力，只有下触才损失未来福利 S−v。故候选收益为 S−K−y 减去上述概率乘 S−v。
-6. 使用88位向外区间和有理数二分，独立复算候选利润范围，并与核验器回放对照。合同包内 payoff_upper 仅为给定策略收益的数值上端，此处另外计算全局上界。
-
 ## 结果
 
-下界约为 1506114.1413778，上界约为 1506785.0465214，相对界宽为 0.044545438%。端点以结果文件中的原始数值为准。
+目标值为 1506114.1413778376。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0512 real "empirical_01" --strict --solution "optimization_problem_sets/08_finance_business/Performance-Suspension-And-Restart-Contracts_MS(UTD-24)_2024/solutions/real/empirical_01/bounds.json"
+python tools/evaluate_solution.py P0512 real "empirical_01" --strict --solution "optimization_problem_sets/08_finance_business/Performance-Suspension-And-Restart-Contracts_MS(UTD-24)_2024/solutions/real/empirical_01/reference_solution.json"
 ```
 
 输入文件 SHA-256 为 `eb077d2eee9a34424bcb97aba05cdcfb0b78a7cc37886937a2260335d3f6e672`。

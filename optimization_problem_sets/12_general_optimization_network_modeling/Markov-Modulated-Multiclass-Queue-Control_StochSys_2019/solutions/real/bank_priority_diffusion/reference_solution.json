@@ -1,0 +1,1 @@
+{"problem_id":"P0467","instance_id":"bank_priority_diffusion","instance_sha256":"95e446b4cbed7c6cb94ae6272ac5c344cd6eb97d24e63118fef881f92bc629ef","decisions":{"policy":"bvp16.npz","boundary":16},"benchmark":{"sense":"min","type":"reference","value":1.9911151651105035,"scope":"Numerical stationary diffusion solution"}}

@@ -1,27 +1,23 @@
 # P0439　含线路与变压器的正常及事故工况联合交流调度
 
-实例 `polish_offpeak_regional_scacopf`　|　参考解
+实例 `polish_offpeak_regional_scacopf`　|　上下界
 
 ## 求解方法
 
-逐故障扫描参与机组饱和点和净失配罚段折点。
-
-1. 在基态对每个母线的有功平衡赋非负价格 λ。机组成本减 λ 乘出力按全区间端点或原成本断点取最小。电压相关有功负荷按许可电压范围取保守下界。对绝对值代价检查 λ 不超过首段边际代价。平方代价按 λ²/(4c) 扣除最不利平衡残差。
-2. 对任一条线或变压器，令 j 为高价格端。交流串联损耗非负，若 j 向外有功非负则加权潮流非负。否则记收电量为 t。由串联复电流公式和电压上限，损耗至少为 r·τ²·t²/(100·Vmax²)，τ 在接收端为变比端时取变比，另一端取 1。用原端部视在功率限额上界计算超限惩罚。对 t≥0 的加权二次式逐段精确取最小，线性罚时价格差小于罚率，取值无需越过额定界。
-3. 按逐条故障检查断开后形成的无发电机连通分量，并核实所列分量在原图中仅经该故障边对外相连。分量内部损耗非负，故有功残差总绝对值至少为分量净有功需求的正部。以凸惩罚的 Jensen 不等式求场景下界，按原事故权重加入。其余未计罚项均非负。
-4. 先用数值优化寻找价格。有功下界及孤岛核算用精确分数完成。上界保留可行方案和逐故障决策附件，按原程序复验。
-5. 保留基准出力、全部电压及角度分片。逐故障核对电气区域与参与机组，一台机组只在未到上下限时按原参与因子响应。对每个参与母线求各机组饱和点及母线有功失配通过负52、负2、0、2和52MW的折点。相邻折点间该故障下变化的罚项是仿射函数。在每个折点的微兆瓦格点两侧比较并保留较优响应，最后用原核验器重算完整方案。
+重放基态和 3,689 个故障下的相角、电压及有功响应。check_lower.py 用孤岛贡献、网络环路与对偶乘子独立复算下界，按相同权重比较可行成本。
 
 ## 结果
 
-参考值为 1840519.4189466098。该结果未作全局最优性声明。
+下界约为 1383188.193405，上界约为 1396627.91。相对界宽约为 0.963624%。完整精度见答案文件。
+
+答案文件为 `bounds.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0439 real "polish_offpeak_regional_scacopf" --strict --solution "optimization_problem_sets/07_energy_infrastructure/AC-Grid-Regional-Contingency-Response_OR(UTD-24)_2023/solutions/real/polish_offpeak_regional_scacopf/reference_solution.json"
+python tools/evaluate_solution.py P0439 real "polish_offpeak_regional_scacopf" --strict --solution "optimization_problem_sets/07_energy_infrastructure/AC-Grid-Regional-Contingency-Response_OR(UTD-24)_2023/solutions/real/polish_offpeak_regional_scacopf/bounds.json"
 ```
 
 输入文件 SHA-256 为 `eb4b86b5224d817b8919c2b1475f570c9046417a3baaa87f57d58751e951de7a`。

@@ -1,21 +1,23 @@
 # P0500　客户与车辆的集单间隔和分区匹配半径
 
-实例 `empirical_01`　|　参考解
+实例 `empirical_01`　|　条件结果
 
 ## 求解方法
 
-在各集单区间选取批次间隔与各区域匹配半径。按半径计算可匹配概率并核对客户及车辆两侧的流量，再累计等待与接载成本。
+按给定的求和上限解释计算匹配策略，并单列条件上下界。原式没有指定非整数上限的取整方式，因此没有无条件的标量目标值。
 
 ## 结果
 
-参考值为 594.37215517905。该结果未作全局最优性声明。
+条件上下界保存在答案的 conditional_bounds 字段。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0500 real "empirical_01" --strict --solution "optimization_problem_sets/03a_public_transit_shared_mobility/Spatiotemporal-Customer-Vehicle-Matching_TRB_2026/solutions/real/empirical_01/reference_solution.json"
 ```
 
-输入文件 SHA-256 为 `e7136a7d8bbd9e977e7c5127602add48801830dac8503ab39793966e1b2bb5e7`。
+输入文件 SHA-256 为 `d9a491f087e9e4fb8e4a0d5c19f4dd69bd7190bca23670ac1621e473dfd9768e`。

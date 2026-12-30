@@ -331,7 +331,7 @@
       1821730
      ],
      [
-      1821731,
+      1830475,
       1912418
      ]
     ],
@@ -341,7 +341,7 @@
       2096058
      ],
      [
-      2096059,
+      2125000,
       2256848
      ]
     ]
@@ -725,7 +725,7 @@
       251760
      ],
      [
-      251761,
+      261410,
       290300
      ]
     ],
@@ -735,7 +735,7 @@
       2598896
      ],
      [
-      2598897,
+      2691100,
       2885612
      ]
     ]
@@ -1094,7 +1094,7 @@
       104862
      ],
      [
-      104863,
+      107059,
       130024
      ]
     ],
@@ -1104,7 +1104,7 @@
       504000
      ],
      [
-      504001,
+      506170,
       558767
      ]
     ]
@@ -1488,7 +1488,7 @@
       3837
      ],
      [
-      3838,
+      3910,
       4988
      ]
     ],
@@ -1498,7 +1498,7 @@
       137590
      ],
      [
-      137591,
+      138090,
       179048
      ]
     ]
@@ -1857,7 +1857,7 @@
       645742
      ],
      [
-      645743,
+      660727,
       994831
      ]
     ],
@@ -1867,7 +1867,7 @@
       356830
      ],
      [
-      356831,
+      358270,
       442300
      ]
     ]
@@ -2251,7 +2251,7 @@
       114446
      ],
      [
-      114447,
+      114449,
       127628
      ]
     ],
@@ -2261,7 +2261,7 @@
       738851
      ],
      [
-      738852,
+      753015,
       876670
      ]
     ]
@@ -2620,7 +2620,7 @@
       285460
      ],
      [
-      285461,
+      288060,
       342530
      ]
     ],
@@ -2630,7 +2630,7 @@
       1330
      ],
      [
-      1331,
+      1450,
       3120
      ]
     ]
@@ -2989,7 +2989,7 @@
       48571
      ],
      [
-      48572,
+      49090,
       62400
      ]
     ],
@@ -2999,7 +2999,7 @@
       70878
      ],
      [
-      70879,
+      71100,
       79865
      ]
     ]
@@ -3383,7 +3383,7 @@
       34410
      ],
      [
-      34411,
+      37972,
       62700
      ]
     ],
@@ -3393,7 +3393,7 @@
       35300
      ],
      [
-      35301,
+      36671,
       45690
      ]
     ]
@@ -3453,7 +3453,7 @@
   6527930
  ],
  "units": "ha, kg/ha, t, USD/t, USD per thousand ha. Solver reports USD times 1000.",
- "area_basis": "Continuous hectares within explicit closed level_ha bounds. The original bounds are historical summaries only. The high level starts one recorded hectare above the median.",
+ "area_basis": "Regional regimes are closed convex hulls of observations in each original median stratum, without interpolation between strata. Continuous hectares within both strata. Same global minima, maxima, capacities and all historical assignments.",
  "supply_proxy": "Domestic supply net of median positive import share from all other years, used as a local production absorption proxy; no causal or price-response interpretation.",
  "local_revision": {
   "version": "v6",
@@ -3495,5 +3495,11 @@
    ],
    "share": 0.47099882626647943
   }
+ },
+ "regime_calibration": {
+  "parent": "6ffc211c1cdca1d1dad175375d3cbc9d0e22e25aab46c944fc7a7534c097f22c",
+  "coverage": "Each of the 270 recorded areas belongs to exactly one interval. A plan in the unobserved gap is deliberately outside this conditional two-regime experiment.",
+  "scenario": "registered probabilities",
+  "year": null
  }
 }

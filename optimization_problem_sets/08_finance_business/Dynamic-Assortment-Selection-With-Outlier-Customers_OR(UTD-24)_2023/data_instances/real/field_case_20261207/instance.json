@@ -1,1 +1,28 @@
-{"brands": ["CH", "MM"], "capacity": 1, "contamination_cap": "1040185046770529561881762021421875/16004829322203409493388977674125312", "evaluation_counts": [24, 6], "outside_weight_rule": "assign outside mass equal to the larger within-pair count in each split", "periods": 30, "prices_cents": [186, 218], "split_week": 257, "store": "7", "training_counts": [19, 5]}
+{
+ "brands": [
+  "Kellogg",
+  "FritoLay"
+ ],
+ "capacity": 1,
+ "condition": "A single item or no purchase among the focal alternatives. Retain only the two focal products and the research outside option when fitting the MNL odds.",
+ "contamination_cap": "112396/112397",
+ "instance_id": "P0469-MARKVEND-COOFFER",
+ "oracle_sha256": "dbbbe9a25ec188c3d488095ccefc6f6486b172b0fc05b5c274d09e5951299be0",
+ "periods": 112397,
+ "prices_cents": [
+  60,
+  75
+ ],
+ "problem_id": "P0469",
+ "rule": "Choose one brand maximizing training singleton revenue. Evaluate on separate held-out markets.",
+ "site": 93,
+ "sku": [
+  166,
+  555
+ ],
+ "training_counts": [
+  5142,
+  5744
+ ],
+ "training_outside": 341981
+}

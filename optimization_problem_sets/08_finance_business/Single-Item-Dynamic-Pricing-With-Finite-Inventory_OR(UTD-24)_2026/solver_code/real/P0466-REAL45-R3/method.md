@@ -1,26 +1,23 @@
 # P0466　单一商品动态定价问题
 
-实例 `P0466-REAL45-R3`　|　最优解
+实例 `P0466-REAL45-R3`　|　上下界
 
 ## 求解方法
 
-对任意可行密度积分验证全域上界，解析反馈达到上界。独立采用整数Taylor递推及一范数收缩提供数值包络。
-
-1. 以z=λs和U为价值单位。设V₀=0，Vⱼ(0)=0，g₀=0，gⱼ=1−Vⱼ+Vⱼ₋₁，Vⱼ′=gⱼ²/4。则gⱼ′=(gⱼ₋₁²−gⱼ²)/4，初值全1，区间[0,1]在向量场下不变。
-2. 对每个可行π，有Vⱼ′≥π(gⱼ−π)，差为(π−gⱼ/2)²。把e^{λΠ_s}U Vⱼ(λs)求导即控制原被积函数。按Π_t=0和Vⱼ(0)=0积分得原目标上界。选π=gⱼ/2、Π_s=−∫_s^t π，延伸t后为0，处处取等，逐库存归纳成立。
-3. 独立数值核算共3488步，步长h=865/3488。每一步用精确整数分母2^80的22阶Taylor多项式更新g。按卷积递推及不变盒，任何点第n阶系数绝对值不超过(h/2)^n，末项截断误差至多(h/2)^23。
-4. 卷积两侧乘数界1，数值系数另逐项核查。前阶最大系数误差e引起下一项误差至多he，向下取整另加2^−80，故单项误差小于2×2^−80。投影回不变盒只减误差。任意两轨道之差满足导数为相邻非负流量差，绝对值求和上导数≤0。逐步一范数误差只相加，恢复Vⱼ=j−Σgᵢ后另乘U。
+由 curves.cpp 按所附递推参数重建整数反馈策略，核对完整策略文件的 SHA-256。用可行策略收益与全域包络给出两侧界。运行 model.py 可重建策略。
 
 ## 结果
 
-目标值为 22428.99776601134。
+下界约为 4694.055520923，上界约为 4694.124499429。相对界宽约为 0.00146949%。完整精度见答案文件。
+
+答案文件为 `bounds.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0466 real "P0466-REAL45-R3" --strict --solution "optimization_problem_sets/08_finance_business/Single-Item-Dynamic-Pricing-With-Finite-Inventory_OR(UTD-24)_2026/solutions/real/P0466-REAL45-R3/optimal_solution.json"
+python tools/evaluate_solution.py P0466 real "P0466-REAL45-R3" --strict --solution "optimization_problem_sets/08_finance_business/Single-Item-Dynamic-Pricing-With-Finite-Inventory_OR(UTD-24)_2026/solutions/real/P0466-REAL45-R3/bounds.json"
 ```
 
-输入文件 SHA-256 为 `3e8ce7a82ff151436323ceeca231fd16562dd9cb54b164602c91aa49d70d698c`。
+输入文件 SHA-256 为 `513930ffd84c9aba2e0f795e2663065b308687b052ead714b4780c081586261f`。

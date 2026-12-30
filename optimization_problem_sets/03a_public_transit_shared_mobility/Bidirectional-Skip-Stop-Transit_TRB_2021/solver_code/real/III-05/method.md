@@ -1,21 +1,23 @@
 # P0529　异质客流下的越站公交
 
-实例 `III-05`　|　参考解
+实例 `III-05`　|　上下界
 
 ## 求解方法
 
-取双向均为全停的可行设计，分方向计算间隔并固定站距。将客流按出行方向汇总，核对容量并计入候车、车内及接驳时间。
+在完整连续可行域上分段计算费用下界，并以满足双向服务、站距和发车间隔约束的设计给出费用上界。
 
 ## 结果
 
-参考值为 133.66310598819712。该结果未作全局最优性声明。
+下界约为 127.35，上界约为 127.9552。相对界宽约为 0.472978%。完整精度见答案文件。
+
+答案文件为 `bounds.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0529 real "III-05" --strict --solution "optimization_problem_sets/03a_public_transit_shared_mobility/Bidirectional-Skip-Stop-Transit_TRB_2021/solutions/real/III-05/reference_solution.json"
+python tools/evaluate_solution.py P0529 real "III-05" --strict --solution "optimization_problem_sets/03a_public_transit_shared_mobility/Bidirectional-Skip-Stop-Transit_TRB_2021/solutions/real/III-05/bounds.json"
 ```
 
-输入文件 SHA-256 为 `c8cf65b77a38d7272b34fdea8c093e584a2dc2ed63ceda68bfa765e3402afbd5`。
+输入文件 SHA-256 为 `1dc04cf1414a59c98b440e593db07789ea4c83ef8e3f09133e9ee106f71927a9`。

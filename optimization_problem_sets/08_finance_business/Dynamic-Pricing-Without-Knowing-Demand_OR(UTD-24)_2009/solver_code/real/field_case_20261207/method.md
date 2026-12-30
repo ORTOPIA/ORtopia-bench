@@ -4,18 +4,20 @@
 
 ## 求解方法
 
-在有货时固定报价 149 美分，售罄后停止。用泊松到达模型计算该策略的后悔值上界。所列数值为策略保证，未证明全局最优。
+根据历史销售更新定价策略，按库存变化重放购买过程。报告给定策略的最坏遗憾上界。
 
 ## 结果
 
-参考值为 0.37636872129649623。该结果未作全局最优性声明。
+目标值为 564665021/2000000000。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0522 real "field_case_20261207" --strict --solution "optimization_problem_sets/08_finance_business/Dynamic-Pricing-Without-Knowing-Demand_OR(UTD-24)_2009/solutions/real/field_case_20261207/reference_solution.json"
 ```
 
-输入文件 SHA-256 为 `3c5b245544b45f8ef5a08d6af31ff43061bacd75d9e291acb793f71addc672d9`。
+输入文件 SHA-256 为 `8634a186a17606cbf6bb100065c400380d50cd89535947a6838fe504ce8f7a48`。

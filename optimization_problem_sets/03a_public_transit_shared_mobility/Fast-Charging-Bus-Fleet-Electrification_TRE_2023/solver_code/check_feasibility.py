@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '94dcc4330bd729cb862718ddc95bc48bb03563e02462bd4f9bd9bb52961b6bca', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '20695ec79907ca1dd4174ee040e5d680fe84ed77d3b6fb744cc2e54405bf0ad2', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', '1c744046114d9ecfd1018cf144648c34de7538c785d07b6b07bb908d542725a6', '41bb0e0f1b70770386351b8c82155a72df2dd59c34ce0cf4927c6508e7ce3841'),
-    'real': ('P0159-Minsk-Kira-Electric-Headway', 'data_instances/real/P0159-Minsk-Kira-Electric-Headway/instance.json', '63d993aa658e512cc6cd5a97f1613a8bea1d17579462b79b500b29beabb66a09', None),
+    'real': ('P0159-Minsk-Kira-Electric-Headway', 'data_instances/real/P0159-Minsk-Kira-Electric-Headway/instance.json', 'e01d37c736ee012a9068240ae723cf7c41112651eb58cfee317c31800df7512b', None),
 }
 REGISTERED = ('1c744046114d9ecfd1018cf144648c34de7538c785d07b6b07bb908d542725a6', '41bb0e0f1b70770386351b8c82155a72df2dd59c34ce0cf4927c6508e7ce3841')
 ROUTE = 'replay'

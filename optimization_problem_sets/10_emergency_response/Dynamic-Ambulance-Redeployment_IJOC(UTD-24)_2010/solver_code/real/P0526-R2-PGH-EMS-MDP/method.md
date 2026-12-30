@@ -4,15 +4,17 @@
 
 ## 求解方法
 
-沿需求过程按策略表分配可用救护车并更新车辆所处位置。对驻点或调度决策作局部替换，重新计算响应成本并检查覆盖。
+按原始事件时钟与车队状态模拟调度，在多组随机种子上局部修改驻点选择。以登记种子的初态样本均值作为参考值。 在独立的输出目录运行 refine_real.py，以已发布的方案为起点继续搜索。可用 SEARCH_SEED 指定随机种子。
 
 ## 结果
 
-参考值为 7.575735137301948。该结果未作全局最优性声明。
+目标值为 6.870996799907586。
+
+答案文件为 `reference_solution.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
 python tools/evaluate_solution.py P0526 real "P0526-R2-PGH-EMS-MDP" --strict --solution "optimization_problem_sets/10_emergency_response/Dynamic-Ambulance-Redeployment_IJOC(UTD-24)_2010/solutions/real/P0526-R2-PGH-EMS-MDP/reference_solution.json"

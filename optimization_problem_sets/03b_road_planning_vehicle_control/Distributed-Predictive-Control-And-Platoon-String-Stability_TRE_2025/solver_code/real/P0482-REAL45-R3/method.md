@@ -1,6 +1,6 @@
 # P0482　联网车队的分布式管束预测控制
 
-实例 `P0482-REAL45-R3`　|　参考解
+实例 `P0482-REAL45-R3`　|　逐项上下界
 
 ## 求解方法
 
@@ -8,14 +8,16 @@
 
 ## 结果
 
-参考值为 13533.686095628658。该结果未作全局最优性声明。
+共 42 项，每项的结果顺序与实例输入一致。
+
+答案文件为 `bounds.json`。
 
 ## 核验
 
-在仓库根目录运行以下命令检查所附方案。可行性检查和全局最优性证明分别判断。
+在仓库根目录运行以下命令。
 
 ```sh
-python tools/evaluate_solution.py P0482 real "P0482-REAL45-R3" --strict --solution "optimization_problem_sets/03b_road_planning_vehicle_control/Distributed-Predictive-Control-And-Platoon-String-Stability_TRE_2025/solutions/real/P0482-REAL45-R3/reference_solution.json"
+python tools/evaluate_solution.py P0482 real "P0482-REAL45-R3" --strict --solution "optimization_problem_sets/03b_road_planning_vehicle_control/Distributed-Predictive-Control-And-Platoon-String-Stability_TRE_2025/solutions/real/P0482-REAL45-R3/bounds.json"
 ```
 
-输入文件 SHA-256 为 `6256ec68842e5f9dc002ef838b2ad395057ef6245d62f95be621f62aab8525a5`。
+输入文件 SHA-256 为 `e693a74eb879696adc6fade0d4a3ea8c844320a66194a9ab12ac3ea6bef93ead`。

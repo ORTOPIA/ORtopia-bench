@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', 'e25d8365bd791839804a9b2fc89fe7a1f2c33db695c05c64d809a4950aaed1de', None),
     'medium': ('I004', 'data_instances/medium/I004/instance.json', '2d340a315426494f4be071011150b84377cdcf493b46e59acdaddf0f56cbf2ea', None),
     'large': ('I008', 'data_instances/large/I008/instance.json', '59d815f8fb25c09bca9e31f93a9f798da6ba58cb8b1df0d2fbff28ee78782566', None),
-    'real': ('P0535-FRN783-COUPLED-STORE-CALENDAR-v2', 'data_instances/real/P0535-FRN783-COUPLED-STORE-CALENDAR-v2/instance.json', '40eb05a24d6a5c51f1931f5f27a473ee2620acd3ac655327161b74d7372abdd2', None),
+    'real': ('P0535-FRN783-COUPLED-STORE-CALENDAR-v2', 'data_instances/real/P0535-FRN783-COUPLED-STORE-CALENDAR-v2/instance.json', '4d3f0a60989cca7237ad498d74a2d37ed55ca6e6bd30b101b293e9362fc6099a', None),
 }
 REGISTERED = ('59d815f8fb25c09bca9e31f93a9f798da6ba58cb8b1df0d2fbff28ee78782566', None)
 ROUTE = 'native'

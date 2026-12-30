@@ -8,7 +8,7 @@ CASES = {
     'small': ('I001', 'data_instances/small/I001/instance.json', '10a85344400a608b9c0a9b1294606075029d7b7f57a91abd33b2de79c64ece4f', None),
     'medium': ('I001', 'data_instances/medium/I001/instance.json', '2e02399ba142d628b838f4657a96047692bb5fe8dc53a3b0dd672e047d973c9b', None),
     'large': ('H001', 'data_instances/large/H001/instance.json', 'f88735e46b32cc0187eafaf574beb92f4e732e71067ff6345a752fab2cf0b793', 'cd389ec5b5920634ca9540198f5f015fe289f53a1906152b67fe3b14f1d2e823'),
-    'real': ('iowa_spirits_competition', 'data_instances/real/iowa_spirits_competition/instance.json', 'b89858a7b2fe9791e1e04fb468d649681fe0726906afd7f2b869f0e040c178fe', None),
+    'real': ('iowa_spirits_competition', 'data_instances/real/iowa_spirits_competition/instance.json', '087719432c17295216a47933c755c62f742f3fa81e8ec478fa561e745589df51', None),
 }
 REGISTERED = ('f88735e46b32cc0187eafaf574beb92f4e732e71067ff6345a752fab2cf0b793', 'cd389ec5b5920634ca9540198f5f015fe289f53a1906152b67fe3b14f1d2e823')
 ROUTE = 'replay'

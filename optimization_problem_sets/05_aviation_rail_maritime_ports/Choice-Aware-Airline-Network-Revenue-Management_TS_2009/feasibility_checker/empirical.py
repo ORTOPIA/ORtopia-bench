@@ -1,117 +1,124 @@
-"""Feasibility checks for the registered empirical instance."""
-import json
-import math
-
-
-def check(pid, instance, solution, scratch):
-    import os
-    os.environ.setdefault("ORTOPIA_EMPIRICAL_DIR", str(instance.parent))
-    packet = json.loads(solution.read_bytes())
-    if not isinstance(packet, dict):
-        return {"passed": False, "category": "format_error", "reason": "Expected a JSON object"}
-    if packet.get("instance_id", 'bts_alaska_banks_20261208') != 'bts_alaska_banks_20261208':
-        return {"passed": False, "category": "input_mismatch", "reason": "Wrong empirical instance"}
-    decisions = packet.get("decisions")
-    if not isinstance(decisions, (list, dict)) or not decisions:
-        return {"passed": False, "category": "format_error", "reason": "Supply a nonempty decisions object or list"}
-    if not __debug__:
-        return {"passed": None, "category": "check_error", "reason": "Run Python without -O"}
-    model = json.loads(instance.read_bytes())
-    try:
-        value = evaluate(model, decisions)
-        score = float(value)
-        if not math.isfinite(score):
-            raise ValueError("Nonfinite objective")
-    except (FileNotFoundError) as exc:
-        return {"passed": None, "category": "missing_artifact", "reason": str(exc)[:300]}
-    except (AssertionError, ValueError, TypeError, KeyError, IndexError, ArithmeticError, AttributeError) as exc:
-        return {"passed": False, "category": "invalid_candidate", "reason": str(exc)[:300] or "A mathematical constraint failed"}
-    return {"passed": True, "category": "verified", "scope": "empirical primal constraints",
-            "optimality_checked": False, "value": score}
-
-
-import csv,hashlib,os
+"""Original-domain verifier. This file is self-contained for the registered instance."""
 from pathlib import Path
+import json,math,hashlib
+from decimal import Decimal
 from fractions import Fraction as F
-from bisect import bisect_right
+def require(c, reason):
+    if not c:raise ValueError(reason)
+def real(v):
+    require(type(v) in (int,float,Decimal,str,F),'expected a finite decimal or rational')
+    return F(str(v))
+def binary(v):
+    require(type(v) is int and v in (0,1),'binary domain')
+    return v
+def check(pid,instance,solution,scratch):
+    if not __debug__:return {'passed':None,'category':'check_error','reason':'Python assertions disabled'}
+    try:
+        instance=Path(instance);solution=Path(solution)
+        require(pid=='P0450','wrong model')
+        data=instance.read_bytes()
+        require(hashlib.sha256(data).hexdigest()=='61f70010fc70ca9add299c301718b54c5fcfa49157f702fca9f42a1b6b2edc30','registered instance digest')
+        obj=json.loads(data,parse_float=Decimal)
+        pkt=json.loads(solution.read_bytes(),parse_float=Decimal)
+        require(pkt.get('problem_id',pid)==pid and pkt.get('instance_id','bts_alaska_banks_20261208')=='bts_alaska_banks_20261208','instance binding')
+        if 'instance_sha256' in pkt:require(pkt['instance_sha256']=='61f70010fc70ca9add299c301718b54c5fcfa49157f702fca9f42a1b6b2edc30','wrong candidate input')
+        value,detail=evaluate(obj,pkt['decisions'],instance.parent,solution.parent)
+        cost=float(value)
+        require(math.isfinite(cost),'objective not finite')
+        return dict(passed=True,category='verified',value=cost,score_text=str(value),details=detail,optimality_checked=False)
+    except FileNotFoundError as e:return dict(passed=None,category='missing_artifact',reason=str(e)[:240])
+    except (AssertionError,ValueError,TypeError,KeyError,IndexError,ArithmeticError,AttributeError,OverflowError,StopIteration) as e:
+        return dict(passed=False,category='invalid_candidate',reason=str(e)[:300] or 'constraint violation')
+
 from collections import Counter,defaultdict
-
-def value(row):
-    assert isinstance(row,list) and len(row)==2 and all(type(x) is int for x in row) and row[1]>0
-    return F(*row)
-
-def evaluate(a,s):
-    cap={x["id"]:x["capacity"] for x in a["legs"]};paths=a["paths"];T=a["periods"]
-    assert len(cap)==len(a["legs"])
-    prices=s["leg_prices_cents"];quotas=s["allocated_expected_requests"]
-    assert set(prices)==set(cap) and set(quotas)==set(paths) and all(type(v) is int and v>=0 for v in prices.values())
-    byroute=defaultdict(Counter);cells=Counter();families=set()
-    assert s["periods"]==T
-    actual={k:(g["route"],g["legs"])for k,g in paths.items()}
-    quarter=a["quarter_departures"]
-    filename=Path(os.environ.get('ORTOPIA_EMPIRICAL_DIR','.' ))/'fares.csv'
-    if not filename.is_file() or hashlib.sha256(filename.read_bytes()).hexdigest()!='068889cc445a34ad5a0d76cfd838d57305cffe36a1f1e4cf65912189355de472':
-        raise FileNotFoundError("Supply the registered fare table with --empirical-dir")
-    with filename.open(encoding="utf-8-sig")as fh:
-        for row in csv.DictReader(fh):
-            r=row["airport_path"];price=int(row["market_fare_cents"]);c=row["coupon_classes"]
-            assert (r,price,c) not in families
-            families.add((r,price,c));cells[r]+=1;byroute[r][price]+=int(row["survey_passengers"])
-    assert cells==a["price_class_cells"]
-    # Accumulated weight and revenue above any cutoff, without sharing solver code.
+from bisect import bisect_right
+import csv
+def number(v):
+    if type(v)is list:
+        require(len(v)==2 and all(type(q)is int for q in v) and v[1]>0,'rational encoding')
+        return F(*v)
+    return real(v)
+def evaluate(a,s,images,folder):
+    T=a['periods'];cap={l['id']:l['capacity'] for l in a['legs']}
+    require(len(cap)==len(a['legs']) and min(cap.values())>=1 and T==s.get('periods',T),'dimension')
+    f=images/'fares.csv'
+    if hashlib.sha256(f.read_bytes()).hexdigest()!='068889cc445a34ad5a0d76cfd838d57305cffe36a1f1e4cf65912189355de472':raise FileNotFoundError('registered fares required')
+    hist=defaultdict(Counter);cells=Counter()
+    with f.open(encoding='utf-8-sig') as fp:
+        for row in csv.DictReader(fp):
+            r=row['airport_path'];hist[r][int(row['market_fare_cents'])]+=int(row['survey_passengers']);cells[r]+=1
+    require(cells==a['price_class_cells'],'route classes')
     prefix={}
-    for route,ct in byroute.items():
+    for r,ct in hist.items():
         levels=sorted(ct);ws=[0];rs=[0]
-        for f in levels:
-            ws.append(ws[-1]+ct[f]);rs.append(rs[-1]+ct[f]*f)
-        prefix[route]=(levels,ws,rs)
-    lower=F(0);premium=F(0);expected=F(0);unconstrained=F(0);used=Counter();load=Counter()
-    gross={};children=defaultdict(list);parent={};single={};numprod=0
-    for g,(route,edges) in actual.items():
-        legs=":".join(route.split(":")[:2]);weights=F(10,quarter[legs])*(value(a["request_weights"][g]) if "request_weights" in a else 1)
-        pp,ww,rr=prefix[route];mass=ww[-1]*weights
-        full=rr[-1]*weights;gross[g]=full
-        q=value(quotas[g]);assert 0<=q<=mass
-        # Quota fills the upper tail. Integrate receipts of the complementary lower tail.
-        rejected=ww[-1]-q/weights
-        n=bisect_right(ww,rejected)-1
-        bottom=rr[n]+((rejected-ww[n])*pp[n] if n<len(pp) else 0)
-        lower+=(rr[-1]-bottom)*weights
-        toll=sum(prices[k] for k in edges)
-        z=bisect_right(pp,toll)
-        premium+=weights*(rr[-1]-rr[z]-toll*(ww[-1]-ww[z]))
-        expected+=mass;unconstrained+=full
-        for k in edges:used[k]+=q;load[k]+=mass
-        numprod+=cells[route]
-        if len(edges)==1:single[edges[0]]=g
+        for fare in levels:
+            ws.append(ws[-1]+ct[fare]);rs.append(rs[-1]+ct[fare]*fare)
+        prefix[r]=levels,ws,rs
+    paths=a['paths'];weights={}
+    single={};children=defaultdict(list);parent={};expected=0;numprod=0
+    for g,rec in paths.items():
+        edges=rec['legs'];r=rec['route'];base=':'.join(r.split(':')[:2])
+        weights[g]=F(10,a['quarter_departures'][base])*number(a['request_weights'][g])/T
+        require(weights[g]>=0 and set(edges)<=set(cap),'path input')
+        expected+=weights[g]*prefix[r][1][-1]
+        numprod+=cells[r]
+        if len(edges)==1:
+            require(edges[0] not in single,'single leg')
+            single[edges[0]]=g
         else:
-            i,j=edges;assert i not in parent
+            i,j=edges
+            require(i not in parent and i!=j,'feeder topology')
             parent[i]=j;children[j].append((i,g))
-    assert set(single)==set(cap) and not set(children).intersection(parent)
-    assert math.ceil(2*expected)==T and expected/T==value(a["arrival_probability"]) and expected==value(a["expected_requests"])
-    assert all(F(cap[k])-(T-1)*used[k]/T>=1 for k in cap)
-    assert all(used[k]>=0 for k in cap)
-    upper=sum(prices[k]*cap[k] for k in cap)+premium
-    assert premium/T==value(s["theta_per_remaining_period_cents"])
-    # At the last epoch, an available positive price leg minimizes the potential cost at x_i=1.
-    # Enumerating center availability and optimizing each leaf independently gives the exact worst row.
-    costscale={k:T*p for k,p in prices.items()}
-    worst=F(0);rows=1;state_count=1;swappable=0;maxleaf=0
-    for k in cap:state_count*=cap[k]+1
-    for center in sorted(set(cap)-set(parent)):
-        ls=children[center];maxleaf=max(maxleaf,len(ls))
-        nogain=F(0);yesgain=gross[single[center]]-costscale[center]
-        center_n=cells[actual[single[center]][0]]
-        no_states=1;yes_states=cap[center]*(1<<center_n)
-        for leaf,g in ls:
-            leaf_g=gross[single[leaf]]-costscale[leaf]
-            nogain+=max(F(0),leaf_g)
-            yesgain+=max(F(0),leaf_g+gross[g])
-            ln=cells[actual[single[leaf]][0]];cn=cells[actual[g][0]]
-            no_states*=1+cap[leaf]*(1<<ln)
-            yes_states*=1+cap[leaf]*(1<<(ln+cn))
-        worst+=max(nogain,yesgain)
-        rows*=no_states+yes_states
-        if ls:swappable+=1
-    assert worst<=premium and lower<=upper
-    return upper
+    require(set(single)==set(cap) and not set(parent).intersection(children),'disjoint star topology')
+    require(expected==number(a['arrival_probability']) and T*expected==number(a['expected_requests']) and 0<=expected<=1,'arrival calibration')
+    centers=set(cap)-set(parent)
+    def separate(cur,nxt):
+        # A declined request is lost, so the mass of each offered class is
+        # fixed. Conditional on seat availability, offer all positive margins.
+        gain={}
+        for g,rec in paths.items():
+            z=sum(nxt[i] for i in rec['legs'])
+            levels,w,r=prefix[rec['route']]
+            j=bisect_right(levels,z)
+            gain[g]=weights[g]*(r[-1]-r[j]-z*(w[-1]-w[j]))
+        def local(i):
+            # x_i=0 if unavailable; otherwise maximize over [1,c_i].
+            p=nxt[i]-cur[i]
+            return gain[single[i]]+max(p,p*cap[i])
+        worst=0
+        for c in centers:
+            no=0;yes=local(c)
+            for leaf,g in children[c]:
+                leaf_gain=local(leaf)
+                no+=max(0,leaf_gain)
+                yes+=max(0,leaf_gain+gain[g])
+            worst+=max(no,yes)
+        return worst
+    if 'runs' in s:
+        require(set(s)<={'periods','runs'},'terminal state is fixed; do not mix encodings')
+        runs=s['runs']
+    else:
+        # Earlier primal shorthand with an optional separate dual witness.
+        require(set(s)<={'periods','leg_prices_cents','theta_per_remaining_period_cents','allocated_expected_requests'},'legacy format')
+        require(set(s['leg_prices_cents'])==set(cap),'legacy dimensions')
+        runs=[dict(length=T,V=s['leg_prices_cents'],delta=s['theta_per_remaining_period_cents'])]
+    cur=dict.fromkeys(cap,0);theta=0;first=None;end=0;last_delta=None;checked=0;minimum=None
+    def ensure(margin,period):
+        nonlocal checked,minimum
+        require(margin>=0,'violated D1 (7), period '+str(period))
+        checked+=1
+        if minimum is None or margin<minimum:minimum=margin
+    for run in runs:
+        require(set(run)=={'length','V','delta'} and type(run['length'])is int and run['length']>=1,'positive run')
+        require(set(run['V'])<=set(cap),'flight ID')
+        nxt=cur.copy()
+        nxt.update({k:number(v) for k,v in run['V'].items()})
+        inc=number(run['delta'])
+        if first is None:first=nxt
+        else:ensure(last_delta-separate(cur,nxt),end)
+        if run['length']>=2:ensure(inc-separate(nxt,nxt),end+1)
+        cur=nxt;last_delta=inc;end+=run['length'];theta+=inc*run['length']
+    require(end==T,'period coverage')
+    ensure(last_delta-separate(cur,dict.fromkeys(cap,0)),T)
+    value=theta+sum(first[k]*c for k,c in cap.items())
+    return value,dict(legs=len(cap),products=numprod,paths=len(paths),periods=T,distinct_transition_tests=checked,decision_coefficients=(1+len(cap))*T,min_slack=str(minimum),dual_checked=False)

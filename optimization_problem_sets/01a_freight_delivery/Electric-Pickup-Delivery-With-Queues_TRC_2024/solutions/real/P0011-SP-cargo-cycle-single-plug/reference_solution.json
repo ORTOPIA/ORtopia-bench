@@ -1,0 +1,1 @@
+{"problem_id":"P0011","instance_id":"P0011-SP-cargo-cycle-single-plug","instance_sha256":"f47d7eeeba7e9708f4805389a71c389572dea24793a10230a94e9b39740191d8","decisions":{"vehicles":[{"path":[0,1,2,20,5,4,3,11,12,10,14,13,19]},{"path":[0,9,20,6,7,15,18,8,17,16,19]}]},"benchmark":{"sense":"min","type":"reference","value":213433.0}}
