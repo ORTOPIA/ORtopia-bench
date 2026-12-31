@@ -77,6 +77,13 @@ def _contract(pid, modules):
         if prev and prev["type"] == field["type"] and prev["owner"] == field["owner"]:
             field["meaning"] = prev["meaning"]
             field["aliases"] = prev["aliases"]
+    # A shared field type does not imply identical uses. With buyMax present
+    # gridLimit no longer bounds grid purchases in this contract.
+    if pid == "P0173" and "WholeReference.Input.buyMax" in public["fields"]:
+        field = public["fields"]["WholeReference.Input.gridLimit"]
+        title = "Limit on leaf active and reactive power flows"
+        field["aliases"] = [title, *(w for w in field["aliases"] if w != field["meaning"])]
+        field["meaning"] = title
     # Qualify new or ambiguous labels without introducing mathematical assumptions.
     words = json.loads((late._BASE / "r20_field_labels.en.json").read_bytes())
     names = public["fields"]
@@ -103,7 +110,8 @@ def legacy_aliases(pid, fields, names):
     words = json.loads((late._BASE / "r20_field_labels.json").read_bytes())
     original = terms.meanings.catalogue()[pid]
     return {
-        key: [names[key]] if field["meaning"] == original.get(key)
+        key: [names[key]] if (field["meaning"] == original.get(key) or
+                              (key in names and terms.meanings.replay_label(pid, key, field["meaning"])))
         else [f"{words[field['name']]}（{key}）"]
         for key, field in fields.items()
     }
@@ -179,6 +187,40 @@ def _has_aliases(source, contract_source):
     )
 
 
+def _bounded_graph_search(model, compiler, work, opts, receipt):
+    """Try the shared audited solver on the current R20 modules only."""
+    if ("structured_source" in model or receipt.get("example_based")
+            or proof_limits.expired() or not (work / "Submission.olean").is_file()):
+        return False
+    from whole import solver_search
+    reference = (work / "WholeReference.lean").read_text(encoding="utf-8")
+    prefix = "import PlanGraph\nimport GraphTransfer\nimport Pilot\nimport Submission\n" + opts
+    counts = dict(attempted=0, completed=0, constructible_inputs=0, admitted_inputs=0)
+    verdict, problem = solver_search.search_fixed(
+        kernel._proof_result, compiler, work, prefix, reference, model, 32, counts)
+    receipt["r20_solver_search"] = counts
+    if problem:
+        receipt.update(stage="certificate-audit-error", whole="not-graded", reason=problem)
+        return True
+    if verdict not in ("equivalent", "different"):
+        return False
+    hits = [v for v in counts.get("solver_search", {}).values()
+            if v.get("status") == verdict and v.get("source_sha256") and not v.get("issue")]
+    if not hits:
+        receipt.update(stage="certificate-audit-error", whole="not-graded",
+                       reason="Missing audited R20 solver source")
+        return True
+    receipt.update(
+        whole=verdict, stage="lean",
+        business_status="equivalent" if verdict == "equivalent" else "counterexample-needs-review",
+        certificate=("universal-whole-equivalence" if verdict == "equivalent"
+                     else "refutation-of-whole-equivalence"),
+        effective_check={"fixed": dict(criterion="PlanGraph.Equivalent",
+                                        status=verdict, scope="r20-reference-only",
+                                        source_sha256=hits[-1]["source_sha256"])})
+    return True
+
+
 def _verify(pid, refs, model, lean, work, receipt):
     compiler, opts, source = _build(pid, refs, model, lean, work)
     receipt["compiled_submission_sha256"] = late._hash(source.encode())
@@ -187,6 +229,24 @@ def _verify(pid, refs, model, lean, work, receipt):
         reference_sha256=late._hash((work / "WholeReference.lean").read_bytes()),
     )
     from . import live, r20_evidence, revised32, supplement
+    if not receipt.get("example_based") and "structured_source" not in model:
+        from whole import pair_proofs
+        scoped = pair_proofs.scoped_graph(work, compiler)
+        if scoped and all(scoped[k] == v for k, v in receipt["lean_binding"].items()):
+            receipt["scoped_graph"] = scoped
+        # Separation uses the very same all-input goal, negated. Keep
+        # narrower scoped theorems as separate evidence on the receipt.
+        found = pair_proofs.attempt(pid, work, compiler)
+        if (found and found.get("proof_route") in
+                ("live-pair-equivalence", "live-pair-separation", "live-pair-alignment")
+                and all(found["strict_check"].get(k) == v for k, v in receipt["lean_binding"].items())):
+            if found["proof_route"] == "live-pair-equivalence":
+                found["effective_check"]["fixed"]["scope"] = "r20-reference-only"
+            for key in ("whole", "business_status", "effective_check", "certificate",
+                        "proof_route", "strict_check", "stage"):
+                if key in found:
+                    receipt[key] = found[key]
+            return
     if not receipt.get("example_based"):
         found = supplement.early(pid, work, compiler, "Submission", "r20")
         if found:
@@ -299,6 +359,8 @@ def _verify(pid, refs, model, lean, work, receipt):
         pid, work, compiler, contract, model, "fixed", rule["fixed"], scope="r20"
     )
     receipt["extended_search"] = attempts
+    if verdict == "unknown" and _bounded_graph_search(model, compiler, work, opts, receipt):
+        return
     if verdict == "different":
         receipt.update(
             whole=verdict,

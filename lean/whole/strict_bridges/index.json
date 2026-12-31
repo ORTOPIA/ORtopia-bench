@@ -1,0 +1,384 @@
+{
+  "P0019": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "fecbbc09d16ce95b33d7bf4beb5de17e66219a670e4025fa174b89a22a075c64",
+    "original_sha256": "5529d3dd0ea3c128fb0e1964445f6e202a5c8f3ef8a317a8428f992146681b6b",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "46df851c7b735b4f3d966ba9c0560670866244ce22d1efb0b3728d43d177a1b3"
+    },
+    "source_sha256": "6d4241cdce7aafaabae8c787178509201b7087b95af69dbcefd41cbd5f3599f8"
+  },
+  "P0034": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "a5258f7e8643d451bf887d1aee45dede4de8b3d5c97a60e8ed6824efff397e72",
+    "original_sha256": "28527408615d858fb4a76c0bb2d41a9ad32f100daaec8f2cbc933273b8e3bf83",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "9c55a81a7f15bea7007734a82749374e195a894e77d8082c8ea679fc43fb8c2d"
+    },
+    "source_sha256": "6c21bdb81175806fbb94dfcf10671a859bd0729563baa43f57c4d0a83be71c01"
+  },
+  "P0072": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "eeba0a935faa8b48442b7da9a42cb7b4823e8e134b850036944350d947a1b7af",
+    "original_sha256": "bbf09404203fe774aae3dcecc6682d7355b1f3d5c6cbca6b4469857a5d8e1d8e",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "c84046addd0384382de10060117fbb7488dbe5bd82a61d96683a820c5fccf9e8"
+    },
+    "source_sha256": "509648188b2db6da987ecbf7b42f1b25af0e85462a7a8a5941c6e61fb62cc833"
+  },
+  "P0092": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "942b1fe86e40dec869f5b806dffdfd35ca813c4a8f3b68cfe4c610e0d2dbfd5b",
+    "original_sha256": "068e6b53f66e1594dd568f733b063d13c80a27fbc532d23eccd3faa89ebca334",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "52d5dd9f55f7aed776a9e81f235e40e78fa14a97423f742569baa3d6fe605078"
+    },
+    "source_sha256": "5c546395e04d6c579e7dd9b4a38efb40a00d8d678879209a3cd2ade237ab3e72"
+  },
+  "P0158": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "93e654de1141d1ad4a14b0fdefe5f86681d87c97dc1528e41877444da0ce7b6b",
+    "original_sha256": "dca10c7e42e54171d46623ca813b3c22c230ecd957a5b2a675c295191ac42acb",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "c33ba3953e0fb47abd617df9e843ede0ed083972d76ea18b3ed8931ddb22af3b"
+    },
+    "source_sha256": "f0793e06a35a11550675def5183223f8211c9a044b0c090e8043ae482d100690"
+  },
+  "P0160": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "180bfad4dd54333905cb350318ca29a65bd925e75b649b58265be20f835ea84d",
+    "original_sha256": "2c07deeae7d66a69a9cc64a13cb0b12007563b0415d353bac90a9c953b0d068d",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "c3147e23466f35c64335da600c0d48d581494657d0b8e51af53cba33970b8e26"
+    },
+    "source_sha256": "47b85a6753e895f31db1e3459bb189ce3cb4cec7c3feec07de1a7395c8a99397"
+  },
+  "P0169": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "afda191743e877c293736c25e2b9bde1d6af71b34f07607b8d6aca93261a04fc",
+    "original_sha256": "6095da94a20c585a1522f98da00f2bcc9d6d7a0d27f57a77c18573f0a38f51f3",
+    "compare_public": false,
+    "reference_modules": {
+      "WholeReference.lean": "997e0c90549423f7ecff6bea47d0336ec092a6786d76da56dc17f7f043b81c17"
+    },
+    "source_sha256": "703bb0e3b50dc0f3009a48d2457f10f99bb65c4578bc328f74574aebbbd48564"
+  },
+  "P0278": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "1b0a8432b66d3449ae5124b0b476a29f3d8a8ef9849e5e7bc0d071dd3facb0c6",
+    "original_sha256": "283091bacbddda29d341c76f4563a3bb9ce5f6021c600a1c69fc91ecab9c6dee",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "dbf54e0bf65af842c68f162e73f8c3140912775b433f0201c447cb777acde66b"
+    },
+    "source_sha256": "cb32900e0c393bf32dde93659d84de326533896fdd999ba6b7e7333a15eb626c"
+  },
+  "P0348": {
+    "version": "whole-model-1",
+    "submission_sha256": "582a7b5aac11b0eb1b10b9b7d5d7a268ceab60429b5c3b1d25803431af9d276d",
+    "original_sha256": "bcd323604fa218b48ca8fc135862ac310569e6e7d1d37ddad08bdae704bce04a",
+    "reference_modules": {
+      "WholeReference.lean": "bed4b501d6ec2c0995e4cb05571069069469da6c3c1d6415b7278171c036566f"
+    },
+    "source_sha256": "4c050a34e3ea63140bb5480b35435e1ce77a9dc451a72db1b534cf877e6cfa2b",
+    "input_contract_sha256": "8d9b5d239cfb1708b955febd56dbaf3fea4c83d1fc1bb7c9e5b7c8e8021a6e89",
+    "formula_ids": [
+      "chargingHorizon",
+      "overlapDomain",
+      "overlapEndBound",
+      "tariffBoundaries",
+      "arcDomain"
+    ],
+    "modules": {
+      "Manuscript": "7ed81f585cee93b7ca8c0b4ffb092c6359035cff1e901dede09ceee6d2262537"
+    }
+  },
+  "P0364": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "82fed519e184fe9c0bb168eb5293cc50b6f2f1c778b3270faa9c4a29198374a0",
+    "original_sha256": "8079db68e28183d2fc680b457cd3dbf75ca443129f68bcc2173ceb7ffecd60c5",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "0dc5810cbb771702db4f63fb184b856fbba65dd57212b6959e8e4073dcee4bb8"
+    },
+    "source_sha256": "1dc4a46b0c652628369ad6c64c91d97a37062be29334ca7097938fd552e9d37f"
+  },
+  "P0461": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "e51e6db0f0c83d08c1b8feb119b92bb5266d9d255d79a08392470a59b76a0f1f",
+    "original_sha256": "55093b2d9cc6ac5979eea77272ca7d3d55a6544e5567f468c368858a98a7ba51",
+    "compare_public": false,
+    "reference_modules": {
+      "SelectedModel.lean": "2ba82403a66f80f194cc776859d6a2290ce0a3ad87e78cad6c5a27f8a6d4dd10",
+      "WholeReference.lean": "c99dfb0662229c7260f0f9c9e2127925faa25820c05577b616ce413477a7bdc8"
+    },
+    "source_sha256": "d1ab9ddae3768dc324ee4ceb4ee619a6cd94af681251b635d245aa968f9f1280"
+  },
+  "P0465": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "e5e6b81ca7e5aedae5562296197e5ab44a7ebe23e6714ed69c00be744e34ab1e",
+    "original_sha256": "57da4279dd248700b155e9949f9a014fa04f1b12bedb76ec028f999c0ba6b81d",
+    "compare_public": false,
+    "reference_modules": {
+      "SelectedModel.lean": "67db5c78f9e4f5646d7c324f231e906cc179d94e1dc9e3fdcdfda5c7a28a5938",
+      "WholeReference.lean": "44e2bb47b25c4a595e61bce790fbf50f4521ec172f1c87004cc03d10aaf2d0d7"
+    },
+    "source_sha256": "18b74345e17ced08c11d108651dccefa1c97d6b867fb32509b1b9d1091a8b4c8"
+  },
+  "P0468": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "e4b48bb79fcaa63c2ead8fc51cd50499f1058492a5f646595792937894133b9b",
+    "original_sha256": "05186a7de4841249f08866842ee29df0c3fb3206b47e545f742a6b1670d5c1cd",
+    "compare_public": false,
+    "reference_modules": {
+      "SelectedModel.lean": "93a820a51b1fcc9409f6c78dfdc2ef4e9fda177a628b4de58b72d8c84d41ab37",
+      "WholeReference.lean": "5db180101ed31a4ad0229c923bdd3aa5c97b5c330f4285eb031db666da6be71f"
+    },
+    "source_sha256": "244aea7ebf0b8046606b8f0c31a75e49aea85725aaad8444f855ada2ba7878e7",
+    "formula_ids": [
+      "network_sizes",
+      "edges",
+      "compatibility",
+      "arrival_rates",
+      "service_rates",
+      "hall_stability",
+      "aggregate_stability",
+      "margin_base",
+      "margin_upper",
+      "C1",
+      "C1_phased",
+      "phased_rewards",
+      "routing_polytope",
+      "action_vertices",
+      "vertex_characterization",
+      "phase_data",
+      "phase_action_hold",
+      "phase_probabilities",
+      "phase_arrival_routing",
+      "phase_fcfs",
+      "phase_immediate_service",
+      "phase_no_switch",
+      "phased_conservation",
+      "C2",
+      "C3",
+      "feasible_phased_policies",
+      "policy_membership",
+      "static_action",
+      "static_arrival_load",
+      "static_queue",
+      "static_conservation",
+      "static_C2",
+      "static_server_limit",
+      "static_type_marks",
+      "static_zero_arrivals",
+      "static_C3",
+      "phased_nonempty",
+      "obj",
+      "edge_count",
+      "continuous_time",
+      "initial_phased",
+      "phase_thinning",
+      "phased_population",
+      "completion_expectation_bound",
+      "bernoulli_kl_finiteness"
+    ],
+    "modules": {
+      "Base": "3a896f7bdcdcfc0f0269e7acec09b03640c9d0dd3b8db99b0acd6a25b86b6dc7",
+      "Vertices": "b146b58cebf5b597eea9d667b3a35e0b4a6201ec2c08971979b8e3f361c3d5aa",
+      "Dual": "190ed9ff448cbe55097624ccaa186b917ddc3f208cc7d7a507e9a18685fe8e63",
+      "Admission": "29e610e1a0629da4bb7a31a87e5d9dae23470eb7731ecf0dbe1eb8cbd93149ee",
+      "Accepted": "b9ebdc3d64bef91d802c6a0920d9947502558f3b149a4fb19b33b4b5d1a9da7a",
+      "QueueLaw": "ad16518aee0c6274a1f55f144b8d95f7fbb66ce07cc2ab52fbfe13c182ea72f0",
+      "Tail": "df3aa32287768ed23e25ecbf23cada91b198a34c762ae3b053f8503daba5f7c4",
+      "ClockMix": "aeea9bb80b763d6ffd5ad847a38ea9760ba40b96e42ae2ee95ba0e6899e60e2e",
+      "StaticSource": "6dd2b735c340dceaff6b5b6f3c88de5d710e0eec030aa1afa1d726523893f4cf",
+      "Manuscript": "41f6edfef188a3fdaf2568898b35b32aa7994a7b27b936db056cbea0cf4484c0"
+    }
+  },
+  "P0478": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "98fd56aa54c78ae64399daa45f9bfa087f7390350d2e4271087334af47e7a065",
+    "original_sha256": "bb451f41f8c8a4c655f03b0c3e6040992d1924fd4e1ddbf33f94fd73f0e1ae8b",
+    "compare_public": false,
+    "reference_modules": {
+      "SelectedModel.lean": "18e8c6c4da6f31d93a91d1240daefc28fcee096c75e5e32de57ebd24aef2fc5d",
+      "WholeReference.lean": "b2144395148c6a73b64bf7eb8c810d25be5290c39e9e43db6029a61fed9e5098"
+    },
+    "source_sha256": "18b09c644856b22b78afe1d3ba5361f8910a9cf4434b982a7050a3b7f20ce190",
+    "formula_ids": [
+      "tariff_intervals"
+    ],
+    "modules": {
+      "Manuscript": "5dd8ebd4f4cb8c1dc2420df78871b96ec825a6de5c2f25b21d738b216f5ed014"
+    }
+  },
+  "P0481": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "67d343d66d2721b060742094de430303b3f8beb4731751561311bc0bf37bc976",
+    "original_sha256": "f7367bf687774bc92974ca21dbea14f9443ed4e922dc3f482292315efa6c719b",
+    "compare_public": false,
+    "reference_modules": {
+      "WholeReference.lean": "d58e9815d6064533e9d021a59a8bc86c340482a8798934b98caeb9fae24ae4c7"
+    },
+    "source_sha256": "94cafeabbee6d7b1f75e25615a1fb6c5991efa97ebb70cff84c9db3c45b84eb3"
+  },
+  "P0492": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "39e0d63e988e21336d4cb9abe4ab1a80761eb78bed25ec5de8de489ce10486e0",
+    "original_sha256": "4e6367ef1f6600500f411432e291666229f66e20de73e827c1a3523d3046a4a5",
+    "compare_public": false,
+    "reference_modules": {
+      "WholeReference.lean": "8381494c1b3e3cea1328858c8f34562cf2c215194201c03ad86cc9d8919afa7d"
+    },
+    "source_sha256": "cd9d6d0e9820ce4fa3d9396b9896d92f2cdfde459e3f6137f246271688307c6f",
+    "formula_ids": [
+      "capacity_inputs",
+      "slot_set",
+      "initial_policy_input",
+      "policy_class",
+      "schedule_domains",
+      "exact_action_set",
+      "S1",
+      "S2",
+      "S3",
+      "S8",
+      "S8prime"
+    ],
+    "modules": {
+      "Manuscript": "871679bc619398c144a879117c1c136fddf3fd2df25175eedebcf3fc942b631c"
+    }
+  },
+  "P0494": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "835a4c27d041fce199912941dc69c1768a9ad02c6afac4383085e76ea77ab156",
+    "original_sha256": "92f84d3bf9135ad9d0fcbaa10c6f0ca73ab195aefd25a446ae50c7504aa0aa0f",
+    "compare_public": false,
+    "reference_modules": {
+      "WholeReference.lean": "ded99e9068104ab6a10ed64051ec18ca463a6b851ecfcab1aa5edf3dffabc24d"
+    },
+    "source_sha256": "2e4b9f7ddf6c30fe3dce9c9600733983dc4408268c84189917ace9d76361b7a9"
+  },
+  "P0495": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "132fe04b86d33df2b75d7f2a650c1c519ed1f99c82be38fd8369e9585af85fb9",
+    "original_sha256": "93c1ed6b7eff06b09319bc3f7dc306e366c9af7fa259b5108f7a363c9cd8dabb",
+    "compare_public": false,
+    "reference_modules": {
+      "SelectedModel.lean": "2d679e6397f593293a89ef7625f1ef4829482e996b18479ea15846bbf052d14c",
+      "WholeReference.lean": "9dab224de9c5f5e8c573b0b0c188a2aa5ceda0fed3b026fce034871d58bd12de"
+    },
+    "source_sha256": "80d9a4594be12c0f2909df833fb08c9e2a7f3871eb32f98adf0449f3c7a36841",
+    "formula_ids": [
+      "relinputs"
+    ],
+    "modules": {
+      "Manuscript": "6b360e05181e772c051dac023477162c58d90208fdc260fa16fb19863910c16c"
+    }
+  },
+  "P0498": {
+    "version": "whole-model-1",
+    "submission_sha256": "d088300b9dd38809016edf8bc8fe3cb4748d48547ef80fcd0ecd292a4e4d3ab5",
+    "original_sha256": "c3a6e6d2151d12fae09a10d43a927e1c018c65803377049c11d8434e91b58056",
+    "reference_modules": {
+      "WholeReference.lean": "914c399db3547bad66bf4b9579efd6fb20d5d1fe277a0d33237728fa42f61b4c",
+      "SelectedModel.lean": "f27081a3ecf0d7d0f05cf4b6e65eb74895e8dd04ea9cdb788ed8b8950fed7421"
+    },
+    "source_sha256": "1f0475bd0e86579c5800d9570b5e54cf9c867dccdfa3bd8b7169caa3dbdc36a2",
+    "input_contract_sha256": "8be3a2516d4bdd45381bb7ab162a815112d77cd8eb95d782135ef5d1e7446240",
+    "formula_ids": [
+      "M1_price",
+      "M5_feature",
+      "M5_score",
+      "M5_price",
+      "M5_general_tie",
+      "M5_special_tie",
+      "objective_expectation"
+    ],
+    "modules": {
+      "Manuscript": "23b0cc39f8489e01ff7b03de1cabf1136958bcaf2a1a1788d5a2ce71a8ff7e0c"
+    }
+  },
+  "P0503": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "f6ac090787467d642d5f073c707071c5e3f627b96f792a333cfb0fd334521b04",
+    "original_sha256": "63ebdddae815d73aaccdda3880a8f463e8cf05c99ca39b1585a504936e8b58a1",
+    "compare_public": false,
+    "reference_modules": {
+      "WholeReference.lean": "cbd8782e08d4d3a294bfa30336a3a9691eee7c386e4af01a46e40a80a52dfbb2"
+    },
+    "source_sha256": "38a336c86877a22c744a94d1357fb1ee772a2e12d77212c5be59533e87d4922e"
+  },
+  "P0510": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "3fb6d2a5ef7d6dc2d937c166aeec7b4aaa072f15dbec902116ef0a1aa7fd8692",
+    "original_sha256": "7f706f9bbc98bfc73e37b211640b0c27cd6613f71e4e82d6c98438ec96e1d910",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "34eadc4d24196d5c86ce117228b4ac1ae4e2a600b7f64c78d534226f4794a9c6"
+    },
+    "source_sha256": "aa3e23ebfded8cab026fe71cd6d457b2c36dc54922bce09205120a523cca3e3e"
+  },
+  "P0512": {
+    "version": "whole-model-1",
+    "submission_sha256": "e0340ae0440c72d1a4d5e0cdefb8d349499b5706548e23703a0e32b0fc0e735d",
+    "original_sha256": "2db2786e260e75dd4c10125191ba7aae9ae1e0a4e6486b5eecc2f0bf11406e5f",
+    "reference_modules": {
+      "WholeReference.lean": "2423c47ef46a64f080367b6279e351576c6e2e568de0bd1828152fcbf63cd5e5"
+    },
+    "source_sha256": "62766c78fc03ca56c06b39ca63e41442ca046d9a313f3d7fa45e532a06cbb6ff",
+    "input_contract_sha256": "6d2614ed7bf980e0cd7e116090b029f38611dcb8bae024926d86c542f4c3baea",
+    "formula_ids": [
+      "promise_ceiling",
+      "C10_initial_promise",
+      "C4_initial_decomposition",
+      "C2_lump_payments"
+    ],
+    "modules": {
+      "Manuscript": "2a5036f517f437a276d77a077b7e2260a7ffae06f89ca279f26d1f65799fc9d2"
+    }
+  },
+  "P0515": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "888d9bd0779e8e69136bebad91efa925734e1c8504bc3d87094a29c49071fcd2",
+    "original_sha256": "12420bb97255d1f8a3cc2d85defc94fbe45482c787f39f716b3072803335f1c0",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "931be5fff27fe23a9ced0eaf8f8224f19bc55a40e8b45cd3f49646e4e29e096a"
+    },
+    "source_sha256": "188977b1f1dc65adeb2edd326017e33d9124f4f23b9059dfa1834aea2c1ecc23"
+  },
+  "P0518": {
+    "version": "parameterized-math-1",
+    "submission_sha256": "520d2052e46cf9cd828946d01b5ca62bf2710a0a7ae3e841392242cc94325521",
+    "original_sha256": "0d2e3d8d50da7f2297692f3d4a4f55545081b5d8bbe21366ae0a93f30cd45e08",
+    "compare_public": true,
+    "reference_modules": {
+      "WholeReference.lean": "8b00f489270846837099ba98da7655c7c3af92f775ad662397e64c407c7c046f"
+    },
+    "source_sha256": "1fbe0010031c367205b9c04081a940d3af71d43c9e156b9ee46bfcc8d8c5da0f"
+  },
+  "P0537": {
+    "version": "whole-model-1",
+    "submission_sha256": "46950ab8658e882449884fe6d3e12a4a3a1fa4cf4d4a9817772852fd3240a7e0",
+    "original_sha256": "3d446b8d9c10b2b0022bd2a38ebc7c7f845bce400f8be2b3bfd3d1c3dc59382e",
+    "reference_modules": {
+      "WholeReference.lean": "fe4dfad4d96c40694ac5476eecb9410db93be398738256338b00123cf442aa60"
+    },
+    "source_sha256": "5bef9d3271270677df024878883498b694ce62da05a79476de6eea7545bb0756",
+    "input_contract_sha256": "6d2614ed7bf980e0cd7e116090b029f38611dcb8bae024926d86c542f4c3baea",
+    "formula_ids": [
+      "simple_regret",
+      "policy_cost",
+      "P"
+    ],
+    "modules": {
+      "Manuscript": "93c1c08ddf518d45b288017cf8b6e4563a0573f0ca3e6664b9a417fd64a4946a"
+    }
+  }
+}

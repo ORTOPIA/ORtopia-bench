@@ -62,21 +62,53 @@ def index():
         raise ValueError("altered proof registry")
     return json.loads(data)
 
-def bind(work, compiler, entry, interface, seconds):
+def bind(work, compiler, entry, interface, seconds, *, retries=None):
     kind = entry["kind"]
     module = {"pilot":"Candidate","formula":"Predicates"}.get(kind, "Submission")
     ref = {"pilot":"Reference","variant":"AllocationVariants"}.get(kind, "WholeReference")
     data = (ROOT / entry["file"]).read_bytes()
     if digest(data) != entry["sha256"]:
         raise ValueError("altered proof")
-    body, claims = gate(data.decode("utf8"), kind)
+    original = data.decode("utf8")
+    body, claims = gate(original, kind)
     names = [prefix + n for n in claims for prefix in ("ortopiaRoundTwo", "ortopiaAllFeasible")]
     if not isinstance(compiler, basis.rows.LeanWithImports):
         compiler = basis.with_mathlib(compiler)
-    with proof_limits.attempt_window(seconds):
-        log = basis.rows.run_lean(compiler, work, ["-Dlinter.unusedVariables=false", "-DmaxRecDepth=4500", "--stdin"], body)
+    def checked(source):
+        log = basis.rows.run_lean(compiler, work, ["-Dlinter.unusedVariables=false", "-DmaxRecDepth=4500", "--stdin"], source)
         audit(log, claims)
         basis.rows.audit(log, names)
+        return log
+
+    with proof_limits.attempt_window(seconds):
+        try:
+            log = checked(body)
+        except ValueError as exc:
+            if kind != "whole" or retries is None or "error:" not in str(exc):
+                raise
+            from .continuation_retry import alternatives
+            submission = (work / "Submission.lean").read_text(encoding="utf8")
+            for method, source in alternatives(original, submission, str(exc)):
+                if proof_limits.expired() or proof_limits.timeout_seconds() < 10:
+                    raise
+                item = dict(method=method, original_error=str(exc)[:900],
+                            original_gate_sha256=digest(body.encode()))
+                retries.append(item)
+                try:
+                    candidate, target = gate(source, kind)
+                    if target != claims:
+                        raise ValueError("retry changed graph claim")
+                    item["gate_sha256"] = digest(candidate.encode())
+                    with proof_limits.attempt_window(min(65, proof_limits.timeout_seconds() - 3)):
+                        log = checked(candidate)
+                except (ValueError, subprocess.TimeoutExpired) as failure:
+                    item.update(status="inapplicable", detail=type(failure).__name__ + ": " + str(failure)[:900])
+                    continue
+                item.update(status="proved", audit_sha256=digest(log.encode()))
+                body = candidate
+                break
+            else:
+                raise
     claim = next(iter(claims.values())) if len(set(claims.values())) == 1 else "convention-dependent"
     return dict(criterion="PlanGraph.Equivalent", claim=claim, claims=claims,
                 source=module, interface=interface, theorems=names, audited=True,
@@ -100,7 +132,15 @@ def apply(pid, work, compiler, receipt, *, kind, interface="default", registry=N
         if proof_limits.expired() or proof_limits.timeout_seconds() < 12:
             return False
         proof_limits.mark_phase("additional-graph-proof")
-        proof = bind(work, compiler, entry, interface, min(200,proof_limits.timeout_seconds()-6))
+        attempts = []
+        try:
+            proof = bind(work, compiler, entry, interface, min(200,proof_limits.timeout_seconds()-6),
+                         retries=attempts)
+        finally:
+            if attempts:
+                receipt["additional_proof_retries"] = attempts
+        if attempts:
+            proof["adaptation"] = attempts[-1]["method"]
         if target == "variant":
             values = {k:proof["claims"][n] for k,n in (("divisible","verifiedDivisible"),("wholeUnits","verifiedWholeUnits"))}
             if set(receipt["variants"]) != set(values) or any(receipt["variants"][k] not in ("unknown",v) for k,v in values.items()):

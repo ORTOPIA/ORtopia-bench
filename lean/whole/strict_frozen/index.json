@@ -1,0 +1,128 @@
+{
+  "P0041": {
+    "ast": "747304ff3bb7172b40dd2eea2cec1bbe25828b1cab39b4bf737e57c95dd5bb98",
+    "interface": "default",
+    "reference": "325248dd51260c5f437a3232ea94569251a06617cefb421821ceba0e3f70ec81",
+    "compiled": "3265445eb6f4f10553fccfd82ab405c415dd42d7ce5a01bff4a7cc68156b3ede",
+    "theorem": "RigDelivery.separate",
+    "proof": "beb4454490fc1a99e014a66f4ae9f4d4cf412c0bf315c48a6f55e4675ff4993c",
+    "verdict": "different"
+  },
+  "P0159": {
+    "ast": "1ee3f4487b1c195e18a17161706f2478925f001fbd21a03a95ac4903d0f51640",
+    "interface": "default",
+    "reference": "70d4bacad407d5ec11dabb87c2a4eed7feb3dd16dce192de4edb95a31699d582",
+    "compiled": "8e59734cd7b15c3eb7c8d778d5493c87b4c064980aec568810a95d54a9a8d844",
+    "theorem": "FleetEligibility.separate",
+    "proof": "e107f9d375131c6db4eca419672584e726a5adaa8713ce64177745fa50abc989",
+    "verdict": "different"
+  },
+  "P0163": {
+    "ast": "6c51b5e582b1810d19170b6102cb65884387752a0ca380590f88b81f166319ec",
+    "interface": "r20",
+    "reference": "f48290fa92e640550ceb6702e656d2a6e7edff700a2ae87affe2d754e61dc843",
+    "compiled": "159bc57a27af0e0eb537d4e47acb2661540074a9a9a05247a6227cdb41f083fa",
+    "theorem": "FleetHorizon.separate",
+    "proof": "9826b7145e45f942598b90d07f8f18a89ffc09f3df0226cb0f0d0b563fc94e6c",
+    "verdict": "different"
+  },
+  "P0184": {
+    "ast": "e45cd3b53c06f92c863f5a2cffaa7d526cee5ea3f8343f51c74d28413b0d4678",
+    "interface": "default",
+    "reference": "3e5300a63175e2e781850f4a56996eaddd81ae65ad00784ad222d2ce776429d1",
+    "compiled": "18b79c4d6bd844c478ebbb4a70289a7a8370fb6c350ba5655cd411319af0e1ef",
+    "theorem": "FreightGraph.legacy",
+    "proof": "d1b0bfffd01cfac5cf01fb62b8002893c5b3b229e243df272a3961fde03f6c7d",
+    "verdict": "equivalent"
+  },
+  "P0412": {
+    "ast": "dfd546f5de123c6cba3ad6d7fe9123217b5a23cd9726141574a75cb0b8b006bb",
+    "interface": "default",
+    "reference": "546dbb6e80cbd450d4e86736cb15028db37a000399a9cca9076ffa43bccae81d",
+    "compiled": "3dfe0500c99d53bd97e5bc9a4d897ee8214172f337f233ae69c224c08c0cb9d4",
+    "theorem": "TrainGraph.equivalent",
+    "proof": "0e5424e22635261402d93a2bc9ca785d806b88ffd5de707f0f4029a313eb94c6",
+    "verdict": "equivalent"
+  },
+  "P0446": {
+    "ast": "8108a71f3a7a1d7280c99ce5978669bebd13d380bb664bda5cadf1d4fa7ca5c8",
+    "interface": "default",
+    "reference": "52ddc77163ad6dcd230a8ebd3cf2574103f0690f593c972752bef5fa86f4a245",
+    "compiled": "3afb8955ac980508e5136c7fe127f217a4423c6318cb54d17e9d48aa4a88c471",
+    "theorem": "strictDifferent",
+    "proof": "18d00038650b00597d1e1b215bf97793df06b596f70aa3228f6beb2dec70440f",
+    "verdict": "different"
+  },
+  "P0452": {
+    "ast": "0663c3568dcc46baa3b53e61ffd06b56e558e1f0bdd898042b4414d1bc98270a",
+    "interface": "default",
+    "reference": "e69f28529a44d0ed26ea7b54e70a9b8508328801eb9bf25161525e581f2f8a44",
+    "compiled": "0cc701beb87c2dc477be4856115bfa98882f88cdbd29e0ee67fad46492cefb8d",
+    "theorem": "strictDifferent",
+    "proof": "c11b95bdf8da953a8471c75f365be17ae523dd88b95f786b12d024bf65d7d52e",
+    "verdict": "different"
+  },
+  "P0458": {
+    "ast": "2c26270f4b2397ee11ecca77bb821f8749901eae3ce2721a6a8159b79d2558a7",
+    "interface": "default",
+    "reference": "6a0b2f40042840e8515051f68b2a7b04d4f00388550fa03c21792aa43a03c0d2",
+    "compiled": "cfb74d1a2a0f39f02f1fc3078173518d9189e9c0a00ca8764a79f802962ead0d",
+    "theorem": "ProbeTie.different",
+    "proof": "14c1f5458380528e5c528f4c8d635ef45f8efdbcfa691d96b62ad5cea1aad04a",
+    "verdict": "different"
+  },
+  "P0460": {
+    "ast": "5ddc7bbcf8dd64b0ad36da6f9ceec8ddd19bbd30808390820f301f0d27509382",
+    "interface": "default",
+    "reference": "e5abfd539ba34daa2de2605399f66556f389509ccd267add383a2243fcf43f01",
+    "compiled": "37b0f6e0ce3054b0f90f596f4256404a0fef4e30bc6908d26f3ad65de1c164e9",
+    "theorem": "Freight.different",
+    "proof": "9074883427a1b98c5ade0263e1b230b07b0596c0712b015b13f4de10e59516a7",
+    "verdict": "different"
+  },
+  "P0463": {
+    "ast": "73cc25f01df22b60595f16dd9c893db57ec714ad38f80de8cc435f4270b729bc",
+    "interface": "default",
+    "reference": "50a523ff37f30858fa5a4d1697b8cbcf78837d5a5668f279839ed89142a443c8",
+    "compiled": "d2d62eb39bd40d1fc87920f8d06b9b429990f90288ac94dc1b81ba3950af6cfb",
+    "theorem": "FrozenTree.equivalent",
+    "proof": "0eff5c769e191d291ce7dc828c60fcd46a7c51b8b8fd5749ac7bd77e390c7372",
+    "verdict": "equivalent"
+  },
+  "P0467": {
+    "ast": "2ac96de08125b21d0b37de7f4fd3a888941f44cc24a00dfc555321c2000fc84a",
+    "interface": "default",
+    "reference": "0d98399944d5c74c3ccef1c06cfeae0a6998289d0ae8f815d682b6978958ee43",
+    "compiled": "2b69524bcbcd534b91c7a6164f373fc5f617101664df33ab8099c8a66bd1d7c9",
+    "theorem": "FrozenSimplex.notEquivalent",
+    "proof": "039ce4d9a0206fae8a15b245fcf5c086a2f7078cf889340841620a7138e7e454",
+    "verdict": "different"
+  },
+  "P0484": {
+    "ast": "a7ce1dcde368e361b382b79c6d7ca3befea76cb738b2f89f509f3491c8629f57",
+    "interface": "r20",
+    "reference": "4d73b4439a55c216de42ca900feb36dc31fc607439c728e26d73a0bacbeb40e3",
+    "compiled": "20720a98c843662b5d820f3a1bc121fcad9083a32580e95ff29028e28ad3cd5e",
+    "theorem": "R20Charge.notEquivalent",
+    "proof": "c056ad230338c8de2b681b4cd8b9c12a1045554f5518db7d3defaa859466ac2f",
+    "verdict": "different"
+  },
+  "P0489": {
+    "ast": "63abb72b11162f1a54362e55d77128d698099109bec08bf630469f397f2dd7a0",
+    "interface": "default",
+    "reference": "8043b0d38e18340b74df7c010ec86e340194886daf902b68d1cb4272e076f087",
+    "compiled": "581ba0f8611e15326a985b31f02eef8325d99e9b3010529a97786626496524af",
+    "theorem": "strictDifferent",
+    "proof": "efb53cfc7b58a2a950f6b2eda5e0122858208e8e3083212b0a3f3320fe0c78e6",
+    "verdict": "different"
+  },
+  "P0491": {
+    "ast": "d3f4d1e87eacbcc632a3a32f93c9b64087f39e8960b75bd041376847028a64bb",
+    "interface": "r20",
+    "reference": "0d2a55ff0e4da9e16c368819747b9f572de913bd37ad771ce970f4af375b4837",
+    "compiled": "212bcfc154f6e9c87930d4dff1afa851543d8838752733167a88c0af61b559f9",
+    "theorem": "FrozenQuotes.notEquivalent",
+    "proof": "2f374ac2a44e959774ec6e9c3b9876ab510a6ed8595175862ed97339c5312122",
+    "verdict": "different"
+  }
+}

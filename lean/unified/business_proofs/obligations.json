@@ -365,6 +365,69 @@
       "Business": "71ecf80adeeb6ae9bd60770d1ee6a4fc55c66ff208002c3e582ed4e47aca6a3a"
     }
   },
+  "P0488": {
+    "interface": "default",
+    "claim": "OrderPolicy.missingOrder",
+    "required": [
+      "OrderPolicy.emptyStock",
+      "OrderPolicy.admissibleBound",
+      "OrderPolicy.missingOrder"
+    ],
+    "note": "容量供货、确定需求 2、供货容量 1。已证长期固定订货量可取上界 1。有限期优化只要求决策非预见，首期恒订 2 合法，提交的任何可行辅助变量都无法还原此决策。未比较最优值。",
+    "modules": {
+      "Business": "5e0d8ab557a7bd3c4bf61f8b7b0601b11c10e6716af48949ca5ed2d318caaeb1"
+    }
+  },
+  "P0348": {
+    "interface": "default",
+    "claim": "Tariff348.separation",
+    "required": [
+      "Tariff348.allowedInput",
+      "Tariff348.route",
+      "Tariff348.cost",
+      "Tariff348.missingIdleArc",
+      "Tariff348.separation"
+    ],
+    "note": "单行程，统一费用为 1，首个电价变化时刻为 1。参考允许直达且不充电。提交对未选充电弧同时要求结束时间不大于 0、第二段重叠非负且不超过结束时间减 1，排除该可行行程。",
+    "pair_module": "Tariff348",
+    "modules": {
+      "Business": "0354990685dfa9db9212e42346efc361676366389dafcf200a79945fc6d7d5d2"
+    }
+  },
+  "P0512": {
+    "interface": "default",
+    "claim": "InitialPromise.separation",
+    "required": [
+      "InitialPromise.sourceBoundary",
+      "InitialPromise.feasibleTransfer",
+      "InitialPromise.transferValue",
+      "InitialPromise.transferExcluded",
+      "InitialPromise.coincidentBranch",
+      "InitialPromise.separation"
+    ],
+    "note": "永久停工、零基准到达时初始支付 101，付款后剩余承诺为 0。原式只对剩余承诺设上限 100。提交限制付款前合计而排除该合同，另有零支付可行。未比较最优利润。",
+    "pair_module": "Promise512",
+    "modules": {
+      "Business": "e4e67750db79e61d467ddfc7ff6feac778ecc317fc45b3452950cd39d9b9b62a"
+    }
+  },
+  "P0537": {
+    "interface": "default",
+    "claim": "SingletonRegret.separation",
+    "required": [
+      "SingletonRegret.referenceInput",
+      "SingletonRegret.candidateInput",
+      "SingletonRegret.actualLoss",
+      "SingletonRegret.lossPair",
+      "SingletonRegret.missingResponse",
+      "SingletonRegret.separation"
+    ],
+    "note": "单点设计域、空初始记录且预算为零。唯一可行推荐的真实响应为 1，提交的简单遗憾为 0。核查同一终端方案的原始目标值，不把这个反例外推为其他实例的数值差。",
+    "pair_module": "Simple537",
+    "modules": {
+      "Business": "1bd088f47c0049eda6010a3dedb1652e6876be6e7408a6179f376d67f281b897"
+    }
+  },
   "P0522": {
     "interface": "r20",
     "claim": "Resolution0522.Stockout.stockoutGap",

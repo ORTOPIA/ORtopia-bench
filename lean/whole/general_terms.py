@@ -376,10 +376,13 @@ UNARY = {
     "listToFinset": "List.toFinset",
     "listToMultiset": "Multiset.ofList",
     "range": "Set.range",
+    "finsetRange": "Finset.range",
+    "listRange": "List.range",
     "sSup": "sSup",
     "sInf": "sInf",
     "tsum": "tsum",
     "absurdEmpty": "IsEmpty",
+    "finZeroElim": "Fin.elim0",
     "sqrtTotal": "Real.sqrt",
     "sqrtAbs": "Real.sqrt",
     "exp": "Real.exp",
@@ -490,6 +493,8 @@ IMPORTS = {
     "Set": "Mathlib.Data.Set.Basic",
     "setOf": "Mathlib.Data.Set.Basic",
     "range": "Mathlib.Data.Set.Basic",
+    "finsetRange": "Mathlib.Algebra.BigOperators.Fin",
+    "listRange": "Mathlib.Data.List.Range",
     "Multiset": "Mathlib.Data.Multiset.Basic",
     "listToMultiset": "Mathlib.Data.Multiset.Basic",
     "Finset": "Mathlib.Data.Finset.Basic",
@@ -578,12 +583,15 @@ class Compiler:
                     if owner is not None and owner != field["owner"]:
                         continue
                     words = legacy[name] if old_label else field["aliases"]
-                    if any(wording == _normal(word) for word in words):
+                    previous = meanings.replay_label(public.get("problem"), name, field.get("meaning"))
+                    if (previous and wording == _normal(previous)) or any(wording == _normal(word) for word in words):
                         matches.append(name)
                 # Public submissions bind by the field description. A raw identifier
                 # alone is sufficient only if it is also the published meaning.
                 if annotations is not None and not old_label and len(matches) == 1:
-                    if wording != _normal(fields[matches[0]]["meaning"]):
+                    current = fields[matches[0]]["meaning"]
+                    previous = meanings.replay_label(public.get("problem"), matches[0], current)
+                    if wording != _normal(current) and not (previous and wording == _normal(previous)):
                         raise Invalid(f"bindings.{key}.meaning must use the published English description.")
             if direct is not None:
                 _label(direct)

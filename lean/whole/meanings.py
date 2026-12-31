@@ -19,6 +19,28 @@ def legacy_catalogue():
     return json.loads(Path(__file__).with_name("field_meanings.zh-CN.json").read_bytes())
 
 
+# Old English descriptions remain valid only on the exact projection whose
+# meaning changed. Keep them out of the public schema and new model prompts.
+_REPLAY_LABELS = {
+    ("P0193", "WholeReference.Input.toWarehouse", "Private car travel cost from personal origin to warehouse"):
+        "Private car travel time to warehouse",
+    ("P0075", "WholeReference.Plan.length", "Occupation duration by operation"):
+        "Makespan",
+    ("P0173", "WholeReference.Input.gridLimit", "Shared limit for purchases and leaf active and reactive power flows"):
+        "Grid purchase limit",
+    ("P0173", "WholeReference.Input.gridLimit", "Limit on leaf active and reactive power flows"):
+        "Grid purchase limit",
+    ("P0151", "WholeReference.Input.stockPerCar", "Passenger capacity per car"):
+        "Inventory units consumed per car",
+    ("P0512", "WholeReference.Input.cap", "Upper bound on promised utility"):
+        "Intensity upper bound",
+}
+
+
+def replay_label(pid, key, meaning):
+    return _REPLAY_LABELS.get((pid, key, meaning))
+
+
 def annotate(pid, fields):
     """Only add a label to its own declared projection, never by field order."""
     names = catalogue().get(pid, {})

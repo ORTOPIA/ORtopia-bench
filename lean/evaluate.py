@@ -67,7 +67,8 @@ def _error(pid, exc):
     }
 
 
-def evaluate_bytes(pid, raw, lean, validate_only=False, interface="default", *, replay_proofs=None, original=None):
+def evaluate_bytes(pid, raw, lean, validate_only=False, interface="default", *, replay_proofs=None,
+                   original=None, strict_source=False, proof_dir=None):
     """Public byte API, shared by the CLI, batch evaluator and Python callers.
 
     Keep certificate priority local to this invocation. Do not change process-wide
@@ -80,6 +81,14 @@ def evaluate_bytes(pid, raw, lean, validate_only=False, interface="default", *, 
         raise TypeError("replay_proofs must be a boolean")
     from unified import scope_notes
     snapshot = bytes(raw)
+    if strict_source:
+        if validate_only:
+            raise ValueError("A strict source comparison requires Lean")
+        from whole import strict_source as contracts
+        if pid in contracts.registry():
+            executable = lean or os.environ.get("LEAN_BIN") or shutil.which("lean")
+            return contracts.evaluate(pid, snapshot, bytes(original) if original is not None else None,
+                                      executable, selected_interface(pid, interface), proof_dir)
     identity = scope_notes.submission_id.set(supplement.digest(snapshot))
     policy = supplement.prefer_installed.set(replay_proofs)
     try:
@@ -121,7 +130,8 @@ def _current_bytes(pid, raw, lean, validate_only, interface):
     return automatic.attach(receipt, pid, raw)
 
 
-def evaluate_one(pid, source, lean, validate_only, interface="default", *, original=None, replay_proofs=None):
+def evaluate_one(pid, source, lean, validate_only, interface="default", *, original=None,
+                 replay_proofs=None, strict_source=False, proof_dir=None):
     try:
         with source.open("rb") as f:
             raw = f.read(128001)
@@ -130,7 +140,8 @@ def evaluate_one(pid, source, lean, validate_only, interface="default", *, origi
         receipt = dict(_error(pid, exc), requested_interface=interface,
                        interface=selected_interface(pid, interface))
         return automatic.attach(receipt, pid, b"")
-    return evaluate_bytes(pid, raw, lean, validate_only, interface, original=original, replay_proofs=replay_proofs)
+    return evaluate_bytes(pid, raw, lean, validate_only, interface, original=original,
+                          replay_proofs=replay_proofs, strict_source=strict_source, proof_dir=proof_dir)
 
 
 def batch_report(receipts, missing, interface="default"):
@@ -253,6 +264,14 @@ def main():
     parser.add_argument("model", nargs="?", type=Path, help="UTF-8 JSON model")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
+        "--source-profiles", type=Path, metavar="BUNDLE",
+        help="Rebuild exact source comparisons for registered inputs, separately from scoring",
+    )
+    mode.add_argument(
+        "--complete-profiles", type=Path, metavar="BUNDLE",
+        help="Verify whole-plan comparisons with the pinned second-stage inputs and proofs",
+    )
+    mode.add_argument(
         "--input", action="store_true", help="Export the plain statement without field hints"
     )
     mode.add_argument(
@@ -313,7 +332,8 @@ def main():
     )
     parser.add_argument(
         "--original", type=Path, metavar="JSON_OR_DIR",
-        help="Audit transcription metadata alongside a single model or a directory of Pxxxx.json originals.",
+        help="Audit a single original or Pxxxx.json originals. For --complete-profiles, use "
+             "one frozen draft or a directory of Pxxxx.txt drafts.",
     )
     parser.add_argument("--lean", default=os.getenv("LEAN_BIN") or shutil.which("lean"))
     parser.add_argument("--out", type=Path, help="Write a JSON receipt instead of printing it")
@@ -336,7 +356,44 @@ def main():
         "--interface-map", type=Path, metavar="JSON",
         help="Per-problem interface overrides for a mixed batch, chosen before grading.",
     )
+    parser.add_argument("--strict-source", action="store_true",
+                        help="Use reviewed source contracts for paired models and --original JSON. "
+                             "Other problems retain their native whole-model checks.")
+    parser.add_argument("--proof-dir", type=Path,
+                        help="Save fresh Lean modules and audit logs for strict source comparisons")
     args = parser.parse_args()
+    if args.proof_dir and not args.strict_source:
+        parser.error("--proof-dir requires --strict-source")
+    if args.strict_source:
+        if (not args.original or not (args.batch or args.model) or args.validate_only
+                or args.complete_profiles or args.source_profiles or args.replay_proofs
+                or args.input or args.schema or args.example or args.list or args.capabilities
+                or args.verify_routes or args.verify_adaptations or args.audit_library
+                or args.export_all or args.export_schemas or args.export_examples):
+            parser.error("--strict-source requires --original and a model or --batch, with Lean enabled")
+        if args.out and os.path.lexists(args.out):
+            parser.error("Choose a new path for the strict source receipt")
+    if args.source_profiles is not None or args.complete_profiles is not None:
+        if (args.validate_only or args.replay_proofs or args.require_all or args.lang
+                or args.interface_map or args.restored_schema or args.interface != "default" or args.receipts):
+            parser.error("Source comparisons have fixed, pinned interfaces and do not issue scores")
+        if args.out and (args.out.exists() or args.out.is_symlink()):
+            parser.error("Choose a new path for the source comparison receipt")
+        from whole import profile_check
+        try:
+            report = profile_check.run(args.source_profiles or args.complete_profiles, args.lean,
+                                       args.problem, args.model, args.original,
+                                       args.jobs if args.jobs is not None else 1,
+                                       complete=args.complete_profiles is not None)
+            data = json_bytes(report)
+            if args.out:
+                with args.out.open("xb") as dest:
+                    dest.write(data)
+            else:
+                sys.stdout.buffer.write(data)
+            return 0 if report["verified"] == report["total"] else 2
+        except (OSError, ValueError, RuntimeError, KeyError) as error:
+            parser.error(str(error))
     if args.interface_map and (not args.batch or args.interface != "default"):
         parser.error("--interface-map requires --batch and the default interface")
     if args.restored_schema and not args.schema:
@@ -521,7 +578,8 @@ def main():
             pid, path = pair
             result = evaluate_one(pid, path, args.lean, args.validate_only, profiles.get(pid, args.interface),
                                   original=originals[pid].read_bytes() if originals else None,
-                                  replay_proofs=args.replay_proofs)
+                                  replay_proofs=args.replay_proofs, strict_source=args.strict_source,
+                                  proof_dir=args.proof_dir)
             if args.receipts:
                 write_receipt(args.receipts / f"{pid}.json", result)
             return result
@@ -535,6 +593,17 @@ def main():
         except OSError as exc:
             parser.error(f"Cannot publish batch receipt ({exc})")
         result = batch_report(receipts, missing, args.interface) if args.batch else receipts[0]
+        if args.strict_source and args.batch:
+            source_rows = [r for r in receipts if r.get("mode") == "strict-source"]
+            result.update(
+                primary_counts="whole_counts",
+                criterion="strict-source-or-native",
+                scoring_criterion="SourceContract.Matches / PlanGraph.Strict.AllFeasible",
+                source_scope_counts=dict(Counter(
+                    r["strict_source"].get("scope", "unverified") for r in source_rows)),
+                source_verified=sum(r["strict_source"]["status"] == "verified" for r in source_rows),
+                native_checked=len(receipts) - len(source_rows),
+            )
         if args.interface_map:
             result.update(interface="explicit-map", criterion="mixed", interface_overrides=profiles)
         from unified.completion import has_extension_error
@@ -542,7 +611,9 @@ def main():
                      or r["automatic_check"]["verdict"] == "error"
                      for r in receipts)
     data = json_bytes(result, compact=args.example)
-    if args.out:
+    if args.out and args.strict_source:
+        write_receipt(args.out, result)
+    elif args.out:
         args.out.write_bytes(data)
     else:
         sys.stdout.buffer.write(data)

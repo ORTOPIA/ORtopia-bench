@@ -15,8 +15,8 @@ from unified import automatic, business, business_proofs as bp
 class BusinessProofs(TestCase):
     def test_all_modules_and_claims_pinned(self):
         specs = bp.obligations()
-        self.assertEqual(set(specs), set(business.REVIEW))
-        self.assertEqual(Counter(x["interface"] for x in specs.values()), {"default": 21, "r20": 2})
+        self.assertEqual({k for k,v in specs.items() if "pair_module" not in v}, set(business.REVIEW))
+        self.assertEqual(Counter(x["interface"] for x in specs.values()), {"default": 25, "r20": 2})
         for pid, spec in specs.items():
             with self.subTest(pid=pid):
                 chain = bp._modules(pid, spec)
@@ -29,7 +29,29 @@ class BusinessProofs(TestCase):
                     names.update(re.findall(r"(?m)^#print axioms ([\w.]+)", chain.get(k,b"").decode()))
                 self.assertTrue(set(spec["required"]) <= names)
         self.assertEqual(Counter(bp.conclusion(x)[0] for x in specs.values()),
-                         {"source":18, "counterexample":5})
+                         {"source":18, "counterexample":9})
+
+    def test_pair_modules_cannot_decide_from_a_stored_verdict(self):
+        for pid,spec in bp.obligations().items():
+            if 'pair_module' not in spec:
+                continue
+            row = self.fixture(pid)
+            self.assertNotIn("business_proof", row)
+            row.update(proof_route="live-pair-separation", strict_check={
+                **row["lean_binding"], "status":"different", "source_sha256":spec["modules"]["Business"],
+                "theorems":["checkedSeparation"]},business_proof=dict(spec))
+            self.assertEqual(business.assess(row,"fail","equivalence-refuted")["verdict"],"undetermined")
+
+    def test_live_order_witness_required(self):
+        spec = bp.obligations()["P0488"]
+        self.assertEqual(set(bp._modules("P0488", spec)), {"Business"})
+        row = self.fixture("P0488")
+        self.assertEqual(business.assess(row,"fail","equivalence-refuted")["verdict"],"fail")
+        self.assertEqual(business.assess(row,"pass","equivalence-proved")["verdict"],"undetermined")
+        replay = json.loads(json.dumps(row))
+        self.assertEqual(business.assess(replay,"fail","equivalence-refuted")["verdict"],"undetermined")
+        row["business_proof"]["theorems"] = ["OrderPolicy.emptyStock"]
+        self.assertIsNone(bp.evidence(row))
 
     def test_edited_proof_source_is_rejected(self):
         spec = bp.obligations()["P0458"]

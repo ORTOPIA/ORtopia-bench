@@ -18,7 +18,7 @@ from whole import basis
 
 HERE = Path(__file__).resolve().parent
 PROOFS = HERE / "business_proofs"
-PIN = "c65e1f1402c15de8381779c84fd2ae24d23216c0688fcdb019665b681a5bc911"
+PIN = "bee752ee9d628d0e05dbe190ee4cd8669aa022a5d72df0c34da34501b14b2b7c"
 BINDING = ("compiled_submission_sha256", "reference_sha256")
 
 
@@ -49,7 +49,9 @@ def _modules(pid, spec):
         chain["Witness"] = _read(HERE / "strict34" / (pid + ".lean"))
     elif "Recovery" in pins:
         chain["Recovery"] = _read(HERE / "r20_probes" / ("recovery" + pid[-3:] + ".lean"))
-    else:
+    elif set(pins) != {"Business"}:
+        # A standalone obligation imports the live Submission directly.
+        # No older semantic chain is materialized for this proof shape.
         raw = semantic32._chain(pid)
         if _hash(raw["Repair"].replace(b"\r\n", b"\n")) != pins["Repair"]:
             raw["Repair"] = semantic32._gate(pid, raw["Repair"])[0]
@@ -59,7 +61,10 @@ def _modules(pid, spec):
                          ("Controller", "real31_extra/" + pid + ".lean")):
         if name in pins:
             chain[name] = b"import Repair\n" + _read(HERE / source)
-    chain["Business"] = _read(PROOFS / (pid + ".lean"))
+    if "pair_module" in spec:
+        chain["Business"] = _read(HERE.parent / "whole" / "pair_proofs" / (spec["pair_module"] + ".lean"))
+    else:
+        chain["Business"] = _read(PROOFS / (pid + ".lean"))
     if "ValidBound" in pins:
         chain["ValidBound"] = _read(PROOFS / (pid + "_ValidBound.lean"))
     if "Resolution" in pins:
@@ -138,13 +143,15 @@ def _prove(pid, spec, work, compiler, binding, root, reuse):
 def attempt(pid, interface, work, compiler, receipt, *, root=None, reuse=None):
     """Run inside the normal proof deadline. Failure gives no new verdict."""
     from . import business
-    if (pid not in business.REVIEW or receipt.get("stage") != "lean"
+    if (pid not in obligations() or receipt.get("stage") != "lean"
             or receipt.get("variants") is not None or not receipt.get("lean_binding")
             or proof_limits.expired() or "business_proof" in receipt):
         return
     phase = proof_limits.current_phase()
     try:
         spec = obligations()[pid]
+        if "pair_module" in spec and receipt.get("proof_route") != "live-pair-separation":
+            return
         if interface != spec["interface"] or not business.source_matches(pid):
             return
         args = pid, spec, Path(work), compiler, receipt["lean_binding"]
@@ -195,10 +202,12 @@ def conclusion(spec):
     name = spec["claim"]
     target = name.rsplit(".", 1)[-1]
     kind = "incomplete"
+    if "pair_module" in spec and target == "separation":
+        return "counterexample", name, spec["note"]
     if target in ("allPairs", "arcGraph", "statementRows"):
         kind = "source"
     elif target in ("menuMismatch", "positiveType", "interiorFailure",
-                    "missingSchedule", "stockoutGap"):
+                    "missingSchedule", "stockoutGap", "missingOrder"):
         kind = "counterexample"
     return kind, name, spec["note"]
 

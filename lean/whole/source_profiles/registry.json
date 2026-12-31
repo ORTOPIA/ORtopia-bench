@@ -1,0 +1,680 @@
+{
+  "core": {
+    "ModelJudge.lean": "58ae8024092e81a989f5774be7ab914b73988e3f9268758932b4e31bc0d1988b",
+    "Reformulation.lean": "827a0015f17460435e7b6b3a7d3af60dd611f9b87a1e20a7589660cabb2458c9",
+    "Pilot.lean": "820f6f6c90b7e615f02e58aec0bd2283b1b1d09fa02ac3f8ebd3bb00d983753d",
+    "PlanGraph.lean": "c4608193d73efcbc01c61a89840c891ade29b12437b9615aaecbff704b62fa0e",
+    "GraphTransfer.lean": "3ac9701c3da0b94370429c5526b5eab75e27d5c2f6567ffac2e404e454d2762e"
+  },
+  "problems": {
+    "P0001": {
+      "draft": "51046d20e4bdee6b011479ff12ea64268a9f5426b59006737dc779ffe8c2a32e",
+      "ast": "9c6c17fbac5853e4f989fe110cee491f5a9183476e92ee36f1fb94ac3ed8d4c8",
+      "sent": "a6ca3c8705d3f15ff2167c63a1209e01fae42fd72d78c7810d384232dc452531",
+      "current": "a940cb5ed13eae0ad4b909e60fd0e45f186ddee9bc9b37e759d1d42cd466c6bb",
+      "modules": {
+        "WholeReference.lean": "00b53c8ae30c355789b59e957daae3517dc18c3bbece3cffb666f9f9eec7b8b1",
+        "InputContract.lean": "8d9b5d239cfb1708b955febd56dbaf3fea4c83d1fc1bb7c9e5b7c8e8021a6e89",
+        "Submission.lean": "a06053706a8f1e0f2718729355794f85eccdd41240c192f65393d312ed74af01"
+      },
+      "base": "8959d7ca0b46e42462ebf7ef1665f44472c0d8ea122d61354dc4304d4940a7f9",
+      "extension": "1db38fa53179e1bcdcad194fad6c73e01e2702e0e1e6ce15c624385627900068",
+      "combined": "4cb40e270626b97c645fda80847cd8d21c27ca92fc7cdbb946ffd9194eb2c950",
+      "extension_theorems": [
+        "SentClinic.Version.classify",
+        "SentClinic.Version.currentGap"
+      ],
+      "category": "version",
+      "title": "开诊与下班时间",
+      "scope": "按实发版允许延迟时整图等价，当前版要求最早时刻，存在反例。"
+    },
+    "P0015": {
+      "draft": "00b0407c34d657a91e41127d79ef5f973cff1a590c36b94c11f6a13ba1455ae5",
+      "ast": "f94f772b3908a8f709b225935ea62669c25479981447cf28ebd6c27121ef5d6e",
+      "sent": "b491788749ce06f434c599ac5cfb8cdef71b94db22052b0b9198ddced0ca57b9",
+      "current": "090bba88f13256c3cf41c4c02fb603ca4665cf9c5ccdaf345bd4594928d64559",
+      "modules": {
+        "WholeReference.lean": "3f895146e5b77184355701cd0925b40a2ef6fa85e095a154e02b69adca80002f",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "919364ddf7aa37615cfdc152c71d3693794b0bc5d9a250af2d2a9869d7a29924"
+      },
+      "base": "658f93291081e7c4971d15040ac2093717409ffef816b7e98d755ededf78b52b",
+      "extension": "c352c11f74a1f65351848740d125ea1738e58a90575bbf22e351daa2f7579944",
+      "combined": "9092bab616cd828f410e25a40b4222a980d69d99dd652d64f073c6c8c3890e5e",
+      "extension_theorems": [
+        "MasterRoutes.Version.classify",
+        "MasterRoutes.Version.currentGap"
+      ],
+      "category": "version",
+      "title": "总体路线集合",
+      "scope": "按实发版枚举总体路线时整图等价。当前版另设不属于总体集合的编号，原稿未包含这些坐标。"
+    },
+    "P0023": {
+      "draft": "f4a252382e1beb9b9891fe9cf0d73a0814162e63bf8702750d9511278bbcf897",
+      "ast": "bca839499b0564245ec26267af8f53d60f51852f46bf607681d3db710f953e05",
+      "sent": "02bbebbb2ed8dbb9313daf0ec18b622ba4c02ff9429600ce52673c4456e3a659",
+      "current": "7d9199ae0e0847b19992b4679273ef4f3fa95716daf4f0da5d1c4b285b89ae6e",
+      "modules": {
+        "WholeReference.lean": "bf1bc5561522a691b4b820b81b26fca35894f6af47f007fe328d69e300d17161",
+        "InputContract.lean": "a325a3f7279908644d8f4395db9138f0e814886e9fdc1641069bcc36b352e1e9",
+        "Submission.lean": "462ebbd490b3f04b5bbd8dbd8ffc5dc8302bbe1f65397ce6727686144d32b429"
+      },
+      "base": "9812cb048d2e890a34f892e472cf1535ada41336b1db2de6314fb9767d61d22e",
+      "extension": "712bec359970150b94534bd82295ad1d979f90dd71ab5709a49a0534dc3d5693",
+      "combined": "744098cd2a17c4c6584f74896408e79802fde2d2f1044d877272ac8b2d67459a",
+      "extension_theorems": [
+        "AppointmentDomain.domain",
+        "AppointmentDomain.criterion",
+        "AppointmentDomain.zeroShows",
+        "AppointmentDomain.zeroHorizon"
+      ],
+      "category": "criterion",
+      "title": "零到诊与零时域",
+      "scope": "对每个公开合法输入，原稿 in_k、in_L 的覆盖与方案图一致这两项同时成立，当且仅当到诊数 k≥1 且诊程长度 L>0。共同域内保留原时隙换元和全部实际方案及目标值。一位患者，k=0、L=1 和 k=1、L=0 分别有公开合法方案，目标值均为 1。原稿输入声明排除两者。历史 AST 的约束未直接编码输入声明，不把此判决写成历史 AST 的零值不可行。"
+    },
+    "P0027": {
+      "draft": "e3379a51f57aab073061952eb9887a67924115684d829f9a2376093202441576",
+      "ast": "3450165613437c0a2385df2a9f82b4229a6c4693920d27c9335e51c84a2a1b25",
+      "sent": "69570ebc59d2a5927709bffbb7a6430e625778af7cb15a46521fb57425dc503c",
+      "current": "e66ec1ac9753ecbb83c2305d72fb153b1260f4bf70cf0b3302958d979e7e8c7a",
+      "modules": {
+        "WholeReference.lean": "0cee83b16b5f13e6c5e0cf1a098ba42f1656cda45174b34bb1555f704644fe55",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "3db8178fd3cf2d72f23f5a621f9e4f7b69480a37aa578614ca2d0c970dad4d12"
+      },
+      "base": "aed1ae19f78b5bd5c7e17a1cc1e720cb6f84789abd61847b0e400bd58f17aa50",
+      "extension": "b9051de6004a32fd914d2c6b7b206e6f1196acad26eaadfc688676b922666712",
+      "combined": "f4973f11beb41b5fb7cf92b0afe8bf23a566b916e8cbe1023bff6be57b76f269",
+      "extension_theorems": [
+        "TerminalProfile.netZero",
+        "TerminalProfile.distinct",
+        "TerminalProfile.graph",
+        "TerminalProfile.criterion"
+      ],
+      "category": "criterion",
+      "title": "同站起终点",
+      "scope": "任意公开合法输入上，公开可达图等于提交图与所有出行起终点不同这一条件的交集。两图相等当且仅当端点均不同，或提交也无可行方案。同站时公开分段式优先取起点 +1，与所有节点净流总和为零矛盾。原稿两个指示相减为零，已有单节点可行例。若题意要求起终点不同，则全域等价。"
+    },
+    "P0057": {
+      "draft": "734e13d45c80f9561e2171c78b6fc799c7d40e7c37ce6d736ea7c16f4e104dce",
+      "ast": "490ff7b918ed5d17e1c268251935669b5ad73d159dd236fef25959c762397798",
+      "sent": "b01d5cb9806c7d12d226aca02f8044038e63e20421948336b290e2979597caf1",
+      "current": "b01d5cb9806c7d12d226aca02f8044038e63e20421948336b290e2979597caf1",
+      "modules": {
+        "WholeReference.lean": "c60b07190a1f22c26833bc5d72d5a8c155859693ff362690d2ee1cfef2635080",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "b134a846d7af94ea21c6bb99dcc93943f8584b4beb33e2bbbf7a09abbcd350c9"
+      },
+      "base": "01cb80a178fc923eb44edb909110058f865b0a4a27ddd99e19e5a0f06496fd1b",
+      "extension": "bd3559d184105753eb3b76b331355f52c5b4a1b92e1ef9e39a54896ae08fb094",
+      "combined": "d5d0f99e0a21c79b90730495023ac8f86572c325cf837a41142e776489978128",
+      "extension_theorems": [
+        "FuelDomain.monotoneBreaks",
+        "FuelDomain.covered",
+        "FuelDomain.embedCovered",
+        "FuelDomain.recoverCovered",
+        "FuelDomain.graph",
+        "FuelDomain.criterion",
+        "FuelDomain.offDomain"
+      ],
+      "category": "criterion",
+      "title": "断点覆盖",
+      "scope": "任意公开合法的严格递增折线上，提交图恰为参考图中每时段出力都落在首末断点闭区间内的部分。两图相等当且仅当所有公开可行出力都落在该区间，不要求折线凸。原稿第 12 行的首断点 0、末断点为非负出力上限保证此条件。首断点 1、末断点 2、两处费用均为零时，公开模型允许停机出力 0，使用第一段射线外延。原稿排除此组断点。仅对接口覆盖的数学对象比较，未补写外延。"
+    },
+    "P0077": {
+      "draft": "2511a8efed596c8ee88bcc42f7fb44ff61f549f9a7fc7948260bae2717202cc4",
+      "ast": "98a6669fdcc764926adcbd3464b9c55c0f20d6f86b6bb118d87239e8703ec422",
+      "sent": "fd73d9e82655980c072742e479e560805d779c541b1d878bff1c3481e0d274d6",
+      "current": "fd73d9e82655980c072742e479e560805d779c541b1d878bff1c3481e0d274d6",
+      "modules": {
+        "WholeReference.lean": "66d36f3d84a0f4f0b88b5d5a245b0676601f4b5dda4ecead26d863b711058efb",
+        "InputContract.lean": "04c969294a5af643900aea4b50393e4664444cb42b8c53a66d9520e7c166369d",
+        "Submission.lean": "47d9da757f96f3efdcf4207166a707ef8363925d77b900b4ebfc95fa9dcac0f7"
+      },
+      "base": "e16db2d8bcc260b50ce9660b38014a557ce20257f662000cf1c18dc25352c931",
+      "extension": "2a1e5371c32a7e139b826e1775470dfee33fc134e70cbdd2b43c5097426a9cd8",
+      "combined": "c64a7f84ce9994089ebe7e7c18bba9f628d16e76fa674d0714f25a0e9af64869",
+      "extension_theorems": [
+        "CoverageProfile.graph",
+        "CoverageProfile.criterion",
+        "CoverageProfile.uncovered"
+      ],
+      "category": "criterion",
+      "title": "空路径集合",
+      "scope": "任意公开合法输入上，公开图等于旧提交图与所有出发时段和起终点对均有路径这一条件的交集。两图相等当且仅当满足该条件，或提交也无可行方案。原稿 C1 的量词仅覆盖路径表中出现的对，同时要求非空。单时段、一个正需求、零路径时公开图为空，旧转写可行。若非空为强制输入条件，则归为输入覆盖差异。"
+    },
+    "P0173": {
+      "draft": "882834f94e6458f0e8ebc777272c3e06e0fd82d8030eca628d7dc414a47c0298",
+      "ast": "7768d8c2c04269674d7ea7de9855e44b098a8c26c5aa3463a6c8d5b9c090a667",
+      "sent": "48e2f49ca7c89f7eefce4df8f752f01b3a7dcd9e8a8dd8b7ed82ffd447107b17",
+      "current": "48e2f49ca7c89f7eefce4df8f752f01b3a7dcd9e8a8dd8b7ed82ffd447107b17",
+      "modules": {
+        "WholeReference.lean": "e33bff003e78743182dd52491ab618ff7d71a3d7edb828c9dc189f3533d93d29",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "3be9980f418190567a7ce2c2a4fb46b60535dd166a813ae24d9017d59fbaa7aa"
+      },
+      "base": "774af1900770b1c2c76431b02f8f020e738a9cfc6c1bff636f00bc4cb71db2ce",
+      "extension": "e2db6fa93bb424073c28391f8c8ed7f2d3cbbe9a7d5fd4739f7511625b4475bc",
+      "combined": "8152a574f7982d10633765f29bc002681ad3702ddfcdc6f8f2e7ea689fdcc151",
+      "extension_theorems": [
+        "EnergyClock.roundtrip",
+        "EnergyClock.restriction",
+        "EnergyClock.representable",
+        "EnergyClock.tariffGap",
+        "EnergyClock.bill",
+        "EnergyClock.sharedBill",
+        "EnergyClock.rebase",
+        "EnergyClock.counterexampleResolved",
+        "EnergyClock.sharedDispatch",
+        "EnergyClock.aligned"
+      ],
+      "category": "extension",
+      "title": "分站电价与时钟",
+      "scope": "时钟原点可逆平移。分站电价可用统一时段电价表示，当且仅当每个时段所有站点价格一致。已证明任意输入和方案上冻结提交与公开模型的费用公式相同，共用电价的见证方案原稿转写与新接口都可行且同价。分站定价产生的费用 5 和 6 仍不能用统一电价表示。未判全部运行约束等价。"
+    },
+    "P0174": {
+      "draft": "760867350d1118ac9f757876d607c516c91b7304b2748691e842dd90e95f498d",
+      "ast": "fcecb916c20af77b82b99f50cd0c92a8085bd6a018301f6f59991359b5f58b59",
+      "sent": "15993b6a4fea8aa50ebe7a6cd02f7cfbc6f84ef2453ee7fb48ae27653d2d5dc9",
+      "current": "15993b6a4fea8aa50ebe7a6cd02f7cfbc6f84ef2453ee7fb48ae27653d2d5dc9",
+      "modules": {
+        "WholeReference.lean": "f322e1dcba7a8e64008dc8c0570250ba36e4f58dee48d35e45c46f5675920b9a",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "12db7210ebd1c73ff8548772cc4b4076ebb36d2b0601d784b587da2485961a28"
+      },
+      "base": "089e14f773ff0b55bc572fe4b120d913a99524f622a2491446fa6e72075d955d",
+      "extension": "990d4a5df2a2e58981fe560b35302e6dca0a66352ee56b19ee5f18510fdd0a78",
+      "combined": "bdab7f92471bebecf83887bfd2f992e7d039f11b205ccaaabd2f29a2e3d68443",
+      "extension_theorems": [
+        "PickFinish.deadlineIff",
+        "PickFinish.exactTight"
+      ],
+      "category": "threshold",
+      "title": "可达工期上限",
+      "scope": "非空机器人、非负时长、有效大 M 时，任意计划和任意工期门槛双向一致。只对取紧后的辅助上界证明精确值一致。"
+    },
+    "P0184": {
+      "draft": "ce6c0ddabe1332bba23429bd3fa1212bbafefdcd778e3eb541386b8da0fa880f",
+      "ast": "e45cd3b53c06f92c863f5a2cffaa7d526cee5ea3f8343f51c74d28413b0d4678",
+      "sent": "003c0ee42e7711914bf44f84663b6d5770ed792afa7f2e4773f036b6a8c947f7",
+      "current": "003c0ee42e7711914bf44f84663b6d5770ed792afa7f2e4773f036b6a8c947f7",
+      "modules": {
+        "WholeReference.lean": "3e5300a63175e2e781850f4a56996eaddd81ae65ad00784ad222d2ce776429d1",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "18b79c4d6bd844c478ebbb4a70289a7a8370fb6c350ba5655cd411319af0e1ef"
+      },
+      "base": "c365ecd0eea8c62d1bdf976354e7ef00895850af961930b4bc4f16c9812046dc",
+      "extension": "7a2392195a0a8f13fbd9d75e389273116e6e773f576134337c29f8ec68a7c82e",
+      "combined": "66ca7a4a1cbde8dbee29b3b150675d2ddcf1b05f9a687884d50196bba55e2bb7",
+      "extension_theorems": [
+        "CustomerRates.restriction",
+        "CustomerRates.revenue",
+        "CustomerRates.distinguishes"
+      ],
+      "category": "extension",
+      "title": "客户定价",
+      "scope": "新增按客户、产品、价档、年份和季节的单价。保留共同价档决策和全部物流、投资与现金约束。统一客户报价时任意规模的接受条件、方案和目标值恢复原图。原两名客户分别得 3、5，任意统一报价无法同时表示。未证明原稿其余物流口径的全域等价。"
+    },
+    "P0208": {
+      "draft": "2580c69d37903902524efa61d21db77d37b6cc5f5c216171b8666ad95613578f",
+      "ast": "4455e29b46aef903e82e78615e950f9bfbe93d6a582f033824b33a38cb9e18cd",
+      "sent": "50a53f48b70c42916a6c5251cc159423ad86559e6ee11158d048ca40304b3604",
+      "current": "50a53f48b70c42916a6c5251cc159423ad86559e6ee11158d048ca40304b3604",
+      "modules": {
+        "WholeReference.lean": "aa177bcdb8730362d74703cc42402b25122d217ed10a816e4b2a5eb12d90b5c4",
+        "InputContract.lean": "e7c50e9acd44e8685f9ebe2ad6ad7498a3743522a15860326af99417775cfa02",
+        "Submission.lean": "32caf2733113069416ed2b910cf4199380888ee170c4d3b7a711c2068e5652bd"
+      },
+      "base": "a83a6b7b7b2a9bdd4488df531a35468ed71d5cc2499818dcb310b863126d19ec",
+      "extension": "148edb4086f3225fa2c1ff24feee63db0b0813198a8af7d0c913d3c1e3524fb4",
+      "combined": "15c866a0a3084c787d6c16a72fbbd296102e9c777a20d28b7e7fc7e60cbb6820",
+      "extension_theorems": [
+        "JunctionMode.relax",
+        "JunctionMode.restrict",
+        "JunctionMode.restriction",
+        "JunctionMode.dispatch",
+        "JunctionMode.distinguishes",
+        "ArcDates.restriction",
+        "ArcDates.startAccepted",
+        "ArcDates.rejected",
+        "ArcDates.endRejected",
+        "ArcDates.strictDifference",
+        "ArcDates.endIssue",
+        "ArcDates.sameBill"
+      ],
+      "category": "extension",
+      "title": "连接点跨期判定",
+      "scope": "方向等式只在整段需求恒为零的节点触发。原接口的全部可行解仍可行，若每个需求节点只要某期为零就全期为零，则方案和价值图相同。旧反例在新接口与冻结提交下均可行且费用 0，原接口的所有辅助量均不能补全。未证明其余约束与原稿全域相同。 连接点修正后，期初与期末水头的差异仍足以使整图不等价。改按期末后，阀门状态是否作为公开决策仍有独立差异。同方案费用相等，不能将观察量映射问题归为原稿错误。"
+    },
+    "P0210": {
+      "draft": "0508d84e823cc4aaf908eebbad6eb982d1ce27f9c4809b7c037667b719989aee",
+      "ast": "310aad3c8569a431480a31eb9785ba83be598584a55b21de29460e6cccd9f127",
+      "sent": "bede911a65ed2e5cc87003fb4e9e158cb3717815f36a0118557868fab3f17835",
+      "current": "d110ea891f0585ea17b19fd70eaa320ea3a304e8aa2574cf9717fd8640277a60",
+      "modules": {
+        "WholeReference.lean": "9f7bea84de15ca7a1108f825102b1ebf8bdd841bf4250539550b741083207c01",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "10e5a37aa7e837ff0452e62bf9fbeaf306a740d7b0a6eb7a3a22457e1f142f35"
+      },
+      "base": "db4dddf937f441a2fcb6a22b095fee5b1aa8faf615ae6d0acfb23d0f3f7bac05",
+      "extension": "6344166bce4794d13e554e9c185ae8555741ffca36ce437428c0ebb351888458",
+      "combined": "af2a764f1fe428421d037db03588ea5b0efe3296b14b2f6fa226ca91fabc897a",
+      "extension_theorems": [
+        "FixedDispatch.Version.classify",
+        "FixedDispatch.Version.currentGap"
+      ],
+      "category": "version",
+      "title": "固定三机组",
+      "scope": "实发题面给定三台机组及单一故障。已证固定数据上双向等价，通用机组数的公开接口不等价。"
+    },
+    "P0214": {
+      "draft": "b5d3cfe88499a3f146db2c98e57e9c70619e2ae0f4fbab821062a5c4b3b3d3e4",
+      "ast": "8ba7573ecce02f521be85fe648bed180695a09537e4eec42eeab9073ee54548f",
+      "sent": "5857c3e9514518ad11658f2d0e604b0615b010771d5dae03d8b3fb46f41c5d19",
+      "current": "5857c3e9514518ad11658f2d0e604b0615b010771d5dae03d8b3fb46f41c5d19",
+      "modules": {
+        "WholeReference.lean": "59fc7b48407d5f05da3ed1503ce65d5292aae4b1a61b16c64b2d7d44314acefe",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "14a07c76dbafaf5804bb7fc054cf98cd2275129e46571cfebe524c6d045d31c3"
+      },
+      "base": "f67ec78a825e002f21b6d10bbe6402809b44ce75e1940ab5980667dc334d3d4e",
+      "extension": "5558962f868d64a46647d298e2720df3354ece200484f723d6455c92bb3cdb91",
+      "combined": "151bc3d437870b86de4f95c87260d209529b3957902a85ba7d125533c06e1fee",
+      "extension_theorems": [
+        "SignedMaintenance.exclusionIff",
+        "SignedMaintenance.noCoverIff",
+        "SignedMaintenance.signedConstraints",
+        "SignedMaintenance.integerGraph",
+        "SignedMaintenance.agreesOnSource",
+        "SignedMaintenance.zeroCriterion",
+        "SignedMaintenance.emptyInput"
+      ],
+      "category": "criterion",
+      "title": "零设备与整数减法",
+      "scope": "原稿声明维护设备数 N≥1。在该域内整题等价。按整数解释两处 N−1 时，对含空设备的所有规模已另证整题等价，且在 N≥1 时逐方案与冻结提交一致。零设备、一期、单场景可在公开模型达到费用 0，原稿第 5 行排除。历史自然数减法截断为零，零设备时公开可行当且仅当历史提交可行、不可靠计划集为空且覆盖割数为零。整数解读仅单列，不替换历史 AST。"
+    },
+    "P0347": {
+      "draft": "926f86d4bf654ccbb802ea0c2819a55523e69fe3737921ba7191da3a8cf29986",
+      "ast": "322b99fda7c560aba6c0deab6ef82fb53289fd461e8fb9fbe1c4611590a64f1c",
+      "sent": "a9994b5a197503dd251d6734dbb2ee08820644591786d43045c0059df8d43ab2",
+      "current": "a9994b5a197503dd251d6734dbb2ee08820644591786d43045c0059df8d43ab2",
+      "modules": {
+        "WholeReference.lean": "7801eab701239b07e1b057d6c08b90d1780c2fe76535d7317076815922423284",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "fc8030271177d27b5d3b787271bec8de97be59f671b0862d41f15a0ce665eceb"
+      },
+      "base": "d395bc130a9e8722457173780076a9c5d48ef8692a7304edeb95d0ac30c8ae22",
+      "extension": "e6f153e8503de1a5b9edef948c00cb58ddf411b7efb7a02c19282fbcbab51c2d",
+      "combined": "ce2ecdfe73b506066977046e5bfd768cd81dbf84e9d927224b63f3dd69963739",
+      "extension_theorems": [
+        "ConflictProfile.exactConstraints",
+        "ConflictProfile.graph",
+        "ConflictProfile.criterion",
+        "ConflictProfile.extendsLaw",
+        "ConflictProfile.widened",
+        "ConflictProfile.directedGap"
+      ],
+      "category": "criterion",
+      "title": "有向包裹距离",
+      "scope": "对任意距离矩阵，公开图等于提交图与同区自对、反序超门槛冲突限制的交集。每个提交可行方案均满足这两类限制时且仅在此时两图相等。自距不超过门槛且同区反序超限必然正序超限便足够，无须数值对称。两包裹、同区一台机器人，门槛 1、对角为零、正向距离 1、反向距离 2。共同配送在提交可行，公开图排除。反例仅适用于有向数据，通常的非负门槛、对称零对角距离已证等价。"
+    },
+    "P0353": {
+      "draft": "abd4c16e6efc9b59b601dcf088b4f8d0b6c9075a82e351c1f86e65f797fb8589",
+      "ast": "4e0f253c42ef1b09b7e5c6fef74346590f4a2c342102bf7c32840d5bafef09fd",
+      "sent": "51c5e1e243cf64ccf6163b15dcb652cda0a55c11dce73cc63384fedd112a6572",
+      "current": "51c5e1e243cf64ccf6163b15dcb652cda0a55c11dce73cc63384fedd112a6572",
+      "modules": {
+        "WholeReference.lean": "3674c9591bd849ade8933f0c2c52b1d6fc6d996d8318ebd49ec9a19dff61a3c7",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "035edb8f83323fd545934aecca7b7d850fd44575328490a8b51b0716ca2721cb"
+      },
+      "base": "0ecc35fdd3da29410299630dd1f445583cd4d48fc74beabedb3ee011eccc5350",
+      "extension": "f56e6b38afb699d3118d4f63b021c138b8752e86b5f8ab3c0753d19b885e4649",
+      "combined": "5a40e5ad07dc3f7911cc4c67ef59e18c674a5f328488bf5b8b89c016d36f29d1",
+      "extension_theorems": [
+        "DedicatedRows.visible",
+        "DedicatedRows.exactGraph",
+        "DedicatedRows.impossibleLate",
+        "DedicatedRows.deadlineCut"
+      ],
+      "category": "extension",
+      "title": "专列覆盖范围",
+      "scope": "沿用发车、分配、运量、费用和兼容路线。专列对每一 OD、货类都要满足路径与时限。原公开零坐标外另置私有路线见证。已证新方案图恰为旧图中具有全 OD 路线见证的部分。两条路线耗时分别为 2 和 4，截止均为 4。原先允许的第一次发车 2 现被排除，并证明所有可行方案该发车时刻至多为 0。未宣称原稿其他行整题等价。"
+    },
+    "P0408": {
+      "draft": "06fc5c433817883bb1c6d3aaa71527eccd913c99e51307ebbf548512ff5abfcf",
+      "ast": "73d7fa920047ae59bbc842333711c64c50f4d93099c995b09b1d547c0b3d9529",
+      "sent": "58f4d0beaf527e5828680d2eb7ccf5e8b9aeadc73ebb7c94ff40f128e8522869",
+      "current": "58f4d0beaf527e5828680d2eb7ccf5e8b9aeadc73ebb7c94ff40f128e8522869",
+      "modules": {
+        "WholeReference.lean": "642ab4ae7f13a77f921f90cc566685d6818b920c4c41486a4898b1c25c1f45d8",
+        "InputContract.lean": "686b7359398fb038529243b4eb9e9e6e238d3d0b7828e5d0aa6b84a3ef833479",
+        "Submission.lean": "474efd2ef1741e7b4c50d65c074de9186e80e4a2285682f2e152572936b69d18"
+      },
+      "base": "eeeab4c1f42db55c84a351e739d73d0df892be6a9dc264c6c39f19cf1b4f9e15",
+      "extension": "1d63f33dfcfc02328309b7949ce5203e79a335de97a8fda3b3fb112917829e23",
+      "combined": "0d46f2914db580df0f1570ea76f7d95c405d69c4f93b58738c066f125cc1e7ba",
+      "extension_theorems": [
+        "FlightConditions.allThree",
+        "FlightConditions.graph",
+        "FlightConditions.public",
+        "FlightConditions.isolate",
+        "FlightConditions.progress"
+      ],
+      "category": "extension",
+      "title": "航段时间与地点",
+      "scope": "载货起讫异站、释放时刻非负、异站距离严格正可分别指定。三个条件都关时恢复原公开域，都开时附加原稿三个声明。已证任意组合恰保留符合所选条件的原方案及费用。同站任务、提前释放、异站距离零各有一例单独触发对应条件。采用原稿三项声明时，任一合法排程的每个航段都使时间严格递增。未宣称所有排程转写等价。"
+    },
+    "P0412": {
+      "draft": "c2250a6811e1c2e2e79744d0f43b4ac7c5cdb00d8b8c868d201c6a9ee6b25de9",
+      "ast": "dfd546f5de123c6cba3ad6d7fe9123217b5a23cd9726141574a75cb0b8b006bb",
+      "sent": "1b92579262a551d616494d5bf747d99ed71375c87d3948d57e0423800e1565cc",
+      "current": "1b92579262a551d616494d5bf747d99ed71375c87d3948d57e0423800e1565cc",
+      "modules": {
+        "WholeReference.lean": "546dbb6e80cbd450d4e86736cb15028db37a000399a9cca9076ffa43bccae81d",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "3dfe0500c99d53bd97e5bc9a4d897ee8214172f337f233ae69c224c08c0cb9d4"
+      },
+      "base": "d00d4fa6532d7c1114d94a67b7c1628de6ffd971fc3ea72c634bf6ab16957be3",
+      "extension": "330a0eb9e97a81de162a825f41eaddc1fe6ce519af757943c1180f0f7935ad72",
+      "combined": "3e668ee9ff8cb3f6b10ba66abb44ca618ac84d3b396862ea0442cdce787db361",
+      "extension_theorems": [
+        "ScenarioRouting.acceptedUniform",
+        "ScenarioRouting.feasibleUniform",
+        "ScenarioRouting.restriction",
+        "ScenarioRouting.pricedDemo",
+        "ScenarioRouting.distinguishes"
+      ],
+      "category": "extension",
+      "title": "按场景换乘",
+      "scope": "加入场景维度。时刻表跨场景共享，排队、转乘、车载人数和等候费用仅使用对应场景的比例。统一比例时对任意规模证明接受条件、可行性和目标图完全恢复。反例费用 3 已可表示，旧接口任意共同换乘比例都无法得到该值。未把维度修复作为其他公式等价的证明。"
+    },
+    "P0463": {
+      "draft": "d42fbaac78bf257a64f757258d373c3b7ca0829e25218024ec7af1df0843b81c",
+      "ast": "73cc25f01df22b60595f16dd9c893db57ec714ad38f80de8cc435f4270b729bc",
+      "sent": "fb0208b60cba2f4df3ebc346629fb89301453c42930418dc23ea5525b2218e49",
+      "current": "fb0208b60cba2f4df3ebc346629fb89301453c42930418dc23ea5525b2218e49",
+      "modules": {
+        "SelectedModel.lean": "6edd1135f39448ecbddcdb83491ffd7beb8cee9cbebc70e7db4323a537d2c382",
+        "WholeReference.lean": "50a523ff37f30858fa5a4d1697b8cbcf78837d5a5668f279839ed89142a443c8"
+      },
+      "base": "b31ec8269a225478e773c7d1f1d9a8dc0defe933f6401efefe3f6401f7c900e7",
+      "extension": "33eb227f662820ec48b51ebb2e0cbd33a72d9184724875c67b7d98c131ad6ca8",
+      "combined": "d80bf812abfa75bf694ed3acf3648b1cffb3ae87f6c0123859fbfb65c0a9ccfb",
+      "extension_theorems": [
+        "SignedTourPrices.conservative",
+        "SignedTourPrices.sameOnPositive",
+        "SignedTourPrices.full",
+        "SignedTourPrices.signedExample",
+        "ArithmeticTourCount.rounded",
+        "ArithmeticTourCount.preserved",
+        "ArithmeticTourCount.full"
+      ],
+      "category": "scoped",
+      "title": "负边价与整车数量",
+      "scope": "完整网络、自然数容量和需求、有限联合场景、客户均值按算术平均。保持原逐树边集计费和需求扫描条件。允许带负号的边价，另设仅对总需求比取整的接口。两种接口在各自全部合法输入上均已与原稿直译双向验证。旧域上每一方案与费用不变。负边例的总费用为 −2。独立指定外部均值、无限支撑或其他网络未覆盖。"
+    },
+    "P0467": {
+      "draft": "7351552a4a2b835d40d8927b4d1516f4e2d7ce16bb2df55594a68e8cbfbcbd1d",
+      "ast": "2ac96de08125b21d0b37de7f4fd3a888941f44cc24a00dfc555321c2000fc84a",
+      "sent": "46ff35614868c5aadf1dbfe8e68bbb2dd0b8cfbbf223c3cd6d48ace338afdb8e",
+      "current": "46ff35614868c5aadf1dbfe8e68bbb2dd0b8cfbbf223c3cd6d48ace338afdb8e",
+      "modules": {
+        "SelectedModel.lean": "3af2a3181d36fa274d3e766b675508adef27460b05b111135a7df1a4288bd1f1",
+        "WholeReference.lean": "0d98399944d5c74c3ccef1c06cfeae0a6998289d0ae8f815d682b6978958ee43"
+      },
+      "base": "e680c73cc079f3bfd66bafccb4d70517df5b48fdb9bb9c52a47a058e97a951b7",
+      "extension": "de8cbf3aecdcd4ad0e94755c7b487926c7c2520cac2814d0fcddc1bd292dc05e",
+      "combined": "6667bd7ede27cbf754254ca008dba4921e9440f69317dbb66fa99c495bf98d2d",
+      "extension_theorems": [
+        "PopulationClock.localTest",
+        "PopulationClock.allWindows",
+        "PopulationClock.firstFailure",
+        "PopulationClock.reject",
+        "PopulationClock.naturalStart",
+        "PopulationClock.full"
+      ],
+      "category": "scoped",
+      "title": "整数初始人数",
+      "scope": "实发第 9 行要求存在整人数序列，缩放后初值对所有系统相同，沿用公开布朗运动和极限控制条件。逐系统逐类检查复原人数是否为自然数。所有有限前缀通过等价于存在整人数序列。在此域内已证与原稿双向等价。任一前缀失败即拒绝。任意实数初值口径保留半人反例。单个有限前缀通过不能证明无限条件。"
+    },
+    "P0472": {
+      "draft": "3142cb0f8aac48af621be6c60e899fb74a06a8e9d2a2a82cda919adf2eafc0eb",
+      "ast": "3eb1eb9af6f5357bcf57f596db269a640e8701b3e2c6c57c153f54bcd1378682",
+      "sent": "76cd58c09a18eac17b45e2e579954e8ba4212119d50aba0e28adc14866ba659f",
+      "current": "76cd58c09a18eac17b45e2e579954e8ba4212119d50aba0e28adc14866ba659f",
+      "modules": {
+        "WholeReference.lean": "d1cdd6d86c63bcb170a3bfa9cf4d40732ad5598d591c6aa10d117e4d418c0602",
+        "InputContract.lean": "d193154131b6035adbbd2138b9a64681d74172dd6e0d7d855310227711de77c3",
+        "Submission.lean": "fad68e3e10cab615b7f5794890d4430cea65e04e88ba7ce15d44e86d40448edb"
+      },
+      "base": "65f020b070eec0113a2276636d670d4945fcfa7448683914ffad48e1c86be3c0",
+      "extension": "09ef5bedd4cbf0ff82163e71a200157d28308f5d496e83f0c6c231bccec6a608",
+      "combined": "cd8854a0a697a6a5374c8e1d409a7e881fde807b0a2c4ea5459da02955e38d95",
+      "extension_theorems": [
+        "MenuOutcomes.tieInvariant",
+        "MenuOutcomes.exhibit",
+        "MenuOutcomes.bothIntegrabilityRules"
+      ],
+      "category": "ambiguity",
+      "title": "并列响应",
+      "scope": "若所有最优响应给同一利润，两种规则一致。两种可积约定下均有两项并列响应而利润不同的反例。原稿取最坏值，题面未指定。"
+    },
+    "P0473": {
+      "draft": "72a99a0955a7574d859cd180e7a495db1f4bd69b1950996dd0ed948b32b50574",
+      "ast": "ed099ae70e5c7588a058f2629ff15db7e4c0665052cc08ecf59f3e56001ae248",
+      "sent": "1fc8a254bbdc072e18477dca227ac451fff08361e4d8d7784ad218209a54d341",
+      "current": "1fc8a254bbdc072e18477dca227ac451fff08361e4d8d7784ad218209a54d341",
+      "modules": {
+        "WholeReference.lean": "d61827149b06cbd2731146fc58ed4eabcde9052a6c27395fcbd576dc4ea0010b",
+        "InputContract.lean": "5c6983001f9d91b7f9660f18da89f793ace4cb51522b5ee4529dcfbab0f2afb0",
+        "Submission.lean": "5ae34e835fe0ed8f4287d8659f1375b5d6a38760cb4be18975de9409c1b5339c"
+      },
+      "base": "5967c1c419edb1b34382b906c25b9135f5bb82719bc9acd30d87827ee91dfa08",
+      "extension": "b068ebaf388f1c1044b68af7af8bc99ab782a6316e00ab762d275b343b9cb2f6",
+      "combined": "f1711de426f41759302aefe687acb6a5aa02877260fa76a45c881a5e83cd30ed",
+      "extension_theorems": [
+        "DemandDomain.clippingInactive",
+        "DemandDomain.underA1"
+      ],
+      "category": "scoped",
+      "title": "实际需求与截零",
+      "scope": "在原稿 A1 的几乎处处非负需求条件下，截零不改变销量，整图双向等价。备用截零分支在域外有差异。"
+    },
+    "P0479": {
+      "draft": "414db71691697930f73bc229c112d1a15331628fb31994e2c8cefabcf04e4ffe",
+      "ast": "f8ec429634a1bc75174c924b722feae2761d65ec39a014f0787011219aaea590",
+      "sent": "c0b41bff04afddb97db627ff94eae185a4d719e08e4f037be696400035e0c6f1",
+      "current": "c0b41bff04afddb97db627ff94eae185a4d719e08e4f037be696400035e0c6f1",
+      "modules": {
+        "WholeReference.lean": "927ffa6d29a5de2e83bcd4152bc8936aabfb4d7959eb0cb0e5c5803ca85a47b6",
+        "InputContract.lean": "a795f4dbecdc6e1728b2096c2a19faa99838b4cf0b5b0390ea2298ca28076d6e",
+        "Submission.lean": "1ac31f8627d8c980c5f78e2b2f8c3490ab9fb4b49c3d02db985a1c6c3b0a64c6"
+      },
+      "base": "b8d061deaf7461ec0d2033ec545c42e46b57846bdc8b267332a65f3fda4b6553",
+      "extension": "0afe3e001379527f2789c9a72279d39fd780f2022635635e99eee1702f95f128",
+      "combined": "7a7dc5f202be442ac2c54e041d9f915a47b51cd9049767553a840d872e56706d",
+      "extension_theorems": [
+        "MetricGap.axisAllSamples",
+        "MetricGap.diagonalOnly",
+        "MetricGap.fullMetricOutside"
+      ],
+      "category": "ambiguity",
+      "title": "核函数的度量矩阵",
+      "scope": "任意样本在对角逆度量下精确还原两轴核。正定且交叉项为 1 的矩阵不能由两长度表示，原反例的预测和可行性差异保留。未将历史转写的完整矩阵归给原稿。"
+    },
+    "P0480": {
+      "draft": "5b1771bba4bdd63d755cfcd79bcfa329f7ac902b95d745c4190941a22c1219ff",
+      "ast": "f06ccfa2ec0ad3071e26efd5ffe6a8bff8c23690db8dcd14adda50f5f9dad6be",
+      "sent": "636199908fdf5a58dd41b0b1a9699f9839f6dc45aaf38573eb828328911a2eef",
+      "current": "636199908fdf5a58dd41b0b1a9699f9839f6dc45aaf38573eb828328911a2eef",
+      "modules": {
+        "WholeReference.lean": "60e2b36048e64cb8b82c47a9ddc1c59709a6196707062941898b69045c5cd33f",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "0599b8d4317f147125c7a5c11159cd35b4017101c3658b536653fa33aa9e5d0b"
+      },
+      "base": "3da5962b629cb4f9745b78a5294eb3853edbf7b9e39e2a34ff5d2ccb198d9aa8",
+      "extension": "8cd476381068bccb31993baa5b3d23ec66f4056ce3d6eaab8bf26a15ebf79214",
+      "combined": "1b0835cefa2c2806f475b848e1424553c2cb3d84c3f8f63c308b53391f934ab5",
+      "extension_theorems": [
+        "GeneratedBoxes.restriction",
+        "GeneratedBoxes.span",
+        "GeneratedBoxes.coverage",
+        "GeneratedBoxes.supportTest",
+        "GeneratedBoxes.feasibleTrial",
+        "GeneratedBoxes.sharedRecord",
+        "GeneratedBoxes.resolves"
+      ],
+      "category": "extension",
+      "title": "按计划和步生成包络",
+      "scope": "包络按计划和时步预先给定，仍须覆盖完整投影集合。证明任意维度下非负坐标半径的对角包络恰等价于逐坐标覆盖，旧外部函数可完整嵌入。原单步例使用中心 (1,0) 和半径 (2,0)，不再受外部半径 3 影响，冻结提交与新接口的见证计划费用均为 0。未证明原递推在所有数据上都正确计算包络。"
+    },
+    "P0484": {
+      "draft": "425cae300976c58a7649bb1872aeadd3bf87d3a1beb2494f76e3ce94bf74cf06",
+      "ast": "a7ce1dcde368e361b382b79c6d7ca3befea76cb738b2f89f509f3491c8629f57",
+      "sent": "aae8890afeb8a90be05b2b20ebf5922554d2d091c06f3973bd8e30b6da162637",
+      "current": "aae8890afeb8a90be05b2b20ebf5922554d2d091c06f3973bd8e30b6da162637",
+      "modules": {
+        "WholeReference.lean": "079c8165bed58e2f457403a4333ef428aa42417029658826547e4b0b45bf145e"
+      },
+      "base": "65c87ba3b3481a592d8bb1e5e9ecf89952046c7c12bf0e88ca93b1a78c8d4bc5",
+      "extension": "3991f03a489e78d802f7d310dfe8418f6cebc792fc1d62f17a8fffa3a07bae44",
+      "combined": "fe73fc60b571dd5617a4755a0fbdcdadf684e948e6e42a0ca2e86b4706807fab",
+      "extension_theorems": [
+        "IssueAnchor.sameRow",
+        "IssueAnchor.unchanged",
+        "IssueAnchor.issuedNow",
+        "IssueAnchor.priorRejected"
+      ],
+      "category": "extension",
+      "title": "首次呼叫时钟",
+      "scope": "采用 default 公开模型。旧路线的首时刻不晚于根请求，根节点先用原 advance 推进，恰在该时刻完成的站点已计完成。非根推进、信息和基线费用保留。若根输入已就绪且再次推进不改变状态，两种时钟的全部方案和费用一致。原反例在新接口可达秩 (1,2)、费用 2，并排除旧秩 (2,3)。此证明只对 default 参考，不追认历史 r20 AST。"
+    },
+    "P0486": {
+      "draft": "db662592b00236de7c41ec295fff454d475393c032272ae5c69187f64fa0d287",
+      "ast": "12c7e1c40ef0ee4eeaadd616a3d5977e234c9d13b7605ac5f9bbb2c8330afefd",
+      "sent": "b87f52a87e642dca5a58bd73aec58ac68d1bd7026513f9d19158ef2f8a94e726",
+      "current": "b87f52a87e642dca5a58bd73aec58ac68d1bd7026513f9d19158ef2f8a94e726",
+      "modules": {
+        "WholeReference.lean": "be941d30f1e5b7943d7447bc7c7c40fccf055b84ed9591857d9e3b5588d71b2f"
+      },
+      "base": "9cbb2a7c54a694bd45c90ee75787813ee3ca5079e2011c43ef54197bf586d20f",
+      "extension": "55b4f9287fdd82e84142d3ec5e460ae949369b4f0ac1cadfbf10ff900ac98f42",
+      "combined": "d3bb5ed8edc6f40bd6c40965ce0017b2bad9d364cad275fd5a83b43a02f954d7",
+      "extension_theorems": [
+        "RejectedArrival.embedSales",
+        "RejectedArrival.strictInfo"
+      ],
+      "category": "ambiguity",
+      "title": "可观察到访记录",
+      "scope": "可见历史按成交记录或成交记录加严格在先的到访时间切换，不泄露愿付价。仅看成交的策略可逐路径嵌入，正概率场景下反向不成立。"
+    },
+    "P0491": {
+      "draft": "a32d662680656c23a37bfcc5f5d753a652b135d7a2775778ac394d285e8ebd65",
+      "ast": "d3f4d1e87eacbcc632a3a32f93c9b64087f39e8960b75bd041376847028a64bb",
+      "sent": "0e700f254be2b20d5cca7122935487aceaeafb4ef812029b819a25d046bbce53",
+      "current": "0e700f254be2b20d5cca7122935487aceaeafb4ef812029b819a25d046bbce53",
+      "modules": {
+        "SelectedModel.lean": "1a05d1deb3ab26658ba17caf3356360f9ca7346eafdf8677ad82b400c4b499c2",
+        "WholeReference.lean": "a95d0610f27d820486b7a2295e7716fec29c78eadba393b274575f999e484e7a"
+      },
+      "base": "955977eb30535d0632e8861850e4b3ae6c93f2e0a44f20864c6a15f7af2d76a5",
+      "extension": "24f99863e9f3af061673d39152ca7478e834a69529b8ceb0a07b86c3bebf0a96",
+      "combined": "eaa2940fbdd8696ce3843a8c5cf4fe2905af0f8abf56b76d0e0618365def9c77",
+      "extension_theorems": [
+        "FiniteQuotes.graph",
+        "FiniteQuotes.different",
+        "FiniteQuotes.dominated"
+      ],
+      "category": "policy",
+      "title": "可报价集合",
+      "scope": "精确刻画删去负价后的方案图。负价截零保留任意有限到达记录的销售与暴露，逐笔收入不降，完整方案图仍不相等。"
+    },
+    "P0496": {
+      "draft": "165180e0548ee505d787ba8cd222dcf255044a740905861e94362cc45aa82c75",
+      "ast": "51f3aaaecf46c3e6160cdbd719370ad0a749acaec33387c05436a6a2473d6e4c",
+      "sent": "a36d268d22c6557d8bbd9288f91456058f79530c082211fe2552e0dbc845cd86",
+      "current": "a36d268d22c6557d8bbd9288f91456058f79530c082211fe2552e0dbc845cd86",
+      "modules": {
+        "WholeReference.lean": "d8a10b8cfb5e2b2a66febfa10fb43c88afd880a96012bf24ea651118ba09a41a",
+        "InputContract.lean": "72ca6681b3eccf797c3c0bf7f283f01d8412326224de9d8376a9b1616d479aac",
+        "Submission.lean": "46d5a6ac569e7058b106ff3e59d500bf2c6152546bdbadafad82e60b2fbefb9e"
+      },
+      "base": "52d12318e5beca02872ae2cdfb9fa2e475dbb1d3b4a350143e541ae4646170ef",
+      "extension": "492076fb67246efe7ee8b7b21b333166bc2633914f84980d04a8033c5d568035",
+      "combined": "15db14c0c5ccc0a3f910168d5eb3736d31902895677ba43631bce63fea1e0455",
+      "extension_theorems": [
+        "Pooling.certify",
+        "Pooling.submittedValue"
+      ],
+      "category": "witness",
+      "title": "对称混同均衡",
+      "scope": "针对任意内点先验，检验所给均衡的可行性、对称性以及两类型的收益。只检验题目要求的一个均衡，不比较所有策略图。"
+    },
+    "P0502": {
+      "draft": "e06fc373d6e3b7cd3909f36c9b20a058552dfe37efdfd02ebcb0bdfaaa546081",
+      "ast": "2e1d3f721470135351c9a3747096f8fdf841fe7399e61141b9552645311e89a8",
+      "sent": "e81cc83994a5dbd151f82f0a0d818f442811afe74012a626671e0dcb3fddbabf",
+      "current": "e81cc83994a5dbd151f82f0a0d818f442811afe74012a626671e0dcb3fddbabf",
+      "modules": {
+        "WholeReference.lean": "551f2a5387a8e544e86f2852f9909c0149a1b86dcca41aa3032960c82ab12b3b",
+        "InputContract.lean": "f3d6e0e54f0f07a72e16468efaf18f76aac0fd95b77eef630681752901f79e76",
+        "Submission.lean": "ff7440c2dc07df5f165ab0c938adec1a936e8fd24f86f0415c67cffc8c339c5e"
+      },
+      "base": "b532ac7885c60469160dcbb4fb97b03dabe99ea1cc6c79cba8152feef4118624",
+      "extension": "84fd92b886db132b623e4d55d33bbdd7c50649c915b8f324d3ae9aaaf95fb463",
+      "combined": "e92691af3270ecc4cc1621b20a17cab6d8223a6e7091b0d10c6f46d82b53ab44",
+      "extension_theorems": [
+        "DispatchSwap.emptyEquivalent",
+        "DispatchSwap.unchangedWhenIdle"
+      ],
+      "category": "scoped",
+      "title": "接班车辆载客数",
+      "scope": "在题面期望算子下，交接清空与原稿经可逆坐标对齐后的整图双向等价。无交接时与旧规则同值。"
+    },
+    "P0505": {
+      "draft": "70ab3666efc90f1b125373851a7f898cefd0d92df963e7cf77b25c49616030f2",
+      "ast": "df421fe019b03b03f6da90d0c0db017c5d03be1a86fe5b81bb8e70eab52dd6ed",
+      "sent": "df16046a6848d78cdc1e1a97f24834ee9585b7493eb6d0f4c26a915f34ca0c19",
+      "current": "df16046a6848d78cdc1e1a97f24834ee9585b7493eb6d0f4c26a915f34ca0c19",
+      "modules": {
+        "WholeReference.lean": "6a3bf7348626cc3b091329f8c8e3c9359480760baf54e39254cc0f2e64469694",
+        "InputContract.lean": "a795f4dbecdc6e1728b2096c2a19faa99838b4cf0b5b0390ea2298ca28076d6e",
+        "Submission.lean": "e4fec9b7c6552fc3160de007c68ed20891a7a8943bc1f471d61dee7c7c6119f3"
+      },
+      "base": "71786a322e9adfa0e392a3f2e93ee36e5a5d430feb15dcdf29c1bac3b5e96ffb",
+      "extension": "19321fe505f5ab60056609d41e4ccf7e53593f40625cde07a473b7c001a75011",
+      "combined": "c42bc2dedca00dc37270cbd2dba0c6f80b0e5766f34a526bba2f504119faa6e0",
+      "extension_theorems": [
+        "QueuePaths.aeGraph",
+        "QueuePaths.exactDifference"
+      ],
+      "category": "ambiguity",
+      "title": "逐路径与几乎处处",
+      "scope": "在相同瞬时服务份额和有限费用下，逐路径图恰为几乎处处图再要求每条路径队列合法。未完备观测及给定更新律下两者有差异，未断言最优期望不同。"
+    },
+    "P0522": {
+      "draft": "81bab78e79584c3c8bed8629e976b33e27ce9861851961d1e98463a4a721b564",
+      "ast": "514908466a1a11a3747b736b023ea2bb9782d1585a35ba9850d631816f64fc10",
+      "sent": "aebe2ab66762245c8f3d7afe2c0ab99e5bab71c59bb41d8ec292de00246a56a0",
+      "current": "aebe2ab66762245c8f3d7afe2c0ab99e5bab71c59bb41d8ec292de00246a56a0",
+      "modules": {
+        "WholeReference.lean": "4e406437ab78de3897b86e88109016f94c18ef93e2eace9e11af13a07c52dc44"
+      },
+      "base": "ac881b1940dae20f5e67235027ceb475053e079032e0b1c07a1e66b83962b13c",
+      "extension": "3b809942da19f75fbb76b2136eca6812bfdbee7e36497ebcf054e42f5fdfb6ec",
+      "combined": "66fb7e642ea878a5155a2d0103f21b5aa37d732df6521c2e275ca84fa252e19b",
+      "extension_theorems": [
+        "SoldOut.restore",
+        "SoldOut.recovers",
+        "SoldOut.permits"
+      ],
+      "category": "ambiguity",
+      "title": "需求与实际销量",
+      "scope": "信息、容量和收入同时使用所选累计量。无超卖时两者逐方案相同。库存为 1 的正概率双到达例使公开需求约束拒绝恒价，销量截断约定允许该恒价。"
+    }
+  },
+  "checker": "9e581e902f8bd8528f7aa4f15f69a1c3bd46a44f",
+  "reference": "cbaa294fda349fb3542107937ab6395228ea0a23",
+  "lean": "Lean (version 4.8.0, x86_64-unknown-linux-gnu, commit df668f00e6c0, Release)"
+}

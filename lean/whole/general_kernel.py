@@ -63,6 +63,7 @@ def _prepare(pid, folder, lean, work, state):
         raise ValueError(f"{pid}: no pinned reference or conditional rule")
     source = folder / "lean/AllocationVariants.lean"
     basis.verify_allocation_conventions(folder)
+    (work / "AllocationWitness.txt").write_bytes((folder / "lean/RouteCounterexample.lean").read_bytes())
     basis.compile_module(basis.with_mathlib(lean), work, source)
     rules = {r: "AllocationVariants.model ." + r + " p" for r in ("divisible", "wholeUnits")}
     return ("AllocationVariants", "Nat", "AllocationVariants.Input", "AllocationVariants.Plan", "ℝ", rules)
@@ -302,6 +303,16 @@ _RESOURCE = re.compile(r"out of memory|memory limit|stack overflow|deep recursio
                        r"Lean exited with (?:-1073741571|3221225725|137|-9)\b", re.I)
 
 
+class _SampleDetail(tuple):
+    """Keep the existing three-item contract and expose the audited indices."""
+
+    def __new__(cls, constructed, admitted, witness):
+        accepted = [i for i, flag in enumerate(admitted) if flag == "true"]
+        item = super().__new__(cls, (constructed.count("true"), len(accepted), witness))
+        item.admitted_indices = accepted
+        return item
+
+
 def _proof_result(compiler, work, source, samples=0):
     try:
         # A tactic (or the kernel reducing its term) can get stuck outside
@@ -341,8 +352,18 @@ def _proof_result(compiler, work, source, samples=0):
             if any(a == "true" and c != "true" for c,a in zip(constructed, admitted)):
                 raise ValueError("admission without a constructed input")
             witness = states.index("different") if "different" in states else None
-            detail = constructed.count("true"), admitted.count("true"), witness
+            detail = _SampleDetail(constructed, admitted, witness)
             return ("different" if witness is not None else "unknown"), detail, None
+        if "#print axioms rowsForward\n" in source:
+            from whole.solver_sections import PARTS
+            basis.rows.audit(output, PARTS)
+            flags = re.findall(r"(?m)^(true|false)\s*$", output)
+            if len(flags) != len(PARTS) or states[0] == "different":
+                raise ValueError("missing or ambiguous transfer component evidence")
+            evidence = dict(zip(PARTS, (flag == "true" for flag in flags)))
+            if states[0] == "equivalent" and not all(evidence.values()):
+                raise ValueError("partial transfer cannot certify equivalence")
+            return states[0], evidence, None
         return states[0], None, None
     except ValueError as error:
         return "unknown", None, "certificate-audit-error: " + str(error)[:600]
@@ -400,7 +421,8 @@ def _check_identity(pid, work, compiler, options, transfer):
         proof_limits.mark_phase(phase)
 
 
-def _one(pid, work, compiler, interface, compiled):
+def prepare_submission(pid, work, compiler, interface, compiled):
+    """Elaborate the same typed AST for native and source-contract checks."""
     module, param, inp, plan, val, rules = interface
     imports = compiled.get("imports", ())
     header = "\n".join("import " + m for m in dict.fromkeys([module, "Pilot", "Reformulation", *imports]))
@@ -443,7 +465,15 @@ def _one(pid, work, compiler, interface, compiled):
             return {"problem": pid, "stage": "referee-resource-limit", "whole": "not-graded",
                     "reason": str(error)[:1000]}
         return {"problem": pid, "stage": "validation", "whole": "invalid-submission", "reason": str(error)}
-    from unified import supplement
+    return options
+
+
+def _one(pid, work, compiler, interface, compiled):
+    module, _, _, _, _, rules = interface
+    options = prepare_submission(pid, work, compiler, interface, compiled)
+    if isinstance(options, dict):
+        return options
+    from unified import supplement, counter41
     mode = supplement.module_kind(module, rules)
     receipt = supplement.early(pid, work, compiler, mode)
     if receipt is None:
@@ -457,6 +487,18 @@ def _one(pid, work, compiler, interface, compiled):
                 "compiled_submission_sha256": sha256((work / "Submission.lean").read_bytes()).hexdigest(),
                 "reference_sha256": sha256((work / "WholeReference.lean").read_bytes()).hexdigest(),
             }
+        elif module == "Reference" and rules == {"fixed": "Contract.asModel p (Reference.model p)"}:
+            receipt["pilot_binding"] = {
+                name: sha256((work / name).read_bytes()).hexdigest()
+                for name in ("Submission.lean", "Contract.lean", "Reference.lean", "Pilot.lean")
+            }
+        elif module == "AllocationVariants":
+            receipt["allocation_binding"] = {
+                name: sha256((work / name).read_bytes()).hexdigest()
+                for name in ("Submission.lean", "AllocationVariants.lean")
+            }
+            if "allocation_proof" in receipt:
+                assert receipt["allocation_proof"]["binding"] == receipt["allocation_binding"]
         if "lean_binding" in receipt:
             counter41.attempt(pid, work, compiler, compiled, receipt)
         interpreted = semantic32.check_ready(pid, work, compiler, interface, business_receipt=receipt)
@@ -467,16 +509,40 @@ def _one(pid, work, compiler, interface, compiled):
         if mode == "Submission" and receipt.get("proof_extension"):
             from unified import scope_notes
             scope_notes.inspect(pid, work, compiler, receipt)
+        if "lean_binding" in receipt:
+            from whole import scope_audit
+            local = scope_audit.inspect(work, compiler, "Submission")
+            if local is not None:
+                receipt["scope_evidence"] = local
     return receipt
 
 
 def _prove_current(pid, work, compiler, interface, compiled, options):
     module, param, inp, plan, val, rules = interface
+    if (module == "AllocationVariants" and rules ==
+            {r: "AllocationVariants.model ." + r + " p" for r in ("divisible", "wholeUnits")}):
+        from whole import pair_proofs
+        ev = pair_proofs.allocation_gate(work, compiler)
+        if ev:
+            return dict(problem=pid, stage="lean", whole="convention-dependent",
+                        variants={"divisible": "equivalent", "wholeUnits": "different"},
+                        certificate="conditional-variant-proofs", allocation_proof=ev,
+                        criterion="lean-plan-1", scope="reference-only", business_status="requires-review")
+    if module == "Reference" and rules == {"fixed": "Contract.asModel p (Reference.model p)"}:
+        from whole import pilot_numeric
+        numeric = pilot_numeric.attempt(pid, work, compiler)
+        if numeric:
+            return numeric
     imports = compiled.get("imports", ())
     # Only try additional theorems after type-checking this exact submission.
     from unified import (arrival31, clock59, gap31, live, observables31, pipeline,
                          r20_evidence, real31_extra, replacement31, scoped31)
     if module == "WholeReference" and list(rules) == ["fixed"]:
+        from whole import pair_proofs
+        if rules["fixed"] == "WholeReference.model p":
+            checked = pair_proofs.attempt(pid, work, compiler)
+            if checked:
+                return checked
         witness = real31_extra.check_ready(pid, work, compiler)
         if witness:
             return witness
@@ -531,7 +597,26 @@ def _prove_current(pid, work, compiler, interface, compiled, options):
     decoded = {}
     obstruction = {}
     attempts = {}
+    common_trace = {}
+    if (module == "AllocationVariants" and isinstance(compiler, basis.rows.LeanWithImports)
+            and rules == {r: "AllocationVariants.model ." + r + " p" for r in ("divisible", "wholeUnits")}
+            and not proof_limits.expired()):
+        from whole import solver_search
+        # A single countermodel quantified over the rule refutes both
+        # variants. An unsuccessful attempt leaves each ordinary search intact.
+        prefix = "import PlanGraph\nimport GraphTransfer\nimport Submission\n" + options
+        common, common_trace = solver_search.separate_allocation(_proof_result, compiler, work, prefix, compiled)
+        if failure := solver_search.audit_error(common_trace):
+            return {"problem": pid, "stage": "certificate-audit-error", "whole": "not-graded",
+                    "reason": failure}
+        if common == "different":
+            for rule in rules:
+                results[rule] = common
+                attempts[rule] = dict(attempted=1, completed=1, constructible_inputs=1,
+                                      admitted_inputs=1, solver_search=common_trace)
     for rule, gold in rules.items():
+        if rule in results:
+            continue
         probe_import = "import Probe\n" if module == "Reference" else ""
         prefix = "import PlanGraph\nimport GraphTransfer\nimport Submission\n" + probe_import + options
         mathlib = isinstance(compiler, basis.rows.LeanWithImports)
@@ -572,13 +657,26 @@ def _prove_current(pid, work, compiler, interface, compiled, options):
             decoded[rule] = extra
         # A refuted identity graph may still admit a different business decoder.
         bound_refutation = next((n["graph_refutation"] for n in diagnostics if "graph_refutation" in n), None)
-        if bound_refutation is not None:
-            status, issue = "different", None
-        else:
+        counts = {"attempted": 0, "completed": 0, "constructible_inputs": 0, "admitted_inputs": 0}
+        if common_trace:
+            counts.update(attempted=1, solver_search=common_trace)
+        fixed = mathlib and module == "WholeReference" and rules == {"fixed": "WholeReference.model p"}
+        searched = False
+        status, issue = ("different" if bound_refutation is not None else "unknown"), None
+        if fixed and status == "unknown" and not proof_limits.expired():
+            from whole import solver_search
+            # Two graph attempts can consume 720 seconds each. Try the same
+            # bounded blocks first for recognizable structures. On a miss,
+            # retain the ordinary searches under the original deadline.
+            if solver_search.prioritize(work, source, compiled):
+                searched = True
+                status, issue = solver_search.search_fixed(
+                    _proof_result, compiler, work, prefix, source, compiled, budget, counts)
+        if status == "unknown" and issue is None:
+            proof_limits.mark_phase("whole-graph-proof")
             status, _, issue = _proof_result(compiler, work, extensions + prefix + proof)
         if issue and issue.startswith("certificate-audit-error:"):
             return {"problem": pid, "stage": issue.partition(":")[0], "whole": "not-graded", "reason": issue}
-        counts = {"attempted": 0, "completed": 0, "constructible_inputs": 0, "admitted_inputs": 0}
         if issue:
             counts["fast_search_issue"] = issue
         if issue and (issue in ("recursion-depth", "attempt-timeout") or
@@ -595,6 +693,23 @@ def _prove_current(pid, work, compiler, interface, compiled, options):
         if status == "unknown" and issue not in {"timeout", "resource-limit"}:
             status, counts["extended_search"] = pipeline.search(
                 pid, work, compiler, interface, compiled, rule, gold)
+        if (status == "unknown" and issue not in {"timeout", "resource-limit"}
+                and module == "Reference" and rules == {"fixed": "Contract.asModel p (Reference.model p)"}
+                and not proof_limits.expired()):
+            from whole import solver_search
+            status, trace = solver_search.prove_contract(_proof_result, compiler, work, prefix)
+            counts["solver_search"] = trace
+            if failure := solver_search.audit_error(trace):
+                return {"problem": pid, "stage": "certificate-audit-error", "whole": "not-graded",
+                        "reason": failure}
+        if (status == "unknown" and issue not in {"timeout", "resource-limit"} and fixed and not searched
+                and not proof_limits.expired()):
+            from whole import solver_search
+            status, failure = solver_search.search_fixed(
+                _proof_result, compiler, work, prefix, source, compiled, budget, counts)
+            if failure:
+                return {"problem": pid, "stage": "certificate-audit-error", "whole": "not-graded",
+                        "reason": failure}
         if status == "unknown" and issue not in {"timeout", "resource-limit"}:
             # Amortize Mathlib loading. Separate namespaces and axiom audits:
             # one independent theorem per seed, never infer a positive result
@@ -602,7 +717,7 @@ def _prove_current(pid, work, compiler, interface, compiled, options):
             proof_limits.mark_phase("counterexamples")
             numeric = mathlib and not counts.get("fast_search_issue", "").startswith("dependency-unavailable:")
             trial_prefix = ("import Mathlib.Tactic.NormNum\n" if numeric else "") + prefix
-            seeds = list(_seeds())[:budget]
+            seeds = list(_seeds())[:budget - counts["attempted"]]
             if pid == "P0019" and not issue and seeds and not basis.pilot.has_reference(pid):
                 # Some process models cannot be separated on a countable
                 # sample space. Only skip probe classes proved equivalent
