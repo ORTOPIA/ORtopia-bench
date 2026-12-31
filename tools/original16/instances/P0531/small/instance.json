@@ -1,0 +1,59 @@
+{
+  "model_sha256": "695576322459bb0d0c62f112448f258692c5fe2f0ed9d1690a41ddb66d681db1",
+  "parameters": {
+    "adjustment": "adapted cumulative nondecreasing controls, no artificial cap",
+    "id": "small_02",
+    "parameters": {
+      "brownian_drift": -0.14358494221074738,
+      "brownian_variance_rate": 1.5484131214869825,
+      "derived": {
+        "brownian_law": {
+          "drift": -0.14358494221074738,
+          "kind": "brownian",
+          "variance_rate": 1.5484131214869825
+        },
+        "coordinate_process": {
+          "kind": "coordinate_projection"
+        },
+        "expectation": {
+          "kind": "expectation",
+          "law": "derived.brownian_law"
+        }
+      },
+      "discount_rate": 0.9296875,
+      "downward_unit_cost": 0.5078125,
+      "holding_cost": {
+        "negative_slope": 2.796875,
+        "positive_slope": 1.3203125
+      },
+      "holding_cost_slope_bound": 2.796875,
+      "initial_profile": {
+        "initial_content": -5.1042399432335515,
+        "receipts": [
+          {
+            "amount": 0.38671875,
+            "due_time": 0.21875
+          },
+          {
+            "amount": 0.41015625,
+            "due_time": 0.4453125
+          },
+          {
+            "amount": 0.31640625,
+            "due_time": 0.671875
+          },
+          {
+            "amount": 0.390625,
+            "due_time": 0.8984375
+          }
+        ]
+      },
+      "lead_time": 1.125,
+      "upward_unit_cost": 0.390625
+    },
+    "review": "continuous"
+  },
+  "problem": "P0531",
+  "tier": "small",
+  "version": "paper-domain-v1"
+}

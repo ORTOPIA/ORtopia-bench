@@ -1,0 +1,86 @@
+{
+  "model_sha256": "37c38256e8541cc82391394f371f35a5bdd5cf04971660015ed97a7b82660717",
+  "parameters": {
+    "action_domain": "continuous_cartesian_product",
+    "d": 1,
+    "hi": [
+      10.0
+    ],
+    "id": "I001",
+    "lo": [
+      0.0
+    ],
+    "objective": "Discounted continuous-time reflected diffusion, equations (11)-(12). No finite tree or joint-action menu.",
+    "parameters": {
+      "action_cost_coefficients": [
+        1.2863536918837146
+      ],
+      "baseline_service_rate_0": 1.75,
+      "boundary_penalty_coefficients": [
+        0
+      ],
+      "derived": {
+        "Q": [
+          [
+            0.0
+          ]
+        ],
+        "action_lower": [
+          0.0
+        ],
+        "action_upper": [
+          10.0
+        ],
+        "brownian_motion": {
+          "covariance": [
+            [
+              2.625
+            ]
+          ]
+        },
+        "covariance_matrix": [
+          [
+            2.625
+          ]
+        ],
+        "reflection_matrix": [
+          [
+            1.0
+          ]
+        ],
+        "running_cost": {
+          "action_coefficients": [
+            1.2863536918837146
+          ],
+          "holding_coefficients": [
+            1.931576889537607
+          ]
+        },
+        "state_dimension": 1
+      },
+      "discount_rate": 0.0625,
+      "downstream_buffer_count": 0,
+      "holding_cost_coefficients": [
+        1.931576889537607
+      ],
+      "initial_state": [
+        1.8062193762146093
+      ],
+      "regular_interarrival_scv": 0.75,
+      "service_rate_corrections": [
+        10
+      ],
+      "service_time_scv": [
+        0.75
+      ],
+      "thin_arrival_rates": [
+        10
+      ]
+    },
+    "seed": 16053000,
+    "tier": "small"
+  },
+  "problem": "P0530",
+  "tier": "small",
+  "version": "paper-domain-v1"
+}

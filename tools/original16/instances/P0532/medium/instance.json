@@ -1,0 +1,33 @@
+{
+  "model_sha256": "4815c544879472308fa2a138a2420a19966e0f9a6908f0ce65ee5de1dce49e59",
+  "parameters": {
+    "cost": "x+y",
+    "distortion": {
+      "power": 2
+    },
+    "domain": "all Borel couplings",
+    "marginals": [
+      {
+        "quantile_ascending": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "quantile_ascending": [
+          0,
+          2,
+          0,
+          1
+        ]
+      }
+    ],
+    "model_id": "distorted-optimal-transport-eq9",
+    "objective": "minimize the distorted expectation of c(X,Y) under the joint law",
+    "problem": "P0532"
+  },
+  "problem": "P0532",
+  "tier": "medium",
+  "version": "paper-domain-v2"
+}

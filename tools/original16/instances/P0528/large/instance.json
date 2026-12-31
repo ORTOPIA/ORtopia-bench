@@ -1,0 +1,147 @@
+{
+  "model_sha256": "1549b70bb9d9d81c6d4db05f06f8d764ea185e214d2a8ed6fd01c065905439d6",
+  "parameters": {
+    "constraints": "pointwise",
+    "decisions": {
+      "B(x,y)": "positive integrable real stop spacing (km)",
+      "H_Id(x)": "positive integrable real distribution headway (hours)",
+      "H_Ip(x)": "positive integrable real collection headway (hours)",
+      "S_I(x)": "positive integrable real line spacing (km)"
+    },
+    "demand_encoding": "tensor_Bernstein_coefficients_x_over_L_y_over_W",
+    "domain": "x in [0,L], y in [0,W], constraints (15c)-(15f) at every x",
+    "id": "continuous_3",
+    "objective": "Equations (1)-(15), (D1)-(D2). Integrate area terms over the full rectangle.",
+    "optimization_direction": "min",
+    "parameters": {
+      "alighting_time": 0.0005555555555555556,
+      "boarding_time": 0.0011111111111111111,
+      "bus_capacity": 19,
+      "bus_cruise_speed": 25,
+      "capacity_rate_coefficients": {
+        "a_m": 2.068,
+        "a_v": 0.0314,
+        "b_m": 0.108,
+        "b_v": 0.0039,
+        "c_m": 2
+      },
+      "collection_demand": [
+        [
+          284.740004,
+          296.013761,
+          308.685589,
+          308.978664,
+          316.70708,
+          332.198892
+        ],
+        [
+          242.547931,
+          251.712715,
+          271.240334,
+          278.495209,
+          287.383419,
+          305.573346
+        ],
+        [
+          210.670843,
+          227.779362,
+          245.748325,
+          255.918227,
+          270.311945,
+          288.735429
+        ],
+        [
+          200.827114,
+          210.746598,
+          223.907742,
+          237.57662,
+          255.206653,
+          270.172215
+        ],
+        [
+          188.991948,
+          196.358239,
+          208.172454,
+          214.523088,
+          223.065653,
+          242.344818
+        ],
+        [
+          152.246203,
+          161.186656,
+          177.186558,
+          190.644298,
+          196.014808,
+          195.462532
+        ]
+      ],
+      "distribution_demand": [
+        [
+          163.714342,
+          157.83366,
+          145.391839,
+          131.709122,
+          117.343393,
+          109.932044
+        ],
+        [
+          183.918474,
+          176.406096,
+          160.173161,
+          147.584357,
+          132.371556,
+          117.392244
+        ],
+        [
+          202.806662,
+          187.086362,
+          175.639574,
+          165.174531,
+          155.891876,
+          133.926772
+        ],
+        [
+          218.181443,
+          212.925653,
+          200.239192,
+          188.009442,
+          177.287598,
+          159.873528
+        ],
+        [
+          236.046118,
+          239.504967,
+          226.379155,
+          209.255246,
+          189.623114,
+          177.463759
+        ],
+        [
+          275.907958,
+          260.108855,
+          244.478038,
+          221.662399,
+          202.500745,
+          186.490109
+        ]
+      ],
+      "feeder_to_trunk_transfer_delay": 0.05,
+      "fixed_stop_time": 0.0033333333333333335,
+      "maximum_feeder_headway": 0.5,
+      "minimum_feeder_headway": 0.05,
+      "region_length": 3,
+      "region_width": 2,
+      "stop_cost_rate": 0,
+      "trunk_headway": 0.08333333333333333,
+      "trunk_to_feeder_transfer_delay": 0.05,
+      "value_of_time": 20,
+      "walking_speed": 2
+    },
+    "scope": "continuous_spatial_design_fixed_capacity",
+    "seed": 16052824,
+    "variables": "function_space"
+  },
+  "problem": "P0528",
+  "tier": "large",
+  "version": "paper-domain-v1"
+}

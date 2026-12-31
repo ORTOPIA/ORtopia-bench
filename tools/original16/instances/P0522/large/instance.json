@@ -1,0 +1,26 @@
+{
+  "model_sha256": "c2919f90d499a43c429a38325aa192ccabbcb825c39bcec02d295cd0c1cb5f68",
+  "parameters": {
+    "parameters": {
+      "demand_rate_bound": 190000,
+      "demand_slope_lower": 2500.0,
+      "demand_slope_upper": 11250.0,
+      "initial_inventory": 60000,
+      "minimum_peak_revenue_rate": 320000.00834465027,
+      "poisson_process": {
+        "family": "poisson",
+        "rate": 1
+      },
+      "price_lower": 5,
+      "price_upper": 10,
+      "selling_horizon": 1,
+      "shutoff_price": {
+        "kind": "finite",
+        "value": 20
+      }
+    }
+  },
+  "problem": "P0522",
+  "tier": "large",
+  "version": "paper-domain-v1"
+}

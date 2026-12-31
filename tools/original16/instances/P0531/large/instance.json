@@ -1,0 +1,299 @@
+{
+  "model_sha256": "695576322459bb0d0c62f112448f258692c5fe2f0ed9d1690a41ddb66d681db1",
+  "parameters": {
+    "adjustment": "adapted cumulative nondecreasing controls, no artificial cap",
+    "id": "large_02",
+    "parameters": {
+      "brownian_drift": 0.13065936637962283,
+      "brownian_variance_rate": 0.7555179800978993,
+      "derived": {
+        "brownian_law": {
+          "drift": 0.13065936637962283,
+          "kind": "brownian",
+          "variance_rate": 0.7555179800978993
+        },
+        "coordinate_process": {
+          "kind": "coordinate_projection"
+        },
+        "expectation": {
+          "kind": "expectation",
+          "law": "derived.brownian_law"
+        }
+      },
+      "discount_rate": 1.0234375,
+      "downward_unit_cost": 0.5625,
+      "holding_cost": {
+        "negative_slope": 3.0703125,
+        "positive_slope": 1.65625
+      },
+      "holding_cost_slope_bound": 3.0703125,
+      "initial_profile": {
+        "initial_content": -5.54489960585488,
+        "receipts": [
+          {
+            "amount": 0.0230712890625,
+            "due_time": 0.015625
+          },
+          {
+            "amount": 0.0198974609375,
+            "due_time": 0.03125
+          },
+          {
+            "amount": 0.0224609375,
+            "due_time": 0.046875
+          },
+          {
+            "amount": 0.02783203125,
+            "due_time": 0.0625
+          },
+          {
+            "amount": 0.02001953125,
+            "due_time": 0.078125
+          },
+          {
+            "amount": 0.0220947265625,
+            "due_time": 0.1015625
+          },
+          {
+            "amount": 0.0162353515625,
+            "due_time": 0.1171875
+          },
+          {
+            "amount": 0.0306396484375,
+            "due_time": 0.1328125
+          },
+          {
+            "amount": 0.026611328125,
+            "due_time": 0.1484375
+          },
+          {
+            "amount": 0.025634765625,
+            "due_time": 0.1640625
+          },
+          {
+            "amount": 0.0159912109375,
+            "due_time": 0.1875
+          },
+          {
+            "amount": 0.0308837890625,
+            "due_time": 0.203125
+          },
+          {
+            "amount": 0.024169921875,
+            "due_time": 0.21875
+          },
+          {
+            "amount": 0.0240478515625,
+            "due_time": 0.234375
+          },
+          {
+            "amount": 0.0264892578125,
+            "due_time": 0.25
+          },
+          {
+            "amount": 0.0269775390625,
+            "due_time": 0.265625
+          },
+          {
+            "amount": 0.01806640625,
+            "due_time": 0.2890625
+          },
+          {
+            "amount": 0.0301513671875,
+            "due_time": 0.3046875
+          },
+          {
+            "amount": 0.023681640625,
+            "due_time": 0.3203125
+          },
+          {
+            "amount": 0.0250244140625,
+            "due_time": 0.3359375
+          },
+          {
+            "amount": 0.02587890625,
+            "due_time": 0.3515625
+          },
+          {
+            "amount": 0.0211181640625,
+            "due_time": 0.375
+          },
+          {
+            "amount": 0.0166015625,
+            "due_time": 0.390625
+          },
+          {
+            "amount": 0.0224609375,
+            "due_time": 0.40625
+          },
+          {
+            "amount": 0.0218505859375,
+            "due_time": 0.421875
+          },
+          {
+            "amount": 0.030517578125,
+            "due_time": 0.4375
+          },
+          {
+            "amount": 0.021728515625,
+            "due_time": 0.453125
+          },
+          {
+            "amount": 0.020751953125,
+            "due_time": 0.4765625
+          },
+          {
+            "amount": 0.022216796875,
+            "due_time": 0.4921875
+          },
+          {
+            "amount": 0.02392578125,
+            "due_time": 0.5078125
+          },
+          {
+            "amount": 0.020263671875,
+            "due_time": 0.5234375
+          },
+          {
+            "amount": 0.0216064453125,
+            "due_time": 0.5390625
+          },
+          {
+            "amount": 0.0208740234375,
+            "due_time": 0.5625
+          },
+          {
+            "amount": 0.028076171875,
+            "due_time": 0.578125
+          },
+          {
+            "amount": 0.030029296875,
+            "due_time": 0.59375
+          },
+          {
+            "amount": 0.0189208984375,
+            "due_time": 0.609375
+          },
+          {
+            "amount": 0.0189208984375,
+            "due_time": 0.625
+          },
+          {
+            "amount": 0.025634765625,
+            "due_time": 0.6484375
+          },
+          {
+            "amount": 0.0230712890625,
+            "due_time": 0.6640625
+          },
+          {
+            "amount": 0.01806640625,
+            "due_time": 0.6796875
+          },
+          {
+            "amount": 0.0205078125,
+            "due_time": 0.6953125
+          },
+          {
+            "amount": 0.019287109375,
+            "due_time": 0.7109375
+          },
+          {
+            "amount": 0.027587890625,
+            "due_time": 0.7265625
+          },
+          {
+            "amount": 0.022216796875,
+            "due_time": 0.75
+          },
+          {
+            "amount": 0.028076171875,
+            "due_time": 0.765625
+          },
+          {
+            "amount": 0.0191650390625,
+            "due_time": 0.78125
+          },
+          {
+            "amount": 0.017333984375,
+            "due_time": 0.796875
+          },
+          {
+            "amount": 0.0164794921875,
+            "due_time": 0.8125
+          },
+          {
+            "amount": 0.0159912109375,
+            "due_time": 0.8359375
+          },
+          {
+            "amount": 0.031005859375,
+            "due_time": 0.8515625
+          },
+          {
+            "amount": 0.016845703125,
+            "due_time": 0.8671875
+          },
+          {
+            "amount": 0.0186767578125,
+            "due_time": 0.8828125
+          },
+          {
+            "amount": 0.0306396484375,
+            "due_time": 0.8984375
+          },
+          {
+            "amount": 0.025634765625,
+            "due_time": 0.9140625
+          },
+          {
+            "amount": 0.0250244140625,
+            "due_time": 0.9375
+          },
+          {
+            "amount": 0.0189208984375,
+            "due_time": 0.953125
+          },
+          {
+            "amount": 0.0283203125,
+            "due_time": 0.96875
+          },
+          {
+            "amount": 0.0308837890625,
+            "due_time": 0.984375
+          },
+          {
+            "amount": 0.01611328125,
+            "due_time": 1.0
+          },
+          {
+            "amount": 0.0169677734375,
+            "due_time": 1.0234375
+          },
+          {
+            "amount": 0.02294921875,
+            "due_time": 1.0390625
+          },
+          {
+            "amount": 0.029541015625,
+            "due_time": 1.0546875
+          },
+          {
+            "amount": 0.0277099609375,
+            "due_time": 1.0703125
+          },
+          {
+            "amount": 0.0211181640625,
+            "due_time": 1.0859375
+          }
+        ]
+      },
+      "lead_time": 1.109375,
+      "upward_unit_cost": 0.3515625
+    },
+    "review": "continuous"
+  },
+  "problem": "P0531",
+  "tier": "large",
+  "version": "paper-domain-v1"
+}

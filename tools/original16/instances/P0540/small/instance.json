@@ -1,0 +1,108 @@
+{
+  "model_sha256": "5e2d3e27c4c4bb08a02678015340ed53bf9bfd5f1095489ce4acb0ebe4bd4a98",
+  "parameters": {
+    "actions": 2,
+    "cost_units": [
+      [
+        [
+          14,
+          40
+        ],
+        [
+          3,
+          30
+        ]
+      ],
+      [
+        [
+          18,
+          55
+        ],
+        [
+          19,
+          18
+        ]
+      ],
+      [
+        [
+          57,
+          53
+        ],
+        [
+          52,
+          32
+        ]
+      ]
+    ],
+    "denominator": 16,
+    "initial_accuracy_units": 12,
+    "law": "Observe public mode and noisy bit before each action. Charge cost at current hidden bit. With remaining probability enter an observed absorbing zero-cost state. Conditional on survival, draw next bit given mode, action and current bit. The next signal equals this bit with the stated accuracy indexed by old mode and action. Divide units by 16. Costs are not observations.",
+    "modes": 3,
+    "objective": "undiscounted expected infinite sum over all observed histories",
+    "observation_accuracy_units": [
+      [
+        10,
+        11
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        14,
+        11
+      ]
+    ],
+    "prior": "mode 0, fair hidden bit",
+    "prob_next_one_units": [
+      [
+        [
+          5,
+          11
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      [
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          14
+        ]
+      ],
+      [
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    ],
+    "public_next": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "survival_units": 8
+  },
+  "problem": "P0540",
+  "tier": "small",
+  "version": "paper-domain-v1"
+}

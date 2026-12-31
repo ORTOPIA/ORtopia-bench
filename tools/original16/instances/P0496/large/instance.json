@@ -1,0 +1,23 @@
+{
+  "model_sha256": "c2aee053a0aa658fe3bc7a3e9cb264386314582ecffdaa34eee3a5cc7c53f47a",
+  "parameters": {
+    "alpha": 0.4375,
+    "demand": [
+      1,
+      1
+    ],
+    "initial_capacity": {
+      "c": 1,
+      "u": "sufficient_for_both_periods"
+    },
+    "metadata": {
+      "instance_id": "case_07"
+    },
+    "production_cost": 0,
+    "tie_winning_probability": 0.5,
+    "willingness_to_pay": 1
+  },
+  "problem": "P0496",
+  "tier": "large",
+  "version": "paper-domain-v1"
+}

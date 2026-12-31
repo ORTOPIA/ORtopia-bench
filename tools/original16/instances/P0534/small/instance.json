@@ -1,0 +1,41 @@
+{
+  "model_sha256": "21dde6100239022b5377e9db0ed828a15f49fd379cdc851a19f15b3cc3b51687",
+  "parameters": {
+    "T": 100,
+    "convention": "Jump uses the pre-dividend price. Observe the ex-dividend price at that date.",
+    "delta": 0.01,
+    "discount": "exp(-delta*sum(r[0:t]))",
+    "dividend_dates": [
+      25,
+      50,
+      75,
+      100
+    ],
+    "dividend_fraction": 0.01,
+    "exercise": "Every observation including 0 and maturity, at most once, current and past observations only.",
+    "initial_stock": 100.0,
+    "problem": "P0534",
+    "rate": {
+      "initial": 0.04,
+      "kappa": 0.28405877216012093,
+      "level": 0.039553303654155186,
+      "sigma": 0.08398933968614232
+    },
+    "reference": "mathematical_model.tex (19), observed stock/variance/rate, risk-neutral diffusion",
+    "rho_sr": 0.0,
+    "rho_sv": 0.39352246466472873,
+    "rho_vr": 0.0,
+    "scale": "small",
+    "seed": 16053400,
+    "strike": 94.88808732369858,
+    "variance": {
+      "initial": 0.04,
+      "kappa": 1.5162630317602688,
+      "level": 0.04150322191861558,
+      "sigma": 0.19719875653096744
+    }
+  },
+  "problem": "P0534",
+  "tier": "small",
+  "version": "paper-domain-v1"
+}

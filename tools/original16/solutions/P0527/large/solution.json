@@ -1,0 +1,39 @@
+{
+  "evidence": {
+    "result/P0527/large/direction.json": "722c13645a88363c5045665a944bbd15c5fd5f9affd6b3b6c0aca27da8c50c33",
+    "result/P0527/large/upper.json": "aae6b852d758f204dcb2c60ef88baa2140e6a47b6ea5b4425bfdd5de733b4434"
+  },
+  "hidden_duration": {
+    "assumptions": "unknown service duration until service",
+    "score": [
+      2.4134980674510946,
+      2.7273538057878777
+    ]
+  },
+  "instance_sha256": "10b6c77dca2a6a619f7beb245a5e69d53c2dbbdecd291adf7f0466d835c7eaa6",
+  "method": "directional pair bound + workload control",
+  "previous": "4068d1beb6be169409b1c5c56e05dd230cb6f6a403743306dc03ce3551b1c2fe",
+  "problem": "P0527",
+  "score": [
+    2.2887662263902224,
+    2.7273538057878777
+  ],
+  "tier": "large",
+  "weights": [
+    15.0,
+    0.44772920795410265,
+    0.1587647101696948,
+    -0.13123688018199375,
+    -0.6958886664258886,
+    0.011014661743400078,
+    -0.011302171556542596,
+    0.9220753981845073,
+    -0.0707819018111493,
+    7.0,
+    0.8448174874694356,
+    0.25502560177327677,
+    -0.5174826205379148,
+    0.015659306607434153,
+    -0.023991859085561312
+  ]
+}

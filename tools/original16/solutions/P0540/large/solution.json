@@ -1,0 +1,18 @@
+{
+  "exact": [
+    "24192619323205/4398046511104",
+    "193787584367483/35184372088832"
+  ],
+  "grid": 16,
+  "instance_sha256": "978ee558f72d7e79b8892f6d68931071cceb52c10c0f059d9dbfae954dcfd192",
+  "kind": "infinite_optimum_bounds",
+  "method": "Information relaxation below and infinite observable controller above.",
+  "policy": "proof.npz",
+  "problem": "P0540",
+  "scale": 4096,
+  "score": [
+    5.500764774116078,
+    5.507774414112504
+  ],
+  "tier": "large"
+}

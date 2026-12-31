@@ -1,0 +1,21 @@
+{
+  "dual_norm": "17/64",
+  "exact": [
+    "475875327523768047505803489067865184419/755578637259143234191360000000000000000",
+    "118968831880942011876450872305113268761/188894659314785808547840000000000000000"
+  ],
+  "instance_sha256": "d18e46dd8fb48f42b759f576da155df7ed5975e803dd12f8c7bcc3db04f782d1",
+  "kind": "gaussian_root_interval",
+  "policy": {
+    "axis": 2,
+    "rule": "For a<loss<q add (loss-q)/w[axis] to coordinate axis; otherwise leave the return vector unchanged. a is nominal VaR.",
+    "threshold": "exact root q of equation (41)"
+  },
+  "problem": "P0533",
+  "score": [
+    0.629815751871973,
+    0.629815751871973
+  ],
+  "tier": "small",
+  "width": 2.0194839173657902e-28
+}

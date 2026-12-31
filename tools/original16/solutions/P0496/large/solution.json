@@ -1,0 +1,295 @@
+{
+  "checks": [
+    {
+      "joint_type_probabilities": {
+        "cc": "49/256",
+        "cu": "63/256",
+        "uc": "63/256",
+        "uu": "81/256"
+      },
+      "posterior_after_either_on_path_winner": "7/16",
+      "prior": "7/16",
+      "sale_posterior_range": "(7/32, 7/16]"
+    },
+    {
+      "no_sale_best_response_value": "0",
+      "sale_continuation": {
+        "N": {
+          "mixed_payoff_coefficients_1_t_t_squared": [
+            "0",
+            "1",
+            "0"
+          ],
+          "payoff_at_price_one_on_path": "7/16",
+          "upper_atom_at_on_path_posterior": "7/16"
+        },
+        "S": {
+          "mixed_payoff_coefficients_1_t_t_squared": [
+            "0",
+            "1",
+            "0"
+          ],
+          "payoff_at_price_one_on_path": "7/32",
+          "upper_atom_at_on_path_posterior": "0"
+        }
+      }
+    },
+    {
+      "first_period_region_suprema_c_u": [
+        [
+          "x < a/2",
+          "7/32",
+          "21/32"
+        ],
+        [
+          "a/2 <= x < a",
+          "7/16",
+          "21/32"
+        ],
+        [
+          "x == a",
+          "7/16",
+          "21/32"
+        ],
+        [
+          "x > a",
+          "7/16",
+          "7/16"
+        ]
+      ],
+      "maximum_unilateral_gain": "0",
+      "per_firm_ex_ante_interval": [
+        "287/512",
+        "287/512"
+      ],
+      "typewise_attained_and_upper": {
+        "c": [
+          "7/16",
+          "7/16"
+        ],
+        "u": [
+          "21/32",
+          "21/32"
+        ]
+      }
+    }
+  ],
+  "instance_sha256": "613f1c03a8af2327a9a93b4616bbac44477f7342d5ea22139d2dafa3f5cc5997",
+  "kind": "verified_pooling_equilibrium",
+  "per_firm_profit": [
+    "287/512",
+    "287/512"
+  ],
+  "policy": {
+    "a": 0.4375,
+    "actions": {
+      "allocation_in_each_period": {
+        "eligible": "available firms at the minimum available price if that price is <= 1",
+        "no_eligible_firm": "no sale",
+        "two_way_tie": {
+          "whole_unit_to_1": 0.5,
+          "whole_unit_to_2": 0.5
+        },
+        "unique_minimum": "whole unit to that firm"
+      },
+      "first_period": {
+        "1": {
+          "c": {
+            "price": 0.4375,
+            "probability": 1
+          },
+          "u": {
+            "price": 0.4375,
+            "probability": 1
+          }
+        },
+        "2": {
+          "c": {
+            "price": 0.4375,
+            "probability": 1
+          },
+          "u": {
+            "price": 0.4375,
+            "probability": 1
+          }
+        }
+      },
+      "second_period": {
+        "first_period_sale": {
+          "N": "other firm",
+          "N_either_type": {
+            "atom_at_1": "t",
+            "quantile_if_r_below_1_minus_t": "t/(1-r)",
+            "quantile_otherwise": 1
+          },
+          "S": "observed first-period winner",
+          "S_constrained": {
+            "action": "exit"
+          },
+          "S_unconstrained": {
+            "quantile": "t/(1-(1-t)*r)"
+          },
+          "r": "independent uniform draw on [0,1) for each active firm",
+          "t": "posterior at first-period price of S"
+        },
+        "no_first_period_sale": {
+          "1": {
+            "price": 0
+          },
+          "2": {
+            "price": 0
+          }
+        }
+      }
+    },
+    "beliefs": {
+      "argument_x": "observed rival first-period quote",
+      "probability_rival_originally_constrained": [
+        {
+          "condition": "x < a/2",
+          "intercept": 0.4375,
+          "slope": 0
+        },
+        {
+          "condition": "a/2 <= x < a",
+          "intercept": 0.65625,
+          "slope": -1
+        },
+        {
+          "condition": "x >= a",
+          "intercept": 0.4375,
+          "slope": 0
+        }
+      ],
+      "probability_rival_still_active": {
+        "rival_did_not_sell": 1,
+        "rival_sold_at_x": "1-posterior(x)"
+      }
+    },
+    "bounds": {
+      "constrained": {
+        "lower_bound": 0.4375,
+        "upper_bound": 0.4375
+      },
+      "max_typewise_gain": 0,
+      "per_firm_ex_ante": {
+        "lower_bound": 0.560546875,
+        "upper_bound": 0.560546875
+      },
+      "scope": "each firm against the prescribed rival, allowing all unilateral deviations",
+      "unconstrained": {
+        "lower_bound": 0.65625,
+        "upper_bound": 0.65625
+      }
+    },
+    "certificate": {
+      "bayes_at_pooling_price": {
+        "constrained_joint_mass": 0.4375,
+        "posterior": 0.4375,
+        "price_mass": 1
+      },
+      "first_period_payoff_with_best_continuation": [
+        {
+          "c": {
+            "intercept": 0,
+            "slope": 1,
+            "supremum": 0.21875
+          },
+          "condition": "x < a/2",
+          "maximizing_closure_point": 0.21875,
+          "u": {
+            "intercept": 0.4375,
+            "slope": 1,
+            "supremum": 0.65625
+          }
+        },
+        {
+          "c": {
+            "intercept": 0,
+            "slope": 1,
+            "supremum": 0.4375
+          },
+          "condition": "a/2 <= x < a",
+          "maximizing_closure_point": 0.4375,
+          "u": {
+            "intercept": 0.65625,
+            "slope": 0,
+            "supremum": 0.65625
+          }
+        },
+        {
+          "c": {
+            "intercept": 0.4375,
+            "slope": 0,
+            "supremum": 0.4375
+          },
+          "condition": "x == a",
+          "maximizing_closure_point": 0.4375,
+          "u": {
+            "intercept": 0.65625,
+            "slope": 0,
+            "supremum": 0.65625
+          }
+        },
+        {
+          "c": {
+            "intercept": 0.4375,
+            "slope": 0,
+            "supremum": 0.4375
+          },
+          "condition": "x > a",
+          "maximizing_closure_point": 0.4375,
+          "u": {
+            "intercept": 0.4375,
+            "slope": 0,
+            "supremum": 0.4375
+          }
+        }
+      ],
+      "joint_type_probabilities": {
+        "cc": 0.19140625,
+        "cu": 0.24609375,
+        "uc": 0.24609375,
+        "uu": 0.31640625
+      },
+      "second_period_payoff_after_no_sale": "min(z,0)",
+      "second_period_payoff_after_sale": {
+        "best_response_value_each_active_role": "t",
+        "columns": [
+          "deviation z",
+          "N",
+          "active S"
+        ],
+        "rows": [
+          [
+            "z < t",
+            "z",
+            "z"
+          ],
+          [
+            "t <= z < 1",
+            "t",
+            "t"
+          ],
+          [
+            "z == 1",
+            "t",
+            "t/2"
+          ],
+          [
+            "z > 1",
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "characterization": "symmetric_pooling",
+    "instance_id": "case_07",
+    "solution_concept": "perfect_bayesian_equilibrium",
+    "status": "EQUILIBRIUM_CERTIFIED"
+  },
+  "problem": "P0496",
+  "score": 0.0,
+  "tier": "large"
+}

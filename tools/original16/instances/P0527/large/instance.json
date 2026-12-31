@@ -1,0 +1,31 @@
+{
+  "model_sha256": "797c8257c2d0aea659dc70ab1cca7456fb77f6c7a0b02016bdc3b73f96bbe3f2",
+  "parameters": {
+    "area": 1.4915370050183192,
+    "arrival_rate": 0.42,
+    "domain": "continuous_rectangle",
+    "location": "continuous independent uniform",
+    "objective": "Steady-state expected time in system. Arbitrary nonanticipating dispatch with no preemption.",
+    "server_count": 1,
+    "service_probabilities": [
+      0.125,
+      0.25,
+      0.5,
+      0.125
+    ],
+    "service_times": [
+      0.25,
+      0.75,
+      1,
+      2
+    ],
+    "sides": [
+      1.011952028602216,
+      1.4739206630956034
+    ],
+    "speed": 1
+  },
+  "problem": "P0527",
+  "tier": "large",
+  "version": "paper-domain-v1"
+}

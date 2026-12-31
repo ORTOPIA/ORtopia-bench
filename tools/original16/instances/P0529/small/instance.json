@@ -1,0 +1,43 @@
+{
+  "model_sha256": "8522f6d7800a37dc766c2a787d57626541f4a4f547e78b4b0e8de70b7d341494",
+  "parameters": {
+    "convention": "Equation (5) uses labelled bounds and the same triangle in both directions. Equation (8) uses m_cw for both baseline terms as printed.",
+    "demand_encoding": "Angles x,y in turns around the ring times 2*pi. With phases a,b in turns, rate*(1+origin_cos*cos(x-2*pi*a)+destination_cos*cos(y-2*pi*b))*(1+offset_cos*cos(y-x)+offset_sin*sin(y-x)).",
+    "domain": "Equation (14), independent continuous headways and shared spacing functions s(x)>0, T(x)>=1. No anchor interpolation, spacing catalogue or finite headway menu.",
+    "id": "I003",
+    "line_count_values": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "parameters": {
+      "H_min": 0.016666666666666666,
+      "K": 80,
+      "L": 40,
+      "cruise_speed": 25,
+      "lambda": {
+        "destination_cos": 0.06128819918676973,
+        "destination_phase": 0.7267470573710114,
+        "offset_cos": 0.1709426703113513,
+        "offset_sin": 0.14720862910445576,
+        "origin_cos": 0.1400785981311482,
+        "origin_phase": 0.2943651070943104,
+        "rate": 2.6562137173332383
+      },
+      "line_infrastructure_cost": 7.0,
+      "stop_infrastructure_cost": 0.49,
+      "tau": 0.008026228441484417,
+      "transfer_penalty": 0.016666666666666666,
+      "value_of_time": 5,
+      "vehicle_distance_cost": 0.59,
+      "vehicle_time_cost": 17.92970978347516,
+      "walking_speed": 1.9131634106050153
+    },
+    "periodic_extension": "Extend OD density periodically in each coordinate, including repeated wraps.",
+    "seed": 16052900
+  },
+  "problem": "P0529",
+  "tier": "small",
+  "version": "paper-domain-v1"
+}

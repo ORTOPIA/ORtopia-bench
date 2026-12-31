@@ -1,0 +1,14 @@
+{
+  "exact": "4333657551/174254080",
+  "instance_sha256": "ff527d67fac29396b7f1be978bf8af90c1cbf3f9b2ae517b2f51c199330a1570",
+  "kind": "exact_distorted_transport",
+  "lower_witness": "Theorem 1: concave h, increasing supermodular cost",
+  "policy": {
+    "U": "uniform[0,1]",
+    "X": "Q_X(U)",
+    "Y": "Q_Y(1-U)"
+  },
+  "problem": "P0532",
+  "score": 24.869762309152243,
+  "tier": "large"
+}

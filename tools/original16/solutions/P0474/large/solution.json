@@ -1,0 +1,167 @@
+{
+  "independent_value": "-5.66139717090041755107530767684531017",
+  "instance_sha256": "ceb411f41efa8d35736f03855c9a4ba930d4cf92ad30b54ce58d3360b988b8f0",
+  "kind": "continuous_profit_interval",
+  "policy": {
+    "L": 0,
+    "commission_schedule": "max(0, w-c - (A/k)*survival(t)/phi(t)), t=(psi-theta)/s",
+    "global_certificate": "integrable pointwise strictly concave quadratic maximizer; all-type participation and finite lower primitives imply L>=0",
+    "gurobi_calls": 0,
+    "input_sha256": "ecff32bc8cb8ae0cc3905ff41216c9318175e5ebb04a2dcb0764ae8070104a92",
+    "instance_id": "case_10",
+    "model_scope": "page_30_real_type_envelope",
+    "numeric_backend": "python-flint 0.9.0 Arb/Acb, 160-bit enclosing arithmetic",
+    "objective_enclosure": {
+      "decimal_places": 12,
+      "lower_integer": -5661397170901,
+      "upper_integer": -5661397170900
+    },
+    "objective_expression": "(w-c)*(q0+theta)+(k/2)*integral_{t0}^infinity phi(t)*(w-c-(A/k)*survival(t)/phi(t))^2 dt",
+    "physical_cutoff": {
+      "decimal_places": 12,
+      "lower_integer": -2308981593869,
+      "upper_integer": -2308981593868
+    },
+    "policy_evaluations": [
+      {
+        "psi": {
+          "decimal_places": 12,
+          "lower_integer": -5468626966597,
+          "upper_integer": -5468626966596
+        },
+        "values": {
+          "commission": {
+            "decimal_places": 12,
+            "lower_integer": 0,
+            "upper_integer": 0
+          },
+          "effort": {
+            "decimal_places": 12,
+            "lower_integer": 0,
+            "upper_integer": 0
+          },
+          "order": {
+            "decimal_places": 12,
+            "lower_integer": -4818350722003,
+            "upper_integer": -4818350722002
+          },
+          "rent": {
+            "decimal_places": 12,
+            "lower_integer": 0,
+            "upper_integer": 0
+          },
+          "salary": {
+            "decimal_places": 12,
+            "lower_integer": 0,
+            "upper_integer": 0
+          }
+        }
+      },
+      {
+        "psi": {
+          "decimal_places": 12,
+          "lower_integer": 2468626966596,
+          "upper_integer": 2468626966597
+        },
+        "values": {
+          "commission": {
+            "decimal_places": 12,
+            "lower_integer": 4309254129585,
+            "upper_integer": 4309254129586
+          },
+          "effort": {
+            "decimal_places": 12,
+            "lower_integer": 2154627064792,
+            "upper_integer": 2154627064793
+          },
+          "order": {
+            "decimal_places": 12,
+            "lower_integer": 4139636856956,
+            "upper_integer": 4139636856957
+          },
+          "rent": {
+            "decimal_places": 12,
+            "lower_integer": 13279023943408,
+            "upper_integer": 13279023943409
+          },
+          "salary": {
+            "decimal_places": 12,
+            "lower_integer": 82694510919,
+            "upper_integer": 82694510920
+          }
+        }
+      },
+      {
+        "psi": {
+          "decimal_places": 12,
+          "lower_integer": -1500000000000,
+          "upper_integer": -1500000000000
+        },
+        "values": {
+          "commission": {
+            "decimal_places": 12,
+            "lower_integer": 2157750695447,
+            "upper_integer": 2157750695448
+          },
+          "effort": {
+            "decimal_places": 12,
+            "lower_integer": 1078875347723,
+            "upper_integer": 1078875347724
+          },
+          "order": {
+            "decimal_places": 12,
+            "lower_integer": -337795117196,
+            "upper_integer": -337795117195
+          },
+          "rent": {
+            "decimal_places": 12,
+            "lower_integer": 853815656172,
+            "upper_integer": 853815656173
+          },
+          "salary": {
+            "decimal_places": 12,
+            "lower_integer": 2746665321145,
+            "upper_integer": 2746665321146
+          }
+        }
+      }
+    ],
+    "q0": {
+      "decimal_places": 12,
+      "lower_integer": 83329535080,
+      "upper_integer": 83329535081
+    },
+    "quadrature": {
+      "max_left_gap_contribution": {
+        "decimal_places": 12,
+        "lower_integer": 0,
+        "upper_integer": 1
+      },
+      "max_right_tail_contribution": {
+        "decimal_places": 12,
+        "lower_integer": 0,
+        "upper_integer": 1
+      },
+      "right_endpoint": {
+        "decimal_places": 12,
+        "lower_integer": 12000000000000,
+        "upper_integer": 12000000000000
+      }
+    },
+    "rent": "lambda*integral_{-infinity}^psi alpha(y)dy",
+    "salary": "U(psi)-alpha(psi)*(q0+m(psi)+(k/2)*alpha(psi))",
+    "schema": "paper05-continuous-global-certificate-v1",
+    "standardized_cutoff": {
+      "decimal_places": 12,
+      "lower_integer": -611532603602,
+      "upper_integer": -611532603601
+    },
+    "status": "ANALYTIC_GLOBAL_OPTIMUM_CERTIFIED"
+  },
+  "problem": "P0474",
+  "score": [
+    -5.661397170901,
+    -5.6613971709
+  ],
+  "tier": "large"
+}

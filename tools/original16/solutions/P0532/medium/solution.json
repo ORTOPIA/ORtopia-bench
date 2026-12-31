@@ -1,0 +1,14 @@
+{
+  "exact": "34/15",
+  "instance_sha256": "19d813f11929b22c5be60912296da201335a5d919ac89a213055156279d8e111",
+  "kind": "exact_distorted_transport",
+  "lower_witness": "Theorem 1: convex h, increasing submodular cost",
+  "policy": {
+    "U": "uniform[0,1]",
+    "X": "Q_X(U)",
+    "Y": "Q_Y(U)"
+  },
+  "problem": "P0532",
+  "score": 2.2666666666666666,
+  "tier": "medium"
+}

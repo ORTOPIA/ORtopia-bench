@@ -1,10 +1,10 @@
-# Unrestricted distorted transport for Example 2
+# Distorted optimal transport
 
 **English** · [简体中文](README.zh-CN.md)
 
 **P0532** · III-08
 
-Example 2 fixes two uniform marginal laws and a distortion of the tail probabilities. The decision is the joint distribution of the pair, chosen to minimize the distorted expectation of their sum.
+Choose a joint distribution with given marginals to minimize the distorted expectation of a cost. The cost and the distortion can vary across instances, as in equation (9) of the paper.
 
 Source paper · *Distorted Optimal Transport*. Mathematics of Operations Research, 2026. [DOI](https://doi.org/10.1287/moor.2024.0591)
 
@@ -15,24 +15,33 @@ Source paper · *Distorted Optimal Transport*. Mathematics of Operations Researc
 <!-- scenario-figure:start -->
 ## Scenario
 
-![Different couplings of two uniform marginals change the distorted expectation of their sum.](assets/scene_en.webp)
+![Small case only. Pairing two uniform marginals in different ways changes the distorted expectation of their sum.](assets/scene_en.webp)
 
-Different couplings of two uniform marginals change the distorted expectation of their sum.
+Small case only. Pairing two uniform marginals in different ways changes the distorted expectation of their sum.
 <!-- scenario-figure:end -->
 
-## Instances and reference solutions
+## Continuous benchmark
 
-All ten generated transport problems carry optimality certificates for their discrete marginals. The first small instance also reports the analytical global optimum of the original continuous Example 2. The remaining nine instances use two-row discrete marginals.
+Each tier contains one infinite-dimensional optimization problem. The decision is a Borel probability measure with the two prescribed marginals. The tiers distinguish the input functions. They do not prescribe solver complexity.
 
-| Scale | Instances | Variables | Constraints |
-|---|---:|---:|---:|
-| Small | 3 | 200–2,704 | 101–103 |
-| Medium | 4 | 20,064–20,304 | 10,033–10,153 |
-| Large | 3 | 2,000,336–2,000,744 | 1,000,169–1,000,373 |
+| Tier | Marginals | Cost | Distortion |
+|---|---|---|---|
+| Small | Two standard uniforms | Sum | Inverse S, Example 2 |
+| Medium | Distinct polynomial quantiles | Sum | Convex square |
+| Large | Polynomial and rational quantiles | Product of positive parts | Concave mixture of three powers |
 
-The table gives scalar counts in the published instance formulation before computational elimination. Algorithms may reconstruct decisions from a compressed representation.
+The small case uses Example 2 under equation (9). The benchmark supplies the other two sets of data. Run from the repository root in the [original16 environment](../../../tools/original16/requirements.txt) with a fresh directory.
 
-[Instance index](data_instances/instances_manifest.json) · [Generator](generator.py) · [Solver](solver_code/solver.py) · [Reference verifier](solver_code/check_feasibility.py)
+~~~sh
+python -B tools/original16/run.py --ids P0532 --out run532
+python -B tools/original16/run.py --ids P0532 --verify
+~~~
+
+[Input definitions](generator.py) · [Reference solver and proofs](../../../tools/original16/distortion532.py) · [Results](../../../tools/original16/transport_index.csv)
+
+## Earlier discrete release
+
+The [archived instance index](data_instances/instances_manifest.json), [answer format](solution_template.json), [solver](solver_code/solver.py) and [checker](solver_code/check_feasibility.py) use discrete marginals. Their scores are separate from the continuous benchmark.
 
 [Associated empirical case and its evidence](../../../docs/real-data/iii-iv-2026-12-01/III-08/README.md)
 

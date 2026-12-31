@@ -1,0 +1,16 @@
+{
+  "dual_lengths": [],
+  "instance_sha256": "e71fa4a97bd7a8f9282747f7ebe54ff63b2419dfa47f0efa092e2fa8b8f250a8",
+  "kind": "reflected_diffusion_bounds",
+  "policy": {
+    "thresholds": [
+      1.2211217280543458
+    ]
+  },
+  "problem": "P0530",
+  "score": [
+    42.4076064873903,
+    42.4076066873903
+  ],
+  "tier": "small"
+}

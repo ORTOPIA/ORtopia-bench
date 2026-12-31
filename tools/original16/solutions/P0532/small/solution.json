@@ -1,0 +1,14 @@
+{
+  "exact": "(4-sqrt(2))/3",
+  "instance_sha256": "c72f3694e808a66fcad84c5cf30f09ce8835b85823aa78b117fe1ed28b9cccd9",
+  "kind": "exact_uniform_transport",
+  "lower_witness": "g(u)=(2*sqrt(2)-2)*u+2*max(u-1/sqrt(2),0)^2",
+  "policy": {
+    "X": "uniform[0,1]",
+    "Y": "X if X<=a else 1+a-X",
+    "a": "1-1/sqrt(2)"
+  },
+  "problem": "P0532",
+  "score": 0.8619288125423017,
+  "tier": "small"
+}

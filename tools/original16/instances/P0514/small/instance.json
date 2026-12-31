@@ -1,0 +1,45 @@
+{
+  "model_sha256": "059b515687e703703ce4cab2f7e957f47ed2dea659ed7870bb0bd01fedad7058",
+  "parameters": {
+    "actions": "Any nonnegative continuous shipments in every period subject to remaining shared stock. Observe censored sales and remaining inventories.",
+    "density_bounds": [
+      0.03225806451612903,
+      0.22580645161290322
+    ],
+    "disposal": 0.12,
+    "holding": [
+      1.0570874072438283,
+      0.7009119944796844,
+      0.7025020276939914,
+      1.1513440944289717
+    ],
+    "opening_stock": [
+      0.8625081201647644,
+      1.3946184288382057,
+      1.9777338682454582,
+      1.6105232276665937
+    ],
+    "periods": 6,
+    "shipping": [
+      0.5154225482074606,
+      0.5228446738722188,
+      0.44859615794158286,
+      0.26567517602462776
+    ],
+    "shortage": [
+      5.387048535354843,
+      4.57424138286266,
+      4.217509383646998,
+      4.607111252940598
+    ],
+    "stores": 4,
+    "support": [
+      0.75,
+      8.5
+    ],
+    "warehouse_units": 74.2347292261426
+  },
+  "problem": "P0514",
+  "tier": "small",
+  "version": "paper-domain-v1"
+}

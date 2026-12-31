@@ -1,0 +1,23 @@
+{
+  "dual": {
+    "amplitude": 4.100556810706906,
+    "barrier": -0.7085045397500741,
+    "high": 1.0302807706678434,
+    "standard_cut": -0.3987422374923668
+  },
+  "impulse_cost": 11.976129414499706,
+  "instance_sha256": "c83097c78e33811eb94e712511035f12739878dafa404b28ef5b65c6cf8170fb",
+  "kind": "inventory_bounds_numeric",
+  "policy": {
+    "barrier": -0.9261239674347893,
+    "discard": 0.0,
+    "rule": "discard at 0, order to lower barrier ignoring later disposal, reflect down from lag",
+    "upper_from_lag": 0.8072935340171026
+  },
+  "problem": "P0531",
+  "score": [
+    11.79915060088869,
+    11.885098729520713
+  ],
+  "tier": "large"
+}

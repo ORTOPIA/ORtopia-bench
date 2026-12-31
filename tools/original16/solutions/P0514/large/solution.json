@@ -1,0 +1,42 @@
+{
+  "absolute_pad": 0.001,
+  "assumptions": "Independent continuous draws, exact arithmetic in the probability argument",
+  "columns": [
+    "constant_price_lb",
+    "feasible_cost",
+    "martingale_lb",
+    "remaining_stock"
+  ],
+  "dual": {
+    "initial": 3.0,
+    "sensitivity": 0.0
+  },
+  "instance_sha256": "be9ed9bf7197bab19140be0080a8a35809e4b6ccace48e2750d418b37871484b",
+  "kind": "martingale_inventory_high_confidence",
+  "mean": [
+    13332.395254808356,
+    13353.905473539215,
+    13332.395254808356,
+    2.096612220839766e-06
+  ],
+  "policy": {
+    "pricing_steps": 24,
+    "reserve": 0.15
+  },
+  "problem": "P0514",
+  "sample_sha256": "a8fa60e1de305041472d5942e21700be9dedf1fd6cd7bb9e119a28f2a7b34120",
+  "samples": 196608,
+  "score": [
+    13303.183512723928,
+    13383.11738009036
+  ],
+  "seed": 380127344,
+  "std": [
+    13.840020902601637,
+    16.81384592327955,
+    13.840020902601637,
+    3.092552748595117e-06
+  ],
+  "tail_risk_each": 1e-09,
+  "tier": "large"
+}

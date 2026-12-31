@@ -1,0 +1,48 @@
+{
+  "model_sha256": "4aa1cc2f2481087eea1ff07755183826f6d8fd6a8e0ab3f809ebe1108699d1b6",
+  "parameters": {
+    "c": 2.5,
+    "derived": {
+      "A": 0.5,
+      "h": 2.0,
+      "h_tilde": 2.0,
+      "posterior_mean": {
+        "evaluator": "affine",
+        "intercept": -2.0,
+        "slope": 0.5
+      },
+      "q_0": -0.4208106167864571,
+      "signal_density": {
+        "evaluator": "normal_density",
+        "mean": -4,
+        "standard_deviation": 1.0
+      },
+      "signal_standard_deviation": 1.0,
+      "signal_survival": {
+        "evaluator": "normal_survival",
+        "mean": -4,
+        "standard_deviation": 1.0
+      },
+      "signal_weight": 0.5,
+      "wholesale_margin": 1.5
+    },
+    "k": 1.25,
+    "market_variance": 0.5,
+    "metadata": {
+      "cached_derived_numeric_semantics": "binary64 approximations; defining identities govern",
+      "fixed_continuous_model": true,
+      "instance_id": "case_04",
+      "structural_scale": null
+    },
+    "normal_cdf": "standard_normal_cdf",
+    "normal_pdf": "standard_normal_pdf",
+    "p": 5.0,
+    "reservation_payoff": 0,
+    "signal_noise_variance": 0.5,
+    "theta": -4,
+    "wholesale_price": 4.0
+  },
+  "problem": "P0474",
+  "tier": "medium",
+  "version": "paper-domain-v1"
+}
